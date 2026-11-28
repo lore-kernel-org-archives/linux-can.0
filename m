@@ -1,47 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795878733;
-	b=EsUCzb1h+8GIHMCkc3xWRU/bz8Nn7udQfrnYDkO4RvYbFTGiF0o0tgvM1ygpgnCdMRe/
-	 CGvwViFe+eCfXcp7upycHo+kKOpA7J1et4fpmsbOElrF/BG2udGpiyzahrgv2sbuN4dhN
-	 rTm2leg9aXfUhVTUVNKILn9zwdw0THqDWev5XPdJ/HqAOc3FOcDnHyDaa614iW5bxG2Zg
-	 Oa+KFNTb1x8uKEIwFY6szfqceWt1gsQTdo9erejpnaGs5Qw/a6fzs30u2KHcpzEZJYfiT
-	 6N5rBpg6cSW5SWf2CLk+qYDkiQaQmXrnlVlQWTWB2WDNalOikl/ggxaOrcXwuqFQJZQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795878733;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=KzpQmGmE+jszsoEabJeSdvkUq26Loxj6wELAY0xZ6gU=;
-	b=5EBh3AHyoHpnYLVqKpxxiHjXQXS7IFOsot0JlF5Q5/bpFmhkf2exQZXr2xaLuvyeaClU
-	 t0HVPdW+dVzAgBYBPGt7ZTZPnMaNXyMmAZ7x2uHhiVsrEqaBiheVpDBf+pjp8jgurK/cO
-	 jIQA37pw6vj9wjGBd9mDf55td8+0qtZM0hz4kGVZqgdUyQvssdJOVgKTTow2uTW/dkUsU
-	 yAB1aC1Hays8TnqZoUOiVNnCWC56b0vOYZx7aQmExTs2TRdcpwsclpgriyvPygBsT9OP0
-	 4ns6o2nHoPEzOzrVjdPybNWwbQRwJOig26Bk3SDMoNz1X0Mdbpf4S8/iALdeVupt/NA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmOUBKqW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=81.169.146.167
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1795888146;
+	b=vockpkigar+0jswh46oTapwCicbf12ZTbNqkZPpl/lzLAYybgr2kS653V99k9uU+WW66
+	 F/roLTFzu3x53QhjAqCcHE1SpysqoxafE01sWj8cF20sKjucz4aP5hGO0CWc1PBSiQlhA
+	 A9g/gNBpET+d2XIaNtud8yJLLbN0vKSn2wuGwyUWCfF5oIHVF8TO2rrZvjIqSNHaA/AKy
+	 O1uZ1OqC5MxwDmUUIjxQm/FFw5w+8qRRVKl+h+od4PqFzql/1nRzkpJw7NSOBePgI6k58
+	 5REmIPFCzNae3GqZPKTGcKLJL6WIXquuzmi2DMC3DGeDBbzLtIQKFvusSNMYFr4eoIQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795888146;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=hwVwvDyyQa+W2/TXusl9qcxlZb38NtQL1Po4/mG88Hs=;
+	b=z1QyPFBvv2jDXYx0woeXfHLm/IQ+siaY9uKComSoLO5qoOjtAUBzPBjx/YJKikWipYdV
+	 0B5zTBBe1EbSKTiNESy8zJjpYyEhPFPknvD3w1mgLyRugLcAUvPP2Bgvuc0QFoQbzP3Jz
+	 RIUa/5uuQ5q/IN74/soFc5k2EFV5P226PgKEGB2vJpp1ys0VuRBTmJD3F9nlVSTKucr06
+	 e3wTTiTixlJEYXUtZbQngC2D6zRTuWk7/7MrWybesezCvbJagei5NstS/ZEdufEgSBYar
+	 qDtGtbmYpqA8E8l6vVwuprIIEgBYOsDOUTQNPEB2iVu5Sr1U5iJtTNr9y7BaDTeDg6g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hartkopp.net;
+	spf=fail smtp.mailfrom=hartkopp.net;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=fb+NYLZW;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=5DDqAIPG;
+	arc=fail smtp.remote-ip=81.169.146.167
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [81.169.146.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F198606A31C
-	for <linux-can@vger.kernel.org>; Sat, 28 Nov 2026 15:12:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A997606A32A
+	for <linux-can@vger.kernel.org>; Sat, 28 Nov 2026 17:49:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A997606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EmOUBKqW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E17F1F00897;
-	Sat, 28 Nov 2026 15:12:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795878732;
-	bh=KzpQmGmE+jszsoEabJeSdvkUq26Loxj6wELAY0xZ6gU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=EmOUBKqWyQjT7uq+2QtYzeR49Y4vYm181mxX+Ogiajc9zD8lqRoM22A5Zs/5Xs2qA
-	 gx3bTHd3oMAO4xDN2iQuLXscUgLdbDr/cUm/l5UG8gvvmUbLVogSAqOuMAoNZvGK19
-	 0AwNuOlIdFV/VKRvnBMxzd2vFRSVvfJm77BKwBUPzredC5xdyLGDwGnK3t+YloxyFB
-	 gTXoTOQ/eHOudrBPt2mvgKuv0NycsEz4UBf/BxB7HfBtZBd1EtXlG0QyRC219kezQg
-	 0fEzF3ZCmzowRSvNq1AHJoYVnvJ3bocYou2ktyJCi9cu5D1TqbvEHEs3MEzuYj+Yg/
-	 OR3o4IbaHL47Q==
-Message-ID: <fe075533-2dc6-44c3-8226-491aedc21866@kernel.org>
-Date: Sat, 28 Nov 2026 16:12:09 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=fb+NYLZW;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=5DDqAIPG
+ARC-Seal: i=1; a=rsa-sha256; t=1795888143; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=NUnLPMYgaBzdQpGMberi1rEsqUtfzfF/OX65f1DlvSMOvXJBMnLjb1hY6QePS4Lcbd
+    BYuXvP5mh2Zjw59Lqtsrn2y0EVZ6z+1rUho93qdkadyQsF1x8yUdcyceIdPgvh20Ragp
+    ITEtS6ZUqqCkohg6UDRgF/nyGQ/8U98PoDdUsf6dnBumkKMWfo/Kh1NSxfpe8Q2H0wov
+    izzWaGzUK7ImXdwjY10T9T2MA8XRdv3w9CLpfR1kuPKjv/GXTSfdX9rE8hIiwVbfW+gv
+    l35/61x072p+adifhI7Gl1Wy9HQZhqCJQO0GWYtgrR0GH5qBq2/c9T9yI0wwzP2N2MX+
+    pEbg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1795888143;
+    s=strato-dkim-0002; d=strato.com;
+    h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
+    From:Subject:Sender;
+    bh=hwVwvDyyQa+W2/TXusl9qcxlZb38NtQL1Po4/mG88Hs=;
+    b=jU1TDyI5khPh7OhVDEQYQchZry2wFpbYPGiB2j+E95k2jIIP2Ahml9ZYIUnh9JQo6K
+    BFvju8yq8PpYbEMZXQI12FwU3seYBDsCndSL8ty3aSrS2rGK8EuIfqXP82+J3Uf5ircI
+    c0rCoXEgjxO6UgFPPhr3nBpCYXTArd050Xc4lqd1j4h6TuPCeLk5m37bTcpP9Pe1zcqS
+    286wzQ4h4TCmDObb02vw3ShTdUIgXWw7q9iOXmBtvUkyPopON0i9C0lt1zQynyOhtX84
+    2F3Q7tyNO0qHn+XSVoynXI3TzsFyxfpnof/hAgohDBBKbOsc0dgxL3Bva2tpfE5Be+aF
+    DVeQ==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1795888143;
+    s=strato-dkim-0002; d=hartkopp.net;
+    h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
+    From:Subject:Sender;
+    bh=hwVwvDyyQa+W2/TXusl9qcxlZb38NtQL1Po4/mG88Hs=;
+    b=fb+NYLZWjC5pG1/GAssKh5GbA8eP8HNbAE+QA1pFjf/Wnyv6+eYzQRIbspDzLnU2j+
+    114mFwj74yfl/q+z+gmQcnn8CK4CzeC66A+91RK1vysr/cQdJY08xaXgdGkLWpL2KI1e
+    yPEU3jRUx55FmJ0FKBiG20SUzm3t6GqpUhOF59pDZLxbfsd6P7RZX8iQ9IhnQmAFJ9Gs
+    2hg332uk7SBvh8SbmeyFxV/lU2e8ILqCEyiI1XD1B6ByuWcjO503F2eL7h34rSJz6ih8
+    3QeKU/MxciyLNMqzqMmcZOb/2mJrB1af7R8kvmRQXRX7Aruc1g67qYC2HHcrUKPjG46N
+    Lw3A==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1795888143;
+    s=strato-dkim-0003; d=hartkopp.net;
+    h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
+    From:Subject:Sender;
+    bh=hwVwvDyyQa+W2/TXusl9qcxlZb38NtQL1Po4/mG88Hs=;
+    b=5DDqAIPGS7w+zBhCgQ33mMTMQw+MCsY/eSWLVji0FjQ3EhdTlHCNlAeXZZQLeAqAHt
+    Ayfm7p2sACbmbIwqc3Cg==
+X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
+Received: from [127.0.1.1]
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Kfdf2a2ASHn21VA
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Sat, 28 Nov 2026 18:49:02 +0100 (CET)
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+Date: Sat, 28 Nov 2026 18:48:57 +0100
+Subject: [PATCH can-next v2 05/22] can: isotp: check the CAN_ISOTP_OPTS
+ values before applying them
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -51,65 +97,94 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] can: etas_es58x: fix devlink leak on probe failure
-To: Haoxiang Li <haoxiang_li2024@163.com>, mkl@pengutronix.de
-Cc: linux-can@vger.kernel.org
-References: <20261128135423.1298105-1-haoxiang_li2024@163.com>
-From: Vincent Mailhol <mailhol@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=mailhol@kernel.org; keydata=
- xjMEZluomRYJKwYBBAHaRw8BAQdAf+/PnQvy9LCWNSJLbhc+AOUsR2cNVonvxhDk/KcW7FvN
- JFZpbmNlbnQgTWFpbGhvbCA8bWFpbGhvbEBrZXJuZWwub3JnPsKZBBMWCgBBAhsDBQsJCAcC
- AiICBhUKCQgLAgQWAgMBAh4HAheAFiEE7Y9wBXTmfyDldOjiq1/riG27mcIFAmrTM8wFCR1O
- HxcACgkQq1/riG27mcJ2KAEAhG19xBSkjiA9dtatvq2WJnGaes4SUmY+LSn7dh1Lf7YBAIwB
- lsMMmigMTk3Qgwymg1nT+Z8z1Owc/TGtRlo4ZcwMzjgEZx4y8xIKKwYBBAGXVQEFAQEHQJrb
- YZzu0JG5w8gxE6EtQe6LmxKMqP6EyR33sA+BR9pLAwEIB8J+BBgWCgAmAhsMFiEE7Y9wBXTm
- fyDldOjiq1/riG27mcIFAmrTNKcFCRUFdT0ACgkQq1/riG27mcLEVwD/VmnQtTf6yhowaIFj
- AjUtwiyQz9ja4NRu9GOvz/pb2L8A/3QcADR0dcxADGsmOiBpN2M9KI7nqdNIq3VPM/3/5fcB
-In-Reply-To: <20261128135423.1298105-1-haoxiang_li2024@163.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261128-getsockopt-memcg-isotp-v2-5-034ba95e17a4@hartkopp.net>
+References: <20261128-getsockopt-memcg-isotp-v2-0-034ba95e17a4@hartkopp.net>
+In-Reply-To: <20261128-getsockopt-memcg-isotp-v2-0-034ba95e17a4@hartkopp.net>
+To: linux-can@vger.kernel.org
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>, 
+ Oliver Hartkopp <socketcan@hartkopp.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795888141; l=2542;
+ i=socketcan@hartkopp.net; s=20260128; h=from:subject:message-id;
+ bh=xzdnV0d/LjVxjv2l+ZQPv5QWL/7Y6DX820bKLDRR5zk=;
+ b=WVHpD75YTQJ7sKrh/VLgF+Ade7Ms9fksnpXsbV3NmcqV7PGIUtdDnhV1Zb7gozB4e7MdDxi1l
+ 1i68ANa2geIAij0GGR7sTcIgO8bG8C18S1/sdyssK9YXJjZ5QZplOLl
+X-Developer-Key: i=socketcan@hartkopp.net; a=ed25519;
+ pk=/gU/7/wBqak3kTsTeFbCCqUi9dnh+1i6ITEkfPj/BvU=
 
-On 28/11/2026 at 14:54, Haoxiang Li wrote:
-> If es58x_init_netdev() fails, es58x_probe() frees the CAN network
-> devices but leaves the devlink instance registered and allocated.
-> Unregister the devlink instance before removing its ports, then free
-> it and clear the interface data before returning the probe error.
-> 
-> Fixes: 2c4a1efcf6ab ("can: etas_es58x: add devlink support")
-> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
-> ---
->  drivers/net/can/usb/etas_es58x/es58x_core.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/drivers/net/can/usb/etas_es58x/es58x_core.c b/drivers/net/can/usb/etas_es58x/es58x_core.c
-> index e1724ae79c5a..36ec4cd87434 100644
-> --- a/drivers/net/can/usb/etas_es58x/es58x_core.c
-> +++ b/drivers/net/can/usb/etas_es58x/es58x_core.c
-> @@ -2238,7 +2238,10 @@ static int es58x_probe(struct usb_interface *intf,
->  		int ret = es58x_init_netdev(es58x_dev, ch_idx);
->  
->  		if (ret) {
-> +			devlink_unregister(priv_to_devlink(es58x_dev));
->  			es58x_free_netdevs(es58x_dev);
-> +			devlink_free(priv_to_devlink(es58x_dev));
-> +			usb_set_intfdata(intf, NULL);
->  			return ret;
->  		}
->  	}
+isotp_setsockopt_locked() copies the CAN_ISOTP_OPTS values into so->opt
+before it checks them. When CAN_ISOTP_SF_BROADCAST and
+CAN_ISOTP_CF_BROADCAST are set together, CAN_ISOTP_CF_BROADCAST is
+removed and the remaining options are applied, although -EINVAL is
+returned to give user feedback on the wrong configuration.
 
-The fix looks correct, but with this, the if branch looks nearly
-identical to es58x_disconnect(). Couldn't the clean-up logic be
-factorized in one location? For example by moving those three lines:
+Since commit "can: isotp: use a private mutex instead of lock_sock()"
+the option values are copied from user space into a local buffer before
+conf_lock is taken. Check the broadcast flags in this copy and reject an
+invalid combination before so->opt is changed. A rejected setsockopt()
+now leaves all socket options untouched instead of applying a modified
+set of options.
 
-	devlink_unregister(priv_to_devlink(es58x_dev));
-	devlink_free(priv_to_devlink(es58x_dev));
-	usb_set_intfdata(intf, NULL);
+Use hweight32() to check that only one of the broadcast flags is set, so
+that further broadcast flags can be added to ISOTP_ALL_BC_FLAGS without
+changing the check.
 
-from es58x_disconnect() to es58x_free_netdevs()?
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+---
+ net/can/isotp.c | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
+diff --git a/net/can/isotp.c b/net/can/isotp.c
+index 650d93e84c8e..8817f0ef7fd9 100644
+--- a/net/can/isotp.c
++++ b/net/can/isotp.c
+@@ -1738,34 +1738,32 @@ static int isotp_setsockopt_locked(struct socket *sock, int optname,
+ 	if (READ_ONCE(so->tx.state) != ISOTP_IDLE ||
+ 	    READ_ONCE(so->rx.state) != ISOTP_IDLE)
+ 		return -EAGAIN;
+ 
+ 	switch (optname) {
+-	case CAN_ISOTP_OPTS:
+-		memcpy(&so->opt, val, sizeof(so->opt));
++	case CAN_ISOTP_OPTS: {
++		const struct can_isotp_options *opt = val;
++
++		/* only one broadcast flag at a time */
++		if (hweight32(opt->flags & ISOTP_ALL_BC_FLAGS) > 1)
++			return -EINVAL;
++
++		memcpy(&so->opt, opt, sizeof(*opt));
+ 
+ 		/* no separate rx_ext_address is given => use ext_address */
+ 		if (!(so->opt.flags & CAN_ISOTP_RX_EXT_ADDR))
+ 			so->opt.rx_ext_address = so->opt.ext_address;
+ 
+-		/* these broadcast flags are not allowed together */
+-		if (isotp_bc_flags(so) == ISOTP_ALL_BC_FLAGS) {
+-			/* CAN_ISOTP_SF_BROADCAST is prioritized */
+-			so->opt.flags &= ~CAN_ISOTP_CF_BROADCAST;
+-
+-			/* give user feedback on wrong config attempt */
+-			ret = -EINVAL;
+-		}
+-
+ 		/* check for frame_txtime changes (0 => no changes) */
+ 		if (so->opt.frame_txtime) {
+ 			if (so->opt.frame_txtime == CAN_ISOTP_FRAME_TXTIME_ZERO)
+ 				so->frame_txtime = 0;
+ 			else
+ 				so->frame_txtime = so->opt.frame_txtime;
+ 		}
+ 		break;
++	}
+ 
+ 	case CAN_ISOTP_RECV_FC:
+ 		memcpy(&so->rxfc, val, sizeof(so->rxfc));
+ 		break;
+ 
 
-Yours sincerely,
-Vincent Mailhol
+-- 
+2.53.0
 
