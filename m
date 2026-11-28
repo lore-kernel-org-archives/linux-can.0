@@ -1,93 +1,93 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.84
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1795888153;
-	b=1GStMxaAuBNapFL9uxp2KTO7qzweArxUiWDsiJsw3jbrR+vL3s6ECB3Y1T2g6VEYC7Qb
-	 vt+lDbDln/92TAnLCUxJ77QdV6B1DSmIIOIgTU+daWdmZlRtm2+PNcOkawZSMSN6RnGq4
-	 3gk15CLRWLtcUG7TQZw7wlkmZPkR93kKaKL5HPYoE9GYeZv/aCB/GNXr59PpmnS9DXkVH
-	 fIteUSH5n1qXg2LAHDajJC+ufsuLgTGgHYrwMpTG2MpxzxJjcC10mKbCqLdTcb/UHj4WH
-	 pB5FbJwLgrBQmzGwuo6GYD6QHOULd4HblpjZ+jCH9/hVEjQbWlLNwxkYnvaoO514ZtQ==
+	b=5Q25TiNwV8mvi98awXbOt1rxhHMlInmXjESYdn8rPp7Zn89KmEwK2bIUlHVIIiSplEPZ
+	 gJzTGUTJtDmSs82apUwvMQQ/mK2wezA3Wwgm1dQyYnDEW9EAPgYcXtEx0GzFZdxKBkCvr
+	 AY1pe4v+lhkRxNSnRt92qiJTLD7B7kF6hw2UTmn0Sx0w2LOD/HkTy8BmUmE38m0MlPTqz
+	 xXtxHMA45uLMmzIFKYKA+9BAi4G7dbBV9FV/mDV+/h6pFS4+lZZJ+yX44t/KX9S0vcgWg
+	 HO6lHui0u2Di6n804djxvLT0Rgq8ECJiu6cGRHGKe3suZ0P0YsUqytHzq3ZVPZXkIZA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795888153;
 	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=lyVlSbCehb8Nu0M6QgDPvKu9+EtdAwoUX4VlyvYt1IQ=;
-	b=K2cgZPs7ZMk0LuTG9K7EK2OO1/LXkUhoA0vnRsg3IFH0Gg8secQq3Glp1bPmhyQ0+rye
-	 E93VOUY6MzCVp2qQzvmJDwdo7chX2Bmmj4S1nvnvreDrL01R624FThc6AzP//LWpBqR6p
-	 qwYIL8cCSN+Yho71xZcu+s0Ydvn5v5EXKBFRSUCRi+1dvrAAIFVP215Y5/sufhPTgy1Ym
-	 14/90kT1/mZuA/4EDFUxwD7+fiU5BIJjBkdv4FJkkOcUtOO1Ewew2Tj9h3Iq42AWxf6FL
-	 Gw2smiDOuSmqOGutPAcvvZ3kYzYnRo1ohAkmqH6WGYKrmfPaAL0nGxCQYXUhCqYWM9g==
+	bh=+PwpU1D3+2K9UdbP3VPnZfsLt6Fh3+2AAXcgQGawkAk=;
+	b=MT4OKrHvPb3pyhNdCC0hjmoSmw5Mh6Y+vAr0x4NVsI5L3Uwjhp359vslAQfz1o9vXess
+	 8xta25sKRZQABGZ1zwUbWNfXbiCTP6pqN8BZVtuyK1BvpSKIgVvZNSGkALa2JKc/R8GY7
+	 SD4foPBkIunYHabCZ2LHL1XxhtHOoPZ2o9NWD9frTV5cWt65AkXDNbjZ+cPSAFqUDBall
+	 xyE5yilYqF/w9ri7bO7j85fts22D22t9r7NiBfGXr1zzkB5auicG/P84DMtGrP8Df6eKm
+	 9ZiQv14e0YqsmUJNcEzW3pogEtrlYUv9q5OLWjCl/jVve+6zCTEoJhCNCUVnQNC72XQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hartkopp.net;
 	spf=fail smtp.mailfrom=hartkopp.net;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=bd1Kl3yU;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=vZdIu7G2;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=MHoDBzeV;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="3ZuY/qPY";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.84
 Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [85.215.255.84])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65259606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6233606A32C
 	for <linux-can@vger.kernel.org>; Sat, 28 Nov 2026 17:49:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65259606A327
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6233606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=bd1Kl3yU;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=vZdIu7G2
-ARC-Seal: i=1; a=rsa-sha256; t=1795888144; cv=none;
+	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=MHoDBzeV;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=3ZuY/qPY
+ARC-Seal: i=1; a=rsa-sha256; t=1795888145; cv=none;
     d=strato.com; s=strato-dkim-0002;
-    b=nyGGoPsQ0aH8wYSbnymMCKrIAO10CdZTg5i3VoWcn3WnlNDrTwuK7b0bsh7EyPBRA8
-    JVTnHzs0TN65CfQMKTE2E8vqpxVAJR24yjFsYJrRt9FU03p9DkaVUWquSJJybsvEUE9V
-    T7CyD98n6ECIhZC/YqdVtg+a/nWlKz+XzXDW1wY5MYRWTAJHJ4Bk7qzOjftiWQL/Ate/
-    c6nOzR101W6qs7ip82dZlUrBuoI22U4+NMmYDw8kv0p/2r+B7+/dmYiKpIJ17fTW63NT
-    DayuXBFhzgDcFkaSa1R3TnTyR7KmOTannp+g71dtlPbDUQLsrBjZyLm4PsRxlWxmvMZw
-    nQIg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1795888144;
+    b=euNHas8NOn4Cpe+v8WifrRbtSJNJgNoqBOUa9ZpUjoPvO9iTzgwupEyJmmuOEzmi7x
+    4pksAWhHCs3pNeGh/rXt1cHDqydyhqnN+NtN65c2OLB0w6wUxYolQ4f61DX9TIcYDtTI
+    jcqdjyl51xSTWKZt1oQ51ENtPloJHfRE3gmY9riT0Bl6X8Ej4sHm/mJ1pYzJcXJLPRRu
+    I+civWffn8lp8GDU+TsZE2ECVatEHtxYl1Ezmb6NIIgC0MyDW5t6BQCKECx0qalXY8F3
+    KUdH/lSbOeFzISrmuZJPt3IertzjiJT0xQLn58ZL7r5v1RMgEf8zLnO/ZFiJ+n3T8dUb
+    v5yQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1795888145;
     s=strato-dkim-0002; d=strato.com;
     h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
     From:Subject:Sender;
-    bh=lyVlSbCehb8Nu0M6QgDPvKu9+EtdAwoUX4VlyvYt1IQ=;
-    b=igrsWo3q6J0hlVbiBitT+OIuYZHoHwUn3LTg+OObPWojjK0bnEvBeAGvCONLnAmBzR
-    KSaK6d9CUsdKiiAHsAy1lMrTtWL15bYGT2R5I91dIbR114QqEk4LDnFWHUdpyWgFXily
-    co5CW80r7g3RJHxJM3QsYNuyEtTvAzy3aM4Hu7o2RtC2O3QHwhwGEBH1PZs2SYJJA4SI
-    Xg6CIp2Rt+G4ZA4bfjITuro1Ooa4nh57kqb0zQdeoFGBjOpf4DHoe6/4eyDimstl+eEK
-    tftq/Y3GSOKuIbTC73yncACoBT1LRxNDBpqo+QcnC/v7Mb8z9/YRCRyps2igoZKD93yh
-    PLLw==
+    bh=+PwpU1D3+2K9UdbP3VPnZfsLt6Fh3+2AAXcgQGawkAk=;
+    b=kT17t3QPOPXNz656vBiPr745SMHJzq4CIpuj1aiaiW454PcXw6zISDAHXB86IHsaOM
+    kH/2UArhGsxxv0/OlVliOykvwUi4rmnQizc34ub14rpz7lpGvbr5KWqeFHLWcEzu6sJ7
+    WJsFqVDLxs6XrbvxT1SyNnx7ZagE7jfaDDOrLcWdsMSRPQS/0ROyWMLFAHBkF/bCuWOL
+    2S2vlh5DZKzc6RKdKcnZpHhfXjT2XDRH/taXqbsstyqOSOJ5dn4SNeuf0TtWF7X1t+DP
+    L6RJ9skaq//Ry6jwI7EkVFyRBg3jKTFa7V28rZTHhpUxMYDn56QkQ1Ngt7Af7G/YphZo
+    6YXg==
 ARC-Authentication-Results: i=1; strato.com;
     arc=none;
     dkim=none
 X-RZG-CLASS-ID: mo02
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1795888144;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1795888145;
     s=strato-dkim-0002; d=hartkopp.net;
     h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
     From:Subject:Sender;
-    bh=lyVlSbCehb8Nu0M6QgDPvKu9+EtdAwoUX4VlyvYt1IQ=;
-    b=bd1Kl3yUEJm0Y3N+NpqnMEmUOHWoFWvfxCos+X+l0i0n22WYPp5OnVxXLIkFhGKl34
-    /68b7bAMdFlMNWb5gAGEaxvmaJCQ08LCU7yohpEORCxsA3inR9+7MOpJgtkcbNzTJOLT
-    sPrUaCuHghhGqTDoWpy5LT9qJ6jE1mtQwAJALUk5Xj0zxHd6xzccKdbTeH6UEIySSNoD
-    v5Y27kk27iEl4Da85CzHc5ZW3bs/oGMkX2RJ2P2+gwtPeR9AcaTcyuGHgLXRIDcXw9KM
-    05JXh/YC/+GY2B/xjGR9/0U/qDSXOGdodzE29KcwqFxUx1gYlTmORnLcaJlrLLmzchOR
-    N6Rw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1795888144;
+    bh=+PwpU1D3+2K9UdbP3VPnZfsLt6Fh3+2AAXcgQGawkAk=;
+    b=MHoDBzeV6wnKWRwR2hjOy1n5mGOz6lm9rbCOzrfWoETiwdoDq49CoDA+3qgF3EJ9nA
+    /Sfn0++XoUjXfKR7XNQfevK+JkrZjBvcDxxRmvaggzi8V9dqjJt6PJ/EtD6Fa/8g4d+b
+    ed7kKDatZxQ/yq/YDtLdM7uMrCCtHFk5S7FOHDuMQXPInqSAs9LJEnNkDN8vUWXJYmDl
+    lIzVZ++67nL8pBWmTj4PRbjQGx7tc8aoyGcwkoC74d/rmx6BbQmJKiD5oaL5BDEzcKBq
+    OWmYqxXUslhbYmKteV9q79xf60F/LZ8Ge+0eLYUz85XpnWaG7cLWSth+Iy5ExA4vfrQN
+    wgkQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1795888145;
     s=strato-dkim-0003; d=hartkopp.net;
     h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
     From:Subject:Sender;
-    bh=lyVlSbCehb8Nu0M6QgDPvKu9+EtdAwoUX4VlyvYt1IQ=;
-    b=vZdIu7G2AWOOeFFSJ5nuO5/PN6NJztyXoiJjNp0NcO4+yrTvgmDygMd5q4lXwFx/x2
-    unSt8DTZ+ci8PFpw18Cw==
+    bh=+PwpU1D3+2K9UdbP3VPnZfsLt6Fh3+2AAXcgQGawkAk=;
+    b=3ZuY/qPYgVMe3w6p0njAYdsx9QRoP26GiRVrn6FC5N4xuAJRId0bL+DYjtyjyNIo19
+    em8FMI06g7m6IuswUqDw==
 X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
 Received: from [127.0.1.1]
     by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Kfdf2a2ASHn41VK
+    with ESMTPSA id Kfdf2a2ASHn51VN
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
 	(Client did not present a certificate);
-    Sat, 28 Nov 2026 18:49:04 +0100 (CET)
+    Sat, 28 Nov 2026 18:49:05 +0100 (CET)
 From: Oliver Hartkopp <socketcan@hartkopp.net>
-Date: Sat, 28 Nov 2026 18:49:07 +0100
-Subject: [PATCH can-next v2 15/22] can: isotp: drop inline keyword, let the
- compiler decide
+Date: Sat, 28 Nov 2026 18:49:10 +0100
+Subject: [PATCH can-next v2 18/22] can: isotp: rename variable for the
+ required content length
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -99,46 +99,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-getsockopt-memcg-isotp-v2-15-034ba95e17a4@hartkopp.net>
+Message-Id: <20261128-getsockopt-memcg-isotp-v2-18-034ba95e17a4@hartkopp.net>
 References: <20261128-getsockopt-memcg-isotp-v2-0-034ba95e17a4@hartkopp.net>
 In-Reply-To: <20261128-getsockopt-memcg-isotp-v2-0-034ba95e17a4@hartkopp.net>
 To: linux-can@vger.kernel.org
 Cc: Marc Kleine-Budde <mkl@pengutronix.de>, 
  Oliver Hartkopp <socketcan@hartkopp.net>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795888142; l=851;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795888142; l=1499;
  i=socketcan@hartkopp.net; s=20260128; h=from:subject:message-id;
- bh=a29b1T9bWt7Vuu6XyilxsNVhbKMywHsvAGDU90QUi1c=;
- b=I3kxSfFSxesr75gEsPLA4t1qAA5duDF2tbPeuwbVZuo0zLlGbB9/ie3/KgGdHSgmVchPkBwxO
- aHDEXkQArk9CJQLJDm1OL03oR1pkn5KhTRyZBIKCeEZqJ6LJj5gGOo9
+ bh=Lim+QCZytgeMnjMl0ZjZi0QF9UdVajAeWKw0sY7Vo4w=;
+ b=oMKISbzjKfYAOj+i66R4o1xY6gR5URKm9xlrUs5GtgB6HcwIyz75Sq9tW7mS/WyqcYqQQKwMj
+ 9aRXRsNSKTdDErUVdCcMq/jrzJ28YZTcsAhCjJQZHGw8Eg5ltNyv+NE
 X-Developer-Key: i=socketcan@hartkopp.net; a=ed25519;
  pk=/gU/7/wBqak3kTsTeFbCCqUi9dnh+1i6ITEkfPj/BvU=
 
-Modern kernel style avoids forcing inlining via the inline keyword on
-static functions - the compiler heuristics decide better on their own.
+Rename the meaningless 'num' variable to 'reqlen' to simplify the review
+for the CAN XL integration.
 
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
 ---
- net/can/isotp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/can/isotp.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/net/can/isotp.c b/net/can/isotp.c
-index 3c10a14495f1..0780a0ec9867 100644
+index d41fc2c54ce0..d5341441d00b 100644
 --- a/net/can/isotp.c
 +++ b/net/can/isotp.c
-@@ -247,11 +247,11 @@ static bool isotp_tx_gen_done(struct isotp_sock *so, u32 gen)
- 
- 	return state == ISOTP_IDLE || state == ISOTP_SHUTDOWN ||
- 	       READ_ONCE(so->tx_gen) != gen;
- }
- 
--static inline struct isotp_sock *isotp_sk(const struct sock *sk)
-+static struct isotp_sock *isotp_sk(const struct sock *sk)
+@@ -864,17 +864,17 @@ static void isotp_rcv(struct sk_buff *skb, void *data)
+ static void isotp_fill_dataframe(struct canfd_frame *cf, struct isotp_sock *so,
+ 				 int ae, int off)
  {
- 	return (struct isotp_sock *)sk;
- }
+ 	int pcilen = N_PCI_SZ + ae + off;
+ 	int space = so->tx.ll_dl - pcilen;
+-	int num = min_t(int, so->tx.len - so->tx.idx, space);
++	int reqlen = min_t(int, so->tx.len - so->tx.idx, space);
+ 	int i;
  
- static u32 isotp_bc_flags(struct isotp_sock *so)
+ 	cf->can_id = so->txid;
+-	cf->len = num + pcilen;
++	cf->len = reqlen + pcilen;
+ 
+-	if (num < space) {
++	if (reqlen < space) {
+ 		if (so->opt.flags & CAN_ISOTP_TX_PADDING) {
+ 			/* user requested padding */
+ 			cf->len = padlen(cf->len);
+ 			memset(cf->data, so->opt.txpad_content, cf->len);
+ 		} else if (cf->len > CAN_MAX_DLEN) {
+@@ -883,11 +883,11 @@ static void isotp_fill_dataframe(struct canfd_frame *cf, struct isotp_sock *so,
+ 			memset(cf->data, CAN_ISOTP_DEFAULT_PAD_CONTENT,
+ 			       cf->len);
+ 		}
+ 	}
+ 
+-	for (i = 0; i < num; i++)
++	for (i = 0; i < reqlen; i++)
+ 		cf->data[pcilen + i] = so->tx.buf[so->tx.idx++];
+ 
+ 	if (ae)
+ 		cf->data[0] = so->opt.ext_address;
+ }
 
 -- 
 2.53.0
