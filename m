@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.82
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.164
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795888149;
-	b=cvffJyOkpFpUmSK2SjMkyh3LCDGxlx1gUBF35nkMb/jR59fHY/Qt/ikEUCAMHTbVkl4t
-	 v529NA3EbiNw2jHrYCE/sQy0GmjvH1oQBdrxD0vDGlmPcIMnbTwLGTx73Yw7ZwqVFjxe1
-	 X+uv2z8au9pN2zQeEXGAijFEkEq3d34ezrdqcRqOG5McG870PxkxP+yRaYSlOBg87m1Zv
-	 8HGw8pqjrSYbrLBK7z17oZdNyvjxvvuYAjc90zIDk0cBVMhEy0v4F/FNpYIlqP9Np99FZ
-	 mfPjWjeJ60N4dt7jVTxAq1c+/63sVI5R2pdfvstdPoYXlp/KkBkrUexHSN6ZQ7BBMiA==
+	t=1795888150;
+	b=rVp2BkqN+huKy8VSUx8zIgNyH4Sjcs2CCpV+u2LwgyUgdr+7cNytoNGv00TtRosbNCiJ
+	 vY6M42L1WOmDGNRrhszKEz12ODi4JaZroGAZqZ1B0MfXM7ELQ0cfS9rX5yTFNT6pDjoQN
+	 5adfYBHaYHW/zURwMgNMeUBJz8FZ9ei9fneOxbAv+fo9mMiriymnfJNUEAbrAKPlV52D3
+	 D/Tr+MJnpd0ZPnqKWsfmOn8tiNz9HYNZOXSrzCPn0DyL39fVK5ubEELszzEt1LUGjFLto
+	 aB8gzjAg/SSrG6ExUgEHqMUOvIFoNs1J88UKrpKiYLw5T+wSpHbYxg3Vg9P/jCo2eOA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795888149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795888150;
 	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=iqdWk6NPXK5NngrFa9smxFW42JaOuZKp6NXxL2nUksc=;
-	b=rcu5E1LK9dTgiuqNWGDYvKebeFNJTubZ+XEBfaLpdkMqXjKVYxjwF5P3bnQZ2pD3BJG1
-	 IdUA7bxd7UueBhri3n/vZBfLRtQF01UaqpE8C+U87Ho9k0FsDDj0eFlXQ0yerUVvqH6aK
-	 xX3qdJ3IAQgEWhqpEPwNzgI3JTCxL99kbmHzhnERhaje9So9vUw5TwB/wJ+AMMwyBqBgO
-	 lYffGGzR/DciClAC32siracGmt9apHz7oACpnNz1GTpV5kec1fBqtdnrf8WBPPkLsOt5N
-	 rZPa8mWBcZgnIZ8ron4SR/SvnpEuvO5Jjv69c/plFS9MqRFQkV3JicEzwzYcyWZpzzg==
+	bh=qbIT+/PtnlcqyUgHc1ohzRfyiRRDJs7QtTzw388UAIA=;
+	b=MgUPPHvhFTuZSLxFEZmixvt0p1dnT0uB9a0nMOu4dPmhEnqNLJgbQ80CZNfZJIOUwbqU
+	 aGj5ckDJfs+O/mRTy3G4ZbGWH/DThzMiasX4tfD0eudnrnBTaI6S22UYdn5xj+eJpvjKB
+	 z/MOwKm2OigXpWnaW2WL89aNIp7bv4IGa2OHwQxprQ84ou7sIjSn5uccx3jlyVj9KjUgo
+	 LQ6xPGLABAIGVtmdhZAxaEX8FvgVZNg3CmeAs3Pi+2Fypzn1Z5XJDDjcK6AhC5eS8Uihb
+	 ojOFdeKqXZ4+wCX90fjMbQf1Rc5loM+I4ReHswyUfvEIZNrgAnN3S7SlEsKxdhlHQkw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hartkopp.net;
 	spf=fail smtp.mailfrom=hartkopp.net;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=OpM2AcXM;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=m+kn3dzk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.82
-Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [85.215.255.82])
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=C5M3nyDU;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=Ssr4CCyx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.164
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [81.169.146.164])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87928606A68D
-	for <linux-can@vger.kernel.org>; Sat, 28 Nov 2026 17:49:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87928606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB3B4606A32A
+	for <linux-can@vger.kernel.org>; Sat, 28 Nov 2026 17:49:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB3B4606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=OpM2AcXM;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=m+kn3dzk
-ARC-Seal: i=1; a=rsa-sha256; t=1795888145; cv=none;
+	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=C5M3nyDU;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=Ssr4CCyx
+ARC-Seal: i=1; a=rsa-sha256; t=1795888142; cv=none;
     d=strato.com; s=strato-dkim-0002;
-    b=JvSkz+Akxa7DJRs4xEmiO8n1UnHi+ut0/losLg7/wS9KQ8xGw4ZLOrihqqdiumHHlu
-    KdUL9gbLgaybHya5u/Us1oTqod09oXEeaDYiK5MkeERPmtk8gm4bSapn9h2llW1nN+av
-    IhEWI4Q+BC+eIAtgRuwMcwbFYFn6+5QmietaTAXjKxwelgYeDhEFaHVZi7IwE+sCnnDp
-    ljosSr9b9kzBgcPPZ5I/oQ2Q2d0iRn9QOGPvuwCehfHqNMaLQxOJccwHQTrnKrDwQ71J
-    51/Nbakpq2ljnWnJzkAoZqzQnsY5k4Fh0I48DgBYVQHzC4C7P41DajEvWhwody8Gkvbd
-    4dng==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1795888145;
+    b=mKU0uGTthofcxyzRuY6EtbMuwNjES3/t/oIMGKCupg9zdBljesKt6cQvPwmw+kNrd1
+    ARWfP9+WzXLLeygnmtDHf5MdRia1e7170AVCnfi6VTyeYhGYLHGd0uFjfl3snt1Lmag5
+    gbndLhGI08t2gdGEHpxAxMibpKo5TswZaQnpicNGorQGnQ78uw4Ha0fIg4G7tFgN5CSu
+    bljmKH5FNCQ2w4c3rd/rtp4H8RO2USJQmrj05LJV1QyLi5WmzrmI67NcDjiwnsB+9Zo2
+    QssGTLLO6NgTzJo7xKblCqfkrA1linK4+EGimeq9VLF+LAg2rmyYVw/ykBXlotUI0hl0
+    YLLg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1795888142;
     s=strato-dkim-0002; d=strato.com;
     h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
     From:Subject:Sender;
-    bh=iqdWk6NPXK5NngrFa9smxFW42JaOuZKp6NXxL2nUksc=;
-    b=ZzqFVSL0NGHBugwsf7kBKYSXz1yWsYT49JpKSPRflkXvk9XqZ7bvNwc1+WdO05xWJK
-    7Nt+ULBdawMTowTYELBre5SLYCRcAJxEM2g35PnCqnVbDpNdnboMrNtaIr2TcYPCqMUu
-    y5JdhsxR1Ls8oziqVIfL7dPtBNfxeeNy4o/kHG9K2wWXLFTkh90HLM35bCbsRaC7viyx
-    bw09BRMsTZVkblsJUu/GCWnRBJE4WMtt4yelQREvM/ns/+r64m84BULRfkwDBd9VNEsd
-    vU4NwzIJZsOk1f+qGbadn3q8Ns+LJ9T1+fC77hccN9DwbhWCLFSjMTKuO/eUEA/smAtG
-    Gg3g==
+    bh=qbIT+/PtnlcqyUgHc1ohzRfyiRRDJs7QtTzw388UAIA=;
+    b=rjPGPq4OurHXZT8JuWoN9IqntqUFodsgqUSqg6edMC36oNijsaf4CL9hkKaTzNOefN
+    e2Bj0C6mYceYgjVGzntSqlpSd/17MsQOfzmyUYi7r0YYoDqzrvEhfo6q7TK4urdsC/80
+    dKFPG99LzXXCybUVkvtK5W17s8DYyjTHl1zYrQ4N2jbnxxHGOgC8MlMI3GufoRGElukv
+    GN0i6i0t0SXMmgROLpfotB7XyZ3zPnprOyvz7QXixspCGjcnb7SDid+h8ieOVjKRwKtU
+    +ruiOXRyJZ3ZFDT6NuYdieAU7R4eJ+3NFYPbEtSpFLUoL5uo4Tl7uYptjd45TXNAM/DA
+    HHYw==
 ARC-Authentication-Results: i=1; strato.com;
     arc=none;
     dkim=none
-X-RZG-CLASS-ID: mo02
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1795888145;
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1795888142;
     s=strato-dkim-0002; d=hartkopp.net;
     h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
     From:Subject:Sender;
-    bh=iqdWk6NPXK5NngrFa9smxFW42JaOuZKp6NXxL2nUksc=;
-    b=OpM2AcXM5d6ailotpDnCWWmkki5yXw0juPEcLFzoBjYT9FqViDuIPuDmjiyROipIql
-    Kx13zI6+G2TFbRY4lBzaaQDezORRFWCgf/hkZtj2ppT31gUchnqeAGnbuS5C7BXm1oiN
-    zNRPwjCdAhrVR30ZmRHVdeQ3eMOak3b8YIpy8ljyzoOBFI0mMadidoN5n5AJXmF3ccGj
-    X5D1uJCIItfUNwrCxCCA5s71JGZPmIORLQX+qZUeD75aMeqvoEjgS6CGpjgosyLoBjze
-    B8U8Rfb1JzbJyfu9MQT24gkHzjuLeSdBGQdIqY/6L/JoYJNe3y1+DHArawsKOnCmiCym
-    bq6Q==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1795888145;
+    bh=qbIT+/PtnlcqyUgHc1ohzRfyiRRDJs7QtTzw388UAIA=;
+    b=C5M3nyDU48WRq0rYOowYGlQs++M8bgZooKDVLIgH40pNSKCi2IMw9pj4lEwdHr4fn9
+    V0hhNtkvcpiJYbKX0t3CwMX5YYNQaJ9kEJM5W1CaXQmAXEc5K+zsqNiSGzvj26947OVP
+    ctqr88mvmrTZEd/Lia8zqwszw7lHDool0LktTlVGsORUnFNh2xy0/k7nk9sd0gx6Jwd8
+    AsIoRIhN/avLHMCixJzbOgkFLN2Lx6xGF/FzseuIwzXnDKNvWOt6+U6p+pyvNsvj0hqR
+    wvxQ8ZioI8tSyO0t6/iclY/PgsEO68A94RpT4cq8u1UMjtDG4QH/LG4ZogEIOag489sv
+    6N1w==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1795888142;
     s=strato-dkim-0003; d=hartkopp.net;
     h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
     From:Subject:Sender;
-    bh=iqdWk6NPXK5NngrFa9smxFW42JaOuZKp6NXxL2nUksc=;
-    b=m+kn3dzk/AA22fJG5VKdkCQUXD3wWUTjFlz+BSqXO7QJNxZ21zJUK0rhYYg2iPma7G
-    PVaY8Gn/lSGZWNOCqCDA==
+    bh=qbIT+/PtnlcqyUgHc1ohzRfyiRRDJs7QtTzw388UAIA=;
+    b=Ssr4CCyxSuRIRaDxNMYCFAzQuOjQ7cW0CQQHBBNKWJTdDpkE/rpYKwaLtLMMYoxjwA
+    pxeH99tvojlP8PKvurBA==
 X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
 Received: from [127.0.1.1]
     by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Kfdf2a2ASHn51VO
+    with ESMTPSA id Kfdf2a2ASHn21V6
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
 	(Client did not present a certificate);
-    Sat, 28 Nov 2026 18:49:05 +0100 (CET)
+    Sat, 28 Nov 2026 18:49:02 +0100 (CET)
 From: Oliver Hartkopp <socketcan@hartkopp.net>
-Date: Sat, 28 Nov 2026 18:49:11 +0100
-Subject: [PATCH can-next v2 19/22] can: isotp: rename checkpad functions
- returning bool values
+Date: Sat, 28 Nov 2026 18:48:53 +0100
+Subject: [PATCH can-next v2 01/22] can: raw: read socket options under
+ conf_lock in raw_getsockopt()
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -99,135 +99,198 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-getsockopt-memcg-isotp-v2-19-034ba95e17a4@hartkopp.net>
+Message-Id: <20261128-getsockopt-memcg-isotp-v2-1-034ba95e17a4@hartkopp.net>
 References: <20261128-getsockopt-memcg-isotp-v2-0-034ba95e17a4@hartkopp.net>
 In-Reply-To: <20261128-getsockopt-memcg-isotp-v2-0-034ba95e17a4@hartkopp.net>
 To: linux-can@vger.kernel.org
 Cc: Marc Kleine-Budde <mkl@pengutronix.de>, 
  Oliver Hartkopp <socketcan@hartkopp.net>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795888142; l=4184;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795888141; l=5179;
  i=socketcan@hartkopp.net; s=20260128; h=from:subject:message-id;
- bh=yzXiX/q7duQzfgLKWeGTvEC5/N6cEYw/8OCxwUOPN3A=;
- b=p7MjETtMKeZSTwrma+vvDwpqVwRWEH8dQPq1yj1nqX+LLuZQTqNOppEGV8lqKLKUcpGGvHOkZ
- 0i0V8RxzIcFBQHVFVrKiFhQictMdsbd4xjgM7lM9f3xssazRGcthpys
+ bh=UHPXtlOnOrh414o47THYmq92p/a2vqXaCXk/5ALPRqs=;
+ b=xpRIHbExbnQ/plbbMOVSU19yiFa6Qsr9DOhOZ53HokVJjj1JBcryhWPNv/q0/m8lJCrxT3UTI
+ hY28ZDpIzpACbwe3NWA20KmnzxK306x1wDY5Zla4+zJGcCywCnXCqZC
 X-Developer-Key: i=socketcan@hartkopp.net; a=ed25519;
  pk=/gU/7/wBqak3kTsTeFbCCqUi9dnh+1i6ITEkfPj/BvU=
 
-The checkpad functions return true when failing. Rename the functions
-to reflect their functionality together with a conversion to bool
-return values.
+raw_getsockopt() only takes conf_lock for CAN_RAW_FILTER. All other
+CAN_RAW socket options are read without the mutex, while
+raw_setsockopt() updates them under conf_lock. CAN_RAW_XL_VCID_OPTS is
+even copied to user space directly from the socket, so a concurrent
+setsockopt() can lead to a mix of old and new values.
+
+Read the option values under conf_lock into a local variable and copy
+them to user space after mutex_unlock(), like raw_setsockopt() does it
+in the other direction. So no user space access happens while the
+mutex is held and a stalled copy can not block raw_notify() under RTNL.
+
+CAN_RAW_FILTER is handled in front of the switch statement, as it takes
+the mutex on its own for the duplication of the filters. Its code is
+not changed.
+
+The socket options have been read without a lock before commit
+"can: raw: use a private mutex instead of lock_sock()" as well, so this
+is no fix. As the only visible change, a failing copy to user space for
+CAN_RAW_XL_VCID_OPTS now returns the clamped option length together
+with -EFAULT, like the other socket options.
 
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
 ---
- net/can/isotp.c | 27 ++++++++++++++-------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+ net/can/raw.c | 64 ++++++++++++++++++++++++++++++-----------------------------
+ 1 file changed, 33 insertions(+), 31 deletions(-)
 
-diff --git a/net/can/isotp.c b/net/can/isotp.c
-index d5341441d00b..e3c93109b004 100644
---- a/net/can/isotp.c
-+++ b/net/can/isotp.c
-@@ -393,12 +393,12 @@ static u8 padlen(u8 datalen)
- 		return 64;
+diff --git a/net/can/raw.c b/net/can/raw.c
+index b69eaadc5e93..cf1770432dad 100644
+--- a/net/can/raw.c
++++ b/net/can/raw.c
+@@ -101,11 +101,11 @@ struct raw_sock {
+ 	can_err_mask_t err_mask;
+ 	int count;                 /* number of active filters */
+ 	struct can_filter dfilter; /* default/single filter */
+ 	struct can_filter *filter; /* pointer to filter(s) */
+ 	struct uniqframe __percpu *uniq;
+-	struct mutex conf_lock; /* protects bind, filters and setsockopt */
++	struct mutex conf_lock; /* protects bind, filters and sockopts */
+ };
  
- 	return plen[datalen];
- }
- 
--/* check for length optimization and return 1/true when the check fails */
--static int check_optimized(struct canfd_frame *cf, int start_index)
-+/* check for length optimization and return true when the check fails */
-+static bool chk_optimized_fail(struct canfd_frame *cf, int start_index)
+ static LIST_HEAD(raw_notifier_list);
+ static DEFINE_SPINLOCK(raw_notifier_lock);
+ static struct raw_sock *raw_busy_notifier;
+@@ -817,24 +817,26 @@ static int raw_setsockopt(struct socket *sock, int level, int optname,
+ static int raw_getsockopt(struct socket *sock, int level, int optname,
+ 			  sockopt_t *opt)
  {
- 	/* for CAN_DL <= 8 the start_index is equal to the CAN_DL as the
- 	 * padding would start at this point. E.g. if the padding would
- 	 * start at cf.data[7] cf->len has to be 7 to be optimal.
- 	 * Note: The data[] index starts with zero.
-@@ -413,37 +413,38 @@ static int check_optimized(struct canfd_frame *cf, int start_index)
- 	 * point the padlen(cf->len) is always equal to cf->len.
- 	 */
- 	return (cf->len != padlen(start_index));
- }
+ 	struct sock *sk = sock->sk;
+ 	struct raw_sock *ro = raw_sk(sk);
+-	int flag;
++	union {
++		can_err_mask_t err_mask;
++		int flag;
++		struct can_raw_vcid_options vcid_opts;
++	} val;
+ 	int len;
+-	void *val;
++	int err = 0;
  
--/* check padding and return 1/true when the check fails */
--static int check_pad(struct isotp_sock *so, struct canfd_frame *cf,
--		     int start_index, u8 content)
-+/* check padding and return true when the check fails */
-+static bool chk_pad_fail(struct isotp_sock *so, struct canfd_frame *cf,
-+			 int start_index, u8 content)
- {
- 	int i;
+ 	if (level != SOL_CAN_RAW)
+ 		return -EINVAL;
+ 	len = opt->optlen;
+ 	if (len < 0)
+ 		return -EINVAL;
  
- 	/* no RX_PADDING value => check length of optimized frame length */
- 	if (!(so->opt.flags & CAN_ISOTP_RX_PADDING)) {
- 		if (so->opt.flags & CAN_ISOTP_CHK_PAD_LEN)
--			return check_optimized(cf, start_index);
-+			return chk_optimized_fail(cf, start_index);
+-	switch (optname) {
+-	case CAN_RAW_FILTER: {
++	if (optname == CAN_RAW_FILTER) {
+ 		struct can_filter *filter = NULL;
+-		int err = 0;
  
- 		/* no rx padding content => ignore CAN_ISOTP_CHK_PAD_DATA */
--		return 0;
-+		return false;
+ 		mutex_lock(&ro->conf_lock);
+ 		if (ro->count > 0) {
+ 			int fsize = ro->count * sizeof(struct can_filter);
+ 
+@@ -864,76 +866,76 @@ static int raw_getsockopt(struct socket *sock, int level, int optname,
+ 
+ 		if (!err)
+ 			opt->optlen = len;
+ 		return err;
  	}
- 
- 	/* check datalength of correctly padded CAN frame */
- 	if ((so->opt.flags & CAN_ISOTP_CHK_PAD_LEN) &&
- 	    cf->len != padlen(cf->len))
--		return 1;
-+		return true;
- 
- 	/* check padding content */
- 	if (so->opt.flags & CAN_ISOTP_CHK_PAD_DATA) {
- 		for (i = start_index; i < cf->len; i++)
- 			if (cf->data[i] != content)
--				return 1;
-+				return true;
- 	}
--	return 0;
 +
-+	return false;
++	/* Read the option value under ro->conf_lock and copy it to user
++	 * space after mutex_unlock(), see raw_setsockopt().
++	 */
++	mutex_lock(&ro->conf_lock);
++
++	switch (optname) {
+ 	case CAN_RAW_ERR_FILTER:
+ 		if (len > sizeof(can_err_mask_t))
+ 			len = sizeof(can_err_mask_t);
+-		val = &ro->err_mask;
++		val.err_mask = ro->err_mask;
+ 		break;
+ 
+ 	case CAN_RAW_LOOPBACK:
+ 		if (len > sizeof(int))
+ 			len = sizeof(int);
+-		flag = ro->loopback;
+-		val = &flag;
++		val.flag = ro->loopback;
+ 		break;
+ 
+ 	case CAN_RAW_RECV_OWN_MSGS:
+ 		if (len > sizeof(int))
+ 			len = sizeof(int);
+-		flag = ro->recv_own_msgs;
+-		val = &flag;
++		val.flag = ro->recv_own_msgs;
+ 		break;
+ 
+ 	case CAN_RAW_FD_FRAMES:
+ 		if (len > sizeof(int))
+ 			len = sizeof(int);
+-		flag = ro->fd_frames;
+-		val = &flag;
++		val.flag = ro->fd_frames;
+ 		break;
+ 
+ 	case CAN_RAW_XL_FRAMES:
+ 		if (len > sizeof(int))
+ 			len = sizeof(int);
+-		flag = ro->xl_frames;
+-		val = &flag;
++		val.flag = ro->xl_frames;
+ 		break;
+ 
+-	case CAN_RAW_XL_VCID_OPTS: {
+-		int err = 0;
+-
++	case CAN_RAW_XL_VCID_OPTS:
+ 		/* user space buffer to small for VCID opts? */
+ 		if (len < sizeof(ro->raw_vcid_opts)) {
+ 			/* return -ERANGE and needed space in optlen */
+ 			err = -ERANGE;
+ 			opt->optlen = sizeof(ro->raw_vcid_opts);
+ 		} else {
+-			if (len > sizeof(ro->raw_vcid_opts))
+-				len = sizeof(ro->raw_vcid_opts);
+-			if (copy_to_iter(&ro->raw_vcid_opts, len,
+-					 &opt->iter_out) != len)
+-				err = -EFAULT;
++			len = sizeof(ro->raw_vcid_opts);
++			val.vcid_opts = ro->raw_vcid_opts;
+ 		}
+-		if (!err)
+-			opt->optlen = len;
+-		return err;
+-	}
++		break;
++
+ 	case CAN_RAW_JOIN_FILTERS:
+ 		if (len > sizeof(int))
+ 			len = sizeof(int);
+-		flag = ro->join_filters;
+-		val = &flag;
++		val.flag = ro->join_filters;
+ 		break;
+ 
+ 	default:
+-		return -ENOPROTOOPT;
++		err = -ENOPROTOOPT;
+ 	}
+ 
++	mutex_unlock(&ro->conf_lock);
++
++	if (err)
++		return err;
++
+ 	opt->optlen = len;
+-	if (copy_to_iter(val, len, &opt->iter_out) != len)
++	if (copy_to_iter(&val, len, &opt->iter_out) != len)
+ 		return -EFAULT;
+ 	return 0;
  }
  
- static void isotp_send_cframe(struct isotp_sock *so);
- 
- static int isotp_rcv_fc(struct isotp_sock *so, struct canfd_frame *cf, int ae)
-@@ -464,11 +465,11 @@ static int isotp_rcv_fc(struct isotp_sock *so, struct canfd_frame *cf, int ae)
- 	    READ_ONCE(so->tx.state) != ISOTP_WAIT_FIRST_FC)
- 		return 1;
- 
- 	if ((cf->len < ae + FC_CONTENT_SZ) ||
- 	    ((so->opt.flags & ISOTP_CHECK_PADDING) &&
--	     check_pad(so, cf, ae + FC_CONTENT_SZ, so->opt.rxpad_content))) {
-+	     chk_pad_fail(so, cf, ae + FC_CONTENT_SZ, so->opt.rxpad_content))) {
- 		/* malformed PDU - report 'not a data message' */
- 		sk->sk_err = EBADMSG;
- 		if (!sock_flag(sk, SOCK_DEAD))
- 			sk_error_report(sk);
- 
-@@ -554,11 +555,11 @@ static int isotp_rcv_sf(struct sock *sk, struct canfd_frame *cf, int pcilen,
- 
- 	if (!len || len > cf->len - pcilen)
- 		return 1;
- 
- 	if ((so->opt.flags & ISOTP_CHECK_PADDING) &&
--	    check_pad(so, cf, pcilen + len, so->opt.rxpad_content)) {
-+	    chk_pad_fail(so, cf, pcilen + len, so->opt.rxpad_content)) {
- 		/* malformed PDU - report 'not a data message' */
- 		sk->sk_err = EBADMSG;
- 		if (!sock_flag(sk, SOCK_DEAD))
- 			sk_error_report(sk);
- 		return 1;
-@@ -724,11 +725,11 @@ static int isotp_rcv_cf(struct sock *sk, struct canfd_frame *cf, int ae,
- 	if (so->rx.idx >= so->rx.len) {
- 		/* we are done */
- 		WRITE_ONCE(so->rx.state, ISOTP_IDLE);
- 
- 		if ((so->opt.flags & ISOTP_CHECK_PADDING) &&
--		    check_pad(so, cf, i + 1, so->opt.rxpad_content)) {
-+		    chk_pad_fail(so, cf, i + 1, so->opt.rxpad_content)) {
- 			/* malformed PDU - report 'not a data message' */
- 			sk->sk_err = EBADMSG;
- 			if (!sock_flag(sk, SOCK_DEAD))
- 				sk_error_report(sk);
- 			return 1;
+ static void raw_put_canxl_vcid(struct raw_sock *ro, struct sk_buff *skb)
 
 -- 
 2.53.0
