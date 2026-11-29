@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.23
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795960558;
-	b=RDghjNnbUWJZTWQYtnt8pP6ZF36Yg37HL9whgOxYUQKF6Jy6YqlWQcDru3L6KP6AOANq
-	 ftP/WzkKWYQIpIVfTrjUcW4FbCA6ZVC+QRfhPm1+tXBx6hw6dDs6YwaPQb09zOqJ0v4P9
-	 rIWxbLv022c1w0yRkgM95mmlxrHRD2BRIcyqiraiY2b3HawNOPmb8BMOzamcJ/l46gc7B
-	 4bCTRY/ZNtv3U5x5ykOJpRDhHjo/gpG9JfQxtXy2bzfg53Fs3Uw3yG0ruzHnSiQwHStmo
-	 4+NAu7naj73xioQZ6zQfNXNK3LlcLTBjEz7nK2UGh72aG235tvR5bVSbJcAA6A6Sqww==
+	t=1795960562;
+	b=Uc/ryrj1iIAEjj8RUYpNhOBPVtlPUJwLHOngG9getM3lpdSE6f5n28Upqs6OTG1O9au8
+	 K/4aaef+FASYOks8sRA0OG0VMjbjlkC1uTohA5mHbuusjFPabdmrOeFbl0Hx6evsBf76a
+	 dHvfEkfvUaLmnb59E4V+sxFBidoATLUppzK4OegM8/VFj9tr4lyF9Y/cxdQtp6z5ZDgVG
+	 YY8F5xDIHJTC15nLXcvRKKFnKqE8VttrSCrVQG7+ODu5ae30ZrVJ0IxhwkhYsWTP9I+HA
+	 6kaw+DFZatisOMk2GGn0HhVXB/DJa+Up3SQV/Eqe23dYTqH+tO2XwiIB1pAZLVzqtGQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795960558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795960562;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Message-ID:
 	 In-Reply-To:References:Subject:To:Cc:Content-Type:
 	 Content-Transfer-Encoding:X-ClientProxiedBy:
@@ -24,59 +24,59 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:
 	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZWZahfVEZmNi6aXxoM7Oi7wpHo3WGtq2aoewd5cMmqc=;
-	b=Lkfwqdi+UcuDnXg37Fv4caHcXYvUBQJ879MooywHIVeY1y7oYpAfPHMSqvt88ACizclS
-	 DLaV316+ls6WaVS0gLANw1XBYQasVh+cqWzllwF4+zKOuyBsYoOUdJJ7mhc+KsnXJs9SI
-	 EVFHGxe3kpwT2YmED1qlD+q5Erj6bjplHUe2UfGQkAkMbUHVt5t8KitSz017xjqmQRPK7
-	 DaOOIt8bTJhuUVndyqhb55xZjO7NdGW69Qfuet4orPIJVMxxUPqRccweuPz+bZP4Lc3Ak
-	 AkQGcFP0BMLpPB8fxLReCVlz9FbOLxx56A8j32QqMc7Hdemp/rrxzuPlJixOohfCDqA==
+	bh=4PXY9A5clKsqdcphHpFAEyDoVTiqioFAlK5VqrbUR+M=;
+	b=Po93uL8h5rrLiL0UbJ7F8iI+OsTWqtKN4+3gKhQqKcCvkr4MtphsHhXwK5gYHSat1jaQ
+	 KOf7LI6h/taQlQHVwO5GPZYvvbHMoTyvmt+WcmINCYnDTAFyNmYy367f4BgbusBskoSY2
+	 tPpJWJEkC91CmhY5KeI3JOW4BBoHELSFdYmYpDsf7q6zBDm68fWREZzCRxnOTPSp+09oe
+	 xJwq68y48a47soOmdpr3wsB+r63sK4A+DqFwuyrL9zV5NuGAuLh3OunW31YmuNY2Eceei
+	 9nOVsAC0clYU07Kx775SwrimJF/PnUcKgEfybJ0sPQjRyNKZkzuUfjZr5emUWvLOrjw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=outlook.com;
 	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b="gL/FriJJ";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.23
-Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazolkn19010023.outbound.protection.outlook.com [52.103.2.23])
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=vGE6WTMd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.18
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azolkn19010018.outbound.protection.outlook.com [52.103.23.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C90CD606A329;
-	Sun, 29 Nov 2026 13:55:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C90CD606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914CA606A334;
+	Sun, 29 Nov 2026 13:56:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 914CA606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=gL/FriJJ
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=vGE6WTMd
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iaPYBwaUQAVA9pxEoxy3K4SZrNI7uxGaXwfsLKAjKZpl2nT5EbnXoEBW5UsutOby7gtBV/vUI2tCyTcnsGlE2qcAKOoRQh54S3fX1eNNg9hAkXPOEwPJTmTy8p1njvttOXtc5w/jdJBXEs7GbpzXJ4f6sY3+QSA83P1SY/F+8UpdRiqI59O+hdfbaXU5j5Eopm1cWXfktIC3QWJg0Pz2VOftefKyhHaG1bE/moSI90JQ6QtQNk0i2BRil8jf3PSDfwiYgkAAeqEXJ62QEmeMdUOjcdNNJZDOvlKFRB1UtsVlLf1zf2Y8QBcHwiD8JJyTWpnFIR6agqNwNay2M4Nt5w==
+ b=WC1PaZdQxB8/K6cPGyd197TGOX5u9lE3TJtPSN+Pd21RlybFlXg8VK0VQjQjuiNCkPnHFNOOGkF55LNSvHZbFWE+F+g3DlKlxTmMCNFCdUZ/1NZoqVOATOkQdWIwCEunh0KY7eXGEF4nm5BQaVs4BflI0uubvnd1mrmmc1Gs6gkDgAxwnX2YnlnkvcEgTksdBwnmqtW4U5Uea2X2LeYrOAzQe5jAVcFXSIWi4oVvwvL/PT0AAFfJ2BZ60kbP+7JvndBY1Tgr00UvgfGiCULS3L6P2w8M0xbzNM4s4OQpA1D4D21OIFwD4XiNbDZEMWlcxm2SNOGV9xV2CVLny+wmrg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZWZahfVEZmNi6aXxoM7Oi7wpHo3WGtq2aoewd5cMmqc=;
- b=IJZAPJdkgPR28c1HygyEbnb0h9h3mGimVQR5bShC0jP0fOVrP1/TfQ54OzV4MqNiLhbJcQZ3SBkHpFX25BD+cuOiC9F7OI3nIFg0yzUWvpYH94BKEHvO49PnQbcvLTDAFDNVbXXhKKdgQoF28O6HqWry4zfoPOdlFueEmoWamgjiqklpFQbl8UR1SyT5P+YiGiEuhPXQM1q5Zk3AOr2m85JYOwpRckyRP+Q+zYiwsyPstMwxSMIj/wYrrbkeo+f7ABvZU3k1NJnPqvqOA0ltzYwoLteea06wVpSMjqdCDsNoW3OlEkTRBz6c5DXkuGkQiFj3gfcNlAtbZ3JrjExlfA==
+ bh=4PXY9A5clKsqdcphHpFAEyDoVTiqioFAlK5VqrbUR+M=;
+ b=Lc2CRI286X8DwhXZkSNJV7NSZhF1pU2YR26njljY8/qmPn/Dv3tHzN19PnL5/VpOYUU4qS0YMQMBd5XMyNoqBiHlnWmT0i1JoY0OkFOJ+S4I9OuyE9qsTrhHjYRlP+s65LzMZW1tX6y0GcWMULnfn6oFiBSPaJ0di+T728FUrCNJgR5+ivaA6IIc0FeROOwxK5tJZgOi2GiN17Of0EF2VLQv/7r3pOeloYt7fQ5EjAPOzg2X31Smbnani4WLBSgr+8Ib/xe1xNdjLwj88I6uFRWA6qnSNmQuhtVaTQrF6RIrdF8/gxekJJSR8NRcq4xMS1oYVnXG4UrldQZliM3tvQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZWZahfVEZmNi6aXxoM7Oi7wpHo3WGtq2aoewd5cMmqc=;
- b=gL/FriJJ7jsBNXfrUVV5ZutiVA+SCQd3BWPasakOIoNA36Ef7Kq63l/q5HSES6oaiCz1cxNS0oU1nLCSpoUcIQVSLoT/gzSMm27Yy+el7St45FX+8KGr8KDzUUGr+FEShiK6ed5SPfIeFZhyM65QQpuCoN4uVK0ByTnA1godayGuy2c2eqahN+H8P8b/E71T2q3lTnXXo7fG5dGRLrZ5CL7HjaoNb1SGxtpW43IDS/lg1BHRdx9WaqcvkAdNhQUCXdg3kVD74lAmNXNyyzgtrD+wB99wprmZq2t3nzQfYYkpMRCyYh8yCVAoVuhKiJ5emuXKyY5zL/K7vnZH7CXSPw==
+ bh=4PXY9A5clKsqdcphHpFAEyDoVTiqioFAlK5VqrbUR+M=;
+ b=vGE6WTMdlkbJ5M00aYmVozLqy7nFJ8G+WH7gIbpy0qTkyZ16DV6jcDSZzbC2bEwv/l6W4tNabKThIyKkGSbkRHicGsY5jS5ixTOkF97b7kEoppYt0GmaDsVtddhglTWeFCN/tXLO0H2EPkWvs34Hrxo5YBzEvcMUIH4TDxYAvJwXoLdYljE8btoVRGrauJwkZGx1LDZN9RWe8xqzdTxOkC9plXny+rllSjP5WJVeX3BR23HZYH3Kzn/ud+xbcV8QUbO1kE7VzpwqqylJ/4ZTkenGikukU54dBWojCmZ7TGkPXHzxCMPiD7IsQwkxDJj1kEV9MVhADxF3CZwHotXXbA==
 Received: from CH5PR19MB997156.namprd19.prod.outlook.com
  (2603:10b6:610:2f1::23) by DM4PR19MB7954.namprd19.prod.outlook.com
  (2603:10b6:8:18b::10) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Sun, 29 Nov
- 2026 13:55:56 +0000
+ 2026 13:56:00 +0000
 Received: from CH5PR19MB997156.namprd19.prod.outlook.com
  ([fe80::4f59:5a3e:6e0d:ee17]) by CH5PR19MB997156.namprd19.prod.outlook.com
  ([fe80::4f59:5a3e:6e0d:ee17%6]) with mapi id 15.21.0662.007; Sun, 29 Nov 2026
- 13:55:56 +0000
+ 13:56:00 +0000
 From: Liu Changjie <liucj1228@outlook.com>
 Date: Sun, 29 Nov 2026 21:20:28 +0800
 Message-ID:
- <CH5PR19MB9971564087135CA94233D2ECDBAC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+ <CH5PR19MB997156A567322673077A739563AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
 In-Reply-To: <20261129-k1-can0-v1-0-liucj1228@outlook.com>
 References: <20261129-k1-can0-v1-0-liucj1228@outlook.com>
-Subject: [PATCH can-next v1 2/3] can: flexcan: support 32-bit writes when
- initializing ECC RAM
+Subject: [PATCH can-next v1 3/3] can: flexcan: add support for SpacemiT K1
+ CAN0
 To: Marc Kleine-Budde <mkl@pengutronix.de>
 Cc: Vincent Mailhol <mailhol@kernel.org>,
     Rob Herring <robh@kernel.org>,
@@ -93,7 +93,7 @@ Content-Transfer-Encoding: 7bit
 X-ClientProxiedBy: SE2P216CA0073.KORP216.PROD.OUTLOOK.COM
  (2603:1096:101:118::16) To CH5PR19MB997156.namprd19.prod.outlook.com
  (2603:10b6:610:2f1::23)
-X-Microsoft-Original-Message-ID: <20261129-k1-can0-v1-2-liucj1228@outlook.com>
+X-Microsoft-Original-Message-ID: <20261129-k1-can0-v1-3-liucj1228@outlook.com>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -106,59 +106,60 @@ MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: CH5PR19MB997156:EE_|DM4PR19MB7954:EE_
-X-MS-Office365-Filtering-Correlation-Id: 46d0dd0e-f1dc-4a38-aea2-08df4e207d84
+X-MS-Office365-Filtering-Correlation-Id: 9f0e0ad3-89eb-408c-6b66-08df4e207ffe
 X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|5072599009|23021999003|6090799003|37011999003|15080799012|41001999006|19110799012|8060799015|24021099003|51005399006|25010399006|26104999009|440099028|3412199025|10035399007|40105399003;
+	BCL:0;ARA:14566002|5072599009|23021999003|6090799003|37011999003|15080799012|41001999006|19110799012|8060799015|24021099003|51005399006|25010399006|26104999009|440099028|3412199025|12091999003|40105399003;
 X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?GsTWG4q7SqJgRDqfcvU+2AJ6LYc7ZrYG/yPXLIGBL2+0rpxhlskyoO0zCXIf?=
- =?us-ascii?Q?wjeMAndFZi2jMKd3UFK3esEoEcuDJ3l+FOLphhuULKE4uOohG2rMrjWcxIyg?=
- =?us-ascii?Q?RHKWX9HFWm0GAhlvlWSZ59NuILAwo3WM+ZrdB07JQ3TtH9b6Yl2usb6hkWnl?=
- =?us-ascii?Q?B3Gvf3/joYaQ9RO/A3UCPHS2tEy/Ry2abSX5FGVy1A6RBTLnkFcDQD2KItsK?=
- =?us-ascii?Q?uj8fs/wIsv0bSo9Fsn51oU/hQdgqYc1tVNYWEpe9MO8WIIBkPQ97c3UMoK/2?=
- =?us-ascii?Q?kgyqNmdgICmoszWuSudIxGoBMd6tER7cOwzqznJHxkuS0bxhpOA6wA3GXZqC?=
- =?us-ascii?Q?TZg+DhFwsNPyNyULHoXfVs32JO7oPX/YgQhzoIvE2lkAahKGW7/XcF8Tf0Gi?=
- =?us-ascii?Q?mIOUp8LCWMFaXYfmZhFzq1HCwfHeWf5CEtUQQcXyIyfT5Em7VultZWk8ojWn?=
- =?us-ascii?Q?Ivuyt3oBIKgDs3RLTGMcp/y5aoR06nZlBeJ9CkCwwgFusGMrO/S7viQBJf+6?=
- =?us-ascii?Q?6S/W0ubj8EZk+8bwfVhrkhvPXF/x5UJ4ofLOz0Kc2L+ck+JLzlOM5Rb8cm2N?=
- =?us-ascii?Q?dCiHG5e0hN31yFnllR85DhWyHCemySXVofczRlRv+w300yZgChM/5+91kz/O?=
- =?us-ascii?Q?QiXq+1So2qADWk+BioSiZt1uvjIQET5jpMJCpgJYCJuP7KczQ1FEYvBELQXg?=
- =?us-ascii?Q?95L67I6fQIihGCIpsARRvUX/uXybr69Tt0jT+BzTw/F8s7aMA/0a0eemI/2z?=
- =?us-ascii?Q?sMmR7ZM07iTGoOOg0LK35gvErV9xCRO/l669a7kW4rg5wKfv3AXHFGh8qUAW?=
- =?us-ascii?Q?rS7Cz4Zk+RjKg1uJb9lb6tA6GNx81dhACH6PWMMuoPHPh2RYc8ssd/WN2G3Y?=
- =?us-ascii?Q?1KMKy4nTsUnIgeTQwnMNwYO24tqmvzfbLI5fP8TcFTXhidRnQas7s6+WhRAu?=
- =?us-ascii?Q?d/WPVGicauYFB3wGoiSTBzTAkTtvLta+eB0FwRehoFHpSNqGr7vUpolqCPMZ?=
- =?us-ascii?Q?lgBCVHsXRZGugs64QcDVwnt3wQ=3D=3D?=
+	=?us-ascii?Q?oBG65FW2bWH+PcAHuaNid+z0plU03kxHUM3T2dn6DGfBRW06ssv4hWNEmQYD?=
+ =?us-ascii?Q?EpwB1SBQSPGHHM1qqIWIFPNPp1AUzP2O5F4FhlagDWmGatn5AgveQE4LbyXu?=
+ =?us-ascii?Q?hPRztnqoXbozRwZRRMb/TsK3oYxhyRLhKKMZjA1lzeV04cPXUscF5HFJxi98?=
+ =?us-ascii?Q?AuLIe+mYIwqX076Wnfy1brj77IT+LAUsnMKwFU2aw/kQGApcb1pkkq2kqina?=
+ =?us-ascii?Q?J8GGP7r5ZTs6m4E06eXymfdgY60fO1uAQxmv4p00TcZYCFCFtVjDuU+w2cEU?=
+ =?us-ascii?Q?f6rywxdOStUCV07WsFIRceCLyG4Pd8jhfpI91zLI/a3WDm+t0jagTrXfYmib?=
+ =?us-ascii?Q?e3Ghc81mPe+9Yey5tHt8f1IZPh8s0NZTuYo1Zq1+l45VFRr8xg/h0koTfzmI?=
+ =?us-ascii?Q?8Px8AgFZMhss8yNxshXu3/9BgjYsb+lgw/O+r6qNmGOk+O7F4oWyRyYIvfxs?=
+ =?us-ascii?Q?qmegQ/UB1RuXH4prEeHlAvNLvPY1j41ivdqRSU3R7s666B75NM49oNkFsbZV?=
+ =?us-ascii?Q?PKVPTvI6YsPM9kaaXb89k/yBGakIGJ1COFmaC5naOJUbaFbFrrWIUc2Ru+HC?=
+ =?us-ascii?Q?co/Hj/hcdzdWAgc9QDdzD9X9PCSihjzoWv2t20hQhZss8djbCjcpJFGSTQ/M?=
+ =?us-ascii?Q?PnkyNJqxk1U/CdFex1z+iX2mL5/cYMWEYPGDP7YrebFu27BcvzECaBfAX+vc?=
+ =?us-ascii?Q?rR4YIefoSyiEQ8R9TqMmMU/EOfhxkyO+jVew53dwcGZiLVqc9rsZUFfS4bwL?=
+ =?us-ascii?Q?JLGAKZ4+v5rEX67zUJLF1ok15RNuClDRvKplx9fRhiidFHopftvAf6nGt9Fj?=
+ =?us-ascii?Q?8m8fjbsL+4dHVZCD2mX3XzkNEqNciwvCOBiMEHGcD21E+PXnWtNfWIj0sRjr?=
+ =?us-ascii?Q?Yn0ZeTI3ZezAyiB3cIeSK5ThBAGHUrQF4WAg8oEk5C9PpsL41+n/FGivwktA?=
+ =?us-ascii?Q?5cDodixwJNBC+bDL5zZ1WSa5b2dpy75uwhApg/Cq3rbl+FPAHeOlb8gfBSF7?=
+ =?us-ascii?Q?E7lKephyIXynqgq/ABhB2iml1TiMlGaTFA1RHvsxGt5WPvrC3TE4Ha3pOtO5?=
+ =?us-ascii?Q?W/PORTZG?=
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?rvX61/eCckTLxUsj1t8yUsxTwap6Rs2qsnhJrsldInx+wwaYGRvx4ejgREhp?=
- =?us-ascii?Q?SWIKJ3iAY42542+Xq40a0J0nv/sXHjmMIg6anPrNdEDGGYf9P8Dm/LBVmL8x?=
- =?us-ascii?Q?Nn65QxU385eg3Q4+PDufeu2/hmMQ50pc3h0ByNczY4qqv9FdsJIZKmdFd6/j?=
- =?us-ascii?Q?K2gQIKK+r1UP+B/oM46FqNGavr9dOm67bWRaxzbOF7dzL3h8X6E8KO+V2qDi?=
- =?us-ascii?Q?5Q/ow1Om7Nh/mCOTe9kZ64RfrvZr6lE0KgWNvenyudx1JgpkNJPDGfJYRcos?=
- =?us-ascii?Q?xz+nteJYjOQn/dblqF9Ce+SifbOg4yC87lWQh9whv7vSaKqGOT7L9Kt2PNjz?=
- =?us-ascii?Q?DBgPrlyQuFdoEwwNSsW7BrMrmz6rVHTFVaPeTGI4n/1zpLIEsIfDxVnAOKJN?=
- =?us-ascii?Q?gCJKI8OTVF3Q6tZhPwhV3wlcOqhOjn3nh7p4APe0RNFsR4fySSaOW8Z3Imhf?=
- =?us-ascii?Q?mK8HXQccNu9IId/KgbPl+gogmFKXMBb6vDF/p+oQTgnvacHGMcV4ZQyzjqBL?=
- =?us-ascii?Q?LTvwAN7x3/GSu8QIW7rvB6RMQWru/1RJN6P/zIY0jMbRmtrY/yd38vUa0uKm?=
- =?us-ascii?Q?afuhO6n0Z2vX9/3CXpG6RBsXDmevqraspQk7bNLDHF5QmOlH8SBmiGAEjSal?=
- =?us-ascii?Q?u2UJBZocaKdqVSxrmdlmgtBeuhZndgRWZwOv7Fed21L7uVlwlenJpkMN/HU/?=
- =?us-ascii?Q?R4JVnDZ7VWy9wzly+ztTaT//GxgP+xi1TtOPi9lKMX79kTxssVsvnqA+VBCF?=
- =?us-ascii?Q?NJmoDrJuqnhEIuV6AAbuKMoCkSUAZ12IYrSSumYF9fFpiavl+6FM77qQDjcE?=
- =?us-ascii?Q?5zpF8Zt68Dc0veA4E4D2HpA84Za41A2eOol0NsWLiEcRDWUywO6TcvjSVrQz?=
- =?us-ascii?Q?PpBh6i7CLH491EZwaVA8KO3iYIS1sZYRSf03456336F1CjzHrtzZZTBycGo8?=
- =?us-ascii?Q?Jnm4QzZShstr/afay1hLJd8ge9zptkhNuiMwUVD0nXXV8pvBpTPagMK+X5SJ?=
- =?us-ascii?Q?SMKVnkaWdgzmeZ3N+0O4eyLGM/f5fQ0PsveXjEBdjsmlzVWO8gWO3MGDBnnw?=
- =?us-ascii?Q?7+g1DxUJgb/Cl8+id6zzw0+DYZ8zpA8odXR5+5zLLF8BUGBbrTRtLH9BPevL?=
- =?us-ascii?Q?/+iSp8Xy2pBk5r/TZ4mu7G8lmmon7hPGC6fkZ7lw6H7I0xbXgzn11vM7ptBN?=
- =?us-ascii?Q?oE99dtuB7AoxwdUQfl1UPCqLwhPr2I8Ha+7N8si/3OOXYjU5FvdMIFvAWicJ?=
- =?us-ascii?Q?AwzQNb03XYRtUyyhw1RrPLln0RFgCTO4Lby3BLBfhB61TnsZOHvSIdxy6Fij?=
- =?us-ascii?Q?plCJNh2WwY7Fr05YZD5DdyKpWdaGnFSnntHxU4OYbEfdjeq6J3Ibc/NFbXCA?=
- =?us-ascii?Q?J30EaFB01ncrT1Clsz90hYftg2gChOEP2H8uoYX2e/Yvl2CkTg=3D=3D?=
+	=?us-ascii?Q?0UEsVPsL9La6hopC8kWczpr50Uzh1iWv9D2i3INEHg5voZNDcdB8w2V5X+ix?=
+ =?us-ascii?Q?gkeeuVICG9oOW4N00oXa992Y3njQgzd6ydX5GoXG53mGs04Q/cka8VMjXOFr?=
+ =?us-ascii?Q?0tjQYcZRU94b3YtHyhxCvpZngdesenBAYcW+P7r2Xr9Du8YaQgLBf/cpzlCM?=
+ =?us-ascii?Q?lDbRjJIFPzf8HO2/6BZVWliQhROgCfdu5tzJVgTRrqQaXKXs5nstTWLssoDy?=
+ =?us-ascii?Q?0KCGWIg1+0IY1Z22iyMW6TBXBy/t0dvBaeYFqUPYQU45lE4tNNP6WCFl4GWD?=
+ =?us-ascii?Q?bwaMBc5a/AZbpul9fTQ6xV7u08D296EOgEWiSFuftbsltKDOJJYtex3QfQ1l?=
+ =?us-ascii?Q?sBDE+c6n0HTipAOEkDPfe1cvEyfxnCA11DK7jx70pKiQwDZIB3E7X6ph+DXi?=
+ =?us-ascii?Q?MW3L/e40AQoHaf/QZoAhgzaD+4myOQDsUEl2xxR1kRcFpphno4pJeKh6LZlW?=
+ =?us-ascii?Q?N3slGtkbhm399kLcgNpKbUvU1uavO6KOuzHgI6lIx+E8jZk2KZ7RvXB6f6iZ?=
+ =?us-ascii?Q?39aDEo+7KTSI/qYsdqP41UUXpL67AAfcWpH4OPVw9NTTwUITyvy1lJxahLXb?=
+ =?us-ascii?Q?bB3yA7vN8dKTCxTnxSG5oZVhdanRvur2hogYA8y5yf8cxoNhKF0jKT/q/p25?=
+ =?us-ascii?Q?cYUppv7PJi1e22zzWKOApveJLcQZxO1XzTFu335nkPZFhYoZfzhXzE9gKhWe?=
+ =?us-ascii?Q?A8ZrnRbSPmEVkf6EH8mYvl05/sH5x345BqSdmtp0I9KZoYROpdFW7ZnCaf58?=
+ =?us-ascii?Q?DVx273LKS36+o/dRkAA7wSnerdwIYlYq34soATEbd0LQ5ccPA73NBpmCZ/qY?=
+ =?us-ascii?Q?QlDS5AL8GmgcY2HaH5kSRTSSqeYIpa9TvIngXC8turVNl3+R7/24UKx1x/dH?=
+ =?us-ascii?Q?zXqu71aWYqTr5D84TdUW8bopfj3QkWwpeypwfhx8i8A75aL917Gvn7Asfry1?=
+ =?us-ascii?Q?cxWmiG6EXjI9iGf1DZEnoVkRGCkCnlizAEQ1kioJvq6raTmLjk2lok83Vkoo?=
+ =?us-ascii?Q?cOEwzO1jR1No20hGcvrbkSyOfpBbavFQP+Ybd73QR6BlmNTrTsW6OpDnYePe?=
+ =?us-ascii?Q?tJYOBSEhZEhkkcTI42nFvDN91grPXZFzgkhyJ7rMBp1bUltBjGEoZwPOFAq3?=
+ =?us-ascii?Q?/kl1SRTRcQvQytQMpAwngHI3zwYRCB61kB/Ce6t3hojvUgVv0dmLQIuCx9Wx?=
+ =?us-ascii?Q?YhuzKcFrEt0bQ6VrGFppVRP8sIYgW9CKEJmwdlaBhxBGndFSsa6It47HmjV+?=
+ =?us-ascii?Q?HdjIee0FQ8hxdcU/s74qhrSHMqPxioi0nSquOrzB+kpW3a998uU1+rEFA8Sw?=
+ =?us-ascii?Q?D1BT+mJIGe6BS1KUblb9RZj7NKd9qr1hkbvg4lwO9uEzrPK3wbgK6SC7rdk0?=
+ =?us-ascii?Q?7zNkczksnAs2QLm/oHsUlc8riQki2VNGAQ4vrJOS5loY79X8FQ=3D=3D?=
 X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 46d0dd0e-f1dc-4a38-aea2-08df4e207d84
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9f0e0ad3-89eb-408c-6b66-08df4e207ffe
 X-MS-Exchange-CrossTenant-AuthSource: CH5PR19MB997156.namprd19.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 13:55:56.2584
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Nov 2026 13:56:00.4487
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
@@ -166,76 +167,66 @@ X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	00000000-0000-0000-0000-000000000000
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR19MB7954
 
-On RV64, memset_io() uses 64-bit stores for aligned I/O ranges. The vendor
-driver for the SpacemiT X1 initializes FlexCAN ECC RAM with 32-bit writes,
-including the second RAM window when CAN FD is enabled.
+On K1, the RST bit in APBC_CAN_CLK_RST holds both the register interface
+and the CAN protocol engine in reset at power-on. Enabling the two clocks
+leaves both domains in reset when register_flexcandev() first accesses the
+controller.
 
-Select the access width per device so FlexCAN can use its 32-bit register
-accessor on this hardware and retain memset_io() elsewhere.
+Deassert the K1 reset in flexcan_probe() and keep both domains out of reset
+for as long as the driver owns the controller.
 
-Link: https://github.com/orangepi-xunlong/linux-orangepi/blob/ae9e974d3e19f460b6397bfe8f0f1417a073ce05/drivers/net/can/flexcan/flexcan-core.c#L1382
 Signed-off-by: Liu Changjie <liucj1228@outlook.com>
 ---
- drivers/net/can/flexcan/flexcan-core.c | 18 ++++++++++++++++--
- drivers/net/can/flexcan/flexcan.h      |  3 +++
- 2 files changed, 19 insertions(+), 2 deletions(-)
+ drivers/net/can/flexcan/flexcan-core.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/flexcan/flexcan-core.c
-index 86b40abe9..a05928d5e 100644
+index a05928d5e..8753d5590 100644
 --- a/drivers/net/can/flexcan/flexcan-core.c
 +++ b/drivers/net/can/flexcan/flexcan-core.c
-@@ -292,6 +292,8 @@ struct flexcan_regs {
+@@ -31,6 +31,7 @@
+ #include <linux/property.h>
+ #include <linux/regmap.h>
+ #include <linux/regulator/consumer.h>
++#include <linux/reset.h>
+ 
+ #include "flexcan.h"
+ 
+@@ -399,6 +400,14 @@ static const struct flexcan_devtype_data nxp_s32g2_devtype_data = {
+ 		FLEXCAN_QUIRK_SECONDARY_MB_IRQ,
  };
  
- static_assert(sizeof(struct flexcan_regs) ==  0x4 * 18 + 0xfb8);
-+static_assert(IS_ALIGNED(sizeof_field(struct flexcan_regs, init), sizeof(u32)));
-+static_assert(IS_ALIGNED(sizeof_field(struct flexcan_regs, init_fd), sizeof(u32)));
++static const struct flexcan_devtype_data spacemit_k1_devtype_data = {
++	.quirks = FLEXCAN_QUIRK_DISABLE_RXFG | FLEXCAN_QUIRK_ENABLE_EACEN_RRS |
++		FLEXCAN_QUIRK_DISABLE_MECR | FLEXCAN_QUIRK_BROKEN_PERR_STATE |
++		FLEXCAN_QUIRK_USE_RX_MAILBOX | FLEXCAN_QUIRK_SUPPORT_FD |
++		FLEXCAN_QUIRK_SUPPORT_ECC | FLEXCAN_QUIRK_ECC_WRITE32 |
++		FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX | FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX_RTR,
++};
++
+ static const struct can_bittiming_const flexcan_bittiming_const = {
+ 	.name = DRV_NAME,
+ 	.tseg1_min = 4,
+@@ -2084,6 +2093,7 @@ static const struct of_device_id flexcan_of_match[] = {
+ 	{ .compatible = "fsl,ls1021ar2-flexcan", .data = &fsl_ls1021a_r2_devtype_data, },
+ 	{ .compatible = "fsl,lx2160ar1-flexcan", .data = &fsl_lx2160a_r1_devtype_data, },
+ 	{ .compatible = "nxp,s32g2-flexcan", .data = &nxp_s32g2_devtype_data, },
++	{ .compatible = "spacemit,k1-flexcan", .data = &spacemit_k1_devtype_data, },
+ 	{ /* sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(of, flexcan_of_match);
+@@ -2162,6 +2172,14 @@ static int flexcan_probe(struct platform_device *pdev)
+ 		return PTR_ERR(regs);
  
- static const struct flexcan_devtype_data fsl_mcf5441x_devtype_data = {
- 	.quirks = FLEXCAN_QUIRK_BROKEN_PERR_STATE |
-@@ -1354,6 +1356,18 @@ static void flexcan_set_bittiming(struct net_device *dev)
- 		return flexcan_set_bittiming_ctrl(dev);
- }
- 
-+static void flexcan_clear_ram(const struct flexcan_priv *priv, void __iomem *addr,
-+			      size_t size)
-+{
-+	if (!(priv->devtype_data.quirks & FLEXCAN_QUIRK_ECC_WRITE32)) {
-+		memset_io(addr, 0, size);
-+		return;
+ 	devtype_data = device_get_match_data(&pdev->dev);
++	if (devtype_data == &spacemit_k1_devtype_data) {
++		struct reset_control *rst;
++
++		rst = devm_reset_control_get_exclusive_deasserted(&pdev->dev, NULL);
++		if (IS_ERR(rst))
++			return dev_err_probe(&pdev->dev, PTR_ERR(rst),
++					     "failed to deassert reset\n");
 +	}
-+
-+	for (size_t offset = 0; offset < size; offset += sizeof(u32))
-+		priv->write(0, addr + offset);
-+}
-+
- static void flexcan_ram_init(struct net_device *dev)
- {
- 	struct flexcan_priv *priv = netdev_priv(dev);
-@@ -1372,10 +1386,10 @@ static void flexcan_ram_init(struct net_device *dev)
- 	reg_ctrl2 |= FLEXCAN_CTRL2_WRMFRZ;
- 	priv->write(reg_ctrl2, &regs->ctrl2);
  
--	memset_io(&regs->init, 0, sizeof(regs->init));
-+	flexcan_clear_ram(priv, &regs->init, sizeof(regs->init));
- 
- 	if (priv->can.ctrlmode & CAN_CTRLMODE_FD)
--		memset_io(&regs->init_fd, 0, sizeof(regs->init_fd));
-+		flexcan_clear_ram(priv, &regs->init_fd, sizeof(regs->init_fd));
- 
- 	reg_ctrl2 &= ~FLEXCAN_CTRL2_WRMFRZ;
- 	priv->write(reg_ctrl2, &regs->ctrl2);
-diff --git a/drivers/net/can/flexcan/flexcan.h b/drivers/net/can/flexcan/flexcan.h
-index 16692a250..06a7bd545 100644
---- a/drivers/net/can/flexcan/flexcan.h
-+++ b/drivers/net/can/flexcan/flexcan.h
-@@ -75,6 +75,9 @@
-  */
- #define FLEXCAN_QUIRK_SECONDARY_MB_IRQ	BIT(18)
- 
-+/* Initialize ECC-protected RAM through 32-bit writes. */
-+#define FLEXCAN_QUIRK_ECC_WRITE32 BIT(19)
-+
- struct flexcan_devtype_data {
- 	u32 quirks;		/* quirks needed for different IP cores */
- };
+ 	if ((devtype_data->quirks & FLEXCAN_QUIRK_SUPPORT_FD) &&
+ 	    !((devtype_data->quirks &
