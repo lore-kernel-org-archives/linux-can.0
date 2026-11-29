@@ -1,86 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795966834;
-	b=st/RSS+GaNgWii57dViWz3UbxNQ2npnTKVR9eFJDtUcWOhag5Jfa3zsCS2sK73YAjiLz
-	 wKA7kWckNQriF2u5/tOnsLMdi49OjMuIngmZ/ohw8Zi72AyCZfgqk8d7k/24xfon4a0ia
-	 1tT7pL+X1GlUGHyC0jRAXEVDyifVnEM2IgFZh5t9mpWhp9nLs+AxuChUNZssONGqA4px7
-	 R6FaGXHVHsST3Ur5UKa1dpx42NOGgVERkGkXydJEsdPQJrGnO/BBh4KFtWjoZFAeZnqhO
-	 rA2NR2HEax7Nz/AeLxoauJV9PfFtFkm8TF9BUAjxkYwcHH2HRD3LoOqleZ4y8nZmYcg==
+	t=1795966916;
+	b=E6KVDGqijRvY9J4BHaGDt4HXV7eFPfMrBIu7ObSelmtY9KU1svVPWBUa4kOXPolyrfMR
+	 hMqGfB3t+Oc4t1TyoCyahaO6t4gW2s5ZqlaqByRbjg2s0iJbiFR8uDaw79RF1b7y4jvFR
+	 GHdN6a1+RZkUQk3JxEBfWGDfzZjyo4h1EioqLZxKbXvfQhpfI5//1ZUMyWgdtSoQeP4D/
+	 Dej1onvFtzG3ZH7J6iKV6ZStoT0tjqNvsH+e8KQ97/mdWjBpej/fVuWH1bOBqUsaFvNhJ
+	 X970Q7SQ+OS9/XA47P+CcjeeLvq8yLjYzTh5p69ZzR72Qq4bjEK7MVHrNgYkCsG0o5g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795966834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795966916;
 	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=uLJ8rg5ci+S8jkf0ceX61YJENDizLHEla+DnEoat+R0=;
-	b=2Fn6KA1B1vIKK27BJKaTX0GHpHgvsXgcAUdWjgP8rdOI5sXtOJkQVwC4+yTSQZaGHzbP
-	 3YjMXUMDN1ns8I9dovTaYZ8L1Smb75X1k7xO9f260LkiUT4jbZVzu7gqArIkDoypvYu9l
-	 ju6fksk4EBAB//uFcTgYt4NSGZS4U8hibB8GHCowFMNXzssVqiTwi0mGxb/sWcA9xwSeD
-	 dzOBLb+5uECn1O0iNWbTVnA3AZxdkREnVaVObQmh6u2W0DvwJIM5VKXaipHhL73lyjZdU
-	 VxXRN6abj29m3IssuZkwulfcXUs1a7591ErvQsvyIaUQdZoH8gxzRt0kjpWTK9rOacg==
+	bh=MKBbEhGcVL8LkAXEpCR3zTnanF2sn642D8jhkcIuN78=;
+	b=NtOUwF5kUzqoo0OQLE5JdBfih+Q3M8qz0u9kMOo27iVWnA1hdVOya2mGLgX2k41XOZqA
+	 AwjoG/FawWAAevl3aGF12BXFtmgEJ49Yraq2XrOCpyGk7k+9lIrgSOCPiZaUv3J1sU4ZS
+	 AwdXovQOXY4OFbI3/eRT/QUqjlPkkis1S88bY2KttKkTkCksu/KVzOae0Z6C0wy2SbBn1
+	 vcuW51baoJDmwcyvmPMnpsOqx4x7kAZ3wPbgzVtYWs86q/QhPjPVbRPwuBdFkhBVkdSPk
+	 7x1Ge7Ffw8J3nquODEvDU1bRYJ8XiylIQqhjwIeXteFAHHeI+MenRqK43thmwX0iC5A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=YHL1rXrI;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="IwlK2/gz";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44507606A31C;
-	Sun, 29 Nov 2026 15:40:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44507606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28255606A323;
+	Sun, 29 Nov 2026 15:41:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28255606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=YHL1rXrI
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=IwlK2/gz
 Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 11A8D201010;
-	Sun, 29 Nov 2026 16:40:31 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 415BE2007BB;
+	Sun, 29 Nov 2026 16:41:53 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1795966831;
+	s=20260414; t=1795966913;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=uLJ8rg5ci+S8jkf0ceX61YJENDizLHEla+DnEoat+R0=;
-	b=YHL1rXrImwIFRDR70KSN/G0ABXxNv9UX++KiH7kGncjan/on4R4PPmad5IF2OF+eSYjCfd
-	9bAKz9qPPNQ2/qdgIl3+p26EgW9e2D6muBpIrPrjIoIqkpG39vI4paDtWdYjdySd0KksVM
-	bw13o+gGZe5QQjjZuzMqIhB33sX5e5VoQ+GYhCEqRK1/ynFAjQRcKYf9Es+s9CBPdjEjez
-	s6PD3YtZRjr36xm1agtozZHPNnB6RioK5fo9sTLzOasYwRtu5LpDzoxnUNvLx9MF73ETOY
-	MJdTDV800+02yM659mg3C5NoDB/U4309+UHzOn0q2yLMSHRICLTpmRfvsVNaPQ==
+	bh=MKBbEhGcVL8LkAXEpCR3zTnanF2sn642D8jhkcIuN78=;
+	b=IwlK2/gz+w3qCKNU75v4NdpVEprkXUB3tzXJr0x/bQtHYoVGkFxSmOR/YpuOGzFsDjsWnr
+	A5/zd8DWd+ldMO7GbbEmehWqu/ASbHnZ6dgXhnOR9dECK3CBdblyoJWmg1AFi758hq5zfk
+	IbuARR6irHaXZqOxE1dhs5z5wBLnAX4xO0khePOTOdykA0GO6ihrYkkGBpAVaWmmstY2Kh
+	PwXFRFsWYrnr+xYpTZXVF1HMxkInTEhMpjqXCYBO5epkDWJmQs7yeaRv3a98UPQogRzW5Z
+	FMXdb3T4M4ghnnowi1ecd5BiZj8CYUQw1y3MP0q79KvPXnX/0A0ADlqvjUmA4Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1795966831;
+	s=20260414; t=1795966913;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=uLJ8rg5ci+S8jkf0ceX61YJENDizLHEla+DnEoat+R0=;
-	b=GsFdnAIejE+k2sySro2TsyfpD4h/PM/7bqo7i11NnDsHQ7/NN+RkGHLcgwEdkc8yu5QHF3
-	sto1eRExlerpqRyxCeKIYmLd9f2IUU3ZRM9wP/bC+UqOeYhHNYILRfw0pa9uikLfZkb9BR
-	VDCCw6vGLLOHEk4UH8ED5ssSiA5BYqSAj17yPObRovrNb5Wr2Z2pnOGdyZ8Erbdz7+cAR5
-	3nIkdKLfQSG/qsbr/h4dFTAmle3ZdTPgNQgbUO5CiZEl8UxNr0ObwumQKO0VbvfRXzCOw9
-	wIdo5KrzvQIe0UBVdlwmhyMeWHr4xG/tGngvUIZayRCAfzQ0a+hF6ENuffQ5lA==
+	bh=MKBbEhGcVL8LkAXEpCR3zTnanF2sn642D8jhkcIuN78=;
+	b=YkG/68hL+1zu4K6htmzw2YuF8Yq6DsJEgLxmUxl4Qq6aqsMSdDpKJW7dmyELwvoXJsaEnJ
+	TZZ0FLmLmdUGBwUmSvh4v8wmD0BGibAUtaGe7/EXHvX9PWMh5FVLmEGXkylSTR2xVRuv/H
+	KAZvrlrtSbjnw+QHz18ppeKzdmGlosEF+W2xhkQSy3DgZv9hqPMQkXcnFs7Fd6zXk23cmr
+	ofJnA3GByD087CYUjAZmL0rLo3SoOja0ZfYGLZ3JfC6snnPT1sAFmtY6Keom84bk6EAb8u
+	4fi//a62WGxOwoW7OpoH0ovDkCKC46qAWw+1D0FIlME6DXbd0Vv90K8RCRccZQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1795966831; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1795966913; a=rsa-sha256;
 	cv=none;
-	b=ZnqxOPMemwflCZsYAudJ0QPHho8NL0cWqLuzlAEqeB4kfx+nkFGqnWtfZsRCygEOP+SmEb
-	XJXNYmst+iMvJ7RwF4zCROp1dNLy9CMJ7eJPKDLx9P+IUI/TnoXtPXtpIE3KM0GqivHV3c
-	0QfMIc0rexsyFAq9uv9yaOLdA2hFTKFFF25vIW9PRERRM4xjxZQu9mwoGmHuHhYri9spRC
-	t5Ghhvqsi53/hmal8IIp+4BN7lgULh5z/QmewhJTngVvp/XCKgwkr1TDGDNacAxRALbV0o
-	yL1OgYvHqutocIwFuSvvUHV2b6muvDIlK7h/c28oKJhEqKVbK7S1ob6GHVUkKw==
-Date: Sun, 29 Nov 2026 16:40:30 +0100
+	b=L1MMUH5LIlJ13DpQVvQ5CY/c52K4cPVM+wnkl+46TflrXbJj+bTuZC0LaJEEj1UQQ5aarj
+	E7DI/nWgFMUAV1J/tqIGie+n+zABODCoKl1clt4YCOTA341ehhZMwtbDX9zDNpYrk7QqOk
+	tOWtaehleUQyKwbBsIHofSNq7tHc6+nihHyTbkLDocqU8maU25qivS3wyzKn9Kegp2uYzb
+	SBXyBRpmS1edBW80fjBawoVluBsoJcyGMVwRR/NvX+2hWrrOlElN3dcroq43nYajBRUNRn
+	pQnDn/iPCFAuDWJcutWntuMJ5oFjzyZTsIqxpgzU9Fkx4FcAt4KQS76RNBYN5w==
+Date: Sun, 29 Nov 2026 16:41:53 +0100
 From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: sashiko-bot@kernel.org
-Cc: Liu Changjie <liucj1228@outlook.com>, linux-can@vger.kernel.org, 
-	devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, 
-	Oliver Hartkopp <socketcan@hartkopp.net>, Vincent Mailhol <mailhol@kernel.org>, 
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Subject: Re: [PATCH can-next v1 1/3] dt-bindings: can: flexcan: document the
- SpacemiT K1 controller
-Message-ID: <20261129-mindful-refined-skylark-c31308-mkl@pengutronix.de>
-References: <CH5PR19MB99715661A6B795896AA15DFBD8AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
- <sashiko-outbox-239670@kernel.org>
+To: Liu Changjie <liucj1228@outlook.com>
+Cc: Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-can@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, spacemit@lists.linux.dev, 
+	linux-riscv@lists.infradead.org, Yixun Lan <dlan@kernel.org>
+Subject: Re: [PATCH can-next v1 3/3] can: flexcan: add support for SpacemiT
+ K1 CAN0
+Message-ID: <20261129-righteous-faithful-dodo-3b33c8-mkl@pengutronix.de>
+References: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+ <CH5PR19MB997156A567322673077A739563AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -91,76 +91,101 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="wabi5cksuf7etaoj"
+	protocol="application/pgp-signature"; boundary="vk427mnqeb3ocdkf"
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-239670@kernel.org>
+In-Reply-To: <CH5PR19MB997156A567322673077A739563AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
 
 
---wabi5cksuf7etaoj
+--vk427mnqeb3ocdkf
 Content-Type: text/plain; protected-headers=v1; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH can-next v1 1/3] dt-bindings: can: flexcan: document the
- SpacemiT K1 controller
+Subject: Re: [PATCH can-next v1 3/3] can: flexcan: add support for SpacemiT
+ K1 CAN0
 MIME-Version: 1.0
 
-On 29.11.2026 14:01:06, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] dt-bindings: can: flexcan: required property order mismatch for
->   K1
-> --
+On 29.11.2026 21:20:28, Liu Changjie wrote:
+> On K1, the RST bit in APBC_CAN_CLK_RST holds both the register interface
+> and the CAN protocol engine in reset at power-on. Enabling the two clocks
+> leaves both domains in reset when register_flexcandev() first accesses the
+> controller.
 >
-> commit ccefdbfb6523420c66f48631383414c8ba9e7248
-> Author: Liu Changjie <liucj1228@outlook.com>
+> Deassert the K1 reset in flexcan_probe() and keep both domains out of res=
+et
+> for as long as the driver owns the controller.
 >
-> dt-bindings: can: flexcan: document the SpacemiT K1 controller
+> Signed-off-by: Liu Changjie <liucj1228@outlook.com>
+> ---
+>  drivers/net/can/flexcan/flexcan-core.c | 18 ++++++++++++++++++
+>  1 file changed, 18 insertions(+)
 >
-> This commit documents the spacemit,k1-flexcan compatible in the FlexCAN DT
-> binding schema, requiring clocks, clock-names, and resets while disallowi=
-ng
-> clock-frequency.
+> diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/fle=
+xcan/flexcan-core.c
+> index a05928d5e..8753d5590 100644
+> --- a/drivers/net/can/flexcan/flexcan-core.c
+> +++ b/drivers/net/can/flexcan/flexcan-core.c
+> @@ -31,6 +31,7 @@
+>  #include <linux/property.h>
+>  #include <linux/regmap.h>
+>  #include <linux/regulator/consumer.h>
+> +#include <linux/reset.h>
 >
-> > diff --git a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml=
- b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
-> > index f81d56f7c12a5..081237128480a 100644
-> > --- a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
-> > +++ b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
-> [ ... ]
-> > @@ -152,6 +156,21 @@ required:
-> >
-> >  allOf:
-> >    - $ref: can-controller.yaml#
-> > +  - if:
-> > +      properties:
-> > +        compatible:
-> > +          contains:
-> > +            const: spacemit,k1-flexcan
-> > +    then:
-> > +      properties:
-> > +        clock-frequency: false
-> > +      required:
-> > +        - resets
-> > +        - clocks
-> > +        - clock-names
+>  #include "flexcan.h"
 >
-> [Severity: Low]
-> Should the required list place clocks and clock-names before resets to
-> match the order in the top-level properties section and canonical DT
-> schema conventions?
+> @@ -399,6 +400,14 @@ static const struct flexcan_devtype_data nxp_s32g2_d=
+evtype_data =3D {
+>  		FLEXCAN_QUIRK_SECONDARY_MB_IRQ,
+>  };
+>
+> +static const struct flexcan_devtype_data spacemit_k1_devtype_data =3D {
+> +	.quirks =3D FLEXCAN_QUIRK_DISABLE_RXFG | FLEXCAN_QUIRK_ENABLE_EACEN_RRS=
+ |
+> +		FLEXCAN_QUIRK_DISABLE_MECR | FLEXCAN_QUIRK_BROKEN_PERR_STATE |
+> +		FLEXCAN_QUIRK_USE_RX_MAILBOX | FLEXCAN_QUIRK_SUPPORT_FD |
+> +		FLEXCAN_QUIRK_SUPPORT_ECC | FLEXCAN_QUIRK_ECC_WRITE32 |
+> +		FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX | FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX_RT=
+R,
+> +};
+> +
+>  static const struct can_bittiming_const flexcan_bittiming_const =3D {
+>  	.name =3D DRV_NAME,
+>  	.tseg1_min =3D 4,
+> @@ -2084,6 +2093,7 @@ static const struct of_device_id flexcan_of_match[]=
+ =3D {
+>  	{ .compatible =3D "fsl,ls1021ar2-flexcan", .data =3D &fsl_ls1021a_r2_de=
+vtype_data, },
+>  	{ .compatible =3D "fsl,lx2160ar1-flexcan", .data =3D &fsl_lx2160a_r1_de=
+vtype_data, },
+>  	{ .compatible =3D "nxp,s32g2-flexcan", .data =3D &nxp_s32g2_devtype_dat=
+a, },
+> +	{ .compatible =3D "spacemit,k1-flexcan", .data =3D &spacemit_k1_devtype=
+_data, },
+>  	{ /* sentinel */ }
+>  };
+>  MODULE_DEVICE_TABLE(of, flexcan_of_match);
+> @@ -2162,6 +2172,14 @@ static int flexcan_probe(struct platform_device *p=
+dev)
+>  		return PTR_ERR(regs);
+>
+>  	devtype_data =3D device_get_match_data(&pdev->dev);
+> +	if (devtype_data =3D=3D &spacemit_k1_devtype_data) {
+> +		struct reset_control *rst;
+> +
+> +		rst =3D devm_reset_control_get_exclusive_deasserted(&pdev->dev, NULL);
 
-Please change the order.
+If you use the _optional variant, you can get rid of the devtype_data
+check.
 
-regards,
+> +		if (IS_ERR(rst))
+> +			return dev_err_probe(&pdev->dev, PTR_ERR(rst),
+> +					     "failed to deassert reset\n");
+> +	}
+>
+>  	if ((devtype_data->quirks & FLEXCAN_QUIRK_SUPPORT_FD) &&
+>  	    !((devtype_data->quirks &
+>
+
 Marc
-
-Consider switching to b4 for patch submission. Don't use outlook to send
-your mail. There is a web endpoint to send the mail:
-
-https://b4.docs.kernel.org/en/latest/contributor/send.html#configuring-the-=
-web-endpoint
-
-pw-bot: cr
 
 --=20
 Pengutronix e.K.                 | Marc Kleine-Budde          |
@@ -168,15 +193,15 @@ Embedded Linux                   | https://www.pengutronix.de |
 Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
 Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
---wabi5cksuf7etaoj
+--vk427mnqeb3ocdkf
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCawxHbAAKCRDMOmT6rpmt
-0nK+AQCRt4w9yw6p0Cy0q3nq2r1yGZ+Ixm4iHnkJrhFW/ESgmAD/WKkbMYsfJBEv
-yYbliRqgNndi0ZjxAKoK8pKe3MTvZQg=
-=aoC4
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCawxHvgAKCRDMOmT6rpmt
+0oX9AP9H+Yk4cwHDWeTy3h94SuTnqXIvFqvmAF5XiBepch0vDAD/cJcu9lm2K2cx
+b2TbsonZ+40w1dP7n5c599lTd90+dwk=
+=ikhw
 -----END PGP SIGNATURE-----
 
---wabi5cksuf7etaoj--
+--vk427mnqeb3ocdkf--
