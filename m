@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.82
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.171
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796044939;
-	b=EGLXsmx1k0YQHl1OJJMLTqmRdktkc4kiuxaBvy16erDhb6rFZdZtU9lrna8H7K8un7pw
-	 LoV2NDndsBVXGGA+PybV+4oIzNLRE8rMOXmDjS7v2sSvXsSug7kSR1NRsCzr9DwTPfxxN
-	 3Ji8tzWcKMkh5ciYDlechH26QSyv7LhlewwVbprBrm8HmCTwVksCbZ3phCiLovRjjTdlJ
-	 ts+hJ319ipCpP4sBJeC7PAs3+6Ois261LTrdRN9ZMJELVoVDYGSKWu/c+wpZYwEy6rz8a
-	 yMNf0up3OyZNHpylLIprhKbzRGvu+ld+LUmSqlGT1qrXMOs/nsAaFGIoqPtkUGihV9g==
+	t=1796044940;
+	b=uOP6533AeZfPui4JEr+KNALvRxu89U0S2tnNJsUg9O1bY5MVmFfWNWqdhMOodDv92slz
+	 OagPLutW9zUUkzyMQKNSOIUytT0JmE3k+uENReQrqetGDRgTubNwliBfBCv8wPRErthIi
+	 Wn3aBwOkyqaifc1WySPj9BkBPR87hFwvkf3RinQpGU6ijzFhSJVVQai8/5zKFaXzAzRHE
+	 ddyWIslSRgP1khUU8jGIjgvQi9QTgo2uiXsMRr0stT1vPU1LY49hue/tEjhKr9yz6e2pS
+	 1mVTM/7fLHcd1TtukxT2KtOxK9C5Qa9XylXxQ4h0pvvMsXkLUXVridAqDNmJz6UukEg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044939;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044940;
 	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=xvfDwmlPEOVqX21w+pP50tIgM1UT7RyEi93GB21o8+0=;
-	b=r+OkXDA4mkIPl3Xw7MRjbnXHy5/lXq7+AzPpm7SX+DmQpUXueRevszWZwp3mKLqVTfHK
-	 XJX7A3vZUcF07w12p36g+9T1erHGet2VbvNB5MBxrI1+SyHlDVnoKebixVT2DGS7pZo6O
-	 wIbVGJUbL6KfMoZSCJ0QkwlSUezdEKm6WDww9eoDe+2qMvVJFWEcIwZ7eSnaCA/4Gq83v
-	 GhGomcm8kM3qrMSb4mVsSG1zX6rkbVD9TL+Ucrfj2iVmEcAwNIZbKuLRmDTT2gFyBeR1s
-	 2FhZheutRkhfGfTYxrehzIRpY5V7jsoWNiw6Wl5+0zjSgO+xXq5ohbAHzMIxG6Il0vQ==
+	bh=FR73pCrf64uYd88dsvKENmGxV6PvH0hZIkgGHpHjy4o=;
+	b=OiWZAm8OoFvnmudt9VztXEcdEiH7s062hUG2VUrysJpqTQ84AeygchUkjkVegad20DJk
+	 Q6UT3JpywYn3OJRRM3efcN5kuhRVBKoksCZhUWrHaHhgLY/5YIFLD+Y0jyCj7fscOY2JX
+	 o5VBBJnKgFgYuhcRH8WiGYAnbSjPiOi8KPUBnUe4euSeWsnUuxgO4LcIEa9pZ32m6nP2V
+	 rU9LGkO7otEp726bNczW0xhopj1deNj3AOpsnYDAFvs6/xjUGijvTdmZdT2nOP67bBrze
+	 ngZwMdADJRttLfZL+y2cRr2vgmdihSaqbw25K0APw0c81OSWJfJ10wv7Tb69bp5Rp5g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hartkopp.net;
 	spf=fail smtp.mailfrom=hartkopp.net;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=e8QcX7kC;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=yWZgSZNb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.82
-Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [85.215.255.82])
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=WLGF4f50;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=+y0Uenzd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.171
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [81.169.146.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ADD3606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E36A606A325
 	for <linux-can@vger.kernel.org>; Mon, 30 Nov 2026 13:22:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9ADD3606A32E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E36A606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=e8QcX7kC;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=yWZgSZNb
-ARC-Seal: i=1; a=rsa-sha256; t=1796044930; cv=none;
+	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=WLGF4f50;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=+y0Uenzd
+ARC-Seal: i=1; a=rsa-sha256; t=1796044931; cv=none;
     d=strato.com; s=strato-dkim-0002;
-    b=POH7qNhzF3zvolwJnpFVTiXMrrnSqLyZxYLzKPXo0GN/EualdA7YY0Vy79aIj90zoQ
-    lp/Qn5qcTaIBUoJka2bOBccs9EDnd83+8F5HpyltXFhcVpkbDKrYFiCPmv3klnZGQj48
-    FhEufJpPJaULwtd+b1c58TuJcLcsWwISyKDq69RjZ/k1Uvz35dBL3OKNnP0qL8Kn9aj8
-    vs/HcOGydbq/XJJXPpsfzU2MJZmqIBQTApgRjposJndhZ3tKZxBrm7w3bkyvKV9VERRw
-    qzyG/TXfQAbYxh6Vg/i3klGX2Jh8JFwfX+MAfXVPT9sn6fAqwmeOZVuF+SJPxmaFe73A
-    /VKw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796044930;
+    b=i0MDqmTSSoQ/IZz0Gi5hnLy7hcTtn0V3CdE2nKUawXFxQb1VxZ4b0hgTk8uY5es9qe
+    Mj7yOwJzMsNWefM7dWkAyVkypJS2mI8JLRqzw8Knxu/EefTFERFxkCAgBftjkoFlyHC+
+    YlnFW9o9aKSqyMKBpulFsiOXMWIWKyeLuG3Lv9E9oIAalDmjcpxPlQ8fqjcGBo+jv38X
+    LKNB7a/g7G+8o6Wmp3NTVyMjuDRNxCbS/9ya+TCwuGeq680LEB96GodVxi4lmVCFld9h
+    7aRJMprU8Zds+5gpHxxEh+aPF3Ydm6M8pJ6tDEbFvulWQ3ps9kBrtt4puxTb4EGAuakS
+    EHYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796044931;
     s=strato-dkim-0002; d=strato.com;
     h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
     From:Subject:Sender;
-    bh=xvfDwmlPEOVqX21w+pP50tIgM1UT7RyEi93GB21o8+0=;
-    b=HpPd/pDa/cy9/wgWObe7xMCy6ERynbEcaWmVVsLL5RQsn4ScJWgMDpEkdXHQ8Ktiht
-    IgNfO2JO6TjPuCOn87GnhZDZncgEkfat3Z4fSGh2Ajq9snzZUDRjqfSnCf3+pnLV86xO
-    NpedA5nZDntJar32KKuOq2ITpy/AVtMM+LhNQ0C7QjBBzQVlrlbwWM2hC8Pz/7MdjBvL
-    fM2AHc10tVtLtX/V7Vk9VWWh1E6Ol+3/w3cNsEC5TTZp3/Wl5A+vNsV31fqRfpAUaI+C
-    yuiEn48ws6CMpblM0H6IxpTad4SvWlrPYuEFM6MZcr6xoqDCmalqfni2M34FU+0sJc//
-    eO7w==
+    bh=FR73pCrf64uYd88dsvKENmGxV6PvH0hZIkgGHpHjy4o=;
+    b=rbtpJzUIrixLXdH/gvHQNTzpFaqhi9G20ESxS4X1/RTnATgMgz6o/RwrCSf8lapK/l
+    3QLyX4PdBV2rN/BJiWVsQmgLgusKY2L3VZLVRquoPGGx5IJQzr0Iuafb/2U1Zmx3YN4A
+    iTwieJIBL5AidHppyTArpgBgPIxVlzSG8BXHJRxVGRn4jyBP1j68tj4YsAZyelEhmFSZ
+    l5XbBDlzkg08vt/FeHcEqE5cxQCGiVDWvLZFwiUhZscA5/wtOUh6fB8NEihEULXfQgZV
+    zqxUeRtMdISfnIFkAXz7A26h+P513ZfVKix1HzsCPVup1CjLuYNfKfvL/TYiiGVbivDn
+    QX+w==
 ARC-Authentication-Results: i=1; strato.com;
     arc=none;
     dkim=none
 X-RZG-CLASS-ID: mo02
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796044930;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796044931;
     s=strato-dkim-0002; d=hartkopp.net;
     h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
     From:Subject:Sender;
-    bh=xvfDwmlPEOVqX21w+pP50tIgM1UT7RyEi93GB21o8+0=;
-    b=e8QcX7kCn3gNFMKXw1i3Ri/+tRrWRehsYDH0uvbFCUJYflsb/gSQTikeS9yRPH1uz7
-    uV492ECIUHqMoGyU5VTdMz9yYxrmBMFTtWmkOIObgcz4PjhNQhtO91Sar2EjQ/ePSMPw
-    tpekxkxzWlVwtZngNG7VKiSJRJ4oVk1vZbh81ywH4Fpesf978jReQIgCTwFYrjnEEVWL
-    PeqTxNGnwrfFoNEMD+mrKPqNNFZ2nuQAlZvaUY6zCSDv2l0+gmkoEz4LCPFcKC8LzXui
-    OzNXGDj60O+9nOsf0OMxFbC30L7MqwBZecIjkVcwF/HBedPNZHddhHO8ESf+skfWbASx
-    WNMg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796044930;
+    bh=FR73pCrf64uYd88dsvKENmGxV6PvH0hZIkgGHpHjy4o=;
+    b=WLGF4f50ayHvMnOqAoUG/oodun9DaXYbMwsgf+7fskAgt8P5PbrJYzw6GnnNMLe+Bh
+    oAKW6jsSbeW1ZTo50y8nLJO+ruIpoAO44lIscQnUXbF9ggUt1dHBcJpRDIYNOCxHJU62
+    D8qt7PW0FMiRdCZ7soOiY3HUsSxj0H92qBw3zzQxr40gJ1Rk0+ju5K8bvMxaiyh5HEBC
+    UaHiQzvkGSc1kL09Uwc1Qb9oI+SUKULze9ps8vXIImsauq+U/loOMetCp+Nw8viKSvLT
+    JBtfdBBoEM1BV6TC41fl1IVI6A+ofMqDtW7X9XZA9rlNI/CoDAl3EQ6isVBEW4eRhbv/
+    tEtg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796044931;
     s=strato-dkim-0003; d=hartkopp.net;
     h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
     From:Subject:Sender;
-    bh=xvfDwmlPEOVqX21w+pP50tIgM1UT7RyEi93GB21o8+0=;
-    b=yWZgSZNbHeSRhNaAhN3ztfOK3AQQ1kFuDqXczAXLsSwKhNTcpjY+Dnt+pdrhCH7HdU
-    o5IAOS/ShMNe5wIxJFBQ==
+    bh=FR73pCrf64uYd88dsvKENmGxV6PvH0hZIkgGHpHjy4o=;
+    b=+y0Uenzd+vMF953Z0JijmYTe99KAkcOn6UbcgBg96PgTZM9/c2QBs3rnRIziUcxd6Q
+    K/F2/9pWWl0rQyrjU4DA==
 X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
 Received: from [127.0.1.1]
     by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Kfdf2a2AUDMA7Uq
+    with ESMTPSA id Kfdf2a2AUDMB7Uv
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
 	(Client did not present a certificate);
-    Mon, 30 Nov 2026 14:22:10 +0100 (CET)
+    Mon, 30 Nov 2026 14:22:11 +0100 (CET)
 From: Oliver Hartkopp <socketcan@hartkopp.net>
-Date: Mon, 30 Nov 2026 14:22:16 +0100
-Subject: [PATCH can-next v3 13/23] can: isotp: drop FF frames with invalid
- length extension
+Date: Mon, 30 Nov 2026 14:22:20 +0100
+Subject: [PATCH can-next v3 17/23] can: isotp: rename rx_lock as it has
+ become state machine lock
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -99,58 +99,292 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-getsockopt-memcg-isotp-v3-13-21d72c15ad1d@hartkopp.net>
+Message-Id: <20261130-getsockopt-memcg-isotp-v3-17-21d72c15ad1d@hartkopp.net>
 References: <20261130-getsockopt-memcg-isotp-v3-0-21d72c15ad1d@hartkopp.net>
 In-Reply-To: <20261130-getsockopt-memcg-isotp-v3-0-21d72c15ad1d@hartkopp.net>
 To: linux-can@vger.kernel.org
 Cc: Marc Kleine-Budde <mkl@pengutronix.de>, 
  Oliver Hartkopp <socketcan@hartkopp.net>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796044928; l=1540;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796044928; l=9975;
  i=socketcan@hartkopp.net; s=20260128; h=from:subject:message-id;
- bh=UeHSva7hd1aVR/e6rRg453nOa0PT5ItVdhhsI8qlQ2A=;
- b=Yg8laFnVJts4svus7VzoqQNsrJMQV1yyBByUgggcduDwgfKoMbdr150fNrYVSVFdJuSN+H25U
- dWOYTdLxTXbD7ErKN4asrDg6MLE8cIuBp90pEOwyDdMJNsIh+8HPwTS
+ bh=sMgn02XSXmxmg2Ey/yRMERrDCjb6chqG739E67VHO7s=;
+ b=A7+mstZT3laCJkbJ48PoTBzD4VGWoFBqlehsMxnRxlpQxlygUIgDRr2jIoetFLhkWdKi5aH2n
+ IEg8b+kLWHCDXPjFiP9E/HqngTvDaVY4VbYmgvwFUUE47If93QrjPBZ
 X-Developer-Key: i=socketcan@hartkopp.net; a=ed25519;
  pk=/gU/7/wBqak3kTsTeFbCCqUi9dnh+1i6ITEkfPj/BvU=
 
-The FF data length usually consists of 12 bits for values up to 4095 byte.
-ISO 15765-2:2016 introduced an escape sequence where the 32 bit length
-information is retrieved from the following 4 byte when the FF data length
-is set to the reserved value 0.
+rx_lock has been used to lock some receive path functionalities.
+With the latest changes the semantic has been extended as a full
+state machine locking primitive so give it a proper name sm_lock.
 
-This escape sequence is only allowed for FF data length values greater than
-4095 and therefore PDUs with length values that would also fit into the 12
-bit value representation shall be ignored according to ISO 15765-2:2016.
-
-So far these FFs were accepted and answered with a FC. Drop them without
-sending a FC. Like any other received FF, such a FF terminates an ongoing
-reception. As only FFs from a non-compliant sender are affected, there is
-no Fixes tag.
+Update the comment in isotp_rcv() which still describes the locking
+as not needed in real world use cases.
 
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
 ---
- net/can/isotp.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ net/can/isotp.c | 57 +++++++++++++++++++++++++++++----------------------------
+ 1 file changed, 29 insertions(+), 28 deletions(-)
 
 diff --git a/net/can/isotp.c b/net/can/isotp.c
-index 1be88d33d609..a9fae8bad41f 100644
+index d556f4152f07..1d89dc7f6404 100644
 --- a/net/can/isotp.c
 +++ b/net/can/isotp.c
-@@ -605,10 +605,14 @@ static int isotp_rcv_ff(struct sock *sk, struct canfd_frame *cf, int ae)
- 		so->rx.len = cf->data[ae + 2] << 24;
- 		so->rx.len += cf->data[ae + 3] << 16;
- 		so->rx.len += cf->data[ae + 4] << 8;
- 		so->rx.len += cf->data[ae + 5];
- 		ff_pci_sz = FF_PCI_SZ32;
-+
-+		/* unneeded escape sequence => ignore PDU according to spec */
-+		if (so->rx.len <= MAX_12BIT_PDU_SIZE)
-+			return 1;
+@@ -179,11 +179,11 @@ struct isotp_sock {
+ 	u32 tx_gen; /* transfer generation, increased per new tx transfer */
+ 	u32 tx_result[ISOTP_TX_RESULT_SLOTS]; /* per-generation result slots */
+ 	struct tpcon rx, tx;
+ 	struct list_head notifier;
+ 	wait_queue_head_t wait;
+-	spinlock_t rx_lock; /* protect single thread state machine */
++	spinlock_t sm_lock; /* protect single thread state machine */
+ 	struct mutex conf_lock; /* protects bind and sockopts */
+ };
+ 
+ static LIST_HEAD(isotp_notifier_list);
+ static DEFINE_SPINLOCK(isotp_notifier_lock);
+@@ -793,14 +793,15 @@ static void isotp_rcv(struct sk_buff *skb, void *data)
+ 		return;
+ 
+ 	n_pci_type = cf->data[ae] & 0xF0;
+ 
+ 	/* Make sure the state changes and data structures stay consistent at
+-	 * CAN frame reception time. This locking is not needed in real world
+-	 * use cases but the inconsistency can be triggered with syzkaller.
++	 * CAN frame reception time: so->sm_lock serializes the rx path with
++	 * the claim of a transfer in isotp_sendmsg(), with isotp_rcv_echo()
++	 * and with the tx shutdown in isotp_release().
+ 	 */
+-	spin_lock(&so->rx_lock);
++	spin_lock(&so->sm_lock);
+ 
+ 	if (so->opt.flags & CAN_ISOTP_HALF_DUPLEX) {
+ 		/* check rx/tx path half duplex expectations */
+ 		if ((READ_ONCE(so->tx.state) != ISOTP_IDLE &&
+ 		     n_pci_type != N_PCI_FC) ||
+@@ -855,11 +856,11 @@ static void isotp_rcv(struct sk_buff *skb, void *data)
+ 		isotp_rcv_cf(sk, cf, ae, skb);
+ 		break;
  	}
  
- 	/* take care of a potential SF_DL ESC offset for TX_DL > 8 */
- 	off = (so->rx.ll_dl > CAN_MAX_DLEN) ? 1 : 0;
+ out_unlock:
+-	spin_unlock(&so->rx_lock);
++	spin_unlock(&so->sm_lock);
+ }
+ 
+ static void isotp_fill_dataframe(struct canfd_frame *cf, struct isotp_sock *so,
+ 				 int ae, int off)
+ {
+@@ -1007,14 +1008,14 @@ static void isotp_rcv_echo(struct sk_buff *skb, void *data)
+ 		return;
+ 
+ 	if (WARN_ON_ONCE(!csx))
+ 		return;
+ 
+-	/* unlike isotp_rcv_fc()/isotp_rcv_cf(), not already under so->rx_lock
++	/* unlike isotp_rcv_fc()/isotp_rcv_cf(), not already under so->sm_lock
+ 	 * (no isotp_rcv() caller here), so take it ourselves
+ 	 */
+-	spin_lock(&so->rx_lock);
++	spin_lock(&so->sm_lock);
+ 
+ 	/* so->cfecho may since belong to a new transfer; recheck under lock */
+ 	if (READ_ONCE(so->cfecho) != csx->can_skb_uid)
+ 		goto out_unlock;
+ 
+@@ -1022,11 +1023,11 @@ static void isotp_rcv_echo(struct sk_buff *skb, void *data)
+ 	hrtimer_cancel(&so->echotimer);
+ 
+ 	/* local echo skb with consecutive frame has been consumed */
+ 	WRITE_ONCE(so->cfecho, 0);
+ 
+-	/* claiming a transfer also takes so->rx_lock, so a plain recheck
++	/* claiming a transfer also takes so->sm_lock, so a plain recheck
+ 	 * is enough: so->tx.state can't have flipped to ISOTP_SENDING for
+ 	 * a new claim while we're still in here
+ 	 */
+ 	if (READ_ONCE(so->tx.state) != ISOTP_SENDING)
+ 		goto out_unlock;
+@@ -1061,17 +1062,17 @@ static void isotp_rcv_echo(struct sk_buff *skb, void *data)
+ 
+ 	/* start timer to send next consecutive frame with correct delay */
+ 	hrtimer_start(&so->txfrtimer, so->tx_gap, HRTIMER_MODE_REL_SOFT);
+ 
+ out_unlock:
+-	spin_unlock(&so->rx_lock);
++	spin_unlock(&so->sm_lock);
+ }
+ 
+ /* isotp_tx_timeout: we did not get any flow control or echo frame in time
+  *
+  * Shared by so->txtimer's and so->echotimer's callbacks. Both timers get
+- * cancelled under so->rx_lock elsewhere, so this must stay lock-free.
++ * cancelled under so->sm_lock elsewhere, so this must stay lock-free.
+  *
+  * tx.state is acquired before tx_gen. Common sequence in isotp_tx_gen_done().
+  * cmpxchg() only orders itself, not the two preceding loads.
+  */
+ static enum hrtimer_restart isotp_tx_timeout(struct isotp_sock *so)
+@@ -1156,19 +1157,19 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+ 	int err;
+ 
+ 	if (!READ_ONCE(so->bound) || READ_ONCE(so->tx.state) == ISOTP_SHUTDOWN)
+ 		return -EADDRNOTAVAIL;
+ 
+-	/* claim the socket under so->rx_lock: this serializes the claim
++	/* claim the socket under so->sm_lock: this serializes the claim
+ 	 * with the RX path and with sendmsg()'s own error paths below, so
+ 	 * none of them can ever see a transfer mid-claim
+ 	 */
+ 	for (;;) {
+-		spin_lock_bh(&so->rx_lock);
++		spin_lock_bh(&so->sm_lock);
+ 		if (READ_ONCE(so->tx.state) == ISOTP_IDLE)
+ 			break;
+-		spin_unlock_bh(&so->rx_lock);
++		spin_unlock_bh(&so->sm_lock);
+ 
+ 		/* we do not support multiple buffers - for now */
+ 		if (msg->msg_flags & MSG_DONTWAIT)
+ 			return -EAGAIN;
+ 
+@@ -1193,11 +1194,11 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+ 	isotp_set_tx_result(so, my_gen, ECOMM); /* prevent stale slot matching */
+ 	WRITE_ONCE(so->tx_gen, my_gen);
+ 	smp_wmb(); /* see smp_load_acquire() in isotp_tx_[timeout|gen_done] */
+ 	WRITE_ONCE(so->tx.state, ISOTP_SENDING);
+ 	WRITE_ONCE(so->cfecho, 0);
+-	spin_unlock_bh(&so->rx_lock);
++	spin_unlock_bh(&so->sm_lock);
+ 
+ 	/* so->bound is only checked once above - a wakeup may have
+ 	 * unbound/rebound the socket meanwhile => recheck
+ 	 */
+ 	if (!READ_ONCE(so->bound)) {
+@@ -1329,26 +1330,26 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+ 			/* no CF echo tag for isotp_rcv_echo() (FF-mode) */
+ 			WRITE_ONCE(so->cfecho, 0);
+ 		}
+ 	}
+ 
+-	spin_lock_bh(&so->rx_lock);
++	spin_lock_bh(&so->sm_lock);
+ 	if (READ_ONCE(so->tx.state) == ISOTP_SHUTDOWN) {
+ 		/* isotp_release() has since taken over and already drained
+ 		 * our timers - don't send into a socket that's going away
+ 		 */
+-		spin_unlock_bh(&so->rx_lock);
++		spin_unlock_bh(&so->sm_lock);
+ 		kfree_skb(skb);
+ 		dev_put(dev);
+ 		wake_up_interruptible(&so->wait);
+ 		return -EADDRNOTAVAIL;
+ 	}
+ 	/* WAIT_FIRST_FC for standard FF, else stays ISOTP_SENDING */
+ 	WRITE_ONCE(so->tx.state, new_state);
+ 	hrtimer_start(tx_hrt, ktime_set(ISOTP_TIMEOUT, so->frame_txtime),
+ 		      HRTIMER_MODE_REL_SOFT);
+-	spin_unlock_bh(&so->rx_lock);
++	spin_unlock_bh(&so->sm_lock);
+ 
+ 	/* send the first or only CAN frame */
+ 	cf->flags = so->ll.tx_flags;
+ 
+ 	skb->dev = dev;
+@@ -1357,18 +1358,18 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+ 	dev_put(dev);
+ 	if (err) {
+ 		pr_notice_once("can-isotp: %s: can_send_ret %pe\n",
+ 			       __func__, ERR_PTR(err));
+ 
+-		spin_lock_bh(&so->rx_lock);
++		spin_lock_bh(&so->sm_lock);
+ 
+ 		/* new transfer already claimed by a concurrent completion,
+ 		 * timeout or sendmsg() while we were stuck in can_send()?
+ 		 */
+ 		if (READ_ONCE(so->tx_gen) != my_gen) {
+ 			/* don't touch timers and state of the new transfer */
+-			spin_unlock_bh(&so->rx_lock);
++			spin_unlock_bh(&so->sm_lock);
+ 			return err;
+ 		}
+ 
+ 		/* no transmission -> no timeout monitoring */
+ 		hrtimer_cancel(tx_hrt);
+@@ -1407,34 +1408,34 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+ 
+ 	return size;
+ 
+ err_out_drop:
+ 	/* claimed but nothing sent yet - no timer to cancel */
+-	spin_lock_bh(&so->rx_lock);
++	spin_lock_bh(&so->sm_lock);
+ 	goto err_out_drop_locked;
+ err_event_drop:
+ 	/* interrupted or shut down while waiting on our own transfer */
+-	spin_lock_bh(&so->rx_lock);
++	spin_lock_bh(&so->sm_lock);
+ 
+ 	/* new transfer already started by concurrent sendmsg()? */
+ 	if (READ_ONCE(so->tx_gen) != my_gen) {
+ 		/* don't touch timers and states of the new transfer */
+-		spin_unlock_bh(&so->rx_lock);
++		spin_unlock_bh(&so->sm_lock);
+ 		return err;
+ 	}
+ 
+ 	hrtimer_cancel(&so->txfrtimer);
+ 	hrtimer_cancel(&so->txtimer);
+ 	hrtimer_cancel(&so->echotimer);
+ err_out_drop_locked:
+-	/* release the claim; so->rx_lock still held from above */
++	/* release the claim; so->sm_lock still held from above */
+ 	WRITE_ONCE(so->cfecho, 0);
+ 
+ 	/* only claim to IDLE if isotp_release() has not taken over */
+ 	if (READ_ONCE(so->tx.state) != ISOTP_SHUTDOWN)
+ 		WRITE_ONCE(so->tx.state, ISOTP_IDLE);
+-	spin_unlock_bh(&so->rx_lock);
++	spin_unlock_bh(&so->sm_lock);
+ 	wake_up_interruptible(&so->wait);
+ 
+ 	return err;
+ }
+ 
+@@ -1500,17 +1501,17 @@ static int isotp_release(struct socket *sock)
+ 	while (READ_ONCE(so->tx.state) != ISOTP_IDLE &&
+ 	       wait_event_interruptible(so->wait,
+ 					READ_ONCE(so->tx.state) == ISOTP_IDLE) == 0)
+ 		;
+ 
+-	/* claim the socket under so->rx_lock like sendmsg() does, so its
++	/* claim the socket under so->sm_lock like sendmsg() does, so its
+ 	 * claim can't race the forced ISOTP_SHUTDOWN below; force it
+ 	 * unconditionally, even when a signal cut the wait above short
+ 	 */
+-	spin_lock_bh(&so->rx_lock);
++	spin_lock_bh(&so->sm_lock);
+ 	WRITE_ONCE(so->tx.state, ISOTP_SHUTDOWN);
+-	spin_unlock_bh(&so->rx_lock);
++	spin_unlock_bh(&so->sm_lock);
+ 	WRITE_ONCE(so->rx.state, ISOTP_IDLE);
+ 
+ 	/* forced SHUTDOWN may have skipped IDLE (gave up on a signal) */
+ 	wake_up_interruptible(&so->wait);
+ 
+@@ -2098,11 +2099,11 @@ static int isotp_init(struct sock *sk)
+ 		      CLOCK_MONOTONIC, HRTIMER_MODE_REL_SOFT);
+ 	hrtimer_setup(&so->txfrtimer, isotp_txfr_timer_handler,
+ 		      CLOCK_MONOTONIC, HRTIMER_MODE_REL_SOFT);
+ 
+ 	init_waitqueue_head(&so->wait);
+-	spin_lock_init(&so->rx_lock);
++	spin_lock_init(&so->sm_lock);
+ 
+ 	spin_lock(&isotp_notifier_lock);
+ 	list_add_tail(&so->notifier, &isotp_notifier_list);
+ 	spin_unlock(&isotp_notifier_lock);
  
 
 -- 
