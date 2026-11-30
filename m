@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796070304;
-	b=MwNGFJ4XNp7sG6vOpHEtD0zaFrxP+bXHpMITYP/wfRSr8Kxma8IOhDXhBGoi8RZR/06N
-	 Ca0dTrHs7+OalRfVHquk9D8Culcm0loUsAgoCZI4PAaFKBnBxhsX2TJ/x5NANQ5L1QI3v
-	 Lxn+O1okKhfCL1LsKQLse+tE/JUpzj6dcrTRq043fYc/GZIJHstsklyXeVbYa6EWxV5zB
-	 mPLJSl8dbeQgor8NaOQ3T4Gvgmtti8WZ+sHfal/IflxsFm5RiLQP08Btz9595xFxDdEAA
-	 rlGVvNzFL0dEZX7tI+RWGNnYZhOoBvMoYYnYrIMC11Dgkg3geA9qt8xP/TlX8UW+HHg==
+	t=1796070305;
+	b=AJDR3QFj7+kDUH/x7oED88QQzd5VzoeMpSgNUN+pgADDE7Xpsu/RGTxmECyBGOD8wThI
+	 PxiP/M2t2YAsub+k6mkgyc1JuhBG/JIvnx+RAAYkkQGHHClCIwuhy317nkpBc67mWQKmW
+	 MF67RCwtdeBP7rEhx/C7G9PMqn566gRIi4LMBuksRPZ4CX7XCLtoUuORKn+RqzNMVjzqT
+	 MeOKFSbh9QIuCaY5elogthNsTUs0yOwf0tkfejrQMD39g4FWIYrh5uKnrEhCwPvmQ3gLy
+	 1BsP0BlXJxi5qwgzUoLmj4wuiENl7sYDhAV8ngIJje+juxV92ZZN06c+91VZWtSUMOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070305;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=e20W0qOIkjwwNSIe0ctdj8w9+q/WvrkfakIdRpXeeAY=;
-	b=a2pihgMGH4LiKvTLQN9OJIXnR0nBzW+s3vopfUxkgSwQg+YODtcs+0WtDYr6/mcwSvyP
-	 wPr4NwpQwKXtcgk8DyQR2iLfYuOiRRo+Vwy4VjpDg9aob5+0wnISd74Z0p73iueslDyJe
-	 KulMJD4rP8sNb5IP1DxW1av/OaptjYcJXIqGCBTETgbY6qLnS0xIPiz47k/g4yvqL8ozw
-	 qjvi8xe2noIcZlHjK6G9fhn+1aAuQH7cdqSs+1gIv/37fXEEWYaDpFtiAnojMKhzXYe1g
-	 ar2jXOTjLv1gLTi9XVVkoOxWhiQSt4ulQ8f/JzPzEKSSm0W4ZZo0v0n/ot1SagMRvSA==
+	bh=XukiXccpdVGvAqQg41ZzTEHjjm2z0zCu6pV2Tp7oH2I=;
+	b=0hASbMCpwlxN72EnbPa0LvPksaGuV+U1D3dN45Jb7FKlOos2szJVYrQNmpPI2px7uh/G
+	 SNzzf5UHbcz5Y/OUgfZbytK3w06CSJnba4H+fbeVJoop4Xnj0iuQXjYSDONmWmz53WCJ+
+	 xJUvicPLCc0r45i4g5sZ/0ksHYgLu1GBjvvFH0Q+sHcc54EvhpLLGCH77ojTshnyzBCyV
+	 2QmnT70IST1SqnqxjUezVtazzQh2zvRGkh+qEtkbeO6Gf3Mma8KgDXnOFTNRZupeOifR/
+	 OaxBOtglt7dmzdir/JQrHNlR52Hz0NQUFOfEXcW6RcZEQomh+smEIcJMg/wWbIcpeVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7Pr0Sfm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KE6amCCL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C7AE606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF73606A31A
 	for <linux-can@vger.kernel.org>; Mon, 30 Nov 2026 20:25:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7Pr0Sfm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1F5C1F000C1;
-	Mon, 30 Nov 2026 20:25:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KE6amCCL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79C731F00897;
+	Mon, 30 Nov 2026 20:25:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796070303;
-	bh=e20W0qOIkjwwNSIe0ctdj8w9+q/WvrkfakIdRpXeeAY=;
+	s=k20260515; t=1796070304;
+	bh=XukiXccpdVGvAqQg41ZzTEHjjm2z0zCu6pV2Tp7oH2I=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=L7Pr0SfmEgMp6cdoYHku2Ey9g9W2mlIQQs2+RBkcWBPyRX2EGvqW2RKqtSFm9bjCs
-	 Mr7e7+JC2ky1qeCVHSeXm4NIAg/yyS9zOrct13Gqn6pNKtI3QrISgO0f1E7U631EoY
-	 /zDqRl9IewNizTaodYhE7kDjw9CPmfGc119UfOLMHNH9BFup/wp7hFNlsP8nu9QedY
-	 iYqKMPrDlDnAuVf0difi1uVmSQigKuJKjBHthqKsnXF2uUou/ki34OU8MJEJAx1voX
-	 P9zuIZsR3tAxX9G/nxtqFNXWIr1gtqmSowlU/eyLWpPxWXS+REM+KaXvwN9L/ImYDp
-	 O+eHKGh2FV3vw==
-Subject: Re: [PATCH can-next v2 03/22] can: enable memcg accounting for user
- triggered allocations
+	b=KE6amCCL7OFfM/cp1pK3lAqxDCmG7KAsrtu7TyQD0/GAj+yLzWF5xgbCHjwWbl14D
+	 jB/G/w+FG/HOvfUE1a3iTe2crz0UCds4PjjLWE1Pv254qe6exKEF/a+uSYIrV+O7S9
+	 5nPQjawwu8Ela4UlL/EaR31AsfvSpp+t/kDeLK6jWrxdhiYUJDrMYjo2Xd/opqWIy4
+	 LoFMVdo46/jSUgFO3sV94HdwGugNsyTrV8D1CVt1BfoQs07Is1J+cqlQAliOmkq6sO
+	 5wlGw36oyohlFNnu5U2DbDMVi5fbhO8cNNr/lmdPaM4Fa/EKfwtfdcGRLpVtP6PQNS
+	 rNBXA+VwtpVvQ==
+Subject:
+ Re: [PATCH can-next v2 04/22] can: isotp: do not send FC.OVFLW in listen mode
 From: netdev-bot+sashiko@kernel.org
 To: socketcan@hartkopp.net
 Cc: linux-can@vger.kernel.org, mkl@pengutronix.de, kuba@kernel.org
-Date: Mon, 30 Nov 2026 20:25:03 +0000
-Message-ID: <179607030314.3142.114330154828701454@kernel.org>
-In-Reply-To: <20261128-getsockopt-memcg-isotp-v2-3-034ba95e17a4@hartkopp.net>
-References: <20261128-getsockopt-memcg-isotp-v2-3-034ba95e17a4@hartkopp.net>
-X-sashiko-severity: Medium
+Date: Mon, 30 Nov 2026 20:25:04 +0000
+Message-ID: <179607030408.3142.17546637288293835782@kernel.org>
+In-Reply-To: <20261128-getsockopt-memcg-isotp-v2-4-034ba95e17a4@hartkopp.net>
+References: <20261128-getsockopt-memcg-isotp-v2-4-034ba95e17a4@hartkopp.net>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
@@ -62,94 +62,81 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch says it charges user-triggered CAN allocations to
-  the cgroup so a process cannot bypass its memory limit.
+- [Low] This patch moves the CAN_ISOTP_LISTEN_MODE check into
+  isotp_send_fc() (net/can/isotp.c:297-299), so the function now returns…
 
 --
 
-can: enable memcg accounting for user triggered allocations
+can: isotp: do not send FC.OVFLW in listen mode
 
-This commit charges user triggered CAN allocations to the memory cgroup
-of the allocating process. That covers the socket structures, receivers,
-BCM ops and frame arrays, the raw and j1939 filters, the isotp TX buffer
-and j1939_priv. The isotp RX buffer, which is allocated in softirq
-context, is deliberately left unaccounted.
-
-Link: https://lore.kernel.org/linux-can/350df96b-5f69-490e-b39e-ed6e9bca4754@hartkopp.net/
+This patch moves the CAN_ISOTP_LISTEN_MODE check out of isotp_rcv_ff() and
+isotp_rcv_cf() and into isotp_send_fc(). With this change a listen mode
+socket sends no flow control frames at all. That includes the FC.OVFLW
+frame sent when the FF_DL exceeds the receive buffer.
 
 > diff --git a/net/can/isotp.c b/net/can/isotp.c
-> index 98a7e489ca3e5..3b83507a8c21b 100644
+> index 3b83507a8c21b..650d93e84c8eb 100644
 > --- a/net/can/isotp.c
 > +++ b/net/can/isotp.c
-> @@ -609,7 +609,12 @@ static int isotp_rcv_ff(struct sock *sk, struct canfd_frame *cf, int ae)
->  	if (so->rx.len + ae + off + ff_pci_sz < so->rx.ll_dl)
+> @@ -294,6 +294,10 @@ static int isotp_send_fc(struct sock *sk, int ae, u8 flowstatus)
+>  	struct isotp_sock *so = isotp_sk(sk);
+>  	int can_send_ret;
+>  
+> +	/* no creation of flow control frames in listen mode */
+> +	if (so->opt.flags & CAN_ISOTP_LISTEN_MODE)
+> +		return 0;
+> +
+>  	nskb = alloc_skb(so->ll.mtu, gfp_any());
+>  	if (!nskb)
 >  		return 1;
+> @@ -643,10 +647,6 @@ static int isotp_rcv_ff(struct sock *sk, struct canfd_frame *cf, int ae)
+>  	hrtimer_start(&so->rxtimer, ktime_set(ISOTP_FC_TIMEOUT, 0),
+>  		      HRTIMER_MODE_REL_SOFT);
 >  
-> -	/* PDU size > default => try max_pdu_size */
-> +	/* PDU size > default => try max_pdu_size
-> +	 *
-> +	 * This buffer is not accounted to a memory cgroup: In softirq
-> +	 * context the charge would either have to be forced beyond the
-> +	 * limit of the cgroup or the reception would fail at the limit.
-> +	 */
->  	if (so->rx.len > so->rx.buflen && so->rx.buflen < max_pdu_size) {
->  		u8 *newbuf = kmalloc(max_pdu_size, GFP_ATOMIC);
+> -	/* no creation of flow control frames */
+> -	if (so->opt.flags & CAN_ISOTP_LISTEN_MODE)
+> -		return 0;
+> -
+>  	/* send our first FC frame */
+>  	isotp_send_fc(sk, ae, ISOTP_FC_CTS);
+>  	return 0;
 
-[Severity: Medium]
+[Severity: Low]
+This isn't a bug, but is the comment just above this hrtimer_start() in
+isotp_rcv_ff() still accurate?
 
-Does leaving this buffer uncharged really avoid the overshoot that the
-comment describes?
+    /* start rx timeout, isotp_send_fc() restarts it */
+    hrtimer_start(&so->rxtimer, ktime_set(ISOTP_FC_TIMEOUT, 0),
+                  HRTIMER_MODE_REL_SOFT);
 
-isotp_rcv_ff() stores the buffer in so->rx.buf. It is freed only in
-isotp_sock_destruct():
+In listen mode, the new early return in isotp_send_fc() skips three steps
+at the end of the function:
 
-	if (so->rx.buf != so->rx.sbuf)
-		kfree(so->rx.buf);
+    so->rx.bs = 0;
+    so->lastrxcf_tstamp = ktime_set(0, 0);
+    hrtimer_start(&so->rxtimer, ...);
 
-So it stays pinned for the whole life of the socket.
+Before this patch, the listen mode exception was written out at each call
+site. Now isotp_send_fc() is called in listen mode but does not restart
+rxtimer, so the comment is only true some of the time.
 
-This path only runs once the administrator has raised the max_pdu_size
-module parameter (it can go up to MAX_PDU_SIZE, 1025 * 1024). After
-that, each isotp socket that receives one large First Frame keeps up to
-about 1 MiB that the memcg never sees. The socket itself is now charged
-through sk_alloc(GFP_KERNEL_ACCOUNT), and it is only about 17 KB.
+isotp_rcv_cf() has the same comment before its isotp_send_fc() call.
 
-The commit message rejects charging because a forced GFP_ATOMIC charge
-"allows a cgroup to exceed its limit by up to max_pdu_size per socket".
-Leaving the buffer uncharged allows the same overshoot per socket, and
-it also hides the memory from the cgroup.
+Runtime behavior doesn't change at this commit, because both hrtimer_start()
+calls use ktime_set(ISOTP_FC_TIMEOUT, 0). Later in the series
+(bf53ca579974), isotp_send_fc() restarts the timer with
+ktime_set(ISOTP_FC_TIMEOUT, so->frame_txtime) while the callers still use
+0, and the comments stay the same. Someone reading the comment would then
+expect a listen mode socket to get the frame_txtime extended timeout.
 
-try_charge_memcg() forces the charge for __GFP_HIGH, so a forced charge
-would at least count the memory. Later charges in process context, such
-as new sk_alloc() calls, would then hit the limit. That would trigger
-memcg reclaim or OOM against the cgroup responsible for the memory.
-
-Can an unprivileged user open many isotp sockets and send large First
-Frames on the same interface to pin memory well beyond the cgroup limit?
-Two ways to send them are a CAN_RAW socket with local loopback, or vcan
-in a user-owned netns.
-
-If so, the commit message's own concern ("The OOM killer can not
-attribute this kernel memory to the responsible process") still applies
-to this buffer. Would charging it to the socket's memcg with
-set_active_memcg() and GFP_ATOMIC | __GFP_ACCOUNT be the better choice
-here?
-
->  
-> @@ -1194,7 +1199,7 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
-
-[ ... ]
+Could the comment be reworded, for example "isotp_send_fc() restarts it
+when an FC is actually sent (not in listen mode)"?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261128-getsockopt-memcg-isotp-v2-0-034ba95e17a4%40hartkopp.net
