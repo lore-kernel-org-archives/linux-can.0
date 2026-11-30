@@ -1,82 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796047070;
-	b=DyGJavJjqqHYS918yq9wM4p7/UfWwl8SPG1zfHtfqjwWIeMHFQ5xCYRy8fM5TWzuUJie
-	 U0piWrIaWTeZziq+CMHgtx8hRyRmTzWRne28FvhppjeAl+GkNkoaFLR3P1ao/6QVXKk6H
-	 JgoEXOOZySAE4T6U5q+1hhOrNG+ABDutTZ5r9V2pV4sX2EtfBwCmDATj3FMxuHPq+0WpX
-	 J4fyZcGSY+419NepYrucxp2Z9x8a9hFBwy/ApRqtXTSuyNYXo6f2qkbck1Gej/LdKZrqV
-	 lERmNL7LbeRqKgX97y8vtjgSqsj2BxI5djfFEIu6laoqVEBwpBe+Guo0pZijRNMqEDw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796047070;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=VWez6h9TtjM3ZyvkK0oIXaL6wFSmFqiiXRx/huQc1AI=;
-	b=CbCGBGunOLf1hVGutSPUJ72jA+eDUi6Gix+9wI9x1C1V4SA0kRapE13eLpHiOpRf26OG
-	 qpUq1MfMLwe0ai0RcJaXSn6Gg12NVjYi938CjIaeIrCbqEJK32GkzzukSol6fbFHjVyc+
-	 EmNCRGwpk9L9/LkAM50BAXe/wBNmIMjD7LifFY93Xz/mUtH9mXh5udcQ+UdYi6qxUXqZh
-	 A75CmTw852Wf2rFnn8q+4bbv617wphgGWzUaaulHWhvv4WY/7Z+Q6JZ7coGxBZd4FU83h
-	 rSzcXENThCCS2uUu5bypscrIBn1ug4spIJ0q/H3ispLyyQSA4kpySDDjnBkDPQGu9MA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZtMEw8CP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796070304;
+	b=MwNGFJ4XNp7sG6vOpHEtD0zaFrxP+bXHpMITYP/wfRSr8Kxma8IOhDXhBGoi8RZR/06N
+	 Ca0dTrHs7+OalRfVHquk9D8Culcm0loUsAgoCZI4PAaFKBnBxhsX2TJ/x5NANQ5L1QI3v
+	 Lxn+O1okKhfCL1LsKQLse+tE/JUpzj6dcrTRq043fYc/GZIJHstsklyXeVbYa6EWxV5zB
+	 mPLJSl8dbeQgor8NaOQ3T4Gvgmtti8WZ+sHfal/IflxsFm5RiLQP08Btz9595xFxDdEAA
+	 rlGVvNzFL0dEZX7tI+RWGNnYZhOoBvMoYYnYrIMC11Dgkg3geA9qt8xP/TlX8UW+HHg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070304;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=e20W0qOIkjwwNSIe0ctdj8w9+q/WvrkfakIdRpXeeAY=;
+	b=a2pihgMGH4LiKvTLQN9OJIXnR0nBzW+s3vopfUxkgSwQg+YODtcs+0WtDYr6/mcwSvyP
+	 wPr4NwpQwKXtcgk8DyQR2iLfYuOiRRo+Vwy4VjpDg9aob5+0wnISd74Z0p73iueslDyJe
+	 KulMJD4rP8sNb5IP1DxW1av/OaptjYcJXIqGCBTETgbY6qLnS0xIPiz47k/g4yvqL8ozw
+	 qjvi8xe2noIcZlHjK6G9fhn+1aAuQH7cdqSs+1gIv/37fXEEWYaDpFtiAnojMKhzXYe1g
+	 ar2jXOTjLv1gLTi9XVVkoOxWhiQSt4ulQ8f/JzPzEKSSm0W4ZZo0v0n/ot1SagMRvSA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7Pr0Sfm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9AE9606A682;
-	Mon, 30 Nov 2026 13:57:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9AE9606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C7AE606A31A
+	for <linux-can@vger.kernel.org>; Mon, 30 Nov 2026 20:25:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZtMEw8CP
-Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.4.pengutronix.de [10.17.1.12])
-	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 6E722205BAD;
-	Mon, 30 Nov 2026 14:57:43 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796047063;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=VWez6h9TtjM3ZyvkK0oIXaL6wFSmFqiiXRx/huQc1AI=;
-	b=ZtMEw8CP3bMqwXHQp7GisNY8+zKxjmq3hv2IZX63hHXGEBjO8QKV3FFF21WaPT8telbouB
-	+0PykxflO38ZHSB8oQqdVkXITWIpBb5WAiMcsUu6Vu6BJbSHPUnEjN+wtsTYTPLr1Tetlt
-	l0gonccmuiv8t/naRbLoHXhG0yzY9uaqTuePQrCuTawRV5LFzZcdPMy+5ag00Bo6kt5dxI
-	CLBxzkMo1fDAXGqcL61LDzPiUy3TQOBC9i8FDZOjTcguUaI0y7qzYdP0Pvw7/8zVozgJ5o
-	2ojwt57GDX4ae7AiLbsy/H3+3+jU8q5gqQifGbqxQFYQNOzGh5wKO5YTeeDhGA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796047063;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=VWez6h9TtjM3ZyvkK0oIXaL6wFSmFqiiXRx/huQc1AI=;
-	b=HBFOuo5kTo5DGMxB6V33ymjYSBSUoBZncF8lq4U3WOBCs3OFa7Jtp2ReiGMbBz+bsBCFGu
-	0yep45ULNuA3OX0rcMZIyFCgvNQ7ECWUU7sfGnkmQ1yvMq4V/+DFvseEINM9DXV/J+LCpE
-	EyayB52I5Gth2uhbEEk52Oj8W/dNCAAOUs3jg+Cx2ELzZRsdiBFQAXJxkHMUFY+KIRY3z0
-	md/sVuzMfioYkGR3AkDrIaHgMhphJAJVsrR7daBJdoEYPuHksv2jbf1nrZxZ5RpgvT1UoD
-	HtAXbBbssFWASGC5teNMfep1J6gcFRwSDxuK5FTk4CoN9gfbRoLx8SmbV8kASw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796047063; a=rsa-sha256;
-	cv=none;
-	b=JHN4SGf5cgHEdiOqmdDji3PlEknpZlDUd/mYcBFdS0aEiESGQEnDXgfS9ppkdQQ3wIkIHd
-	WjvVeAmGZdvhoVN0K3URcOvGDVX8fsYPzwTpKjQupz2SfFbJS+6n/2mYEMJJTqA3i0tDFi
-	s5nu5jmAe5duIP8w5q/D4yN/UeYAfNi5gVBt7mzrgA7PpdOkkXaIc2YUaIgoIichrKbDI+
-	1bu3st+Hhnr6JROXiuaCZ6UTZvhHZukl8+BmgNy9z70p8FVTkO72BT6AI7F6Jivh8VwOK2
-	v14NHfaEp0v28Wecxy4KLGOSNQgyxyZMpTSck0Symzlv1QACMak3G8a3NYyq0Q==
-Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
-	id 5609B380329; Mon, 30 Nov 2026 14:57:43 +0100 (CET)
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-Date: Mon, 30 Nov 2026 14:57:41 +0100
-Subject: [PATCH can-next v7 1/9] selftests: can: install net/lib.sh with
- the CAN tests
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7Pr0Sfm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1F5C1F000C1;
+	Mon, 30 Nov 2026 20:25:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796070303;
+	bh=e20W0qOIkjwwNSIe0ctdj8w9+q/WvrkfakIdRpXeeAY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=L7Pr0SfmEgMp6cdoYHku2Ey9g9W2mlIQQs2+RBkcWBPyRX2EGvqW2RKqtSFm9bjCs
+	 Mr7e7+JC2ky1qeCVHSeXm4NIAg/yyS9zOrct13Gqn6pNKtI3QrISgO0f1E7U631EoY
+	 /zDqRl9IewNizTaodYhE7kDjw9CPmfGc119UfOLMHNH9BFup/wp7hFNlsP8nu9QedY
+	 iYqKMPrDlDnAuVf0difi1uVmSQigKuJKjBHthqKsnXF2uUou/ki34OU8MJEJAx1voX
+	 P9zuIZsR3tAxX9G/nxtqFNXWIr1gtqmSowlU/eyLWpPxWXS+REM+KaXvwN9L/ImYDp
+	 O+eHKGh2FV3vw==
+Subject: Re: [PATCH can-next v2 03/22] can: enable memcg accounting for user
+ triggered allocations
+From: netdev-bot+sashiko@kernel.org
+To: socketcan@hartkopp.net
+Cc: linux-can@vger.kernel.org, mkl@pengutronix.de, kuba@kernel.org
+Date: Mon, 30 Nov 2026 20:25:03 +0000
+Message-ID: <179607030314.3142.114330154828701454@kernel.org>
+In-Reply-To: <20261128-getsockopt-memcg-isotp-v2-3-034ba95e17a4@hartkopp.net>
+References: <20261128-getsockopt-memcg-isotp-v2-3-034ba95e17a4@hartkopp.net>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -86,77 +61,95 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-j1939-selftests-v7-1-2491693ccb8d@pengutronix.de>
-References: <20261130-j1939-selftests-v7-0-2491693ccb8d@pengutronix.de>
-In-Reply-To: <20261130-j1939-selftests-v7-0-2491693ccb8d@pengutronix.de>
-To: Robin van der Gracht <robin@protonic.nl>, 
- Oliver Hartkopp <socketcan@hartkopp.net>, 
- Marc Kleine-Budde <mkl@pengutronix.de>, Shuah Khan <shuah@kernel.org>
-Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Felix Maurer <fmaurer@redhat.com>, Vincent Mailhol <mailhol@kernel.org>, 
- =?utf-8?q?Alexander_H=C3=B6lzl?= <alexander.hoelzl@gmx.net>, 
- Chaosheng Qu <quchaosheng000406@163.com>, 
- Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>, 
- Oleksij Rempel <o.rempel@pengutronix.de>
-X-Mailer: b4 0.14.2
 
-Add ../lib.sh and ../lib/sh/*.sh to TEST_INCLUDES. net/lib.sh sources
-lib/sh/defer.sh. The install needs lib.sh and the lib/sh scripts.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-test_raw_filter.sh sources ../lib.sh, but the Makefile does not install
-lib.sh. A full selftest install works, because the net tests install
-lib.sh. An install of only net/can does not work. The installed
-test_raw_filter.sh cannot find lib.sh.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-Found by installing the tests with "make TARGETS=net/can install". With
-this change the installed test_raw_filter.sh runs.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 77442ffa83e8 ("selftests: can: Import tst-filter from can-tests")
-Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
----
-Q: why is this fix part of a can-next series?
-A: j1939_lib.sh, added later in this series, sources ../lib.sh as
-well, so the J1939 tests need this install too.
+- [Medium] The patch says it charges user-triggered CAN allocations to
+  the cgroup so a process cannot bypass its memory limit.
 
-Changes in v7:
-- No changes.
+--
 
-Changes in v6:
-- No changes.
+can: enable memcg accounting for user triggered allocations
 
-Changes in v5:
-- No changes.
+This commit charges user triggered CAN allocations to the memory cgroup
+of the allocating process. That covers the socket structures, receivers,
+BCM ops and frame arrays, the raw and j1939 filters, the isotp TX buffer
+and j1939_priv. The isotp RX buffer, which is allocated in softirq
+context, is deliberately left unaccounted.
 
-Changes in v4:
-- No changes.
+Link: https://lore.kernel.org/linux-can/350df96b-5f69-490e-b39e-ed6e9bca4754@hartkopp.net/
 
-Changes in v3:
-- No changes.
+> diff --git a/net/can/isotp.c b/net/can/isotp.c
+> index 98a7e489ca3e5..3b83507a8c21b 100644
+> --- a/net/can/isotp.c
+> +++ b/net/can/isotp.c
+> @@ -609,7 +609,12 @@ static int isotp_rcv_ff(struct sock *sk, struct canfd_frame *cf, int ae)
+>  	if (so->rx.len + ae + off + ff_pci_sz < so->rx.ll_dl)
+>  		return 1;
+>  
+> -	/* PDU size > default => try max_pdu_size */
+> +	/* PDU size > default => try max_pdu_size
+> +	 *
+> +	 * This buffer is not accounted to a memory cgroup: In softirq
+> +	 * context the charge would either have to be forced beyond the
+> +	 * limit of the cgroup or the reception would fail at the limit.
+> +	 */
+>  	if (so->rx.len > so->rx.buflen && so->rx.buflen < max_pdu_size) {
+>  		u8 *newbuf = kmalloc(max_pdu_size, GFP_ATOMIC);
 
-Changes in v2:
-- New in v2. An install of net/can on its own left out net/lib.sh
-  (sashiko).
----
- tools/testing/selftests/net/can/Makefile | 2 ++
- 1 file changed, 2 insertions(+)
+[Severity: Medium]
 
-diff --git a/tools/testing/selftests/net/can/Makefile b/tools/testing/selftests/net/can/Makefile
-index 5b82e60a03e75ace2cae949ceeab09a497c96074..3adaa13dcbfa303c4be2bb6a9b5dbdac76d68260 100644
---- a/tools/testing/selftests/net/can/Makefile
-+++ b/tools/testing/selftests/net/can/Makefile
-@@ -6,6 +6,8 @@ CFLAGS += -Wall -Wl,--no-as-needed -O2 -g -I$(top_srcdir)/usr/include $(KHDR_INC
- 
- TEST_PROGS := test_raw_filter.sh
- 
-+TEST_INCLUDES := ../lib.sh $(wildcard ../lib/sh/*.sh)
-+
- TEST_GEN_FILES := test_raw_filter
- 
- include ../../lib.mk
+Does leaving this buffer uncharged really avoid the overshoot that the
+comment describes?
+
+isotp_rcv_ff() stores the buffer in so->rx.buf. It is freed only in
+isotp_sock_destruct():
+
+	if (so->rx.buf != so->rx.sbuf)
+		kfree(so->rx.buf);
+
+So it stays pinned for the whole life of the socket.
+
+This path only runs once the administrator has raised the max_pdu_size
+module parameter (it can go up to MAX_PDU_SIZE, 1025 * 1024). After
+that, each isotp socket that receives one large First Frame keeps up to
+about 1 MiB that the memcg never sees. The socket itself is now charged
+through sk_alloc(GFP_KERNEL_ACCOUNT), and it is only about 17 KB.
+
+The commit message rejects charging because a forced GFP_ATOMIC charge
+"allows a cgroup to exceed its limit by up to max_pdu_size per socket".
+Leaving the buffer uncharged allows the same overshoot per socket, and
+it also hides the memory from the cgroup.
+
+try_charge_memcg() forces the charge for __GFP_HIGH, so a forced charge
+would at least count the memory. Later charges in process context, such
+as new sk_alloc() calls, would then hit the limit. That would trigger
+memcg reclaim or OOM against the cgroup responsible for the memory.
+
+Can an unprivileged user open many isotp sockets and send large First
+Frames on the same interface to pin memory well beyond the cgroup limit?
+Two ways to send them are a CAN_RAW socket with local loopback, or vcan
+in a user-owned netns.
+
+If so, the commit message's own concern ("The OOM killer can not
+attribute this kernel memory to the responsible process") still applies
+to this buffer. Would charging it to the socket's memcg with
+set_active_memcg() and GFP_ATOMIC | __GFP_ACCOUNT be the better choice
+here?
+
+>  
+> @@ -1194,7 +1199,7 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+
+[ ... ]
 
 -- 
-2.47.3
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261128-getsockopt-memcg-isotp-v2-0-034ba95e17a4%40hartkopp.net
