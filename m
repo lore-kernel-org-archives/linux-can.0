@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796044026;
-	b=jzKQgIglQUk61c2EY38qL5WoLWIylElra+AYpXNe3LouyZ6euM/7bkCOeA2EYtgIRzId
-	 T7aB66B6JIos9/JZhyJUquJHiBoikaHhRLfLkMiNj6B6KJS4pJXqdT+r8cEi/pMAD6W9O
-	 KpKUdeqNHLK4gebahGIarpXuUgkLT1onTIl2AxF9uFKCyNoImVJ9PgppwYmMvDsEc361M
-	 vz40y0vlEi3Sjpy/4ei2oPU0MCKBVsmlhtj/JPXQwvj5jbqu//EW81I56ekFJ46w2cAvz
-	 Huu348B067GxtPxM9KVhCFRxpj+5sFuigzvAFGC26Z3Csi8Mu3nmcAuujigG7cMGk+A==
+	t=1796044027;
+	b=DaBVybexMQyLb/TgPbGHb78sjZjCjZb6S3i1PhnKyD6/uK0HnS9q3NWTmY9gYkS5ZAfq
+	 FqYpZrT7rZA4eOA3sszp6hD7KIBosvMcFmhAVC2FbzHB1vQGZZ3dFvAUdAWBBkkk1kxM6
+	 ABjm953txDEvdRsScK2MjinY8A8JavBSMxg/N5ufyF7/4658Dw/OkVuNsGwA4w1/V44vW
+	 JJinO4FeUAFMNndMxuaLU56zKdhejIgA3df9LzMGG31spz7StH+Fyth6Qml3eOFA9OLnR
+	 4/e3w2OZsl7DRMVQdUgn6gxGl4biHWQmKBQLe+GGgb8oji4F6zjCi4tuzbe2VnhsLSQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796044026;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=krQq8qzZXFpypv7fC9oqAVUziNPAmrfhgG31Y5FRIkg=;
-	b=um4B1u4aqxnUG+JvtyhzONDjzKui1Mvw2/4G4jq17J0w+wRTTraRKio7MVELoJz6Kmli
-	 M89k6KvQT193CxRJSCGKl1fPobu8rHx6fJkBQvI+L6vP6+BXWTSmnF9ZT6Dee+g97zW8P
-	 /VXYZ+oflmKvBQNGVfSjc9MNbTrr2VfqBJ7VrpbPlwzKrrGoilWAiDWzIh86cnERWOhNx
-	 kXnYF3W5rNZtn9k9F/SRPumH/SDeHi1oGCYSW96C3cP+MWwxjzm4BiS0arIWr3sQhDYrg
-	 M8hPH8j0QRxDw7hnqAGfWw58wtaOSaR29NQI105wq0lBadb1P3Xypd6e7FtTHTu9Khw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796044027;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=rnqzMzKLHYAFfhqfYUdC9XiKIGo9Os2sblxJreAP35A=;
+	b=e24fnCbZih2B2a5vT2JVFW5jUbc3qnuQtFCp6Q8Eee84stNNBj3XWQorR0siybhJ7y1x
+	 fuZkx5whbSHy+loR5y/qOceDJ5ZUhkf4Q/3qD0auECi1cU4JG8fmuYP0WyAX/vhvUoTGa
+	 m/Agzf/j/9OtZDIh1RIJaSYv8ZBXPm4fjiDI8iGUfYR0IDsQ/fZ29n3rfR6CJNQln5sSV
+	 rY3BUJnWuQZo97koZLUGHvNadStOlyOxJzSlGm9ssQ6ib7undrXGP/ndP5/tzQndLkaJm
+	 12mZBWchyGO5Zmk7A7XBeteDsSFe2suyAT66CNywKRYXiRGuH1/hOgbkYcoqhTVM3Lw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="REXU7Z/q";
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=XJWCdzI1;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E188606A325;
-	Mon, 30 Nov 2026 13:07:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E188606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC2D606A335
+	for <linux-can@vger.kernel.org>; Mon, 30 Nov 2026 13:07:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FC2D606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=REXU7Z/q
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=XJWCdzI1
 Received: from hardanger.blackshift.org (p20030102af17cb000b6919cc16900304.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:b69:19cc:1690:304])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 1533D205BA8;
-	Mon, 30 Nov 2026 14:07:01 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 4C133205BA4;
+	Mon, 30 Nov 2026 14:07:02 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796044021;
+	s=20260414; t=1796044022;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=krQq8qzZXFpypv7fC9oqAVUziNPAmrfhgG31Y5FRIkg=;
-	b=REXU7Z/qrUs16zBbEdtc2OqJTfW/YYVy8sbrEssjLQz3Y5DpjsIaJA7Eob+AQnh8rLIvne
-	M83VFgjvKMSaWdqE4VB9B09lMhZCDNWhgX4KgBQLO5yEOjZlBY7QW8KlZz9VSo1+d4PWnz
-	PU0CquXzGv4AmZ1qG6DsBNb5GsBjQKEdupH62LExwzzffcvVySn30jjnogtjBHHPSw11zp
-	J1+E8jP5V+dWIEK4Ph56+Kz7GZtngh4pJT1Ql40Z9DE/1hk4dotSjEksKXmxSNW+AQ60PE
-	UH9C/l2aN3LJvb7v+Gt0k5rqbcOsO4tL04ZRKw5u/+NiFB9eJprVslVyu4/c8w==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rnqzMzKLHYAFfhqfYUdC9XiKIGo9Os2sblxJreAP35A=;
+	b=XJWCdzI1ha+KtkRd0IFA+tnMgiz/aBV4i9QgQNdk0iWRVaqNMhgO5I7IkD6W1fUcWGd/t7
+	PatoKGa96A8e05TTBvUho7xSnN5dl4HPWxAHOat90azJhhYhpgpwZDu4wUL0kKrZRAo2WM
+	oc1pbQ96pmiv6QYkjhUK08/ArNka4kGQhkXRt/2EBw2/SscXmdlv9tgj3+j0/nfYWrkA8V
+	vAGG2noapTGREJh34PIZbUSFoC8qIGQbXrXjVNBOgKcGhjcuBlrsbAL7/cS6CrpGHoAnSd
+	Y/H72IFbnF5yV02cO8Q1g4YfFrBpH688KbrjHVSC1CxKTUDTYf/FBsL/iHAv3A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796044021;
+	s=20260414; t=1796044022;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=krQq8qzZXFpypv7fC9oqAVUziNPAmrfhgG31Y5FRIkg=;
-	b=KU1qltJGV1X1iOGfJ+oNDkuoDb8ycT/VB26/0+RE5OWLDyFWyi5r+Ot6dTufqqvbgHCwJH
-	GREtkkaOACAtbr2k8FLHS2h9Svhhf33wJ3+9/JUZJNegjC0A0N4moDRYDUwItkYdxxvB9K
-	oXFZ2xBXBZOearzgZLFu9z8K4SLlK6UIggI7Z0uDG/SVIlvVi/2/amy+yKmZF61Z9LD0Xk
-	g8WmUIMqr823kyAMKl8/zQz4Z92HUekU+M+gb/zxNbBdGkNmealkDgO4VO9XFNareUDIvW
-	jQzcPOwUJA/W1LGVyh+uatHOrevt66pmhCN82nSrb2K7hWflTt1gIeX344u8+w==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=rnqzMzKLHYAFfhqfYUdC9XiKIGo9Os2sblxJreAP35A=;
+	b=Vx/HdTIZ6hDMQHHteK6ODygDGHSfiNsCimdQ0+HkbavxufVRgyRpLUHh1B4BsUpgIHaJt2
+	NmxCSsv+y311Ty/dLePYh6YVmKcAfyQUCNJ8DhJruivpC01fq8lX6i2ALeZj5GaMgvAqiL
+	AjdpElhk464LncOgMBoke8dXjYfdAC2Zrh2+y2A8LTQEinzwTClYp/v1z8y3jrQBz8J+Go
+	Nl/pdLp5EEAZgNTlkKhvMFE54MKPY5FW7WQ/qrqbkTXSNjZEoM2M3dZao5WDo+7xvLl2Tw
+	5+Ne1HatTAHVUKBl+tP1HFLJCiSdeDxCqVIHca3BhMiV8NdVZq+Tr1a9QvFIoQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796044021; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796044022; a=rsa-sha256;
 	cv=none;
-	b=P9+4DwfK4k6zD6Bhn8paHlUhXqCtaArLoTQYr1n2bTI9kGNVMPe+xatoA9TDLHe+DLbHlB
-	HDfHl8LfA/wm8Mb/BE1pVEjnLrqyOFAipzhQfCoi4V0g99hgOcmdPodFuYfDn/8OSQ5C1H
-	ExTK+Z5MzTfINxl9qAbtMcRH4xQKuEUyqsJwTY5NLwlx0GB0PVwcXaIe8pRijYkL0bB6pF
-	mihtWzfV+kMSAsgtgRnOl+dpZbN1tTTFudGBHeaJOM70MWVt+S+RR/mhTfb24kP4cOqPjF
-	wvxUfkP7QO1DgGweJT/HyhhT9LZrO0fWd2/SrDfqP3fpqY2o+FdTGq7k5i/Tqw==
+	b=DvYO8MvXJQTtRKcWmo9cyzD+AY9fJqAQnmScv7iolX7V5ZDQMwplqCKE+JIB1a5aHu3D2a
+	gQwD3EAj84p3Y5pYmLtzhs1W+YYFpwq0jrOx28j3AFStbV4R44+tjNdICVw3TV0ELao85b
+	6biQimKZ1ZlRsix85Rtg6NTwNarhPQyGHwEnrzd72FZ/+RdzcyhHGob0lZTGbBreVEgIrl
+	ws1pGdZZh3ISePsu4tgHmWR7Br+tLIPHDPWydyBxHUndnHad5cEy18X499eHu4hg6DV5kG
+	eowV2ZpHHRo3U/codWT855ILY9q32AgQRkKnQi91y7CLmEdqPi4EAkKfUY7gWw==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH can-next v3 0/6] can: bittiming: fix defects in the
- userspace bit rate conversion and reject invalid timing constants
-Date: Mon, 30 Nov 2026 14:06:47 +0100
-Message-Id: <20261130-bittiming-fix-conversion-v3-0-e61f92dc76d0@pengutronix.de>
+Date: Mon, 30 Nov 2026 14:06:52 +0100
+Subject: [PATCH can-next v3 5/6] can: bittiming:
+ can_bittiming_const_valid(): reject unusable BRP bit timing constant
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -85,92 +86,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WPwW6DMBBEfyXyuYvWdiChp/xHlYMxC2xV25FtE
- FHEv8dQqbceRztvZvYlEkWmJD5PLxFp4cTBF6E/TsJOxo8E3BctFKpGopLQcc7s2I8w8Ao2+IX
- iDoE6G9SaukHWWhT8Eak4jugvYY0HT2sW999LmrtvsnlP3r1DDA7yFMn8leEVNbbyrJpKtVgjS
- EhpLuTkUn+5jc7wT2WD2/GJUw7xeTyxqKPw2Cs1/r93UYCgG7oaVJe6Vfr2ID/OOQbPa9WTuG/
- b9ga+c8Z9IAEAAA==
-X-Change-ID: 20261021-bittiming-fix-conversion-24a033ebf153
+Message-Id: <20261130-bittiming-fix-conversion-v3-5-e61f92dc76d0@pengutronix.de>
+References: <20261130-bittiming-fix-conversion-v3-0-e61f92dc76d0@pengutronix.de>
+In-Reply-To: <20261130-bittiming-fix-conversion-v3-0-e61f92dc76d0@pengutronix.de>
 To: Marc Kleine-Budde <mkl@pengutronix.de>, 
  Vincent Mailhol <mailhol@kernel.org>, 
  Oliver Hartkopp <socketcan@hartkopp.net>, 
  Wolfgang Grandegger <wg@grandegger.com>, 
  "David S. Miller" <davem@davemloft.net>
-Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
- Sureshkumar S <ssureshmsd7@gmail.com>, stable@vger.kernel.org, 
- YuanZhe Liu <25031212351@stu.xidian.edu.cn>, Bin Yu <byu@xidian.edu.cn>, 
- Cheng Wen <wencheng@xidian.edu.cn>
+Cc: kernel@pengutronix.de, linux-can@vger.kernel.org
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2903; i=mkl@pengutronix.de;
- h=from:subject:message-id; bh=N/xTUgRKYKyYDahrKYuSIpMMyOIYtbZEvcGKq9894Ao=;
- b=owGbwMvMwCV2xirl17qZay8xnlZLYsjmLXntwfXtul5X8tqXM3IPu93UylzgvlH1uOenaxptN
- 2v+WOv97ShlYRDjYpAVU2RZ+uOEokCgQ2nvy4RJMHNYmUCGMHBxCsBEDu1nZPjlmBvWfayxnTHw
- 38o/EjeUc/Y/OdArvvXoAWM11cN1YcYM/3QS6yUCV2UWm90xOaFxLuroyX0+km82Te5Qs5frbTn
- SzAwA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1125; i=mkl@pengutronix.de;
+ h=from:subject:message-id; bh=jz29LY+LiBYua86QlgtJA62puZU0/qZo0zKFSC4ys98=;
+ b=owGbwMvMwCV2xirl17qZay8xnlZLYsjmLfl0YTf7PE6fohuFVcbTq35ausUJNa2fck/AnXWvx
+ 9KZCytCO0pZGMS4GGTFFFmW/jihKBDoUNr7MmESzBxWJpAhDFycAjARkUWMDHdtHy1vl9qi9cD6
+ 8wpD7anSyUpRq81+ck62fy/Oo7BiXhvDP/VDDKkTgwzSNk4s+r3VP29/1iIjJ133V7PVst6sXTV
+ NhgEA
 X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
  fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
-This series combines all bit timing relates fixes into one series.
-Patch #1 and #2 are by Sureshkumar S, they say:
+Controllers may read their bit timing constants via USB, limit `brp_max` to
+a sensible value to avoid overflows in `can_fixup_bittiming()` and
+`can_calc_bittiming()`.
 
-can_calc_bittiming() converts a userspace supplied bit rate into hardware
-timing parameters. Two defects in that conversion are fixed here, both
-reachable through IFLA_CAN_BITTIMING on any CAN device that provides a
-bittiming_const, and both caused by 32 bit arithmetic on a value that
-userspace fully controls.
-
-Patch #1 fixes a potential divide-by-zero. If the 32 bit tsegall *
-bt->bitrate product wraps to zero for bit rates carrying enough factors of
-two, the following division faults. A bit rate of 16777216 is already
-enough, which is below the 20 Mbit/s CAN XL data bit rate ceiling.
-
-Patch #2 fixes the candidate rating, which applies abs() to an unsigned
-subtraction. A wrapped difference is read back as a small error, so a bit
-rate far outside what the controller can reach passes the 5% gate and is
-silently accepted instead of rejected.
-
-Both were found with a netlink fuzzer against dummy_can and verified under
-KASAN in QEMU. Testing covered the unpatched tree, patch #1 alone and the
-full series: bit rates from 125 kbit/s to 10 Mbit/s produce byte-identical
-bittiming at every step, patch #1 alone removes the oops, and patch #2
-turns the silently accepted out-of-range bit rates into -EINVAL.
-
-In addition to Sureshkumar S's patches fix another abs() on an unsigned
-subtraction in patch #3,
-
-YuanZhe Liu's patch #4 rejects unusable bit timing constants.
-
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
-Changes in v3:
-- patch #1: reject divisor exceeding 32 bit instead of using 64 bit math
-- patch #4: rename constant
-- patch #5: new
-- patch #6: new
-- Link to v2: https://patch.msgid.link/20261130-bittiming-fix-conversion-v2-0-36e8a0275923@pengutronix.de
+ drivers/net/can/dev/dev.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-Marc Kleine-Budde (3):
-      can: bittiming: can_update_sample_point(): fix sample point error calculation on unsigned operands
-      can: bittiming: can_bittiming_const_valid(): reject unusable BRP bit timing constant
-      can: bittiming: can_fixup_bittiming(): reject too high values for prop-seg/phase-seg1
+diff --git a/drivers/net/can/dev/dev.c b/drivers/net/can/dev/dev.c
+index 705c1968b3a6..24fdcd0c8842 100644
+--- a/drivers/net/can/dev/dev.c
++++ b/drivers/net/can/dev/dev.c
+@@ -601,6 +601,11 @@ static int can_get_termination(struct net_device *ndev)
+  */
+ #define CAN_BIT_TIME_TQ_MAX 1024
+ 
++/* Upper bound for the maximum bit rate prescaler. The limit keeps the multiplication
++ * `brp * can_bit_time()` bounded.
++ */
++#define CAN_BITTIMING_CONST_BRP_MAX 65536
++
+ static bool
+ can_bittiming_const_valid(const struct can_bittiming_const *btc)
+ {
+@@ -626,6 +631,9 @@ can_bittiming_const_valid(const struct can_bittiming_const *btc)
+ 	    bit_time > CAN_BIT_TIME_TQ_MAX)
+ 		return false;
+ 
++	if (btc->brp_max > CAN_BITTIMING_CONST_BRP_MAX)
++		return false;
++
+ 	return true;
+ }
+ 
 
-Sureshkumar S (2):
-      can: bittiming: can_calc_bittiming(): fix potential divide-by-zero
-      can: bittiming: can_calc_bittiming(): fix bitrate error calculation on unsigned operands
-
-YuanZhe Liu (1):
-      can: bittiming: register_candev(): reject unusable bit-timing constants
-
- drivers/net/can/dev/bittiming.c      |  8 +++-
- drivers/net/can/dev/calc_bittiming.c | 12 ++++--
- drivers/net/can/dev/dev.c            | 82 ++++++++++++++++++++++++++++++++++--
- 3 files changed, 94 insertions(+), 8 deletions(-)
----
-base-commit: 81159a672c331993566a12ad8e07532b38355cba
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can-next.git master
-change-id: 20261021-bittiming-fix-conversion-24a033ebf153
-
-Best regards,
---  
-Marc Kleine-Budde <mkl@pengutronix.de>
+-- 
+2.53.0
 
