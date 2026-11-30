@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796070306;
-	b=zGpLloqakP9bsJrAebh+S/ScgU9C3+WdQ0tTQyXUKR8DmKO9JFHPweQzMW2YqxVFPaag
-	 dPf5fbqhxM9SY4FeCWvQE+sP5ugZ+uX8aa0ksfYaGnrfnWp3xqT3fpN+9p6lmmcxseJpH
-	 U0k/rKiSqmOUwCUkqf3oQG4ylBkYbs4E3HwxzCwzz4tS3sxXPTyO2wZcTdZQtFbitqH1q
-	 Vot8tSc4YD+ex3Gq2r8TTevhNxdRjT/rd4AqwIolQXAPv8mjymFHnX20qKhcb+1HPXnHP
-	 wzAoe+zTxyM2IqWbrZxujHzO2x8YT6uo0yBncpsFMA4nVDvEB5AO90RwjPOF5AAvN7Q==
+	t=1796070307;
+	b=pTmpOShQ7TWYM+Gkaazl7BH8u7q/rBBC3CfnCs7dLuktW4YSEYVXzXV8hErHnwgjBICw
+	 SXUcbxOh47oBZV/3VvUM4/BwsoiJ+Hw7+fARBZkkPULBE8zToA4BWWENIzf6YHfFDfyhI
+	 MvM+5wAQDQF4NhkEB8PRtePpoxZ+4fSfkWBmuOL0FBOr6HjSbgneHHWQCI4M7XsE618Wj
+	 WwTM19ClQA9tGY5em+5Gz0Kvrr1k7lr8r7X2AgQ/OqgvH3HF9uYTj4PbvSw6N8WLF/62m
+	 Dd49XbW2fbwNIQUe/Lr4QhoT8MffjR9WDhXlkuKfqrmdwi9U+QccYh4KaIMT187pnNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070306;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796070307;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=DhV58ZHacaWOHR1bMi73kguf9QK1ZGNKYQp5Ol+jOs8=;
-	b=Bpd6m3umPvmYOhcNGNSD/4QxdNwWJnGa+Jw/OQfkjL7uPH2FCWbg93ACYyKyU5D0AGT/
-	 uNGwp3W9+Rel/QnaobvqHPHLfsWa0oIf2pXwMrkm5MBEVPKtuEoWoVKSssaYiVdV2NNNE
-	 cXKqUyT6l0DlpfeuFH/oM3z1nCX+6CIfKldPqUhF2Q8DF5RytRHGQmWbzSa5TLfBQBjs0
-	 Y5Dq3PTxj7Wz9JccU8+so8aT2Aad01PiVvtZw5mO1SIzGxKUd1x0Z8V/WcfxgXgMxrQX4
-	 XZHX5VCFudyVJbczKDausriYiuOxbWvpI+lyI2Uk+fnhcAXsGOScaqyjfRtHoYRDNYw==
+	bh=+mwSuw2p+PCW2+WFOg39PAINaZYkPfHBBP8lkPLScI0=;
+	b=Y6SzgU4iTVxhTmx/dJbiquGnx7ibhs4cPn1ipxiY1LoZUyW/RAwaLJq5mkCq5TjhovKS
+	 3RN0MSU76hgk8Nzr731Y2jxyIk95ztFRnmMNiNDezhOe4ohyCvcUkfGE+EeFDe9sKOdyZ
+	 ASi+4QxVyJO0pXrHiFqb/OCBZnyRzePMVHKcwZQh5xh4gJox68w9jWILu0z+6JgU3ne7G
+	 xpELc3oE8Nt9nNeRWGES7QrO0cBsUvOFnymml5w3Vn5//ftSIlVfSRjletVhc6kSdbER9
+	 7tHyaj0gmQcirlgh2a0Ewe/2e9x5rT6Yjs9XueRHz9SDw9w2CBaXbwN5SlanwoSK8oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5NwWcDS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXiBlyOo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FFAA606A31A
-	for <linux-can@vger.kernel.org>; Mon, 30 Nov 2026 20:25:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F198606A31A
+	for <linux-can@vger.kernel.org>; Mon, 30 Nov 2026 20:25:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5NwWcDS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 163601F00897;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXiBlyOo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E40491F000C1;
 	Mon, 30 Nov 2026 20:25:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796070306;
-	bh=DhV58ZHacaWOHR1bMi73kguf9QK1ZGNKYQp5Ol+jOs8=;
+	s=k20260515; t=1796070307;
+	bh=+mwSuw2p+PCW2+WFOg39PAINaZYkPfHBBP8lkPLScI0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=N5NwWcDSBDZGXdgD/NiFBOcIpMuRkTmDpkawX2BP5eaUGCEqoTqB0aPX+GTuo8314
-	 ocdOj+PNmQ63MYQ4SGGl8eK+5mQplFmxv3hp+s1sYUn5BGMQ6fmHsj4eRJWsjBx1sG
-	 fJhop125zQ9zuO4CHZfdvz0+CXlnwY5MEK1Oqis2lQFcpCcEu+U/aGS2fmV9hzqpIS
-	 zxfxoLE8QzZMXngSU3/Qst53/N6Nau1BqMJxtmGE4vcD34wwwMJvGNNFyUgH+3q1OK
-	 Ir3ambVJDZ2QSEB+fbBS+qCJ0wun4W3xpSP7SmoKJ83EI1IikJPozmzUPADoI8Hdde
-	 fHoWftSr+hMGg==
-Subject: Re: [PATCH can-next v2 07/22] can: isotp: add the frame transmission
- time to the protocol timeouts
+	b=EXiBlyOoxwkwOw6Ba9aib0FNQUXwMFKjXZeQjNKeyqDn/HrKXsjOMLPnz2W2NKM8P
+	 XOPdalBIxX2xaAV91IUNMPUb8RcBIWSBD7nmKqhxZFoDkrjwk9EEJuHqXUAd09s7iA
+	 usHAYrxZgGKF/xuqrcl9DBApmGdl/oT4duSlOS+pDdh+WAvpZRDouajDTIKaa47uka
+	 vY1WE84LJUTpxN+VnYIjbutreN+y2vo//CeyAwVEq0FcP1Gp6srJZBlyWjAbocRDFp
+	 z5hsyW5/XmJEBvd1hqZZcbuYuAOXoJ7r5REsFobHsRKBihnorK1Ijqk82YPS2Q3kcC
+	 6RMWNSGa6aQAg==
+Subject: Re: [PATCH can-next v2 08/22] can: isotp: check the CAN FD tx_flags
+ in CAN_ISOTP_LL_OPTS
 From: netdev-bot+sashiko@kernel.org
 To: socketcan@hartkopp.net
 Cc: linux-can@vger.kernel.org, mkl@pengutronix.de, kuba@kernel.org
-Date: Mon, 30 Nov 2026 20:25:05 +0000
-Message-ID: <179607030563.3142.8598183944899731858@kernel.org>
-In-Reply-To: <20261128-getsockopt-memcg-isotp-v2-7-034ba95e17a4@hartkopp.net>
-References: <20261128-getsockopt-memcg-isotp-v2-7-034ba95e17a4@hartkopp.net>
-X-sashiko-severity: Low
+Date: Mon, 30 Nov 2026 20:25:06 +0000
+Message-ID: <179607030647.3142.13865631701044654929@kernel.org>
+In-Reply-To: <20261128-getsockopt-memcg-isotp-v2-8-034ba95e17a4@hartkopp.net>
+References: <20261128-getsockopt-memcg-isotp-v2-8-034ba95e17a4@hartkopp.net>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
@@ -62,102 +62,91 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The text this patch adds to
-  Documentation/networking/iso15765-2.rst (lines 211-218) says…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In isotp_setsockopt_locked() (net/can/isotp.c), the
+  CAN_ISOTP_LL_OPTS handler now stores tx_flags with CANFD_FDF ORed in…
 
 --
 
-can: isotp: add the frame transmission time to the protocol timeouts
+can: isotp: check the CAN FD tx_flags in CAN_ISOTP_LL_OPTS
 
-This patch adds so->frame_txtime to the rx timeout started in
-isotp_send_fc() and to the timer started in isotp_sendmsg(). That timer is
-the first FC timeout or, for SF and FC-less FF, the echo timeout. It also
-rejects frame_txtime values above 1 s and documents the new limit and
-behaviour.
+For CAN FD, this commit limits the CAN_ISOTP_LL_OPTS tx_flags to
+CANFD_BRS and CANFD_FDF. Any other flag now gets -EINVAL. For CAN FD it
+also ORs CANFD_FDF into the stored tx_flags, so that getsockopt()
+returns the flags of the created frames, and it documents the accepted
+flags.
 
-Closes: https://lore.kernel.org/linux-can/eb5e9618-3dbf-42cb-a635-752ff9fbcb99@hartkopp.net/
+> diff --git a/net/can/isotp.c b/net/can/isotp.c
+> index ce541e57d1979..ea3790a855827 100644
+> --- a/net/can/isotp.c
+> +++ b/net/can/isotp.c
+> @@ -1796,8 +1796,17 @@ static int isotp_setsockopt_locked(struct socket *sock, int optname,
+>  		    (ll->tx_dl > CAN_MAX_DLEN || ll->tx_flags != 0))
+>  			return -EINVAL;
+>  
+> +		/* only CANFD_BRS (and the CANFD_FDF marker) for CAN FD frames */
+> +		if (ll->mtu == CANFD_MTU &&
+> +		    (ll->tx_flags & ~(CANFD_BRS | CANFD_FDF)))
+> +			return -EINVAL;
+> +
+>  		memcpy(&so->ll, ll, sizeof(*ll));
+>  
+> +		/* CAN FD frames are always marked with CANFD_FDF */
+> +		if (so->ll.mtu == CANFD_MTU)
+> +			so->ll.tx_flags |= CANFD_FDF;
+> +
 
-> diff --git a/Documentation/networking/iso15765-2.rst b/Documentation/networking/iso15765-2.rst
-> index badcd16c070bb..1962209f2db5c 100644
-> --- a/Documentation/networking/iso15765-2.rst
-> +++ b/Documentation/networking/iso15765-2.rst
-> @@ -208,10 +208,14 @@ where the ``can_isotp_options`` structure has the following contents:
+[Severity: Medium]
+Does storing CANFD_FDF here break a read-modify-write of CAN_ISOTP_LL_OPTS
+when switching back to classical CAN?
 
-[ ... ]
+isotp_getsockopt() returns so->ll unchanged:
 
-> +* ``frame_txtime``: frame transmission time in nanoseconds (defined as
-> +  N_As/N_Ar inside the ISO standard); if ``0``, the default (or the last set
-> +  value) is used. To set the transmission time to ``0``, the
-> +  ``CAN_ISOTP_FRAME_TXTIME_ZERO`` macro (equal to 0xFFFFFFFF) shall be used.
-> +  The frame transmission time is limited to the N_As/N_Ar timeout of 1 s
-> +  (1000000000 ns) defined in the ISO standard. It is added to the gap between
-> +  the consecutive frames and to the protocol timeouts that are started after
-> +  the transmission of a CAN frame.
+	case CAN_ISOTP_LL_OPTS:
+		len = min_t(int, len, sizeof(struct can_isotp_ll_options));
+		val.ll = so->ll;
+		break;
 
-[Severity: Low]
-Does this sentence match what the code does after this patch?
+The CAN CC check in isotp_setsockopt_locked() still requires tx_flags to
+be exactly 0:
 
-frame_txtime is only added at two timer starts. One is the rxtimer start in
-isotp_send_fc(). The other is the single tx_hrt start in isotp_sendmsg(),
-which arms either so->txtimer (first FC) or so->echotimer (SF, or FF with
-CAN_ISOTP_CF_BROADCAST).
+		if (ll->mtu == CAN_MTU &&
+		    (ll->tx_dl > CAN_MAX_DLEN || ll->tx_flags != 0))
+			return -EINVAL;
 
-The same so->echotimer is also used for the CF local echo timeout. Its
-other start sites still use no frame_txtime:
+So on an unbound socket this sequence now fails:
 
-net/can/isotp.c:isotp_rcv_fc() {
-    ...
-		hrtimer_start(&so->echotimer, ktime_set(ISOTP_ECHO_TIMEOUT, 0),
-			      HRTIMER_MODE_REL_SOFT);
-		isotp_send_cframe(so);
-    ...
-}
+  setsockopt(LL_OPTS, {mtu=CANFD_MTU, tx_dl=64, tx_flags=0})
+  getsockopt(LL_OPTS) -> tx_flags = CANFD_FDF
+  change only mtu=CAN_MTU and tx_dl=8, then write it back
+  setsockopt(LL_OPTS, {mtu=CAN_MTU, tx_dl=8, tx_flags=CANFD_FDF}) -> -EINVAL
 
-net/can/isotp.c:isotp_rcv_echo() {
-    ...
-	if (!so->tx_gap) {
-		/* enable echo timeout handling */
-		hrtimer_start(&so->echotimer, ktime_set(ISOTP_ECHO_TIMEOUT, 0),
-			      HRTIMER_MODE_REL_SOFT);
-		isotp_send_cframe(so);
-    ...
-}
+Before this patch the stored tx_flags stayed 0, so the same sequence
+succeeded. A stored CANFD_BRS already had to be cleared before switching
+to CAN_MTU. That means only the CAN FD without BRS case behaves
+differently now.
 
-net/can/isotp.c:isotp_txfr_timer_handler() {
-    ...
-	hrtimer_start(&so->echotimer, ktime_set(ISOTP_ECHO_TIMEOUT, 0),
-		      HRTIMER_MODE_REL_SOFT);
-    ...
-}
+The commit message says "The CAN frames on the bus are not changed by
+this". It does not mention that the tx_flags value returned by
+getsockopt() is no longer accepted for CAN_MTU.
 
-The FC wait timeout that isotp_rcv_echo() starts after a block completes
-is not extended either:
+Would it make sense to mask CANFD_FDF in the CAN_MTU check? Another
+option is to add CANFD_FDF only in isotp_getsockopt() and not store it
+in so->ll.
 
-		WRITE_ONCE(so->tx.state, ISOTP_WAIT_FC);
-		hrtimer_start(&so->txtimer, ktime_set(ISOTP_FC_TIMEOUT, 0),
-			      HRTIMER_MODE_REL_SOFT);
-
-After this patch the SF/FF echo timeout is 2 s + frame_txtime, but the CF
-echo timeout stays at 2 s. Both wait for the local echo of a frame that was
-just handed to can_send().
-
-With the new 1 s cap and the 2 s ISOTP_ECHO_TIMEOUT, this doesn't look like
-it causes a functional failure. The commit message mentions the SF echo
-extension as a side effect, but it doesn't explain why the CF echo timers
-differ.
-
-Should the documentation be limited to the FC related timeouts? The other
-option would be to add so->frame_txtime to the CF echotimer starts as well,
-so the documented rule holds.
-
-As far as I can tell, these call sites are still unchanged at the end of
-the series.
+>  		/* set ll_dl for tx path to similar place as for rx */
+>  		so->tx.ll_dl = ll->tx_dl;
+>  		break;
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261128-getsockopt-memcg-isotp-v2-0-034ba95e17a4%40hartkopp.net
