@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796010670;
-	b=yxpdlhfZiQemONZVeYbNA1H1gsYkSrDuTsytK8Chdtkw3/ZB+4+/pecdeCiRD3DEAw/M
-	 hbmjIBc8TZP3b5R9zc4vRWbI1huhgt4FwH2G7Z/Pa257YYhiHXHuRpDxrVxbgBeMnEsbu
-	 pJnNr0zSVzHCfwUc6TBaT14gVgFcQ5dhcemcqnpJILUu7jpHRv8VbU7zoSwq2k4NT8O33
-	 J1sOUe/PKRDx4MbI093Iz/vI1xN1vyDXN3VGVvoqrI/B3gflXxMAGFSqdNw/l1GhQotc7
-	 /nsij3CAnHJF99E6s8mAummgD5OCkPU8Wubh0yVUUkiG9Ip26bWCKAstX82rQHPgmrw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796010670;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=7QkBcHHbwIagGJDTHu/vLWlXqcBFJK8NrtdyKwbyo98=;
-	b=E9xC09FQOp3UpFrwVmZifh8J2pd57yp6Me1bHI0A7TJ+akcB+TpO/42ru9OJuFCZe0Fy
-	 QgKEgxKXsszxTSX3yYl5Z8AVBs34vTkSolHCsg7SR251i0SfzyOi20SrIvn9uIocAkR9W
-	 B6/Y66S1eojZuf+ybxxzzLXlCwhFfPhOP25+vfGeG3PJXDcABtrLnAA91blnYBcyqC/rR
-	 km1bwtkBieoSxE1U/pTgeS+UF6nZkHM5OjneR518cNdWU/2+fXt05yTkSMOCnz4/cAP7S
-	 y5fqOG26rI5peFqIqFtPaz/rOWLpIScgDLsSf3xxdCJ/YInAl6CmayCT9oh0HN0Ru0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqihdsQk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796024257;
+	b=iYJMBgLq4aFQy5wy4bhCADicqPd9/Vn1OorC/8omxavyKht298QMoWS23lGQvFo7D1QP
+	 XfUGf/E5rTyQtKsR3lmd+HQ6cBxoHyE5chP7BI7jyzSLoQT7KBv+BvV7HfLg91dhwXy87
+	 3M7ufItDq/DZyQ3htQHIkCeIM7TKB8GHVz0eJPJuDpm1IjVJEnKtj2HIetiknb24D+Gw2
+	 LsyDWg9EtR2zc6wUkrgLl/017T70S0dSSEbm7/+NpIWMJp+W+10xe1At94z4pnReptJeS
+	 0WuJVnTHwhegSfIqMKo/Li+7mZj1FfW2/XoBdnfn0RtMG7aEi+U2Jv4x0Cci1XwerXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796024257;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=ZUSYdQtU/kqdcRvdgT7UVnx4CrNipRrcslVDjqNyEyU=;
+	b=d7dApvUl09rjSZfAndvgncPBCzwGn2OfqP7nCcRkvUnRIwjrggT/fGZrcYMpaccWqQzQ
+	 rtqYW9UK2+7DZIfTAvhoRcSz/T9k0ROwIeEJXMFYtvTrdsIkBhu4J9stEAnxFwEYkDomu
+	 +Y1cq6L/LdNljo8wOYCiwvbKFcqrlZ4pID5diA775XSKRnQiazt8KONj2hwXQ0H0wTwjB
+	 Lx3nZgCIzjCXjbpkh7PBmVKrYVuwv+kVx1TGD/e84PRkWu99A1QVDtRdZH/y8I9mqPQtA
+	 zsUe/Lj1JKYBFO1379OmcuRa6Z1GD9TCgqeJg+IheWhlK4jBV3zQxAwaneEiePmrBig==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Dw3ckFxK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF7C7606A327
-	for <linux-can@vger.kernel.org>; Mon, 30 Nov 2026 03:51:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B001A606A329;
+	Mon, 30 Nov 2026 07:37:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B001A606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqihdsQk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55CF81F00896;
-	Mon, 30 Nov 2026 03:51:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796010670;
-	bh=7QkBcHHbwIagGJDTHu/vLWlXqcBFJK8NrtdyKwbyo98=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UqihdsQkUxvmKtPd2rPsWc5zrYyN4IfSPKczffDnTZ7HuFmCMnH4/2doMdhCwC6p+
-	 mp0aGW3LejEWZ6OUlRCWnJiz/zPY7JQQtsOunUTxxdrZFnNJIa+lRbCMfMJOli6fE4
-	 fvz+2TW8XxPbNjAO3pYHjVECFvtvAcu0foFeOIAJmcwt+np2vY0yQqT15TNn+aPT4/
-	 wL4XGIN7vzk0WU9+8p66wBHIrNL9mJNbnJbTe72fPqsz0G6Mvpi1gTN9xRr+RZoDqj
-	 6bfv8ejoNrkEF9hu4He6kARBBVOwcQEDkYUMovPYldLCyZzazarUTT5jiJXoXVqMhL
-	 HXKAMWkqA7RCw==
-Message-ID: <sashiko-outbox-240339@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v4 2/2] can: j1939: reject an out-of-range data
- packet offset
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Piyus Kedia" <piyus@iiitd.ac.in>, linux-can@vger.kernel.org
-Cc: "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
- Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261130033422.2143435-3-piyus@iiitd.ac.in>
-References: <20261130033422.2143435-1-piyus@iiitd.ac.in>
- <20261130033422.2143435-3-piyus@iiitd.ac.in>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 03:51:09 +0000
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Dw3ckFxK
+Received: from hardanger.blackshift.org (p20030102af17cb000b6919cc16900304.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:b69:19cc:1690:304])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8BCBE201783;
+	Mon, 30 Nov 2026 08:37:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796024253;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ZUSYdQtU/kqdcRvdgT7UVnx4CrNipRrcslVDjqNyEyU=;
+	b=Dw3ckFxK6DNIhSIPyNhjBp541v7U3G4CaNG7lly7jPtkV8rnvXEre0pGdyL/ziow154e8T
+	9hjrc+78vGujNXT9AUVUpuUd/eXz07lioSOTjVnfajmIuTnTowWpawDb5RBnGzrWc8N2qv
+	p6txsJhT3q2ItcGB7WzqwTRr/+70Sb7+6d3TfGIOoUwUafM3SLagiLonZKHzhEXPtDU2+p
+	d/iIq9Qg6oLZifccHhXKpMPxdwhuqZrL5bUIizyEBOV06+zKyJNwlFV/fc2W+pbYwhDVX0
+	zqavCVzRmzdqP1laMgdFsYDfPFJcLkPHlG/8W9vhwkZlUMS9KLaeyhbw/7AZMA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796024253;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ZUSYdQtU/kqdcRvdgT7UVnx4CrNipRrcslVDjqNyEyU=;
+	b=BaRDl6BvUFouoEKVGsL83WGqV761UwwiQeDDhEBfGxf03hptiI20T0Q81k30XEJsj8UnUl
+	i3FmSwiqdzvE4jJ51jNxsJRCBPfQlYsRy0e4+l+wgE6B/8JH9Dp1d8JF1r7vKoCvj+bZxG
+	0Bg0tCeVSLCT6BAcRxDqYypk1H7u992Vu/snZlOLNDz+l4Ctk7pLKp2Xwvr3aQKUCtbWKA
+	O3TqrXndBr0nX/KNsr7bc2x4dMBDRRAzEsOdWBEZNS9aPPyuU7gM6ltjx8UuQRHrAxvysC
+	j1Esq7ViJA77pHgKq2XM/XbMyOqCTiRGLNk0gzDelBU/yc+D1RZTozM6CtQsag==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796024253; a=rsa-sha256;
+	cv=none;
+	b=eJSqaRxsG1Ew6efzb34viY5rsEYDXR0m3ydzaTZBDjkpiteZCBObcrConaGgQuEsNzcRt/
+	jTXp7z4uCImrqV84Zjje6lYysY+L93pKkwktD5M5Zg8dK5QlRpiaXOXSqEPPC8kiderUGt
+	fJg80hwiPEfV26Vkf/ARozHcqh9XrWgwocV4PnUTrIYM6lbUSjXcpTOMbz925EhZQ81zQd
+	9qPQruFKLdTvpfnP36tFWhAxGmUVepQYxI3Bk021uR3r5W9ynwMxLqdev9RATs2DEHNVNt
+	z0WNkWjbnCOC5m/+BJ3TuC3jhn0t0CR85KmGfn/wmodTOQYw1FCEv64ZFIWOqw==
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+Date: Mon, 30 Nov 2026 08:37:13 +0100
+Subject: [PATCH can-next v11 2/9] can: gs_usb:
+ gs_usb_receive_bulk_callback(): update state even if SKB allocations fails
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -61,159 +83,101 @@ List-Subscribe: <mailto:linux-can+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261130-gs_usb-fixes-v11-2-3f052bb620d4@pengutronix.de>
+References: <20261130-gs_usb-fixes-v11-0-3f052bb620d4@pengutronix.de>
+In-Reply-To: <20261130-gs_usb-fixes-v11-0-3f052bb620d4@pengutronix.de>
+To: Vincent Mailhol <mailhol@kernel.org>, Peter Fink <pfink@christ-es.de>, 
+ Eric Evenchick <eric@evenchick.com>, 
+ Maximilian Schneider <max@schneidersoft.net>, 
+ Wolfgang Grandegger <wg@grandegger.com>
+Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
+ Marc Kleine-Budde <mkl@pengutronix.de>, stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-1b309
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2986; i=mkl@pengutronix.de;
+ h=from:subject:message-id; bh=fTiRRLIBowAOWgou6KDE8lZat9d9KxjAu4a0F1XE+BE=;
+ b=owGbwMvMwCV2xirl17qZay8xnlZLYsjmVd9U+8Tqger654s1RDPstxq4pR5d9X2HWcw3gzktl
+ W3b505P7ShlYRDjYpAVU2RZ+uOEokCgQ2nvy4RJMHNYmUCGMHBxCsBEgqIZGWZK/65ZkX5/9tOa
+ 3tyTj5fvyOtw3yuZLshdv1jjUNZ/VQWGP5yfiy0Lz7H+OlRwfu5MAemOKctn6CwUumH4LPL95LN
+ 7f3ACAA==
+X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
+ fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] can: j1939: session and netdev leak in j1939_xtp_rx_dat_one()
-  after bad DPO
-- [Medium] can: j1939: j1939_xtp_rx_dpo_one() processes DPO on
-  WAITING_ABORT session
-- [Medium] can: j1939: TOCTOU race on was_dying in
-  j1939_xtp_rx_dpo_one() leaks session
-- [Medium] can: j1939: wrong abort code used for bad DPO in
-  j1939_xtp_rx_dpo_one()
---
+If the device sends a CAN error frame and the SKB allocation fails, the CAN
+state is not updated.
 
-commit 133f5c5fbbb6cfa752a4d3f573aecb398ca549b9
-Author: Piyus Kedia <piyus@iiitd.ac.in>
+To avoid losing CAN state updates, analyze CAN error frames before
+allocating the skb. Update gs_update_state() to work on a struct
+gs_host_frame instead of a struct can_frame.
 
-can: j1939: reject an out-of-range data packet offset
+Fixes: d08e973a77d1 ("can: gs_usb: Added support for the GS_USB CAN devices")
+Cc: stable@vger.kernel.org
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+---
+ drivers/net/can/usb/gs_usb.c | 24 ++++++++++++------------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-This commit validates the ETP data packet offset against
-session->pkt.total in j1939_xtp_rx_dpo_one(), ignores EOMA frames on
-cancelled sessions, and fetches the completed receive skb from offset 0.
+diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
+index 965151ab50a1..0c65db9bbd30 100644
+--- a/drivers/net/can/usb/gs_usb.c
++++ b/drivers/net/can/usb/gs_usb.c
+@@ -495,23 +495,23 @@ static void gs_usb_timestamp_stop(struct gs_usb *parent)
+ 	cancel_delayed_work_sync(&parent->timestamp);
+ }
+ 
+-static void gs_update_state(struct gs_can *dev, struct can_frame *cf)
++static void gs_update_state(struct gs_can *dev, const struct gs_host_frame *hf)
+ {
+ 	struct can_device_stats *can_stats = &dev->can.can_stats;
+ 
+-	if (cf->can_id & CAN_ERR_RESTARTED) {
++	if (hf->can_id & cpu_to_le32(CAN_ERR_RESTARTED)) {
+ 		dev->can.state = CAN_STATE_ERROR_ACTIVE;
+ 		can_stats->restarts++;
+-	} else if (cf->can_id & CAN_ERR_BUSOFF) {
++	} else if (hf->can_id & cpu_to_le32(CAN_ERR_BUSOFF)) {
+ 		dev->can.state = CAN_STATE_BUS_OFF;
+ 		can_stats->bus_off++;
+-	} else if (cf->can_id & CAN_ERR_CRTL) {
+-		if ((cf->data[1] & CAN_ERR_CRTL_TX_WARNING) ||
+-		    (cf->data[1] & CAN_ERR_CRTL_RX_WARNING)) {
++	} else if (hf->can_id & cpu_to_le32(CAN_ERR_CRTL)) {
++		if ((hf->classic_can->data[1] & CAN_ERR_CRTL_TX_WARNING) ||
++		    (hf->classic_can->data[1] & CAN_ERR_CRTL_RX_WARNING)) {
+ 			dev->can.state = CAN_STATE_ERROR_WARNING;
+ 			can_stats->error_warning++;
+-		} else if ((cf->data[1] & CAN_ERR_CRTL_TX_PASSIVE) ||
+-			   (cf->data[1] & CAN_ERR_CRTL_RX_PASSIVE)) {
++		} else if ((hf->classic_can->data[1] & CAN_ERR_CRTL_TX_PASSIVE) ||
++			   (hf->classic_can->data[1] & CAN_ERR_CRTL_RX_PASSIVE)) {
+ 			dev->can.state = CAN_STATE_ERROR_PASSIVE;
+ 			can_stats->error_passive++;
+ 		} else {
+@@ -685,6 +685,10 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
+ 
+ 			memcpy(cfd->data, hf->canfd->data, data_length);
+ 		} else {
++			/* ERROR frames tell us information about the controller */
++			if (hf->can_id & cpu_to_le32(CAN_ERR_FLAG))
++				gs_update_state(dev, hf);
++
+ 			skb = alloc_can_skb(netdev, &cf);
+ 			if (!skb)
+ 				goto resubmit_urb;
+@@ -693,10 +697,6 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
+ 			can_frame_set_cc_len(cf, hf->can_dlc, dev->can.ctrlmode);
+ 
+ 			memcpy(cf->data, hf->classic_can->data, data_length);
+-
+-			/* ERROR frames tell us information about the controller */
+-			if (le32_to_cpu(hf->can_id) & CAN_ERR_FLAG)
+-				gs_update_state(dev, cf);
+ 		}
+ 
+ 		gs_usb_rx_offload(dev, skb, hf);
 
-> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-> index fa30273df3263..187a7e6849eb6 100644
-> --- a/net/can/j1939/transport.c
-> +++ b/net/can/j1939/transport.c
+-- 
+2.53.0
 
-[ ... ]
-
-> @@ -1831,14 +1846,36 @@ static void j1939_xtp_rx_dpo_one(struct j1939_ses=
-sion *session,
->  				 struct sk_buff *skb)
->  {
->  	const u8 *dat =3D skb->data;
-> +	unsigned int dpo;
-> =20
->  	if (j1939_xtp_rx_cmd_bad_pgn(session, skb))
->  		return;
-> =20
->  	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
-> =20
-> +	dpo =3D j1939_etp_ctl_to_packet(dat);
-> +	if (dpo >=3D session->pkt.total) {
-> +		bool was_dying =3D session->state >=3D J1939_SESSION_WAITING_ABORT;
-> +
-> +		netdev_info(session->priv->ndev,
-> +			    "%s: 0x%p: data packet offset %u is not below the %u packet(s) of=
- this session\n",
-> +			    __func__, session, dpo, session->pkt.total);
-> +		j1939_session_timers_cancel(session);
-
-[Severity: Medium]
-Can reading session->state into was_dying before cancelling the timers race
-with j1939_tp_rxtimer() and leak the session?
-
-CPU0                                  CPU1
-j1939_xtp_rx_dpo_one()
-  was_dying =3D session->state >=3D ...
-    (false)
-  netdev_info(...)
-                                      j1939_tp_rxtimer()
-                                        j1939_session_list_lock()
-                                        hrtimer_start(&session->rxtimer, ..=
-.)
-                                        __j1939_session_cancel()
-                                          session->state =3D
-                                            J1939_SESSION_WAITING_ABORT
-                                        j1939_session_list_unlock()
-  j1939_session_timers_cancel()
-  j1939_session_cancel() (no-op)
-  if (was_dying) (false)              <-- session stranded with no timers
-
-j1939_session_timers_cancel() cancels the abort rxtimer started by CPU1,
-j1939_session_cancel() sees J1939_SESSION_WAITING_ABORT and does not
-restart it, and was_dying is stale so
-j1939_session_deactivate_activate_next() is skipped, leaving the session on
-active_session_list with its skb and netdev references held forever.
-
-> +		j1939_session_cancel(session, J1939_XTP_ABORT_FAULT);
-
-[Severity: Medium]
-Should this pass J1939_XTP_ABORT_BAD_EDPO_OFFSET instead of
-J1939_XTP_ABORT_FAULT?
-
-transport.c defines J1939_XTP_ABORT_BAD_EDPO_OFFSET (reason 12, mapped to
-EPROTO) specifically for a bad EDPO offset, whereas J1939_XTP_ABORT_FAULT
-sends SAE J1939-21 abort reason 5 (retransmit limit reached) on the bus and
-reports ENOTRECOVERABLE to local sockets.
-
-> +		if (was_dying)
-> +			/* j1939_session_cancel() is a no-op once the state is
-> +			 * WAITING_ABORT, so it does not restart the timeout
-> +			 * cancelled just above.  Deactivate instead, as
-> +			 * j1939_xtp_rx_rts_session_active() does, or the session
-> +			 * stays on the active list with no timers and holds its
-> +			 * skb and netdev references for good.
-> +			 */
-> +			j1939_session_deactivate_activate_next(session);
-> +		return;
-> +	}
-
-[Severity: High]
-Does rejecting an out-of-range DPO still leak the session and its netdev
-reference when the ETP.DT data packet that follows it arrives?
-
-In ETP, the sender transmits ETP.DT frames right after ETP.CM_DPO without
-waiting for an acknowledgment.  When the first out-of-range DPO is rejected
-here, session->state becomes J1939_SESSION_WAITING_ABORT with a 500 ms
-abort rxtimer and session->last_cmd remains at RTS or CTS.  When the
-following ETP.DT frame reaches j1939_xtp_rx_dat_one(), the last_cmd check
-fails and jumps to out_session_cancel:
-
-net/can/j1939/transport.c:j1939_xtp_rx_dat_one() {
-	...
- out_session_cancel:
-	kfree_skb(se_skb);
-	j1939_session_timers_cancel(session);
-	j1939_session_cancel(session, abort);
-	j1939_session_put(session);
-}
-
-j1939_session_timers_cancel() cancels the 500 ms abort rxtimer and
-j1939_session_cancel() is a no-op because session->state is already
-J1939_SESSION_WAITING_ABORT, stranding the session on active_session_list
-with no timers and leaking its queued skb and netdev reference.  Also, if a
-prior block had left session->last_cmd at 0xff, j1939_xtp_rx_dat_one() does
-not check for J1939_SESSION_WAITING_ABORT and continues copying ETP.DT
-payload into the previous DPO window and rearming txtimer on the cancelled
-session.
-
-> +
->  	/* transmitted without problems */
-> -	session->pkt.dpo =3D j1939_etp_ctl_to_packet(skb->data);
-> +	session->pkt.dpo =3D dpo;
->  	session->last_cmd =3D dat[0];
->  	j1939_tp_set_rxtimeout(session, 750);
-
-[Severity: Medium]
-Does j1939_xtp_rx_dpo_one() still accept in-range DPOs and queue duplicate
-abort notifications when session->state is already
-J1939_SESSION_WAITING_ABORT?
-
-Because session->state >=3D J1939_SESSION_WAITING_ABORT is only checked
-inside the dpo >=3D session->pkt.total branch, an in-range DPO on a cancell=
-ed
-session still updates session->pkt.dpo and session->last_cmd, resets
-rxtimer to 750 ms, queues J1939_ERRQUEUE_RX_DPO after
-J1939_ERRQUEUE_RX_ABORT, and lets subsequent ETP.DT frames write into the
-session skb and schedule txtimer.  Even when dpo >=3D session->pkt.total on
-an already-cancelled session, calling j1939_session_cancel() still reaches
-j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_ABORT) outside the state guard
-and queues a duplicate RX_ABORT on the socket error queue.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130033422.2143=
-435-1-piyus@iiitd.ac.in?part=3D2
