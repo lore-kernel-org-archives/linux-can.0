@@ -1,90 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795968178;
-	b=zwFRjHC3a0KWtlxziPumv4uk2xzy4b5YbRPHatKrY4EIH21gNt2N/JkCeGr3ZZVUXPzk
-	 M//4RhS1+5j3pGoRNccNLENkn4oS/FU2hKLUJvc5+Q9PSUooXLISdTQahn+ZBgIxevbE2
-	 E7I8Hyu9vTtqOEpWj2zvPoDjL8w94mdcOb9Inkz3OhenqhUgrtvB24rNfUJEQBQeeN2hj
-	 5aeKxKENMpf7BzlN++3DlFgN9d9mqO9Iikm6mn0jx857iOk07wuj8D3Fjyyj+0qvdLLiI
-	 aqLBEKq2mJNqCYPsszFIekvhIafxLh05lph88zoHdkMdgklGqllDrg7/QIQrBjWXeTg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795968178;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=xaBi6Bsibk0T7M3xKxqKrMrwiApwcgdYEplW1OtGNMw=;
-	b=MSPSjKHPqP5sRqf0llYKVIbOnLXX/lJmyQoMg+vingAOFjDIFPHSGfHCkIZ9RAxtFxqf
-	 UvQrf2H+XCXD9G0JrtUYfdvcMgNq7uF0e8yTZ6srzxTnmAyXuHRHmm0wESFj5ai2pscQf
-	 8h3p9Lsy0/g+0Z/F0KzTMdMVXVOA2fgaYKI3a6fxLtnMEhaVQaCHX7XYxge1zbFq+TDUJ
-	 nXcWJabXLDEs0fpt2NxPjni6Ux0vnPDRqgjlVbnn26jgf/NiQxw4KF/cYB9VoR19PtJc2
-	 u7/SOyPNqMQ4gHp68Vwnuzbnh1Vf4W0Qu+dMFMtzUC5IwgYkeTwoSObNZw/Z6x+Vicw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LtwbAcEf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796009670;
+	b=5ZTHVeVQrTVSAFa83FvVg6Ihq2kC9Nb3oZBcwvcXr69lr3z2e8OhtyWGHBKJo/utVWnq
+	 ubZTSzAhuaHRDzkj8dY1iTxIGo/CvMvQmvh4dJY8UWgS1uVBxJ6SeyG3ZO0hlPCgkyJ3h
+	 bKaTtzyodXylzOcBGWpCLqDmKxNG0uUre28kTQcuaRSHmTqdHM3EXil8lhDkYdlPHRQWh
+	 e9v3TkP018xhN+RMmMF18dI+7fgfwPVSBooc0zjA9hghyDAuoqW8KonznWGLW4rWdHTvP
+	 lKZie6bYI2jylIxUHpOmbT8M4WowQHtPjPRounBmwBMfSTXqg5gkWPk4waDy6tM2FfA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796009670;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dhCSF8dpqMO+a366hX8qBJvwvXna06ArJtEl7ErLkXc=;
+	b=rxoYzQV8IK77skLcqW02aUxwXmSLloC5GRcuXQbqIO9TXoJ3lPWwUfsDj5EOVjUWOpO2
+	 PRPamsjogzWRTRqG47yhCnXUSJNJfrHjUbdXhq5iYbNzqcQrRAGeEhElyAZqrhUNaIP2o
+	 CsQLGLhNy/3czDCQrplb+iMWM079OwZ1XnKyW7tSQ7cjUZkceDzEYp9+iBxistNChGRU6
+	 ZpK/04XoGjCjcdBh4j8QzJlaeVV6g0Tfc3jXxRpV5in+nhVp/aG+aKBL5kVE8CthIvRfx
+	 AKnPir+q5v+08NLcet6HamKTP5jV2+hvKkH/plhmJnbDVV2ihkc1ruMSj6rDbVLdmow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iiitd.ac.in;
+	spf=pass smtp.mailfrom=iiitd.ac.in;
+	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=BEzBTMCY;
+	arc=none smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79C0606A31C;
-	Sun, 29 Nov 2026 16:02:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E79C0606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 140D5606A325
+	for <linux-can@vger.kernel.org>; Mon, 30 Nov 2026 03:34:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 140D5606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LtwbAcEf
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CAAC62016CA;
-	Sun, 29 Nov 2026 17:02:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1795968175;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xaBi6Bsibk0T7M3xKxqKrMrwiApwcgdYEplW1OtGNMw=;
-	b=LtwbAcEf6SrYBebAbBWxVf/mIkold4BR51pqPmiVx2OYr20p5dFZJR2aQOnzGollwXfGzQ
-	Ro6BzTf+B+W/Jxa96eK3+w9Nf32iDEKUDBq8R6gmwq8TdgLMGUeCbjpHdaG43VwsfzOq+l
-	tul7johXzA4nbVuOA0G9gBgwr8HlMiWDNAJG75Yug4GE/7zaeDxRwVPulODzBYGDKkaHOd
-	byfU2Rkae0Tkd/zfMWtKpBiP878+l6D+v71H6pMGLhoCdJiHLkvH88zNMakf97Gj7wrGFX
-	YO3nFhBd10RVWcoTzGXbec6YTRgBc7wWu26mQbAlOOS/KLIa7p9HbAvhfq4KIQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1795968175;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xaBi6Bsibk0T7M3xKxqKrMrwiApwcgdYEplW1OtGNMw=;
-	b=Z4BFFe+JzqjZFT06ySiAuxI0vNFoMGmiiNlY9r9J589//IDPbcVsW/OcpNwbVUBGPpg6GR
-	rhD2CXxyXsKIFXE6lg24TSW8jBhv892aIeACtB46IaGeQ+s7MEampbRTPB2y45xmLDSIeh
-	+LHilXKJfEmPdAEgtDEsCDgXjWJfeZRGHDo0WzbfxlNJFn8NETSspXoaaKEiqadjCL44Gg
-	DfCK2/+7GnnKDqtOCpRO7uW+K5TOON9DzMJ0e9/4mRlFnTvGuODIvNHUAX/VT7T6pYgX9g
-	jMfx91ri3JcK9BYOExBfvHFIaiDa4m6rMFvDEiLsIUq7V4dp1WNMIfp/HZVSXw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1795968175; a=rsa-sha256;
-	cv=none;
-	b=R7MbbDU1SkRehX83Th0Zed3joX9rOWoyHloYhBYmKBacQxeOEqSx28CG7+3J0WLd+Fg0qg
-	zgKXJJVAH8yXwj9PoQPznvzRGa6w0a1vUGth3ShcBhnehQ2qda+/R/Qb16lR0o+WFEeK+i
-	vMUliMK/8RUTAlKqIMl0OgjO0RFVdUmtxWHN40PYPLhTkSNSaBg0Qb4Qp5Ic9jE/x3o0u4
-	2IF24b2YQ6Zw2oXDP6FZ//nuBom1nnK8S/YB/7tre2J7St/FUrr8yCSEjxrQHvVtTUlpqB
-	0dUwa0uLLwIuZHiPBGrr1UQqWFFLwoVPotCy6Y3sBwjIkiV0tIlGqta13dl+hw==
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id B18991BF334; Sun, 29 Nov 2026 17:02:55 +0100 (CET)
-Date: Sun, 29 Nov 2026 17:02:55 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: Piyus Kedia <piyus@iiitd.ac.in>
-Cc: Robin van der Gracht <robin@protonic.nl>,
+	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=BEzBTMCY
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f041f88577so53117015ad.1
+        for <linux-can@vger.kernel.org>; Sun, 29 Nov 2026 19:34:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=iiitd.ac.in; s=google; t=1796009668; x=1796614468; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dhCSF8dpqMO+a366hX8qBJvwvXna06ArJtEl7ErLkXc=;
+        b=BEzBTMCY/DKZBqzvnuiPdHey/1FSz9O1DI1OfireMJoWuPuXVJrlkLQrG/+eczlliU
+         /Ps8f+bbQtBqD4Dl3sST/2vymUg6e4sIYcocAI+AVeoXss3jCofkLra7QWoyA44f7Kvw
+         Cruej7HQHM1wc4Wb44Cm9LkznQ9sljYBr6kls=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796009668; x=1796614468;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dhCSF8dpqMO+a366hX8qBJvwvXna06ArJtEl7ErLkXc=;
+        b=lszghuBGm2f2N/7hpuHoRFmanKcLIlEgifhxXLKuD5Vi6plfysfaJn5p5zhnOtcmnk
+         IqlygfZBIqvlEDwpn5nH67V+noNGcoap141s3bAtonI9UdSmrw8eb3biIlNv1mNBBdoR
+         cS/XCmyRg1S3wdGcdoLdpMWOYWbq5fu4VwsJjfh4ZUnE7Ugn6p+o0gYxIBGYrvwuNVpY
+         02OysZ1APcKMt1sYLE+YuEcSHx5JMoDUXDngjKqrkd+SwURXi9cUTN3AldnrmlJ2BDSw
+         wAAzJDpul0J2xBfFLj9fEg/0UMTdwYkjr/o3u7SlMwhfRJnwkHpuLn6UvNhRcUVlXA5H
+         HYag==
+X-Forwarded-Encrypted: i=1; AL+hErEysisxYw1PS64RDBad9i8M3Dlt3OinfK7Ip4GqM6aTbpIyFeslVv8Q//CXleMGxbrl+XtNNQntfEQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/pewNnmCtMkwLkphM9BTo8L7g5I6RIBklp4j+xb/XSbP5DIrft
+	PYND2BQGqMml2Njxr3T8OdPGFq7MRoRj1C6ub2unuoKzPZL2Ug5BXd8LwwZ9J4Dwa4s=
+X-Gm-Gg: AZFdTZdBJz4tdjm18lws3iYRd29tvpU8NP+egvq4vdlbrqqMggdsac0PESKPBNtd+6r
+	EH7spK3EPnqV22eoN+r6w+Iwr2O27hB2j1zvUIgnuv0tcuZ2bkQR72faMhXaW+J+qBqpBlRMKmR
+	a5gnvXJjxAZD5E6GlKlmUc4UhemPdCy6yYC56B3Hmv63c6IQl3oOhfcNual9zcFYj6v3gUZaLEk
+	Gv4/Hbc8V98o6gBZb+7UpVh78UtcHTi8R5msFkewiKavo5Gx3HUMS87DyaUbepHDeJL3Qkr91FB
+	DvVC0x68fJK66SzWdnE37O9myZZmvIRvehc2/yTsFhAZb/uuKoHjTroYlG8+E6i1/KChlrRx/cf
+	zDZ/ZoxqAv1RFGuvlrb6v+YF93bMDJ7dH/yN8bHTwLo7RYc6WGj+Mps7vQN/2Rb7Z+0fyAbfzsg
+	09YNqj3rx9iKnZ5VdWLrC3FqkkxYqGytLHDn6UdKsUy+N0YWCS5Nie7dMqsURP+hrrDTxre9pvz
+	FkfdZYrOErPB8KOlI7OPHF599C1zvbXe1keaycXgJM1rnV7RLLBrfv0ZR6CMW4G/EFf+duE1CmJ
+	XIcuajIMZIaSaxP+iq6ZAZurTtyZRQVBRPhVYyQMK+hsN7vCRoCd8xMfa6BgFPdlL7oFNmKHtAX
+	GQlM5Rq34/SXPLLLkKwSG9BjRAxRODG2iKy98k6Nep0KPnPOf+m9XHmzrQ3UtaLQZ
+X-Received: by 2002:a17:90a:d2cf:b0:3b3:b595:2473 with SMTP id 98e67ed59e1d1-3b41c906b61mr29755603a91.24.1796009668379;
+        Sun, 29 Nov 2026 19:34:28 -0800 (PST)
+Received: from iiitd-S2600STB.iiitd.edu.in ([103.25.231.160])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b0f482bdsm34714519a91.14.2026.11.29.19.34.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 19:34:27 -0800 (PST)
+From: Piyus Kedia <piyus@iiitd.ac.in>
+To: Robin van der Gracht <robin@protonic.nl>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
 	Oliver Hartkopp <socketcan@hartkopp.net>,
-	Marc Kleine-Budde <mkl@pengutronix.de>, linux-can@vger.kernel.org,
-	netdev@vger.kernel.org, kernel@pengutronix.de,
-	linux-kernel@vger.kernel.org, Kapil Vaswani <kapil@presceralabs.ai>,
-	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-	pabeni@redhat.com, stable@vger.kernel.org
-Subject: Re: [PATCH net v2] can: j1939: reject an out-of-range data packet
- offset
-Message-ID: <awxMr_bAtgqEwbrf@pengutronix.de>
-References: <20261124181757.638280-1-piyus@iiitd.ac.in>
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	linux-can@vger.kernel.org
+Cc: kernel@pengutronix.de,
+	linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: [PATCH net v4 0/2] can: j1939: the NULL session skb, split in two
+Date: Mon, 30 Nov 2026 09:04:20 +0530
+Message-Id: <20261130033422.2143435-1-piyus@iiitd.ac.in>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -94,74 +97,69 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261124181757.638280-1-piyus@iiitd.ac.in>
+Content-Transfer-Encoding: 8bit
 
-Hi Piyus,
+v3 was one patch doing both halves.  Oleksij asked for the NULL check to
+go out on its own, small, for stable, with the DPO range check following
+as its own patch, so here they are as 1/2 and 2/2.
 
-On Thu, Nov 26, 2026 at 08:33:39PM +0530, Piyus Kedia wrote:
-> Reject an offset that is not below session->pkt.total, and look the
-> completed receive message up at offset 0 rather than at whatever window
-> the peer's last DPO named.
+1/2 is the stable fix and carries the only Cc: stable.  It is Oleksij's
+own hunk, with the netdev_warn() rewrapped to fit; it says in the message
+that it is only a mitigation and leaves the protocol alone, so there is no
+reason to ask it for the checks that 2/2 adds.
 
-Thank you for the reproducer.
+2/2 is the protocol fix: refuse a data packet offset that is not below
+session->pkt.total, abort the session so the peer is told, and complete a
+receive session from offset 0.  No Cc: stable.
 
-As far as I can see, the range check needs more changes in the session
-code. I would like to keep the fix for stable small.
+Posted as a series rather than as two independent patches because 2/2 does
+not apply without 1/2 - sent separately, the second one fails to apply for
+everyone and for the bots.  If you would rather have 1/2 alone first and
+2/2 after it lands, say so and I will resend that way.
 
-Could you send the NULL check in j1939_session_completed() as a separate
-patch for stable first? The range check for the DPO can follow as its
-own patch.
+Measured on current net.git main with KASAN and kasan_multi_shot=1, over
+one vcan pair, the same reproducer each time:
 
-For the stable patch, I would expect something like this (untested):
+  unpatched   null-ptr-deref in j1939_sk_recv() in the receive softirq,
+              then "Kernel panic - not syncing: Fatal exception in
+              interrupt" - which is also why only one report prints
+              despite kasan_multi_shot.
+  1/2 only    no report, no panic, and the new warning once per round
+              of the reproducer, so the path is still reached and is now
+              handled.
+  1/2 + 2/2   no report, no panic, the offset refused when it arrives, and
+              1/2's warning never fires at all - the range check stops the
+              NULL skb existing.  The EOMA guard in 2/2 fires in that run,
+              so it is not speculative.
 
-        if (!session->transmission) {
-                se_skb = j1939_session_skb_get(session);
-                if (!se_skb) {
-                        if (net_ratelimit())
-                                netdev_warn(session->priv->ndev, "%s: 0x%p: no skb found for completed session\n",
-                                            __func__, session);
-                        session->err = EPROTO;
-                } else {
-                        /* distribute among j1939 receivers */
-                        j1939_sk_recv(session->priv, se_skb);
-                        consume_skb(se_skb);
-                }
-        }
+Found by AI-driven fuzzing built on top of syzkaller; every analysis was
+checked by hand against the code, as each patch records.  The reproducer
+is not posted - it goes to anyone who asks.
+Changes in v4:
+ - split into the stable mitigation (1/2) and the protocol fix (2/2), as
+   asked; 1/2 is Oleksij's hunk and credits him with Suggested-by
+ - 1/2 carries the KASAN report and the panic line, and says it is only a
+   mitigation
+ - 2/2 keeps the EOMA-on-a-cancelled-session guard and the deactivate on a
+   second out-of-range DPO, and explains why each is needed
+ - recipients are get_maintainer.pl for net/can/j1939/transport.c:
+   linux-can and the CAN maintainers, no netdev
+ - stable@vger.kernel.org dropped from the recipient list; the Cc: stable
+   tag on 1/2 is the mechanism
 
-Other places in transport.c also set session->err without
-active_session_list_lock. As far as I can see, no lock is needed here.
+v3: https://lore.kernel.org/all/20261124181757.638280-1-piyus@iiitd.ac.in/
+The review:
+  https://lore.kernel.org/all/awxMr_bAtgqEwbrf@pengutronix.de/
 
-Please say in the commit message that this is only a mitigation. Then
-the review bots should not ask for the protocol checks in this patch.
-Something like this:
-
+Piyus Kedia (2):
   can: j1939: do not pass a NULL skb to the socket layer
+  can: j1939: reject an out-of-range data packet offset
 
-  Check for a NULL skb in j1939_session_completed() and end the session
-  with EPROTO, so that sockets reading the error queue get an RX abort.
-  Print a rate-limited warning, because a peer can cause the missing skb.
+ net/can/j1939/transport.c | 55 +++++++++++++++++++++++++++++++++++----
+ 1 file changed, 50 insertions(+), 5 deletions(-)
 
-  A peer can send an ETP DPO at or beyond the end of the message. When
-  the session completes after that, j1939_session_completed() finds no
-  skb and passes NULL to j1939_sk_recv(), which dereferences it.
 
-  This is only a mitigation, and it leaves the transport protocol alone
-  on purpose. The DPO is still not checked when it arrives, and no abort
-  frame is sent to the peer. These checks follow as a separate patch.
+base-commit: 9437ee8b6cf607e883b36e44bd755968daaebd48
+-- 
+2.34.1
 
-  <how it was found and how you tested it>
-
-  Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-  Cc: stable@vger.kernel.org
-
-Several other people have sent fixes for the same crash.
-
-Please send CAN patches only to linux-can and the CAN maintainers, not
-to netdev.
-
-pw-bot: cr
-
-Regards,
-Oleksij
