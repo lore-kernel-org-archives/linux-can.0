@@ -1,91 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.220
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.165
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796044937;
-	b=sGhUtV1FejO0mqwP4JE39QZQ1zoBXXfcDcNGRSQ3iDPlnCUok+N2mt4aEVJaSDGjuOIt
-	 6CjaPrGcYVNXPooO0h67Vcr/I+wV898U+7MAC0bh1L8Z0+v28BQkbY5J/o9sXaa0yOKV/
-	 4JUpQWaB4qLECoGxhDxcHiSbo8V9bKm47yA7n7hsfxXXeYHcc8MiAd7wSVKIcBBF2zQUa
-	 qziK2UA6xIBDh/xXZBOVmQbrXcZp/NqbXCvDy80993S0gp3Mn6JvtqGVeo69qmZyJqFiZ
-	 GOB3Hfs5b/96JIOH0wAd1yJlFZGnQ9xQH3FHvdhQjX9ijmIIM2KGapvi2C5vZsONG5g==
+	b=j/2ELc+xZKl2Bmd6L8+N+0U8PgfxTnIeWzNcE1/Khq96X4cxN6BIG+TNLsqVIHpe5wT1
+	 b6bUFhExFhSEXfrdbGi8KXW5fgJCdL9HA8IWNF7EMtUpm/vZAvWHVFHw1YWo/v7nwuZ70
+	 q0Nzx3rwpYRpMOMfZo0UC6oBf318TpcaohhshgnQkDbv3hsTYeNfZ3kwe14pPn1s/xHEL
+	 //vcJPRxah/Aif7tVxc6Y9ogNqynibRLHmEqCELvBoVnIczk+jYL+FzaXHxL3awycpMaE
+	 BDZCbeQ8LmGEIdNUjP1Paxn7YywzHjZlqY/sWWb5U9Oe6dbA2rrSqycN0z+0GKAJvHg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796044937;
 	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=LQQjjOCETeW8+vr/vVnqvAu1ZC37mn/pIHStIr2zEG4=;
-	b=Lp1rp6AMDM4najNF6jpXo1CHFWfpjAWBXG1W2x+XG2PB7xN4D1kCQqvja2igrKqW00On
-	 WsYzZ6R5+5PcjIHSA8M5BhKkNipcUxua8IcwaQBMJ7p/ox/jfQXMwP07GgXkPIBYKPaY5
-	 E4s7CU2iCLWb6RNrutvTb1IqY18I7tWY7yp4+sW4hH+KivYTa8FkUAvPGjR6qdmfwRdk1
-	 qirU6ksKn5g0r7UP7pEusb2pSYhv7RdAuuDq9DiWNe7oYykYi0hTeBLD1UTrOjSf4RF6W
-	 Xa2hczw7rKEVclYHfmNfv+3GnwqhUmjfTR5L880j5L29jsPCGjA8g/N/fb37P0kjwdQ==
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=zmfsDCczH39olomR5eU8N1lzWfYZU5PFApzfWrM9Xnk=;
+	b=clZI/XaJWXf5PugyqRxdbSxlzELumplkdR23jKkj2MG6pTntaPJ0xh/+5REduNxdrnA0
+	 MIPQWqRW3peW2hlUtxgE7kwgUQHwlk3XJi8CCZtRSs9MRo9JKnGy8JBDUc85wmN/eo9Q8
+	 s2ZcbGmgZki/qWE7GPX/GhFJ8MyjdFcZ9VmD/U0VG2xbRgG785uSg08VKdj+VMDujQk+0
+	 48kYDIWDVIXlkLd8KwB0SAq64WPd6+mpEblCBT/a87De12OvygZctRgt4zU479sJHcYm0
+	 AGoilH+1tf0ZXsBkp+flU4ABsycAmnszpqBQNoO8mqhN2ZMocFCKsztpu27DrO+gnJw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hartkopp.net;
 	spf=fail smtp.mailfrom=hartkopp.net;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=JppxrAvD;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=Ru++nbBG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.220
-Received: from mo4-p00-ob.smtp.rzone.de (mo4-p00-ob.smtp.rzone.de [81.169.146.220])
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=c5qII2pE;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=x6nGb4hc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.165
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [81.169.146.165])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F0A606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD08606A69B
 	for <linux-can@vger.kernel.org>; Mon, 30 Nov 2026 13:22:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6F0A606A696
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDD08606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=JppxrAvD;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=Ru++nbBG
-ARC-Seal: i=1; a=rsa-sha256; t=1796044928; cv=none;
+	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=c5qII2pE;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=x6nGb4hc
+ARC-Seal: i=1; a=rsa-sha256; t=1796044929; cv=none;
     d=strato.com; s=strato-dkim-0002;
-    b=o4JYw8Mw6dqueujyVSRL1jbn9reg7dNteLYq6gozpOM736bkOHWfNM97VUFuzn7A9P
-    mL7iYOJxOY8RJXKKZf8bZE3BfFDwxjV0CRN7eKJKNzCwuLFOYoEO0LyXXZSDRp6PWEo8
-    GTMEqp1VkAhkWM2K5QeYhg0SA1MgEF62Kvv3fjf4HGHz4KKpqqBYylHpzo9gxZX2rwr4
-    MNe4ndfLF+68YmyDkJHwKa3hGMpjrHZduJCTF6DYrXL40jgvIPngc2pmKqcgFEvp+CIK
-    sX//gcr5s7dlXMzzU51Wof+fOFGA3/yYc9xVUNybkCr+QHt/nJe87uXlWJCyJYokyO3U
-    aRmA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796044928;
+    b=BUtabp6Ragqls2oAXdXYotTzAot3jiBBtzhuou+ytz0JS9jwuXL2vyTm1daAQqM6op
+    LN1Hj8nJZEmU10WRTkmAsCLC86EEIp2ktRJKyWQxBJi8DtNK165c+4E2mqyvKLl6npjY
+    ltJqelI5e5vnsjAdm0K74D8LcseN5jRplJ9WKq3UR6JL6ra7awwK0K57E4Ci1z3vdgl3
+    v0p/r95QD/vhoouqLsY8F92UQqfAcaQVZC1Lhp4ebmcs+a0KgXKwqE/2YtW4wvHwzbPb
+    ckWcywpz7C7yGNvLq411ffYpQ0uyw8pHLXcOrhwbvulbHgl/EkZoCQIaOjaoRrR8fZ3X
+    naVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796044929;
     s=strato-dkim-0002; d=strato.com;
-    h=Cc:To:Message-Id:Date:Subject:From:Cc:Date:From:Subject:Sender;
-    bh=LQQjjOCETeW8+vr/vVnqvAu1ZC37mn/pIHStIr2zEG4=;
-    b=jTfqKw+3alWZRKBP+ciKQohyE9NYfRcNcnfDnepweAQm0JWnidI933wyZZn5evWENn
-    +JkoKJyrDtA4W3HLFb77d0d8tLwJFzAhBwFVW6FsFN4KspoV8ZU2S/PXm6/3OMX35s9E
-    sA02EkrQbxp5bXoupL2mrtNTVpJvGw+gEtMAf9GeVl1/DcnId69TI+MOyXldZRdAAvh+
-    jid2pQjq0M1UneUCM3YCXpfv+T1vHHqZDwLU28fYcAth4gDLAMjOFmt8gV6suNLvEizj
-    KRmUWCKfj6CX4WFDI4Ri6kttu00bQzF3qetjv8cw/9y2LbivR5Bo1oisFdgELgF6Pfnh
-    vS0g==
+    h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
+    From:Subject:Sender;
+    bh=zmfsDCczH39olomR5eU8N1lzWfYZU5PFApzfWrM9Xnk=;
+    b=pFmnqNOVAw+l2wux2l2uP6IQLhT/Iz6iTzmDuqRvIJWIwFFiRwcBvAhHqjhjMPK+g1
+    Z/p17A8KcDls3u4CS6PmMqTFoviPxru87W2Aa7OLfUtf7dq8/zxbxR9eYQvmNfwiPZZT
+    xfmuQDBEz5EbPImyq7VISDlhbF+PRYS/0HRkVacaeIygzn/6vRM/fmdof6DlSJ2yQhf0
+    dgfnKZSAnWr9jZo/1A9EA/sdkmHZadHnxSG4aVJdeKNG4mWz5DpTbWETYMu1kdadH9h1
+    MtBNYu3sR5ZUUeN3f1KY/zdpga33eqMdTVJrIFW6HTJj1zIQbR5QmLqNQZrKubKSWE61
+    y/VQ==
 ARC-Authentication-Results: i=1; strato.com;
     arc=none;
     dkim=none
-X-RZG-CLASS-ID: mo00
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796044928;
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796044929;
     s=strato-dkim-0002; d=hartkopp.net;
-    h=Cc:To:Message-Id:Date:Subject:From:Cc:Date:From:Subject:Sender;
-    bh=LQQjjOCETeW8+vr/vVnqvAu1ZC37mn/pIHStIr2zEG4=;
-    b=JppxrAvDghUjdRGiOv074AUzrgHIvcyf7Vcg6ZVoGyKJkqvTGwAGvNZvjcM1hcLk2M
-    ULVqhdwVcFYeRamTZfDDvdCZvHH+Ta8zpLWwypvWZfap6CPqwE7weVU/xtVXRbLjDyex
-    XpovuzmQ9PSsGiheLu+fYmaVEr0N2C/db+KXqxICbfPHHe/OttxpMb7Yb2GPmr5zXdt0
-    N2AKebcT2zRum66G206mpAHP0m8mPE/8M1a6gRy9b7hc59vGXqE2H9X4f5HXbdYYhMaS
-    xFnZxEXxxuoWlT3yDaowCeLIelwphvVtb0ICC7/jB+W16kHXo5aCL8LMfyI3KJp3ZHyh
-    1Fig==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796044928;
+    h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
+    From:Subject:Sender;
+    bh=zmfsDCczH39olomR5eU8N1lzWfYZU5PFApzfWrM9Xnk=;
+    b=c5qII2pEvKRtVmViKzour/yXJWWE0+ttJgLMoVH30AbriEwmGmE+KHT0DgxRPtT7jt
+    dRUOf8dezcaTL1RqVTxfSkCjhQiZfNsPUSn6VQssrcyQMXJOoLOCsFENZtEWUnHSWAJ8
+    fkuuonUQNPGAc61UecHXV7eJlnpRifu7aJhGq0QHi5R83P42LxdTBVfE8RrpziODQAt+
+    bu8mJo3DxZuZJt1IQMQGcB5JfMt8E+TKXtXB3KkbHkSwfe5lcqgkVcn+lTRjGYgNN5rG
+    0mf6lvr8Gw1FH7IvAeWMJdOXta0oFvkM/S9Y/1feZkyBWECOzGz55+bDw3t8CFEQ8p/y
+    Y6Ew==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796044929;
     s=strato-dkim-0003; d=hartkopp.net;
-    h=Cc:To:Message-Id:Date:Subject:From:Cc:Date:From:Subject:Sender;
-    bh=LQQjjOCETeW8+vr/vVnqvAu1ZC37mn/pIHStIr2zEG4=;
-    b=Ru++nbBGgZ+FR+uUcBbIKZ/MxALxGCEkHG4yOmRHaSdD8aa6vML1t354IgRYuUJoL/
-    M1X6bnl2dHOiuxdNjhDA==
+    h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
+    From:Subject:Sender;
+    bh=zmfsDCczH39olomR5eU8N1lzWfYZU5PFApzfWrM9Xnk=;
+    b=x6nGb4hcNb+ANt4VnCYswuCZeGx++RA1YEhTmc6koRLhi55EFke/7msUa7byY8z1fJ
+    5pbaIqOFnDi8DA3+AQAQ==
 X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
 Received: from [127.0.1.1]
     by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Kfdf2a2AUDM87Ud
+    with ESMTPSA id Kfdf2a2AUDM97Ug
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
 	(Client did not present a certificate);
-    Mon, 30 Nov 2026 14:22:08 +0100 (CET)
+    Mon, 30 Nov 2026 14:22:09 +0100 (CET)
 From: Oliver Hartkopp <socketcan@hartkopp.net>
-Subject: [PATCH can-next v3 00/23] can: memcg accounting, CAN_ISOTP fixes
- and cleanups
-Date: Mon, 30 Nov 2026 14:22:03 +0100
-Message-Id: <20261130-getsockopt-memcg-isotp-v3-0-21d72c15ad1d@hartkopp.net>
+Date: Mon, 30 Nov 2026 14:22:06 +0100
+Subject: [PATCH can-next v3 03/23] can: enable memcg accounting for user
+ triggered allocations
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -97,150 +99,349 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOTQ6CMBSEr0K69pm2/BVX3sO4KOUB1diSthIM4
- e4W2BgT43IyM9/MTDw6jZ6ckpk4HLXX1kSRHhKiemk6BN1ETTjlBWO8gA6Dt+puhwAPfKgOtLd
- hAJrzLE1VKZtGklgeHLZ62sAXoqQBg1Mg193xz/qGKqzcNdtrH6x7bR9GtjX+zY0MKBSCYSsao
- biqzr10IcaGo8F9Z+SfJPGTxCOJplktqxxZKbMv0rIsb5bWv8UlAQAA
-X-Change-ID: 20261126-getsockopt-memcg-isotp-052433c7adda
+Message-Id: <20261130-getsockopt-memcg-isotp-v3-3-21d72c15ad1d@hartkopp.net>
+References: <20261130-getsockopt-memcg-isotp-v3-0-21d72c15ad1d@hartkopp.net>
+In-Reply-To: <20261130-getsockopt-memcg-isotp-v3-0-21d72c15ad1d@hartkopp.net>
 To: linux-can@vger.kernel.org
 Cc: Marc Kleine-Budde <mkl@pengutronix.de>, 
- Oliver Hartkopp <socketcan@hartkopp.net>, Sashiko <sashiko-bot@kernel.org>, 
- Zihan Xi <zihanx@nebusec.ai>, Oleksij Rempel <o.rempel@pengutronix.de>, 
- Wentian Ye <yewentian395@gmail.com>
+ Sashiko <sashiko-bot@kernel.org>, Zihan Xi <zihanx@nebusec.ai>, 
+ Oleksij Rempel <o.rempel@pengutronix.de>, 
+ Oliver Hartkopp <socketcan@hartkopp.net>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796044928; l=6783;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796044928; l=12647;
  i=socketcan@hartkopp.net; s=20260128; h=from:subject:message-id;
- bh=cqkrY9SauZXHhdqR8nbzhLjcww9Jwe/S3gqg9wgYS1A=;
- b=5Ycl//F4uruSHECyBX4Uzd+SRbxNCuXxybWN9+styhXtSKr2ZJAqelzGpS5zDUfOeG5nvvsma
- 1X6SCcXvaRaBvCGzhv30jA9JoVIrm5tdVOLtaR1MRK4N6yFuJFih+/V
+ bh=DEHwCf5N40F8A2QglZw4JOBEKuS0+iyAVzt7//sXQcU=;
+ b=kRC6aUJWhLBjwXL4mxpG2RxRhIH2k0N3UjFf7Ai1aAULl7FQeT5ScRDmq7kPNVeajk08VZOSW
+ fojPCuO7r9iB8UVP7wzQdxg+ocqV+2zS5ev0HXVLD3gZHp8qHZLSOgT
 X-Developer-Key: i=socketcan@hartkopp.net; a=ed25519;
  pk=/gU/7/wBqak3kTsTeFbCCqUi9dnh+1i6ITEkfPj/BvU=
 
-Patches 1-3 are the remaining CAN patches of the former lock_sock() and
-memcg series, whose first patches have been applied via the net tree.
-They are followed by CAN_ISOTP fixes and cleanups that have been found
-while preparing the CAN XL support for CAN_ISOTP.
+Unprivileged users can create CAN sockets and trigger allocations that
+stay in the kernel for the lifetime of the socket or of the related
+objects. E.g. each CAN_BCM RX_SETUP for a new CAN ID creates a bcm_op
+with optional frame arrays of up to 257 CAN FD frames and a CAN
+receiver, without requiring a CAN device (ifindex 0) and without a
+limit for the number of ops per socket.
 
-Patches 1-2 read the CAN_RAW and CAN_ISOTP socket options under
-conf_lock, so that a concurrent setsockopt() can not lead to a mix of
-old and new values in getsockopt().
+None of these allocations are accounted to the memory cgroup of the
+process that triggers them. So a process can bypass the memory limit
+of its cgroup, e.g. of a container or a systemd service, and exhaust
+the memory of the whole system. The OOM killer can not attribute this
+kernel memory to the responsible process either, which has nearly no
+RSS, and terminates unrelated processes instead.
 
-Patch 3 enables the memcg accounting for the CAN allocations that can
-be triggered by unprivileged users (socket structures, receivers,
-CAN_BCM ops and frames, CAN_RAW/J1939 filters, the CAN_ISOTP TX buffer
-for large PDUs and the J1939 per device data).
+Enable memcg accounting for these allocations, as it has been done for
+other objects that can be created by unprivileged users. This does not
+introduce any new CAN specific limit and does not make assumptions
+about the number of sockets, filters or BCM operations an application
+needs. The CAN related kernel memory is just charged to the cgroup of
+the allocating process, so that the memory limits which are already
+configured for this cgroup apply to it as well. Without a configured
+limit the behaviour is unchanged.
 
-Patch 4 fixes a CAN_ISOTP socket in listen mode that sent a FC.OVFLW on
-the bus. It carries a Fixes tag and applies to net as well.
+A per socket limit for the number or the memory of the BCM operations,
+as suggested in the reports, does not bound the memory consumption, as
+a process can open many sockets and fork. Hard-coded limits can also
+break existing applications, e.g. one that monitors all 2048 SFF CAN
+IDs with individual RX operations, without a possibility to adjust
+them.
 
-Patches 5-11 improve the CAN_ISOTP socket options and timing:
-- check the CAN_ISOTP_OPTS values before applying them
-- add the frame transmission time (N_As/N_Ar) to the CF broadcast gap
-  and to the timeouts that are started with the transmission of a CAN
-  frame and limit it to the N_As/N_Ar timeout
-- use the N_As timeout of 1 s for the local echo
-- reject undefined CAN FD tx_flags and reserved STmin values
-- ignore CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING as
-  documented
+The following allocations are accounted:
 
-Patches 12-15 fix the CAN_ISOTP reception against ISO 15765-2:
-- drop frames without N_PCI and FFs with an invalid length extension
-- check FF_DLmin and the data length of the last CF
+- af_can: the CAN socket structures (e.g. struct isotp_sock contains
+  two DEFAULT_MAX_PDU_SIZE buffers), the CAN receivers of all CAN
+  protocols and the per-netns receive lists and statistics
+- bcm: the bcm_op structures and their frames/last_frames arrays
+- raw: the per-cpu uniq data and the CAN_RAW_FILTER filters
+- isotp: the TX buffer for PDUs > DEFAULT_MAX_PDU_SIZE
+- j1939: the SO_J1939_FILTER filters and the per device j1939_priv,
+  which is created by the first bind() to a CAN device
 
-Patches 16-23 are cleanups in preparation of the CAN XL support for
-CAN_ISOTP.
+The CAN socket structures are allocated with GFP_KERNEL_ACCOUNT in
+sk_alloc() instead of creating dedicated slab caches with
+proto_register(), as the CAN protocols copy socket options directly
+from their socket structures to user space, which would require
+usercopy whitelists for these caches.
 
-Patches 5-15 only affect invalid configurations and frames, tighten the
-uAPI or adjust the timeouts and therefore do not carry Fixes tags.
+memdup_sockptr() does not support memcg accounting, so the filters are
+allocated with the GFP_USER | __GFP_NOWARN flags of memdup_sockptr()
+plus __GFP_ACCOUNT and copied explicitly.
 
-Changes in v3:
-- can: isotp: add the frame transmission time to the CF broadcast gap:
-  explain the missing Fixes tag for the unit fix in iso15765-2.rst
-- can: isotp: add the frame transmission time to the protocol timeouts:
-  add frame_txtime to the CF echo timeouts as well
-- new patch: can: isotp: use the N_As timeout for the local echo
-  (1 s instead of 2 s, document ECOMM for the local echo timeout)
-- can: isotp: reject reserved STmin values in CAN_ISOTP_RECV_FC:
-  state the intentional uAPI tightening, update the remark in isotp.h,
-  document the rejected values and fix the struct name in iso15765-2.rst
-- can: isotp: drop frames without N_PCI: reworded commit message
-- can: isotp: drop FF frames with invalid length extension: describe the
-  impact and the reason for the missing Fixes tag
-- can: isotp: rename rx_lock as it has become state machine lock:
-  precise the locking comment for isotp_release()
-- Link to v2: https://lore.kernel.org/linux-can/20261128-getsockopt-memcg-isotp-v2-0-034ba95e17a4@hartkopp.net/
+The isotp RX buffer for PDUs > DEFAULT_MAX_PDU_SIZE is allocated in
+softirq context and is not accounted. It could be charged to the memory
+cgroup of the socket with set_active_memcg(), but a charge in atomic
+context can not reclaim memory. With GFP_ATOMIC the charge is forced,
+which allows a cgroup to exceed its limit by up to max_pdu_size per
+socket. Without __GFP_HIGH the allocation fails at the limit, so the
+reception of the PDU fails, and it loses the access to the atomic
+reserves on systems without a memory limit as well. This buffer is only
+used when the administrator has increased the max_pdu_size module
+parameter. The j1939 RX sessions are allocated in softirq context
+before a socket is involved and can not be attributed to a process.
+The j1939 TX sessions only exist for the duration of a transfer and the
+can-gw jobs require CAP_NET_ADMIN in the initial user namespace, so
+they are not changed. The local j1939 ECUs created by bind() are
+allocated with BH disabled and their number is limited by the number of
+bound j1939 sockets, which are accounted. Temporary buffers that are
+freed before the syscall returns are not accounted either.
 
-Changes in v2:
-- can: enable memcg accounting for user triggered allocations:
-  added Acked-by from Oleksij Rempel
-- can: isotp: do not send FC.OVFLW in listen mode:
-  moved to patch 4, describe the impact on a correct listen mode
-  configuration, add Fixes tag and Cc stable
-- new patch: can: isotp: add the frame transmission time to the CF
-  broadcast gap (also fixes the unit of the forced stmin values in
-  iso15765-2.rst)
-- can: isotp: add the frame transmission time to the protocol timeouts:
-  limit frame_txtime to the N_As/N_Ar timeout of 1 s from ISO 15765-2
-  instead of 100 ms, document the limit in isotp.h and iso15765-2.rst
-- can: isotp: check the CAN FD tx_flags in CAN_ISOTP_LL_OPTS:
-  state the intentional uAPI tightening, always set CANFD_FDF for
-  CAN FD, document the accepted tx_flags
-- can: isotp: reject CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING
-  replaced by "can: isotp: ignore CAN_ISOTP_CHK_PAD_DATA without
-  CAN_ISOTP_RX_PADDING" which fixes check_pad() as documented instead
-  of rejecting the option
-- can: isotp: drop frames without N_PCI, check the minimum FF_DL, check
-  the data length of the last CF: describe the impact and the reason
-  for the missing Fixes tag in the commit messages
-- dropped: can: isotp: ignore invalid SF and FF frames during a reception
-- can: isotp: rename rx_lock as it has become state machine lock:
-  fixed typo in the subject, updated the locking comment in isotp_rcv()
-- can: isotp: change return type of functions to void:
-  removed the trailing return statements
-- can: isotp: introduce CAN_ISOTP_MIN_TX_DL:
-  use it only for TX_DL checks, separate block in isotp.h
-- Link to v1: https://patch.msgid.link/20261126-getsockopt-memcg-isotp-v1-0-681ef8d8c2c9@hartkopp.net
-
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260707-bcm_fixes-v5-0-c3c74f8d8ff7@hartkopp.net
+Reported-by: Zihan Xi <zihanx@nebusec.ai>
+Closes: https://lore.kernel.org/linux-can/cover.1793089479.git.zihanx@nebusec.ai/
+Link: https://lore.kernel.org/linux-can/350df96b-5f69-490e-b39e-ed6e9bca4754@hartkopp.net/
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
 ---
-Oliver Hartkopp (23):
-      can: raw: read socket options under conf_lock in raw_getsockopt()
-      can: isotp: read socket options under conf_lock in isotp_getsockopt()
-      can: enable memcg accounting for user triggered allocations
-      can: isotp: do not send FC.OVFLW in listen mode
-      can: isotp: check the CAN_ISOTP_OPTS values before applying them
-      can: isotp: add the frame transmission time to the CF broadcast gap
-      can: isotp: add the frame transmission time to the protocol timeouts
-      can: isotp: use the N_As timeout for the local echo
-      can: isotp: check the CAN FD tx_flags in CAN_ISOTP_LL_OPTS
-      can: isotp: reject reserved STmin values in CAN_ISOTP_RECV_FC
-      can: isotp: ignore CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING
-      can: isotp: drop frames without N_PCI
-      can: isotp: drop FF frames with invalid length extension
-      can: isotp: check the minimum FF_DL
-      can: isotp: check the data length of the last CF
-      can: isotp: drop inline keyword, let the compiler decide
-      can: isotp: rename rx_lock as it has become state machine lock
-      can: isotp: introduce isotp_invalid_canid() to verify proper CAN-IDs
-      can: isotp: rename variable for the required content length
-      can: isotp: rename checkpad functions returning bool values
-      can: isotp: change return type of functions to void
-      can: isotp: rename pointer in isotp_rcv() prototype
-      can: isotp: introduce CAN_ISOTP_MIN_TX_DL
+ net/can/af_can.c       | 12 +++++++-----
+ net/can/bcm.c          | 10 +++++-----
+ net/can/isotp.c        |  9 +++++++--
+ net/can/j1939/main.c   |  2 +-
+ net/can/j1939/socket.c | 12 +++++++++---
+ net/can/raw.c          | 14 ++++++++++----
+ 6 files changed, 39 insertions(+), 20 deletions(-)
 
- Documentation/networking/iso15765-2.rst |  34 ++-
- include/uapi/linux/can/isotp.h          |  16 +-
- net/can/af_can.c                        |  12 +-
- net/can/bcm.c                           |  10 +-
- net/can/isotp.c                         | 372 ++++++++++++++++++--------------
- net/can/j1939/main.c                    |   2 +-
- net/can/j1939/socket.c                  |  12 +-
- net/can/raw.c                           |  78 ++++---
- 8 files changed, 311 insertions(+), 225 deletions(-)
----
-base-commit: e1055cbfd6eb578417f3ce983cf44462e8465267
-change-id: 20261126-getsockopt-memcg-isotp-052433c7adda
+diff --git a/net/can/af_can.c b/net/can/af_can.c
+index 0f3051a61aab..6f958c2bb49d 100644
+--- a/net/can/af_can.c
++++ b/net/can/af_can.c
+@@ -153,11 +153,11 @@ static int can_create(struct net *net, struct socket *sock, int protocol,
+ 		goto errout;
+ 	}
+ 
+ 	sock->ops = cp->ops;
+ 
+-	sk = sk_alloc(net, PF_CAN, GFP_KERNEL, cp->prot, kern);
++	sk = sk_alloc(net, PF_CAN, GFP_KERNEL_ACCOUNT, cp->prot, kern);
+ 	if (!sk) {
+ 		err = -ENOMEM;
+ 		goto errout;
+ 	}
+ 
+@@ -828,18 +828,20 @@ void can_proto_unregister(const struct can_proto *cp)
+ EXPORT_SYMBOL(can_proto_unregister);
+ 
+ static int can_pernet_init(struct net *net)
+ {
+ 	spin_lock_init(&net->can.rcvlists_lock);
+-	net->can.rx_alldev_list = kzalloc_obj(*net->can.rx_alldev_list);
++	net->can.rx_alldev_list = kzalloc_obj(*net->can.rx_alldev_list,
++					      GFP_KERNEL_ACCOUNT);
+ 	if (!net->can.rx_alldev_list)
+ 		goto out;
+ 	spin_lock_init(&net->can.rx_alldev_list->lock);
+-	net->can.pkg_stats = kzalloc_obj(*net->can.pkg_stats);
++	net->can.pkg_stats = kzalloc_obj(*net->can.pkg_stats, GFP_KERNEL_ACCOUNT);
+ 	if (!net->can.pkg_stats)
+ 		goto out_free_rx_alldev_list;
+-	net->can.rcv_lists_stats = kzalloc_obj(*net->can.rcv_lists_stats);
++	net->can.rcv_lists_stats = kzalloc_obj(*net->can.rcv_lists_stats,
++					       GFP_KERNEL_ACCOUNT);
+ 	if (!net->can.rcv_lists_stats)
+ 		goto out_free_pkg_stats;
+ 
+ 	if (IS_ENABLED(CONFIG_PROC_FS)) {
+ 		/* the statistics are updated every second (timer triggered) */
+@@ -917,11 +919,11 @@ static __init int can_init(void)
+ 		     offsetof(struct canfd_frame, data));
+ 
+ 	pr_info("can: controller area network core\n");
+ 
+ 	rcv_cache = kmem_cache_create("can_receiver", sizeof(struct receiver),
+-				      0, 0, NULL);
++				      0, SLAB_ACCOUNT, NULL);
+ 	if (!rcv_cache)
+ 		return -ENOMEM;
+ 
+ 	err = register_pernet_subsys(&can_pernet_ops);
+ 	if (err)
+diff --git a/net/can/bcm.c b/net/can/bcm.c
+index dc9e2890490a..f3d93a203071 100644
+--- a/net/can/bcm.c
++++ b/net/can/bcm.c
+@@ -1159,11 +1159,11 @@ static int bcm_tx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
+ 		kfree(new_frames);
+ 
+ 	} else {
+ 		/* insert new BCM operation for the given can_id */
+ 
+-		op = kzalloc(OPSIZ, GFP_KERNEL);
++		op = kzalloc(OPSIZ, GFP_KERNEL_ACCOUNT);
+ 		if (!op)
+ 			return -ENOMEM;
+ 
+ 		spin_lock_init(&op->bcm_tx_lock);
+ 		op->can_id = msg_head->can_id;
+@@ -1176,11 +1176,11 @@ static int bcm_tx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
+ 
+ 		/* create array for CAN frames and copy the data */
+ 		if (msg_head->nframes > 1) {
+ 			op->frames = kmalloc_array(msg_head->nframes,
+ 						   op->cfsiz,
+-						   GFP_KERNEL);
++						   GFP_KERNEL_ACCOUNT);
+ 			if (!op->frames) {
+ 				kfree(op);
+ 				return -ENOMEM;
+ 			}
+ 		} else
+@@ -1407,11 +1407,11 @@ static int bcm_rx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
+ 		 */
+ 		do_rx_register = (ifindex && !op->rx_reg_dev) ? 1 : 0;
+ 
+ 	} else {
+ 		/* insert new BCM operation for the given can_id */
+-		op = kzalloc(OPSIZ, GFP_KERNEL);
++		op = kzalloc(OPSIZ, GFP_KERNEL_ACCOUNT);
+ 		if (!op)
+ 			return -ENOMEM;
+ 
+ 		spin_lock_init(&op->bcm_tx_lock);
+ 		spin_lock_init(&op->bcm_rx_update_lock);
+@@ -1422,20 +1422,20 @@ static int bcm_rx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
+ 
+ 		if (msg_head->nframes > 1) {
+ 			/* create array for CAN frames and copy the data */
+ 			op->frames = kmalloc_array(msg_head->nframes,
+ 						   op->cfsiz,
+-						   GFP_KERNEL);
++						   GFP_KERNEL_ACCOUNT);
+ 			if (!op->frames) {
+ 				kfree(op);
+ 				return -ENOMEM;
+ 			}
+ 
+ 			/* create and init array for received CAN frames */
+ 			op->last_frames = kcalloc(msg_head->nframes,
+ 						  op->cfsiz,
+-						  GFP_KERNEL);
++						  GFP_KERNEL_ACCOUNT);
+ 			if (!op->last_frames) {
+ 				kfree(op->frames);
+ 				kfree(op);
+ 				return -ENOMEM;
+ 			}
+diff --git a/net/can/isotp.c b/net/can/isotp.c
+index 98a7e489ca3e..3b83507a8c21 100644
+--- a/net/can/isotp.c
++++ b/net/can/isotp.c
+@@ -607,11 +607,16 @@ static int isotp_rcv_ff(struct sock *sk, struct canfd_frame *cf, int ae)
+ 	off = (so->rx.ll_dl > CAN_MAX_DLEN) ? 1 : 0;
+ 
+ 	if (so->rx.len + ae + off + ff_pci_sz < so->rx.ll_dl)
+ 		return 1;
+ 
+-	/* PDU size > default => try max_pdu_size */
++	/* PDU size > default => try max_pdu_size
++	 *
++	 * This buffer is not accounted to a memory cgroup: In softirq
++	 * context the charge would either have to be forced beyond the
++	 * limit of the cgroup or the reception would fail at the limit.
++	 */
+ 	if (so->rx.len > so->rx.buflen && so->rx.buflen < max_pdu_size) {
+ 		u8 *newbuf = kmalloc(max_pdu_size, GFP_ATOMIC);
+ 
+ 		if (newbuf) {
+ 			so->rx.buf = newbuf;
+@@ -1192,11 +1197,11 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+ 	ae = (so->opt.flags & CAN_ISOTP_EXTEND_ADDR) ? 1 : 0;
+ 	wait_tx_done = (so->opt.flags & CAN_ISOTP_WAIT_TX_DONE) ? 1 : 0;
+ 
+ 	/* PDU size > default => try max_pdu_size */
+ 	if (size > so->tx.buflen && so->tx.buflen < max_pdu_size) {
+-		u8 *newbuf = kmalloc(max_pdu_size, GFP_KERNEL);
++		u8 *newbuf = kmalloc(max_pdu_size, GFP_KERNEL_ACCOUNT);
+ 
+ 		if (newbuf) {
+ 			so->tx.buf = newbuf;
+ 			so->tx.buflen = max_pdu_size;
+ 		}
+diff --git a/net/can/j1939/main.c b/net/can/j1939/main.c
+index d9384cf0e356..77adb817b36c 100644
+--- a/net/can/j1939/main.c
++++ b/net/can/j1939/main.c
+@@ -126,11 +126,11 @@ static DEFINE_MUTEX(j1939_netdev_lock);
+ 
+ static struct j1939_priv *j1939_priv_create(struct net_device *ndev)
+ {
+ 	struct j1939_priv *priv;
+ 
+-	priv = kzalloc_obj(*priv);
++	priv = kzalloc_obj(*priv, GFP_KERNEL_ACCOUNT);
+ 	if (!priv)
+ 		return NULL;
+ 
+ 	rwlock_init(&priv->lock);
+ 	INIT_LIST_HEAD(&priv->ecus);
+diff --git a/net/can/j1939/socket.c b/net/can/j1939/socket.c
+index 50a598ef5fd4..85b7e8847c06 100644
+--- a/net/can/j1939/socket.c
++++ b/net/can/j1939/socket.c
+@@ -714,13 +714,19 @@ static int j1939_sk_setsockopt(struct socket *sock, int level, int optname,
+ 			if (optlen > J1939_FILTER_MAX *
+ 			    sizeof(struct j1939_filter))
+ 				return -EINVAL;
+ 
+ 			count = optlen / sizeof(*filters);
+-			filters = memdup_sockptr(optval, optlen);
+-			if (IS_ERR(filters))
+-				return PTR_ERR(filters);
++			filters = kmalloc(optlen, GFP_USER | __GFP_NOWARN |
++					  __GFP_ACCOUNT);
++			if (!filters)
++				return -ENOMEM;
++
++			if (copy_from_sockptr(filters, optval, optlen)) {
++				kfree(filters);
++				return -EFAULT;
++			}
+ 
+ 			for (f = filters, c = count; c; f++, c--) {
+ 				f->name &= f->name_mask;
+ 				f->pgn &= f->pgn_mask;
+ 				f->addr &= f->addr_mask;
+diff --git a/net/can/raw.c b/net/can/raw.c
+index cf1770432dad..da462e9874f1 100644
+--- a/net/can/raw.c
++++ b/net/can/raw.c
+@@ -416,11 +416,11 @@ static int raw_init(struct sock *sk)
+ 	ro->fd_frames        = 0;
+ 	ro->xl_frames        = 0;
+ 	ro->join_filters     = 0;
+ 
+ 	/* alloc_percpu provides zero'ed memory */
+-	ro->uniq = alloc_percpu(struct uniqframe);
++	ro->uniq = alloc_percpu_gfp(struct uniqframe, GFP_KERNEL_ACCOUNT);
+ 	if (unlikely(!ro->uniq))
+ 		return -ENOMEM;
+ 
+ 	sk->sk_destruct = raw_sock_destruct;
+ 
+@@ -761,13 +761,19 @@ static int raw_setsockopt(struct socket *sock, int level, int optname,
+ 
+ 		count = optlen / sizeof(struct can_filter);
+ 
+ 		if (count > 1) {
+ 			/* filter does not fit into dfilter => alloc space */
+-			filter = memdup_sockptr(optval, optlen);
+-			if (IS_ERR(filter))
+-				return PTR_ERR(filter);
++			filter = kmalloc(optlen, GFP_USER | __GFP_NOWARN |
++					 __GFP_ACCOUNT);
++			if (!filter)
++				return -ENOMEM;
++
++			if (copy_from_sockptr(filter, optval, optlen)) {
++				kfree(filter);
++				return -EFAULT;
++			}
+ 		} else if (count == 1) {
+ 			if (copy_from_sockptr(&sfilter, optval, sizeof(sfilter)))
+ 				return -EFAULT;
+ 			filter = &sfilter;
+ 		}
 
-Best regards,
---  
-Oliver Hartkopp <socketcan@hartkopp.net>
+-- 
+2.53.0
 
