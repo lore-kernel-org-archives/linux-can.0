@@ -1,60 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796095329;
-	b=wCNkXbvK5SVvOce2/XgbWh1H1h/ijvW/TxBk36+o7otfXrsC2AvsciQY6EZ8thdsRoxq
-	 ewTFR7ZHRHpiFs+XOFs2CjAxBkhKVP9C100DZBndjq3PqcJRGjAM1UoBgyMfGrVJp7PsL
-	 SHy7alhhWHjfrDZVv92plOLGhRN2Fddawr8/nbODsjVyxHEsOBqOkG++TBjX9cjA56f90
-	 QVYSN3jyjfwZ4z6iW7rX98UdPJZ4rFDoUamLkPR3rzLDd+E+If5mQnbUBEZYbzXU4iBrg
-	 TcV4Q4Uor+8zvSKGOTuIQnnf37AwIhN/a9FfY60cBiK8fCvcbi98kKyyo6XkTmp9chQ==
+	t=1796102339;
+	b=hrWfXyrqmG/np3PWQ3r64NEWRw1mlJNVT0hHa2dmOLdFCPNPDeCY0bH+x0koyWGCKofY
+	 /43GTBnaAPJjnpiEUL5idhRN9AmJ/otDiVl0++cnCsaDLL51aIOPUKBhgdXFFkgurqUSC
+	 b6NlQdcivuh6/qJDOJgIjxwJdf+iKrS1aVS6OYXCk2jbw2nhX4INWK31paW1Z2nmthRc4
+	 wUnYBV4qMA0RnuU0q42GNtXUcJTe3Um6uy0nx4vqmHq+eMr0xJpvnLsqa6EIyeLjAVyHR
+	 4GpB85PMirY5+XtZnQR1YYSP17T0UW8WxWwMhzgQz/r0bSrGbTpv9D/e8q1BCeJdQ5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796095329;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=acbGL0xgxSHXq+WThcXchl0PtXgRmDzrNwbHilZmLx4=;
-	b=EzCAkClZ5mT7CXRwYaA2N5Re6x5E8QfoU1BmYXzRDzTCHyEN1vKsCmMzZPOkkhNmfT+O
-	 zREuVxszPoomLZeROtHrNzCdJ0tG/aCGk+pbiquU2AswFQwt7KYLB/38AwaRMIVGrjFkW
-	 rm8eW4wHTGItj1xcE6JLn5c1GD6gfusffANRz150ZZ9RtPE5TEB3pGGodKKCPvgOOtfQ+
-	 kjr33j4eWAkSywaMSnyab0ogEW/c7jnkGOHCtpJbK1P8BDWCwUphBH8qeOdFDGWuxXsoe
-	 yxtMssDcgx4k4rN0tdZy+b2wTVuFXgPc8tBKSgkL9YENIKF4qaDeO2ccYyw1ZuVZh2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796102339;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Disposition;
+	bh=lp6S7YdWJ7XWVOjAtatNtjLJkwoAIkOeZSrDC2l4hiY=;
+	b=yhEizVbPdvZRcEF4BZzvycX7HPQegBcXReqVnfkUBnShFnJRIRpqkthlvYg85+KNw8OT
+	 xjsOeJymUCQRKalkmM5UM+9s/wOoTQe3FAMKjGTDKPubtEKTwbm0vsC4I4vQNchGbGD3Y
+	 eFLYAFmTuGNlIzULbsHhqliZq1sQoFgVfaf8NffBTGANnmnDrjWDgCVPPHow5TY9TiSal
+	 f+LeSGMjnIe1sQ8EZcVfNhYCDofrt3ymbzjknT3pvZHK1RK9xxtWnRhy2jid1Q41vcWpE
+	 VJokJF06PcnrPxAZz8uE2XOA+zU4ZixviRdijccT7/ExOeNG5tNtgS/TOtXLH20J0aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlmnztcA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bAFWGGWr;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B47606A31A;
-	Tue,  1 Dec 2026 03:22:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F9D7606A320
+	for <linux-can@vger.kernel.org>; Tue,  1 Dec 2026 05:18:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F9D7606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlmnztcA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE0661F00898;
-	Tue,  1 Dec 2026 03:22:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796095329;
-	bh=acbGL0xgxSHXq+WThcXchl0PtXgRmDzrNwbHilZmLx4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YlmnztcA1wgj+nvsbN+csp5YbXlC1q8PUrqkaidysHjImsupEFjls725qw+xKDQgt
-	 g6ZgEZpy+NtSuTY2qTAL1LTlHz4yol7nj9/U+cmx2q4q8Xdxb583KXnl/76XFJwrgD
-	 RbXvE/cDoozS++Z892MlHEJckDSjinTuAPFj9qAK2l6r+Jez/7m8OGAvocmNF9+aif
-	 PgdZBqUQojz5iSly9nP3MTLrhQygoxNYh+hMJORC8OtVMHlpdAdwCmTkDlAQIinLrM
-	 BS426Se3sHaPswJQ4oNcGv2KY0vba1sWwiYmuT0VMDkj/9JbmbPSzSEZ0vDH44xRJm
-	 CA9uHG5VZcpYw==
-Subject: Re: [PATCH v1] riscv: dts: spacemit: k1: describe the CAN0 controller
-From: netdev-bot+sashiko@kernel.org
-To: liucj1228@outlook.com
-Cc: dlan@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- troy.mitchell@linux.spacemit.com, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, devicetree@vger.kernel.org,
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
- linux-kernel@vger.kernel.org, linux-can@vger.kernel.org, kuba@kernel.org
-Date: Tue, 01 Dec 2026 03:22:08 +0000
-Message-ID: <179609532835.3142.17955646471377248461@kernel.org>
-In-Reply-To: <CH5PR19MB9971565990F421482921CF595DAC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
-References: <CH5PR19MB9971565990F421482921CF595DAC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bAFWGGWr
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-491971ac844so9795186f8f.2
+        for <linux-can@vger.kernel.org>; Mon, 30 Nov 2026 21:18:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796102338; x=1796707138; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lp6S7YdWJ7XWVOjAtatNtjLJkwoAIkOeZSrDC2l4hiY=;
+        b=bAFWGGWrq6wOxK9Jon2eKXANJDZukqEjrPI9L1rGRJzjxfkBPS2EqY1wALVG61tuGr
+         /QuI1i6JPJIabswCc8D9WFi3pQaI5v+Kpxivr+gxEX5/iUDBcnwNMKLUBVpNQaynIatF
+         X9cAV/fDwYFtd0FNwz5DsUicteVHaxwpVFRnwWRwziLjE21e+Lu3jd6fOEkrpE9XFKLv
+         mS8w6mqhOX4f9YmqM/6cKStjNeZnxVD5kAWLdIux9PvIVfCpGgqWkcOMTA9ISmt9IVge
+         YXBVQl6qUsZC5CvKij7CdEM8lY4tzNmKzZ0eY96/BV27reX5o0KFl0F4uLZldVZ6vL0v
+         fWYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796102338; x=1796707138;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lp6S7YdWJ7XWVOjAtatNtjLJkwoAIkOeZSrDC2l4hiY=;
+        b=yaR/CjFgmKnF7mOzPn7F3A8HUX4xQ6oQFWbckm3EvkCmjv6Bt6lfRTEuTsBjcKjFIa
+         u44PF76c6+a4oWxDgenGgb8fpMkPTtsuZxTDiFnyjVA/pI8OTxF9uQFxkh6Zn3QoOISA
+         rYpSrQPLyvZ06twfNBWVgtm/PCwkStPKAL6aJK5Oya0jkKrfVqYbxPtcJ2lNV2TOGG5W
+         9qesWb/GY7i5a4fBCHOGLZE7SJAoYm7mts4qDcRhnO+byZPEKbgr3dIfPDZWoXKTqoBR
+         92JaIF3Yrkh4qXwaiGgWWlTWAYTH0oWaafggp6B0t2lpq9/f3n9rruCn9JJmjkvCod/1
+         LeYA==
+X-Forwarded-Encrypted: i=1; AL+hErEhtZMuRv2gYdrIBawpkxs9TUddCs69333hU2gJawKt4WhLxv7afWDW82PN6JkT3zCqpyrU+azNIKQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8yxMaAfhOhGI2JaPSRsnAf1joB/V1qqnp/5UMttM4UYykUxcnv
+	2yRWEgofVGyfIb9huGA4PCkHc7KZ1Mhre7gl1G56G2WibD6AKmqgjuci
+X-Gm-Gg: AZFdTZcwAritOjkCxGcSkIQWoIIL5G3KjccxXzITialniqnEN7SoCDhEA8LEh8NE81O
+	nPn7qb5QlIxY0z1nRtcsIt/AxfYFtCH6rezeo3c6uuZv3P3DFoLdprp5d4C7PLgQpqRmZPCcFEI
+	GGODegFUe7pfORFS6zpPyqMT++bV55xZ3XgVmjP0LakDJBTggI0alauB4yRbTdTVxKkDDrIdDTU
+	Up90jgO78DNqnoIgpFyKpLjnR00sODrmVHKE3GY3On3fKqGkvC+wfk1+sWCFwiPdvsQJG31cKGz
+	qt3m5xyLJ8BEu13JuC3WiUSzGM4B6hzSY/8oYKu42UZ2r+0ol7jqCIYSLoQRbz/SIL2ENkwo+VU
+	nV1T22tJREhd2G9nIaoQepnijKpgEujQEBg6Cse8Uc5/wRd3Az/fO/gUl9xeFLkby1SoE2gQQl5
+	Zg49zidZOD7MeHa0Do74g7gCu4JNjlif3TH8q6jMiTnOTMOHV3u2xpAlu1syP1Lv3YDcz4+3bGV
+	9m0oUrgROfYuVFJMeW4BD/yphcQ5rBunu2GoDk0Y8o44N95MHuTc0JOGHTNlWMjkIjPRyErcB5m
+	/S2VGZAIhPTTtfOOCsF+9+D2zN74e0dNpmn8kfVm6JH/Ys2K0rHmhwQDDr3bhyNPncUy+dKDlvb
+	enSgDLLuXmAPQTFSxAy2yrJ602Z/RTlK85Avl9UOefjNw6jkZMeUGUDP2wZxFw0fVrA==
+X-Received: by 2002:a05:6000:4b15:b0:4bc:ae6f:3b64 with SMTP id ffacd0b85a97d-4bcae6f3c91mr27947677f8f.13.1796102337319;
+        Mon, 30 Nov 2026 21:18:57 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61f558sm70507276f8f.58.2026.11.30.21.18.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 21:18:56 -0800 (PST)
+Date: Tue, 1 Dec 2026 08:18:53 +0300
+From: Dan Carpenter <error27@gmail.com>
+To: oe-kbuild@lists.linux.dev, Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: lkp@intel.com, oe-kbuild-all@lists.linux.dev, linux-can@vger.kernel.org
+Subject: [mkl-can-next:testing 1/10] drivers/net/can/usb/gs_usb.c:1584
+ gs_usb_probe() warn: passing zero to 'PTR_ERR'
+Message-ID: <20261130164854.GxDvgW5x-lkp@intel.com>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -64,121 +95,167 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can-next.git testing
+head:   5725ebed55a274653e504746eb817c357cce8f75
+commit: 1b0effd16b311489c2177d0b159de1f09a926419 [1/10] can: gs_usb: gs_usb_probe(): init netdev completely before register_candev()
+config: csky-randconfig-2200-20261130 (https://download.01.org/0day-ci/archive/20261130/20261130164854.GxDvgW5x-lkp@intel.com/config)
+compiler: csky-linux-gcc (GCC) 16.2.0
+smatch: v0.5.0-9187-g5189e3fb
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Dan Carpenter <error27@gmail.com>
+| Closes: https://lore.kernel.org/r/20261130164854.GxDvgW5x-lkp@intel.com/
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+smatch warnings:
+drivers/net/can/usb/gs_usb.c:1584 gs_usb_probe() warn: passing zero to 'PTR_ERR'
 
-- [Medium] The `can0` node in arch/riscv/boot/dts/spacemit/k1.dtsi
-  selects CTRL[CLK_SRC]=0 with `fsl,clk-source = /bits/ 8 <0>`.
-- [Low] In arch/riscv/boot/dts/spacemit/k1.dtsi, the new node `can0:
-  can@d4028000` (lines 1081-1093) uses `compatible =…
+vim +/PTR_ERR +1584 drivers/net/can/usb/gs_usb.c
 
---
+05ca5270005c18 Maximilian Schneider 2016-06-10  1506  static int gs_usb_probe(struct usb_interface *intf,
+05ca5270005c18 Maximilian Schneider 2016-06-10  1507  			const struct usb_device_id *id)
+d08e973a77d128 Maximilian Schneider 2013-12-24  1508  {
+5374d083117caf Marc Kleine-Budde    2021-11-07  1509  	struct usb_device *udev = interface_to_usbdev(intf);
+889b2ae9139a87 Alexander Kozhinov   2024-10-18  1510  	struct usb_endpoint_descriptor *ep_in, *ep_out;
+c359931d254517 Peter Fink           2021-12-07  1511  	struct gs_host_frame *hf;
+b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1512  	struct gs_usb *parent;
+3814ed27548a1e Marc Kleine-Budde    2022-09-18  1513  	struct gs_host_config hconf = {
+3814ed27548a1e Marc Kleine-Budde    2022-09-18  1514  		.byte_order = cpu_to_le32(0x0000beef),
+3814ed27548a1e Marc Kleine-Budde    2022-09-18  1515  	};
+3814ed27548a1e Marc Kleine-Budde    2022-09-18  1516  	struct gs_device_config dconf;
+d08e973a77d128 Maximilian Schneider 2013-12-24  1517  	unsigned int icount, i;
+3814ed27548a1e Marc Kleine-Budde    2022-09-18  1518  	int rc;
+d08e973a77d128 Maximilian Schneider 2013-12-24  1519  
+889b2ae9139a87 Alexander Kozhinov   2024-10-18  1520  	rc = usb_find_common_endpoints(intf->cur_altsetting,
+889b2ae9139a87 Alexander Kozhinov   2024-10-18  1521  				       &ep_in, &ep_out, NULL, NULL);
+889b2ae9139a87 Alexander Kozhinov   2024-10-18  1522  	if (rc) {
+889b2ae9139a87 Alexander Kozhinov   2024-10-18  1523  		dev_err(&intf->dev, "Required endpoints not found\n");
+889b2ae9139a87 Alexander Kozhinov   2024-10-18  1524  		return rc;
+889b2ae9139a87 Alexander Kozhinov   2024-10-18  1525  	}
+889b2ae9139a87 Alexander Kozhinov   2024-10-18  1526  
+d08e973a77d128 Maximilian Schneider 2013-12-24  1527  	/* send host config */
+3814ed27548a1e Marc Kleine-Budde    2022-09-18  1528  	rc = usb_control_msg_send(udev, 0,
+d08e973a77d128 Maximilian Schneider 2013-12-24  1529  				  GS_USB_BREQ_HOST_FORMAT,
+d08e973a77d128 Maximilian Schneider 2013-12-24  1530  				  USB_DIR_OUT | USB_TYPE_VENDOR | USB_RECIP_INTERFACE,
+c1ee72690cdd59 Marc Kleine-Budde    2020-11-19  1531  				  1, intf->cur_altsetting->desc.bInterfaceNumber,
+3814ed27548a1e Marc Kleine-Budde    2022-09-18  1532  				  &hconf, sizeof(hconf), 1000,
+3814ed27548a1e Marc Kleine-Budde    2022-09-18  1533  				  GFP_KERNEL);
+3814ed27548a1e Marc Kleine-Budde    2022-09-18  1534  	if (rc) {
+d0cd2aa83fbc56 Marc Kleine-Budde    2020-11-19  1535  		dev_err(&intf->dev, "Couldn't send data format (err=%d)\n", rc);
+d08e973a77d128 Maximilian Schneider 2013-12-24  1536  		return rc;
+d08e973a77d128 Maximilian Schneider 2013-12-24  1537  	}
+d08e973a77d128 Maximilian Schneider 2013-12-24  1538  
+d08e973a77d128 Maximilian Schneider 2013-12-24  1539  	/* read device config */
+3814ed27548a1e Marc Kleine-Budde    2022-09-18  1540  	rc = usb_control_msg_recv(udev, 0,
+d08e973a77d128 Maximilian Schneider 2013-12-24  1541  				  GS_USB_BREQ_DEVICE_CONFIG,
+d08e973a77d128 Maximilian Schneider 2013-12-24  1542  				  USB_DIR_IN | USB_TYPE_VENDOR | USB_RECIP_INTERFACE,
+c1ee72690cdd59 Marc Kleine-Budde    2020-11-19  1543  				  1, intf->cur_altsetting->desc.bInterfaceNumber,
+3814ed27548a1e Marc Kleine-Budde    2022-09-18  1544  				  &dconf, sizeof(dconf), 1000,
+3814ed27548a1e Marc Kleine-Budde    2022-09-18  1545  				  GFP_KERNEL);
+3814ed27548a1e Marc Kleine-Budde    2022-09-18  1546  	if (rc) {
+d08e973a77d128 Maximilian Schneider 2013-12-24  1547  		dev_err(&intf->dev, "Couldn't get device config: (err=%d)\n",
+d08e973a77d128 Maximilian Schneider 2013-12-24  1548  			rc);
+d08e973a77d128 Maximilian Schneider 2013-12-24  1549  		return rc;
+d08e973a77d128 Maximilian Schneider 2013-12-24  1550  	}
+d08e973a77d128 Maximilian Schneider 2013-12-24  1551  
+3814ed27548a1e Marc Kleine-Budde    2022-09-18  1552  	icount = dconf.icount + 1;
+108194666a3f59 Marc Kleine-Budde    2021-09-09  1553  	dev_info(&intf->dev, "Configuring for %u interfaces\n", icount);
+d08e973a77d128 Maximilian Schneider 2013-12-24  1554  
+2a27f6a8fb5722 Celeste Liu          2025-09-30  1555  	if (icount > type_max(parent->channel_cnt)) {
+d08e973a77d128 Maximilian Schneider 2013-12-24  1556  		dev_err(&intf->dev,
+3392698d3c1db2 Fanbo He             2026-07-02  1557  			"Driver cannot handle more than %u CAN interfaces\n",
+2a27f6a8fb5722 Celeste Liu          2025-09-30  1558  			type_max(parent->channel_cnt));
+d08e973a77d128 Maximilian Schneider 2013-12-24  1559  		return -EINVAL;
+d08e973a77d128 Maximilian Schneider 2013-12-24  1560  	}
+d08e973a77d128 Maximilian Schneider 2013-12-24  1561  
+323bbfcf1ef883 Linus Torvalds       2026-02-21  1562  	parent = kzalloc_flex(*parent, canch, icount);
+b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1563  	if (!parent)
+37920a74abd6fd Colin Ian King       2015-03-16  1564  		return -ENOMEM;
+c919a3069c775c Ethan Zonca          2017-02-24  1565  
+2a27f6a8fb5722 Celeste Liu          2025-09-30  1566  	parent->channel_cnt = icount;
+2a27f6a8fb5722 Celeste Liu          2025-09-30  1567  
+b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1568  	init_usb_anchor(&parent->rx_submitted);
+d08e973a77d128 Maximilian Schneider 2013-12-24  1569  
+b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1570  	usb_set_intfdata(intf, parent);
+b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1571  	parent->udev = udev;
+d08e973a77d128 Maximilian Schneider 2013-12-24  1572  
+889b2ae9139a87 Alexander Kozhinov   2024-10-18  1573  	/* store the detected endpoints */
+889b2ae9139a87 Alexander Kozhinov   2024-10-18  1574  	parent->pipe_in = usb_rcvbulkpipe(parent->udev, ep_in->bEndpointAddress);
+889b2ae9139a87 Alexander Kozhinov   2024-10-18  1575  	parent->pipe_out = usb_sndbulkpipe(parent->udev, ep_out->bEndpointAddress);
+889b2ae9139a87 Alexander Kozhinov   2024-10-18  1576  
+d08e973a77d128 Maximilian Schneider 2013-12-24  1577  	for (i = 0; i < icount; i++) {
+45dfa45f52e66f John Whittington     2022-08-22  1578  		unsigned int hf_size_rx = 0;
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1579  		struct gs_can *dev;
+45dfa45f52e66f John Whittington     2022-08-22  1580  
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1581  		dev = gs_make_candev(i, intf, &dconf);
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1582  		if (IS_ERR_OR_NULL(dev)) {
 
-riscv: dts: spacemit: k1: describe the CAN0 controller
+This should just be IS_ERR().  gs_make_candev() can't return NULL.
+https://staticthinking.wordpress.com/2022/08/01/mixing-error-pointers-and-null/
 
-This commit adds a disabled CAN0 FlexCAN node to the SpacemiT K1 dtsi,
-along with a pinctrl group for GPIO75/GPIO76. It selects protocol clock
-source 0 and sets the per clock to 80 MHz for CAN FD.
-
-> diff --git a/arch/riscv/boot/dts/spacemit/k1.dtsi b/arch/riscv/boot/dts/spacemit/k1.dtsi
-> index 5d5f7f8a393d3..64f554aa9aab5 100644
-> --- a/arch/riscv/boot/dts/spacemit/k1.dtsi
-> +++ b/arch/riscv/boot/dts/spacemit/k1.dtsi
-> @@ -1078,6 +1078,20 @@ uart9: serial@d4017800 {
->  				status = "disabled";
->  			};
->  
-> +			can0: can@d4028000 {
-> +				compatible = "spacemit,k1-flexcan";
-
-[Severity: Low]
-Does anything in the tree handle this compatible yet? It only appears in
-this dtsi. It is missing from the compatible list in
-Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml, and the OF
-match table in drivers/net/can/flexcan/flexcan-core.c does not have it
-either.
-
-That binding also sets additionalProperties: false and does not define a
-resets property. Would make dtbs_check then reject both the compatible and
-this line further down?
-
-    resets = <&syscon_apbc RESET_CAN0>;
-
-flexcan_probe() also has no reset_control handling. It reads only
-clock-frequency, fsl,clk-source, the ipg/per clocks, the regulator and the
-phy. RESET_CAN0 is a real reset line in
-drivers/reset/spacemit/reset-spacemit-k1.c:
-
-    [RESET_CAN0]	= RESET_DATA(APBC_CAN0_CLK_RST,		BIT(2), 0),
-
-so nothing in the in-tree driver would deassert it.
-
-The notes after the commit message say the binding is patch 1/3 of a
-separate CAN driver series that has not been merged. Does that series also
-add resets to the binding and a reset deassert to flexcan_probe()?
-
-If it does not, this node would still fail validation once the binding is
-merged, and a board that enables it would leave the controller in reset.
-In either case, this patch has to be applied after that series.
-
-> +				reg = <0x0 0xd4028000 0x0 0x4000>;
-> +				interrupts = <16>;
-> +				clocks = <&syscon_apbc CLK_CAN0_BUS>,
-> +					 <&syscon_apbc CLK_CAN0>;
-> +				clock-names = "ipg", "per";
-> +				assigned-clocks = <&syscon_apbc CLK_CAN0>;
-> +				assigned-clock-rates = <80000000>;
-> +				resets = <&syscon_apbc RESET_CAN0>;
-> +				fsl,clk-source = /bits/ 8 <0>;
-
-[Severity: Medium]
-With this setting, does the protocol engine clock end up faster than the
-bus clock?
-
-With fsl,clk-source = 0, flexcan_chip_start() clears CTRL[CLK_SRC]:
-
-	if (priv->clk_src)
-		reg |= FLEXCAN_CTRL_CLK_SRC;
-	else
-		reg &= ~FLEXCAN_CTRL_CLK_SRC;
-
-flexcan_probe() then takes the CAN clock from clk_get_rate(clk_per), and
-assigned-clock-rates above sets that clock to 80 MHz.
-
-The ipg clock, CLK_CAN0_BUS, is modelled as the 24 MHz crystal in
-drivers/clk/spacemit/ccu-k1.c:
-
-CCU_GATE_DEFINE(can0_bus_clk, CCU_PARENT_NAME(vctcxo_24m), APBC_CAN0_CLK_RST, BIT(0), 0);
-
-The other APBC bus gates nearby use apb_clk as their parent, and so do the
-K3 CAN bus gates in ccu-k3.c.
-
-The NXP FlexCAN reference manuals say that with CLKSRC=0 the oscillator
-(protocol engine) clock must be slower than the bus clock. Every in-tree
-user of fsl,clk-source = 0 (imx8mp, imx8qm, imx93, imx94, imx95, imx952)
-pairs a 40/80 MHz per clock with a much faster ipg clock.
-
-Suppose the SpacemiT IP keeps that rule and the bus clock really is 24 MHz.
-Could register and message buffer access, and bit timing, then be
-unreliable on any board that enables can0? Of the 20/40/80 MHz rates on
-offer, only 20 MHz would meet that rule.
-
-Is the vctcxo_24m parent in ccu-k1.c only an approximation that should be
-fixed, or does the SpacemiT IP not have this restriction? Could the commit
-message say which one applies?
-
-> +				status = "disabled";
-> +			};
-> +
+e9a2d81b176109 Maximilain Schneider 2016-02-23  1583  			/* save error code to return later */
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06 @1584  			rc = PTR_ERR(dev);
+e9a2d81b176109 Maximilain Schneider 2016-02-23  1585  
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1586  			goto out_gs_destroy_candev;
+d08e973a77d128 Maximilian Schneider 2013-12-24  1587  		}
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1588  		parent->canch[i] = dev;
+b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1589  		parent->canch[i]->parent = parent;
+26949ac935e37a Peter Fink           2021-12-07  1590  
+45dfa45f52e66f John Whittington     2022-08-22  1591  		/* set RX packet size based on FD and if hardware
+45dfa45f52e66f John Whittington     2022-08-22  1592  		 * timestamps are supported.
+45dfa45f52e66f John Whittington     2022-08-22  1593  		 */
+b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1594  		if (parent->canch[i]->can.ctrlmode_supported & CAN_CTRLMODE_FD) {
+b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1595  			if (parent->canch[i]->feature & GS_CAN_FEATURE_HW_TIMESTAMP)
+45dfa45f52e66f John Whittington     2022-08-22  1596  				hf_size_rx = struct_size(hf, canfd_ts, 1);
+45dfa45f52e66f John Whittington     2022-08-22  1597  			else
+45dfa45f52e66f John Whittington     2022-08-22  1598  				hf_size_rx = struct_size(hf, canfd, 1);
+45dfa45f52e66f John Whittington     2022-08-22  1599  		} else {
+b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1600  			if (parent->canch[i]->feature & GS_CAN_FEATURE_HW_TIMESTAMP)
+45dfa45f52e66f John Whittington     2022-08-22  1601  				hf_size_rx = struct_size(hf, classic_can_ts, 1);
+45dfa45f52e66f John Whittington     2022-08-22  1602  			else
+45dfa45f52e66f John Whittington     2022-08-22  1603  				hf_size_rx = struct_size(hf, classic_can, 1);
+45dfa45f52e66f John Whittington     2022-08-22  1604  		}
+b6980ad3a90c73 Marc Kleine-Budde    2023-07-06  1605  		parent->hf_size_rx = max(parent->hf_size_rx, hf_size_rx);
+d08e973a77d128 Maximilian Schneider 2013-12-24  1606  	}
+d08e973a77d128 Maximilian Schneider 2013-12-24  1607  
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1608  	for (i = 0; i < icount; i++) {
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1609  		struct gs_can *dev = parent->canch[i];
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1610  
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1611  		rc = register_candev(dev->netdev);
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1612  		if (rc) {
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1613  			const unsigned int cur = i;
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1614  
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1615  			dev_err(&intf->dev,
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1616  				"Couldn't register candev for channel %u (%pe)\n",
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1617  				i, ERR_PTR(rc));
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1618  
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1619  			for (i = 0; i < cur; i++)
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1620  				unregister_candev(parent->canch[i]->netdev);
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1621  
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1622  			goto out_gs_destroy_candev;
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1623  		}
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1624  	}
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1625  
+d08e973a77d128 Maximilian Schneider 2013-12-24  1626  	return 0;
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1627  
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1628  out_gs_destroy_candev:
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1629  	for (i = 0; i < parent->channel_cnt; i++) {
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1630  		if (!parent->canch[i])
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1631  			continue;
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1632  
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1633  		gs_destroy_candev(parent->canch[i]);
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1634  	}
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1635  
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1636  	kfree(parent);
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1637  
+1b0effd16b3114 Marc Kleine-Budde    2026-10-06  1638  	return rc;
+d08e973a77d128 Maximilian Schneider 2013-12-24  1639  }
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/CH5PR19MB9971565990F421482921CF595DAC4F2%40CH5PR19MB997156.namprd19.prod.outlook.com
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+
