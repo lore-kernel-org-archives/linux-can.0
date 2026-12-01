@@ -1,91 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796143909;
-	b=wSXzgwMyBof5YUaBbo2naLiCX9C/l+zC+hWo+owSNjx2ungx3KSSojNrbzd5HT/sLqRi
-	 0uW55NBd5VYJjgQVBIr4qYVUEAFm4ACwkyHlj+4n8Xeykd+QAbIgqUHMt4L/HvhgyrHWR
-	 x2P+VLa0SCCGuuYviT5Ne/AGhY9z5QFk/0xurBCuUYEJK/bxygjZEbXe8n/qYtPZNxyU7
-	 3U23oFVKCLiaViXnoLWRWi7UwRpVRVRdvo9usaGuyDHP0KkEXr1rCEZFI1KtBy5m9ffie
-	 HDsydRFTkH3Ra0bAve21peXpsDwtjk4YPvgh4z1Gi5sU6hIAPXh1L8pxw69tnKyozOg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143909;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=wTd7V5oi/fMQSm1AIl7pjimTAb0GRRI5uQJH64Qr/Rw=;
-	b=QybARzSzDTyNbRh8TeEuvRQs+W9kE+FJHLRtC+Anx7vkBY6vaqVW9XQW6saARKm9YOKE
-	 iKBk1ZfdCRIo2KPedUdTxisK29WYsL+KNRnr0CIuib2dIBBA/Z7IhfrV/0PLpeN92Rruj
-	 JI3hY7ZkZMXRLvmRnoTI3adn1JWfCMWHweqGJfehlXsSRh3rYb++hfeWWXEzPi3NL73J9
-	 JzmF4Txq98KmteGYNKumngLTHdmyIs989/UAKaY1hpIcI6gQtI8zr9xWIx6bsZjNWbMT6
-	 iOdlIwRlxw/+d/2D3fL6Do/9HKaGNZSDNWTK0KjEl06o5KoJqny+xQH+XtZ3wHOUsrw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hartkopp.net;
-	spf=fail smtp.mailfrom=hartkopp.net;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=W5jX8xp9;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=bygzd26K;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.50
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.50])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796147227;
+	b=hB5swFgGWyJzR0ka7AIsL1MZjNlHEWOmKi/14Da+09DMbvfBd8ZbKUpyiUiN4Pjm9Lbe
+	 +HGLKF26XXKwiAgHXxislaAKhiXNRdQgFH+tyBj13Ja6njhoDJ+CS1SLle5Qo1ZCnQcQn
+	 5kYMQnehCCiLH7fz3LIBOi/p9k0iszuRGuo6z9mhETuRJ+wuv6tPz+S6U8m/N1F5//Szc
+	 f6J9D4gYyOIvC0z8c3cIuLgacWq/XMjxxp/bx4OnkPvysY3gHEJZ51ENkkF/vPCr5O8V1
+	 ykQUpoyK0fP3Vj0RktNrzrrBOCQaDF9Wk4RTNz43c67QQMsOUuMPEzHTbibh68M6jHQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796147227;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=qY5Apem8mksxK7dPMnUcl37lssYPLLzGvtxNictF9XA=;
+	b=uT0UjaUn3xUX42kQfL/Zos9PJZwoQDxjZ02azXulPBnHIEK5Qwljj7UgVFXjT9hczbIP
+	 xxmj+v9l0InDVXFjurIYaYdqnIZKYbl/xOYfJy3IvCeBMZhrgEtr8xdinaX1EKABXmD99
+	 DNHg5toyjrPHSAO96IvTYxaBggRNieezH25qe0WegZ5x09uAwxphOrj6oQOMcCNjpHufO
+	 iotq+WzjnjIpnv6aWQO0sKlPWyNVm3rRCW4cmn8ZoQrAq9dwnDgzVv5ku9hGqOCW1m/Wn
+	 0tuR9eGK/Naq0vjlH6b3IV+jeIR/6e20qYndAsQRspRB4rGvmC7YBjOBWrXnY7yzE8Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJ8ZRc7P;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB65C606A31A
-	for <linux-can@vger.kernel.org>; Tue,  1 Dec 2026 16:51:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB65C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD57606A329;
+	Tue,  1 Dec 2026 17:47:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=W5jX8xp9;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=bygzd26K
-ARC-Seal: i=1; a=rsa-sha256; t=1796143877; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=m0KgAGF3aGcfLzpFcN4XyJP+Ci4LAX1YEjAKMXpEnRebEWJARL88CnUVIiYkBmEzkW
-    I8BapyToquLZd16u2Gt1dKiBjTWvlpzDIzlA1AW9K4Kv7BA+wSOOMrtXmz31/zGgeJR2
-    NUzGzL+ZPrJb6eIm+Uk9TLPZXzrhyH32E3IDFc1uhH1qN6Mw9WPJOkXnU67DKipHjFXq
-    Gss+qzDJ5OV7bqecBXthHoQQTnsVXAFSogxKerdW11LOFBEVVqpgIcZ03aD5cjfUC69E
-    Xe1JL0mCF1/HPqFiTSJxf1pMPEFfX1IxWuw75Z7a0RR1h6RvvP6a4uRb3JpUmFUWXdH4
-    x+Pg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796143877;
-    s=strato-dkim-0002; d=strato.com;
-    h=Cc:To:Message-Id:Date:Subject:From:Cc:Date:From:Subject:Sender;
-    bh=wTd7V5oi/fMQSm1AIl7pjimTAb0GRRI5uQJH64Qr/Rw=;
-    b=SS8zK1vdqr+BPqLouuzOvaN0HQfhS4JB33OWk6jtM/UPaER2E1RCqtIjFpepJUWeRC
-    7cEsPgt34x4Wystfv4L6uTXSRbNlfcbApEdsyCCmz2wUk1HzYAmkNFrtCw9yDaXfmdkz
-    O0pvn/sk6SALtTJ4XyDIHJsxiAeFe4I6pWFfM0Y4WgSuzFjUDm9qwtFmZSgFF00z80j4
-    DYXdQSOUUWkS2x43pBSwqXk0hlsd+LWc0XdUmnNE8tqECEok0J6bZ5rSRfGM+xiazY7X
-    a/it5F++SgMpktscil+eFfdIe3iEDZil3vvOYuVqYiKf4ctp9u91SSS4LZlmwn+k81ih
-    2f/w==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796143877;
-    s=strato-dkim-0002; d=hartkopp.net;
-    h=Cc:To:Message-Id:Date:Subject:From:Cc:Date:From:Subject:Sender;
-    bh=wTd7V5oi/fMQSm1AIl7pjimTAb0GRRI5uQJH64Qr/Rw=;
-    b=W5jX8xp97CUrLvxV/H+/B6F9DStlEDXc4TOKi6r0shuJyzHgmjP8cZSxvUropVcSza
-    KDMYQKd8h6KoL90l01nakH3AiSjblCnbITTYvTZHsCB2OVYOcrJBlutQG2M/ybaS0BLY
-    NDpo+PIvP/SQXXK9qL5gooVDr5HcGFYPjj+jbY+MxPR7UvLhvbdUx53MHK7E0TEp4Yq3
-    IzUW1i1oYtNnrppHliFmuHFsl63Tj/zh8/1NFP9evoDYdS184NjcGRS0R37OCu9yPtgP
-    2/pBThzDSvRgiMYOA3M3dL0EahCwiC9iIt2T/2ciz1xnnhW+LDPMMdDJe92QA1KpFbuP
-    5jLg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796143877;
-    s=strato-dkim-0003; d=hartkopp.net;
-    h=Cc:To:Message-Id:Date:Subject:From:Cc:Date:From:Subject:Sender;
-    bh=wTd7V5oi/fMQSm1AIl7pjimTAb0GRRI5uQJH64Qr/Rw=;
-    b=bygzd26Ktptm7a00kL+Wbx/sbnTFBJTz/6vtoWKkg+MqR1Wnj0g9oQDDRS3Vz7nBp1
-    aB11GganiL21NoFdvcBg==
-X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
-Received: from [127.0.1.1]
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Kfdf2a2B1GpGGgg
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Tue, 1 Dec 2026 17:51:16 +0100 (CET)
-From: Oliver Hartkopp <socketcan@hartkopp.net>
-Subject: [PATCH can-next v4 00/23] can: memcg accounting, CAN_ISOTP fixes
- and cleanups
-Date: Tue, 01 Dec 2026 17:51:09 +0100
-Message-Id: <20261201-getsockopt-memcg-isotp-v4-0-97261be8e38e@hartkopp.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJ8ZRc7P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 803111F00899;
+	Tue,  1 Dec 2026 17:47:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796147227;
+	bh=qY5Apem8mksxK7dPMnUcl37lssYPLLzGvtxNictF9XA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=QJ8ZRc7P96qi7kpwHC2/hq/2xI9VRFSXB3ecpkJY4r5mbQxj1kZLXwafEOXTkiic9
+	 zF5KBXNOakz3FkSWGwRte+hyFRiGQSBmlPmBBfb7tTAvhl5OYdNw08x4zfTKyB4wM6
+	 TNHNzUxrPMXAvYlG48XEDCvsa7tMXaG255PXJXzIMuDkRuIlIMQC5EIwrbToSQ4l0x
+	 Ovnt1WeIP34146a2M8Jq3k/rZ0O8X0Rv56/WbAreOxmn1rLlc96Kjgw3Uj7277WHe2
+	 E8nKYSUjm7A/T8av3jWJqmF+fn3DJsVeaNWmrTVUeuplKkGeunL1H1j7QxlwXvmA0Q
+	 5SDHSh1SuK55Q==
+Subject:
+ Re: [PATCH net v4 2/2] can: j1939: reject an out-of-range data packet offset
+From: netdev-bot+sashiko@kernel.org
+To: piyus@iiitd.ac.in
+Cc: robin@protonic.nl, o.rempel@pengutronix.de, socketcan@hartkopp.net,
+ mkl@pengutronix.de, linux-can@vger.kernel.org, kernel@pengutronix.de,
+ linux-kernel@vger.kernel.org, kapil@presceralabs.ai, kuba@kernel.org
+Date: Tue, 01 Dec 2026 17:47:06 +0000
+Message-ID: <179614722601.3142.6142667587633925470@kernel.org>
+In-Reply-To: <20261130033422.2143435-3-piyus@iiitd.ac.in>
+References: <20261130033422.2143435-3-piyus@iiitd.ac.in>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -95,162 +63,271 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XOz27CMAwG8FdBOS9T7PQfnHgPxCE4ps0mkioJF
- Qj13RfaC5qGdvxk+/f5IRJHx0nsNg8ReXLJBV9C9bERNBjfs3S2ZIEKGwBsZM85BfoOY5YXvlA
- vXQp5lKrGSmtqjbVGlOMx8tndFvggyHjp+ZbFcZ2k6+mLKT/d5+7gUg7xvvwwwXLxX90EUsmmA
- z53tiOk7X4wMZe18dPz2jPhq9S9lbBISlcns60ZWlP9IekXSau3ki4Sgm2RoDYW7C9pnucf89s
- hhG8BAAA=
-X-Change-ID: 20261126-getsockopt-memcg-isotp-052433c7adda
-To: linux-can@vger.kernel.org
-Cc: Marc Kleine-Budde <mkl@pengutronix.de>, 
- Oliver Hartkopp <socketcan@hartkopp.net>, Sashiko <sashiko-bot@kernel.org>, 
- Zihan Xi <zihanx@nebusec.ai>, Oleksij Rempel <o.rempel@pengutronix.de>, 
- Wentian Ye <yewentian395@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796143876; l=7282;
- i=socketcan@hartkopp.net; s=20260128; h=from:subject:message-id;
- bh=4LafhK3xahc1HJik/zrcO72IpCw0ohieuXQU1Pxm0Us=;
- b=ohUPztOL6MULlb5WQZL5fQ0aOYiT/3itBCs9JyjlxyAM7FQTt9X8sn3D0hKAf03PgCfmEEqbS
- v73HqBBPO32BZbe376bQQWr6Jl1KAJxMLdYnh9VkLuhtzsfqheYTnju
-X-Developer-Key: i=socketcan@hartkopp.net; a=ed25519;
- pk=/gU/7/wBqak3kTsTeFbCCqUi9dnh+1i6ITEkfPj/BvU=
 
-Patches 1-3 are the remaining CAN patches of the former lock_sock() and
-memcg series, whose first patches have been applied via the net tree.
-They are followed by CAN_ISOTP fixes and cleanups that have been found
-while preparing the CAN XL support for CAN_ISOTP.
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-Patches 1-2 read the CAN_RAW and CAN_ISOTP socket options under
-conf_lock, so that a concurrent setsockopt() can not lead to a mix of
-old and new values in getsockopt().
+Critical: 0 · High: 1 · Medium: 2 · Low: 2
 
-Patch 3 enables the memcg accounting for the CAN allocations that can
-be triggered by unprivileged users (socket structures, receivers,
-CAN_BCM ops and frames, CAN_RAW/J1939 filters, the CAN_ISOTP TX buffer
-for large PDUs and the J1939 per device data).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Patch 4 fixes a CAN_ISOTP socket in listen mode that sent a FC.OVFLW on
-the bus. It carries a Fixes tag and applies to net as well.
+- [High] Once the new DPO rejection has aborted a session, the next data
+  frame leaves that session stuck on the active list with no timers.
+- [Medium] In the new out-of-range DPO path of j1939_xtp_rx_dpo_one()
+  (transport.c:1858), `was_dying = session->state >=…
+- [Medium] Parts of the new comments and the commit message do not match
+  the code.
+- [Low] j1939_xtp_rx_dpo_one() (transport.c:1864) aborts an out-of-range
+  DPO with J1939_XTP_ABORT_FAULT.
+- [Low] The new guard in j1939_xtp_rx_eoma_one() (transport.c:1432) reads
+  session->state without active_session_list_lock, and nothing re-checks…
 
-Patches 5-11 improve the CAN_ISOTP socket options and timing:
-- check the CAN_ISOTP_OPTS values before applying them
-- add the frame transmission time (N_As/N_Ar) to the CF broadcast gap
-  and to the timeouts that are started with the transmission of a CAN
-  frame and limit it to the N_As/N_Ar timeout
-- use the N_As timeout of 1 s for the local echo
-- reject undefined CAN FD tx_flags and reserved STmin values
-- ignore CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING as
-  documented
+--
 
-Patches 12-15 fix the CAN_ISOTP reception against ISO 15765-2:
-- drop frames without N_PCI and FFs with an invalid length extension
-- check FF_DLmin and the data length of the last CF
+can: j1939: reject an out-of-range data packet offset
 
-Patches 16-23 are cleanups in preparation of the CAN XL support for
-CAN_ISOTP.
+This patch rejects an ETP DPO whose data packet offset is not below
+session->pkt.total and aborts the session. A receive session is now
+completed from offset 0. An EOMA that arrives for a session already in
+WAITING_ABORT no longer completes it, and a session that gets a second
+out-of-range DPO while already aborting is deactivated directly.
 
-Patches 5-15 only affect invalid configurations and frames, tighten the
-uAPI or adjust the timeouts and therefore do not carry Fixes tags.
+> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+> index fa30273df3263..187a7e6849eb6 100644
+> --- a/net/can/j1939/transport.c
+> +++ b/net/can/j1939/transport.c
 
-Changes in v4:
-- can: enable memcg accounting for user triggered allocations:
-  reworded the reason for the unaccounted j1939 RX sessions
-- can: isotp: ignore CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING:
-  reworded "misconfiguration" to "flag combination"
-- can: isotp: check the minimum FF_DL: describe the two kinds of
-  accepted FFs separately in the commit message
-- Link to v3: https://lore.kernel.org/linux-can/20261130-getsockopt-memcg-isotp-v3-0-21d72c15ad1d@hartkopp.net/
+[ ... ]
 
-Changes in v3:
-- can: isotp: add the frame transmission time to the CF broadcast gap:
-  explain the missing Fixes tag for the unit fix in iso15765-2.rst
-- can: isotp: add the frame transmission time to the protocol timeouts:
-  add frame_txtime to the CF echo timeouts as well
-- new patch: can: isotp: use the N_As timeout for the local echo
-  (1 s instead of 2 s, document ECOMM for the local echo timeout)
-- can: isotp: reject reserved STmin values in CAN_ISOTP_RECV_FC:
-  state the intentional uAPI tightening, update the remark in isotp.h,
-  document the rejected values and fix the struct name in iso15765-2.rst
-- can: isotp: drop frames without N_PCI: reworded commit message
-- can: isotp: drop FF frames with invalid length extension: describe the
-  impact and the reason for the missing Fixes tag
-- can: isotp: rename rx_lock as it has become state machine lock:
-  precise the locking comment for isotp_release()
-- Link to v2: https://lore.kernel.org/linux-can/20261128-getsockopt-memcg-isotp-v2-0-034ba95e17a4@hartkopp.net/
+> @@ -1426,6 +1429,18 @@ j1939_xtp_rx_eoma_one(struct j1939_session *session, struct sk_buff *skb)
+>  
+>  	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
+>  
+> +	if (session->state >= J1939_SESSION_WAITING_ABORT) {
+> +		/* This session has been cancelled and is waiting for its abort
+> +		 * to go out.  Completing it here would hand its data to the
+> +		 * receiving sockets and queue a second RX_ABORT, so leave it to
+> +		 * the abort path.
+> +		 */
 
-Changes in v2:
-- can: enable memcg accounting for user triggered allocations:
-  added Acked-by from Oleksij Rempel
-- can: isotp: do not send FC.OVFLW in listen mode:
-  moved to patch 4, describe the impact on a correct listen mode
-  configuration, add Fixes tag and Cc stable
-- new patch: can: isotp: add the frame transmission time to the CF
-  broadcast gap (also fixes the unit of the forced stmin values in
-  iso15765-2.rst)
-- can: isotp: add the frame transmission time to the protocol timeouts:
-  limit frame_txtime to the N_As/N_Ar timeout of 1 s from ISO 15765-2
-  instead of 100 ms, document the limit in isotp.h and iso15765-2.rst
-- can: isotp: check the CAN FD tx_flags in CAN_ISOTP_LL_OPTS:
-  state the intentional uAPI tightening, always set CANFD_FDF for
-  CAN FD, document the accepted tx_flags
-- can: isotp: reject CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING
-  replaced by "can: isotp: ignore CAN_ISOTP_CHK_PAD_DATA without
-  CAN_ISOTP_RX_PADDING" which fixes check_pad() as documented instead
-  of rejecting the option
-- can: isotp: drop frames without N_PCI, check the minimum FF_DL, check
-  the data length of the last CF: describe the impact and the reason
-  for the missing Fixes tag in the commit messages
-- dropped: can: isotp: ignore invalid SF and FF frames during a reception
-- can: isotp: rename rx_lock as it has become state machine lock:
-  fixed typo in the subject, updated the locking comment in isotp_rcv()
-- can: isotp: change return type of functions to void:
-  removed the trailing return statements
-- can: isotp: introduce CAN_ISOTP_MIN_TX_DL:
-  use it only for TX_DL checks, separate block in isotp.h
-- Link to v1: https://patch.msgid.link/20261126-getsockopt-memcg-isotp-v1-0-681ef8d8c2c9@hartkopp.net
+[Severity: Medium]
+This comment says that completing a cancelled session here would "queue a
+second RX_ABORT". Is that accurate for receive sessions?
 
----
-Oliver Hartkopp (23):
-      can: raw: read socket options under conf_lock in raw_getsockopt()
-      can: isotp: read socket options under conf_lock in isotp_getsockopt()
-      can: enable memcg accounting for user triggered allocations
-      can: isotp: do not send FC.OVFLW in listen mode
-      can: isotp: check the CAN_ISOTP_OPTS values before applying them
-      can: isotp: add the frame transmission time to the CF broadcast gap
-      can: isotp: add the frame transmission time to the protocol timeouts
-      can: isotp: use the N_As timeout for the local echo
-      can: isotp: check the CAN FD tx_flags in CAN_ISOTP_LL_OPTS
-      can: isotp: reject reserved STmin values in CAN_ISOTP_RECV_FC
-      can: isotp: ignore CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING
-      can: isotp: drop frames without N_PCI
-      can: isotp: drop FF frames with invalid length extension
-      can: isotp: check the minimum FF_DL
-      can: isotp: check the data length of the last CF
-      can: isotp: drop inline keyword, let the compiler decide
-      can: isotp: rename rx_lock as it has become state machine lock
-      can: isotp: introduce isotp_invalid_canid() to verify proper CAN-IDs
-      can: isotp: rename variable for the required content length
-      can: isotp: rename checkpad functions returning bool values
-      can: isotp: change return type of functions to void
-      can: isotp: rename pointer in isotp_rcv() prototype
-      can: isotp: introduce CAN_ISOTP_MIN_TX_DL
+__j1939_session_cancel() always sets session->err. j1939_session_destroy()
+queues RX_ABORT whenever err is set:
 
- Documentation/networking/iso15765-2.rst |  34 ++-
- include/uapi/linux/can/isotp.h          |  16 +-
- net/can/af_can.c                        |  12 +-
- net/can/bcm.c                           |  10 +-
- net/can/isotp.c                         | 372 ++++++++++++++++++--------------
- net/can/j1939/main.c                    |   2 +-
- net/can/j1939/socket.c                  |  12 +-
- net/can/raw.c                           |  78 ++++---
- 8 files changed, 311 insertions(+), 225 deletions(-)
----
-base-commit: e1055cbfd6eb578417f3ce983cf44462e8465267
-change-id: 20261126-getsockopt-memcg-isotp-052433c7adda
+net/can/j1939/transport.c:j1939_session_destroy() {
+    ...
+	} else if (session->err) {
+			j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_ABORT);
+	}
+    ...
+}
 
-Best regards,
---  
-Oliver Hartkopp <socketcan@hartkopp.net>
+So destroy queues the same single RX_ABORT in both cases: when
+j1939_session_completed() deactivates the session, and when the
+WAITING_ABORT branch of j1939_tp_rxtimer() does. For receive sessions, the
+guard seems to change only whether the data is passed to j1939_sk_recv().
 
+On a related point, the new comment in j1939_xtp_rx_dpo_one() says
+j1939_session_cancel() "is a no-op once the state is WAITING_ABORT".
+However, the was_dying path still calls it, and this part runs outside the
+state check:
+
+	if (!session->sk)
+		j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_ABORT);
+
+session->sk is only set in j1939_tp_send(). For a receive session, would a
+second out-of-range DPO then queue an extra RX_ABORT to subscribed sockets?
+
+Also, j1939_tp_cmd_recv() calls j1939_xtp_rx_eoma() with transmitter=true
+for a peer's EOMA:
+
+		if (j1939_tp_im_receiver(skcb))
+			j1939_xtp_rx_eoma(priv, skb, true);
+
+So this guard also skips completion for transmit sessions in
+WAITING_ABORT. Those sessions are now deactivated, and the next queued
+session activated, only when the J1939_XTP_ABORT_TIMEOUT_MS abort timer
+fires. If that timer has been cancelled, it never happens. Is that
+intended? The commit message only describes the receive case.
+
+Could the comments and the commit message be updated to match what the
+code does?
+
+[Severity: Low]
+This state check runs without active_session_list_lock. Nothing re-checks
+the state before j1939_session_timers_cancel() and
+j1939_session_completed(). What happens if j1939_tp_rxtimer() runs on
+another CPU just after the check?
+
+CPU0                                  CPU1
+j1939_xtp_rx_eoma_one()
+  state < WAITING_ABORT, continue
+                                      j1939_tp_rxtimer()
+                                        hrtimer_start(rxtimer, abort)
+                                        __j1939_session_cancel()
+                                          state = WAITING_ABORT
+  j1939_session_timers_cancel()
+    cancels the abort timer
+  j1939_session_completed()
+    j1939_sk_recv()
+
+Can a receive session then still be delivered to the sockets after its
+abort has already gone out on the bus? The "second RX_ABORT" part does not
+apply, since j1939_session_destroy() queues RX_ABORT on both paths. The
+session is still deactivated, so this only means the guard is not
+airtight.
+
+> +		netdev_info(session->priv->ndev,
+> +			    "%s: 0x%p: EOMA on a cancelled session\n",
+> +			    __func__, session);
+> +		return;
+> +	}
+> +
+
+[ ... ]
+
+> @@ -1831,14 +1846,36 @@ static void j1939_xtp_rx_dpo_one(struct j1939_session *session,
+>  				 struct sk_buff *skb)
+>  {
+>  	const u8 *dat = skb->data;
+> +	unsigned int dpo;
+>  
+>  	if (j1939_xtp_rx_cmd_bad_pgn(session, skb))
+>  		return;
+>  
+>  	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
+>  
+> +	dpo = j1939_etp_ctl_to_packet(dat);
+> +	if (dpo >= session->pkt.total) {
+> +		bool was_dying = session->state >= J1939_SESSION_WAITING_ABORT;
+
+[Severity: Medium]
+was_dying is read without active_session_list_lock and before the timers
+are cancelled. Can it be stale by the time j1939_session_cancel() runs?
+
+CPU0                                  CPU1
+j1939_xtp_rx_dpo_one()
+  was_dying = false
+  netdev_info(...)
+                                      j1939_tp_rxtimer()
+                                        j1939_session_get()
+                                        hrtimer_start(rxtimer, abort)
+                                        __j1939_session_cancel()
+                                          state = WAITING_ABORT
+  j1939_session_timers_cancel()
+    hrtimer_cancel() waits for CPU1,
+    then dequeues the abort timer
+  j1939_session_cancel()
+    no-op, state is WAITING_ABORT
+  if (was_dying) not taken
+
+The session would then stay on the active list in WAITING_ABORT with no
+timers, still holding its skb and its netdev and priv references. That is
+the leak the new comment says this branch prevents.
+
+j1939_xtp_rx_rts_session_active(), which the comment names as its model,
+checks the state after calling j1939_session_cancel(), so it does not have
+this window.
+
+> +
+> +		netdev_info(session->priv->ndev,
+> +			    "%s: 0x%p: data packet offset %u is not below the %u packet(s) of this session\n",
+> +			    __func__, session, dpo, session->pkt.total);
+> +		j1939_session_timers_cancel(session);
+> +		j1939_session_cancel(session, J1939_XTP_ABORT_FAULT);
+
+[Severity: Low]
+Should this be J1939_XTP_ABORT_BAD_EDPO_OFFSET?
+
+This file describes J1939_XTP_ABORT_FAULT as "Maximal retransmit request
+limit reached", and j1939_xtp_abort_to_errno() maps it to ENOTRECOVERABLE.
+The enum already has a code for this exact condition:
+
+	J1939_XTP_ABORT_BAD_EDPO_OFFSET = 12,
+	/* Bad EDPO offset */
+
+That code maps to EPROTO. As written, both the peer and the ee_errno in
+the RX_ABORT errqueue message get the generic reason.
+
+Separately, the DPO is only checked against pkt.total. It is not checked
+against the window our CTS requested, and dat[1] is not checked against
+the CTS packet count, even though J1939_XTP_ABORT_EDPO_OUTOF_CTS exists.
+The later checks in j1939_xtp_rx_dat_one() keep this memory-safe, so it
+goes beyond what this commit sets out to do.
+
+> +		if (was_dying)
+> +			/* j1939_session_cancel() is a no-op once the state is
+> +			 * WAITING_ABORT, so it does not restart the timeout
+> +			 * cancelled just above.  Deactivate instead, as
+> +			 * j1939_xtp_rx_rts_session_active() does, or the session
+> +			 * stays on the active list with no timers and holds its
+> +			 * skb and netdev references for good.
+> +			 */
+> +			j1939_session_deactivate_activate_next(session);
+> +		return;
+> +	}
+> +
+>  	/* transmitted without problems */
+> -	session->pkt.dpo = j1939_etp_ctl_to_packet(skb->data);
+> +	session->pkt.dpo = dpo;
+>  	session->last_cmd = dat[0];
+
+[Severity: High]
+Can the first ETP data frame after this abort leave the session stranded?
+
+The early return above skips the session->last_cmd = dat[0] update. So
+last_cmd keeps its previous value: ETP_CTS from our own CTS echo, or
+ETP_RTS. Meanwhile j1939_session_cancel() has moved the session to
+WAITING_ABORT and armed the abort rxtimer.
+
+The sender's next ETP DT frame still finds the session, because
+j1939_session_get_by_addr_locked() does not filter on state. In
+j1939_xtp_rx_dat_one() the frame then hits the default case:
+
+	default:
+		netdev_info(priv->ndev, "%s: 0x%p: last %02x\n", __func__,
+			    session, session->last_cmd);
+		goto out_session_cancel;
+
+which leads to:
+
+ out_session_cancel:
+	kfree_skb(se_skb);
+	j1939_session_timers_cancel(session);
+	j1939_session_cancel(session, abort);
+	j1939_session_put(session);
+
+j1939_session_timers_cancel() cancels the abort rxtimer. Then
+j1939_session_cancel() re-arms nothing, because the state is already
+WAITING_ABORT. Nothing deactivates the session after that, and with the
+new EOMA guard an EOMA can no longer complete it either.
+
+Wouldn't the session then stay on the active list with no timers? It would
+keep its receive skb, its netdev tracker reference and its priv reference
+until another RTS arrives from the same address pair, or until
+NETDEV_DOWN or NETDEV_UNREGISTER.
+
+The commit message says both consequences of the abort are handled. This
+looks handled only for a second DPO, not for the DT frame a sender
+actually transmits after a DPO. j1939_xtp_rx_cts_one() has the same
+pattern of cancelling the timers and then calling a cancel that does
+nothing:
+
+ out_session_cancel:
+	j1939_session_timers_cancel(session);
+	j1939_session_cancel(session, err);
+
+Before this patch, a bad DPO followed by two or more DT frames could
+already strand the session through this j1939_xtp_rx_dat_one() path. With
+the patch, a DPO and a single DT frame are enough, and an EOMA can no
+longer recover the session.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130033422.2143435-1-piyus%40iiitd.ac.in
