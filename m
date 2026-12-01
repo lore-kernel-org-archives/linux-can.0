@@ -1,82 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796113144;
-	b=udvE4Nm5rpUX5qJLDk13BLP2ZUV/cm5tfVVDTiDbYCwOcbiTrn6sABXVnsNNuGDyuO2c
-	 xIchbrHRG56VPqHhxl0FntGO1CZ/UcR0qymjzQpbBnNWWfgIl64vWH3F4l0WgT3MURIrE
-	 dFJ8XgRXtgdTMn3jGH127mLTPlZ1D3vLrJGgN2VoacOE4mVZvWScjFjG3s741qfqR4tTz
-	 rrfmxerFS+ZnwDHnzQesBgAfa3Ux1f/GQxt4ZQOG5M9idOEMbXGm9ubHn31mw3gs8yDDa
-	 tbiVQ4xz1jniEJ1xXTPxxMRH8JvjXLbcU/Alrj5fYElMLxdyw9ZcyNZfBPbeoTu+Nsg==
+	t=1796113333;
+	b=gD3OjQIOU7pZ3Gkf6Hn2ZRqMnb2CSUBpYhm11eGNbcY4LaW3ZkOsrJyAvm+pwGMagQF5
+	 w2gohy5Jj0AP4/dfiZ7i51wcF0jjis7eLiwQGr04CeAdGQytGIiYUY4/Gugo5rAiTbujw
+	 hjbeIc2mta/2VIFtUzEUznstKcomZPTweUJVlX25aHZFS/vmDCmUtoj1f7SPrSzkNNmoH
+	 feLAS6tcAdtloP6Z7PzLBE1+K2hBsIdAV0qBecOc7VvrRd2z+A12NN9Wm/3RLdUHfKVe2
+	 hOw3OukQxL0jE97umV6T+Pk9tlDvo4dDLCPcDun9371WI4EM/osxZbGHK01SV6BjpZQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113144;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=HkUxp93LK1ALylRRW9g+Ka65lBqeNrtSl9je0ZQRXXw=;
-	b=cOuR4z4leXdjiRSDcprlQwp0sMF9Rsxw15cfeOma2qe6dTzIj3o65NPFy4J/ywxwSTYA
-	 9qfdbMuC/8r0jVRXLvkigbINvc1SmsV/x68b6xAu/LcV/weCUEce+9IWeEMYArB/cBAOw
-	 7cPY2TSikX6ARtHMFHsop6Kz4SPewzmCvFLBBipkL0y2GArdyvf/GsCbJrNDLtvUuxvp6
-	 n2PoQOd2zn4y5Q2CyXk3R30cXPL6i5vRveJ97vRExQqDXkKvErUibs//RhwLJU73526qp
-	 PRFpxC7jGzeitj2UVllkAHIxyrzYnUKzMtdKweYdWk3qlioC3q17cOMryNYtSjah0mw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113333;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=0D6SaVVen0RbGzddP8vdrWrMCHW5E94kLYnQ/ISVXfc=;
+	b=1JRQ85myN6hKRAOo1A/aksGkEygCOyzXd8aijUSbVnsSgDdo+ZWhZ5Qr5pvNaaIs59CT
+	 j7HnU+dVOGzQM4Q0gI7ku7HZ0yJqYE3OYhPad5Uh9f2pJzpR5MBnFBTBfFE1t4JdlNS6t
+	 iCYJyGiDvE4Ed5VC1bJV47dRv9qE+J/syKQ1E1U4/QDzWrBC94T/rTpJJ73k+xCVD51WU
+	 Y/ZF2HmbEQpxIH3uKEXYUNy4buC6nRjXB6luqXQ714V9y3kIebPZPeM+kYt68zaz8r5GF
+	 97Ds4gxCZ5jaAI9xOnWZvScFtVgJ0lgPpQ1EShQLJJTCX7wNKOdCVuo/IP8W0jyWrWg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=f0YxxB85;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="QiIS/TZa";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C0B606A685;
-	Tue,  1 Dec 2026 08:19:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05C0B606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1F32606A320
+	for <linux-can@vger.kernel.org>; Tue,  1 Dec 2026 08:22:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1F32606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=f0YxxB85
-Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.4.pengutronix.de [10.17.1.12])
-	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id AC76E202804;
-	Tue, 01 Dec 2026 09:18:59 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QiIS/TZa
+Received: from hardanger.blackshift.org (p20030102af17cb00d5d3014791167d95.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:d5d3:147:9116:7d95])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id DC0322024A9;
+	Tue, 01 Dec 2026 09:22:10 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796113139;
+	s=20260414; t=1796113331;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HkUxp93LK1ALylRRW9g+Ka65lBqeNrtSl9je0ZQRXXw=;
-	b=f0YxxB85jGbQX1wgVGcq38+oJy56mIWACHqyIKQl2Y5TccJWiduoAGvgwISzUaAFlLhK49
-	r6hdnMG0psyzObmiwB38cF1IZPfP8SRerxHaU9MrxUMWsO/8h36bkfWZJ89u7hObfTUjaF
-	O5uqsU4vy9GJGmSoDf7UUyB5ngnnEVQpi9aYznvOWVMZwWR0yrMYRf28a87xRwX/ItuwUf
-	p3/ZHSH+rUQLiDwHPxXSAnc1WgUB5nz7okYxJrmML5X8B6msg9A60cGYvbBLWrf7PRtHsd
-	jthKQu4GglOv/v6LSYYOtK9FB1NpCgTCspxlCQt8kes2+LnyrtAGjR/eKlZF2w==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=0D6SaVVen0RbGzddP8vdrWrMCHW5E94kLYnQ/ISVXfc=;
+	b=QiIS/TZabHUFsQzoqwG1sdoIxgYXF0TlhyeVmcDY1gX1qtr+/jF74jSyrPDkh2aTdaI4Yp
+	f4+LEeBV1YrdmUyp9fo88WuHWZEGn9jnCXspc3Ny3/AedZnw91y0hvXORUGl+xKqp1ZG3s
+	JYaqDyzqOJZIAR3CTNtfkQ/ooUZYHQljA3PESkyzFZeZJ++iXoMNnL1IzWF262DU+7UKkp
+	CSiv0YWYZyp0MwSGnG15QWrCFZ2y6821H0ke7obt8mNYZESUbyQcv+2fdDUpltWnykvDIk
+	M/wLtyrDfvPucJDxSP9gvlShfbHbHchsu7IWdgb2PooNWAFVzG17b2Lxn4ADZg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796113139;
+	s=20260414; t=1796113331;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HkUxp93LK1ALylRRW9g+Ka65lBqeNrtSl9je0ZQRXXw=;
-	b=WdGQyQc+jHGyeRKdRcZrjoIc5QQzdbGUu4jFr1TPuE98+SwPecSEssFrm4kjsgD0zlUGvo
-	Ry7ZpEmlca7Z+VmnfYSvxTd9gD52booH4PzHIcoWsIxCwYqhpoMoBp1X0UHO/VcZ1oezj6
-	LOTlOsakzKGPByM6stWhGsl125Q5FYu1J8Ew0lcBSQ+cZ3QJOa6tp81EJo/SJveiax7RHi
-	5W4YifkVb9wjKrQ/i4gA9D91piAKI4duBVk3d+C4QFqJCwOUnZ+s86kEgz0/flbn+tQ0IB
-	A9M5IdMfa/vrEu2knnaWLJSbE2rBC/NDjF/p/JFmKnebUHaMQe4HyJRDGhcCnA==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=0D6SaVVen0RbGzddP8vdrWrMCHW5E94kLYnQ/ISVXfc=;
+	b=b035B+Qt+cvHaBeN85Djwjryed0Ab+lwz0Mxnlsk7vNopjvrt/3yk0Q+cxOSp4eH0gL0FK
+	S3ZHkSwKqEzC2q1I2Z2c7U+DzqqjODO9PdKrnq5BBZDhy3pFLT/iY1sjps8j0zAT5lMcj+
+	KLWFSpXgDpnG52NM3OPu3bAPL3IE/0mAQYg8+LLYXYS4Nge4JB48/C06lmaZ0ULMkEIkm0
+	CHCq5/i/Jq8WWN0wcmxpW7GXYupCaPLWi4M03PBtOCYB2km+o1BpbmkceR83juSi9qCyu0
+	JxtyDgv4kxAAgZS4l8ghgfkwJxLNKXZqxr6OIrF51FY2o/vfCOHQnG/QQndtfQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
-	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796113139; a=rsa-sha256;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796113331; a=rsa-sha256;
 	cv=none;
-	b=bapkmuyclRdwtPuzosuKgoVo0oc77iS969EAoZhVljBeCShGugitkPpS8t86mflT9LOWKz
-	J+GYLAwKDdjS7QElV1fYK62eir+fmjtt9wCHpl3ffgnUzIhr/g1RGwhQdc38dkSg/5fOus
-	NGFXL/eI0jhvBZVaiDX+v4faW23IvzYKHkkdegXZOW1jT8AMyvIoMe1GNb48bjhL/J/T3Z
-	ipckmZR6AkhJyRKZUPCxdiGLmnMFTHKemQfedxVUU5JhxQRTQ9dsB0i6TN+j5/Qa/H/VmH
-	Fa4gsJm2rf1AeMNlgSGx32xyQXmj6YefuzRa4B/8NSsxifvFim4EhM5FXk2PoA==
-Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
-	id 93DDB38038A; Tue, 01 Dec 2026 09:18:59 +0100 (CET)
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-Date: Tue, 01 Dec 2026 09:18:58 +0100
-Subject: [PATCH can 1/2] can: j1939: do not pass a NULL skb to the socket
- layer
+	b=V/JNFg/1NRCZckk3vq9oqD+xjBd19GmbAU7HA7bWGAxrw4M7KGp+3kPVPkZTB+JuGvaWuI
+	OpEeZNRoxXpq4i+Fkcj1LCnWN42CJv4Rvp6IyMTPKnTjnWqmKgpd44fLTtVldDl1SzUmFc
+	STZMaU7VCc4bNsc7DXFjtwARHKtM6+tZmM5nRTLybPMmCrvCV1nMrES6ZZDpLjbD6z2DpE
+	NLp0/zmcbQ3+UGLy1BtddIv6xeHbiaxTWyxkvFlK3GTFT1JaI2cAa86QlINApndqW5kzEQ
+	HBQrQhO0ywMPUMjOgVNl6yTirnxagvXiljryZypDOdkquNUqJd+Dne6y3DoOjg==
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+Date: Tue, 01 Dec 2026 09:21:52 +0100
+Subject: [PATCH can-next] can: gs_usb: gs_usb_probe(): fix return value
+ check of gs_make_candev()
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -88,96 +84,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-ore-j1939-fixes-2026-11-30-v1-1-a40cb7bf9569@pengutronix.de>
-References: <20261201-ore-j1939-fixes-2026-11-30-v1-0-a40cb7bf9569@pengutronix.de>
-In-Reply-To: <20261201-ore-j1939-fixes-2026-11-30-v1-0-a40cb7bf9569@pengutronix.de>
-To: Marc Kleine-Budde <mkl@pengutronix.de>, 
- Oliver Hartkopp <socketcan@hartkopp.net>, 
- Robin van der Gracht <robin@protonic.nl>
+Message-Id: <20261201-b4-gs-usb_fix-return-value-check-v1-1-693511dd12b0@pengutronix.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNUQrCMBAFr1L224Um1Gq9iogk8bWNSpRsUgqld
+ 2+qn8N7zCwkiB5Cl2qhiMmL/4QC6lCRG00YwP5RmHStW6VrxbbhQTiLvfd+5oiUY+DJvDPYjXA
+ vVj1wbDt0zflERfONKM9f4krOBA6YE93+i2T7hEt7gdZ1Aya2L52OAAAA
+X-Change-ID: 20261201-b4-gs-usb_fix-return-value-check-1fee569e9487
+To: Vincent Mailhol <mailhol@kernel.org>, 
+ Maximilian Schneider <max@schneidersoft.net>, 
+ Wolfgang Grandegger <wg@grandegger.com>
 Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Piyus Kedia <piyus@iiitd.ac.in>, 
- Oleksij Rempel <o.rempel@pengutronix.de>, stable@vger.kernel.org, 
- Kapil Vaswani <kapil@presceralabs.ai>
-X-Mailer: b4 0.14.2
+ kernel test robot <lkp@intel.com>, Dan Carpenter <error27@gmail.com>, 
+ Marc Kleine-Budde <mkl@pengutronix.de>
+X-Mailer: b4 0.17-dev-1b309
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1312; i=mkl@pengutronix.de;
+ h=from:subject:message-id; bh=HNqnQOQlNdM8xTRHnEimmlnhSFChskPQO8rq5ePzCho=;
+ b=owGbwMvMwCV2xirl17qZay8xnlZLYsjma17zT3tq4PwzxdrG5YHz2j7fUXU43qTTYPm4gn3mW
+ 83fq46Kd5SyMIhxMciKKbIs/XFCUSDQobT3ZcIkmDmsTCBDGLg4BWAiR8sY/rszPOKTDb1X5/J2
+ hfXcP80Mbk2/LlVli0Q9W5zveO3RDRtGho79t5a6tbyJsrxaOXOqTk/ei5Dj+arxO0rs46IvGp9
+ 8xwwA
+X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
+ fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
-From: Piyus Kedia <piyus@iiitd.ac.in>
+As gs_make_candev() never returns a NULL pointer, don't use
+IS_ERR_OR_NULL(), but IS_ERR() to check it's return value.
 
-Check for a NULL skb in j1939_session_completed() and end the session
-with EPROTO, so that sockets reading the error queue get an RX abort.
-Print a rate-limited warning, because a peer can cause the missing skb.
-
-A peer can send an ETP DPO at or beyond the end of the message.  When
-the session completes after that, j1939_session_completed() finds no
-skb and passes NULL to j1939_sk_recv(), which dereferences it.  The
-dereference happens in the receive softirq, so it is fatal:
-
-  BUG: KASAN: null-ptr-deref in j1939_sk_recv+0xd4/0x3c0
-  Read of size 8 at addr 0000000000000018 by task repro/9528
-   <IRQ>
-   j1939_sk_recv+0xd4/0x3c0
-   j1939_xtp_rx_eoma+0x207/0x300
-   j1939_tp_recv+0x64c/0xa10
-   j1939_can_recv+0x51a/0x640
-   can_receive+0x19e/0x2a0
-   __netif_receive_skb+0x120/0x270
-   process_backlog+0x427/0xd50
-   net_rx_action+0x3f7/0x870
-   handle_softirqs+0x1e5/0x6a0
-   </IRQ>
-   netif_rx+0x89/0xa0
-   can_send+0x71f/0x7e0
-   raw_sendmsg+0x9ed/0xab0
-  Kernel panic - not syncing: Fatal exception in interrupt
-
-This is only a mitigation, and it leaves the transport protocol alone
-on purpose.  The DPO is still not checked when it arrives, and no abort
-frame is sent to the peer.  Those checks need further changes in the
-session code, so they follow as their own patch once this one is in.
-
-Found by AI-driven fuzzing built on top of syzkaller; the analysis was
-then checked by hand against the code.  Measured on current net.git main
-with KASAN and kasan_multi_shot=1, over one vcan pair, with the same
-reproducer each time: without this patch the report above and the panic;
-with it no report and no panic, and the new warning fires once per round
-of the reproducer, so the path is still being reached and is now handled.
-
-Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-Suggested-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: stable@vger.kernel.org
-Co-developed-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
-Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Reported-by: kernel test robot <lkp@intel.com>
+Reported-by: Dan Carpenter <error27@gmail.com>
+Closes: https://lore.kernel.org/r/20261130164854.GxDvgW5x-lkp@intel.com/
+Fixes: d08e973a77d1 ("can: gs_usb: Added support for the GS_USB CAN devices")
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- net/can/j1939/transport.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ drivers/net/can/usb/gs_usb.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-index 8fcfd13e5e6f823ae97a2a9606c98d88ed07c389..fa30273df326389c05c0c8684190b22f39f18064 100644
---- a/net/can/j1939/transport.c
-+++ b/net/can/j1939/transport.c
-@@ -1243,9 +1243,17 @@ static void j1939_session_completed(struct j1939_session *session)
+diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
+index 15f28833f2de..d1a7c37a72a1 100644
+--- a/drivers/net/can/usb/gs_usb.c
++++ b/drivers/net/can/usb/gs_usb.c
+@@ -1589,7 +1589,7 @@ static int gs_usb_probe(struct usb_interface *intf,
+ 		unsigned int hf_size_rx = 0;
  
- 	if (!session->transmission) {
- 		se_skb = j1939_session_skb_get(session);
--		/* distribute among j1939 receivers */
--		j1939_sk_recv(session->priv, se_skb);
--		consume_skb(se_skb);
-+		if (!se_skb) {
-+			if (net_ratelimit())
-+				netdev_warn(session->priv->ndev,
-+					    "%s: 0x%p: no skb found for completed session\n",
-+					    __func__, session);
-+			session->err = EPROTO;
-+		} else {
-+			/* distribute among j1939 receivers */
-+			j1939_sk_recv(session->priv, se_skb);
-+			consume_skb(se_skb);
-+		}
- 	}
+ 		parent->canch[i] = gs_make_candev(i, intf, &dconf);
+-		if (IS_ERR_OR_NULL(parent->canch[i])) {
++		if (IS_ERR(parent->canch[i])) {
+ 			/* save error code to return later */
+ 			rc = PTR_ERR(parent->canch[i]);
  
- 	j1939_session_deactivate_activate_next(session);
 
--- 
-2.47.3
+---
+base-commit: d7f7fac1c3220a430559c6d43904e27917ae1eb0
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git main
+change-id: 20261201-b4-gs-usb_fix-return-value-check-1fee569e9487
+
+Best regards,
+--  
+Marc Kleine-Budde <mkl@pengutronix.de>
 
