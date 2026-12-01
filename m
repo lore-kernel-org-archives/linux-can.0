@@ -1,83 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.199.235.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796148684;
-	b=J/ukqWPDgimqcG0Xhde5cv3YHnUXiEyxaOIR28q/uc5jeL9xbLTvQtlFa3DupDgY4o/D
-	 UDh58wmomJUhj4Sx1uY8ZSml8CJaf4HgtkqqO3ilUKPhHGlpGD9vh5c8zoOeYi1+AqR2Z
-	 ILGaqgeHQJ6rNQEhXPSz9wPLzOK6bbwQoEz0C/nRZWx6KDYFDe1pmmnZlS7ctOQauAOzN
-	 OY2GKyLCq1F0tSba6GjyJmin8p79tUap5JWyPrRus/Y8qemXYOcwjUoDtENuGt08cLG8R
-	 +7C0fQxVsYP0iIQvQWReQ+FgoA/p5d5fwjbMSRBXQjeGypvTnHRHVoxLZjjgNvXciSA==
+	t=1796157570;
+	b=fvTSXF2zCpOqqe5WJvqDhxP7IP1wPA6H5wbrTY0GIWfUNjMIZoRP61EQnqjWKX8qE4EA
+	 cC0gbbdcwfuf42JslXw8pd7k2jV4xegl0Ss6oWwITiFMul2GFaaLuApgD6x+6LlGSKRti
+	 W8hD5idADNY+p7trxF41uHoLryBBfu7ELOZ1cnOXWpQOdTki/WOET9gMobgUuUN5z9aB1
+	 3FtJ0T9VLpjizUDLxvn55saCpxpC8RenfwSIwLB5PdzMqpWYy7IwqRfIaYMi9N93BzS32
+	 A4DD1aYcn3QzWUGWy+pdUd5SqGHBbSes/puVgqBGgoZteTixLfXM2FAo9aXTJyxkvPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796148684;
-	h=DMARC-Filter:Received:Received:DKIM-Filter:DKIM-Signature:
-	 X-Virus-Scanned:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=t/1Ic+3iFTwfejt6O4amO5kf489FVZ8JEN/iSpDMjs0=;
-	b=c2pj6XYjMbk1a7onhtTZ85/3rermUCfsp3n7neyY/AUbCvdoei8VFnu6q7c6+0oeWaAy
-	 Rd/Re3zpUeaTkD0ycqRoDaq5ZnZ1PuZXMZIq6I2fC1T2rUhAnmBSrKjcfTHxrNxCLJFke
-	 LyrXDjPLYUPx3ubXpCoagXsdTS5Gr3fE8Q1vEOUdPuOtVdIaBuIyvT7amc3Nmf5nUPniE
-	 7cC0LnBfCnBL3gvGiBG84GM5yr6nXy7giv/fma6c1QmZwwzvWCPrLydOT5Gyg0FkBQxxy
-	 JzxQByzeB+1XrPukfFEiamW9SVjAz7SxG3BHhlQ4Q3Og8ScCP5VhtyM3JTeCc5yT/ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796157570;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=eYl5d2Kn1SUYF1xr9uijrku4tu23zEJu91WmGnmtB4o=;
+	b=xeb1K3MZk5WYcExFAHKiQ605gTc8Rry9udE25pocx4Mez6a0V6gmUOAXlVRY1ZqUh2Ko
+	 FMNy0+ZllQhxTY7i4TPT3ObCGRBPWmUIgA5088/jtkH4JvQpZW/G9f9Oh7eL16OKSUAD6
+	 qFaQmsRbxy8JVmPVtR8vR8742FNsG7MCBuFQTQ7kngnmXLLOOedZOqFbbqQP3su6L8fc/
+	 ZmCUQzUNp1K2fsfuOAAMI1mg2ZUrVnfF/nBsWwNru0aA5C5cEpO/sBc/BX7VRHdpgyitp
+	 5VLSP4UNOvi0hF1LR1Xzux0fsVlfgbCBEKp8VJvuVW1kS78KFUtkg4cP+A6ktHENiJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cirad.fr;
-	spf=pass smtp.mailfrom=cirad.fr;
-	dkim=pass header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=qoXC3uuQ;
-	arc=none smtp.remote-ip=194.199.235.221
-Received: from retz.cirad.fr (retz.cirad.fr [194.199.235.221])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cbu4AUF3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EC8606A322;
-	Tue,  1 Dec 2026 18:11:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57EC8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cirad.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cirad.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5425F606A32F;
+	Tue,  1 Dec 2026 20:39:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cirad.fr header.i=@cirad.fr header.a=rsa-sha256 header.s=573E3878-7916-11F1-BF4B-F68474317960 header.b=qoXC3uuQ
-Received: from retz.cirad.fr (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTPS id C451C20D4CBB;
-	Tue,  1 Dec 2026 19:11:21 +0100 (CET)
-Received: from localhost (localhost [127.0.0.1])
-	by retz.cirad.fr (Postfix) with ESMTP id 9C68B20D4CB6;
-	Tue,  1 Dec 2026 19:11:21 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.10.3 retz.cirad.fr 9C68B20D4CB6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirad.fr;
-	s=573E3878-7916-11F1-BF4B-F68474317960; t=1796148681;
-	bh=t/1Ic+3iFTwfejt6O4amO5kf489FVZ8JEN/iSpDMjs0=;
-	h=From:To:Date:Message-ID:MIME-Version;
-	b=qoXC3uuQScIHWXHPLyGEa0ZS+IH4eSLZVIp72iwMT5VXKt/EUIXU6dwrDp4TIhAOb
-	 QT3K6XGjaSnlSk6z9HlLR89ok62s0EM0qOkNmCnc8G9rfGQO2xn69mnEEWCMeESbMm
-	 8ONjv67rDp5nmyTeUBLRWM4DeN8DQGzehjV3N2xvZhFRpbahevLp4IfGHGT7dyG+/j
-	 bXwKJPVt/Hyn2iPo3Fcb7oVXWYaqqplL0nu6rLh4aohKzSB1mk9cyS83oiQjOVmueL
-	 Pcv/5Bpuu7w0vDtDAb53MRLqsOA9yrXqlVTtmXL1jHqEzp2vpp877hCBeS5dk1hx/O
-	 ETTeuB2l7gA3g==
-X-Virus-Scanned: amavis at retz.cirad.fr
-Received: from retz.cirad.fr ([127.0.0.1])
- by localhost (retz.cirad.fr [127.0.0.1]) (amavis, port 10026) with ESMTP
- id MHPLkxxWT3Nn; Tue,  1 Dec 2026 19:11:21 +0100 (CET)
-Received: from localhost.localdomain (78-196-243-100.subs.proxad.net [78.196.243.100])
-	by retz.cirad.fr (Postfix) with ESMTPSA id D2CFC20D4CBB;
-	Tue,  1 Dec 2026 19:11:20 +0100 (CET)
-From: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>
-To: Liu Changjie <liucj1228@outlook.com>
-Cc: =?UTF-8?q?Fr=C3=A9d=C3=A9ric=20Mah=C3=A9?= <frederic.mahe@cirad.fr>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cbu4AUF3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC0E31F000C1;
+	Tue,  1 Dec 2026 20:39:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796157570;
+	bh=eYl5d2Kn1SUYF1xr9uijrku4tu23zEJu91WmGnmtB4o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Cbu4AUF3orVOAhhqWXLT/DH/M5WsanOpS7+c4he4QdsFlt0UU6CRF57XDWnJxE/FU
+	 pSyLXyPDtoH4O1P6s5qCbU4okPTc42ECojjZPLlXavQBjS26iYHGMIIcOjOy8f8odK
+	 HsRXuvpfheIx4xJEnC1zABziUtgktnqfwxOMxECxroRYGxILR2I5pvzZ4MI5xGhJYj
+	 iA7V3vykUQIhD6SFc+fDigazHsj0BVPyVJ46zvqCRQOjXaXUg+mpExjn5fd5QbOvlw
+	 o5HzMMe2JloIs1L1tzyOfv9lFbOVzFdwKPHTIPSGGtUIZ6Gk3KfFCSyo4ojwHlUrU/
+	 PiTVQplWEzKGw==
+Date: Tue, 1 Dec 2026 14:39:24 -0600
+From: Rob Herring <robh@kernel.org>
+To: zelong dong <zelong.dong@amlogic.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
 	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Yixun Lan <dlan@kernel.org>,
-	linux-can@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	spacemit@lists.linux.dev,
-	linux-riscv@lists.infradead.org
-Subject: Re: [PATCH can-next v1 0/3] Add support for the SpacemiT K1 CAN0 controller
-Date: Tue,  1 Dec 2026 19:10:44 +0100
-Message-ID: <20261201181104.1436476-2-frederic.mahe@cirad.fr>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
-References: <CH5PR19MB9971562362288E6AE5F4F4B596AC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+	Vincent Mailhol <mailhol@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-can@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: net: can: add Amlogic A9 CAN controller
+Message-ID: <20261201203924.GA3845315-robh@kernel.org>
+References: <20261120080820.3340646-1-zelong.dong@amlogic.com>
+ <20261120080820.3340646-2-zelong.dong@amlogic.com>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -87,19 +64,96 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261120080820.3340646-2-zelong.dong@amlogic.com>
 
-Hi Liu,
+On Fri, Nov 20, 2026 at 04:08:18PM +0800, zelong dong wrote:
+> From: Zelong Dong <zelong.dong@amlogic.com>
+> 
+> Add device tree bindings for the CAN-FD controller found on the
+> Amlogic A9 SoC family.
+> 
+> Signed-off-by: Zelong Dong <zelong.dong@amlogic.com>
+> ---
+>  .../bindings/net/can/amlogic,a9-can.yaml      | 65 +++++++++++++++++++
+>  1 file changed, 65 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/can/amlogic,a9-can.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/net/can/amlogic,a9-can.yaml b/Documentation/devicetree/bindings/net/can/amlogic,a9-can.yaml
+> new file mode 100644
+> index 000000000000..dd4ad6147f2e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/can/amlogic,a9-can.yaml
+> @@ -0,0 +1,65 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +# # Copyright (C) 2026 Amlogic, Inc. All rights reserved
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/can/amlogic,a9-can.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Amlogic A9 SoC CANBus Controller
+> +
+> +maintainers:
+> +  - Zelong Dong <zelong.dong@amlogic.com>
+> +
+> +properties:
+> +  compatible:
+> +    const: amlogic,a9-can
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    items:
+> +      - description: CAN protocol engine clock
+> +      - description: CAN filter clock
+> +
+> +  clock-names:
+> +    items:
+> +      - const: can_pe
+> +      - const: can_filter
 
-Tested on a Banana Pi BPI-F3, v7.4-rc5 (patch 3 needed a small manual
-fix to apply there), with can0 enabled in the board DT. The controller
-probes at 80 MHz, and in internal loopback mode 100/100 classic frames
-(500 kbit/s) and 100/100 CAN FD frames (64 bytes, 1/5 Mbit/s) come back
-with no errors. No transceiver on my side, so the pins are untested.
-W=3D1, dtbs_check and dt_binding_check are clean.
-Testing done with the help of Claude (AI assistant).
+Drop 'can_'. It's redundant.
 
-Tested-by: Fr=C3=A9d=C3=A9ric Mah=C3=A9 <frederic.mahe@cirad.fr> # BPI-F3
-
-Fr=C3=A9d=C3=A9ric
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - clocks
+> +  - clock-names
+> +
+> +allOf:
+> +  - $ref: can-controller.yaml#
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +
+> +    bus {
+> +        #address-cells = <2>;
+> +        #size-cells = <2>;
+> +
+> +        can@3a8000 {
+> +            compatible = "amlogic,a9-can";
+> +            reg = <0x0 0x3a8000 0x0 0x383c>;
+> +            interrupts = <GIC_SPI 82 IRQ_TYPE_EDGE_RISING>;
+> +            clocks = <&clkc_periphs 0>,
+> +                     <&clkc_periphs 1>;
+> +            clock-names = "can_pe", "can_filter";
+> +            power-domains = <&pwrc 2>;
+> +        };
+> +    };
+> -- 
+> 2.47.1
+> 
