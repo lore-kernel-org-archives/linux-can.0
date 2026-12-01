@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.168
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.84
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796143893;
-	b=jeeZ9uSm9shedlgE6o/KVTYje60FnAm1vfLUzA3VttwOVSqIRQHyDI21jlnzL7CzYjOo
-	 Sx38zhznDSpHwG4bQLg1gTIpBLvb/1Red7KuQVpUVpZjdVsDdxHrBUbxVpz+oTLKDrsOs
-	 XCU5lSEWT6Lxrd0BENIBZXtuuoYgQS8tOu2agb7ejSLVa1gwgAbIwa98Fpk4KoxzZt9/C
-	 NQLn2DwFb/I1HCw83NKL+BjBX0gIWU++2BR0meKtANDX3G8Q4iPfGsEss1Q4i0wHwnPEQ
-	 WczgTKivLHVwhofYMKUAiADzL33nxKSOqCCcvwDdvBdmQjZ41E+DzvOmaVUx0VQtG+A==
+	b=SokN8z+8UDcQd/jatgoAQZ4iTNUHNX8TGcHJeu9Bo649NO00kDkBJcns0EIq2CI0qRzm
+	 /cyiUw+8i5FajRSzTzVvAtjAXSmC6DStH0gTZSG3f0hdtNvsDebAkf8hRKsFQBuAdr+/I
+	 oEiFZSqfrlxVenoss7/evKhFXKu36Wpi25ESC4Scc8sUrBfidX3XIp9VH3YmsNXDnyUDY
+	 WLRcwmeli9iw7vcXzpo/uTdaJGXE6WqC4rHvr0WQfPR8rHAi2HjqO8eFueQ4ZMfQODXt6
+	 Glw5ixHDZ4OZkZx/Dq7nnDVgSmMUR5p/WBquuWK7XF5CDof+irEIsWWbumvKf7At7+w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796143893;
 	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=GEwURCUvSsAkKubclfUAz3FkkHo/gDUCXf0uW2nMwPY=;
-	b=DdZjFcOWmcDeTbI6+cW88sHkauunk0oc8BovBp0wRc/Fx4Xg4OGtMg9R+QJgmte9cjHW
-	 0/U8jJxJGVqsEUrhBfkSphjOLvH5g3+lgJSZJOShFBy1GwYTLsbDZ03UKoaDjW2QQ2TnU
-	 s2ZjwQMDSMGgQO9eczRQ0+Few7Hs1ZEymTOigIwf+zJ7CEVy84C+KQ3EFM5aSq9qagDP5
-	 dl/z02LYjInKBPgM4t3tX2FIdeW1tROuhLbv6AenebmBB/exnmUnQxnFHvHhi4E0i5Fl+
-	 /WoD8uxgJZlxaXqq7hN/scKI3qE781MqDk2dpKkFGpGSiTTldwGQMFCDkUegIMP1x3A==
+	bh=UuhPY/+FnfCijANDQfq444Pi5v1TOdeWnJYs52NQH7A=;
+	b=3Ln/Y1MMierzPdUByea26BO+wVZJdvtVe8wRnf7WmXs9UG9xFrLgHjlGt3zk9mVpY6KC
+	 fEg3pyPslVLJss43j357TXR3PxCyPASgsgghnrAgWmu/YkTe+LQPjqi2iv/AuCzjor14l
+	 CTu9vq8CWWi1TNiFnoqaFDkHp7rnIC1NzbMmTNqTTRzrEtkqjM3sCVZWRJBniuIJW+i19
+	 i5+zoauJ3uSBAmzF1xydYmkOtAVf9WO4O3HWIX00IUhccQaQJGXzcEGr5kzKF3laFWrhY
+	 1G0WZJJ3mJx1JDMB202en4picvce8pcF7UgVcKu+pt1if9ouJOdCFQdRuk8j246+Ugw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hartkopp.net;
 	spf=fail smtp.mailfrom=hartkopp.net;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=SGKN3oVF;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=DrNOBp9x;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.168
-Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [81.169.146.168])
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=jQAee84T;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=W9erqUWR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.84
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [85.215.255.84])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91C27606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77050606A6A3
 	for <linux-can@vger.kernel.org>; Tue,  1 Dec 2026 16:51:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91C27606A68F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77050606A6A3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=SGKN3oVF;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=DrNOBp9x
+	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=jQAee84T;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=W9erqUWR
 ARC-Seal: i=1; a=rsa-sha256; t=1796143880; cv=none;
     d=strato.com; s=strato-dkim-0002;
-    b=ATitsFYsogSsOJwVzWE1lx/JsRO0kwaQbCuyGaSgOLsrk1usNKD0TxEVJuEavMGFV5
-    NfqOGb7tYjWf5B9EjiUh3+TE99cR9j3COFs6zuZLzqx9NI1JadQkAeQoxmuGqtqeDgo2
-    dAUyFBwEkHxr/nEgwRz451f4+z/eL9Vj+RMMatxGamteOGSCBm0A+xjKc7UqDyCJq5sU
-    NkVf0rqTyc2YLayKNOZ5FBJchEgLzO1lb0JGmirRSB5FZLg+Xq01q3vFQSuD1/Ey+MRQ
-    9vb0FEMQPaK/9QhvdOjAMnApNlh1aol3hZoCDhYXbpB8vxLi5qVIOIisJiKMjvmfQyKE
-    wa2Q==
+    b=JgiTqhHPTaU4kkzoHb8xjjJMffMriZij8Xl0fO0+vgCiDbGXNSbQTOtNuFd5cZy3pS
+    /S2VNLZOfjLUzqepiMCW8h2311wAESuhzYmNLbGlpDXXQhFENqQH+fGCuNgxX/plPc8B
+    +24YeixNC45nnZWCANGIZ1rlyIughwQ/Gomg7DjUQZDZO1MDmElhUznR0l7ceke/rEok
+    IWmecYCKP4dujtHdUTQRuWHs0nCUy6hPRet0uZvWoNjdLWgpKr+eSJ9Ji3jk0NGneXZK
+    aGWHN2yTeaFXTvfjlzuC9HKS/TP37KBh+Bs5U4eojRdok4oaPr6/I2n8uXb06h0iTn1h
+    3O0w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796143880;
     s=strato-dkim-0002; d=strato.com;
     h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
     From:Subject:Sender;
-    bh=GEwURCUvSsAkKubclfUAz3FkkHo/gDUCXf0uW2nMwPY=;
-    b=gdcr/FNu0Ri+xG+rLffCU9Nnj4EXiAzDG83+IxyXd75Oos7LweXjYsC6FXdAJTGP0y
-    LkPre3e7DF+XYq/BJWinwdHQAniOaXQimKHeqS5Hb1eXTwxQZkn1JDhZoGc7dCb05wML
-    t+1p4gxsVImMLffUusOfZdJ+mhMIjAD81siRphqDQI8gfUGJBHZnVCvX+pnr+FHsSwu3
-    NaCq0nMUV8ybmvnIbPdENw6ZFZdnzWDmw2U/F6e5Km5dzaVE2GuCuHMkfVLOqccvl/6m
-    EexcnMHm1QHRYMjTarCkLoT27IZ/2kqRR7vJPbXZgReGS8+LDYgbLrySPq+kVuj7vfmO
-    fHQA==
+    bh=UuhPY/+FnfCijANDQfq444Pi5v1TOdeWnJYs52NQH7A=;
+    b=VVBbwIKGB7FwpST3BefCTLFyyU/wkVJrZb/I9ZQHXxk4DsL1USLRfDWq9pQiM2eIby
+    q31XLNoNt8+qFz98SlzdZmt+8sNEZVc1o1lY+bcpGzYS7lCGz3fkayUyPYcUFTPpSC/P
+    xkCrdM3Mv76AtTDGu1Z5JqCrKqAlgQUtoxWl7/0CzISWExs35aJTMfmxE9uceRmKQWyR
+    POXx1njyJxtAVugiQ/mrlVQ7hFfWj8cAXFdJstVNibYeyIaEyS9usshCoTg9yEEwqOxY
+    XvDUbz3RbqFjdLYr1UETzov0sXzSjk8/iOVIIFVSPqww7XsYNU3RHb33NJ5F25BRb2zF
+    GETw==
 ARC-Authentication-Results: i=1; strato.com;
     arc=none;
     dkim=none
@@ -63,31 +63,31 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796143880;
     s=strato-dkim-0002; d=hartkopp.net;
     h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
     From:Subject:Sender;
-    bh=GEwURCUvSsAkKubclfUAz3FkkHo/gDUCXf0uW2nMwPY=;
-    b=SGKN3oVF7w0evMqAwxzjOc4tZN4L+kv0WE8u3kNQq5kh5S6KPC7pdNdrEyyBY+O+gl
-    CvOY6bEE/vBoN2SY7VA/2yUKDg8YUpt8CNC8jQULLlXZkNqGwMDSNfAIU0otUAuWxRjZ
-    rIqWoGs8C98WsMmoxFRamgzLfooGOyx4QXGyLlPo8/ExWFbNRk8dLxTYdAkf22eRUoHJ
-    O9KUYVOPNYBSzegOyhzu5vY9vg7wP2o9fJl/AdZaIDaoAxYEXrBiHln191TDkZSdYdAc
-    RVzy8JXahUdeHySwUEWoBo4JxHhJK8oHf8+79haQte09CsXf1g8Sj09U0jujhQMjcMKQ
-    gb8g==
+    bh=UuhPY/+FnfCijANDQfq444Pi5v1TOdeWnJYs52NQH7A=;
+    b=jQAee84TK8gqDN32xaqL56FAaL7Yxb64UR6tJ7s8lBL88wgYo3KZjSvAVf7Hm2TArQ
+    0EHSE1xG+XKEHV4Qih1ecP0SHX3QFqS3a9oxjWNFEr3w9RYTxfdQJJ4x2FLSdAWaozvt
+    N1IWlswc/JRxesVkIpU5EmcKFB5hQg9bvgnEi6Z0z3YDXM2+D/zQ6DCTkytUqqh0sR65
+    Rq3k+WRHUP+SBe2Fk0QcIJIJyR2QPbsk/QiLtILiRS35xiown8Mnj4WOjN6QYv4u6Cih
+    BfmNEG9AlXMdwT8zcATleN6kzDPHBJuIzQjo7d9dvHtCCd+D9fitWJcrgjHPLwJL/nQO
+    VoEA==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796143880;
     s=strato-dkim-0003; d=hartkopp.net;
     h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
     From:Subject:Sender;
-    bh=GEwURCUvSsAkKubclfUAz3FkkHo/gDUCXf0uW2nMwPY=;
-    b=DrNOBp9xSr36t4S/u78WGtan51Y8BCldQNIubIJlyt6O5yvTLfTZArz5bdAQRsnV8l
-    cN8P0UfggqZ0N3dmFwCQ==
+    bh=UuhPY/+FnfCijANDQfq444Pi5v1TOdeWnJYs52NQH7A=;
+    b=W9erqUWRToCcpNZzKLA6MdJGMeyGSR8fT/932RfpirmuCYyhwD7GhdMoURPMJ8y5Mi
+    dL2PLTvvGpIAdY17EiDw==
 X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
 Received: from [127.0.1.1]
     by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Kfdf2a2B1GpKGh4
+    with ESMTPSA id Kfdf2a2B1GpKGh3
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
 	(Client did not present a certificate);
     Tue, 1 Dec 2026 17:51:20 +0100 (CET)
 From: Oliver Hartkopp <socketcan@hartkopp.net>
-Date: Tue, 01 Dec 2026 17:51:32 +0100
-Subject: [PATCH can-next v4 23/23] can: isotp: introduce
- CAN_ISOTP_MIN_TX_DL
+Date: Tue, 01 Dec 2026 17:51:31 +0100
+Subject: [PATCH can-next v4 22/23] can: isotp: rename pointer in
+ isotp_rcv() prototype
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -99,90 +99,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-getsockopt-memcg-isotp-v4-23-97261be8e38e@hartkopp.net>
+Message-Id: <20261201-getsockopt-memcg-isotp-v4-22-97261be8e38e@hartkopp.net>
 References: <20261201-getsockopt-memcg-isotp-v4-0-97261be8e38e@hartkopp.net>
 In-Reply-To: <20261201-getsockopt-memcg-isotp-v4-0-97261be8e38e@hartkopp.net>
 To: linux-can@vger.kernel.org
 Cc: Marc Kleine-Budde <mkl@pengutronix.de>, 
  Oliver Hartkopp <socketcan@hartkopp.net>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796143876; l=2673;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796143876; l=932;
  i=socketcan@hartkopp.net; s=20260128; h=from:subject:message-id;
- bh=zOYvo30TYkeFr8M7+KKhWFq6JJmXWtdX/MLb8llJlcU=;
- b=EmX3jfp1mh6FyTmampPm63wCaYNtmrtX8CqzBeqlPaNyeh68GTLPdkmuZmV/ZGNrqy9TmoxlW
- +bFIpX58l0gAFkM98bq/tsAz4sk4d7kxbufQ01NWHi2nAN+nFPr8t3B
+ bh=t1rF0PfSsE6PeJqwae1k2RSJ94d3Mi54HzrruxjVqew=;
+ b=YfBPFg2GNhdK6aYdUodt69fKwnsGDLo3RuOw6bElqvC4k1sEQHnlTSZ1bl95vt7WIc7lrrCCp
+ htv9M1x1Ir0CbEuZGcXXpt/Z0lNOTAkZ0e3DBmbQ9Lx9PkzxsI7vUYX
 X-Developer-Key: i=socketcan@hartkopp.net; a=ed25519;
  pk=/gU/7/wBqak3kTsTeFbCCqUi9dnh+1i6ITEkfPj/BvU=
 
-The minimum TX_DL value is 8 and the CAN_MAX_DLEN is also 8.
-To not mix the intention and context of the defines introduce a separate
-CAN_ISOTP_MIN_TX_DL definition to perform TX_DL related checks.
-
-Use CAN_ISOTP_MIN_TX_DL where a TX_DL or LL_DL value is checked and keep
-CAN_MAX_DLEN for the checks of the CAN_DL of a CAN frame.
+Preparation for CAN XL support where a 'data' pointer is commonly used.
 
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
 ---
- include/uapi/linux/can/isotp.h | 6 +++++-
- net/can/isotp.c                | 6 +++---
- 2 files changed, 8 insertions(+), 4 deletions(-)
+ net/can/isotp.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/include/uapi/linux/can/isotp.h b/include/uapi/linux/can/isotp.h
-index 2970570e0b63..4c5d129cfdcb 100644
---- a/include/uapi/linux/can/isotp.h
-+++ b/include/uapi/linux/can/isotp.h
-@@ -160,14 +160,18 @@ struct can_isotp_ll_options {
-  * These default settings can be changed with the CAN_ISOTP_RECV_FC
-  * sockopt to behave like other ECUs. The reserved STmin values are
-  * rejected with -EINVAL.
-  */
- 
-+/* minimum TX_DL value (link layer data length of a Classical CAN frame) */
-+
-+#define CAN_ISOTP_MIN_TX_DL		CAN_MAX_DLEN
-+
- /* link layer default values => make use of Classical CAN frames */
- 
- #define CAN_ISOTP_DEFAULT_LL_MTU	CAN_MTU
--#define CAN_ISOTP_DEFAULT_LL_TX_DL	CAN_MAX_DLEN
-+#define CAN_ISOTP_DEFAULT_LL_TX_DL	CAN_ISOTP_MIN_TX_DL
- #define CAN_ISOTP_DEFAULT_LL_TX_FLAGS	0
- 
- /*
-  * The CAN_ISOTP_DEFAULT_FRAME_TXTIME has become a non-zero value as
-  * it only makes sense for isotp implementation tests to run without
 diff --git a/net/can/isotp.c b/net/can/isotp.c
-index 25f37bb3587b..58807dd16b6a 100644
+index 848767077c24..25f37bb3587b 100644
 --- a/net/can/isotp.c
 +++ b/net/can/isotp.c
-@@ -610,12 +610,12 @@ static void isotp_rcv_ff(struct sock *sk, struct canfd_frame *cf, int ae)
- 		if (so->rx.len <= MAX_12BIT_PDU_SIZE)
- 			return;
- 	}
+@@ -754,13 +754,13 @@ static void isotp_rcv_cf(struct sock *sk, struct canfd_frame *cf, int ae,
  
- 	/* the PDU must not fit into a SF (FF_DLmin) */
--	if (so->rx.ll_dl == CAN_MAX_DLEN)
--		sf_max = CAN_MAX_DLEN - SF_PCI_SZ4 - ae;
-+	if (so->rx.ll_dl == CAN_ISOTP_MIN_TX_DL)
-+		sf_max = CAN_ISOTP_MIN_TX_DL - SF_PCI_SZ4 - ae;
- 	else
- 		sf_max = so->rx.ll_dl - SF_PCI_SZ8 - ae;
+ 	/* we reached the specified blocksize so->rxfc.bs */
+ 	isotp_send_fc(sk, ae, ISOTP_FC_CTS);
+ }
  
- 	if (so->rx.len <= sf_max)
- 		return;
-@@ -1220,11 +1220,11 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
- 		err = -EINVAL;
- 		goto err_out_drop;
- 	}
+-static void isotp_rcv(struct sk_buff *skb, void *data)
++static void isotp_rcv(struct sk_buff *skb, void *skdata)
+ {
+-	struct sock *sk = (struct sock *)data;
++	struct sock *sk = (struct sock *)skdata;
+ 	struct isotp_sock *so = isotp_sk(sk);
+ 	struct canfd_frame *cf;
+ 	int ae = (so->opt.flags & CAN_ISOTP_EXTEND_ADDR) ? 1 : 0;
+ 	u8 n_pci_type, sf_dl;
  
- 	/* take care of a potential SF_DL ESC offset for TX_DL > 8 */
--	off = (so->tx.ll_dl > CAN_MAX_DLEN) ? 1 : 0;
-+	off = (so->tx.ll_dl > CAN_ISOTP_MIN_TX_DL) ? 1 : 0;
- 
- 	/* does the given data fit into a single frame for SF_BROADCAST? */
- 	if ((isotp_bc_flags(so) == CAN_ISOTP_SF_BROADCAST) &&
- 	    (size > so->tx.ll_dl - SF_PCI_SZ4 - ae - off)) {
- 		err = -EINVAL;
 
 -- 
 2.53.0
