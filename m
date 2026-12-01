@@ -1,60 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796158407;
-	b=qsWY3CYY7Yxu7zYuBoQ8sGIRlJ1P4RCEB1Lf0JDL0nYgu20dnN8mS69RYcaVsxFEHkHV
-	 uS1wJMi+SgmKgkjQg0qUOVw8UGrBbLorbMunZh3iPQqS78gm1n2uqR3PGX6oqz29poiJR
-	 EFKsEiadXAJUwPeksKnZhjOmF4lGRyI0+W7ZQTAx7UJUX5g54BbdVlP4xPcHqE7SQk2+B
-	 YA7Txeorre7obd7sKJ2+8wIxCD5UdKDVrI5WToN74CdK1SeYOwNusr9jEECR075iNGZQk
-	 rM4mLqoaIY490mQE+t2ZSwayk+ipn92JiFP4oTxi4uNLt+a/LQQTuJ1R4EZqOxC1Rtw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796158407;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=b7cwyFnqQqynY9n9NaIHq6/J6ITh6LI3g7FZG084yvI=;
-	b=losH+3f8f5ORVJOfNUC8scuiaUcXKDlThGsLPMx1OjbpqqBtbsUE6OV7REhz1G1wrlRt
-	 at+j0FQsm6wv7TLuLZCOA06hLjVWMoXAWA+xNsr1r44ZHHupJwJhbGWCavwbE37QAoHtQ
-	 jUSdzRv5pE7/YgL7kQk58NkBx0TjmCCsckih76wpmUC4WnS/59NtZKmNdFbqjfBxMqymQ
-	 a3RtoxreereHYlWDhINnsY2Ixtwsc/8JLv03ku3FFnzK36wrOqHrTf/V2Tzcv6al73BfW
-	 Uvn3j/0SSLY5i87ETsYiNwNiPfGD93z90gr8Zm4lr3TfgUY9e5W+1aYHX3fp6XzN9gQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQzyqh78;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796158623;
+	b=aF/8vezzOO9bB6OhXThHCMsRXyzGFqyu/IuXxbx8HbXL+b7tXN1OuDd4gfjhBgA9+zcp
+	 NUZkdSwrdnXkoLM7N0VeQTnSHi7OLT16NsBfudtWbhWbnQKZs5o9RhvCo9DQk+8vu2W5G
+	 j+8F3+XEQGkL7zA2J2fyKEnGAbkEArqtoBRRNpD1AW0vxjJyaNHX1WtiS73yqEJ8XWhpT
+	 b2h1sobL1bZIxu3McDql3YnwfIIUrjIU0lADNjBCZyMc6dcUPPEz0z2M1mwGerYG39foD
+	 vCq+nBz4BnzZ5tf4iQfD9P4Gv65IcDR3aF+4uxH1x/jyAgOo54gPB2or813ynG6JX9A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796158623;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=BjFxO1TRutGm0PzYowkyuPEKdM+RoO7Yv+YpVhl3Fd0=;
+	b=zwmCUV5J3J9zM6mIv0F3QIQ6h0FPHqFXTgYsEKNplfUKsERynYIgQfQ8ABRBvsI24Je5
+	 h/oA8c2DuJ4L0sXpYpgH8LIfnL8GRczY4ne1iSGqBXtJKeUDTcouS5rHypgTJYFyzXGrt
+	 bZfnzOqJi/hmGr0gWmFjSQ+cLO99KKhGPxQJZlP88PtoJunQhFXnxdHKf3569Q8utuJAt
+	 AqUMeAKD0bcUS2oD3YAn7VpDyKquHoCCg1wdEP+MlIHPEo1I9xJodttH96LzbUKOCEojY
+	 zTydovONCUgLkhTHBs9CzCLMjF7LPFYMtCiNn5sKdEpz7g7vtDgGJX6C3Q+WVbVg4ow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=M4YBmo1W;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ACBE606A322;
-	Tue,  1 Dec 2026 20:53:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA06606A31A;
+	Tue,  1 Dec 2026 20:57:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AA06606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQzyqh78
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8B651F000C1;
-	Tue,  1 Dec 2026 20:53:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796158407;
-	bh=b7cwyFnqQqynY9n9NaIHq6/J6ITh6LI3g7FZG084yvI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eQzyqh787h8qTXbQyo6Ao7dk2bl7pza4amvJtOjvxKxbMaVz+rZCTTbIYHi3Oalpu
-	 OJEzAf8/+MDzTzGXwNRGmeCXn5tL2V3L/3YRr8knDUpAmsN4hnWcAfaGeCUvXBNIrn
-	 ZrJe0f8CdQp5mJhexltRxyt1z0TRQU+BBEn4nJDwNdnWKtYwhb+OcZFUFi/m3i0GJR
-	 ilzhHCQsWMC7TJv2aBWLs5H0O79L4Bvy3hvboDE0Et/1yl/CD3AHjYhRvAfiXszcgd
-	 A1Vzb/wp1HVaoANQ5xdcpyEwzfd5ZOEwgNf5ADWzarMzbouK/bnSn2z4eCVbfvU4lT
-	 fCLhsOAM+3e0g==
-Subject: Re: [PATCH can-next v11 9/9] can: gs_usb:
- gs_usb_receive_bulk_callback(): emit error message on invalid channel instead
- of disconnecting interfaces
-From: netdev-bot+sashiko@kernel.org
-To: mkl@pengutronix.de
-Cc: mailhol@kernel.org, pfink@christ-es.de, eric@evenchick.com,
- max@schneidersoft.net, wg@grandegger.com, kernel@pengutronix.de,
- linux-can@vger.kernel.org, stable@vger.kernel.org, kuba@kernel.org
-Date: Tue, 01 Dec 2026 20:53:26 +0000
-Message-ID: <179615840643.3142.8725437906556473875@kernel.org>
-In-Reply-To: <20261130-gs_usb-fixes-v11-9-3f052bb620d4@pengutronix.de>
-References: <20261130-gs_usb-fixes-v11-9-3f052bb620d4@pengutronix.de>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=M4YBmo1W
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 94C5120200B;
+	Tue, 01 Dec 2026 21:56:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796158613;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BjFxO1TRutGm0PzYowkyuPEKdM+RoO7Yv+YpVhl3Fd0=;
+	b=M4YBmo1W18aEk77wEsCu9DimdPct2jBojuJss3gTqHTaJ/I0spLTe8LkzT1IDA0DwgLaBH
+	7p+fHJOCYbZVcKa78xvwGi2XsiiajF87sEJesHKTZdfgENQsXh/rr6dFRjQhEzdDZilfNc
+	p4lXBWXlcSeym5W/dqZIexCLXNCGe9XIU+iMj55NVAqnVGSLG1Fz6JXSP2k1aO3x2P/EHp
+	wyF9NZiPejmldbtOZNHTz78EMFaMVT1FCZdLUsH22KphxqUl9FN7NBReIWfyAcH6XiDDig
+	bOOU3azTKphInLikTLArwXCnGnoeeTseeeaWbTs7c1eWkHn7n5WZBPKUtenPsA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796158613;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=BjFxO1TRutGm0PzYowkyuPEKdM+RoO7Yv+YpVhl3Fd0=;
+	b=cuA8uGlBBTOlKVx0lnyr1BFzCOQpe3bpITnD1QKMK+Fa4vDpAwKOyfKKwNbOFZEauuTERX
+	Nlbk5MgpCSTDHSotADlxihea0DHqp83wHEsvR1XMXd9ybFTdw8mkdk5/kGq1IDoguCJRu1
+	HxgjtnwxlEitpD6IkW5AxhbpNoq4tL25vkPdsDiMI5REfc/rCWBPNaTmrCAxmnty6xzRxn
+	1rhVfAN5+VfPDspPc35rtnAoK69zb1H3iXcL8oqdbUipypdKvdWvyyHgdXUq7rhvwATZu6
+	Xfxqy3JabuGffVZV6gzAPxSKtroQ4VIMcAdccCYUtFV1EjyE/r/2t0ditHZ3oA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796158613; a=rsa-sha256;
+	cv=none;
+	b=AZXoVVNCl1f/aFil1Dr1dvf29Oz6WKc5tVJJvaadpeYU3LB29/SsONsh7xP3oYXDDP6w5W
+	aEdZo3pkXuWpEvSDNHh/VP4wx+O/RA070wgdh6+VA9GUsZcxOCsQlY3BesIdw52ecQxGeX
+	DvI5NXhHmAdp+1H0ExaGH1hLuSKYuPfU7iIMLs4smrXp7nC2ScogqJVsopR63uRHQMxgmc
+	K9LT1eFdlwmDYhZTKzjZO4vlhwEq6YDdR+qfARsMNfOhvWWYNoHXFeRp7BSn58GDi+UnDI
+	/yu7rNUvkYQ93l87fZ4fBfGn7G/M9T4ChY8RZ8Sz+aSsu7EnMbbunG4LT4EvCA==
+Date: Tue, 1 Dec 2026 21:56:53 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev-bot+sashiko@kernel.org
+Cc: mailhol@kernel.org, pfink@christ-es.de, eric@evenchick.com, 
+	max@schneidersoft.net, wg@grandegger.com, kernel@pengutronix.de, 
+	linux-can@vger.kernel.org, stable@vger.kernel.org, kuba@kernel.org
+Subject: Re: [PATCH can-next v11 2/9] can: gs_usb:
+ gs_usb_receive_bulk_callback(): update state even if SKB allocations fails
+Message-ID: <20261201-amazing-likable-avocet-3f4cd5-mkl@pengutronix.de>
+References: <20261130-gs_usb-fixes-v11-2-3f052bb620d4@pengutronix.de>
+ <179615840300.3142.4259286558647803230@kernel.org>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -64,84 +89,57 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="75pcvoln6h6askor"
+Content-Disposition: inline
+In-Reply-To: <179615840300.3142.4259286558647803230@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
 
-Low priority / nit picks for your consideration:
+--75pcvoln6h6askor
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH can-next v11 2/9] can: gs_usb:
+ gs_usb_receive_bulk_callback(): update state even if SKB allocations fails
+MIME-Version: 1.0
 
-- [Low] In gs_usb_receive_bulk_callback() (drivers/net/can/usb/gs_usb.c),
-  this patch quietly undoes a deliberate, stable-tagged hardening…
+On 01.12.2026 20:53:23, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>
+> - [Medium] In drivers/net/can/usb/gs_usb.c, this patch moves the
+>   gs_update_state() call in gs_usb_receive_bulk_callback() ahead of=E2=80=
+=A6
 
---
+will fix.
 
-can: gs_usb: gs_usb_receive_bulk_callback(): emit error message on invalid channel instead of disconnecting interfaces
+pw-bot: cr
 
-This commit changes how gs_usb_receive_bulk_callback() handles a frame
-whose channel number is out of range. The driver used to detach every
-network interface of the USB device. It now logs a rate-limited error
-and resubmits the URB.
+Marc
 
-> diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-> index 7cd34395f0529..e6632b5f87f58 100644
-> --- a/drivers/net/can/usb/gs_usb.c
-> +++ b/drivers/net/can/usb/gs_usb.c
-> @@ -665,8 +665,13 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
->  	}
->  
->  	/* device reports out of range channel id */
-> -	if (hf->channel >= parent->channel_cnt)
-> -		goto device_detach;
-> +	if (hf->channel >= parent->channel_cnt) {
-> +		dev_err_ratelimited(&parent->udev->dev,
-> +				    "channel number out of range (channel=%u, channel_cnt=%u)\n",
-> +				    hf->channel, parent->channel_cnt);
-> +
-> +		goto resubmit_urb;
-> +	}
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
-[Severity: Low]
-This change reverses commit 4a8737ff0687 ("can: gs_usb: fix use of
-uninitialized variable, detach device on reception of invalid USB data").
-That commit was tagged for stable and deliberately switched this path from
-goto resubmit_urb to goto device_detach. Its commit message says:
+--75pcvoln6h6askor
+Content-Type: application/pgp-signature; name="signature.asc"
 
-    If the channel number is bigger than the actual number of
-    channels assume broken or malicious USB device and shut it down.
+-----BEGIN PGP SIGNATURE-----
 
-The commit message here calls the event a "firmware glitch" and says the
-old code detached the interfaces "silently". It doesn't mention
-4a8737ff0687, and it doesn't say why that earlier reasoning no longer
-holds.
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaw80kwAKCRDMOmT6rpmt
+0qnbAQDCFu0PM6TdysrgOnbfbTXvdqcyQEjNtOn4s3T0qORmWQD/SZ3dltSor4uj
+p9VG7EyEUuKjDfCcTjX6p0XUYKncaQc=
+=cdGH
+-----END PGP SIGNATURE-----
 
-Could the commit message reference 4a8737ff0687 and explain the change in
-policy? With this patch, a device that keeps sending invalid channel
-numbers is no longer shut down. Its URBs are resubmitted indefinitely,
-with only rate-limited logging.
-
-Jumping to resubmit_urb without a valid dev or netdev looks safe in this
-tree, because the resubmit block only touches parent fields:
-
-resubmit_urb:
-	usb_fill_bulk_urb(urb, parent->udev,
-			  parent->pipe_in,
-			  hf, parent->hf_size_rx,
-			  gs_usb_receive_bulk_callback, parent);
-
-However, 4a8737ff0687 removed this same jump because, at that time, the
-resubmit path dereferenced an uninitialized dev (dev->gs_hf_size). The
-safety now depends on earlier refactors, including the preceding change
-that switched the resubmit failure message to dev_info_ratelimited(). It
-might be worth recording that dependency in the commit message. That way,
-a backport to an older tree whose resubmit_urb still uses dev won't bring
-back the uninitialized pointer use.
-
->  
->  	dev = parent->canch[hf->channel];
->  
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-gs_usb-fixes-v11-0-3f052bb620d4%40pengutronix.de
+--75pcvoln6h6askor--
