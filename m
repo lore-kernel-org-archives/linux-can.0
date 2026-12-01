@@ -1,90 +1,89 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796136642;
-	b=Lu0K2OczK+74ZUVEqV7xOAlK1VyX62Ue6HljrKdjVFh60aUy3N73M5BjEPtwoziLmT1J
-	 kQEZLaTOZq5kDjvqTNNknU+RA5McOcjqZcKAzbWXJewPzmjUOC+Bji1oC9dwq+109s74v
-	 1vCSzJ4j3qg3bS1GUO50g0+hUTE49zLvpdOytFa3Ls99tkaQgIgzO72cm6FESCydXblzl
-	 JX/u9hdKu7djGrqgxJifPqPKUkLQQG0d5QTJk9DtFw1hI3u9KAr3RMz6aLZ121bqsocO3
-	 SxbKFbCaflvGC4dBV9SYulq7LFiI+j1smjFdv7OJqo4NYAo3FF9x7fY09xsi4lxQ31Q==
+	t=1796136646;
+	b=bcPXlmR1jZGMQXIJCl8dZa91enc41+pnn3MOSSUsyV5dFBxADZybnKmdmaE8ffCRG6QZ
+	 ceGlvdT4piLjuXrbEdkJfWtoUljkjekZYQaTR4QqmnYj8TmY5Bh5Ee5IKTQG6OOCK1Kh4
+	 +GWhcWCNdLuhEOsEx2WUFrVOuJ0LHoaMpqhnr7RUBUWX7F6ferdo+AVwSooVXIiqOpdWx
+	 4EAQbvjIRHfklhwVfEgd5yYpdNaSQA5NtFXVDupdRfdUSgSg6QiiC8XgAkSdDc2WujqIS
+	 Sog5eoq7RPlJtBSJLkA7mPtEsHpNofORKhG0RR+AB+owjzbKNhJ1bwYAlYiXh5p4RJw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796136642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136646;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OUA4BKiqhSAyLZX4qQoPVRjL56OjTfs+wlLFEUfI1qw=;
-	b=jY1N28qdWA03XMxFOVu5BZE3HO1uSKPFeRmT1qvcUdUH06dSKETQ9hx7qYTQxvVcCNtw
-	 MOONepd/I73b8LmDd7S+QYmollwD5zmTNrXo8gnM+kTjpYVB8o3GpwumXhYhtK8TaP4Us
-	 /wEmw8+8vK560FBhz5cO1FxLwHbDqBmqmt2HXU6qJD9QHVc6CKYGRUUKo5UxivYukK+29
-	 pNKbfOBo6NYTe3y0heB5RrgvGg/PsUYvC1eGDqxByTCX0DUA80cidIEcAuyjjHO+VB4Dc
-	 th1NM1nI6MyfltmkCwFDq6tJyoDjF+KIhbmGBliQFyWbQwGIJ60VqcD2tMGTbJrF6KQ==
+	bh=5hGRniQMP1E6t8l5OL9z9ZVsAUnWJJZBQlrtZMHM0Gc=;
+	b=Gv/7udw4MFw/mpa0+Y8iHL8ufM+N/92b4VTOEz35ti3HSYLJUGiihk8gjw4FxOnU6yFF
+	 +pN0wUhBX5ma/Ia10yPEYjcA2QBCiQZTrdTplLiPhyLXnlQl5RWa1EtaxLaHgFFJKx2kM
+	 RxrSxU1aC/s3oUiF+dBTEhwu9kKCZCkdOQHtz9srPnZ4kmm4GCe2GzOBSdSVmP0tTAcAA
+	 WGChqWe3kEMxsxzZMD3ADp9Ccyn2yduzzRmGz2ixOmf7O2wLUGnyegppsor7ML5IsC9DP
+	 201yNzRbjpfhttHcLVBMZhIOr/3Sf9goOjVGKRliBdCggD4csaIJS8IxMsC9fOOjt9Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QVnv09gT;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZUXSyzCf;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D68D606A33F;
-	Tue,  1 Dec 2026 14:50:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D68D606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAB4B606A322;
+	Tue,  1 Dec 2026 14:50:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAB4B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QVnv09gT
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZUXSyzCf
 Received: from pengutronix.de (p20030102af17cb00c4330b233ae7cbb8.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:c433:b23:3ae7:cbb8])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id A1D0220582F;
-	Tue, 01 Dec 2026 15:50:35 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 02FB2202037;
+	Tue, 01 Dec 2026 15:50:39 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796136635;
+	s=20260414; t=1796136640;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=OUA4BKiqhSAyLZX4qQoPVRjL56OjTfs+wlLFEUfI1qw=;
-	b=QVnv09gTN8wqgd4gbQXjUtEY5sC2lwxjK46+IQTrh0nNrtpvEG0vJzCecMuyHD7XVSpiZ1
-	YDZQLfdXiTx7R+jSgV2S9RAzCNjmAE9BSak+dBqHoJwEode7RLL7gm8KveGutvj1FdraMZ
-	JZAWiZBzhPOcLtNObqB51bWMo+fn+ERo894xuebL1vjepDwrhiOd0uQWXvdtaSxzNtYs01
-	ObHoGIvw3Px3k4nzjbHYetGlMPub64XgWJ2nN1QlJ/AddthoRkI4dq5NTwCfGjGCQ855ks
-	LE1x+9JwxFQEq7CA668o+aDJU1St39o696NpwY67WL0bEqlGyQBT1UgeUTEkRQ==
+	bh=5hGRniQMP1E6t8l5OL9z9ZVsAUnWJJZBQlrtZMHM0Gc=;
+	b=ZUXSyzCfYMjVS56yZxFhvoiYG0MUt/DF0D4XgGlDX+TTvZkf33Kgz2L3SePAw8N/vLlciw
+	o/7hf39Kq7KkJNJoxto9ZqyKHCQGZbhIXoIDRCJjsC53oiPYEXZp+rcTTLiHwozZ70YKRl
+	yWkCQ15ro7NGbIE+g97+OkwI2jvF1No9PKrKHbyihmYy/7mzBn6S6QUdW0AP3TJen8Wchh
+	GJ0AEuEXKZB4ln2W7iBUY5JWn3MiyRbdszFuxGHrXVv7+cqQ7srh0fVAYu1MeEFnQ+6mTP
+	e+Px5qkZfFC9DWXRmqHiTsxNLcaDSEDRtP8G+X/UrebX/7riu6ya02ThPktL1Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796136635;
+	s=20260414; t=1796136640;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=OUA4BKiqhSAyLZX4qQoPVRjL56OjTfs+wlLFEUfI1qw=;
-	b=QRRHNa3WK+eFaYp7QuxSBAFYFiaFJz5wGIQBg18tnez/hBbgpLKHpLnlU0WsKBXFQHLrdL
-	j0EXEIteK+7VfsG3ajVJcNPNHYOOAo/Lmfn9cjgLPTDpbiYLIOmkBb8zXILBNVUKf/EUV0
-	uxIpJBBFT7p7VI2upcNN7OcjbLb1/3jEFmY8qf0u8aUeUbmtawwtq2ZivYLjWJ8/hPvVCy
-	4fdbbhBO0hDGLr7U9B0tBtKKIxk36xZgTHWias0nK9gBrhTSK3vofszCihUAefYPUZIaqU
-	z+HMvJue/boUuTQofa4if9fWZ7xXjA3z+y8CDLYwYKjWFnCMIWTukpU4cjYRkw==
+	bh=5hGRniQMP1E6t8l5OL9z9ZVsAUnWJJZBQlrtZMHM0Gc=;
+	b=A23E3z/IJlSwjOxZIy837pC9QST01uEv0jONSOvZobJUF4+amO+npaADLSKUHMt1MoPSub
+	0I2euSazLmxU9TR0TFL+UzbIGtvszTm9cZkpn02gB4L9wfm1e3GFRmzSYF40f7AZCxhAe2
+	1l72krDNEtq/Atkprzcwx+OK0Jdj8ht2sBRDOiPxGmqMKK89UIhV6UeBdlvc//NpCOd2le
+	tZZfHGSezcEjKKlFcNSanaEY+IvsSkhBGtk55xiscvljVp/gPaS7nsRvn+tlcwF/alUfnC
+	ZOBk65tlws122k1yCuE9xHy0ymPd+zmlHNuQOmkoNSbbVWDM2DtV1/88hPKIUQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796136635; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796136640; a=rsa-sha256;
 	cv=none;
-	b=OumuFKoD+AGuXRpSpVEwaAK4A+3JY8j3cIe2fGLSy6Q2vGkvI2wtP7K01EAQ97tnA1Q0f9
-	Qy1gwun5hFBzBSo7yGz9zkWLYJj8jNoVhEj8T5sxtbtR41bYwbOOXPVPokGtPNyBmyHEeh
-	i/Icj9wTmUJ79ohq6FAz/hCO+73NJ/sPNOz5tLEl7tI3xLYERJlqqLnsW/MMtVmYS+D7E9
-	gDesTftKoGsUYSmAFwAl250TPM8dK09fvs9QAl5aDWtw0+C9vt9QOTw17wL+yaOI3atxVg
-	DIcIb3P/yWjeNrNeeyLNU6ajSFNo8VIqHZjdqAp6l6477PwGelhIxOZARlFapw==
+	b=M5plCGv85hyh7uUUA7l0UfSinIiAVGLes430cIJNYQ9d6t9XlxYx12wNkm3rj2F6eKNyG2
+	wmNbHydXfkanq9h0148ceMEf917ZNhUJnxZZsJeZ6B7nutsVRWLQoTU0xotPA5gWRTqAR3
+	SWHmvIU8a+qg8L97OVDKEgSxEFU0hvaANRYJswQZXDF3kQXeOEwiAA4MFjBMomNFsnSLdZ
+	T1jtODS7sSN1eRFWQFr6HPfg4mo/ptebCkhs0TdfCqe42HoLtYWjGh0fpsmJbmFWLRMNtZ
+	0rTSSl/gVQHkwK9IY2YRyoPa2S3dH8By7be0sG6CPU309RkFTBWXyGSWFfQ28A==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
 	kuba@kernel.org,
 	linux-can@vger.kernel.org,
 	kernel@pengutronix.de,
-	Piyus Kedia <piyus@iiitd.ac.in>,
+	Hui Peng <benquike@gmail.com>,
 	Oleksij Rempel <o.rempel@pengutronix.de>,
-	stable@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>,
+	Simon Horman <horms@kernel.org>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net 2/3] can: j1939: do not pass a NULL skb to the socket layer
-Date: Tue,  1 Dec 2026 15:46:11 +0100
-Message-ID: <20261201145025.2264811-3-mkl@pengutronix.de>
+Subject: [PATCH net 3/3] can: j1939: return 0 instead of user value in j1939_sk_setsockopt_flag()
+Date: Tue,  1 Dec 2026 15:46:12 +0100
+Message-ID: <20261201145025.2264811-4-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261201145025.2264811-1-mkl@pengutronix.de>
 References: <20261201145025.2264811-1-mkl@pengutronix.de>
@@ -99,85 +98,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Piyus Kedia <piyus@iiitd.ac.in>
+From: Hui Peng <benquike@gmail.com>
 
-Check for a NULL skb in j1939_session_completed() and end the session
-with EPROTO, so that sockets reading the error queue get an RX abort.
-Print a rate-limited warning, because a peer can cause the missing skb.
+In `j1939_sk_setsockopt_flag()`, after copying the integer option value
+`tmp` from userspace and updating `jsk->state`, the function returns
+`tmp` instead of `0`.
 
-A peer can send an ETP DPO at or beyond the end of the message.  When
-the session completes after that, j1939_session_completed() finds no
-skb and passes NULL to j1939_sk_recv(), which dereferences it.  The
-dereference happens in the receive softirq, so it is fatal:
+If a caller passes a negative integer (e.g., `-1`) to enable
+`SO_J1939_BROADCAST` or `SO_J1939_PROMISC`, `if (tmp)` sets `jsk->state
+|= flag` and then returns the negative value as an error code from
+`setsockopt()`. If a caller passes a positive non-zero integer (e.g.,
+`1`), `setsockopt()` violates POSIX by returning `1` instead of `0`.
 
-  BUG: KASAN: null-ptr-deref in j1939_sk_recv+0xd4/0x3c0
-  Read of size 8 at addr 0000000000000018 by task repro/9528
-   <IRQ>
-   j1939_sk_recv+0xd4/0x3c0
-   j1939_xtp_rx_eoma+0x207/0x300
-   j1939_tp_recv+0x64c/0xa10
-   j1939_can_recv+0x51a/0x640
-   can_receive+0x19e/0x2a0
-   __netif_receive_skb+0x120/0x270
-   process_backlog+0x427/0xd50
-   net_rx_action+0x3f7/0x870
-   handle_softirqs+0x1e5/0x6a0
-   </IRQ>
-   netif_rx+0x89/0xa0
-   can_send+0x71f/0x7e0
-   raw_sendmsg+0x9ed/0xab0
-  Kernel panic - not syncing: Fatal exception in interrupt
+Return `0` on success in `j1939_sk_setsockopt_flag()`.
 
-This is only a mitigation, and it leaves the transport protocol alone
-on purpose.  The DPO is still not checked when it arrives, and no abort
-frame is sent to the peer.  Those checks need further changes in the
-session code, so they follow as their own patch once this one is in.
-
-Found by AI-driven fuzzing built on top of syzkaller; the analysis was
-then checked by hand against the code.  Measured on current net.git main
-with KASAN and kasan_multi_shot=1, over one vcan pair, with the same
-reproducer each time: without this patch the report above and the panic;
-with it no report and no panic, and the new warning fires once per round
-of the reproducer, so the path is still being reached and is now handled.
+The author prepared this patch with the help of an LLM.
 
 Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-Suggested-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: stable@vger.kernel.org
-Co-developed-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+Signed-off-by: Hui Peng <benquike@gmail.com>
+[o.rempel: replaced the Assisted-by tag with a sentence in the message]
 Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Link: https://patch.msgid.link/20261201-ore-j1939-fixes-2026-11-30-v1-1-a40cb7bf9569@pengutronix.de
+Reviewed-by: Simon Horman <horms@kernel.org>
+Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Link: https://patch.msgid.link/20261201-ore-j1939-fixes-2026-11-30-v1-2-a40cb7bf9569@pengutronix.de
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- net/can/j1939/transport.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ net/can/j1939/socket.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-index 8fcfd13e5e6f..fa30273df326 100644
---- a/net/can/j1939/transport.c
-+++ b/net/can/j1939/transport.c
-@@ -1243,9 +1243,17 @@ static void j1939_session_completed(struct j1939_session *session)
+diff --git a/net/can/j1939/socket.c b/net/can/j1939/socket.c
+index 50a598ef5fd4..1d4af472de4a 100644
+--- a/net/can/j1939/socket.c
++++ b/net/can/j1939/socket.c
+@@ -688,7 +688,7 @@ static int j1939_sk_setsockopt_flag(struct j1939_sock *jsk, sockptr_t optval,
+ 	else
+ 		jsk->state &= ~flag;
+ 	release_sock(&jsk->sk);
+-	return tmp;
++	return 0;
+ }
  
- 	if (!session->transmission) {
- 		se_skb = j1939_session_skb_get(session);
--		/* distribute among j1939 receivers */
--		j1939_sk_recv(session->priv, se_skb);
--		consume_skb(se_skb);
-+		if (!se_skb) {
-+			if (net_ratelimit())
-+				netdev_warn(session->priv->ndev,
-+					    "%s: 0x%p: no skb found for completed session\n",
-+					    __func__, session);
-+			session->err = EPROTO;
-+		} else {
-+			/* distribute among j1939 receivers */
-+			j1939_sk_recv(session->priv, se_skb);
-+			consume_skb(se_skb);
-+		}
- 	}
- 
- 	j1939_session_deactivate_activate_next(session);
+ static int j1939_sk_setsockopt(struct socket *sock, int level, int optname,
 -- 
 2.53.0
 
