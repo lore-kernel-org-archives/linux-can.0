@@ -1,85 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796158623;
-	b=aF/8vezzOO9bB6OhXThHCMsRXyzGFqyu/IuXxbx8HbXL+b7tXN1OuDd4gfjhBgA9+zcp
-	 NUZkdSwrdnXkoLM7N0VeQTnSHi7OLT16NsBfudtWbhWbnQKZs5o9RhvCo9DQk+8vu2W5G
-	 j+8F3+XEQGkL7zA2J2fyKEnGAbkEArqtoBRRNpD1AW0vxjJyaNHX1WtiS73yqEJ8XWhpT
-	 b2h1sobL1bZIxu3McDql3YnwfIIUrjIU0lADNjBCZyMc6dcUPPEz0z2M1mwGerYG39foD
-	 vCq+nBz4BnzZ5tf4iQfD9P4Gv65IcDR3aF+4uxH1x/jyAgOo54gPB2or813ynG6JX9A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796158623;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=BjFxO1TRutGm0PzYowkyuPEKdM+RoO7Yv+YpVhl3Fd0=;
-	b=zwmCUV5J3J9zM6mIv0F3QIQ6h0FPHqFXTgYsEKNplfUKsERynYIgQfQ8ABRBvsI24Je5
-	 h/oA8c2DuJ4L0sXpYpgH8LIfnL8GRczY4ne1iSGqBXtJKeUDTcouS5rHypgTJYFyzXGrt
-	 bZfnzOqJi/hmGr0gWmFjSQ+cLO99KKhGPxQJZlP88PtoJunQhFXnxdHKf3569Q8utuJAt
-	 AqUMeAKD0bcUS2oD3YAn7VpDyKquHoCCg1wdEP+MlIHPEo1I9xJodttH96LzbUKOCEojY
-	 zTydovONCUgLkhTHBs9CzCLMjF7LPFYMtCiNn5sKdEpz7g7vtDgGJX6C3Q+WVbVg4ow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=M4YBmo1W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.162.73.231
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796160288;
+	b=FkDW6Ds9kZxsGAwOTLjOutE3ar4loxFY9fk88QImr4I8CYYss1iqK+1UTquUoPy17y2E
+	 j4z6QoH6o8wmNbPr5l31vki4wigkrqrMcisEslLjxe3Pt4MZVOLkgfEhYXQS/DdXR6JfC
+	 AvsV/wRuquWm5jLFXrLlwaFbBRbwuA0DsKm7C/e825z7c+s14D/WzntIn/eN3t+wVtEel
+	 6tCAbXNtVabcexZmXd8Lx9RYXBP2TkADzxc00eNxNWorC7f5uHtyGY/xgOLu+qAEkH0b6
+	 XcFkg4eV4Wa3rth+Z6sEUn1JUXwn+dKIkobUgNiqGZ50nTz/waCREcNH1eL8AoQy+bQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796160288;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=2SbQse/LdHjJYfAoIVfTABnfeiLRJ5AFAODM+B4l5K4=;
+	b=jDqbkDeD4Nx/4wZPXHc/RWYjprySMYcC5vWRILGMf1rY65g5fMfNjEYEPdltNFrW72g/
+	 iZs/QFI4cWJBa/HX2KrjY55IbnD6vY7jdDA89FZXCysVeLxyFEYJFlGIUcGDuEZIlhcJc
+	 CFFQi8+6Whs4w6NApa5NGvbEY4STQ9aNzXERMhLbBdZVwC98Po4lOWIGENMARqUuteQor
+	 t11TYelg0iXLdxYrGrXa1cPAKT3AiwmAr/MSM6cnjZxr5bt0JZ+1qnsxyvNZifoqb55Px
+	 hi7paNQuUh5P8oHwy0cxW7VP5wR/KoqRs1CzESmODfLm/T6aNON43VQCN/PXjYZXXDA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=qu8fqGpy;
+	arc=none smtp.remote-ip=35.162.73.231
+Received: from pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.162.73.231])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA06606A31A;
-	Tue,  1 Dec 2026 20:57:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AA06606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E0DA606A31A;
+	Tue,  1 Dec 2026 21:24:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E0DA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=M4YBmo1W
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 94C5120200B;
-	Tue, 01 Dec 2026 21:56:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796158613;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BjFxO1TRutGm0PzYowkyuPEKdM+RoO7Yv+YpVhl3Fd0=;
-	b=M4YBmo1W18aEk77wEsCu9DimdPct2jBojuJss3gTqHTaJ/I0spLTe8LkzT1IDA0DwgLaBH
-	7p+fHJOCYbZVcKa78xvwGi2XsiiajF87sEJesHKTZdfgENQsXh/rr6dFRjQhEzdDZilfNc
-	p4lXBWXlcSeym5W/dqZIexCLXNCGe9XIU+iMj55NVAqnVGSLG1Fz6JXSP2k1aO3x2P/EHp
-	wyF9NZiPejmldbtOZNHTz78EMFaMVT1FCZdLUsH22KphxqUl9FN7NBReIWfyAcH6XiDDig
-	bOOU3azTKphInLikTLArwXCnGnoeeTseeeaWbTs7c1eWkHn7n5WZBPKUtenPsA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796158613;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BjFxO1TRutGm0PzYowkyuPEKdM+RoO7Yv+YpVhl3Fd0=;
-	b=cuA8uGlBBTOlKVx0lnyr1BFzCOQpe3bpITnD1QKMK+Fa4vDpAwKOyfKKwNbOFZEauuTERX
-	Nlbk5MgpCSTDHSotADlxihea0DHqp83wHEsvR1XMXd9ybFTdw8mkdk5/kGq1IDoguCJRu1
-	HxgjtnwxlEitpD6IkW5AxhbpNoq4tL25vkPdsDiMI5REfc/rCWBPNaTmrCAxmnty6xzRxn
-	1rhVfAN5+VfPDspPc35rtnAoK69zb1H3iXcL8oqdbUipypdKvdWvyyHgdXUq7rhvwATZu6
-	Xfxqy3JabuGffVZV6gzAPxSKtroQ4VIMcAdccCYUtFV1EjyE/r/2t0ditHZ3oA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796158613; a=rsa-sha256;
-	cv=none;
-	b=AZXoVVNCl1f/aFil1Dr1dvf29Oz6WKc5tVJJvaadpeYU3LB29/SsONsh7xP3oYXDDP6w5W
-	aEdZo3pkXuWpEvSDNHh/VP4wx+O/RA070wgdh6+VA9GUsZcxOCsQlY3BesIdw52ecQxGeX
-	DvI5NXhHmAdp+1H0ExaGH1hLuSKYuPfU7iIMLs4smrXp7nC2ScogqJVsopR63uRHQMxgmc
-	K9LT1eFdlwmDYhZTKzjZO4vlhwEq6YDdR+qfARsMNfOhvWWYNoHXFeRp7BSn58GDi+UnDI
-	/yu7rNUvkYQ93l87fZ4fBfGn7G/M9T4ChY8RZ8Sz+aSsu7EnMbbunG4LT4EvCA==
-Date: Tue, 1 Dec 2026 21:56:53 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: mailhol@kernel.org, pfink@christ-es.de, eric@evenchick.com, 
-	max@schneidersoft.net, wg@grandegger.com, kernel@pengutronix.de, 
-	linux-can@vger.kernel.org, stable@vger.kernel.org, kuba@kernel.org
-Subject: Re: [PATCH can-next v11 2/9] can: gs_usb:
- gs_usb_receive_bulk_callback(): update state even if SKB allocations fails
-Message-ID: <20261201-amazing-likable-avocet-3f4cd5-mkl@pengutronix.de>
-References: <20261130-gs_usb-fixes-v11-2-3f052bb620d4@pengutronix.de>
- <179615840300.3142.4259286558647803230@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=qu8fqGpy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1796160288; x=1827696288;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=2SbQse/LdHjJYfAoIVfTABnfeiLRJ5AFAODM+B4l5K4=;
+  b=qu8fqGpyB4+Hw4SNZV1r6UDzBS3wzT5UtUGI2x+/C2SCYIbyjz1FrwLg
+   cQmjRMXqyiRiL1CWKRxRDjhzBMVclBQ5+Ypf9Mc+zIKryPecGFB7maqek
+   PQp+8nnTfLrJEyG/Jef9jKjXcE6Zp1tIWJWlepmivxvB6Tr0NtierPl3x
+   CElT+m3v75Rs565WbvCi01ZPFKJnEKQ/OuOD3SRafCIbEJrsTl9cJD3gu
+   4A8vftvIO80W0HIs/Pi+PgNXDtC3ScDja4pHBo+uGN7QtBVO9hbQrcMhx
+   g+GYJ3QObXJMp8yhXc54bj8izEKJftuOpJskeidaQHZWK58JAu/TRKcMk
+   g==;
+X-CSE-ConnectionGUID: uk3E31wbRyi4qHqfgJqyPQ==
+X-CSE-MsgGUID: nzzr3Q1YRJusOEoYo6lkNw==
+X-IronPort-AV: E=Sophos;i="6.27,245,1787011200"; 
+   d="scan'208";a="35477503"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 21:24:47 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:7372]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.231:2525] with esmtp (Farcaster)
+ id b8a66135-9c2e-43b4-b7f6-c0ac9a8a4a55; Tue, 1 Dec 2026 21:24:47 +0000 (UTC)
+X-Farcaster-Flow-ID: b8a66135-9c2e-43b4-b7f6-c0ac9a8a4a55
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 1 Dec 2026 21:24:47 +0000
+Received: from dev-dsk-patrzhan-2a-52a3f46b.us-west-2.amazon.com
+ (172.22.91.11) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Tue, 1 Dec 2026
+ 21:24:46 +0000
+From: Patrick Zhang <patrzhan@amazon.com>
+To: Marc Kleine-Budde <mkl@pengutronix.de>, Vincent Mailhol
+	<mailhol@kernel.org>, <linux-can@vger.kernel.org>
+CC: Pavel Pisa <pisa@cmp.felk.cvut.cz>, Ondrej Ille <ondrej.ille@gmail.com>,
+	Harini T <harini.t@amd.com>, Michal Simek <michal.simek@amd.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v3 0/2] can: enable NAPI before starting the controller in two drivers
+Date: Tue, 1 Dec 2026 21:24:36 +0000
+Message-ID: <20261201212436.1669947-1-patrzhan@amazon.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261102230339.1260288-1-patrzhan@amazon.com>
+References: <20261102230339.1260288-1-patrzhan@amazon.com>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -89,57 +87,20 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="75pcvoln6h6askor"
-Content-Disposition: inline
-In-Reply-To: <179615840300.3142.4259286558647803230@kernel.org>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
+Hi Marc,
 
---75pcvoln6h6askor
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH can-next v11 2/9] can: gs_usb:
- gs_usb_receive_bulk_callback(): update state even if SKB allocations fails
-MIME-Version: 1.0
+On Mon, 2 Nov 2026 23:03:37 +0000, Patrick Zhang wrote:
+> ctucanfd and xilinx_can open the device in the order "start the
+> controller and unmask its RX interrupt, then napi_enable()".
 
-On 01.12.2026 20:53:23, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->
-> - [Medium] In drivers/net/can/usb/gs_usb.c, this patch moves the
->   gs_update_state() call in gs_usb_receive_bulk_callback() ahead of=E2=80=
-=A6
+Gentle ping on this series. Patch 1 has Acked-by and Tested-by from
+Pavel, patch 2 has Reviewed-by from Harini, and the netdev AI review
+has no open items on v3. Is there anything else you need from me?
 
-will fix.
-
-pw-bot: cr
-
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---75pcvoln6h6askor
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaw80kwAKCRDMOmT6rpmt
-0qnbAQDCFu0PM6TdysrgOnbfbTXvdqcyQEjNtOn4s3T0qORmWQD/SZ3dltSor4uj
-p9VG7EyEUuKjDfCcTjX6p0XUYKncaQc=
-=cdGH
------END PGP SIGNATURE-----
-
---75pcvoln6h6askor--
+Thanks,
+Patrick
