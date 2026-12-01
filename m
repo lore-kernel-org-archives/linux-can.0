@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796158404;
-	b=uH0oLwfdqra5X0K67mputzsPv40cDghybb5EBAyDk8nAsIJ2pomFxXevx7OrlTNzsCZZ
-	 h8J3/Oe7OFqwtZ6V21bRJ5sm/NZ/lkOPrBedA05KfWizJeTo30HVoZN1SA4pmDwHPI/EH
-	 0CDA4yxAZYnLvquNNSBDsULAmpTqpt7WY6f8ca85VhHuzXW6D7zYcLSGaPvRn3mLaH4UU
-	 L8SxfE7kg2CxhDAEDvXDr/hOrXRqM+39Nt6eEyaKg/TqXJQDXBzJqumpXLyyIj9vrCBQh
-	 /KTKzUmULcaXjcTuxsEXU0uEORoXlUjTU2pUkyRPOuZLTM+9UBHR13LdyditQ5nM5kA==
+	t=1796158407;
+	b=qsWY3CYY7Yxu7zYuBoQ8sGIRlJ1P4RCEB1Lf0JDL0nYgu20dnN8mS69RYcaVsxFEHkHV
+	 uS1wJMi+SgmKgkjQg0qUOVw8UGrBbLorbMunZh3iPQqS78gm1n2uqR3PGX6oqz29poiJR
+	 EFKsEiadXAJUwPeksKnZhjOmF4lGRyI0+W7ZQTAx7UJUX5g54BbdVlP4xPcHqE7SQk2+B
+	 YA7Txeorre7obd7sKJ2+8wIxCD5UdKDVrI5WToN74CdK1SeYOwNusr9jEECR075iNGZQk
+	 rM4mLqoaIY490mQE+t2ZSwayk+ipn92JiFP4oTxi4uNLt+a/LQQTuJ1R4EZqOxC1Rtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796158404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796158407;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=jU+GUZ85jE+LXVO8KWUtIABmnYHfqMMnEtsIyWZkt/w=;
-	b=OkOvYT8tO5PlYguV0g21IrziflbI+mSYGUAHEdCNP7adiTNpn0OG0lkdlcDzSycO1IG1
-	 smi5jXKayls0zOP48yr8xbx34lZ94/d1mjr88myq6Se8UxjxMtC/6fig91kDSOmPxaE8n
-	 C6545eGHAHZdo53Ih54Z9sxF9tXMO2patCSodUqKXUMsA1ntOdIhgigFH22cxobXSWPC0
-	 cL64PMzodGFXs4aygs959Klw2xdA80AMFZlgPfKwHOd8TO6qpW7efp+V26Z9AX0X3GKrI
-	 WvCQq+BxL4niMMBUR3LCNXGoQSbbDVC3vT6FjIQOGs9snX4xxo9l6YTKZzneXGqG0Ag==
+	bh=b7cwyFnqQqynY9n9NaIHq6/J6ITh6LI3g7FZG084yvI=;
+	b=losH+3f8f5ORVJOfNUC8scuiaUcXKDlThGsLPMx1OjbpqqBtbsUE6OV7REhz1G1wrlRt
+	 at+j0FQsm6wv7TLuLZCOA06hLjVWMoXAWA+xNsr1r44ZHHupJwJhbGWCavwbE37QAoHtQ
+	 jUSdzRv5pE7/YgL7kQk58NkBx0TjmCCsckih76wpmUC4WnS/59NtZKmNdFbqjfBxMqymQ
+	 a3RtoxreereHYlWDhINnsY2Ixtwsc/8JLv03ku3FFnzK36wrOqHrTf/V2Tzcv6al73BfW
+	 Uvn3j/0SSLY5i87ETsYiNwNiPfGD93z90gr8Zm4lr3TfgUY9e5W+1aYHX3fp6XzN9gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnnCdqKu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQzyqh78;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A606606A31A;
-	Tue,  1 Dec 2026 20:53:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ACBE606A322;
+	Tue,  1 Dec 2026 20:53:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnnCdqKu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7065D1F000C1;
-	Tue,  1 Dec 2026 20:53:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQzyqh78
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8B651F000C1;
+	Tue,  1 Dec 2026 20:53:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796158403;
-	bh=jU+GUZ85jE+LXVO8KWUtIABmnYHfqMMnEtsIyWZkt/w=;
+	s=k20260515; t=1796158407;
+	bh=b7cwyFnqQqynY9n9NaIHq6/J6ITh6LI3g7FZG084yvI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=PnnCdqKu+2BFgKvNkWzWnSlfkjDPyEAg0annC2FmVakeyVQ03aIc02DwEYxry0aYc
-	 xTPwQE9Oxs73wEpSIp3ywP48bzolpDhWJQMUiKO4vdA2fmBSyBCTApM4bmkwZkeJJQ
-	 WJbA4WarE8B8HRZ9MCrLTvW0W2fpit9/VXa7WpgjvX4KqmZsym2HYUGE+Bb6D5UeiQ
-	 rCOqRVMhY3nLF+mJUN6kiXd0tIgRw4MiasyfH2DDBG3gnL3fJtBCMRgMWV7a7wENoV
-	 QxxF/7F4KJ1MCOQxO5me/EVzqiK/XHGaeQTi5zBXvbTb/QdhqTPUJgbgB0l/+FOffE
-	 4bwXhiPrWncpw==
-Subject: Re: [PATCH can-next v11 2/9] can: gs_usb:
- gs_usb_receive_bulk_callback(): update state even if SKB allocations fails
+	b=eQzyqh787h8qTXbQyo6Ao7dk2bl7pza4amvJtOjvxKxbMaVz+rZCTTbIYHi3Oalpu
+	 OJEzAf8/+MDzTzGXwNRGmeCXn5tL2V3L/3YRr8knDUpAmsN4hnWcAfaGeCUvXBNIrn
+	 ZrJe0f8CdQp5mJhexltRxyt1z0TRQU+BBEn4nJDwNdnWKtYwhb+OcZFUFi/m3i0GJR
+	 ilzhHCQsWMC7TJv2aBWLs5H0O79L4Bvy3hvboDE0Et/1yl/CD3AHjYhRvAfiXszcgd
+	 A1Vzb/wp1HVaoANQ5xdcpyEwzfd5ZOEwgNf5ADWzarMzbouK/bnSn2z4eCVbfvU4lT
+	 fCLhsOAM+3e0g==
+Subject: Re: [PATCH can-next v11 9/9] can: gs_usb:
+ gs_usb_receive_bulk_callback(): emit error message on invalid channel instead
+ of disconnecting interfaces
 From: netdev-bot+sashiko@kernel.org
 To: mkl@pengutronix.de
 Cc: mailhol@kernel.org, pfink@christ-es.de, eric@evenchick.com,
  max@schneidersoft.net, wg@grandegger.com, kernel@pengutronix.de,
  linux-can@vger.kernel.org, stable@vger.kernel.org, kuba@kernel.org
-Date: Tue, 01 Dec 2026 20:53:23 +0000
-Message-ID: <179615840300.3142.4259286558647803230@kernel.org>
-In-Reply-To: <20261130-gs_usb-fixes-v11-2-3f052bb620d4@pengutronix.de>
-References: <20261130-gs_usb-fixes-v11-2-3f052bb620d4@pengutronix.de>
-X-sashiko-severity: Medium
+Date: Tue, 01 Dec 2026 20:53:26 +0000
+Message-ID: <179615840643.3142.8725437906556473875@kernel.org>
+In-Reply-To: <20261130-gs_usb-fixes-v11-9-3f052bb620d4@pengutronix.de>
+References: <20261130-gs_usb-fixes-v11-9-3f052bb620d4@pengutronix.de>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
@@ -64,115 +65,81 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In drivers/net/can/usb/gs_usb.c, this patch moves the
-  gs_update_state() call in gs_usb_receive_bulk_callback() ahead of…
+- [Low] In gs_usb_receive_bulk_callback() (drivers/net/can/usb/gs_usb.c),
+  this patch quietly undoes a deliberate, stable-tagged hardening…
 
 --
 
-can: gs_usb: gs_usb_receive_bulk_callback(): update state even if SKB allocations fails
+can: gs_usb: gs_usb_receive_bulk_callback(): emit error message on invalid channel instead of disconnecting interfaces
 
-This patch moves the CAN error frame state check in
-gs_usb_receive_bulk_callback() ahead of alloc_can_skb(), so state updates
-are not lost when the skb allocation fails. gs_update_state() now takes
-the raw struct gs_host_frame instead of a struct can_frame.
+This commit changes how gs_usb_receive_bulk_callback() handles a frame
+whose channel number is out of range. The driver used to detach every
+network interface of the USB device. It now logs a rate-limited error
+and resubmits the URB.
 
 > diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-> index 965151ab50a1e..0c65db9bbd30f 100644
+> index 7cd34395f0529..e6632b5f87f58 100644
 > --- a/drivers/net/can/usb/gs_usb.c
 > +++ b/drivers/net/can/usb/gs_usb.c
-> @@ -495,23 +495,23 @@ static void gs_usb_timestamp_stop(struct gs_usb *parent)
->  	cancel_delayed_work_sync(&parent->timestamp);
->  }
+> @@ -665,8 +665,13 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
+>  	}
 >  
-> -static void gs_update_state(struct gs_can *dev, struct can_frame *cf)
-> +static void gs_update_state(struct gs_can *dev, const struct gs_host_frame *hf)
->  {
+>  	/* device reports out of range channel id */
+> -	if (hf->channel >= parent->channel_cnt)
+> -		goto device_detach;
+> +	if (hf->channel >= parent->channel_cnt) {
+> +		dev_err_ratelimited(&parent->udev->dev,
+> +				    "channel number out of range (channel=%u, channel_cnt=%u)\n",
+> +				    hf->channel, parent->channel_cnt);
+> +
+> +		goto resubmit_urb;
+> +	}
 
-[ ... ]
+[Severity: Low]
+This change reverses commit 4a8737ff0687 ("can: gs_usb: fix use of
+uninitialized variable, detach device on reception of invalid USB data").
+That commit was tagged for stable and deliberately switched this path from
+goto resubmit_urb to goto device_detach. Its commit message says:
 
-> -	} else if (cf->can_id & CAN_ERR_CRTL) {
-> -		if ((cf->data[1] & CAN_ERR_CRTL_TX_WARNING) ||
-> -		    (cf->data[1] & CAN_ERR_CRTL_RX_WARNING)) {
-> +	} else if (hf->can_id & cpu_to_le32(CAN_ERR_CRTL)) {
-> +		if ((hf->classic_can->data[1] & CAN_ERR_CRTL_TX_WARNING) ||
-> +		    (hf->classic_can->data[1] & CAN_ERR_CRTL_RX_WARNING)) {
->  			dev->can.state = CAN_STATE_ERROR_WARNING;
->  			can_stats->error_warning++;
-> -		} else if ((cf->data[1] & CAN_ERR_CRTL_TX_PASSIVE) ||
-> -			   (cf->data[1] & CAN_ERR_CRTL_RX_PASSIVE)) {
-> +		} else if ((hf->classic_can->data[1] & CAN_ERR_CRTL_TX_PASSIVE) ||
-> +			   (hf->classic_can->data[1] & CAN_ERR_CRTL_RX_PASSIVE)) {
->  			dev->can.state = CAN_STATE_ERROR_PASSIVE;
->  			can_stats->error_passive++;
->  		} else {
+    If the channel number is bigger than the actual number of
+    channels assume broken or malicious USB device and shut it down.
 
-[Severity: Medium]
-Can gs_update_state() now read a byte of hf->classic_can->data[] that the
-device never sent?
+The commit message here calls the event a "firmware glitch" and says the
+old code detached the interfaces "silently". It doesn't mention
+4a8737ff0687, and it doesn't say why that earlier reasoning no longer
+holds.
 
-Before this patch, data[1] came from the can_frame. alloc_can_skb()
-zero-fills that frame with skb_put_zero(), and then only data_length
-bytes were copied in:
+Could the commit message reference 4a8737ff0687 and explain the change in
+policy? With this patch, a device that keeps sending invalid channel
+numbers is no longer shut down. Its URBs are resubmitted indefinitely,
+with only rate-limited logging.
 
-    memcpy(cf->data, hf->classic_can->data, data_length);
+Jumping to resubmit_urb without a valid dev or netdev looks safe in this
+tree, because the resubmit block only touches parent fields:
 
-For an error frame with can_dlc <= 1, or with CAN_RTR_FLAG set
-(data_length == 0), cf->data[1] was therefore 0. A CAN_ERR_CRTL frame
-then fell through to CAN_STATE_ERROR_ACTIVE.
+resubmit_urb:
+	usb_fill_bulk_urb(urb, parent->udev,
+			  parent->pipe_in,
+			  hf, parent->hf_size_rx,
+			  gs_usb_receive_bulk_callback, parent);
 
-Now gs_update_state() reads the byte directly from the URB transfer
-buffer. Without GS_CAN_FEATURE_HW_TIMESTAMP,
-gs_usb_get_minimum_rx_length() only requires the header plus data_length
-bytes:
+However, 4a8737ff0687 removed this same jump because, at that time, the
+resubmit path dereferenced an uninitialized dev (dev->gs_hf_size). The
+safety now depends on earlier refactors, including the preceding change
+that switched the resubmit failure message to dev_info_ratelimited(). It
+might be worth recording that dependency in the commit message. That way,
+a backport to an older tree whose resubmit_urb still uses dev won't bring
+back the uninitialized pointer use.
 
-    if (hf->echo_id == GS_HOST_FRAME_ECHO_ID_RX &&
-        !(hf->can_id & cpu_to_le32(CAN_RTR_FLAG)))
-            data_length = can_cc_dlc2len(hf->can_dlc);
-    ...
-    else
-            minimum_length = sizeof(hf->header) + data_length;
-
-So a short error frame passes validation even though data[1] was never
-transferred.
-
-gs_can_open() allocates the RX buffer without zeroing it:
-
-    buf = kmalloc(dev->parent->hf_size_rx,
-                  GFP_KERNEL);
-
-The buffer is then reused on every resubmit. On the first completion,
-data[1] would be uninitialized heap memory. After that, it would be a
-stale byte from an earlier transfer.
-
-Could this set dev->can.state to CAN_STATE_ERROR_WARNING or
-CAN_STATE_ERROR_PASSIVE, and increment error_warning or error_passive,
-based on leftover buffer contents? The frame passed to userspace would
-still have data[1] == 0, so the driver state and the reported frame would
-disagree.
-
-The same applies when the device sends all 8 bytes with a low DLC. The
-state would come from bytes the DLC marks as invalid, while userspace
-sees them zeroed.
-
-Would it make sense to pass data_length into gs_update_state()? Another
-option is something like:
-
-    u8 d1 = data_length > 1 ? hf->classic_can->data[1] : 0;
-
-and then test d1 instead.
-
-This code does not seem to change later in the series either.
+>  
+>  	dev = parent->canch[hf->channel];
+>  
 
 [ ... ]
 
