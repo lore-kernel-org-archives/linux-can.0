@@ -1,85 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796070900;
-	b=2z+mcxojkr34LHRajvkYvSX38x4J3Bx/fnWqs8dGgN8QhsD7iEEQ1OBzhbmtCMO92K0n
-	 8E6iXWq3iaTRGF90ryCzIWJha5B8/zXEf2Szr0kjxUukebf9CPunBSGv4EO4sfcKfRfbK
-	 9sNLmXZ3J2HYD9mkzRcto8jSxQQ7JkyvBiAWRoP7NalGDNwjWgvJoyFkE80wqSDpPGaZX
-	 ylmz4wKd1MAEDLHoCv0XF6pS4d1yot1qNmNSOfN1JvpV+rIqftG0O6yRPU3t7ZwSccomu
-	 WGTCcRNJevFFkNa0+gT4mfmUySudcoLJaIIDYCBDXG+L9En5d3vTEn8e1fkLxLwuQnA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796070900;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=xy+PEKqQSWRp1DiQmVNdI9UBiF7hAKM2trwKUwt9jJA=;
-	b=I7T0Kz4nCcrCSA3TMA5zQKZqud5xQYq3GJHxS5cEaeucGSdi8//xMOSvF2DupeXjFvau
-	 KlakHH22yqAA2IklU+/M7n9pSML/kWHc1QwEQvF9jbp17rmwujr3a7/A8Z+uWxE8Wahae
-	 uGx8/PWxRwRW5YrMhhvfqG3JNhIg831c0EgB867C8oP+fC4kKhHYfkx/Lywnyrg+TFTrK
-	 8TC6SEtCmEDEyGZ4I7r4A68sg6io+PMArn6O5yV/4DDjMx8hcUejz3HZpQvil/jojUCJl
-	 BRbNfpCmAtTaINUmhPfn30s23l8s/aSiT/6OfI8GYewvn6C2JZF6MZRnhSt0FcnX+vA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=SaJ4GTlN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796095329;
+	b=wCNkXbvK5SVvOce2/XgbWh1H1h/ijvW/TxBk36+o7otfXrsC2AvsciQY6EZ8thdsRoxq
+	 ewTFR7ZHRHpiFs+XOFs2CjAxBkhKVP9C100DZBndjq3PqcJRGjAM1UoBgyMfGrVJp7PsL
+	 SHy7alhhWHjfrDZVv92plOLGhRN2Fddawr8/nbODsjVyxHEsOBqOkG++TBjX9cjA56f90
+	 QVYSN3jyjfwZ4z6iW7rX98UdPJZ4rFDoUamLkPR3rzLDd+E+If5mQnbUBEZYbzXU4iBrg
+	 TcV4Q4Uor+8zvSKGOTuIQnnf37AwIhN/a9FfY60cBiK8fCvcbi98kKyyo6XkTmp9chQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796095329;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=acbGL0xgxSHXq+WThcXchl0PtXgRmDzrNwbHilZmLx4=;
+	b=EzCAkClZ5mT7CXRwYaA2N5Re6x5E8QfoU1BmYXzRDzTCHyEN1vKsCmMzZPOkkhNmfT+O
+	 zREuVxszPoomLZeROtHrNzCdJ0tG/aCGk+pbiquU2AswFQwt7KYLB/38AwaRMIVGrjFkW
+	 rm8eW4wHTGItj1xcE6JLn5c1GD6gfusffANRz150ZZ9RtPE5TEB3pGGodKKCPvgOOtfQ+
+	 kjr33j4eWAkSywaMSnyab0ogEW/c7jnkGOHCtpJbK1P8BDWCwUphBH8qeOdFDGWuxXsoe
+	 yxtMssDcgx4k4rN0tdZy+b2wTVuFXgPc8tBKSgkL9YENIKF4qaDeO2ccYyw1ZuVZh2Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlmnztcA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE44606A325;
-	Mon, 30 Nov 2026 20:34:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAE44606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5B47606A31A;
+	Tue,  1 Dec 2026 03:22:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=SaJ4GTlN
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 5313A2020B9;
-	Mon, 30 Nov 2026 21:34:47 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796070887;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xy+PEKqQSWRp1DiQmVNdI9UBiF7hAKM2trwKUwt9jJA=;
-	b=SaJ4GTlNw6c6dE+v7TlHIsw6/dOWXdj9elV51VXIzHUQ7P53mMQczJl36pv5Ts7KXOw3w+
-	07vahghhLABEaYtiWfJ4VrpucBflNlULvjwXCS18YYH1bMzQCaA0IM/CSVO7CyoHm7EbW9
-	Tkb7/ZhTOQ5DX3Rofz7FpMKxn7+FXqLUNeorWxprlWkmqPb8aabm6LMLjnsfpa3wvSr+2G
-	TYBwuBZCJkrX+QJcuFHne3hhP9qCnFbkDbl1TsouoHlCAhx8Fl+ArlATAu/ddq6RnIAG7h
-	01e3cjyxq6VTNbUL4PJCp3vxubuKIRpAorDk3WWpzugBUzhxW6svHr0XXOH2Tw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796070887;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xy+PEKqQSWRp1DiQmVNdI9UBiF7hAKM2trwKUwt9jJA=;
-	b=UEwW+kof0VLkhrfuAR7pQ/+fc+HJxT9tiWVzmGmMD/wmxm+elQlvoSaFwAgxCg6ukrk3yq
-	f5zLuwaMjSDPuD4uuXOndf83fUhMVoY1yUV3Pq0Pnah62fPXmyBfRG8R0pw9XoX6y4iQh5
-	nn007d9bY/xEPqHrlIi+ootWdbJpCxTdFvtKW2gng/wFmBYuaQOQEuovdgfhaZ7AbyVnEG
-	BuLlwXI4nmQ7LpfqA9W8q74j34nXQySpRo8LfJBbp7rubXd8oygit6SaWYTrnxRlJcmRrD
-	OM6PhWEJSRdpNGxpJncOpSw/oJDTaE69rKD8nSXN+op2YUfAL+4mx9/HJBa5GA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796070887; a=rsa-sha256;
-	cv=none;
-	b=bkV3kO1j2k++YI9ePRGl5p0ECTEMHldc+o7tG2jjU1+zvC3DyeXYnwkl4fyAK3PY/P9VGI
-	+Mx4mdM5gp2niLErOhU0fqlzZdF85Vu1Do/hOk5KntJusnJCR1E7gLPQfvWDE1yg1DrJoz
-	FKVq4a3ZflhOanEd2dUhbwvS+o2v7e4hsNDYrQVcxmPKc4ajrLQd1sA721cji4aioTaAVT
-	EJNij5v5Xmf9XxeD60qNksoVKj4ZisPyIyWfBb0bi50iYo4uGAreYpqTQLVD8862aa90xo
-	eCJBr1g8njzAX9pbnuoZCv92k3isXlJGwLBAnruUa0U9/l0tE9oTXHVWTf3lMw==
-Date: Mon, 30 Nov 2026 21:34:47 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev-bot+sinfo@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
-	linux-can@vger.kernel.org, kernel@pengutronix.de, stable@vger.kernel.org
-Subject: Re: [PATCH net-next 1/9] can: gs_usb: gs_usb_probe(): init netdev
- completely before register_candev()
-Message-ID: <20261130-controversial-beaver-of-business-c8dc99-mkl@pengutronix.de>
-References: <20261130092003.1946901-1-mkl@pengutronix.de>
- <20261130092003.1946901-2-mkl@pengutronix.de>
- <179603061245.3305.11118471376964921928@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YlmnztcA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE0661F00898;
+	Tue,  1 Dec 2026 03:22:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796095329;
+	bh=acbGL0xgxSHXq+WThcXchl0PtXgRmDzrNwbHilZmLx4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=YlmnztcA1wgj+nvsbN+csp5YbXlC1q8PUrqkaidysHjImsupEFjls725qw+xKDQgt
+	 g6ZgEZpy+NtSuTY2qTAL1LTlHz4yol7nj9/U+cmx2q4q8Xdxb583KXnl/76XFJwrgD
+	 RbXvE/cDoozS++Z892MlHEJckDSjinTuAPFj9qAK2l6r+Jez/7m8OGAvocmNF9+aif
+	 PgdZBqUQojz5iSly9nP3MTLrhQygoxNYh+hMJORC8OtVMHlpdAdwCmTkDlAQIinLrM
+	 BS426Se3sHaPswJQ4oNcGv2KY0vba1sWwiYmuT0VMDkj/9JbmbPSzSEZ0vDH44xRJm
+	 CA9uHG5VZcpYw==
+Subject: Re: [PATCH v1] riscv: dts: spacemit: k1: describe the CAN0 controller
+From: netdev-bot+sashiko@kernel.org
+To: liucj1228@outlook.com
+Cc: dlan@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ troy.mitchell@linux.spacemit.com, pjw@kernel.org, palmer@dabbelt.com,
+ aou@eecs.berkeley.edu, alex@ghiti.fr, devicetree@vger.kernel.org,
+ linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
+ linux-kernel@vger.kernel.org, linux-can@vger.kernel.org, kuba@kernel.org
+Date: Tue, 01 Dec 2026 03:22:08 +0000
+Message-ID: <179609532835.3142.17955646471377248461@kernel.org>
+In-Reply-To: <CH5PR19MB9971565990F421482921CF595DAC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+References: <CH5PR19MB9971565990F421482921CF595DAC4F2@CH5PR19MB997156.namprd19.prod.outlook.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -89,59 +64,121 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="hvod266ydbn63wq2"
-Content-Disposition: inline
-In-Reply-To: <179603061245.3305.11118471376964921928@kernel.org>
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
---hvod266ydbn63wq2
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH net-next 1/9] can: gs_usb: gs_usb_probe(): init netdev
- completely before register_candev()
-MIME-Version: 1.0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-On 30.11.2026 09:23:32, netdev-bot+sinfo@kernel.org wrote:
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-As stated in the cover letter all these issues have been found by LLM
-(sashiko/clashiko), they have not been reported by users.
+- [Medium] The `can0` node in arch/riscv/boot/dts/spacemit/k1.dtsi
+  selects CTRL[CLK_SRC]=0 with `fsl,clk-source = /bits/ 8 <0>`.
+- [Low] In arch/riscv/boot/dts/spacemit/k1.dtsi, the new node `can0:
+  can@d4028000` (lines 1081-1093) uses `compatible =…
 
-Patch #1 closes a race condition.
-Patch #2...#3 improve the control flow in OOM situations
-Patch #5 fixes an issue with different timestamp configurations per
-channel (none of the known gs_usb-compatible firmware versions exhibit
-this problem)
-Patch #6 switches on context analysis.
-Patch #7 improves error handling (a function may fail in upcoming patches)
-Patch #8 improve error messages
-Patch #9 consider wrong channel as firmware glitch (none of the known
-gs_usb-compatible firmware versions exhibit this problem)
+--
 
-Marc
+riscv: dts: spacemit: k1: describe the CAN0 controller
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+This commit adds a disabled CAN0 FlexCAN node to the SpacemiT K1 dtsi,
+along with a pinctrl group for GPIO75/GPIO76. It selects protocol clock
+source 0 and sets the per clock to 80 MHz for CAN FD.
 
---hvod266ydbn63wq2
-Content-Type: application/pgp-signature; name="signature.asc"
+> diff --git a/arch/riscv/boot/dts/spacemit/k1.dtsi b/arch/riscv/boot/dts/spacemit/k1.dtsi
+> index 5d5f7f8a393d3..64f554aa9aab5 100644
+> --- a/arch/riscv/boot/dts/spacemit/k1.dtsi
+> +++ b/arch/riscv/boot/dts/spacemit/k1.dtsi
+> @@ -1078,6 +1078,20 @@ uart9: serial@d4017800 {
+>  				status = "disabled";
+>  			};
+>  
+> +			can0: can@d4028000 {
+> +				compatible = "spacemit,k1-flexcan";
 
------BEGIN PGP SIGNATURE-----
+[Severity: Low]
+Does anything in the tree handle this compatible yet? It only appears in
+this dtsi. It is missing from the compatible list in
+Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml, and the OF
+match table in drivers/net/can/flexcan/flexcan-core.c does not have it
+either.
 
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaw3d5AAKCRDMOmT6rpmt
-0ofUAP43XO9qq6HOLqzEtmmIlebKmaBkDMGxejtFv7TvF9awAgEArvYrB39+3E9y
-rH0olFNUX4Lj+wQJLSx+cLiLoOsNZAo=
-=kT/6
------END PGP SIGNATURE-----
+That binding also sets additionalProperties: false and does not define a
+resets property. Would make dtbs_check then reject both the compatible and
+this line further down?
 
---hvod266ydbn63wq2--
+    resets = <&syscon_apbc RESET_CAN0>;
+
+flexcan_probe() also has no reset_control handling. It reads only
+clock-frequency, fsl,clk-source, the ipg/per clocks, the regulator and the
+phy. RESET_CAN0 is a real reset line in
+drivers/reset/spacemit/reset-spacemit-k1.c:
+
+    [RESET_CAN0]	= RESET_DATA(APBC_CAN0_CLK_RST,		BIT(2), 0),
+
+so nothing in the in-tree driver would deassert it.
+
+The notes after the commit message say the binding is patch 1/3 of a
+separate CAN driver series that has not been merged. Does that series also
+add resets to the binding and a reset deassert to flexcan_probe()?
+
+If it does not, this node would still fail validation once the binding is
+merged, and a board that enables it would leave the controller in reset.
+In either case, this patch has to be applied after that series.
+
+> +				reg = <0x0 0xd4028000 0x0 0x4000>;
+> +				interrupts = <16>;
+> +				clocks = <&syscon_apbc CLK_CAN0_BUS>,
+> +					 <&syscon_apbc CLK_CAN0>;
+> +				clock-names = "ipg", "per";
+> +				assigned-clocks = <&syscon_apbc CLK_CAN0>;
+> +				assigned-clock-rates = <80000000>;
+> +				resets = <&syscon_apbc RESET_CAN0>;
+> +				fsl,clk-source = /bits/ 8 <0>;
+
+[Severity: Medium]
+With this setting, does the protocol engine clock end up faster than the
+bus clock?
+
+With fsl,clk-source = 0, flexcan_chip_start() clears CTRL[CLK_SRC]:
+
+	if (priv->clk_src)
+		reg |= FLEXCAN_CTRL_CLK_SRC;
+	else
+		reg &= ~FLEXCAN_CTRL_CLK_SRC;
+
+flexcan_probe() then takes the CAN clock from clk_get_rate(clk_per), and
+assigned-clock-rates above sets that clock to 80 MHz.
+
+The ipg clock, CLK_CAN0_BUS, is modelled as the 24 MHz crystal in
+drivers/clk/spacemit/ccu-k1.c:
+
+CCU_GATE_DEFINE(can0_bus_clk, CCU_PARENT_NAME(vctcxo_24m), APBC_CAN0_CLK_RST, BIT(0), 0);
+
+The other APBC bus gates nearby use apb_clk as their parent, and so do the
+K3 CAN bus gates in ccu-k3.c.
+
+The NXP FlexCAN reference manuals say that with CLKSRC=0 the oscillator
+(protocol engine) clock must be slower than the bus clock. Every in-tree
+user of fsl,clk-source = 0 (imx8mp, imx8qm, imx93, imx94, imx95, imx952)
+pairs a 40/80 MHz per clock with a much faster ipg clock.
+
+Suppose the SpacemiT IP keeps that rule and the bus clock really is 24 MHz.
+Could register and message buffer access, and bit timing, then be
+unreliable on any board that enables can0? Of the 20/40/80 MHz rates on
+offer, only 20 MHz would meet that rule.
+
+Is the vctcxo_24m parent in ccu-k1.c only an approximation that should be
+fixed, or does the SpacemiT IP not have this restriction? Could the commit
+message say which one applies?
+
+> +				status = "disabled";
+> +			};
+> +
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/CH5PR19MB9971565990F421482921CF595DAC4F2%40CH5PR19MB997156.namprd19.prod.outlook.com
