@@ -1,82 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796113143;
-	b=whvtrBxHMjZJelGKJbPYZNtAcnkTMdDOg9ZatBGAzlNJPELmnUqD3myOovU6yrDNpGdX
-	 j5fcf5ZdAX+U/c6O6wxbQIw7Na5wQRwHdLuIFm9LrB1FYEsnHkb319JeskuC3y1N7Zy8H
-	 HjuHWswTTfhcrddXlM9LTl5cCRK2mMbZWFbOlN4ZbPb39NFr2uJI7jJEo6mpjQ/cXobYd
-	 wlGHf8AlxPHqnAfa0ac2AjngRGEJ5rQmzzzPfadJetSc6rKxnKPh6poICag6Oa3dKsojV
-	 4LjWsdDcQiebZ9yT+fI6bRAZYIHPBI4hUlbwY3yDulZLF40FPiwHfw+A2+3aL7LShtA==
+	t=1796113144;
+	b=ObHo0eCocefXsBWPn20lOtjDf4m4ZcodOnv62fUSgINmfMBkxUWe0Gplam6eJK2C01bj
+	 NvqLshuU0YEpYnUr/6qeT2Fy4ooPeZwMoKS1FHn0iHUFZXwik1BgpbJreNraT1mMMD7kJ
+	 LUtw+dWqgaSv/MVwP+qb4451V2LSjEGcLLTG9RNS6owl/TU6WSbrZNK4du1kYVjiZ1gT+
+	 4ujxEp8DGxDlEMhvjiTlQCecQ/Q7DuYdWwFHqyIk711jmOmc5Tx41xKf7CwSyXhVFxq3C
+	 XuNae0/9aZ5q5P2RE6mPdU5u+bS9b93/mE37gqmUI5vCaSUNXVTA5MM3HJUxRTCqvqQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113143;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=xbSojhjT9WBRjE71+muS5s3XZsgrLmvN4te/O/UOA5M=;
-	b=zJ5WVWPvFf+MOEqx//yE9CUZul3V/+zQt3Mf4ya8g0ZZTTz1RCmKyksJgVXywa8TIBTv
-	 tUjR5fCBFjbS8wnmLViaL3NY4fQZgz6tNWjxBR7StwOS5SmXPfaCCO95fKzDn1TQr6DtX
-	 NLDNPsInGgRsrvm3FHXNIa+JP9Jv/41WTO+yWUbOX21jiRGyLXE3XQHD194BQJP1VzbNd
-	 5RjyXPTqXc50eK02u9i3WuN6pxNoTU7NlpvMfpDyrxbUh4OKV074UAJZnIT02YTtPEuhl
-	 bVAYCtH2AjQUm2hHRxqVm1B/ZqeieNF2S9xrKQu84sPF/yB8DffY82lKfTb+I0ieBnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113144;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=s1v+JzS0hSGlRXFOg849JjGbpK32q/Md62xMpKksvoc=;
+	b=NoCqRSquaHs+xfQkYjxyFZ2BsBGSNxqUIXTJ7Q2WFrVI7R4Gg+IAh1lSzViw6VXXIFQl
+	 A22tIS7VGPreV88fhdrwq0CJwx9BCzSO8TwH3l0UF8QJg3z0cfMPzPsxA7YQ1wDKvj4Lo
+	 C73llX/V11pWjYOWxqFRpEUHws9fDTxrpSo5BeM25+Hl0w4fA2biElB3Irs58+Ho6rh0Z
+	 5VxRKOAxSy3o7PQZ/KpjzIkq6HurcAIE3wF+8IgwY5KdDW6ZnBlGgQWqj9q6UL9qJ0HNu
+	 rW5k1REtZ8OwFCLFoBiNZAXM2UvgMklCUS5yVFyF/y8S/7LSZHHDCUmSFFyY/0sdIMw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=KAMkZilX;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=DsB6KlGI;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B6B606A684;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B1A606A334;
 	Tue,  1 Dec 2026 08:19:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05B6B606A684
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05B1A606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=KAMkZilX
-Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::ac])
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=DsB6KlGI
+Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.4.pengutronix.de [10.17.1.12])
 	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id A785E2024A9;
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9E3922020FE;
 	Tue, 01 Dec 2026 09:18:59 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1796113139;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xbSojhjT9WBRjE71+muS5s3XZsgrLmvN4te/O/UOA5M=;
-	b=KAMkZilXFIicb2N6b0+94n1fHWJgxn5Zh2PZHIq36Ofy5M1vTZJlRlUgKHYKEL19DwHhqr
-	mNlRL6lUaNkfML1XSoP8jCErBiEukC2dh6YYQBojgn0PI3Bkm6VR/uo4SUBEefKjZf42a6
-	nL1NqBAZjqnktC6zX4HmZ7AGPe2ht9jvXyux41yNB2dT/dcoGENIEHo8P8Me6qaD74MpQV
-	T2HzRmMbSLUuNp7RZndmbAk2v80AA7UyJtHoPsx9WgMW+GN1eZ2cZL/clu1rsgxo0XYXLS
-	rO8zP/4I0DPnLKieoEaxi6UT5jT8SlpWZAFqBiELbDErrBAC6ASVIk8o/O009g==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=s1v+JzS0hSGlRXFOg849JjGbpK32q/Md62xMpKksvoc=;
+	b=DsB6KlGIxfp7Fi1Olik75FLi47fk/GZLvsKW2yBQdrYjYu/fbmTz5Ze+a9fisM92yt8Nzy
+	MW4G/wDTALQYZSZ/yvd/uxmg5wxOiCOcCEOgaMtBDgspGDVleA3/AMr0KGUI4XSzWAAm6e
+	RxSmQg9XIs2iUAwbe0Pos6a1PyzC2ntnq6yn72OcpEDcTzZGhcizjRepPV/rMtj5YLDQJO
+	iCa+7tPX4Y/48lwd/FwRm0JT251vlh9TbPxA9f/eUoxjTD9otQ85avfnqXSYZqCj0JKY6n
+	0yUf+VQVZOW0G7ksj08AFlcUojqAFn0fVjeRpov0l1o1r54JIXcGzMiRzPVWWg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1796113139;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=xbSojhjT9WBRjE71+muS5s3XZsgrLmvN4te/O/UOA5M=;
-	b=KmJtVTsUcxp2Nv/55ziHA5sLcSTefc8XIxYrzjNFm63iPOlmdZZWx0j1GfozaqAmd/J2mu
-	Fn6gdUJrOUSIFrKr/Nvy4WEUviFKtFFhIS/Jrl/sDim/vmF4R7PyA+kRSzVqtWNFfxawGE
-	HETSxXXG9AVzJI7klMfh+/ohU7+nSssIF+paTMuxpvloC3h4IJvJ71jsvqNMiajufk7wQK
-	ieXA6SbAQ2VZqTUfCleJd60ts21ZI5Uy3XQlN9FLRsQ9chJeoeW37cGqu+v9LS1Q1ZPHiL
-	bSVVvKFzdduUgutcyuAC+ky4G+dh+yd/tNjpOlHxIub1edKM1Lu5eeZgCk6GeA==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=s1v+JzS0hSGlRXFOg849JjGbpK32q/Md62xMpKksvoc=;
+	b=aXf/zD4WpnU/pzV4yA5NFh4QB/3mnDlDM6mi8x75D/HfyRA6ydhPdcobohyU/ueLZEB80J
+	x+XhL83ov22DUrIjcBkdoz5DwgAsbiO11HqqpPFPUmtZQ33GLUwG96irncvJbtD90CYrGU
+	7IQ2t+4n7Xpd1e+U0tkAuay2tXZH5tZw8jWpVv3G6I1o/TBxIY3wOGvpwnceI7UwsqDX3/
+	PxGcJa6wKkrR4FhQR39dcwPQv5clsnJQmVx9evma+DJMqWqpOVzEmSjTtzKCmQEcFzzJVc
+	0Jnf4MRpbEWWaK+sESHhflWGJL0cFNzC7mgZWp0NYkDJYOWHhnC3Ms+InfNX0Q==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796113139; a=rsa-sha256;
 	cv=none;
-	b=Ycmc2t5naYKH6QKV/I77wQPIvMgyiyDtQLWJf2gRQ/kouSPkd60x8xbzartvCaN5QDaK+P
-	AADJcWzYc43t7+xBa/e8OP4+Sqb52+4+ihVsv+BTrDPQjototTFYkl6tqm0cBvF/LG++W/
-	Ne2yiIxgO7urKt3W44z4g5OhGLYe3N+s00oyO/ZgATWeoQGZUfjyPRegpXiTZLTLQPTuMv
-	K9JHN4IjvdIhdR9gkegrQJdX6XIivjkviOBKZ/dytOCwSp4Z6K76QDj8sxT1jPhfjMo3kZ
-	LG2ty2u4yGvYG7msSu86S10OfUIyNSWR2BlYFFO3ztsaQ7OZQfuqGBeWNTfXUQ==
+	b=LnaPJo1Q485nFdWgi7Ba5VmW4z0zc+ftwP7yzcXqln0b5S7ofGxiYFxjkAM4RNhOjA21Fr
+	DUx5XFHcdsLg1SbDD5LtIvYStzGp0w/hOEAIyArLjgxp3Uw/afCnRQxGxlyWEB/Ly/PIfE
+	MViypzmapQ/JUD57dY0evoX7YwP3VW4cfRGxIoEBgCeBCA8aJ4h4nhJeLeNRNIpb4ZGfM1
+	PO2etgGx9wkKvpd24DwGgS+sTB0N2me7XEwLHc64RtSULOTs8AdqOZikxRVdpSzOHGkpiH
+	t5Z3vecINMZPNJfbuMfhAL+eCp7Xe7mO3d0vTtPUmj1ZmR+Do8c1qfBgrYnUzQ==
 Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
-	id 95FD8380AC7; Tue, 01 Dec 2026 09:18:59 +0100 (CET)
+	id 921B23803AE; Tue, 01 Dec 2026 09:18:59 +0100 (CET)
 From: Oleksij Rempel <o.rempel@pengutronix.de>
-Date: Tue, 01 Dec 2026 09:18:59 +0100
-Subject: [PATCH can 2/2] can: j1939: return 0 instead of user value in
- j1939_sk_setsockopt_flag()
+Subject: [PATCH can 0/2] can: j1939: fixes for net
+Date: Tue, 01 Dec 2026 09:18:57 +0100
+Message-Id: <20261201-ore-j1939-fixes-2026-11-30-v1-0-a40cb7bf9569@pengutronix.de>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -88,55 +86,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-ore-j1939-fixes-2026-11-30-v1-2-a40cb7bf9569@pengutronix.de>
-References: <20261201-ore-j1939-fixes-2026-11-30-v1-0-a40cb7bf9569@pengutronix.de>
-In-Reply-To: <20261201-ore-j1939-fixes-2026-11-30-v1-0-a40cb7bf9569@pengutronix.de>
+X-B4-Tracking: v=1; b=H4sIAPGCDmsC/x2MwQrCMBBEf6Xs2YFsgqXxV8RDmq42HraSFRFK/
+ 93E47yZeTuZ1CJGl2GnKp9iZdMW+DRQXpM+BGVpmbzzI3vH2KrgyTFE3MtXDL0AM4JD8Cku45S
+ nwGdqgleV/6b9r5ST0q3BOZlgrknz2r0qb3REx/EDnqRU4owAAAA=
+X-Change-ID: 20261201-ore-j1939-fixes-2026-11-30-32a9d68c8315
 To: Marc Kleine-Budde <mkl@pengutronix.de>, 
  Oliver Hartkopp <socketcan@hartkopp.net>, 
  Robin van der Gracht <robin@protonic.nl>
 Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Hui Peng <benquike@gmail.com>, 
- Oleksij Rempel <o.rempel@pengutronix.de>
+ linux-kernel@vger.kernel.org, Piyus Kedia <piyus@iiitd.ac.in>, 
+ Oleksij Rempel <o.rempel@pengutronix.de>, stable@vger.kernel.org, 
+ Kapil Vaswani <kapil@presceralabs.ai>, Hui Peng <benquike@gmail.com>
 X-Mailer: b4 0.14.2
 
-From: Hui Peng <benquike@gmail.com>
+Hi Marc,
 
-In `j1939_sk_setsockopt_flag()`, after copying the integer option value
-`tmp` from userspace and updating `jsk->state`, the function returns
-`tmp` instead of `0`.
+please take these j1939 fixes for net. I reviewed both on linux-can.
 
-If a caller passes a negative integer (e.g., `-1`) to enable
-`SO_J1939_BROADCAST` or `SO_J1939_PROMISC`, `if (tmp)` sets `jsk->state
-|= flag` and then returns the negative value as an error code from
-`setsockopt()`. If a caller passes a positive non-zero integer (e.g.,
-`1`), `setsockopt()` violates POSIX by returning `1` instead of `0`.
-
-Return `0` on success in `j1939_sk_setsockopt_flag()`.
-
-The author prepared this patch with the help of an LLM.
-
-Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-Signed-off-by: Hui Peng <benquike@gmail.com>
-[o.rempel: replaced the Assisted-by tag with a sentence in the message]
-Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
 ---
- net/can/j1939/socket.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Hui Peng (1):
+      can: j1939: return 0 instead of user value in j1939_sk_setsockopt_flag()
 
-diff --git a/net/can/j1939/socket.c b/net/can/j1939/socket.c
-index 50a598ef5fd4a5f5e007816a341e04ddbcc724e6..1d4af472de4a0ee3761a7fab9829fa2624209306 100644
---- a/net/can/j1939/socket.c
-+++ b/net/can/j1939/socket.c
-@@ -688,7 +688,7 @@ static int j1939_sk_setsockopt_flag(struct j1939_sock *jsk, sockptr_t optval,
- 	else
- 		jsk->state &= ~flag;
- 	release_sock(&jsk->sk);
--	return tmp;
-+	return 0;
- }
- 
- static int j1939_sk_setsockopt(struct socket *sock, int level, int optname,
+Piyus Kedia (1):
+      can: j1939: do not pass a NULL skb to the socket layer
 
+ net/can/j1939/socket.c    |  2 +-
+ net/can/j1939/transport.c | 14 +++++++++++---
+ 2 files changed, 12 insertions(+), 4 deletions(-)
+---
+base-commit: e2fb9368a41662bc54624f9be87ea8989b109306
+change-id: 20261201-ore-j1939-fixes-2026-11-30-32a9d68c8315
+
+Best regards,
 -- 
-2.47.3
+Oleksij Rempel <o.rempel@pengutronix.de>
 
