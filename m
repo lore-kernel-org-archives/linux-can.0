@@ -1,47 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.181.97.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211532;
-	b=2BrydKPCheSprMZiUorvbfw5IPJByWU8IqCr8Mgln+yuYo7oLLRvIPEbL7YReLnrT+g1
-	 Qc7CSItIC0tCkk0+qbjCUkhb7fzQR0eQ51+tSggZnBMetu2krVBMrUCpaacHK9U/W8mN2
-	 YWvCQ76/iIWmXY40uh1yG4uCISWUz4qR8I2yAUa+gftKgeDYuKP0irP/zBRek0SUp9MDh
-	 W8u8Lla2O4BAC92TQVi40tLMTrkBef9USbJ6QwjvAH9OPG1D3joSfx0/xhLVoGmfuIlqc
-	 N0Yl/h3ld13btgakiGcMgd7EWfkWtsHS+YhM0dK65gwiOj10zjuRrZJxL1P6dMszAGw==
+	t=1796211607;
+	b=cOEOj4vKK8jiJHtndtrG7Zavf7ROdjoJlqhRheUE3QpwrWMeWZ4xe/kd77XrKsxAaiNV
+	 pFmkNmSnWPA3FLq4hQDDOEXpmR6PDwiqn9GosqwPRL8otT3BY38pO97NHiiatkiat2VON
+	 au1dzM29hB0iMET7xk8n1ozTyRw+XaTBj6TKijeZ/hqMdfLzCcbQdzh2GkcGaN4/4COR0
+	 1GFBajDQBAeDBeLmm5NoCYaNvs60ZG2Rvuw7P5mM1lPkDcGF1nwhymC7Eg32kHKXp8Gb8
+	 Ccf6wkNl1iXOV+cUZE4mGCxDNnG5WJFx0Umw8z7W7taACOtxqbHd+dxld1F1gBDdG5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211532;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Virus-Status:
-	 X-Anti-Virus-Server;
-	bh=OTjHJUPenFM1/vytHzpFqOgb4PnSQV76a42Kg/BN/yw=;
-	b=RwcZjXUJrQGjNJxfZ4RMGnUSK6/wf1k+AU/NmOJKcrEOiC4pTvAGDxSt/b1zY+mL1SjK
-	 /VlQKi6725GrfiIeKS8m4zGkZ8LSx/3FdPhD3ncSSjQxkG/eVJ2M+yMk+crNJIvCJaahU
-	 GonV9q6LipiI9gIWOEKF5GR/8ZnYQboDA2FzNnH25kuuh7LtvFdMVN9/kXjGhriUnGOCQ
-	 Du37Gc75uwY3yjIDCvsl7CXBuyLru+xPLHSTBOEApm/JXS0NgqwXo0KVpsMSncXLCBwhs
-	 nAnaArvzcX4jKAW5hmUqBUL/B7HtiZlB4k1U9uTkcBcZnn8G8L91yCw4k1qTadehTdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211607;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=phts+6FYn132FEkZ4gV4p/Aa2uG14HT5zoGnJEN7bYU=;
+	b=EqLC+w4QWHfU8fV5Ra32ELFpF3SPjG8Wb1bvuvoDJrxP77EUusW7zOKqYaZvpmJNrs2k
+	 o9l2brC8NOM40s8aSXh4T1OYtuogmyQQ4fN3HN2b0ONEzb0Wl1rl7nu6u+qVxMbi5PICZ
+	 sUVkbSPFdJPM5krEYFvCx0T5S1nntXdXChnoMPJl4qEXHTD1N/jUJLYBfXL05jC1idNdQ
+	 /PEz2fofP/IBZf/Jbi9vvHMkG8+1QtiLPgajIWs+AdRENGoIvngHkTSj9wDLeTu7pKB87
+	 d7yqrwdtY7AZ5coskBI9zVj4rp2DBjx65QVCfe6ILZIMmwv4kgK0nX2GmNU3ktZ4JZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=I-love.SAKURA.ne.jp;
-	spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp;
-	arc=none smtp.remote-ip=202.181.97.72
-Received: from www262.sakura.ne.jp (www262.sakura.ne.jp [202.181.97.72])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7wFeAlS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C9BD606A31A
-	for <linux-can@vger.kernel.org>; Wed,  2 Dec 2026 11:38:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C9BD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=I-love.SAKURA.ne.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp
-Received: from www262.sakura.ne.jp (localhost [127.0.0.1])
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6B2BcLa3056692;
-	Wed, 2 Dec 2026 20:38:21 +0900 (JST)
-	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
-Received: from [192.168.1.6] (M106072072000.v4.enabler.ne.jp [106.72.72.0])
-	(authenticated bits=0)
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6B2BcLsU056689
-	(version=TLSv1.2 cipher=AES256-GCM-SHA384 bits=256 verify=NO);
-	Wed, 2 Dec 2026 20:38:21 +0900 (JST)
-	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
-Message-ID: <197fec2f-c962-4bae-80ad-04e7e7aa07e2@I-love.SAKURA.ne.jp>
-Date: Wed, 2 Dec 2026 20:38:16 +0900
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EC24606A330;
+	Wed,  2 Dec 2026 11:40:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E7wFeAlS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8F061F0089F;
+	Wed,  2 Dec 2026 11:40:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796211606;
+	bh=phts+6FYn132FEkZ4gV4p/Aa2uG14HT5zoGnJEN7bYU=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=E7wFeAlSm909Hf/WCC7v0BKGXX1/6+4i5IlRkNp3b5NaMpqOxy8GLvT557x9C2MIe
+	 xxHJe+tTXdiSk/rYLUsLoCjLYvmxuxZ9jIMJNWWdMkJAtS6KOilUBpzsu+wZQsz+cW
+	 sDMw7IdAbtFCvrt1YlPVpLTMI1HfUKQu07F5qtqFfUYELO1JpqwCjJFBU4S7gRvSLQ
+	 IX2y3Ja/1s/yQLLthtjEGWcS0y/BWMUimYkGWFZahdE9pEVIKUWNbPGUnie+gtfya2
+	 dpAXWQ4vz7+4Yd8uGe01VByZfnp/eirYEt6HfNMoVQ8CN14Z823byOKUMCn+EgkiI1
+	 z6L7gXlxTcsJw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE8AF3808235;
+	Wed,  2 Dec 2026 11:40:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -51,71 +53,46 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v15 2/3] can: j1939: fix "struct j1939_ecu" refcount leak
-From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
-To: Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: linux-can@vger.kernel.org, Marc Kleine-Budde <mkl@pengutronix.de>,
-        Robin van der Gracht <robin@protonic.nl>, kernel@pengutronix.de,
-        Oliver Hartkopp <socketcan@hartkopp.net>
-References: <98c16a74-5ea7-476e-ab36-c98fb77b6be4@I-love.SAKURA.ne.jp>
- <f778db47-a217-448e-9dbd-f1860afab00b@I-love.SAKURA.ne.jp>
- <awv_tkJZbviq3RBT@pengutronix.de>
- <689ff061-6060-480f-b85e-1330e97c6aa2@I-love.SAKURA.ne.jp>
-Content-Language: en-US
-In-Reply-To: <689ff061-6060-480f-b85e-1330e97c6aa2@I-love.SAKURA.ne.jp>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Virus-Status: clean
-X-Anti-Virus-Server: fsav414.rs.sakura.ne.jp
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net 1/3] can: j1939: avoid address-claim timer deadlock
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179621160553.1399824.8259351278712513267.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 11:40:05 +0000
+References: <20261201145025.2264811-2-mkl@pengutronix.de>
+In-Reply-To: <20261201145025.2264811-2-mkl@pengutronix.de>
+To: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ linux-can@vger.kernel.org, kernel@pengutronix.de, f3lix.dev@gmx.de,
+ stable@vger.kernel.org, o.rempel@pengutronix.de
 
-On 2026/11/30 0:28, Tetsuo Handa wrote:
-> On 2026/11/29 19:34, Oleksij Rempel wrote:
->> I guess a small priv->stopping flag would fit better than the reg_state
->> and rx_kref checks. It can be set under priv->lock in
->> __j1939_rx_release() before the ECUs are unmapped, and checked where
->> the ECU gets mapped. Then this patch does not need the bool
->> j1939_ecu_get() from 1/3, and a similar flag may help in other places
->> later.
+Hello:
+
+This series was applied to netdev/net.git (main)
+by Marc Kleine-Budde <mkl@pengutronix.de>:
+
+On Tue,  1 Dec 2026 15:46:10 +0100 you wrote:
+> From: Felix Hoffmann <f3lix.dev@gmx.de>
 > 
-> Yes, below diff can work for the j1939_ecu leak problem.
+> j1939_ac_process() holds priv->lock while synchronously canceling an
+> ECU's address-claim hrtimer. The timer callback takes the same lock. If the
+> callback starts on another CPU after the receive path takes the lock, the
+> callback waits for priv->lock while hrtimer_cancel() waits for the callback
+> to finish. This deadlocks both CPUs and makes the system unresponsive.
 > 
-> @@ -101,6 +103,7 @@ void j1939_ecu_unmap_all(struct j1939_priv *priv)
->  	int i;
->  
->  	write_lock_bh(&priv->lock);
-> +	priv->stopping = true;
->  	for (i = 0; i < ARRAY_SIZE(priv->ents); i++)
->  		if (priv->ents[i].ecu)
->  			j1939_ecu_unmap_locked(priv->ents[i].ecu);
+> [...]
 
-Well, this does not work, for j1939_ecu_unmap_all() is also called from
-j1939_netdev_notify(NETDEV_DOWN) event.
+Here is the summary with links:
+  - [net,1/3] can: j1939: avoid address-claim timer deadlock
+    https://git.kernel.org/netdev/net/c/32ef7b4de77b
+  - [net,2/3] can: j1939: do not pass a NULL skb to the socket layer
+    https://git.kernel.org/netdev/net/c/0495e9b28d47
+  - [net,3/3] can: j1939: return 0 instead of user value in j1939_sk_setsockopt_flag()
+    https://git.kernel.org/netdev/net/c/f8308e0e3715
 
-Since j1939_netdev_stop() from j1939_sk_netdev_event_unregister() from
-j1939_netdev_notify(NETDEV_UNREGISTER) event makes rx_kref == 0,
-it seems that we don't need to check the reg_state. That is, below diff
-will work for the j1939_ecu leak problem.
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
-index 5008d474bad0..d18cc98d41b8 100644
---- a/net/can/j1939/bus.c
-+++ b/net/can/j1939/bus.c
-@@ -65,6 +65,8 @@ static void j1939_ecu_map_locked(struct j1939_ecu *ecu)
- 	struct j1939_addr_ent *ent;
- 
- 	lockdep_assert_held(&priv->lock);
-+	if (!kref_read(&priv->rx_kref))
-+		return;
- 
- 	if (!j1939_address_is_unicast(ecu->addr))
- 		return;
-@@ -122,6 +124,8 @@ void j1939_ecu_unmap_all(struct j1939_priv *priv)
- 
- void j1939_ecu_timer_start(struct j1939_ecu *ecu)
- {
-+	if (!kref_read(&ecu->priv->rx_kref))
-+		return;
- 	/* The ECU is held here and released in the
- 	 * j1939_ecu_timer_handler() or j1939_ecu_timer_cancel().
- 	 */
+
