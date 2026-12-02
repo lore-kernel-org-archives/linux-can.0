@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183334;
-	b=oU/qb0e3SkQ2HQYt1ns25qJAaD5+m7KCLvPiePtIzC6zOEdmBUCq6/0XRLXJBba/yfGU
-	 t4EizaY2ic56vxdeg2nGreJbCYL66kdVSMYIcsFM+ScJ3gnBhOeUvubrkx8bwQ6KgSIjo
-	 aUCAzNZ3kmoc+UQbVWwNkmN+eZ0kj3vqwbAqEAM2lx3LucjTVoP+lhaSdQ/7aXBY61tUS
-	 Fwmh7eq/4RCBY1pjW0NUdMYPNrbHabP8+FOP0hzUdcb1V2Ndimo0S4pBtYc6cQWz0NHJR
-	 sXFHlaXLvdGj9/cpagT9gYvZ4MrvW9YFYI7HiNrArxVwre7dcR/461FxqSk6bEEw6cg==
+	t=1796183335;
+	b=GOneKDqz8+C711EqHy/W3yqGvxzxj0aG4IfU9vmdkjYJeHs5CCUoUo6mfAbn+VfbGg4S
+	 5mde7jAYDUhu6ZWrwetaLPPtCc2BQHHgCq/xAPNzrdvbH+Y1JsM449Ct8UrHGAHD/KfTC
+	 6G+Vx0T3fcEb7rtdqD0fpbq5/0i9JWmFf1jylxozVG+8LL+vOoGeFaY6LSDB7G9cWloze
+	 /vBCrW+WQyFKaov4URbJqWRLlpAQEeiRdpixcEegEtI5F+RR5sHhiLVDM1n9+RaiAPJzb
+	 XikZtsKJHG7QbCtrhr54NjwMduiOo8IODRtTRik+5sdVXEgx72xdON8uKK0B5LRmmKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183335;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=LN9Npxs65UA9/rgPBoaZmytxLveuyuhsSm3Wl4+kR0o=;
-	b=NmcrzF/56zAxEfjyr+vdybCu+Z97rb6S0TKNEKyBn+luFZJirC+g1WqmXPGC5Gdonp6Y
-	 V7MvRobo/VzBA06h2yJvhxA4apTn2CV3+yaddxIEPhDvlwFV1tE8u4/hOAD6mc56tKCeA
-	 qmL2w0G/92wjmReh9mY+4KxkfuaiyjcWHdJg0nZqIP0Dvd63dDwZL8x+sg7ehOufIk2rf
-	 zvlSn5TIh9Qmjo+8KX3H+LyfsFCU1P6iMawR/s62FKHX8X5vzwGkIisKrcMlrAbeN3fWE
-	 a6aMXGtvKKqXjlm5YioVLYZ5h0R5+9QB8/Mq8wtHrXyQQ18e/nfZJtoiXhON/Nmxhcw==
+	bh=YZijqWxpbmfW7LjBc+sIjBrt/KixxaUO2VdcWHcSphY=;
+	b=OhMyR4j5E6bNQBCzkNPLCVVxKoR8C78jTotoaftV5T6ffPK0h5+w+GmvzKueiaD4MXjz
+	 Y2DNArdtpWYDwTMH4J2vQ8sgGbBJlRsBH4Caq353lPaEAEGA+XGv3GGLfxrEO39nY0fGZ
+	 u/ChmV7mazWd+zaCFDCSS/76feluNmdhQX3nDCOtF55djSSgj1/StGztSWPoY3mzC2kEy
+	 cAlBS3M9Y+lMnNAsle2HD7tJ8bNF0ZUJ0AC26lwZOEz/SPmkTGq3YvUJQ/3L3gmJMwO+/
+	 Kho0ZHQdoR0y47R3Lv1JnVJ3aUFj6wR8VBFY71Mj9PVr5Oer6RfrStoYCUT9C6hOdIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=juh4sd+M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4tZW97U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29CBC606A31A
-	for <linux-can@vger.kernel.org>; Wed,  2 Dec 2026 03:48:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81347606A31A
+	for <linux-can@vger.kernel.org>; Wed,  2 Dec 2026 03:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=juh4sd+M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C6F31F00896;
-	Wed,  2 Dec 2026 03:48:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4tZW97U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 609171F00893;
+	Wed,  2 Dec 2026 03:48:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796183333;
-	bh=LN9Npxs65UA9/rgPBoaZmytxLveuyuhsSm3Wl4+kR0o=;
+	s=k20260515; t=1796183334;
+	bh=YZijqWxpbmfW7LjBc+sIjBrt/KixxaUO2VdcWHcSphY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=juh4sd+MkUSdY5Is+D2Ekl+qEuj8RU294VvbHQ2osJ2Dtd1JqlfGSVRcqrlJMVgUT
-	 ROR3a6mvePwdYfYNi4XMO0cHT3f8euF+gpleyflCg1IhnFFn6XWGlX61hKozRWBWEk
-	 2ZpSHEsprgw9zJIRTirtMfgIZHQhyYPvC4nUKHtDCC8yPZW3DGzr5ThsBmTBbs1yyD
-	 uilZgiH4ZiTEtKAVx/SqYAySgNyv8u1OubrGA+twbv7BMDO/M2Mcb3fw+4gKKTIG5L
-	 34eTg9jIKfmMLLy0O5aftDu+0d8POcmI0IHRm19Ba3WoS/Q8o3kVeqKT24lJG7Kgs2
-	 T6SubIqbGhgqA==
-Subject: Re: [PATCH can-next v3 03/23] can: enable memcg accounting for user
- triggered allocations
+	b=K4tZW97UTnm+6KXGQ65f8y7rIzdXXG6Cd+TEz1A5JqSK/QrZ2BAyqNNY5o+NnUI5N
+	 uPfJA3iCojxX8jEV9yELJh1TtBVXo42dDcbvlypHi18bC6zg5KM7orb39xLzDxXO+E
+	 NYLXyp7N8xBWIxZ+L/nQALECctdJcTvyjl863RRHUf1Rcar99RRWe2ylbpg5OSMfaS
+	 /qYeGLsw6Rb2lPWmhzi0/b5BQ4MNROSzsKb2r6Lrqf83nHNHQeUfY8mnDMfv7OWrWk
+	 nLB5JMplmB7Lne0s93fo9syRgxCSnOfEdALV4EvdbkzY4MiUNCgN+08DQMnhUQ3nfi
+	 15IfwwddXUJdA==
+Subject: Re: [PATCH can-next v3 06/23] can: isotp: add the frame transmission
+ time to the CF broadcast gap
 From: netdev-bot+sashiko@kernel.org
 To: socketcan@hartkopp.net
 Cc: linux-can@vger.kernel.org, mkl@pengutronix.de, kuba@kernel.org
-Date: Wed, 02 Dec 2026 03:48:52 +0000
-Message-ID: <179618333256.3142.17369194225824791952@kernel.org>
-In-Reply-To: <20261130-getsockopt-memcg-isotp-v3-3-21d72c15ad1d@hartkopp.net>
-References: <20261130-getsockopt-memcg-isotp-v3-3-21d72c15ad1d@hartkopp.net>
-X-sashiko-severity: Medium
+Date: Wed, 02 Dec 2026 03:48:53 +0000
+Message-ID: <179618333394.3142.11462126950162474305@kernel.org>
+In-Reply-To: <20261130-getsockopt-memcg-isotp-v3-6-21d72c15ad1d@hartkopp.net>
+References: <20261130-getsockopt-memcg-isotp-v3-6-21d72c15ad1d@hartkopp.net>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
@@ -62,148 +62,84 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] Two CAN allocations that a user can trigger are still not
-  charged to any memory cgroup after this patch, so the memcg bypass the…
-- [Low] The commit message says the can-gw jobs 'are not changed', but
-  adding SLAB_ACCOUNT to the shared rcv_cache in can_init()…
+- [Low] Commit "can: isotp: add the frame transmission time to the CF
+  broadcast gap" changes how the CF gap is computed in isotp_sendmsg()…
 
 --
 
-can: enable memcg accounting for user triggered allocations
+can: isotp: add the frame transmission time to the CF broadcast gap
 
-This commit charges CAN allocations that unprivileged users can trigger to
-the memory cgroup of the allocating process. That covers socket structures,
-receivers, per-netns lists, bcm_op frames, raw and j1939 filters, the isotp
-TX buffer and j1939_priv. A few softirq-context and privileged allocations
-are left out on purpose, and the commit message gives the reasons.
-
-Link: https://lore.kernel.org/linux-can/350df96b-5f69-490e-b39e-ed6e9bca4754@hartkopp.net/
-
-> diff --git a/net/can/af_can.c b/net/can/af_can.c
-> index 0f3051a61aab5..6f958c2bb49d0 100644
-> --- a/net/can/af_can.c
-> +++ b/net/can/af_can.c
-
-[ ... ]
-
-> @@ -919,7 +921,7 @@ static __init int can_init(void)
->  	pr_info("can: controller area network core\n");
->  
->  	rcv_cache = kmem_cache_create("can_receiver", sizeof(struct receiver),
-> -				      0, 0, NULL);
-> +				      0, SLAB_ACCOUNT, NULL);
-
-[Severity: Low]
-
-The commit message says the can-gw jobs "are not changed". Doesn't
-SLAB_ACCOUNT on the shared rcv_cache also charge the receivers that can-gw
-registers?
-
-cgw_register_filter() in net/can/gw.c gets its receiver from
-can_rx_register(), and can_rx_register() allocates from rcv_cache:
-
-static inline int cgw_register_filter(struct net *net, struct cgw_job *gwj)
-{
-	return can_rx_register(net, gwj->src.dev, gwj->ccgw.filter.can_id,
-			       gwj->ccgw.filter.can_mask, can_can_gw_rcv,
-			       gwj, 0, NULL);
-}
-
-So for each can-gw job created via RTM_NEWROUTE, the receiver is now
-charged to the memcg of the sending process. The cgw_job itself still comes
-from cgw_cache, which cgw_module_init() creates without SLAB_ACCOUNT:
-
-	cgw_cache = kmem_cache_create("can_gw", sizeof(struct cgw_job),
-				      0, 0, NULL);
-
-This isn't a functional bug. Could the commit message say that can-gw
-receivers are now accounted while the jobs are not, so that it matches the
-code?
-
->  	if (!rcv_cache)
->  		return -ENOMEM;
->  
+This patch changes the consecutive frame gap in CAN_ISOTP_CF_BROADCAST
+mode. When CAN_ISOTP_FORCE_TXSTMIN is set, the gap is now frame_txtime
+plus force_tx_stmin, which matches the flow control path. It also fixes
+the documented unit of the CAN_ISOTP_TX_STMIN and CAN_ISOTP_RX_STMIN
+socket options in iso15765-2.rst, from microseconds to nanoseconds.
 
 [ ... ]
 
 > diff --git a/net/can/isotp.c b/net/can/isotp.c
-> index 98a7e489ca3e5..3b83507a8c21b 100644
+> index 8817f0ef7fd9e..7b88b3ace919e 100644
 > --- a/net/can/isotp.c
 > +++ b/net/can/isotp.c
-> @@ -609,7 +609,12 @@ static int isotp_rcv_ff(struct sock *sk, struct canfd_frame *cf, int ae)
->  	if (so->rx.len + ae + off + ff_pci_sz < so->rx.ll_dl)
->  		return 1;
+> @@ -1292,11 +1292,11 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+>  		isotp_create_fframe(cf, so, ae);
 >  
-> -	/* PDU size > default => try max_pdu_size */
-> +	/* PDU size > default => try max_pdu_size
-> +	 *
-> +	 * This buffer is not accounted to a memory cgroup: In softirq
-> +	 * context the charge would either have to be forced beyond the
-> +	 * limit of the cgroup or the reception would fail at the limit.
-> +	 */
->  	if (so->rx.len > so->rx.buflen && so->rx.buflen < max_pdu_size) {
->  		u8 *newbuf = kmalloc(max_pdu_size, GFP_ATOMIC);
+>  		if (isotp_bc_flags(so) == CAN_ISOTP_CF_BROADCAST) {
+> -			/* set timer for FC-less operation (STmin = 0) */
+> +			/* set timer for FC-less operation (N_As + N_Cs) */
+> +			so->tx_gap = ktime_set(0, so->frame_txtime);
+>  			if (so->opt.flags & CAN_ISOTP_FORCE_TXSTMIN)
+> -				so->tx_gap = ktime_set(0, so->force_tx_stmin);
+> -			else
+> -				so->tx_gap = ktime_set(0, so->frame_txtime);
+> +				so->tx_gap = ktime_add_ns(so->tx_gap,
+> +							  so->force_tx_stmin);
 
-[Severity: Medium]
+[Severity: Low]
+This isn't a bug in the code, but should this change carry a Fixes: tag?
+The code now matches what isotp_rcv_fc() already does in flow control
+mode:
 
-Is the memcg bypass from the commit message still reachable through this
-buffer?
+net/can/isotp.c:isotp_rcv_fc() {
+    ...
+	so->tx_gap = ktime_add_ns(so->tx_gap, so->frame_txtime);
+	/* add waiting time for consecutive frames N_Cs */
+	if (so->opt.flags & CAN_ISOTP_FORCE_TXSTMIN)
+		so->tx_gap = ktime_add_ns(so->tx_gap,
+					  so->force_tx_stmin);
+    ...
+}
 
-The buffer can be up to max_pdu_size (MAX_PDU_SIZE, 1025 KiB) per socket. A
-local user can trigger it by sending First Frames with a large FF_DL to
-their own isotp sockets via loopback. The buffer then stays allocated until
-the socket is released. This only applies when max_pdu_size has been raised
-above the default.
+The commit message calls the missing frame transmission time a defect.
+However, it only explains why the documentation part has no Fixes tag:
 
-The commit message points out that a forced GFP_ATOMIC charge could exceed
-the limit by up to max_pdu_size per socket. Would a forced charge still be
-preferable to no charge at all? A forced charge counts against the cgroup
-that owns the socket. An uncharged buffer is invisible to the memcg limit
-and to OOM-killer attribution.
+  "As the uAPI header isotp.h has always documented the stmin values in
+  nanoseconds, there is no Fixes tag for the documentation."
 
-A related question about this part of the commit message:
+The old broadcast gap logic in isotp_sendmsg() came from commit
+9f39d36530e5 ("can: isotp: add support for transmission without flow
+control").
 
-    The j1939 RX sessions are allocated in softirq context
-    before a socket is involved and can not be attributed to a process.
+With CF_BROADCAST and CAN_ISOTP_FORCE_TXSTMIN, this patch changes the CF
+spacing on the bus. Without a Fixes: tag, or a note on why there isn't
+one, stable backporters can't tell whether to treat this as a fix or as
+a behaviour change.
 
-Is that accurate? j1939_xtp_rx_rts_session_new() in
-net/can/j1939/transport.c returns early unless a local j1939 socket
-matches:
+Would it make sense to add:
 
-	if (!j1939_sk_recv_match(priv, &skcb))
-		return NULL;
+  Fixes: 9f39d36530e5 ("can: isotp: add support for transmission without flow control")
 
-Only after that does it call j1939_session_fresh_new(), which does:
-
-	skb = alloc_skb(size, GFP_ATOMIC);
-
-The only upper bound on size here is priv->tp_max_packet_size. It defaults
-to J1939_MAX_ETP_PACKET_SIZE (about 117 MB), although in practice kmalloc
-caps a single buffer at KMALLOC_MAX_SIZE. Point-to-point ETP sessions also
-require J1939_ECU_LOCAL_DST, so a locally bound ECU is involved too.
-
-j1939_session_activate() allows one active session per address pair. A
-single bound socket could therefore hold sessions from up to about 254
-source addresses, each with an uncharged buffer of several MB.
-
-Since a socket is always involved, could these session buffers be charged
-to the memcg of the matching socket, or of the now-accounted j1939_priv,
-rather than being left unaccounted?
+or to say in the commit message why it is left out?
 
 >  
-
-[ ... ]
+>  			/* disable wait for FCs due to activated block size */
+>  			so->txfc.bs = 0;
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-getsockopt-memcg-isotp-v3-0-21d72c15ad1d%40hartkopp.net
