@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183336;
-	b=am0CZnFeDJbv70AbybuIJ5N0KY6NUfyGN4NAiw9nAWCT2awRQQerfCs5bDOX1V1cvkl8
-	 lvbuJlDNs5FbrVNoQV0wXoS6kwvUUu5Zg0XJaCdPg3ZqsLa+qGgd8O/VrVRh6U5AHU+6T
-	 PT+b/2aKNufhhVKCerFi2Bwqk7oJYeNILg2uNV4krr4O4vkknidV+qqAVYNI7YPemkOLt
-	 G8V1o4vfu84zIPiv3hhw2NkUDkZJKi870eR+Xzg7/+LukLrdZp9tJ7+u80bpFFw3WJ+se
-	 XNHDK/gZSBFIZ5hDsKd29bQpxy/Mmn4r2AA6PyZzTRc2e7cjiPfE31Ubh4Thg//Z0Gg==
+	t=1796183338;
+	b=guUUQXx2hFjkqAIW91/9C7WC7UHmsBvbPGLB6QhBnSPApsd6wweI6RhRfLbcL2GzFYSQ
+	 K2f7P5N4s4TmylYUfhfmfLxRhtEHOcTrUlwkGZUErVHapAM/gK+y9D+wwxal8iqs0ouJ6
+	 ylJSGYb510bwn+ID46ZQnSVYFJniSBbYfEaNSOJ05/Uc3mFuj35tx0iQP2l3+8ci1UF+d
+	 2juV4DfcRaBsf0QOWDBWOAgEXDxpnRKSdP8044CYoOvt0967i6AHcDNJXLj3C51krHzQ4
+	 uX8uyQitZTW3Lje+pSg7n44fCoYs5OkFbmuUw9ePrl9GLzfB9rmpAcwAyIQU/8s6dUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183336;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183338;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ZQYCuKtrR++OpNYoEJnKaycaVuVMDrSU9DTUyB+A8OM=;
-	b=ZwGTIncPAHc7rdgBKFLCK9wUTd4N2cd8u9Xbwg7aO/TUrHiSPXRRtjTA0PmUgldAZSIC
-	 TzgsqC4riOnxDHo6V6/WwxY0Qx6nwYs0NWv7nX0w5RP4wBnYKjJKxSAxmrQfiJqD0ZRZQ
-	 LwVxOYDxAgnLswHhXP7hSwHxExRxr3QBE/3UZy3MVboRBTtYEykOZBZQ6ishOSNWKKKtP
-	 sw0YK6nmiGalU0pGDqxIm6AX0AgmOFhcoec8y+oBjsC8v9uIo4M9SVwpQB4G4oXArtVC2
-	 hJfgTIlndyGqs65wgOkVLc5K+0FuO1NPNTSZyc+YenhSTIFh12F9hNeSpnPmC02Jk2w==
+	bh=oAREtLDAkLSbyx8bkoW/wJ8160zDiciKxV5LV1y+zNA=;
+	b=5DrZE/l1e/7eNrHCUEwAmG1yP7PaSJ4vnltP/oqgheWeiLpe0MylQi0Dc/3j3RPADJJv
+	 BPF4LokpXdGXCklvh1ImGiqdhKI5GHwF519gi+3ETko4vfzNKKsWG33OJmL/nbD9kt6Z7
+	 3gwrii5sMU2ha8eu7/zWUrYMI+jO4JRAWIHMaUqq4T+G119g0r/5A75rpxeNDJhN2+bo1
+	 vgbWcYuZ+o4DixEMIm5esCO0DIOIHuCryztI7HhrlTxJczGdwYS9stKXM5Y7hpsYwcTJw
+	 MUDifddStrEQHQrQnuexIYdPwK985G8CKQNz70bDtF7xWohp4UnmjrBxxrWGscqECsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YtRM9FWw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gY17Zy17;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F5A606A31A
-	for <linux-can@vger.kernel.org>; Wed,  2 Dec 2026 03:48:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B4D606A31A
+	for <linux-can@vger.kernel.org>; Wed,  2 Dec 2026 03:48:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YtRM9FWw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8B8F1F00893;
-	Wed,  2 Dec 2026 03:48:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gY17Zy17
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01CFC1F000C1;
+	Wed,  2 Dec 2026 03:48:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796183336;
-	bh=ZQYCuKtrR++OpNYoEJnKaycaVuVMDrSU9DTUyB+A8OM=;
+	s=k20260515; t=1796183337;
+	bh=oAREtLDAkLSbyx8bkoW/wJ8160zDiciKxV5LV1y+zNA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=YtRM9FWwSvo9/TKmDhEZFXcfNoJnwmFiCd9MuQrROawCgNVPwRbKSWxpsrRmK4ZKh
-	 fiXhma6VJAry3ollEFGl2BW1QtKFyR/Y3LnYw3WjeJNAxIjeCGru0RGY7Vd9g6qqkX
-	 DV9qxoa4ZMaJm8Ugn5+yY1sVq6mTv7nPvCCgozn896in7JWFTrUhlcJVG5AcM+ScO1
-	 YN8xhVHQrPbVqZJWic5buJ0rymeYaBDmUbBWJBhRtH0AoeAzVPlz7A+xdVtS/yxN65
-	 +cYP5BBBUAffij8RJnGv5jU8eYgpy9faYTaHFsA/EkphhLIEtK9ycA3EKUsxB7iynv
-	 Rp9eAVAnlHwpw==
-Subject: Re: [PATCH can-next v3 09/23] can: isotp: check the CAN FD tx_flags
- in CAN_ISOTP_LL_OPTS
+	b=gY17Zy17xXna+apIyvm993efL85cX7hS7X4Jlj4PVC+e8FVakIWOl56bCFu/nhbSk
+	 rEgWP+Z4PaenKHKxNt0pL2h8NH6Gm0l9LmczSqv1SGCiRoqaI2Py/cf5sZfQQU2CFz
+	 yzz/3cT7BGvVG/dElMt8U9JPGDp6CgVexCW1RR0mAO6oEhnH5fTjHHyZa/4AIvbMMZ
+	 8PzC64YtfHQciSGURsQw3O7xQVcT7PdOQ619/kZ4yXHtzE8dPU2ATOvSgJGciTFZhM
+	 U1jv+1R91mxXB6XAsF+upHmVdpubhFoxPwiWvOckhhd9giKI/fJu93otyA6ed4SNJN
+	 9ggHKRBuDaI1w==
+Subject: Re: [PATCH can-next v3 11/23] can: isotp: ignore
+ CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING
 From: netdev-bot+sashiko@kernel.org
 To: socketcan@hartkopp.net
 Cc: linux-can@vger.kernel.org, mkl@pengutronix.de, kuba@kernel.org
-Date: Wed, 02 Dec 2026 03:48:55 +0000
-Message-ID: <179618333533.3142.4629180442411724805@kernel.org>
-In-Reply-To: <20261130-getsockopt-memcg-isotp-v3-9-21d72c15ad1d@hartkopp.net>
-References: <20261130-getsockopt-memcg-isotp-v3-9-21d72c15ad1d@hartkopp.net>
-X-sashiko-severity: Medium
+Date: Wed, 02 Dec 2026 03:48:56 +0000
+Message-ID: <179618333656.3142.16427059297983971211@kernel.org>
+In-Reply-To: <20261130-getsockopt-memcg-isotp-v3-11-21d72c15ad1d@hartkopp.net>
+References: <20261130-getsockopt-memcg-isotp-v3-11-21d72c15ad1d@hartkopp.net>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
@@ -62,94 +62,61 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In isotp_setsockopt_locked() (net/can/isotp.c), the
-  CAN_ISOTP_LL_OPTS handler now always runs `so->ll.tx_flags |=…
+- [Low] The commit fixes a user-visible deviation from documented
+  behaviour but leaves out a Fixes: tag.
 
 --
 
-can: isotp: check the CAN FD tx_flags in CAN_ISOTP_LL_OPTS
+can: isotp: ignore CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING
 
-This patch tightens the CAN_ISOTP_LL_OPTS checks so that CAN FD sockets
-only accept CANFD_BRS and CANFD_FDF in tx_flags. All other flags are
-rejected with -EINVAL. It also always adds CANFD_FDF to the stored
-tx_flags for CAN FD, so that getsockopt() reports the flags of the
-created CAN FD frames.
+When CAN_ISOTP_CHK_PAD_DATA is set without CAN_ISOTP_RX_PADDING and
+without CAN_ISOTP_CHK_PAD_LEN, check_pad() used to return 1, which
+rejected every received frame. This patch makes check_pad() return 0 in
+that case, so the flag is ignored as iso15765-2.rst documents.
 
-> diff --git a/net/can/isotp.c b/net/can/isotp.c
-> index aa7bfed15500e..992e8d016e9d4 100644
-> --- a/net/can/isotp.c
-> +++ b/net/can/isotp.c
-> @@ -1796,8 +1796,17 @@ static int isotp_setsockopt_locked(struct socket *sock, int optname,
->  		    (ll->tx_dl > CAN_MAX_DLEN || ll->tx_flags != 0))
->  			return -EINVAL;
->  
-> +		/* only CANFD_BRS (and the CANFD_FDF marker) for CAN FD frames */
-> +		if (ll->mtu == CANFD_MTU &&
-> +		    (ll->tx_flags & ~(CANFD_BRS | CANFD_FDF)))
-> +			return -EINVAL;
-> +
->  		memcpy(&so->ll, ll, sizeof(*ll));
->  
-> +		/* CAN FD frames are always marked with CANFD_FDF */
-> +		if (so->ll.mtu == CANFD_MTU)
-> +			so->ll.tx_flags |= CANFD_FDF;
-> +
+> Ignore CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING in this case
+> as well, as documented. This only affects a misconfiguration that has
+> never been able to receive any PDU. Therefore the patch has no Fixes tag.
 
-[Severity: Medium]
-Could this break a getsockopt()/setsockopt() round trip that worked
-before?
+[Severity: Low]
+Is "misconfiguration" the right word for this flag combination? The
+documentation treats it as a valid setup:
 
-Say an unbound socket is set up with {mtu = CANFD_MTU, tx_dl = 64,
-tx_flags = 0}. The stored tx_flags now becomes CANFD_FDF (0x04), and
-isotp_getsockopt() returns it unchanged:
+Documentation/networking/iso15765-2.rst:
+  * CAN_ISOTP_CHK_PAD_DATA: check padding bytes on the received frames
+    against rxpad_content; if CAN_ISOTP_RX_PADDING is not specified,
+    this flag is ignored.
 
-net/can/isotp.c:isotp_getsockopt() {
-    ...
-	val.ll = so->ll;
-    ...
-}
+A user who follows the documentation could end up with this
+configuration.
 
-If userspace then reads the options, changes only mtu to CAN_MTU and
-tx_dl to 8, and writes the struct back, the existing classical CAN
-check in isotp_setsockopt_locked() rejects it:
+Before this patch, check_pad() returned 1 in that case. Each caller then
+rejected the frame with EBADMSG:
 
-	if (ll->mtu == CAN_MTU &&
-	    (ll->tx_dl > CAN_MAX_DLEN || ll->tx_flags != 0))
-		return -EINVAL;
+  isotp_rcv_sf() drops every Single Frame
+  isotp_rcv_cf() drops the last Consecutive Frame of every PDU
+  isotp_rcv_fc() aborts every transmission waiting for a Flow Control
 
-Before this patch the same sequence succeeded. In addition, code that
-writes tx_flags = 0 and compares the value it reads back now sees 0x04.
+The branch being changed has not changed since the protocol was
+introduced:
 
-can_send() in net/can/af_can.c already sets the marker on every CAN FD
-frame:
+	/* no valid test against empty value => ignore frame */
+	return 1;
 
-	cfd->flags |= CANFD_FDF;
+Should this carry a tag so that stable and the backport tooling can pick
+it up?
 
-So storing it in so->ll does not change what goes on the bus. It only
-changes the value userspace sees.
+  Fixes: e057dd3fc20f ("can: add ISO 15765-2:2016 transport protocol")
 
-The commit message describes the tightening in terms of CANFD_ESI and
-undefined flags. Neither it nor the iso15765-2.rst text says that
-CANFD_FDF has to be cleared before switching an existing configuration
-back to classical CAN. Would it be better to not store CANFD_FDF in
-so->ll.tx_flags? Another option is to ignore or mask CANFD_FDF in the
-CAN_MTU check, so the value returned by getsockopt() is always
-accepted by setsockopt().
-
->  		/* set ll_dl for tx path to similar place as for rx */
->  		so->tx.ll_dl = ll->tx_dl;
->  		break;
+The fact that this combination has never worked shows that nobody relies
+on the old behaviour. That makes a backport low risk, but it doesn't seem
+to be a reason to leave out the Fixes tag.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-getsockopt-memcg-isotp-v3-0-21d72c15ad1d%40hartkopp.net
