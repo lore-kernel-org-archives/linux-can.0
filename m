@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183335;
-	b=GOneKDqz8+C711EqHy/W3yqGvxzxj0aG4IfU9vmdkjYJeHs5CCUoUo6mfAbn+VfbGg4S
-	 5mde7jAYDUhu6ZWrwetaLPPtCc2BQHHgCq/xAPNzrdvbH+Y1JsM449Ct8UrHGAHD/KfTC
-	 6G+Vx0T3fcEb7rtdqD0fpbq5/0i9JWmFf1jylxozVG+8LL+vOoGeFaY6LSDB7G9cWloze
-	 /vBCrW+WQyFKaov4URbJqWRLlpAQEeiRdpixcEegEtI5F+RR5sHhiLVDM1n9+RaiAPJzb
-	 XikZtsKJHG7QbCtrhr54NjwMduiOo8IODRtTRik+5sdVXEgx72xdON8uKK0B5LRmmKA==
+	t=1796183336;
+	b=am0CZnFeDJbv70AbybuIJ5N0KY6NUfyGN4NAiw9nAWCT2awRQQerfCs5bDOX1V1cvkl8
+	 lvbuJlDNs5FbrVNoQV0wXoS6kwvUUu5Zg0XJaCdPg3ZqsLa+qGgd8O/VrVRh6U5AHU+6T
+	 PT+b/2aKNufhhVKCerFi2Bwqk7oJYeNILg2uNV4krr4O4vkknidV+qqAVYNI7YPemkOLt
+	 G8V1o4vfu84zIPiv3hhw2NkUDkZJKi870eR+Xzg7/+LukLrdZp9tJ7+u80bpFFw3WJ+se
+	 XNHDK/gZSBFIZ5hDsKd29bQpxy/Mmn4r2AA6PyZzTRc2e7cjiPfE31Ubh4Thg//Z0Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183336;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=YZijqWxpbmfW7LjBc+sIjBrt/KixxaUO2VdcWHcSphY=;
-	b=OhMyR4j5E6bNQBCzkNPLCVVxKoR8C78jTotoaftV5T6ffPK0h5+w+GmvzKueiaD4MXjz
-	 Y2DNArdtpWYDwTMH4J2vQ8sgGbBJlRsBH4Caq353lPaEAEGA+XGv3GGLfxrEO39nY0fGZ
-	 u/ChmV7mazWd+zaCFDCSS/76feluNmdhQX3nDCOtF55djSSgj1/StGztSWPoY3mzC2kEy
-	 cAlBS3M9Y+lMnNAsle2HD7tJ8bNF0ZUJ0AC26lwZOEz/SPmkTGq3YvUJQ/3L3gmJMwO+/
-	 Kho0ZHQdoR0y47R3Lv1JnVJ3aUFj6wR8VBFY71Mj9PVr5Oer6RfrStoYCUT9C6hOdIA==
+	bh=ZQYCuKtrR++OpNYoEJnKaycaVuVMDrSU9DTUyB+A8OM=;
+	b=ZwGTIncPAHc7rdgBKFLCK9wUTd4N2cd8u9Xbwg7aO/TUrHiSPXRRtjTA0PmUgldAZSIC
+	 TzgsqC4riOnxDHo6V6/WwxY0Qx6nwYs0NWv7nX0w5RP4wBnYKjJKxSAxmrQfiJqD0ZRZQ
+	 LwVxOYDxAgnLswHhXP7hSwHxExRxr3QBE/3UZy3MVboRBTtYEykOZBZQ6ishOSNWKKKtP
+	 sw0YK6nmiGalU0pGDqxIm6AX0AgmOFhcoec8y+oBjsC8v9uIo4M9SVwpQB4G4oXArtVC2
+	 hJfgTIlndyGqs65wgOkVLc5K+0FuO1NPNTSZyc+YenhSTIFh12F9hNeSpnPmC02Jk2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4tZW97U;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YtRM9FWw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81347606A31A
-	for <linux-can@vger.kernel.org>; Wed,  2 Dec 2026 03:48:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F5A606A31A
+	for <linux-can@vger.kernel.org>; Wed,  2 Dec 2026 03:48:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4tZW97U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 609171F00893;
-	Wed,  2 Dec 2026 03:48:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YtRM9FWw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8B8F1F00893;
+	Wed,  2 Dec 2026 03:48:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796183334;
-	bh=YZijqWxpbmfW7LjBc+sIjBrt/KixxaUO2VdcWHcSphY=;
+	s=k20260515; t=1796183336;
+	bh=ZQYCuKtrR++OpNYoEJnKaycaVuVMDrSU9DTUyB+A8OM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=K4tZW97UTnm+6KXGQ65f8y7rIzdXXG6Cd+TEz1A5JqSK/QrZ2BAyqNNY5o+NnUI5N
-	 uPfJA3iCojxX8jEV9yELJh1TtBVXo42dDcbvlypHi18bC6zg5KM7orb39xLzDxXO+E
-	 NYLXyp7N8xBWIxZ+L/nQALECctdJcTvyjl863RRHUf1Rcar99RRWe2ylbpg5OSMfaS
-	 /qYeGLsw6Rb2lPWmhzi0/b5BQ4MNROSzsKb2r6Lrqf83nHNHQeUfY8mnDMfv7OWrWk
-	 nLB5JMplmB7Lne0s93fo9syRgxCSnOfEdALV4EvdbkzY4MiUNCgN+08DQMnhUQ3nfi
-	 15IfwwddXUJdA==
-Subject: Re: [PATCH can-next v3 06/23] can: isotp: add the frame transmission
- time to the CF broadcast gap
+	b=YtRM9FWwSvo9/TKmDhEZFXcfNoJnwmFiCd9MuQrROawCgNVPwRbKSWxpsrRmK4ZKh
+	 fiXhma6VJAry3ollEFGl2BW1QtKFyR/Y3LnYw3WjeJNAxIjeCGru0RGY7Vd9g6qqkX
+	 DV9qxoa4ZMaJm8Ugn5+yY1sVq6mTv7nPvCCgozn896in7JWFTrUhlcJVG5AcM+ScO1
+	 YN8xhVHQrPbVqZJWic5buJ0rymeYaBDmUbBWJBhRtH0AoeAzVPlz7A+xdVtS/yxN65
+	 +cYP5BBBUAffij8RJnGv5jU8eYgpy9faYTaHFsA/EkphhLIEtK9ycA3EKUsxB7iynv
+	 Rp9eAVAnlHwpw==
+Subject: Re: [PATCH can-next v3 09/23] can: isotp: check the CAN FD tx_flags
+ in CAN_ISOTP_LL_OPTS
 From: netdev-bot+sashiko@kernel.org
 To: socketcan@hartkopp.net
 Cc: linux-can@vger.kernel.org, mkl@pengutronix.de, kuba@kernel.org
-Date: Wed, 02 Dec 2026 03:48:53 +0000
-Message-ID: <179618333394.3142.11462126950162474305@kernel.org>
-In-Reply-To: <20261130-getsockopt-memcg-isotp-v3-6-21d72c15ad1d@hartkopp.net>
-References: <20261130-getsockopt-memcg-isotp-v3-6-21d72c15ad1d@hartkopp.net>
-X-sashiko-severity: Low
+Date: Wed, 02 Dec 2026 03:48:55 +0000
+Message-ID: <179618333533.3142.4629180442411724805@kernel.org>
+In-Reply-To: <20261130-getsockopt-memcg-isotp-v3-9-21d72c15ad1d@hartkopp.net>
+References: <20261130-getsockopt-memcg-isotp-v3-9-21d72c15ad1d@hartkopp.net>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
@@ -62,84 +62,94 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] Commit "can: isotp: add the frame transmission time to the CF
-  broadcast gap" changes how the CF gap is computed in isotp_sendmsg()…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In isotp_setsockopt_locked() (net/can/isotp.c), the
+  CAN_ISOTP_LL_OPTS handler now always runs `so->ll.tx_flags |=…
 
 --
 
-can: isotp: add the frame transmission time to the CF broadcast gap
+can: isotp: check the CAN FD tx_flags in CAN_ISOTP_LL_OPTS
 
-This patch changes the consecutive frame gap in CAN_ISOTP_CF_BROADCAST
-mode. When CAN_ISOTP_FORCE_TXSTMIN is set, the gap is now frame_txtime
-plus force_tx_stmin, which matches the flow control path. It also fixes
-the documented unit of the CAN_ISOTP_TX_STMIN and CAN_ISOTP_RX_STMIN
-socket options in iso15765-2.rst, from microseconds to nanoseconds.
-
-[ ... ]
+This patch tightens the CAN_ISOTP_LL_OPTS checks so that CAN FD sockets
+only accept CANFD_BRS and CANFD_FDF in tx_flags. All other flags are
+rejected with -EINVAL. It also always adds CANFD_FDF to the stored
+tx_flags for CAN FD, so that getsockopt() reports the flags of the
+created CAN FD frames.
 
 > diff --git a/net/can/isotp.c b/net/can/isotp.c
-> index 8817f0ef7fd9e..7b88b3ace919e 100644
+> index aa7bfed15500e..992e8d016e9d4 100644
 > --- a/net/can/isotp.c
 > +++ b/net/can/isotp.c
-> @@ -1292,11 +1292,11 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
->  		isotp_create_fframe(cf, so, ae);
+> @@ -1796,8 +1796,17 @@ static int isotp_setsockopt_locked(struct socket *sock, int optname,
+>  		    (ll->tx_dl > CAN_MAX_DLEN || ll->tx_flags != 0))
+>  			return -EINVAL;
 >  
->  		if (isotp_bc_flags(so) == CAN_ISOTP_CF_BROADCAST) {
-> -			/* set timer for FC-less operation (STmin = 0) */
-> +			/* set timer for FC-less operation (N_As + N_Cs) */
-> +			so->tx_gap = ktime_set(0, so->frame_txtime);
->  			if (so->opt.flags & CAN_ISOTP_FORCE_TXSTMIN)
-> -				so->tx_gap = ktime_set(0, so->force_tx_stmin);
-> -			else
-> -				so->tx_gap = ktime_set(0, so->frame_txtime);
-> +				so->tx_gap = ktime_add_ns(so->tx_gap,
-> +							  so->force_tx_stmin);
+> +		/* only CANFD_BRS (and the CANFD_FDF marker) for CAN FD frames */
+> +		if (ll->mtu == CANFD_MTU &&
+> +		    (ll->tx_flags & ~(CANFD_BRS | CANFD_FDF)))
+> +			return -EINVAL;
+> +
+>  		memcpy(&so->ll, ll, sizeof(*ll));
+>  
+> +		/* CAN FD frames are always marked with CANFD_FDF */
+> +		if (so->ll.mtu == CANFD_MTU)
+> +			so->ll.tx_flags |= CANFD_FDF;
+> +
 
-[Severity: Low]
-This isn't a bug in the code, but should this change carry a Fixes: tag?
-The code now matches what isotp_rcv_fc() already does in flow control
-mode:
+[Severity: Medium]
+Could this break a getsockopt()/setsockopt() round trip that worked
+before?
 
-net/can/isotp.c:isotp_rcv_fc() {
+Say an unbound socket is set up with {mtu = CANFD_MTU, tx_dl = 64,
+tx_flags = 0}. The stored tx_flags now becomes CANFD_FDF (0x04), and
+isotp_getsockopt() returns it unchanged:
+
+net/can/isotp.c:isotp_getsockopt() {
     ...
-	so->tx_gap = ktime_add_ns(so->tx_gap, so->frame_txtime);
-	/* add waiting time for consecutive frames N_Cs */
-	if (so->opt.flags & CAN_ISOTP_FORCE_TXSTMIN)
-		so->tx_gap = ktime_add_ns(so->tx_gap,
-					  so->force_tx_stmin);
+	val.ll = so->ll;
     ...
 }
 
-The commit message calls the missing frame transmission time a defect.
-However, it only explains why the documentation part has no Fixes tag:
+If userspace then reads the options, changes only mtu to CAN_MTU and
+tx_dl to 8, and writes the struct back, the existing classical CAN
+check in isotp_setsockopt_locked() rejects it:
 
-  "As the uAPI header isotp.h has always documented the stmin values in
-  nanoseconds, there is no Fixes tag for the documentation."
+	if (ll->mtu == CAN_MTU &&
+	    (ll->tx_dl > CAN_MAX_DLEN || ll->tx_flags != 0))
+		return -EINVAL;
 
-The old broadcast gap logic in isotp_sendmsg() came from commit
-9f39d36530e5 ("can: isotp: add support for transmission without flow
-control").
+Before this patch the same sequence succeeded. In addition, code that
+writes tx_flags = 0 and compares the value it reads back now sees 0x04.
 
-With CF_BROADCAST and CAN_ISOTP_FORCE_TXSTMIN, this patch changes the CF
-spacing on the bus. Without a Fixes: tag, or a note on why there isn't
-one, stable backporters can't tell whether to treat this as a fix or as
-a behaviour change.
+can_send() in net/can/af_can.c already sets the marker on every CAN FD
+frame:
 
-Would it make sense to add:
+	cfd->flags |= CANFD_FDF;
 
-  Fixes: 9f39d36530e5 ("can: isotp: add support for transmission without flow control")
+So storing it in so->ll does not change what goes on the bus. It only
+changes the value userspace sees.
 
-or to say in the commit message why it is left out?
+The commit message describes the tightening in terms of CANFD_ESI and
+undefined flags. Neither it nor the iso15765-2.rst text says that
+CANFD_FDF has to be cleared before switching an existing configuration
+back to classical CAN. Would it be better to not store CANFD_FDF in
+so->ll.tx_flags? Another option is to ignore or mask CANFD_FDF in the
+CAN_MTU check, so the value returned by getsockopt() is always
+accepted by setsockopt().
 
->  
->  			/* disable wait for FCs due to activated block size */
->  			so->txfc.bs = 0;
+>  		/* set ll_dl for tx path to similar place as for rx */
+>  		so->tx.ll_dl = ll->tx_dl;
+>  		break;
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-getsockopt-memcg-isotp-v3-0-21d72c15ad1d%40hartkopp.net
