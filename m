@@ -1,101 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.103.20.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796223465;
-	b=4sAtuzlzcZVodDKnwjgC/48lrRUljP2WLRQxctucodjNOFfbEClEDzs83QRBh92iYCd+
-	 kLqkHWri9EQYubmBzriH9a94EiGZJFc4jDILuexfyuzD3BNNKUgJMEV/dnL60ed8bxcND
-	 x9DOi/BI+JHZDpLcl3ofu1wb+Ws1wCdLZde6JVy4LwlLscdkUnOGnLHutaXW4IxdgHsfp
-	 rwICVAiGaxHvf7GCntmXjFnvPPEV3zByoMM33R3omMpldpUhduMHFh5pvsP/Z8fBmlIv+
-	 QexaSKSg9MUT+sQyZw+ahcSp5T/zfkOpTjdcksLSWwT2cBeMuTqBuYrLQNyMs+w6IbA==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796231153;
+	b=fPy0ao0UqIZxn2C/+dgAQ84IDZuq29y3o5hUdllIniAZhvbWJt2aUG0yegIHl3eCoRnp
+	 C5uZegstKAkdQUiyxdjjfY+TF4fxwODef349rBZORA/PzpH5S/dhnmfSiJv/N9mHyW5Dj
+	 FeXJwpBwF0021gHC1Fajn3Q0pfOOloFIUVBknco/OcAR6AP80rEUxpiZqBQlg+UMphtpo
+	 yQ3iqxPGopENSc4AhImrQLLyMD5Wy88SAS73FppAJ/GDNzNL9NFt37q45KFUtZiRZCzVY
+	 SVHmPq/MIZeWBGliUfXOdosUpkK4GPOKlXIZesws3SgR7ojxIJIJ6q/4BH/EvgUjvYg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223465;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=jBxJ4BfU6htzCz6sCG7tyWMGfKHvQM9CxRyJXxhk/qk=;
-	b=TAEFCwxaN0bcW/wD6qvuZvHCiJSJACM3eZOJZpw3MoIWf7am0ovvezLxH1F1THJwoU84
-	 dpq8UfeW3lUfqXcL5h41GIXsDpK9kfxanU+1avE0AwoPdlxBiYshkT6o8gGkoXZKiahqY
-	 FGWeX8NaJFcs4D3gwBttk6o/U1w/1RKIXwU2536Z43wtljRHaCpCH/o7WfS52qio1+947
-	 oQlMSzCsI91iWRoReqAEEJ9lTzlsuMz0JU0oq1EbMxI2O7Tv+8h4DaxqWww7fR73BWlqr
-	 ehbsJV2YJOzKXztkyxkf6zbh0sP5zbNqdgU961AONAJu13DEOxpNUekqfkTdN3a5Zzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231153;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ghXLCL+wAsZDpND4kFRBa+j9D1H1nMJxRmJ4XxIh0cI=;
+	b=evMqxGHuv/5GsXY34Wjc/zvDM0svESC7tNCDU38CNUxnpy1E1LAoEC7flo3jtzlUJky1
+	 jpkbLNIWwZFr8DjnisQD7OiG/p8V5LTPnYBp/Mhj55fX8PmOLAu1BSiYHJk5zIIvaOeAp
+	 Ow43WscR+t5Ql0FQ+krFg0g6umlPVLLzJ9ygwp3rkH+9xiOHRcb0DDCNmd8qvAOcp/gOw
+	 /Q9VTmpeHwUYqodLXOeyD7O5LaSk4gXosxEumDRw0hzzxVSD9UmsyJSIbdPh8/YclIzWF
+	 rCvf35PlpZbQIIwhiZ8EQIDDs2RM4TGKM6o6ti4QZKEidiI1dhkzdH/Ia9MFHpuzJ0g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=qexsEuNt;
-	arc=fail smtp.remote-ip=52.103.20.52
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazolkn19012052.outbound.protection.outlook.com [52.103.20.52])
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=BgkoUOO7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA9E606A322;
-	Wed,  2 Dec 2026 14:57:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFA9E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5646A606A327;
+	Wed,  2 Dec 2026 17:05:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5646A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=qexsEuNt
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sl6/4lrUMD7tp4h3yQx/Rx7+OVYFCmeRrzA1Sa2xqVxBZJJ0pZnWZRGzbEHFbWfC4ZlbzJH4KQ8k6Ivw5D1u2IS/VMAkOgM6mVYjlwj22LVsY8o9zKH0v4xUgeFiHx+ZUZx8iUIGpRUraP1ZnVYqp83/aHy259+OgTdmH5BW1VC7FBOP98M2cuFqUOxHoFdNmuNAD1lLgbUJFGOeOygmNc6yL/hEsQQsxR0NH7GKuHLpJ9YA8YcnctV95hvIfdlryK+a+5jifNNtp0Ef08zlD4icA3gLy9/a91kOZ6C/AIIpGCPkTDt6prXFuDZGFi6QcY4iYMc3gHU0W/pfoLrsKg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jBxJ4BfU6htzCz6sCG7tyWMGfKHvQM9CxRyJXxhk/qk=;
- b=jbvkFn55hk4v89/o+Kyij5Bil0k86qZONg/egYASiWYj2V0/x18QVDF59gYYYZ9tp9wPqu/cGJs94LqNczydCyb3y/zb3ypWM/ZoLFvWsJcMS/oE4mLaqq3jvG9K+8des4kB8jNfb+oDgW/rQz+gERPU7JVEtafSm+uqzTbr984//usy9PVrNRtTOYPDcFauxPjss6h0fJpT/Cz/9C6C2hAZ2QkRk2Vr0uBC5JNTym/bTQwWp7ecD3P8/CQdaUft0nKIAc1Jk8B5vVqN02sNzVdW8QWGw2Gs6dMdpOQd9w2Xc/xVqx/Ht6t2MrfilfAmD8Y1qHWDM85XtDo7e4Olkg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jBxJ4BfU6htzCz6sCG7tyWMGfKHvQM9CxRyJXxhk/qk=;
- b=qexsEuNtlC3zYilKiAa7m9P3r12hyOgBtn7vIezN8RW/RTYLkXN2ywr1WbBeNd1zOGfimvq+eVLDG+3iXAdRFHeHTaV9Ev/Dhmdihjc7in9MTGfuWRJhpjJd73Ok19lzPTFNsGsmVkB2IvQRo3B6Ng8WbNc+UTO3gEXKcU2yo8n98xQslP45iNx+nm1EljLVE5vnpdJT4yzdxD/hUbjX283aBwHfgw7JX0urgh0ljT8Tvqv8Kqqs0gGJ12/h8JRRwvNDG0H4QKzWvJk4s7cpLFJPK7TbXR18oLrjQYsBZkzcv0YbcTAHbYMr7HLMxOJwjVtMGfuQjgAElzBxXBtHkA==
-Received: from CH5PR19MB997156.namprd19.prod.outlook.com
- (2603:10b6:610:2f1::23) by MW4PR19MB6933.namprd19.prod.outlook.com
- (2603:10b6:303:221::12) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 14:57:39 +0000
-Received: from CH5PR19MB997156.namprd19.prod.outlook.com
- ([fe80::4f59:5a3e:6e0d:ee17]) by CH5PR19MB997156.namprd19.prod.outlook.com
- ([fe80::4f59:5a3e:6e0d:ee17%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 14:57:39 +0000
-From: Liu Changjie <liucj1228@outlook.com>
-Date: Wed, 02 Dec 2026 22:57:34 +0800
-Subject: [PATCH can-next v2 4/4] can: flexcan: document SpacemiT K1
- hardware features
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID:
- <CH5PR19MB997156B61660E31688E1F05772AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com>
-References: =?utf-8?q?=3CCH5PR19MB997156F41FAD95AC9CE2D38588AC4C2=40CH5PR19M?=
- =?utf-8?q?B997156=2Enamprd19=2Eprod=2Eoutlook=2Ecom=3E?=
-In-Reply-To: =?utf-8?q?=3CCH5PR19MB997156F41FAD95AC9CE2D38588AC4C2=40CH5PR19?=
- =?utf-8?q?MB997156=2Enamprd19=2Eprod=2Eoutlook=2Ecom=3E?=
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-can@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- spacemit@lists.linux.dev, linux-riscv@lists.infradead.org, 
- Yixun Lan <dlan@kernel.org>, 
- =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>, 
- Liu Changjie <liucj1228@outlook.com>
-X-Mailer: b4 0.15.2
-X-ClientProxiedBy: SL2P216CA0107.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:3::22) To CH5PR19MB997156.namprd19.prod.outlook.com
- (2603:10b6:610:2f1::23)
-X-Microsoft-Original-Message-ID:
- <20261202-can0-v2-v2-4-07ca7f8b58a9@outlook.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=BgkoUOO7
+Received: from pengutronix.de (unknown [185.104.138.144])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C3755205BD5;
+	Wed, 02 Dec 2026 18:05:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796231146;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ghXLCL+wAsZDpND4kFRBa+j9D1H1nMJxRmJ4XxIh0cI=;
+	b=BgkoUOO7sxE0mk6A1wewWp72HPPyNuP2pHyhMwKtz5odyR+lEyxzfN4N8IGJEjvOJLdXH9
+	i0N27NCFKkSx3Wh/pPqU0bcD8EEzH4V/JCD1pG+DZwFORLzSsqbgWLSBjf6LI9oqRRNnXr
+	Yybtlf2IJBh3Skpi8gfCCB3XN5kI6PWcCnxucISOyttVdcJhjX3QonsPf+7TzbR6hE8fj2
+	cjBDkyqIpVX3vY4GWfAEHpAZWoZeEqnFV/prAhlfWxgVCaXXH6qGLXC/GRXtvgphvegYGn
+	7XsEz/3P/1tFhy4rf5uJFYiW859C3kxBvc8Isyb0QEzKC6yY1k1uVjKBVuRBQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796231146;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ghXLCL+wAsZDpND4kFRBa+j9D1H1nMJxRmJ4XxIh0cI=;
+	b=FFBNQEEOBT+isV1BvobPIU6gRjGySPb3OP1kyFsBh89yhdXg87Pku8Pg6hnBtnrgla7tJj
+	DzjFRRDAhRqvGIXjcYpG/An5+hBuH0LT1R8ZGEuYTWwqgHznTPTbeOxz8vj2sME7E2dYjf
+	0cKP+osOF961lXGlP6QcY53y/3GRZdT9iRZO3Onz4FGWRU8GhF19QCEWNI4nHiSc2m3c5m
+	snz2hOxpL2aFOVE6O3GfnarJleQWKdqS5Y4/qMNxiKZ5u62kNk/itCDq863HFIEWPlHgId
+	mfmICUmc0YtfD/cXOqIciCoS5h93DJ3tX/k4NvfT8NoWdx1F2/ZgmUOyvWE9/A==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796231146; a=rsa-sha256;
+	cv=none;
+	b=QG4tRbkqbfrtLC8u52+vcKT9jbuPJ/aosXE6VR1q3jFpj7pk0bIS8npRAgGhWO0UJvI+uF
+	L+w2Vxmfd8bDmTEJ8T82A/bRpk3Nxxk7C+MZr4FNJMuBAQiQ3m8WbYBRI6Pm0CcAuV3lEw
+	cXtQPzJT83NRKLsPksIMTgJWCIRBIRxI+f/u1TIs5D0UjYw2J8YVaNFXGgU2x1BuGBdjUx
+	HsHTKeYvrN3/6XevqZpDBNazU/LULnVVhLDH9pbbs1VqMORrWIdPtmtmsCr8Oj3vjbW/5b
+	yLM5Cv/a3tAbDgQYUvnFTEsAMlgfnTFQBtqzk8wJ5QqPB292GAgVQ48lMF0zqw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	linux-can@vger.kernel.org,
+	kernel@pengutronix.de,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>,
+	stable@vger.kernel.org,
+	Marc Kleine-Budde <mkl@pengutronix.de>
+Subject: [PATCH net] can: mcp251x: deliver the TX echo before RX frames of the same pass
+Date: Wed,  2 Dec 2026 17:59:06 +0100
+Message-ID: <20261202170513.2552933-2-mkl@pengutronix.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202170513.2552933-1-mkl@pengutronix.de>
+References: <20261202170513.2552933-1-mkl@pengutronix.de>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -105,108 +96,136 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH5PR19MB997156:EE_|MW4PR19MB6933:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5471565d-c146-4710-5536-08df50849bbd
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|5072599009|51005399006|6090799003|15080799012|37011999003|23021999003|16051099003|24021099003|19110799012|8060799015|25010399006|260925184616899003|26104999009|3412199025|440099028|4302099013|40105399003|10035399007|1602099012|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?N2pYYVlldlErKzhzV3F5Y3JJK0g4Tm52aXhOODFSaHZMN1lPbTJDbVQxSTZx?=
- =?utf-8?B?RVZReU5CT0VrYVJ0NGNTdmJVc08venhUbm8vT3NwOGdLb1BiN2Q1MHdnTlN4?=
- =?utf-8?B?UFpHU2E1YW5EQXJLZFMvdHNGWTBJWWw2cHV0M3NDQmpnZVhOd2FNcEJsV2tz?=
- =?utf-8?B?TW9GNW1maWNBVTVvbjJRdStBUjhXcm5tK0pHaTlXNkh2bVg2K0x1ajdtVHlJ?=
- =?utf-8?B?N0FzclNHRUwwYWcvWWc4dUttaUxSZXYyTnJndGY5TFBrYVNPY041YVMxT092?=
- =?utf-8?B?Z3dJVkhveGJHTEdPSmdGYW5ISVVhelpvRzF6eHJib0lheDVJWW90U29GYW5a?=
- =?utf-8?B?VEVjSnFpbTZNc2xwSTVtekcvWWJXM3dUUU1oY2ovYS92dFM1b2RxQXNCeEg2?=
- =?utf-8?B?UjQzY0lmVDFCdVlVSitmN0IxVXFtM0VWQ3UrZlhHcFNFSWdGOXZvRVFGR3FG?=
- =?utf-8?B?dXZtZGZ4a050QVFZSGd1RzJVVnhOZU5CN05zNEtmaXlTb0hxME81eC9jendx?=
- =?utf-8?B?NklLM0dBc3ZSamMyTUgxd2N4b2RyV0RVSFJmMEYrbDRRZUEySEN2SU5HSU5a?=
- =?utf-8?B?MjZaMWZQbG1oNlRoM3gxVTkwMzNjV21MOStkOGtpOGJQams1VnowL2JMUmtD?=
- =?utf-8?B?aTFqaGxwNSs5L2RpTjlvcWxDUjFUdk9nMk12VXE1bllFYTQ4dGw0cUhsanc5?=
- =?utf-8?B?TVhWZlYyQWlmNVI5eTlxdXphS2hReHBDa0s1dWd1cldSMXYxRkliTFcwa1NW?=
- =?utf-8?B?VWx4VmhUdkdBSWlPbEw3MDFTOGhWakp5Y3BGMHcwd1pFWlJoZWJ3L0NhZml5?=
- =?utf-8?B?Mitlc2lZSEd6SFkyZlo4cmdtcUgyUUJzaG5hc3lTeEZVc2ZnS1llSkhCbVU4?=
- =?utf-8?B?cU5UUzVsWFovK1Bzc1AyRDNWYlN4VW9lRGM5eW5iVTVXc1NtSjFVZkVXWUpl?=
- =?utf-8?B?dWZPbUhoYnY4MFM3YklNZ2NOSUNNRVhORlRsb1l2UG5tN2V0M1dHdm1aTTNj?=
- =?utf-8?B?dE9qNzNyNXZwQkxScm9sY2VGaGpxMW1qU3ZqR282RzVBbHFvcUNjTUY3Zlgz?=
- =?utf-8?B?azRmRnFSNUczRGY3WDZvbDJVdHVPZVR5NkgrVW02RndQQXZZS3JnNlp0Tmt5?=
- =?utf-8?B?bmtsS3dhY2x0UGFVczBVN2tESnFXMnpsbmxHWjZSMFdEWW5seEZrQWxPdS9G?=
- =?utf-8?B?VURvOVhESGZYbXlXYVdGUTNUaGVjVFRDV2xCTmZIRW54a293aUd4WTV3Zm9T?=
- =?utf-8?B?elliOVczbi9rZTZXSHRvSlpmV053MlF2TDRqeUQ4RXBNR1Q3KzMwVGtzTmhS?=
- =?utf-8?B?V29SdSt2dkp1cWplNTNLSUZ1VHZLM3UwQ3ovREJFNnZwKyt2TEVIWlFZdEtW?=
- =?utf-8?B?ZXBvNkRRa1B1MzVyZlowN2s3QnByOWxxRzFGaTE3ekVQQWlXdFhUaWRBblVM?=
- =?utf-8?B?cGJmV3ZYQ3Q5Q0ZEY21JZTJFM1h6SElKRW5GME93PT0=?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?N3ZEeklZOS9KT0hpakF1azlrc2xJdDhlaFhyUTFxTWpLRUNNSE5TeFN6dlJD?=
- =?utf-8?B?MDNtaFR5SFNLMXYraytMc3JNUDhVRElLRXZnZlRvU3RkR3FZRUFBUlEyM0Q2?=
- =?utf-8?B?alQzdWZ3SVROYjRxbmtVRllZNkRWcWNXYndEQllmUXpuTFhQMERDRmMvbWV2?=
- =?utf-8?B?S1dnYThuM3Z4K0k2czZHeWYyc3ZyUG8xWDh0VjlCOHQ1clYvbWJZZk4vdVkz?=
- =?utf-8?B?cWl3Qi8wWU5FdThKaXpZQUk1ZnkyZUlwVkpDSkxwSW1uaTFQTDhNTU5UKzZV?=
- =?utf-8?B?ZThrV29hQlU3TVNpYXU0bmJWK0s3Q1pzVUNJbXFKMDVjVENFejRyczRZTWQ3?=
- =?utf-8?B?QU1EODgwS2JDbVZtRnRnT1pacnVTYzVuRWhyOGdqTk9HUFhOUDZWQ1lXZEZw?=
- =?utf-8?B?NHVRUUtRT004MU0yZWRjV0NJdDViL04vSmN5SUpmK0U5UjRRTTh5aEhBYnls?=
- =?utf-8?B?Q1NqV1RmclRydXgxZjVERGU0Z3dKRGc3U1ZmYzBPdW1tbW95dDc4QXEvdW0v?=
- =?utf-8?B?enFETGJDWlJoY3M1ZndaY0U5RkxESldLZ0NrY3FqbnV5ZWdORnZGOFdGSFRE?=
- =?utf-8?B?SW1HYmxEUSsvUEJLYVpDMUpFS1RlcmFuMGZnZnR6eitXRGxIREc0aTIyeVFV?=
- =?utf-8?B?SUxBVWRTL2FnWUR3VktDbGpNU1NncG1sU1lRNUFrVVVLclMrczUzdU9WdkE0?=
- =?utf-8?B?dTFxUEZsL0ZMWG9DUCsrY014L2I0MDlObS8vNWg3REc1ak5tT09VL1VwZ1RJ?=
- =?utf-8?B?SlV5Rm5sQ2JvZjUwZHEwZWVDYnpKTDB1LzVlUkdBcnRaWDJSN1RYd0dveEsx?=
- =?utf-8?B?aTBtT2Erd0VRRnBPL05xQjZsOElabWQ1T0tCMFBCMVQ4K0xvUFZJVitWWnBI?=
- =?utf-8?B?bmVVWkkwVmtlalFFZjV0VVRnd3doVmQ3TklBUmtrYXhDcmMxcy92SmhtMEN5?=
- =?utf-8?B?bmE4L0VNU0ZVc0gyMS9HT1ZXZHNHTEpsSnpjNWM4bFkwdzdrM3g4S05xckZZ?=
- =?utf-8?B?dzkraVcyY2Q0d2lsSXpMdVhPSnVIUHRlaUNDOEloaHp6WVhwVDU3cnF6R1Qv?=
- =?utf-8?B?NXhxVFJhK3oxdkRvZlBGN09wN1hydEN2RUFIZm5qYjExUkdhY3c2VzRjTmt0?=
- =?utf-8?B?bFdxVUpOYjVWVnZEUHgwVEhmc0tiSStuNk1XbWVOeHNVdjE5Z2N6VGN5cjFy?=
- =?utf-8?B?SHRPSkgyOTlTdkdveWtidS9wZVJheG9TMTQyVHNDZFpRVEJrd3VMVGNBRUtj?=
- =?utf-8?B?ZXJtY2huUVlJd1JIRkEvTWNIQjVxcmNUZHg5Z0R3c0pYa25kMjJMMHprS29C?=
- =?utf-8?B?QU8vK0FkWlRpU0YxV25YdDY1ekVoczFDc09EN09LWTc4a0x3TXJNSGMxRWdv?=
- =?utf-8?B?VXZMNEQzQ1pwM1RXYU00V25WVjkzTTh4clV3TzVpdFF5YVJCMURKaHI5MUZL?=
- =?utf-8?B?TVljb0R6b1h0N1o5S0IvWktpRWJXcTRQTzBIWkZpV3JhVDRWOW5MSmpVTnUx?=
- =?utf-8?B?R1ZJQ3VWeW1FbkRCQVI1cFYrOFFveC9hcUJ3ZWdMVS96SVF0S0NzakYxb2Na?=
- =?utf-8?B?SzN0SFFFRjV3VVpyNmFGY2Z3VUxnbWVlNG5rbU5VV0QzN3Zud2NRU0JOZ3h3?=
- =?utf-8?B?aWw1M0dnaEtRNmVLMWJxaW0rRzJwRVdxaS9VbkNHLy9OWkpEc2NoN01JbHJi?=
- =?utf-8?B?UGpRaHJLNkJ2b0Zzd1NxS2NzTVZSWWhVamMreTdnMVdiTXgxU3Y5alZaUWhN?=
- =?utf-8?B?RmRsaXhqbDJVcGQ5cU40cVB0aUZtWW8zRm00QjFra0xoeDBpYlNUVUtRWmln?=
- =?utf-8?B?VkpvKytXb1h5TkVxUlpWTGhiSDZudWd2K3RtQWFqWjEwSTBjMTBxYkpEaitY?=
- =?utf-8?B?eXQ4NDlIeXMxRmdSSW96T0NsMGdKMEVaVWJidXdJWXRuRWc9PQ==?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5471565d-c146-4710-5536-08df50849bbd
-X-MS-Exchange-CrossTenant-AuthSource: CH5PR19MB997156.namprd19.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:57:39.0778
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR19MB6933
+Content-Transfer-Encoding: 8bit
 
-Add K1 to the FlexCAN feature table. The K1 data sheet lists 128
-message buffer slots with an 8-byte payload. The current driver uses
-64 mailboxes in Classical CAN mode. Leave the IP revision and glitch
-filter fields unknown.
+From: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
 
-Link: https://github.com/spacemit-com/docs-chip/blob/06f141f49e02003f18c607056233822a7b1665fc/en/key_stone/k1/k1_docs/k1_ds.md#can-fd-interface
-Signed-off-by: Liu Changjie <liucj1228@outlook.com>
+mcp251x_can_ist() hands the frames of both receive buffers to the stack
+first and returns the echo of a completed transmission only at the end
+of the pass. When our frame has completed and the peer's reply is
+already in a receive buffer, the reply reaches the stack before the echo
+of the frame it answers. The handler returned the echo first until
+commit bf66f3736a94 ("can: mcp251x: Move to threaded interrupts instead
+of workqueues.") moved the receive buffers to the front of the loop.
+
+Since commit 4b7fe92c0690 ("can: isotp: add local echo tx processing for
+consecutive frames") can-isotp enters ISOTP_WAIT_FC only on the echo of
+the last consecutive frame of a block, and isotp_rcv_fc() ignores a flow
+control frame that arrives while the sender is still in ISOTP_SENDING.
+With a non-zero block size and a peer that answers quickly, the transfer
+stalls:
+
+  bus                  mcp251x_can_ist()         can-isotp
+  CF 8 sent (TXIF)
+  FC in RXB0 (RX0IF)
+                       read CANINTF
+                       RX0: FC to the stack  ->  SENDING, FC ignored
+                       TX: echo to the stack ->  WAIT_FC
+                                                 FC timeout after 1 s
+
+Seen with an MCP2515 (SPI at 1 MHz, CAN at 500 kbit/s) on an RK3566
+board talking to an STM32 bootloader that answers each block of
+consecutive frames with a flow control frame (BS 8, STmin 5 ms). In
+candump on the gateway the flow control frame came 0.27 ms before the
+echo and the UDS download timed out. With this change, in the gateway's
+candump captures of 25 downloads, all 5225 flow control frames sent
+after a full block came after the echo of the frame they answer.
+
+Return the echo whenever TXIF has been seen, before the receive buffers
+that follow: at the start of the pass, and again after the CANINTF
+re-read that follows RXB0, before RXB1. In the second case the frame in
+RXB0 was there before our frame completed and still goes first, while a
+reply that rolled over into RXB1 now comes after the echo. The MCP251x
+has no RX timestamps, so the bus order of a completed transmission and
+a frame received around the same time is unknown either way. A reply
+can only come after our frame; the cost is that an unrelated frame
+received just before it may now be delivered after the echo. The TX
+block at the end of the pass only wakes the queue.
+
+As a side effect, the echo of a completed frame is now also returned
+when the pass ends in bus-off with restart-ms 0, where the loop used to
+break out before the TX block.
+
+Fixes: bf66f3736a94 ("can: mcp251x: Move to threaded interrupts instead of workqueues.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
+Link: https://patch.msgid.link/20261128054815.1586-1-congthanh.ml.2509@gmail.com
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/flexcan/flexcan.h | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/can/spi/mcp251x.c | 36 +++++++++++++++++++++++++++--------
+ 1 file changed, 28 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/can/flexcan/flexcan.h b/drivers/net/can/flexcan/flexcan.h
-index 16692a250..8e0edccb6 100644
---- a/drivers/net/can/flexcan/flexcan.h
-+++ b/drivers/net/can/flexcan/flexcan.h
-@@ -32,6 +32,7 @@
-  *    VF610 FlexCAN3  ?               no       yes        no      yes       yes?          no     64
-  *  LS1021A FlexCAN2  03.00.04.00     no       yes        no       no       yes           no     64
-  *  LX2160A FlexCAN3  03.00.23.00     no       yes        no      yes       yes          yes     64
-+ *     K1  ?         ?                ?       yes        no      yes       yes          yes    128
-  *
-  * Some SOCs do not have the RX_WARN & TX_WARN interrupt line connected.
-  */
+diff --git a/drivers/net/can/spi/mcp251x.c b/drivers/net/can/spi/mcp251x.c
+index 0d0190ae094a..0acdab0cd0af 100644
+--- a/drivers/net/can/spi/mcp251x.c
++++ b/drivers/net/can/spi/mcp251x.c
+@@ -1067,6 +1067,18 @@ static void mcp251x_restart_work_handler(struct work_struct *ws)
+ 	mutex_unlock(&priv->mcp_lock);
+ }
+ 
++static void mcp251x_tx_echo(struct mcp251x_priv *priv)
++{
++	struct net_device *net = priv->net;
++
++	if (!priv->tx_busy)
++		return;
++
++	net->stats.tx_packets++;
++	net->stats.tx_bytes += can_get_echo_skb(net, 0, NULL);
++	priv->tx_busy = false;
++}
++
+ static irqreturn_t mcp251x_can_ist(int irq, void *dev_id)
+ {
+ 	struct mcp251x_priv *priv = dev_id;
+@@ -1082,6 +1094,14 @@ static irqreturn_t mcp251x_can_ist(int irq, void *dev_id)
+ 
+ 		mcp251x_read_2regs(spi, CANINTF, &intf, &eflag);
+ 
++		/* Return the echo of a completed transmission before the
++		 * frames received in this pass. Without RX timestamps their
++		 * bus order is unknown, but a reply to our frame, such as an
++		 * ISO-TP flow control frame, can only follow it.
++		 */
++		if (intf & CANINTF_TX)
++			mcp251x_tx_echo(priv);
++
+ 		/* receive buffer 0 */
+ 		if (intf & CANINTF_RX0IF) {
+ 			mcp251x_hw_rx(spi, 0);
+@@ -1105,6 +1125,12 @@ static irqreturn_t mcp251x_can_ist(int irq, void *dev_id)
+ 			}
+ 		}
+ 
++		/* Our frame may have completed while RXB0 was read, with the
++		 * reply rolled over into RXB1.
++		 */
++		if (intf & CANINTF_TX)
++			mcp251x_tx_echo(priv);
++
+ 		/* receive buffer 1 */
+ 		if (intf & CANINTF_RX1IF) {
+ 			mcp251x_hw_rx(spi, 1);
+@@ -1196,15 +1222,9 @@ static irqreturn_t mcp251x_can_ist(int irq, void *dev_id)
+ 		if (intf == 0)
+ 			break;
+ 
+-		if (intf & CANINTF_TX) {
+-			if (priv->tx_busy) {
+-				net->stats.tx_packets++;
+-				net->stats.tx_bytes += can_get_echo_skb(net, 0,
+-									NULL);
+-				priv->tx_busy = false;
+-			}
++		/* the echo has already been returned above */
++		if (intf & CANINTF_TX)
+ 			netif_wake_queue(net);
+-		}
+ 	}
+ 	mutex_unlock(&priv->mcp_lock);
+ 	return IRQ_HANDLED;
 
+base-commit: c1c39137dcc3134010566ff29a81c93124efa539
 -- 
-2.56.1
+2.53.0
 
