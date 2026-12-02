@@ -1,56 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183339;
-	b=dtl2AJb3RJG9b3QdE3ieG7BM+QbIQja6JSTmD2MZi5OpstJJ0LD8scsYZhREvgS7rkg5
-	 h/MiLZf77uqIWX+FLlPyboMPDNWSkrSRzR1LXxjY4yALXK9PWHmqJlr4xzeIz7jbiXu9f
-	 wRJf6/fe0RNMO1RglMLQ6bU6Jc5aM8QukzkejaBque6GNWeKS4N/nXtjHOtG2CR7qFNxf
-	 UIBwT674FlG7lj3/aNR7J9uzHg0zDyQVLCxXwFhyOV9iLGvfmd/NJY1qoNZ17CagVH+DX
-	 HYWD2vL4H+AVej5vff1pS1zqSZZLkdlsez3I3X8fWnORxmd10jSbcV5pahw+YlvZCag==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183339;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=U5apnqnpysRItYMfbQnsgTxg17rn13H4/W60f72Xij8=;
-	b=UNp0t2aXfK/mYLK3zYQpJCML3YR/WTgbwB0+c05moHRpJqbPMT+34YxMNKYRNsgKLbxw
-	 a3+3XubjqXBgP4PRzvAV6HUOlCo27KbsYyE3xz6nDXw8It3VjMllsaulPG+mUtM890SWb
-	 ynf5+NivXsYnntTqaGj8Xolu+CruwyMQfVH9FUXm9U0cNVNRuIClh2VJfnhhliaIaFJuk
-	 bjVcrAU+XST0/JIe8iRgVeAGoO2+GaygPV2W6ukBiRQcCHOkAGKXvlZ5uog/Xf+U8/bRY
-	 8KOzJ0cIQDDcToGQ29b//r2DwphiLd96A9fwe8dROCnGlAVYojLIWRHFiorpWG3e+ag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ENyj+DtR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796195049;
+	b=bP0DiIvX7wPy87SmDkVrvlSbjIXvDbCFypHfEAZmUME5KqSUVZAJCCm5yNvuHy1EhlTu
+	 qmKcBdIwnsb43OEIaXSA/CFqpg2PZweXnY7y8A+sQYq7kYTnddrd3pUe0WR4D4XDIE1pN
+	 tVzb22Fwyl87uydJo8zDghymbdtNmKYU6jBm+sdNUlYRHCwaJbhdL8uq9dwqhM/7xp1AK
+	 1ocm8xt87VNrSkTsUTxW/O0PpZgJHgLSaDKXWFsSGJB2DJcDSYh7x/70yWvUMfFRGVUYd
+	 qo/ftn9LHfs3ZaISP3/WFgd8Z4XrJvWKDaIq37VxfDptluTB1sgciRnMbQDeEfDFgww==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195049;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=jYGEnPA7oTCMxuYBF1q+ozItU4wOVuwVDZhEASJyZcs=;
+	b=u1VoH6mGiETmG4nqfD/aQaK+rxgsWLy3+qyX8sJFWSA6HHVPQHZm7g1NXr95n167lXRQ
+	 r4PMxJ/9tXKAk4necrPWRy9vesQw/bobbM+g+6vo9HWh3Z5cH5tnAvqIoxHKBSqw4YdNo
+	 ANeM3sh4E+iPOe7X+aiwLnF74AejggzsYWyBQQE+g1Lv39uI2O5CY0N1qZ1saGGPG2LXH
+	 Vx+0OG3qjdPkbNCuiGF4Epw93XWOXWHIFcsuDZQn6QtRw/93WzCZBdjyH7PkkEiBM7Xja
+	 EAkcBhbB4S+xs+hEZGSGXx/FwcYLRpljKVuC/qh+26JBEHa6wE9CjU7xexflbPtNqkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=eELxJxle;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39C69606A31A
-	for <linux-can@vger.kernel.org>; Wed,  2 Dec 2026 03:48:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0BEE606A31A;
+	Wed,  2 Dec 2026 07:04:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0BEE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ENyj+DtR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44FBD1F000C1;
-	Wed,  2 Dec 2026 03:48:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796183338;
-	bh=U5apnqnpysRItYMfbQnsgTxg17rn13H4/W60f72Xij8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ENyj+DtRCvtbGT7ZNY7seVYcjUZRTwQFfUKBs+RIgqeBEFhZd/P1QNcgTypxBvMIa
-	 840GZ6BdH62bcwwpkdXa/Ozf57LpFqZMI8zPR9yVtOTnPAKinopbP3fk2nVM2GzNVx
-	 wXgApSQo95BIKenWBVGfuPBWvpRE2gilQ16kcBCzbpPtriznxFApGHqcB0SSmyzNY1
-	 MlcOSrB5X+hzlq/NHEmyHFobVSW+utQWpvuFMMxaR47/jEiKWlnnhlBhRHmWZyZiAy
-	 Wf/aJneQT4gkS8EC2H2gC4ptaTCx4RDSCT5Gaz4jWug0/Rtibr1SXuzVEefjZ/HNQJ
-	 CvPyw+HK0pRDw==
-Subject: Re: [PATCH can-next v3 14/23] can: isotp: check the minimum FF_DL
-From: netdev-bot+sashiko@kernel.org
-To: socketcan@hartkopp.net
-Cc: linux-can@vger.kernel.org, mkl@pengutronix.de, kuba@kernel.org
-Date: Wed, 02 Dec 2026 03:48:57 +0000
-Message-ID: <179618333779.3142.2308186571518228389@kernel.org>
-In-Reply-To: <20261130-getsockopt-memcg-isotp-v3-14-21d72c15ad1d@hartkopp.net>
-References: <20261130-getsockopt-memcg-isotp-v3-14-21d72c15ad1d@hartkopp.net>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=eELxJxle
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CC934201865;
+	Wed, 02 Dec 2026 08:04:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796195045;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=jYGEnPA7oTCMxuYBF1q+ozItU4wOVuwVDZhEASJyZcs=;
+	b=eELxJxle8Exh/BTi4Ktk9RibF71hLOz4Kyk0Gi4jZCH+IKn2EWEY2MM2ylaHGAiLOKYLB6
+	Q80ZxUGBriD1cjgF+UpOcePTDJ/xDf1Z/upq4tOc90NnJfC7d2f7pAy9ZZCt+BQq/n4R50
+	tlrlk5+pysJLeOSBEc6nwYS7Pqi5x9TH4Uj911W502M5auKrEa3/jnDUtrbR7AFry/o5W+
+	w785nn/sS6+WzxnAWe3iTJbZT5f0jRa8s/8vfDXE3shbGru+xMfULlgCHHYXDANvhrr+qu
+	dQmLjjltXET75Z+KutkqyrX+kmnIao2gXByjstyxYC40OVrFlWdfXGepEoeinQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796195045;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=jYGEnPA7oTCMxuYBF1q+ozItU4wOVuwVDZhEASJyZcs=;
+	b=QL255O70jqW5BvcVSMRiRCfcRnlkeXqZypEUj7U3rsaEUWpfDujgU6eeg+mFsooCyuOWxs
+	laOaH5kW70tTMIMpXv5HcwqYuhXrQLMSXBJFh9CSEqFKnY5xnH91zCwj55WGD7mQ3pFQhz
+	CImoHQsPSrPivCt4Ed70asNMBQ8t/u9Qi35sCzEy/42/SM6ALjZP8EqhPjNbo6fwIUe13R
+	VI/RiFjfSRby/w7nbdzetkWcNRh0KuCYXfn/8hTLcreOqAFip/UVOwyk/V/OrA3O+5IdmI
+	nB3PccNH5fwyhHpKAiE1Qp7JrhcqBH8tu210wQ/1G4uLyecJVha3FhC9IXf7Rg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796195045; a=rsa-sha256;
+	cv=none;
+	b=I5/sbtDChI0xfvI/NrkDWzrVIaRQAQQxJvhyWkvYuMr/lIbdv8k/XnkobWtLTF7ZFf1L5o
+	9vTpjpFIsyDRGUJDW41E+jJa5P3e7W0OmEN0FCb/javIDy0rJ5XB5vdMvWYrnvPQ8rCnX/
+	Ski+cq05/u3qC5RNnQJUf5jpjljuaAHiWHdaZUF+vDDO5UwHa5l9xX/JJrj3iG3BQIr+Rm
+	hD5+iTUFwLjuHJrM4cUvPTy7wxwhL7Ns9nFz7A/yzffhLOibkKBRfxhDskfzepNlbfFrym
+	r92/GyiEhMHXCRrnxJ3XyGoaxvfmhiBR4DR/vYHh0zFQXH77dcSpRRCsKGwqtw==
+Date: Wed, 2 Dec 2026 08:04:04 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev-bot+sashiko@kernel.org
+Cc: mailhol@kernel.org, socketcan@hartkopp.net, wg@grandegger.com, 
+	davem@davemloft.net, kernel@pengutronix.de, linux-can@vger.kernel.org, 
+	ssureshmsd7@gmail.com, 25031212351@stu.xidian.edu.cn, stable@vger.kernel.org, 
+	byu@xidian.edu.cn, wencheng@xidian.edu.cn, kuba@kernel.org
+Subject: Re: [PATCH can-next v2 1/4] can: bittiming: fix divide-by-zero in
+ can_calc_bittiming()
+Message-ID: <20261202-efficient-dragonfly-of-grandeur-084af2-mkl@pengutronix.de>
+References: <20261130-bittiming-fix-conversion-v2-1-36e8a0275923@pengutronix.de>
+ <179617365740.3142.9703576724478254959@kernel.org>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -60,84 +90,51 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="4lcney4yuas6yzqz"
+Content-Disposition: inline
+In-Reply-To: <179617365740.3142.9703576724478254959@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
 
-Low priority / nit picks for your consideration:
+--4lcney4yuas6yzqz
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH can-next v2 1/4] can: bittiming: fix divide-by-zero in
+ can_calc_bittiming()
+MIME-Version: 1.0
 
-- [Low] The commit message gets the old receive behaviour wrong for one
-  of the two FF_DL cases it describes, and it does not mention an…
+On 02.12.2026 01:07:37, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found more severe
+> issue(s) in other patches of this series. This mail is only an FYI, in ca=
+se
+> you want to address the nit picks below when you respin.
+>
+> Low priority / nit picks for your consideration:
+>
+> - [Low] The commit message misstates where priv->bitrate_max comes from.
 
---
+will fix.
 
-can: isotp: check the minimum FF_DL
+pw-bot: cr
 
-This commit changes the FF_DL check in isotp_rcv_ff() so that a First
-Frame is ignored when its FF_DL would fit into a Single Frame at the
-sender's LL_DL, as ISO 15765-2 requires. FF_DL is now compared against
-the maximum SF_DL, the same way isotp_sendmsg() does on the tx path.
+Marc
 
-> The rx check in isotp_rcv_ff() added a SF_DL escape offset for LL_DL > 8
-> on the wrong side and only rejected FF_DL < LL_DL - ae - off - ff_pci_sz.
-> So it did not even ensure that a CF is needed. It accepted FFs whose
-> FF_DL fits into the FF itself (e.g. FF_DL 6 for LL_DL 8, FF_DL 61 and 62
-> for LL_DL 64) and FFs whose FF_DL fits into a SF (e.g. FF_DL 7 for
-> LL_DL 8). In both cases the receiver sent a FC and waited for a CF that
-> a compliant sender never sends.
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
-[Severity: Low]
-Is "in both cases" accurate for the second case?
+--4lcney4yuas6yzqz
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Take classic CAN (LL_DL 8) with FF_DL = 7 - ae. That is FF_DL 7 with
-normal addressing, or FF_DL 6 with extended or mixed addressing. The FF
-carries only 6 - ae payload bytes, so one more byte is still needed. A
-lenient sender that segments such a PDU does send that CF.
+-----BEGIN PGP SIGNATURE-----
 
-The old check in isotp_rcv_ff() accepted this FF:
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaw/C4QAKCRDMOmT6rpmt
+0iZYAQC7TisfJa+WTExW2nJmi6jqXLYhWKIh5roPXbMApu3aeQEAqcWaTKjU9/1A
+sWwZiRmyJkytJiHxQOfhw0/uc8RbkwA=
+=huaD
+-----END PGP SIGNATURE-----
 
-	if (so->rx.len + ae + off + ff_pci_sz < so->rx.ll_dl)
-		return 1;
-
-The 1-byte last CF then passed the short-CF check in isotp_rcv_cf(), and
-the PDU was delivered to the socket:
-
-	if (cf->len < so->rx.ll_dl) {
-		/* this is only allowed for the last CF */
-		if (so->rx.len - so->rx.idx > so->rx.ll_dl - ae - N_PCI_SZ)
-			return 1;
-	}
-
-With this patch, sf_max is 8 - SF_PCI_SZ4 - ae = 7 - ae, so the FF is now
-ignored:
-
-	if (so->rx.len <= sf_max)
-		return 1;
-
-rx.state stays ISOTP_IDLE. isotp_rcv_cf() then silently drops the CF that
-follows:
-
-	if (READ_ONCE(so->rx.state) != ISOTP_WAIT_DATA)
-		return 0;
-
-Ignoring these FFs is correct under ISO 15765-2, since FF_DL is below
-FF_DLmin. But this case did not hang before the patch. After the patch,
-Linux no longer receives 7 - ae byte PDUs from such senders, which it
-received before.
-
-The hang described in the message only applies to FF_DLs that fit
-entirely into the FF. That is 6 - ae on LL_DL 8, and ll_dl - 3 - ae to
-ll_dl - 2 - ae on LL_DL > 8. For LL_DL > 8, sf_max equals the 12-bit FF
-payload capacity, so the case that used to work only exists on LL_DL 8.
-
-This stays true at the end of the series. The later commit "can: isotp:
-introduce CAN_ISOTP_MIN_TX_DL" only replaces CAN_MAX_DLEN with
-CAN_ISOTP_MIN_TX_DL (both are 8) in this check.
-
-Could the commit message describe the FF_DL = 7 - ae case on LL_DL 8 as a
-deliberate tightening that changes interoperability, instead of a
-transfer that used to hang?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130-getsockopt-memcg-isotp-v3-0-21d72c15ad1d%40hartkopp.net
+--4lcney4yuas6yzqz--
