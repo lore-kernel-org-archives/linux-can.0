@@ -1,91 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.221
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796283278;
-	b=m8Wq4WFM7Tm26HiaBZexnPXBKtqhtuVf5eZydNhnlW4lIUfTX1m3Fr5IQTvQoqprE7/u
-	 RWhePH0g3gdS0gNFyI1a5br0vK7idr0uTVOsTNel2WRbzZ6Pvci55sH8i2mCsraygTCkO
-	 AbqOysjpmuDbP+mlFBe5TUHxHSVUjNlmcDThKLMd1qk02E4IULSg9223Qt8hZCyE8XrDP
-	 70r/1FdAx9fkuX9O1ylbdVHpH4tKeVxEi+8as8j782iKcLdVQTYcb1lh85hG6pa+hooYU
-	 NxwyMlrJAoXvFcw6w+kUzR1lFgohvwO84j5RCVU0sboGYc1nRUBMTyQ5ytjUqs5BbhQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283278;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ART5yDOYb2Ssaid5l2hsbPemVlFgpcPNTyR3NaCMrDY=;
-	b=3lusqqP7D5CA8DVhyNvsy/I0sbn1Q1GtMMOTkkqKRMHUbm6qk/B/U/M2amf1/X3KwtVO
-	 cByQVAn+tsml4DbNwGSa71qf9s6YdHU1YZHVqiuixu2TvzI5ViZP5lBmX8Gv3xPNCKooI
-	 ZwL3ksU0dxk8khZFQIAzjkZtOUioVPLXW6TFZ2J0u2RLjy41acHC4uUEAFrT5HuMqXn8P
-	 kguUTkc8BvN/gWMuJruNRZGUPizX5dintUpkHS6acVzfqg4u990JMJ+XQPeoH5OpbGCuo
-	 FHV8H1vDK1d+s4WFwZjCN28CKgh+CQUgf/Y0FPVR4/ZDNEsoCOTX/Ld3t+NCadsZqHw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hartkopp.net;
-	spf=fail smtp.mailfrom=hartkopp.net;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=gqUQIr4e;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=ogSbidQD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.221
-Received: from mo4-p00-ob.smtp.rzone.de (mo4-p00-ob.smtp.rzone.de [81.169.146.221])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.169.186.156
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796286634;
+	b=RIxbjsyvcBA/2PsFdfDZiTgJ9LqnqWaudGIBk6VzM1d5818ONI76Cld99dcAcTmMWl0J
+	 yY98I9EF4Ahiuo09Z5RN9yjg+WAk+n2PlgXfFXMByIrj8kgq4nQpTtnOXwpdHFhM26Ar4
+	 MqySIZF+ldJ9ETeuWBj/QXhrmO8gKyaRerZr3jSBbR+MhRxnHDekhfvIZn/22LBfOymu8
+	 lSsctE/RzYZd0A1GQLioq2Cdj89xL6lUO/MIHly2KRKSPcdkgeVPTdP2mnRR8NTCXdqE3
+	 8V9Gwu+bMjMLdRdL/okIzwi+72JuXHfDGcq4ILj2SHrQDhePMBes5Hga9slQMqX94BQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286634;
+	h=DMARC-Filter:Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:
+	 X-Spam-Level:X-Spam-Status:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=wzxLWbnzC4vcqVkau2LDFrSzvA8w97+/Vt8J9wtHV/E=;
+	b=OLSWDqgwGPIo8AVxDEdrGb3TunQ06N/EaQ7p2c4NO51TZUxeXVxopEzQW0q+bd/sngZH
+	 vW8A+BK8PziakWYjOvd4NQ2JL6G/7nfAM2vPhhr/vk2d/+83MxbkhLPzzxUrox5PQEWSI
+	 viZyAxaNpqZsrv0wLq4IpRNqQNB7XT023Kcoeu4Cn8p23d4l4bSstlS+uBRT0pviXlCdq
+	 tMRqTLeev9MJChm+ldvPUJm1CGuXhvTcQvMSC0gXJ3A9zRrRxt0v79eXhZu44mTT9b1S/
+	 NLdyEjeiGXBAgTZvlwOnaVSzvRdue1ujgQXjgC7t0MCdSIGq1/g1tANgkiS8/0iw/Kw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ems-wuensche.com;
+	spf=pass smtp.mailfrom=ems-wuensche.com;
+	arc=none smtp.remote-ip=81.169.186.156
+Received: from mail3.ems-wuensche.com (mail3.ems-wuensche.com [81.169.186.156])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04A74606A322;
-	Thu,  3 Dec 2026 07:34:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04A74606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=gqUQIr4e;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=ogSbidQD
-ARC-Seal: i=1; a=rsa-sha256; t=1796283268; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=su6o+TYNAfw5DnsahIdVYfOElgjVA9K3nSecLEYJftjZ1ekFtK3bkymGsFc4ZnbCSz
-    Dv+oSUq3vobgt26IchoSyeMFN/dx8H7kFadQGXEFcIE9IHSO7oQBlmldGFK1vbZasDEs
-    o0O5ap6nwRl5UmFQ5Zrxb9se5cw5IqwJVLbN1NFPneH0TNAC6HDeOll68sWP/phw8dJt
-    f/agRi/HfcapJPZOY2NPhkNKvaGvooXqZqO8DxGt6QS0Vtks5hfbteJYhQ67yfRUVhXu
-    dVY9uu094KIERXjeullwSxSN2f55zlcDXAU87dcLXB7yiBxw7LDEdXuar8HajAjXfVsj
-    QDiA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796283268;
-    s=strato-dkim-0002; d=strato.com;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=ART5yDOYb2Ssaid5l2hsbPemVlFgpcPNTyR3NaCMrDY=;
-    b=TrkupDdUZxbUPqu/stNB+KiguZLRANU4dzFwHCpcj4VzgEoQCnbcpLAsZuNxAAKUJL
-    W1OMSlt3i5EWIbf8o5s2/1IAVR5OdQazPNa0/vdKjc02+5NE/JnkLRQ2ILHRQak9M/YU
-    81mIwulPeZL3V2w+N2mSMPlUNovREPhiNC80Ijun4E/iJeRKLSVF4uYn0fB3Lzw4HnDP
-    Q0L/hfcMmB7HoZQ84ZjqBCd2U1X9gmoh1tudsUTKXg6r/vm2JSdnOp+Xk0r711kbtMDb
-    2GBGkUEiJr4ghD9GPx1tLfQ7tz2mYJg2O0hd31a4Hfh9hBn2gjyqAZ3ip+nDav+s2bhB
-    lg0A==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo00
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796283268;
-    s=strato-dkim-0002; d=hartkopp.net;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=ART5yDOYb2Ssaid5l2hsbPemVlFgpcPNTyR3NaCMrDY=;
-    b=gqUQIr4e4HwZfNyXE1Gb8mUmVJyel6RI6AUqtTdnASIwJby2irDQPoSNxR/wOSLDaV
-    EEd+qqeaydGiDLlvVO7K7QECLEIFp5fsOP6xC6EZjVZ+5a1Mrok4U/sH7FT3xFQlGcn3
-    OubKpbS7OHL6FJ5aQ+c0rPJPL6Z/3RbtCPuGzniXNPtAtO9K6ysjZbd/Er5wZlcayVYk
-    5MjE2AFxS4YlZrG0Drf3o6Mk4QUYsMPp7lvdLQm6Zx/XU8ev52nf7b57Bu7wUk0IbhAw
-    nzgyPQv4gduH0OHUiaJGp/iWWxZKGc1t6LJbJndTrgE2sQ4c6qxkEAH6wQM2JEqRIitK
-    VySA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796283268;
-    s=strato-dkim-0003; d=hartkopp.net;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=ART5yDOYb2Ssaid5l2hsbPemVlFgpcPNTyR3NaCMrDY=;
-    b=ogSbidQDLm8dWiEOhRqAEM2ZyW2nwuj5Snds3HekAWBW9BY4E3D5Rw2qRfghIB60Z+
-    IrYtiTPmmYE940dilWBw==
-X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tRkI16oOSW1Ti/f4Kp38="
-Received: from [192.168.20.231]
-    by smtp.strato.de (RZmta 55.6.3 SBL|AUTH)
-    with ESMTPSA id Kfdf2a2B37YSQeA
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Thu, 3 Dec 2026 08:34:28 +0100 (CET)
-Message-ID: <eae74620-1481-497e-bb38-92345c17887b@hartkopp.net>
-Date: Thu, 3 Dec 2026 08:34:23 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E39606A336;
+	Thu,  3 Dec 2026 08:30:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50E39606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ems-wuensche.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ems-wuensche.com
+Received: from localhost (unknown [127.0.0.1])
+	by h2257714.serverkompetenz.net (Postfix) with ESMTP id BB957FF39D;
+	Thu,  3 Dec 2026 08:30:24 +0000 (UTC)
+X-Virus-Scanned: amavisd-new at h2257714.serverkompetenz.net
+X-Spam-Flag: NO
+X-Spam-Score: -1.902
+X-Spam-Level:
+Received: from mail3.ems-wuensche.com ([81.169.186.156])
+ by localhost (h2257714.serverkompetenz.net [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id k7t1RPGc8zbo; Thu,  3 Dec 2026 09:30:23 +0100 (CET)
+Message-ID: <a2b5ea55-f164-4c64-a445-e04e4ec9bd82@ems-wuensche.com>
+Date: Thu, 3 Dec 2026 09:30:16 +0100
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -96,66 +52,102 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] can: gw: reject frame format changes in UID
- updates
-To: Hungyu Lin <dennylin0707@gmail.com>, mkl@pengutronix.de
-Cc: linux-can@vger.kernel.org, netdev@vger.kernel.org
-References: <20261203023019.109-1-dennylin0707@gmail.com>
-Content-Language: en-US
-From: Oliver Hartkopp <socketcan@hartkopp.net>
-In-Reply-To: <20261203023019.109-1-dennylin0707@gmail.com>
+Subject: Re: [PATCH] can: sja1000: ems_pci: fix UAF in channel cleanup
+To: Guangshuo Li <lgs201920130244@gmail.com>, support@ems-wuensche.com,
+ Marc Kleine-Budde <mkl@pengutronix.de>, Vincent Mailhol
+ <mailhol@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Sebastian Haas <haas@ems-wuensche.com>,
+ Markus Plessing <plessing@ems-wuensche.com>,
+ Wolfgang Grandegger <wg@grandegger.com>, linux-can@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+References: <20261026122616.97845-1-lgs201920130244@gmail.com>
+Content-Language: en-US, de-DE
+From: Gerhard Uttenthaler <uttenthaler@ems-wuensche.com>
+Autocrypt: addr=uttenthaler@ems-wuensche.com; keydata=
+ xjMEX403ExYJKwYBBAHaRw8BAQdAH6upjEl2+fBvb38To5YR8klmnWYXE1u5M/0v/QnkELvN
+ MkdlcmhhcmQgVXR0ZW50aGFsZXIgPHV0dGVudGhhbGVyQGVtcy13dWVuc2NoZS5jb20+wpYE
+ ExYIAD4WIQTrRfhAsMbl/BVv403+3nQ8qXRlmAUCaPYFHQIbAwUJEs97TQULCQgHAgYVCgkI
+ CwIEFgIDAQIeAQIXgAAKCRD+3nQ8qXRlmAANAP41+F5yBM/kf6uc+9SWBob0IEya5+7P87KN
+ 8Q9dE9Q96gD7BoqcfF/raO3h4gBjIwNjBUYmWbqg6vODZeb3rAsMVgDOOARfjTcTEgorBgEE
+ AZdVAQUBAQdAfs9kl+aq5aF434/hOTQbwOMaIZokybywksE3CAj1qyADAQgHwn4EGBYIACYW
+ IQTrRfhAsMbl/BVv403+3nQ8qXRlmAUCaPYFHQIbDAUJEs97TQAKCRD+3nQ8qXRlmJlBAQCJ
+ Kt3liosVXj0P7rw9TJ6D91SUPqBe/GngUWuYnGfoEwD+KYiyt+bNpyidkBHf8zCLx6e65NNh
+ fS5LhYsNr8DFbAc=
+In-Reply-To: <20261026122616.97845-1-lgs201920130244@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-Hello Hungyu,
+Acked-By: Gerhard Uttenthaler <uttenthaler@ems-wuensche.com>
 
-thanks for the excellent finding!
+Thank you Guangshuo Li!
 
-On 03.12.26 03:30, Hungyu Lin wrote:
-> An existing gateway job keeps its original flags when its modifications
-> are replaced by a UID update. cgw_parse_attr() selects modification
-> functions using the flags from the update request. Changing
-> CGW_FLAGS_CAN_FD therefore installs CAN FD data operations on a
-> Classical CAN job. A CAN FD data modification can then touch 64 data
-> bytes on a frame that only carries 8.
+-- 
+Mit freundlichen Gruessen / Best Regards
+Gerhard Uttenthaler
+
+
+Am 26.10.26 um 13:26 schrieb Guangshuo Li:
+> When a CAN channel is absent or register_sja1000dev() fails, the
+> driver frees the network device but leaves its pointer in the
+> card->net_dev array.
 > 
-> Reject UID updates that change the CAN FD frame-format flag while leaving
-> updates to the other flags as before.
+> The cleanup path iterates over card->channels, which counts only
+> successfully registered channels, while the array is indexed by
+> physical channel number. This mismatch can cause the cleanup path
+> to access an already-freed network device and skip registered
+> devices at higher array indices.
 > 
-> Fixes: 456a8a646b25 ("can: gw: add support for CAN FD frames")
-> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+> Set the array entries to NULL after freeing their devices and
+> iterate over the entire array during cleanup. This prevents
+> use-after-free and ensures that all registered channels are
+> properly released.
+> 
+> This issue was found by our static analysis tool under development.
+> 
+> Fixes: a61a8423c71d ("can: SJA1000 driver for EMS PCI cards")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
 > ---
->   net/can/gw.c | 5 +++--
->   1 file changed, 3 insertions(+), 2 deletions(-)
+>   drivers/net/can/sja1000/ems_pci.c | 4 +++-
+>   1 file changed, 3 insertions(+), 1 deletion(-)
 > 
-> diff --git a/net/can/gw.c b/net/can/gw.c
-> index 8a5327d8a00e8..ff2542f388b66 100644
-> --- a/net/can/gw.c
-> +++ b/net/can/gw.c
-> @@ -1122,8 +1122,9 @@ static int cgw_create_job(struct sk_buff *skb,  struct nlmsghdr *nlh,
->   			if (old_cf->uid != mod->uid)
->   				continue;
+> diff --git a/drivers/net/can/sja1000/ems_pci.c b/drivers/net/can/sja1000/ems_pci.c
+> index 986fc8786fac..ff680486a299 100644
+> --- a/drivers/net/can/sja1000/ems_pci.c
+> +++ b/drivers/net/can/sja1000/ems_pci.c
+> @@ -213,7 +213,7 @@ static void ems_pci_del_card(struct pci_dev *pdev)
+>   	struct net_device *dev;
+>   	int i = 0;
 >   
-> -			/* interfaces & filters must be identical */
-> -			if (memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
-> +			/* interfaces, filters and frame format must be identical */
-
-IMO the entire flags field needs to be identical.
-
-#define CGW_FLAGS_CAN_ECHO 0x01
-#define CGW_FLAGS_CAN_SRC_TSTAMP 0x02
-#define CGW_FLAGS_CAN_IIF_TX_OK 0x04
-#define CGW_FLAGS_CAN_FD 0x08
-
-All these settings belong to the "interfaces and filters" category of 
-information that are not intended to be changed inside a uid update.
-
-Best regards,
-Oliver
-
-> +			if (((gwj->flags ^ r->flags) & CGW_FLAGS_CAN_FD) ||
-> +			    memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
->   				err = -EINVAL;
->   				goto out_free_cf;
+> -	for (i = 0; i < card->channels; i++) {
+> +	for (i = 0; i < ARRAY_SIZE(card->net_dev); i++) {
+>   		dev = card->net_dev[i];
+>   
+>   		if (!dev)
+> @@ -399,6 +399,7 @@ static int ems_pci_add_card(struct pci_dev *pdev,
+>   					"Registering device failed: %pe\n",
+>   					ERR_PTR(err));
+>   				free_sja1000dev(dev);
+> +				card->net_dev[i] = NULL;
+>   				goto failure_cleanup;
 >   			}
+>   
+> @@ -408,6 +409,7 @@ static int ems_pci_add_card(struct pci_dev *pdev,
+>   				 i + 1, priv->reg_base, dev->irq);
+>   		} else {
+>   			free_sja1000dev(dev);
+> +			card->net_dev[i] = NULL;
+>   		}
+>   	}
+>   
 
+--
+EMS Dr. Thomas Wuensche e.K.
+Sonnenhang 3
+85304 Ilmmuenster
+HR Ingolstadt, HRA 170106
+
+Phone: +49-8441-490260
+Fax  : +49-8441-81860
+http://www.ems-wuensche.com
