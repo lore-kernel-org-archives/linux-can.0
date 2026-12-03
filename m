@@ -1,120 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297736;
-	b=MHC8NOL9ewxdxnsbE/HET5JzLfLY04vXvRGCi0dbGnsTLMBUJRkf7R8gtwPGsKCSGXvI
-	 dU2EZT0IXTdJlLqANffiYBmxSXhUeMR8/8ZOXigEU72mlru5YFUCtwAXX3PZOU+F6cf4u
-	 a55apSNFm1n/S09qyaPwgkV4OUDnmSGNJ0g/NLUQsrppzj04tCiC5RJll/U+i2AK7oXhn
-	 A8g/C+VnCj0pY2ffw2rn9CmUnhZFCDAyoGcRoZaqQD8h/YQRymI/rwvZnvwF80Q6smIZj
-	 2hJ4vIy+3B+1e28XDDktrfH1SIIutVUipt74nVUDr4qzjgTkqlzO6mOFcYMSTxpTQsQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297736;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FwTOH/1icgOly+Z7dizkxs1PpE49nlTDOXayGW08KL8=;
-	b=i7WvsrrgygZixL84q6FhRDspWjHxI/AhfK0vLuNxdvz55S39+4K/HyGJsvbUg7wRkee5
-	 C7f7wpzqqe1z3+mzKChmNVSkh5wqpQGY8oqLcs7x5ymXjI68M1m35nW9sgLL+oEn5BUxA
-	 crTEiHy6zExgo6vikYq6pICVS9/3tJOgMgui8G7r01x83N41uU4VpZSfXm+9Qe7X5FGmQ
-	 kWN0CaIJ0cT9/thjd2bwUHGsnUMHmQ/kCJiWPacDI72VfEeKxkcB3KncD1DnOYm/LPAKT
-	 zW4mFz5nNRKbUJuRnDQ7hpZmtVS0ma+JcB7k6Y9zrYYB5sOZatzkOYjjzycxqfMQ2sA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NpbqJszc;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="LR/ioE/3";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796298960;
+	b=ShVpilbS53QPUfMGMujB9wj9mdqK1uoD5HbSHjvY9wjAGhyWy/UTLSFPF2FPi0Ep2MRx
+	 ig4Mq2LjvzKCX6RoD2X73CaJve35PcAjgsdbN6pGNvUywSC5dkV1U9jGU5rZ1e9Dt3TqP
+	 +gYKWza9aYvVu7EJP3U1DlDrMULIdPJ4/f0FHuaYGGjLTcu57shxKKbB8KOM6VRnzNbEl
+	 ybh10H0rRuUFGX1ZFL0IpG+YpnJRl6KAxw3pDLpbcdb3X/Rt2NszNq978CSUofG9/nzxV
+	 tPOLmmOLMjmDHC05rGWwbvHQWS53XRLo5Xtu7JObsLsXyAb+8ZumPIbyxbZE+nng6qg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298960;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=qbIT+/PtnlcqyUgHc1ohzRfyiRRDJs7QtTzw388UAIA=;
+	b=k3DputS5THFM2n2eUJ/1Hb9Rg9R86tDIGjhFLi1GI5AwrMuSz7ux+2n0C5zd34xfZs/+
+	 mKA73y4s93o4Jjep7pHW5Q1nhwUh6915B4AylgvLqFHLyuN3IufZrAmZqhDaAcgb7rJxq
+	 andyog0uG0Lot2Cv/ksQH0lzIZdNn/uwJg3RUPgpGzLTgh7y9DgQpCOW0ZgC0zhhYSUbq
+	 GJxkfsrcPKMeLgXYPfgYOR06HoZ3jnaQhbwgpbYeNG6NFxK44CmDKxL2sPENg8rWhFgr9
+	 dawQH69CDSKsAfUMUKd3tHDpfDB4943427Ydsz38i7VQc3RDmVeiM6jVDRnFfe4wEcA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hartkopp.net;
+	spf=fail smtp.mailfrom=hartkopp.net;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=H08BT6v2;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="MijygKW/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.53
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2B98606A32D
-	for <linux-can@vger.kernel.org>; Thu,  3 Dec 2026 11:35:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2B98606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68973606A32C
+	for <linux-can@vger.kernel.org>; Thu,  3 Dec 2026 11:55:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68973606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=NpbqJszc;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LR/ioE/3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796297734;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FwTOH/1icgOly+Z7dizkxs1PpE49nlTDOXayGW08KL8=;
-	b=NpbqJszcp+tQCY8uDZXV8co7feJo9+NeJp0IlBDpmfpa1v7K2595L1ajRJZk3D//tW2pTv
-	xwfJ40YqUVhy7MahPvZ8uYVHaZBqbfZYVxEFOE/FkrVj1Z0jUzT0sI9QIkz/CLusOQUM/2
-	+07WWP1Ab1xyOMFpWtzsE9xnpRJbhhs=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-518-wyvys4ooPQ-szM7x8ckiaQ-1; Thu, 3 Dec 2026 11:35:33 +0000
-X-MC-Unique: wyvys4ooPQ-szM7x8ckiaQ-1
-X-Mimecast-MFC-AGG-ID: wyvys4ooPQ-szM7x8ckiaQ_1796297732
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4bbc86e1eb0so7468068f8f.0
-        for <linux-can@vger.kernel.org>; Thu, 03 Dec 2026 03:35:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796297732; x=1796902532; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FwTOH/1icgOly+Z7dizkxs1PpE49nlTDOXayGW08KL8=;
-        b=LR/ioE/3QNrSVbOSomgwfMTWsFn6k9FOo+svtgRlDlnXl3CRpBOfBFFpVbFoJP9i8C
-         YwXqHEr1PKxCGOQVe9uComDmKUcXHCYYUJmIGL5bmgiCau1gOy1Dd0dRV5Jao+2940zu
-         dS+2yKANXlCsXIONt+utgYVPYLm88WDPzncH4MIm5gjpCxUrjSQ0EVOjgPCpDn9/vaAG
-         VqUfW0344AWdAodInM+ZZtx9Gj72qNygWD8jNVadgABTO2fb5wEUdboScdgVOjL3e+2k
-         Gu6rI/0abqDo6OH4jTKhz7ut14LdpmjPyvgmLLj5/x928GBXi2CaHRK9wsfAYp/NAqn9
-         n2Lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796297732; x=1796902532;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FwTOH/1icgOly+Z7dizkxs1PpE49nlTDOXayGW08KL8=;
-        b=bXE5AML3SSIbYfmwYu/3Yd3yn/Gm4tS/aB5QquNKkvCgM6Vlz1g/jQaq5y+1VHlt1x
-         yBm/liPO5sTcdmjFkZAYUQMLRDV3WbKlfdQA5ib8Cx7Mul1jsyDVa3NgXT3IJA8omTV4
-         p0h26Om37w/04jXdGmtQX8t3AOisXBMhrUW2iJFz1JV6EABjfF1XOMXxaRsMh/xF/fTS
-         k/ViQnqilDfyqHquUxie2Fh//TYS1oIeQNXpV+Oc3tNvXma4E/h1TwQQ8eYY2DUSOBlB
-         fdsG569M7Nxq08QQHl5SlOufQNoS/lXnyjNJm02xlWv7OaRsnM0Tj2YKTIlMGgylwwEO
-         mPPA==
-X-Forwarded-Encrypted: i=1; AL+hErFZv/qDkRG/eVs8ZT7fogMpsHEE3gAay6GLf7WTKb2ktl61g1dj5aNDhvY0306Dhxqm96OyXfWFiLc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/zTqMo4kQvNmULkjW1G5bwq+wyeyRFMuQG/JkASrs/xtizaISu
-	7L6PHbQfhOAobtqeDGsio62Z8lshTNInswA/R6YONFKqdjIFEzv7nDpxD/RZDbfRkfy2XNdO5mt
-	s3zlutnoBnrwUnRWBYp1ZUC7Pt/n4P/sGZyYscKi0NyXomSbXXeosiSs/ft84jQ==
-X-Gm-Gg: AZFdTZe8AEszbS0s5P8Wa+aOhPfE+pHGa7E05PTxn4lmYZfcti5qc+NSMLeTRi+Ojva
-	Pixvno4X0oRHmU7gK3o9t1pidQCdbzkCgLmHsDHgWB9V753RHHYmSMVMfbevZghz3/6SyUIjJhB
-	i9awUSAedXBDBo7EJ4OAcqvmdRa6DeKSbEG3g0zI1cgCGPDqdiVzub1tdZ62GxVChh9PCVKJrlH
-	KfRkqrGtLUt4VWtI/EYawBCQFlYtmTnQskuS2eZlnEGfBMkbmyA5DUgtZoK4x9LRqKvixwGJ7jB
-	2rc9TRAtIsSNfwZ/UZTt3P8OeyCUX7ZQVDEBw33oKx7c4dMI9Ql5kGlyKQqN1RT1qdJibLxzU8N
-	fXnjH5P6Enk/4wi/R1tGdJLsRy3aWzJR711Kj5X/Dqw==
-X-Received: by 2002:a05:6000:26ce:b0:4ac:2194:755a with SMTP id ffacd0b85a97d-4c934096675mr16735334f8f.41.1796297731780;
-        Thu, 03 Dec 2026 03:35:31 -0800 (PST)
-X-Received: by 2002:a05:6000:26ce:b0:4ac:2194:755a with SMTP id ffacd0b85a97d-4c934096675mr16735263f8f.41.1796297731174;
-        Thu, 03 Dec 2026 03:35:31 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67f204sm104975835f8f.21.2026.12.03.03.35.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:35:30 -0800 (PST)
-Date: Thu, 3 Dec 2026 06:35:27 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Seonghyeon Lim <forfortuna@naver.com>
-Cc: Harald Mommer <harald.mommer@oss.qualcomm.com>,
-	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Mikhail Golubev-Ciuchea <mikhail.golubev-ciuchea@oss.qualcomm.com>,
-	Francesco Valla <francesco@valla.it>,
-	virtualization@lists.linux.dev, linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Jason Wang <jasowangio@gmail.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] can: virtio: fix virtqueue use before DRIVER_OK
-Message-ID: <20261203063458-mutt-send-email-mst@kernel.org>
-References: <20261120-virtio-can-ready-v2-0-0defda2af8cb@naver.com>
- <20261120-virtio-can-ready-v2-2-0defda2af8cb@naver.com>
- <20261203033538-mutt-send-email-mst@kernel.org>
- <b03b7612b0387b80fbf979683d8e62fe@cweb004.nm>
+	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=H08BT6v2;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=MijygKW/
+ARC-Seal: i=1; a=rsa-sha256; t=1796298957; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=QQ/WHIDYfgM4QDEBE17EenRkIE3yThA9M8ll17crAjb3fz0/TwmcaEJAGR9VESLJr+
+    1M8o4Dk1jzFNQhgsUOsC4o5IDcVPOg6Hu4SpD5KyU3TuVo4XGEL+GAEzgTlvmhcAFKNt
+    WrlfvCStfBO6Tj7qzysNKk174lKfXlJ8kSqwv5lhugndy+f/qu6EH+Wp5Etbeu1m+zZ6
+    3vGrcmE4mrUW+V/dkl2tHPPitm9H5DC1K7pJvtDx4c3JMwKo2++Ro6y+VMi5wcUleapn
+    gYtDKY+u958vcsLzRgBFfEd4RjYWqFT+GLggx4ciiEym8/33V4JmrTb3Z5twnuJ/5NiB
+    kRZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796298957;
+    s=strato-dkim-0002; d=strato.com;
+    h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
+    From:Subject:Sender;
+    bh=qbIT+/PtnlcqyUgHc1ohzRfyiRRDJs7QtTzw388UAIA=;
+    b=U61IXCD2uToez2j2mAvY/a1RB5he/Zw+f9dFQl8j0DABKel93CRjLo+FqykRQokJfm
+    AHsLLp9sc4C94WC6XnCj7tKxJJbUL53d5nt588tc7HVWPYWk7aNJEc8E+MfLRyW1oOjr
+    tBtLTpNvnSS7ZC1j1LSb3zNTsR/q0bolPKSvnNebwM62HMCzSLR2d2wjThRty/iCqDG9
+    Mnc2zmvCS7yNR4VhSjFYVLlZ7CzgGF4XRi/EcW9LBXxF/MkeLL74DPT4AxsK+rWLngiU
+    dshgiHNjBg4nsjtpYJ686iqvIuyO0x4g1uquvZhe4+2qccNVjSRpEXQyyye35VLZ/FzF
+    L3Tg==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796298957;
+    s=strato-dkim-0002; d=hartkopp.net;
+    h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
+    From:Subject:Sender;
+    bh=qbIT+/PtnlcqyUgHc1ohzRfyiRRDJs7QtTzw388UAIA=;
+    b=H08BT6v2EDOnAoXeYRbaIX4LsgbP56r0x+0vHMlCyxYb3EQwSOdWYdiYAAvRsr+5q1
+    weUNDuu6I45qACfkE/UzjZnPOYDN5A5bBHJEoaPr8ZZP6bHRvgdE3AfpBtaPhVOGJKIO
+    S4gLiLkGxBiLDFyC6a1xOgMbB1B8eL4yr0bd1q+LMnIXZGG1mGacLat4gsFzcJkfVi5+
+    Rog6Va8cYaFJGBdJkcR4MgHmK7qymnagv57l9a8lyZb7iZmbYor+PdC+vTtilQhlg+v1
+    j18pybXGiaKoyE+FCZwUcQoK4HRy5M7eDOYcp4kD6PgaHrFa2pb10RQD4c23HY9FPJ39
+    Ydpw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796298957;
+    s=strato-dkim-0003; d=hartkopp.net;
+    h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
+    From:Subject:Sender;
+    bh=qbIT+/PtnlcqyUgHc1ohzRfyiRRDJs7QtTzw388UAIA=;
+    b=MijygKW/yHYILndId+4lUqktoU6V+lZn8t2/hATNPgVwK/S8AUhzNtizXtxZJN+kSb
+    JgxIIoD6cBPdoWZoX1AQ==
+X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
+Received: from [127.0.1.1]
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Kfdf2a2B3BtvSQq
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Thu, 3 Dec 2026 12:55:57 +0100 (CET)
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+Date: Thu, 03 Dec 2026 12:55:51 +0100
+Subject: [PATCH can-next v5 01/24] can: raw: read socket options under
+ conf_lock in raw_getsockopt()
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -124,33 +97,201 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <b03b7612b0387b80fbf979683d8e62fe@cweb004.nm>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-getsockopt-memcg-isotp-v5-1-bbe89b3d3b71@hartkopp.net>
+References: <20261203-getsockopt-memcg-isotp-v5-0-bbe89b3d3b71@hartkopp.net>
+In-Reply-To: <20261203-getsockopt-memcg-isotp-v5-0-bbe89b3d3b71@hartkopp.net>
+To: linux-can@vger.kernel.org
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>, 
+ Oliver Hartkopp <socketcan@hartkopp.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796298956; l=5179;
+ i=socketcan@hartkopp.net; s=20260128; h=from:subject:message-id;
+ bh=UHPXtlOnOrh414o47THYmq92p/a2vqXaCXk/5ALPRqs=;
+ b=OhirXiQleWkZnKry+fi5uXkVjEPw2kQt+wKw76CJSY+n1l1i1eu5+4Q1GKqqnEam6Du95c8m9
+ Th0StflZbB/Cj3GYDVOv6nZWZidhpCvjVSfz2eLn5guu3fp3I7pPWKt
+X-Developer-Key: i=socketcan@hartkopp.net; a=ed25519;
+ pk=/gU/7/wBqak3kTsTeFbCCqUi9dnh+1i6ITEkfPj/BvU=
 
-On Thu, Dec 03, 2026 at 08:19:27PM +0900, Seonghyeon Lim wrote:
-> On Thu, Dec 03, 2026 at 03:35:38AM -0500, Michael S. Tsirkin wrote:
-> > > +   virtio_device_ready(vdev);
-> > > +
-> > >     virtio_can_populate_rx_vq(vdev);
-> > >
-> > >     err = register_virtio_can_dev(dev);
-> >
-> > But this means device is now enabled on register failure.
-> > You have to reset it on failure then.
-> 
-> The failure path already does that: when register_virtio_can_dev()
-> fails, probe calls virtio_can_del_vq(), which starts with
-> virtio_reset_device() before deleting the virtqueues. The same goes for
-> restore when virtio_can_open() fails.
-> 
-> I can add a note about this to the commit message if you'd like.
-> 
-> Thanks,
-> Seonghyeon
+raw_getsockopt() only takes conf_lock for CAN_RAW_FILTER. All other
+CAN_RAW socket options are read without the mutex, while
+raw_setsockopt() updates them under conf_lock. CAN_RAW_XL_VCID_OPTS is
+even copied to user space directly from the socket, so a concurrent
+setsockopt() can lead to a mix of old and new values.
 
+Read the option values under conf_lock into a local variable and copy
+them to user space after mutex_unlock(), like raw_setsockopt() does it
+in the other direction. So no user space access happens while the
+mutex is held and a stalled copy can not block raw_notify() under RTNL.
 
-Ah, right. No, no need I think.
+CAN_RAW_FILTER is handled in front of the switch statement, as it takes
+the mutex on its own for the duplication of the filters. Its code is
+not changed.
+
+The socket options have been read without a lock before commit
+"can: raw: use a private mutex instead of lock_sock()" as well, so this
+is no fix. As the only visible change, a failing copy to user space for
+CAN_RAW_XL_VCID_OPTS now returns the clamped option length together
+with -EFAULT, like the other socket options.
+
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+---
+ net/can/raw.c | 64 ++++++++++++++++++++++++++++++-----------------------------
+ 1 file changed, 33 insertions(+), 31 deletions(-)
+
+diff --git a/net/can/raw.c b/net/can/raw.c
+index b69eaadc5e93..cf1770432dad 100644
+--- a/net/can/raw.c
++++ b/net/can/raw.c
+@@ -101,11 +101,11 @@ struct raw_sock {
+ 	can_err_mask_t err_mask;
+ 	int count;                 /* number of active filters */
+ 	struct can_filter dfilter; /* default/single filter */
+ 	struct can_filter *filter; /* pointer to filter(s) */
+ 	struct uniqframe __percpu *uniq;
+-	struct mutex conf_lock; /* protects bind, filters and setsockopt */
++	struct mutex conf_lock; /* protects bind, filters and sockopts */
+ };
+ 
+ static LIST_HEAD(raw_notifier_list);
+ static DEFINE_SPINLOCK(raw_notifier_lock);
+ static struct raw_sock *raw_busy_notifier;
+@@ -817,24 +817,26 @@ static int raw_setsockopt(struct socket *sock, int level, int optname,
+ static int raw_getsockopt(struct socket *sock, int level, int optname,
+ 			  sockopt_t *opt)
+ {
+ 	struct sock *sk = sock->sk;
+ 	struct raw_sock *ro = raw_sk(sk);
+-	int flag;
++	union {
++		can_err_mask_t err_mask;
++		int flag;
++		struct can_raw_vcid_options vcid_opts;
++	} val;
+ 	int len;
+-	void *val;
++	int err = 0;
+ 
+ 	if (level != SOL_CAN_RAW)
+ 		return -EINVAL;
+ 	len = opt->optlen;
+ 	if (len < 0)
+ 		return -EINVAL;
+ 
+-	switch (optname) {
+-	case CAN_RAW_FILTER: {
++	if (optname == CAN_RAW_FILTER) {
+ 		struct can_filter *filter = NULL;
+-		int err = 0;
+ 
+ 		mutex_lock(&ro->conf_lock);
+ 		if (ro->count > 0) {
+ 			int fsize = ro->count * sizeof(struct can_filter);
+ 
+@@ -864,76 +866,76 @@ static int raw_getsockopt(struct socket *sock, int level, int optname,
+ 
+ 		if (!err)
+ 			opt->optlen = len;
+ 		return err;
+ 	}
++
++	/* Read the option value under ro->conf_lock and copy it to user
++	 * space after mutex_unlock(), see raw_setsockopt().
++	 */
++	mutex_lock(&ro->conf_lock);
++
++	switch (optname) {
+ 	case CAN_RAW_ERR_FILTER:
+ 		if (len > sizeof(can_err_mask_t))
+ 			len = sizeof(can_err_mask_t);
+-		val = &ro->err_mask;
++		val.err_mask = ro->err_mask;
+ 		break;
+ 
+ 	case CAN_RAW_LOOPBACK:
+ 		if (len > sizeof(int))
+ 			len = sizeof(int);
+-		flag = ro->loopback;
+-		val = &flag;
++		val.flag = ro->loopback;
+ 		break;
+ 
+ 	case CAN_RAW_RECV_OWN_MSGS:
+ 		if (len > sizeof(int))
+ 			len = sizeof(int);
+-		flag = ro->recv_own_msgs;
+-		val = &flag;
++		val.flag = ro->recv_own_msgs;
+ 		break;
+ 
+ 	case CAN_RAW_FD_FRAMES:
+ 		if (len > sizeof(int))
+ 			len = sizeof(int);
+-		flag = ro->fd_frames;
+-		val = &flag;
++		val.flag = ro->fd_frames;
+ 		break;
+ 
+ 	case CAN_RAW_XL_FRAMES:
+ 		if (len > sizeof(int))
+ 			len = sizeof(int);
+-		flag = ro->xl_frames;
+-		val = &flag;
++		val.flag = ro->xl_frames;
+ 		break;
+ 
+-	case CAN_RAW_XL_VCID_OPTS: {
+-		int err = 0;
+-
++	case CAN_RAW_XL_VCID_OPTS:
+ 		/* user space buffer to small for VCID opts? */
+ 		if (len < sizeof(ro->raw_vcid_opts)) {
+ 			/* return -ERANGE and needed space in optlen */
+ 			err = -ERANGE;
+ 			opt->optlen = sizeof(ro->raw_vcid_opts);
+ 		} else {
+-			if (len > sizeof(ro->raw_vcid_opts))
+-				len = sizeof(ro->raw_vcid_opts);
+-			if (copy_to_iter(&ro->raw_vcid_opts, len,
+-					 &opt->iter_out) != len)
+-				err = -EFAULT;
++			len = sizeof(ro->raw_vcid_opts);
++			val.vcid_opts = ro->raw_vcid_opts;
+ 		}
+-		if (!err)
+-			opt->optlen = len;
+-		return err;
+-	}
++		break;
++
+ 	case CAN_RAW_JOIN_FILTERS:
+ 		if (len > sizeof(int))
+ 			len = sizeof(int);
+-		flag = ro->join_filters;
+-		val = &flag;
++		val.flag = ro->join_filters;
+ 		break;
+ 
+ 	default:
+-		return -ENOPROTOOPT;
++		err = -ENOPROTOOPT;
+ 	}
+ 
++	mutex_unlock(&ro->conf_lock);
++
++	if (err)
++		return err;
++
+ 	opt->optlen = len;
+-	if (copy_to_iter(val, len, &opt->iter_out) != len)
++	if (copy_to_iter(&val, len, &opt->iter_out) != len)
+ 		return -EFAULT;
+ 	return 0;
+ }
+ 
+ static void raw_put_canxl_vcid(struct raw_sock *ro, struct sk_buff *skb)
 
 -- 
-MST
+2.53.0
+
