@@ -1,89 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796289554;
-	b=4vykSHK1YcINJhEyXzZFvZxto6mIgTj6bKFJc5YgxpHZF6REQEmcZBe8BoVGs5KOdfQb
-	 u5rq/ImDzVfipAe7OlLw6jrl0vR9o48ShMsMutLvcnQnvNNOmbD95kBsRO0emSfJxTlo0
-	 Hvc7wTuTVC+Xz2a+yHENIbvsnrAuWjMLRKU4grHdEM4H1bLYoa2f1C2Lbmi78A1M7LUaS
-	 opVc4YR3vUW0Q1os0nGgvKPVdJbvpwStrJK5FIjrfC66Sh7G+UYfcy+YVuSbIL4A4EIoT
-	 rFYJhlPN0sMUCCJmkSyR2pz2wrYUNFQjqxBadBkkasP+nP0GTG6T0nBW1h+IQ8hZatw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289554;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=oT39msIa8zk2nukq1ceJ3S7k0RDJ2lJ5jVNz+opUSpg=;
-	b=qHSO0mApolnv3cUhI62SUfiCg7KI1ygAKjRS69qbQJPwWLZ8Xejb5MX0A78wk6Dd+Nf6
-	 W9N9jG3oK41/76eAGJKYxbeg16F5IXeLKYHvDZN6tmuQ2GkOJO6PucS/pA1IlFoGGIuPz
-	 5QvcR6XtWzyl7rn72eOHjweKN7kEqFTBipNX64OmRTVi2SMBRd4UaioKp9mVJeEY1SqPx
-	 o83PB6QcXz7b4CPsAo5i7bQqQA6t8sQe0EqvmuXz7hiRxXGtgbQcJuuxJK2/YBMJ2rRlV
-	 tF0ssu4ZRUb3tFZbRk0jmUCgl6cEyndY9FIaKH10qv+16bGVsfi+HETdMil1tipf5nQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EnkqBPjI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.181.97.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796292314;
+	b=UvRJ1rDC2bgSHf0t83SJXqtC428TMPugxIA9ykJUmGgrg8V7J54Ury4A/BNwlWxYQp65
+	 txuo2vqFJshxMIRuKPL3ci6iynX5EdtRvngX/lDoTOqwY9XrR3hD1z2YGB4ZaaQ6oi7G6
+	 35wdpLSR/+RfWVFiOC3IaZibzg65QscniJmg/DbQ7vvx3bpQNkOQoMVo1N+fx/8os7vyb
+	 Rp5aaj/rEWTNLTP4PAzmI2A4SoarGHZl/eoN/cwB7H/+7t5KJj5ymBIR09AJUa2yniyI8
+	 /6PkvelIiOXxB6U6iaQ7Dcy+TN3MYtN3rbwXeoC8ZMQohwanulFSy5KZMCzPxPQ9ihw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292314;
+	h=DMARC-Filter:Received:Received:Content-Type:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:X-Anti-Virus-Server:X-Virus-Status;
+	bh=yIaDaEH3I8Vv0KnNQXeuhnCdUFRW/WYMFLgvlq8pQgk=;
+	b=IA99ciwnnXYFRKxyo5cwQj5lGJWSC/hWStZuIO7KB/eMTDakgRElHpYe33Ff+3mHBLpc
+	 xMZPe3xTfxuVaDZH5y/xdfj7oiZzwCvjFLLOEhjsp+kjfIo/3sj3upK0CbfP8j1yYxUz0
+	 pfY+6YLlZitUaDHxyzqFa7r1vfC0J08fCyMWx5dxg+WnDDLvoDM5+n2E5Ynls388lYBe3
+	 88uWuaUOiC85bhImSBmKHAtNJ98r9Ofgdv4xk15q6OGFSAkH2RRaz3AUGWGY6eF+pCz0J
+	 xpFm3Gl6fr7jK9C70KeB2J635ABCdAgrfK1CZ71iu2uzo4/YOlFGuLh0bRrJgYYtrxg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=I-love.SAKURA.ne.jp;
+	spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp;
+	arc=none smtp.remote-ip=202.181.97.72
+Received: from www262.sakura.ne.jp (www262.sakura.ne.jp [202.181.97.72])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE9F606A68C
-	for <linux-can@vger.kernel.org>; Thu,  3 Dec 2026 09:19:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AE9F606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EnkqBPjI
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id DACCF2024C3;
-	Thu, 03 Dec 2026 10:19:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796289550;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oT39msIa8zk2nukq1ceJ3S7k0RDJ2lJ5jVNz+opUSpg=;
-	b=EnkqBPjIWAJ3L3PCVH9BwBoTIiSddDkxX64hIcp8oYhcc+6Ue7sIImPUKkifU0mzGtwXVq
-	n0aAZLDh4xsyrw2fyW8TZ1a7t35wsnP3zemn3FumFDnkfMxjnmM+c8ENvlmvH1Q0+xRNOs
-	nCwRkasxv/tVRpoXuGcgIUEBea10//nBnQMyAm+SG1weBFtLHUjaF/d/M4/8dG4XcHFwax
-	SMLQJc4UorwxbNZPqmsJS1d12NRXrxNdFTSN9uLZ6KUNfz2tqOu9Uu6bsUtoPN6I6oBaFl
-	9VMvbwlZDoxk8gEVxTASbyqIVG7Tu0RQEDDnQUn/ayDjAj/bOscV47S0cqLaJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796289550;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oT39msIa8zk2nukq1ceJ3S7k0RDJ2lJ5jVNz+opUSpg=;
-	b=QAOuyR5xTRTP5vhH7ZlMQJ0L1MryQej6U9ia1LTT0f5BfuBG4VZiZRj8HcBGtlsOcz8CRN
-	GdpiUZF4bIXD/3B4X7WrkOyEh97dVA08Eljv+mTEaAWG1ifqStsFe30MVsUhPMI2+OLkYh
-	0sPHdhWXLpmiVJb79irzW7OdVKsSuK5XMnoJwlMJyKpRfvn2b8ceMlspCG5P7ijuU/C0Ts
-	8zNu4N3gocpLiiLH1+I8o61z1aPJ7T32vhd1SLxGJ8tIQgHVsJgC0Y9ZEuHY/Ty0nsIDIg
-	JkwKqVWhW65cpMmt5DJwSvfmiVD6lUZosiRpDpVEED6US1cMN7ZRJhO5h0i2SQ==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796289550; a=rsa-sha256;
-	cv=none;
-	b=Jgzvt7++IT4Ma9AhbIR4Pn8zjIOlZUX04I2Oriq9A18cqfjPFJg3t2cZznKer+B0FexSa4
-	/OQu4aGG66dtZLLSxkmdlvsYpHTZ5lIvb9xlHW3T3DpdoAcmjdvCKPJbb/CECiMifQidc9
-	WamY+uuC6QWEYLe1RHpyjPi+lWYwD7QTUqQr1Y6oZU4I/SFr2Em3cRGM28r73W1IMwBxzN
-	MOvdmjPz5yVLJI1EcqQHUNZFSQ7QyfbDzAv0STO+9Yc9All+1DZPN7ZJUqgp+Yqg3An8wc
-	pTQLTiEUH8/wNckNGGVrmMKBTtjtqpqFFaD3/pnGzMQ1cnywgz64DY9mrLM+qw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id B5B371BF334; Thu, 03 Dec 2026 10:19:10 +0100 (CET)
-Date: Thu, 3 Dec 2026 10:19:10 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
-Cc: linux-can@vger.kernel.org, Marc Kleine-Budde <mkl@pengutronix.de>,
-	Robin van der Gracht <robin@protonic.nl>, kernel@pengutronix.de,
-	Oliver Hartkopp <socketcan@hartkopp.net>
-Subject: Re: [PATCH v15 2/3] can: j1939: fix "struct j1939_ecu" refcount leak
-Message-ID: <axE0Dt6YtYYgDsUx@pengutronix.de>
-References: <98c16a74-5ea7-476e-ab36-c98fb77b6be4@I-love.SAKURA.ne.jp>
- <f778db47-a217-448e-9dbd-f1860afab00b@I-love.SAKURA.ne.jp>
- <awv_tkJZbviq3RBT@pengutronix.de>
- <689ff061-6060-480f-b85e-1330e97c6aa2@I-love.SAKURA.ne.jp>
- <197fec2f-c962-4bae-80ad-04e7e7aa07e2@I-love.SAKURA.ne.jp>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4A09606A322
+	for <linux-can@vger.kernel.org>; Thu,  3 Dec 2026 10:05:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4A09606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=I-love.SAKURA.ne.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp
+Received: from www262.sakura.ne.jp (localhost [127.0.0.1])
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6B3A4gKf023331;
+	Thu, 3 Dec 2026 19:04:42 +0900 (JST)
+	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
+Received: from [192.168.1.6] (M106072072000.v4.enabler.ne.jp [106.72.72.0])
+	(authenticated bits=0)
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6B3A4gkS023327
+	(version=TLSv1.2 cipher=AES256-GCM-SHA384 bits=256 verify=NO);
+	Thu, 3 Dec 2026 19:04:42 +0900 (JST)
+	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
+Content-Type: multipart/mixed; boundary="------------4Oh91VkuMIZin0hInIp9J70X"
+Message-ID: <6a6993b2-88a7-4277-be13-c625cd262dc8@I-love.SAKURA.ne.jp>
+Date: Thu, 3 Dec 2026 19:04:39 +0900
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -93,169 +51,555 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <197fec2f-c962-4bae-80ad-04e7e7aa07e2@I-love.SAKURA.ne.jp>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v15 2/3] can: j1939: fix "struct j1939_ecu" refcount leak
+To: Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: linux-can@vger.kernel.org, Marc Kleine-Budde <mkl@pengutronix.de>,
+        Robin van der Gracht <robin@protonic.nl>, kernel@pengutronix.de,
+        Oliver Hartkopp <socketcan@hartkopp.net>
+References: <98c16a74-5ea7-476e-ab36-c98fb77b6be4@I-love.SAKURA.ne.jp>
+ <f778db47-a217-448e-9dbd-f1860afab00b@I-love.SAKURA.ne.jp>
+ <awv_tkJZbviq3RBT@pengutronix.de>
+ <689ff061-6060-480f-b85e-1330e97c6aa2@I-love.SAKURA.ne.jp>
+ <197fec2f-c962-4bae-80ad-04e7e7aa07e2@I-love.SAKURA.ne.jp>
+ <axE0Dt6YtYYgDsUx@pengutronix.de>
+Content-Language: en-US
+From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+In-Reply-To: <axE0Dt6YtYYgDsUx@pengutronix.de>
+X-Anti-Virus-Server: fsav114.rs.sakura.ne.jp
+X-Virus-Status: clean
 
-Hi Tetsuo,
+This is a multi-part message in MIME format.
+--------------4Oh91VkuMIZin0hInIp9J70X
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 08:38:16PM +0900, Tetsuo Handa wrote:
-> Well, this does not work, for j1939_ecu_unmap_all() is also called from
-> j1939_netdev_notify(NETDEV_DOWN) event.
->
-> Since j1939_netdev_stop() from j1939_sk_netdev_event_unregister() from
-> j1939_netdev_notify(NETDEV_UNREGISTER) event makes rx_kref == 0,
-> it seems that we don't need to check the reg_state. That is, below diff
-> will work for the j1939_ecu leak problem.
+On 2026/12/03 18:19, Oleksij Rempel wrote:
+> Hi Tetsuo,
+> 
+> On Wed, Dec 02, 2026 at 08:38:16PM +0900, Tetsuo Handa wrote:
+>> Well, this does not work, for j1939_ecu_unmap_all() is also called from
+>> j1939_netdev_notify(NETDEV_DOWN) event.
+>>
+>> Since j1939_netdev_stop() from j1939_sk_netdev_event_unregister() from
+>> j1939_netdev_notify(NETDEV_UNREGISTER) event makes rx_kref == 0,
+>> it seems that we don't need to check the reg_state. That is, below diff
+>> will work for the j1939_ecu leak problem.
+> 
+> Right, in j1939_ecu_unmap_all() the flag would also be set on
+> NETDEV_DOWN. I meant __j1939_rx_release().
+> 
+> But your rx_kref check may do the same job without a new field. As far
+> as I can see, rx_kref drops to zero only once, before
+> __j1939_rx_release() unmaps the ECUs. So I would be fine with your
+> check instead of a flag.
+> 
 
-Right, in j1939_ecu_unmap_all() the flag would also be set on
-NETDEV_DOWN. I meant __j1939_rx_release().
+OK.
 
-But your rx_kref check may do the same job without a new field. As far
-as I can see, rx_kref drops to zero only once, before
-__j1939_rx_release() unmaps the ECUs. So I would be fine with your
-check instead of a flag.
+> [...]
+>>  void j1939_ecu_timer_start(struct j1939_ecu *ecu)
+>>  {
+>> +	if (!kref_read(&ecu->priv->rx_kref))
+>> +		return;
+> 
+> I think this hunk is not needed. As far as I can see, a timer that is already
+> pending would still fire, and the check in j1939_ecu_map_locked() should catch
+> it anyway. Unless I am missing something, I would drop it.
 
-[...]
->  void j1939_ecu_timer_start(struct j1939_ecu *ecu)
->  {
-> +	if (!kref_read(&ecu->priv->rx_kref))
-> +		return;
+This hunk is optional. If we know we already reached rx_kref == 0,
+we don't need to wait for up to 250ms.
 
-I think this hunk is not needed. As far as I can see, a timer that is already
-pending would still fire, and the check in j1939_ecu_map_locked() should catch
-it anyway. Unless I am missing something, I would drop it.
+> 
+> Thank you for the reproducer. I could reproduce the leak in QEMU on current
+> net.
 
-Thank you for the reproducer. I could reproduce the leak in QEMU on current
-net.
+Good. I attached a similar reproducer that causes UAF upon module unload
+( https://lkml.kernel.org/r/aa93c245-399c-499b-a89e-dddefbf42fcb@I-love.SAKURA.ne.jp ).
+Please confirm the "UAF upon module unload" bug before fixing this j1939_ecu leak bug.
 
-With only the check in j1939_ecu_map_locked(), KASAN reported a use-after-free
-in j1939_ecu_timer_handler() in my test. As far as I can tell, the handler can
-now drop the last ECU reference, and this can free priv while the handler still
-holds priv->lock. With kfree_rcu() for priv added first, the reproducer ran
-clean in my tests. The j1939 selftests I am working on also passed [1].
+> 
+> With only the check in j1939_ecu_map_locked(), KASAN reported a use-after-free
+> in j1939_ecu_timer_handler() in my test. As far as I can tell, the handler can
+> now drop the last ECU reference, and this can free priv while the handler still
+> holds priv->lock. With kfree_rcu() for priv added first, the reproducer ran
+> clean in my tests. The j1939 selftests I am working on also passed [1].
 
-Below are the two patches I tested on top of current net. Please check if they
-make sense to you. If yes, please send them as a new small series under your
-name. You can add my Suggested-by.
+Yes, we need to make sure that hrtimer callback has completed before kfree().
 
-[1] https://lore.kernel.org/r/20261130-j1939-selftests-v7-0-2491693ccb8d@pengutronix.de
+> 
+> Below are the two patches I tested on top of current net. Please check if they
+> make sense to you. If yes, please send them as a new small series under your
+> name. You can add my Suggested-by.
 
-Regards,
-Oleksij
+I haven't heard from you regarding
 
--- >8 --
-can: j1939: free j1939_priv after an RCU grace period
+    Then, what is your plan about the "j1939_ac_recv() and j1939_ac_fixup() are calling
+    j1939_ecu_put() without priv->lock held for write, list corruption might happen
+    if the last user called j1939_ecu_put() without priv->lock held for write." problem?
+    Are we going to make sure that all j1939_ecu_put() callers are holding priv->lock
+    held for write? If final j1939_ecu_put() is called from neither RCU context or
+    timer handler context, is kfree_rcu() sufficient for avoiding UAF?
 
-Free j1939_priv with kfree_rcu(), so that it stays valid until the
-current RCU readers are done.
+part. The attached is a candidate for v16 (to be refreshed using latest net.git tree).
+--------------4Oh91VkuMIZin0hInIp9J70X
+Content-Type: text/plain; charset=UTF-8;
+ name="v16-0000-make_module_more_robust.txt"
+Content-Disposition: attachment;
+ filename="v16-0000-make_module_more_robust.txt"
+Content-Transfer-Encoding: base64
 
-j1939_ecu_timer_handler() puts the ECU while it holds priv->lock. The
-ECU release puts a priv reference. If that is the last one, priv is
-freed, and the handler unlocks freed memory.
+VGhpcyBzZXJpZXMgaXMgaW50ZW5kZWQgdG8gYWRkcmVzcyB0aGUgZm9sbG93aW5nIHByb2Js
+ZW1zLg0KDQojIFByb2JsZW0gMQ0KDQpTaW5jZSBtb2R1bGUgcmVmY291bnQgaXMgY3VycmVu
+dGx5IGFzc29jaWF0ZWQgd2l0aCBsaWZlY3ljbGUgb2YgajE5MzkNCnNvY2tldHMsIHdlIG5l
+ZWQgdG8gbWFrZSBzdXJlIHRoYXQgYWxsIHJlc291cmNlcyBhc3NvY2lhdGVkIHdpdGggc29j
+a2V0DQooInN0cnVjdCBqMTkzOV9wcml2IiwgInN0cnVjdCBqMTkzOV9lY3UiLCAic3RydWN0
+IGoxOTM5X3Nlc3Npb24iKSBhcmUNCnN5bmNocm9ub3VzbHkgZGVzdHJ1Y3RlZCBiZWZvcmUg
+c29ja2V0IGlzIGRlc3RydWN0ZWQuIE90aGVyd2lzZSwNCmoxOTM5X21vZHVsZV9leGl0KCkg
+Y2FuIGNvbXBsZXRlIGFuZCBtZW1vcnkgZm9yIHRoaXMgbW9kdWxlIGlzIHVubWFwcGVkDQph
+bmQgY2F1c2UgVUFGLg0KDQojIFByb2JsZW0gMg0KDQpUaGlzIG1vZHVsZSB0YWtlcyBhIHJl
+ZmNvdW50IHVwb24gYXJtaW5nIGEgaHJ0aW1lciBhbmQgZHJvcHMgdGhhdCByZWZjb3VudA0K
+d2hlbiB0aGUgaHJ0aW1lciBpcyBmaXJlZCBvciBjYW5jZWxlZCwgYnV0IG5vdGhpbmcgZ3Vh
+cmFudGVlcyB0aGF0IHRoZQ0KY2FsbGJhY2sgaXMgbm8gbG9uZ2VyIHJ1bm5pbmcgd2hlbiB0
+aGUgbGFzdCByZWZjb3VudCBpcyBkcm9wcGVkLiBXZSBuZWVkDQp0byBtYWtlIHN1cmUgdGhh
+dCBocnRpbWVyIGNhbGxiYWNrcyBhcmUgbm8gbG9uZ2VyIHJ1bm5pbmcgYmVmb3JlIGNhbGxp
+bmcNCmtmcmVlKCkuIEJ1dCB3ZSBjYW4ndCB1c2UgaHJ0aW1lcl9jYW5jZWwoKSBmcm9tIGF0
+b21pYyBjb250ZXh0Lg0KDQojIFByb2JsZW0gMw0KDQpTaW5jZQ0KDQogIGoxOTM5X2VjdV9n
+ZXQoZWN1KTsNCiAgcHJpdi0+ZW50c1tlY3UtPmFkZHJdID0gZWN1Ow0KDQppbiBqMTkzOV9l
+Y3VfbWFwX2xvY2tlZCgpIGZyb20gajE5MzlfZWN1X3RpbWVyX2hhbmRsZXIoKSBjYW4gc3Vj
+Y2VlZA0KZXZlbiBhZnRlcg0KDQogIHByaXYtPmVudHNbZWN1LT5hZGRyXSA9IE5VTEw7DQog
+IGoxOTM5X2VjdV9wdXQoZWN1KTsNCg0KaW4gajE5MzlfZWN1X3VubWFwX2xvY2tlZCgpIGZy
+b20gajE5MzlfZWN1X3VubWFwX2FsbCgpIGZyb20NCl9fajE5MzlfcnhfcmVsZWFzZSgpIGZy
+b20gajE5MzlfbmV0ZGV2X3N0b3AoKSBoYXMgY29tcGxldGVkLg0KDQojIFByb2JsZW0gNA0K
+DQpTaW5jZSBqMTkzOV9hY19yZWN2KCkgYW5kIGoxOTM5X2FjX2ZpeHVwKCkgYXJlIGNhbGxp
+bmcgajE5MzlfZWN1X3B1dCgpDQp3aXRob3V0IHByaXYtPmxvY2sgaGVsZCBmb3Igd3JpdGUs
+IGxpc3QgY29ycnVwdGlvbiBtaWdodCBoYXBwZW4gaWYgdGhlDQpsYXN0IHVzZXIgY2FsbGVk
+IGoxOTM5X2VjdV9wdXQoKSB3aXRob3V0IHByaXYtPmxvY2sgaGVsZCBmb3Igd3JpdGUuIEJ1
+dA0KcmVxdWlyaW5nIGFsbCBqMTkzOV9lY3VfcHV0KCkgY2FsbGVycyB0byBob2xkIHByaXYt
+PmxvY2sgZm9yIHdyaXRlIG1pZ2h0DQpiZSBhIGRpZmZpY3VsdCBjaGFuZ2UuDQoNCg0KDQpb
+UEFUQ0ggdjE2IDEvNV0gY2FuOiBqMTkzOTogZml4IHBvc3NpYmlsaXR5IG9mIFVBRiBvbiBq
+MTkzOV9wcml2IHVwb24gbW9kdWxlIHVubG9hZA0KW1BBVENIIHYxNiAyLzVdIGNhbjogajE5
+Mzk6IGZpeCBwb3NzaWJpbGl0eSBvZiBVQUYgb24gajE5Mzlfc2Vzc2lvbiB1cG9uIG1vZHVs
+ZSB1bmxvYWQNCltQQVRDSCB2MTYgMy81XSBjYW46IGoxOTM5OiBmaXggcG9zc2liaWxpdHkg
+b2YgVUFGIG9uIGoxOTM5X2VjdSB1cG9uIG1vZHVsZSB1bmxvYWQNCltQQVRDSCB2MTYgNC81
+XSBjYW46IGoxOTM5OiBmaXggInN0cnVjdCBqMTkzOV9lY3UiIHJlZmNvdW50IGxlYWsNCltQ
+QVRDSCB2MTYgNS81XSBjYW46IGoxOTM5OiBmaXggcG9zc2liaWxpdHkgb2YgbGlzdCBjb3Jy
+dXB0aW9uIGluIF9fajE5MzlfZWN1X3JlbGVhc2UoKQ0KLS0tDQpDaGFuZ2VzIHNpbmNlIHYx
+NToNCi0gQnJlYWsgImNhbjogajE5Mzk6IGZpeCBwb3NzaWJpbGl0eSBvZiBVQUYiIGludG8g
+NCBzbWFsbGVyIHBhdGNoZXMuDQotIFVwZGF0ZWQgImNhbjogajE5Mzk6IGZpeCAic3RydWN0
+IGoxOTM5X2VjdSIgcmVmY291bnQgbGVhayIgbm90IHRvIGRlcGVuZCBvbg0KICAiY2FuOiBq
+MTkzOTogZml4IHBvc3NpYmlsaXR5IG9mIGxpc3QgY29ycnVwdGlvbiBpbiBfX2oxOTM5X2Vj
+dV9yZWxlYXNlKCkiLg0KLSBEcm9wcGVkICJjYW46IGoxOTM5OiBmaXggcG9zc2liaWxpdHkg
+b2YgaGFyZC1sb2NrdXAvZGVhZGxvY2sgaW4gajE5MzlfZWN1X3RpbWVyX2NhbmNlbCgpIg0K
+ICBiZWNhdXNlIDMyZWY3YjRkZTc3YiAoImNhbjogajE5Mzk6IGF2b2lkIGFkZHJlc3MtY2xh
+aW0gdGltZXIgZGVhZGxvY2siKSB3YXMgYWNjZXB0ZWQuDQoNCkNoYW5nZXMgc2luY2UgdjE0
+Og0KLSBSZW9yZ2FuaXplZCBzZXJpZXMsIGJhc2VkIG9uIHJldmlldyBjb21tZW50cyBieSBu
+ZXRkZXYtYm90K3Nhc2hpa28gaW4gdjE0Lg0KLSBSZS1hZGRlZCAiY2FuOiBqMTkzOTogZml4
+IHBvc3NpYmlsaXR5IG9mIGhhcmQtbG9ja3VwL2RlYWRsb2NrIGluIGoxOTM5X2VjdV90aW1l
+cl9jYW5jZWwoKSINCiAgdXNpbmcgYSBkaWZmZXJlbnQgYXBwcm9hY2guDQoNCkNoYW5nZXMg
+c2luY2UgdjEzOg0KLSBEcm9wcGVkICJjYW46IGoxOTM5OiBmaXggcG9zc2liaWxpdHkgb2Yg
+aGFyZC1sb2NrdXAvZGVhZGxvY2sgaW4gajE5MzlfZWN1X3RpbWVyX2NhbmNlbCgpIiBmb3Ig
+bm93Lg0KICBBbHRob3VnaCBzYXNoaWtvIHdpbGwgbWVudGlvbiB0aGF0IHRoaXMgcHJvYmxl
+bSBpcyBub3QgYWRkcmVzc2VkLCB0aGlzIHByb2JsZW0gaXMgdG9vIGNvbXBsaWNhdGVkDQog
+IHRvIGhhbmRsZSB3aXRoaW4gdGhpcyBzZXJpZXMuDQotIEFkZGVkICJjYW46IGoxOTM5OiBk
+ZWZlciBqMTkzOV9zZXNzaW9uX2Rlc3Ryb3koKSB0byBXUSBjb250ZXh0IiwgcGVyIGZpbmRp
+bmdzIGJ5IHNhc2hpa28gaW4gdjEzLg0KDQpDaGFuZ2VzIHNpbmNlIHYxMjoNCi0gQWRkZWQg
+YSBjb3ZlciBsZXR0ZXIgYW5kIHNwbGl0IHRoZSBzZXJpZXMgaW50byA2IGxvZ2ljYWwgcGF0
+Y2hlcyAoMSBwYXRjaCBwZXIgcHJvYmxlbSkuDQotIERlZmVycmVkIF9fajE5MzlfcHJpdl9y
+ZWxlYXNlKCkgdG8gV1EgY29udGV4dCB0byBzaW1wbGlmeSAic3RydWN0IGoxOTM5X2VjdSIg
+cmVmY291bnQgbGVhayBmaXgNCi0gRml4ZWQgZmluZGluZ3MgYnkgc2FzaGlrbyBpbiB2MTIu
+DQo=
+--------------4Oh91VkuMIZin0hInIp9J70X
+Content-Type: text/plain; charset=UTF-8;
+ name="v16-0001-can-j1939-fix-possibility-of-UAF-on-j1939_priv-u.patch"
+Content-Disposition: attachment;
+ filename*0="v16-0001-can-j1939-fix-possibility-of-UAF-on-j1939_priv-u.pa";
+ filename*1="tch"
+Content-Transfer-Encoding: base64
 
-The handler is a soft hrtimer callback and runs with bottom halves
-disabled. That counts as an RCU read-side critical section. With
-kfree_rcu(), priv is freed only after the handler returns.
+RnJvbSBhYThiYzVmYzkyYmYyMTJmYTk4N2JlN2NmZDQ5NDEzZWYyMDBlYzAwIE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBUZXRzdW8gSGFuZGEgPHBlbmd1aW4ta2VybmVsQEkt
+bG92ZS5TQUtVUkEubmUuanA+CkRhdGU6IFdlZCwgMiBEZWMgMjAyNiAwMDoyNjozMyArMDkw
+MApTdWJqZWN0OiBbUEFUQ0ggdjE2IDEvNV0gY2FuOiBqMTkzOTogZml4IHBvc3NpYmlsaXR5
+IG9mIFVBRiBvbiBqMTkzOV9wcml2IHVwb24gbW9kdWxlIHVubG9hZAoKU2luY2UgbW9kdWxl
+IHJlZmNvdW50IGlzIGN1cnJlbnRseSBhc3NvY2lhdGVkIHdpdGggbGlmZWN5Y2xlIG9mIGox
+OTM5CnNvY2tldHMsIHdlIG5lZWQgdG8gbWFrZSBzdXJlIHRoYXQgYWxsIHJlc291cmNlcyBh
+c3NvY2lhdGVkIHdpdGggc29ja2V0Cigic3RydWN0IGoxOTM5X3ByaXYiLCAic3RydWN0IGox
+OTM5X2VjdSIsICJzdHJ1Y3QgajE5Mzlfc2Vzc2lvbiIpIGFyZQpzeW5jaHJvbm91c2x5IGRl
+c3RydWN0ZWQgYmVmb3JlIHNvY2tldCBpcyBkZXN0cnVjdGVkLiBPdGhlcndpc2UsCmoxOTM5
+X21vZHVsZV9leGl0KCkgY2FuIGNvbXBsZXRlIGFuZCBtZW1vcnkgZm9yIHRoaXMgbW9kdWxl
+IGlzIHVubWFwcGVkCmFuZCBjYXVzZSBVQUYuCgpGaXggdGhpcyBwcm9ibGVtIGJ5IG1ha2lu
+ZyB0aGUgZm9sbG93aW5nIGNoYW5nZXMuCgooMSkgaW50cm9kdWNlIGEgY291bnRlciB3aGlj
+aCB0cmFja3MgInN0cnVjdCBqMTkzOV9wcml2IiBpbnN0YW5jZXMgYW5kCiAgICB3b3JrcyBs
+aWtlIF9fbW9kdWxlX2dldChUSElTX01PRFVMRSkgYW5kIG1vZHVsZV9wdXQoVEhJU19NT0RV
+TEUpIGJ1dAogICAgd29ya3MgaW4gYSB3YXkgdGhhdCBwcmV2ZW50cyAicm1tb2QgY2FuX2ox
+OTM5IiBmcm9tIHJldHVybmluZyBFQlVTWQoKKDIpIGRlZmVyIHJlbGVhc2Ugc3RlcHMgb2Yg
+InN0cnVjdCBqMTkzOV9wcml2IiB0byBXUSBjb250ZXh0IHVzaW5nCiAgICBhIG1vZHVsZS1s
+b2NhbCBXUQoKKDMpIGludHJvZHVjZSBhIHdhaXQgcXVldWUgdGhhdCB3YWl0cyBhdCB0aGUg
+YmVnaW5uaW5nIG9mCiAgICBqMTkzOV9tb2R1bGVfZXhpdCgpIHVudGlsIHRoZSBjb3VudGVy
+IGZvciAoMSkgZHJvcHMgdG8gMAogICAgKHRoaXMgd2lsbCBoYW5nIHVwIHdoZW4gYW55IGox
+OTM5X3ByaXYgcmVmZXJlbmNlIGxlYWtlZCkKCig0KSB3YWl0IGZvciBjb21wbGV0aW9uIG9m
+ICgyKSBmcm9tIGoxOTM5X21vZHVsZV9leGl0KCkgdXNpbmcKICAgIGRlc3Ryb3lfd29ya3F1
+ZXVlKCkKClRoaXMgcGF0Y2ggY2FsbHMgYWxsb2Nfd29ya3F1ZXVlKCkgd2l0aCBXUV9ISUdI
+UFJJIGZsYWcgd2hlbiBjcmVhdGluZwpqMTkzOV93cSwgZm9yIHdlIGRvbid0IHdhbnQgdG8g
+ZGVsYXkgbWVtb3J5IHJlY2xhaW0gYW5kIGNvbXBsZXRpb24gb2YgKDMpCmZvciB0b28gbG9u
+Zy4gU3Vic2VxdWVudCBwYXRjaGVzIHdpbGwgZGVmZXIgcmVsZWFzZSBzdGVwcyBvZiAic3Ry
+dWN0CmoxOTM5X2VjdSIgYW5kICJzdHJ1Y3QgajE5Mzlfc2Vzc2lvbiIgdG8gajE5Mzlfd3Eg
+Y29udGV4dCwgZm9yICg0KSBpcwp0aGUgZ2F0ZWtlZXBlciBmb3IgYXZvaWRpbmcgVUFGIHVw
+b24gInJtbW9kIGNhbl9qMTkzOSIuCgpUaGlzIHBhdGNoIGNhbGxzIGFsbG9jX3dvcmtxdWV1
+ZSgpIHdpdGggV1FfUEVSQ1BVIGZsYWcgd2hlbiBjcmVhdGluZwpqMTkzOV93cSBkdWUgdG8g
+Y29tbWl0IDIxYzA1Y2E4OGE1NCAoIndvcmtxdWV1ZTogQWRkIHdhcm5pbmdzIGFuZCBlbnN1
+cmUKb25lIGFtb25nIFdRX1BFUkNQVSBvciBXUV9VTkJPVU5EIGlzIHByZXNlbnQiKS4gWW91
+IGNhbiBkcm9wIFdRX1BFUkNQVSBmbGFnCndoZW4gYmFja3BvcnRpbmcgdG8gb2xkZXIga2Vy
+bmVscy4KCkZpeGVzOiA5ZDcxZGQwYzcwMDkgKCJjYW46IGFkZCBzdXBwb3J0IG9mIFNBRSBK
+MTkzOSBwcm90b2NvbCIpCkNjOiBzdGFibGVAdmdlci5rZXJuZWwub3JnClNpZ25lZC1vZmYt
+Ynk6IFRldHN1byBIYW5kYSA8cGVuZ3Vpbi1rZXJuZWxASS1sb3ZlLlNBS1VSQS5uZS5qcD4K
+LS0tCiBuZXQvY2FuL2oxOTM5L2oxOTM5LXByaXYuaCB8ICA0ICsrKwogbmV0L2Nhbi9qMTkz
+OS9tYWluLmMgICAgICAgfCA1MyArKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKyst
+LS0tLQogMiBmaWxlcyBjaGFuZ2VkLCA1MCBpbnNlcnRpb25zKCspLCA3IGRlbGV0aW9ucygt
+KQoKZGlmZiAtLWdpdCBhL25ldC9jYW4vajE5MzkvajE5MzktcHJpdi5oIGIvbmV0L2Nhbi9q
+MTkzOS9qMTkzOS1wcml2LmgKaW5kZXggY2YyNjM1MmQxZDhjLi5mZjkwNjgzZjMzZjQgMTAw
+NjQ0Ci0tLSBhL25ldC9jYW4vajE5MzkvajE5MzktcHJpdi5oCisrKyBiL25ldC9jYW4vajE5
+MzkvajE5MzktcHJpdi5oCkBAIC05Myw2ICs5Myw4IEBAIHN0cnVjdCBqMTkzOV9wcml2IHsK
+IAogCXN0cnVjdCBrcmVmIHJ4X2tyZWY7CiAJdTMyIHJ4X3Rza2V5OworCisJc3RydWN0IHdv
+cmtfc3RydWN0IHJlbGVhc2Vfd29yazsKIH07CiAKIHZvaWQgajE5MzlfZWN1X3B1dChzdHJ1
+Y3QgajE5MzlfZWN1ICplY3UpOwpAQCAtMzQ1LDQgKzM0Nyw2IEBAIHZvaWQgajE5Mzlfc2Vz
+c2lvbl90aW1lcnNfY2FuY2VsKHN0cnVjdCBqMTkzOV9zZXNzaW9uICpzZXNzaW9uKTsKIC8q
+IENBTiBwcm90b2NvbCAqLwogZXh0ZXJuIGNvbnN0IHN0cnVjdCBjYW5fcHJvdG8gajE5Mzlf
+Y2FuX3Byb3RvOwogCitleHRlcm4gc3RydWN0IHdvcmtxdWV1ZV9zdHJ1Y3QgKmoxOTM5X3dx
+OworCiAjZW5kaWYgLyogX0oxOTM5X1BSSVZfSF8gKi8KZGlmZiAtLWdpdCBhL25ldC9jYW4v
+ajE5MzkvbWFpbi5jIGIvbmV0L2Nhbi9qMTkzOS9tYWluLmMKaW5kZXggZDkzODRjZjBlMzU2
+Li44NThmOWZhMWEwMmYgMTAwNjQ0Ci0tLSBhL25ldC9jYW4vajE5MzkvbWFpbi5jCisrKyBi
+L25ldC9jYW4vajE5MzkvbWFpbi5jCkBAIC0yMCw2ICsyMCwxMiBAQAogCiAjaW5jbHVkZSAi
+ajE5MzktcHJpdi5oIgogCitzdHJ1Y3Qgd29ya3F1ZXVlX3N0cnVjdCAqajE5Mzlfd3EgX19y
+b19hZnRlcl9pbml0OworI2lmIGRlZmluZWQoTU9EVUxFKSAmJiBkZWZpbmVkKENPTkZJR19N
+T0RVTEVfVU5MT0FEKQorc3RhdGljIGF0b21pY190IGoxOTM5X3VubG9hZF9ibG9ja2VyX2Nv
+dW50Oworc3RhdGljIERFQ0xBUkVfV0FJVF9RVUVVRV9IRUFEKGoxOTM5X3VubG9hZF93YWl0
+KTsKKyNlbmRpZgorCiBNT0RVTEVfREVTQ1JJUFRJT04oIlBGX0NBTiBTQUUgSjE5MzkiKTsK
+IE1PRFVMRV9MSUNFTlNFKCJHUEwgdjIiKTsKIE1PRFVMRV9BVVRIT1IoIkVJQSBFbGVjdHJv
+bmljcyAoS3VydCBWYW4gRGlqY2sgJiBQaWV0ZXIgQmV5ZW5zKSIpOwpAQCAtMTMyLDYgKzEz
+OCwxMCBAQCBzdGF0aWMgc3RydWN0IGoxOTM5X3ByaXYgKmoxOTM5X3ByaXZfY3JlYXRlKHN0
+cnVjdCBuZXRfZGV2aWNlICpuZGV2KQogCWlmICghcHJpdikKIAkJcmV0dXJuIE5VTEw7CiAK
+KyNpZiBkZWZpbmVkKE1PRFVMRSkgJiYgZGVmaW5lZChDT05GSUdfTU9EVUxFX1VOTE9BRCkK
+KwlhdG9taWNfaW5jKCZqMTkzOV91bmxvYWRfYmxvY2tlcl9jb3VudCk7CisjZW5kaWYKKwog
+CXJ3bG9ja19pbml0KCZwcml2LT5sb2NrKTsKIAlJTklUX0xJU1RfSEVBRCgmcHJpdi0+ZWN1
+cyk7CiAJcHJpdi0+bmRldiA9IG5kZXY7CkBAIC0xNTIsOSArMTYyLDkgQEAgc3RhdGljIGlu
+bGluZSB2b2lkIGoxOTM5X3ByaXZfc2V0KHN0cnVjdCBuZXRfZGV2aWNlICpuZGV2LAogCWNh
+bl9tbC0+ajE5MzlfcHJpdiA9IHByaXY7CiB9CiAKLXN0YXRpYyB2b2lkIF9fajE5MzlfcHJp
+dl9yZWxlYXNlKHN0cnVjdCBrcmVmICprcmVmKQorc3RhdGljIHZvaWQgX19qMTkzOV9wcml2
+X3JlbGVhc2Vfd29yayhzdHJ1Y3Qgd29ya19zdHJ1Y3QgKndvcmspCiB7Ci0Jc3RydWN0IGox
+OTM5X3ByaXYgKnByaXYgPSBjb250YWluZXJfb2Yoa3JlZiwgc3RydWN0IGoxOTM5X3ByaXYs
+IGtyZWYpOworCXN0cnVjdCBqMTkzOV9wcml2ICpwcml2ID0gY29udGFpbmVyX29mKHdvcmss
+IHN0cnVjdCBqMTkzOV9wcml2LCByZWxlYXNlX3dvcmspOwogCXN0cnVjdCBuZXRfZGV2aWNl
+ICpuZGV2ID0gcHJpdi0+bmRldjsKIAogCW5ldGRldl9kYmcocHJpdi0+bmRldiwgIiVzOiAw
+eCVwXG4iLCBfX2Z1bmNfXywgcHJpdik7CkBAIC0xNjUsNiArMTc1LDE4IEBAIHN0YXRpYyB2
+b2lkIF9fajE5MzlfcHJpdl9yZWxlYXNlKHN0cnVjdCBrcmVmICprcmVmKQogCiAJbmV0ZGV2
+X3B1dChuZGV2LCAmcHJpdi0+ZGV2X3RyYWNrZXIpOwogCWtmcmVlKHByaXYpOworI2lmIGRl
+ZmluZWQoTU9EVUxFKSAmJiBkZWZpbmVkKENPTkZJR19NT0RVTEVfVU5MT0FEKQorCWlmIChh
+dG9taWNfZGVjX2FuZF90ZXN0KCZqMTkzOV91bmxvYWRfYmxvY2tlcl9jb3VudCkpCisJCXdh
+a2VfdXAoJmoxOTM5X3VubG9hZF93YWl0KTsKKyNlbmRpZgorfQorCitzdGF0aWMgdm9pZCBf
+X2oxOTM5X3ByaXZfcmVsZWFzZShzdHJ1Y3Qga3JlZiAqa3JlZikKK3sKKwlzdHJ1Y3QgajE5
+MzlfcHJpdiAqcHJpdiA9IGNvbnRhaW5lcl9vZihrcmVmLCBzdHJ1Y3QgajE5MzlfcHJpdiwg
+a3JlZik7CisKKwlJTklUX1dPUksoJnByaXYtPnJlbGVhc2Vfd29yaywgX19qMTkzOV9wcml2
+X3JlbGVhc2Vfd29yayk7CisJcXVldWVfd29yayhqMTkzOV93cSwgJnByaXYtPnJlbGVhc2Vf
+d29yayk7CiB9CiAKIHZvaWQgajE5MzlfcHJpdl9wdXQoc3RydWN0IGoxOTM5X3ByaXYgKnBy
+aXYpCkBAIC0yODEsOCArMzAzLDcgQEAgc3RydWN0IGoxOTM5X3ByaXYgKmoxOTM5X25ldGRl
+dl9zdGFydChzdHJ1Y3QgbmV0X2RldmljZSAqbmRldikKIAkJICovCiAJCWtyZWZfZ2V0KCZw
+cml2X25ldy0+cnhfa3JlZik7CiAJCW11dGV4X3VubG9jaygmajE5MzlfbmV0ZGV2X2xvY2sp
+OwotCQluZXRkZXZfcHV0KG5kZXYsICZwcml2LT5kZXZfdHJhY2tlcik7Ci0JCWtmcmVlKHBy
+aXYpOworCQlqMTkzOV9wcml2X3B1dChwcml2KTsKIAkJcmV0dXJuIHByaXZfbmV3OwogCX0K
+IAlqMTkzOV9wcml2X3NldChuZGV2LCBwcml2KTsKQEAgLTI5Nyw5ICszMTgsNyBAQCBzdHJ1
+Y3QgajE5MzlfcHJpdiAqajE5MzlfbmV0ZGV2X3N0YXJ0KHN0cnVjdCBuZXRfZGV2aWNlICpu
+ZGV2KQogIG91dF9wcml2X3B1dDoKIAlqMTkzOV9wcml2X3NldChuZGV2LCBOVUxMKTsKIAlt
+dXRleF91bmxvY2soJmoxOTM5X25ldGRldl9sb2NrKTsKLQotCW5ldGRldl9wdXQobmRldiwg
+JnByaXYtPmRldl90cmFja2VyKTsKLQlrZnJlZShwcml2KTsKKwlqMTkzOV9wcml2X3B1dChw
+cml2KTsKIAogCXJldHVybiBFUlJfUFRSKHJldCk7CiB9CkBAIC00MDEsNiArNDIwLDEyIEBA
+IHN0YXRpYyBfX2luaXQgaW50IGoxOTM5X21vZHVsZV9pbml0KHZvaWQpCiAKIAlwcl9pbmZv
+KCJjYW46IFNBRSBKMTkzOVxuIik7CiAKKwlqMTkzOV93cSA9IGFsbG9jX3dvcmtxdWV1ZSgi
+ajE5Mzlfd3EiLCBXUV9ISUdIUFJJIHwgV1FfUEVSQ1BVLCAwKTsKKwlpZiAoIWoxOTM5X3dx
+KSB7CisJCXJldCA9IC1FTk9NRU07CisJCWdvdG8gZmFpbF93cTsKKwl9CisKIAlyZXQgPSBy
+ZWdpc3Rlcl9uZXRkZXZpY2Vfbm90aWZpZXIoJmoxOTM5X25ldGRldl9ub3RpZmllcik7CiAJ
+aWYgKHJldCkKIAkJZ290byBmYWlsX25vdGlmaWVyOwpAQCAtNDE2LDE0ICs0NDEsMjggQEAg
+c3RhdGljIF9faW5pdCBpbnQgajE5MzlfbW9kdWxlX2luaXQodm9pZCkKICBmYWlsX3NrOgog
+CXVucmVnaXN0ZXJfbmV0ZGV2aWNlX25vdGlmaWVyKCZqMTkzOV9uZXRkZXZfbm90aWZpZXIp
+OwogIGZhaWxfbm90aWZpZXI6CisJZGVzdHJveV93b3JrcXVldWUoajE5Mzlfd3EpOworIGZh
+aWxfd3E6CiAJcmV0dXJuIHJldDsKIH0KIAogc3RhdGljIF9fZXhpdCB2b2lkIGoxOTM5X21v
+ZHVsZV9leGl0KHZvaWQpCiB7CisjaWYgZGVmaW5lZChNT0RVTEUpICYmIGRlZmluZWQoQ09O
+RklHX01PRFVMRV9VTkxPQUQpCisJLyogV2FpdCB1bnRpbCBhbGwgInN0cnVjdCBqMTkzOV9w
+cml2IiwgInN0cnVjdCBqMTkzOV9lY3UiIGFuZAorCSAqICJzdHJ1Y3QgajE5Mzlfc2Vzc2lv
+biIgYXJlIHJlbGVhc2VkLgorCSAqLworCXdhaXRfZXZlbnQoajE5MzlfdW5sb2FkX3dhaXQs
+ICFhdG9taWNfcmVhZCgmajE5MzlfdW5sb2FkX2Jsb2NrZXJfY291bnQpKTsKKyNlbmRpZgor
+CiAJY2FuX3Byb3RvX3VucmVnaXN0ZXIoJmoxOTM5X2Nhbl9wcm90byk7CiAKIAl1bnJlZ2lz
+dGVyX25ldGRldmljZV9ub3RpZmllcigmajE5MzlfbmV0ZGV2X25vdGlmaWVyKTsKKworCS8q
+IFdhaXQgdW50aWwgX19qMTkzOV9wcml2X3JlbGVhc2Vfd29yaygpIGNvbXBsZXRlcworCSAq
+IGJlZm9yZSB1bm1hcHBpbmcgbWVtb3J5IGZvciB0aGlzIG1vZHVsZS4KKwkgKi8KKwlkZXN0
+cm95X3dvcmtxdWV1ZShqMTkzOV93cSk7CiB9CiAKIG1vZHVsZV9pbml0KGoxOTM5X21vZHVs
+ZV9pbml0KTsKLS0gCjIuNTYuMQoK
+--------------4Oh91VkuMIZin0hInIp9J70X
+Content-Type: text/plain; charset=UTF-8;
+ name="v16-0002-can-j1939-fix-possibility-of-UAF-on-j1939_sessio.patch"
+Content-Disposition: attachment;
+ filename*0="v16-0002-can-j1939-fix-possibility-of-UAF-on-j1939_sessio.pa";
+ filename*1="tch"
+Content-Transfer-Encoding: base64
 
-Today, when the handler puts the ECU, an ECU is always mapped at that
-address: this one, or the one that holds the address. The mapped ECU
-holds a priv reference, so the handler never drops the last one.
-"can: j1939: do not map an ECU after the RX side is released" skips the
-map after the RX side is released, so it needs this patch first.
+RnJvbSA2YWZjNGQ5MjM5NDU0YmNjMTc2ODJiMGU1NWY0OGFiMmZjMjMxMDlkIE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBUZXRzdW8gSGFuZGEgPHBlbmd1aW4ta2VybmVsQEkt
+bG92ZS5TQUtVUkEubmUuanA+CkRhdGU6IFdlZCwgMiBEZWMgMjAyNiAxOTo1MTo1MSArMDkw
+MApTdWJqZWN0OiBbUEFUQ0ggdjE2IDIvNV0gY2FuOiBqMTkzOTogZml4IHBvc3NpYmlsaXR5
+IG9mIFVBRiBvbiBqMTkzOV9zZXNzaW9uIHVwb24gbW9kdWxlIHVubG9hZAoKVGhlcmUgaXMg
+YSBwb3NzaWJpbGl0eSBvZiBVQUYgdGhhdCBqMTkzOV9wcml2X3B1dCgpIGZyb20KajE5Mzlf
+c2Vzc2lvbl9kZXN0cm95KCkgYWxsb3dzIGoxOTM5X21vZHVsZV9leGl0KCkgdG8gY29tcGxl
+dGUgYmVmb3JlCmoxOTM5X3Nlc3Npb25fZGVzdHJveSgpIGNvbXBsZXRlcywgZm9yIGRlc3Ry
+b3lfd29ya3F1ZXVlKCkgZnJvbQpqMTkzOV9tb2R1bGVfZXhpdCgpIGRvZXMgbm90IHdhaXQg
+Zm9yIGNvbXBsZXRpb24gb2YgajE5Mzlfc2Vzc2lvbl9kZXN0cm95KCkKYWZ0ZXIgajE5Mzlf
+dW5sb2FkX2Jsb2NrZXJfY291bnQgcmVhY2hlZCAwLgoKRml4IHRoaXMgcHJvYmxlbSBieSBk
+ZWZlcnJpbmcgcmVsZWFzZSBzdGVwcyBvZiAic3RydWN0IGoxOTM5X3Nlc3Npb24iCnRvIFdR
+IGNvbnRleHQuIEFzIGEgc2lkZSBlZmZlY3Qgb2YgdGhpcyBjaGFuZ2UsIHdlIG9idGFpbiBh
+IGNoYW5jZSB0byBjYWxsCmhydGltZXJfY2FuY2VsKCkgYmVmb3JlIGtmcmVlKCksIHdoaWNo
+IGlzIGltcG9ydGFudCBmb3IgYXZvaWRpbmcgVUFGIG9uCmFuIGhydGltZXIgb2JqZWN0LgoK
+Rml4ZXM6IDlkNzFkZDBjNzAwOSAoImNhbjogYWRkIHN1cHBvcnQgb2YgU0FFIEoxOTM5IHBy
+b3RvY29sIikKQ2M6IHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmcKU2lnbmVkLW9mZi1ieTogVGV0
+c3VvIEhhbmRhIDxwZW5ndWluLWtlcm5lbEBJLWxvdmUuU0FLVVJBLm5lLmpwPgotLS0KIG5l
+dC9jYW4vajE5MzkvajE5MzktcHJpdi5oIHwgIDIgKysKIG5ldC9jYW4vajE5MzkvdHJhbnNw
+b3J0LmMgIHwgMjMgKysrKysrKysrKysrKysrKysrKystLS0KIDIgZmlsZXMgY2hhbmdlZCwg
+MjIgaW5zZXJ0aW9ucygrKSwgMyBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS9uZXQvY2Fu
+L2oxOTM5L2oxOTM5LXByaXYuaCBiL25ldC9jYW4vajE5MzkvajE5MzktcHJpdi5oCmluZGV4
+IGZmOTA2ODNmMzNmNC4uZWQ4MTU2MTcyMDFmIDEwMDY0NAotLS0gYS9uZXQvY2FuL2oxOTM5
+L2oxOTM5LXByaXYuaAorKysgYi9uZXQvY2FuL2oxOTM5L2oxOTM5LXByaXYuaApAQCAtMjky
+LDYgKzI5Miw4IEBAIHN0cnVjdCBqMTkzOV9zZXNzaW9uIHsKIAkJdW5zaWduZWQgaW50IGRw
+bzsKIAl9IHBrdDsKIAlzdHJ1Y3QgaHJ0aW1lciB0eHRpbWVyLCByeHRpbWVyOworCisJc3Ry
+dWN0IHdvcmtfc3RydWN0IHJlbGVhc2Vfd29yazsKIH07CiAKIHN0cnVjdCBqMTkzOV9zb2Nr
+IHsKZGlmZiAtLWdpdCBhL25ldC9jYW4vajE5MzkvdHJhbnNwb3J0LmMgYi9uZXQvY2FuL2ox
+OTM5L3RyYW5zcG9ydC5jCmluZGV4IDhmY2ZkMTNlNWU2Zi4uNjBjYjZiNjAyYjA5IDEwMDY0
+NAotLS0gYS9uZXQvY2FuL2oxOTM5L3RyYW5zcG9ydC5jCisrKyBiL25ldC9jYW4vajE5Mzkv
+dHJhbnNwb3J0LmMKQEAgLTI1OSw2ICsyNTksMjQgQEAgc3RhdGljIHZvaWQgX19qMTkzOV9z
+ZXNzaW9uX2Ryb3Aoc3RydWN0IGoxOTM5X3Nlc3Npb24gKnNlc3Npb24pCiAJc29ja19wdXQo
+c2Vzc2lvbi0+c2spOwogfQogCitzdGF0aWMgdm9pZCBqMTkzOV9zZXNzaW9uX2Rlc3Ryb3lf
+d29yayhzdHJ1Y3Qgd29ya19zdHJ1Y3QgKndvcmspCit7CisJc3RydWN0IGoxOTM5X3Nlc3Np
+b24gKnNlc3Npb24gPSBjb250YWluZXJfb2Yod29yaywgc3RydWN0IGoxOTM5X3Nlc3Npb24s
+CisJCQkJCQkgICAgIHJlbGVhc2Vfd29yayk7CisJc3RydWN0IGoxOTM5X3ByaXYgKnByaXYg
+PSBzZXNzaW9uLT5wcml2OworCisJLyogVGhlcmUgY2FuJ3QgYmUgYW55IHJlZiBvbiB0aGlz
+IHNlc3Npb24gYmVjYXVzZSBfX2oxOTM5X3Nlc3Npb25fcmVsZWFzZSgpCisJICogd2FzIGFs
+cmVhZHkgY2FsbGVkLiBCdXQgd2UgbmVlZCB0byBtYWtlIHN1cmUgdGhhdCBqMTkzOV90cF90
+eHRpbWVyKCkgYW5kCisJICogajE5MzlfdHBfcnh0aW1lcigpIGFyZSBubyBsb25nZXIgcnVu
+bmluZyBiZWZvcmUga2ZyZWUoKS4KKwkgKi8KKwlXQVJOX09OKGhydGltZXJfY2FuY2VsKCZz
+ZXNzaW9uLT50eHRpbWVyKSk7CisJV0FSTl9PTihocnRpbWVyX2NhbmNlbCgmc2Vzc2lvbi0+
+cnh0aW1lcikpOworCisJbmV0ZGV2X3B1dChwcml2LT5uZGV2LCAmc2Vzc2lvbi0+cHJpdl9k
+ZXZfdHJhY2tlcik7CisJa2ZyZWUoc2Vzc2lvbik7CisJajE5MzlfcHJpdl9wdXQocHJpdik7
+Cit9CisKIHN0YXRpYyB2b2lkIGoxOTM5X3Nlc3Npb25fZGVzdHJveShzdHJ1Y3QgajE5Mzlf
+c2Vzc2lvbiAqc2Vzc2lvbikKIHsKIAlzdHJ1Y3Qgc2tfYnVmZiAqc2tiOwpAQCAtMjgzLDkg
+KzMwMSw4IEBAIHN0YXRpYyB2b2lkIGoxOTM5X3Nlc3Npb25fZGVzdHJveShzdHJ1Y3QgajE5
+Mzlfc2Vzc2lvbiAqc2Vzc2lvbikKIAkJa2ZyZWVfc2tiKHNrYik7CiAJfQogCV9fajE5Mzlf
+c2Vzc2lvbl9kcm9wKHNlc3Npb24pOwotCW5ldGRldl9wdXQoc2Vzc2lvbi0+cHJpdi0+bmRl
+diwgJnNlc3Npb24tPnByaXZfZGV2X3RyYWNrZXIpOwotCWoxOTM5X3ByaXZfcHV0KHNlc3Np
+b24tPnByaXYpOwotCWtmcmVlKHNlc3Npb24pOworCUlOSVRfV09SSygmc2Vzc2lvbi0+cmVs
+ZWFzZV93b3JrLCBqMTkzOV9zZXNzaW9uX2Rlc3Ryb3lfd29yayk7CisJcXVldWVfd29yayhq
+MTkzOV93cSwgJnNlc3Npb24tPnJlbGVhc2Vfd29yayk7CiB9CiAKIHN0YXRpYyB2b2lkIF9f
+ajE5Mzlfc2Vzc2lvbl9yZWxlYXNlKHN0cnVjdCBrcmVmICprcmVmKQotLSAKMi41Ni4xCgo=
 
-Found with KASAN in QEMU: with only the other patch applied, the syzbot
-reproducer triggers a slab-use-after-free in the handler's
-write_unlock(). With both patches, the reproducer runs clean.
+--------------4Oh91VkuMIZin0hInIp9J70X
+Content-Type: text/plain; charset=UTF-8;
+ name="v16-0003-can-j1939-fix-possibility-of-UAF-on-j1939_ecu-up.patch"
+Content-Disposition: attachment;
+ filename*0="v16-0003-can-j1939-fix-possibility-of-UAF-on-j1939_ecu-up.pa";
+ filename*1="tch"
+Content-Transfer-Encoding: base64
 
-Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-Cc: stable@vger.kernel.org
----
- net/can/j1939/j1939-priv.h | 3 +++
- net/can/j1939/main.c       | 2 +-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+RnJvbSA4ZWU2NTgxZjE0ZGEwZDE0ZDFhZWI2NDJmYWEyNzdlZTY4YzFmZGFlIE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBUZXRzdW8gSGFuZGEgPHBlbmd1aW4ta2VybmVsQEkt
+bG92ZS5TQUtVUkEubmUuanA+CkRhdGU6IFdlZCwgMiBEZWMgMjAyNiAyMDowNzo1NyArMDkw
+MApTdWJqZWN0OiBbUEFUQ0ggdjE2IDMvNV0gY2FuOiBqMTkzOTogZml4IHBvc3NpYmlsaXR5
+IG9mIFVBRiBvbiBqMTkzOV9lY3UgdXBvbiBtb2R1bGUgdW5sb2FkCgpUaGVyZSBpcyBhIHBv
+c3NpYmlsaXR5IG9mIFVBRiB0aGF0IGoxOTM5X3ByaXZfcHV0KCkgZnJvbQpfX2oxOTM5X2Vj
+dV9yZWxlYXNlKCkgYWxsb3dzIGoxOTM5X21vZHVsZV9leGl0KCkgdG8gY29tcGxldGUgYmVm
+b3JlCl9fajE5MzlfZWN1X3JlbGVhc2UoKSBjb21wbGV0ZXMsIGZvciBkZXN0cm95X3dvcmtx
+dWV1ZSgpIGZyb20KajE5MzlfbW9kdWxlX2V4aXQoKSBkb2VzIG5vdCB3YWl0IGZvciBjb21w
+bGV0aW9uIG9mIF9fajE5MzlfZWN1X3JlbGVhc2UoKQphZnRlciBqMTkzOV91bmxvYWRfYmxv
+Y2tlcl9jb3VudCByZWFjaGVkIDAuCgpGaXggdGhpcyBwcm9ibGVtIGJ5IGRlZmVycmluZyBy
+ZWxlYXNlIHN0ZXBzIG9mICJzdHJ1Y3QgajE5MzlfZWN1IiB0byBXUQpjb250ZXh0LiBBcyBh
+IHNpZGUgZWZmZWN0IG9mIHRoaXMgY2hhbmdlLCB3ZSBvYnRhaW4gYSBjaGFuY2UgdG8gY2Fs
+bApocnRpbWVyX2NhbmNlbCgpIGJlZm9yZSBrZnJlZSgpLCB3aGljaCBpcyBpbXBvcnRhbnQg
+Zm9yIGF2b2lkaW5nIFVBRiBvbgphbiBocnRpbWVyIG9iamVjdC4KCkZpeGVzOiA5ZDcxZGQw
+YzcwMDkgKCJjYW46IGFkZCBzdXBwb3J0IG9mIFNBRSBKMTkzOSBwcm90b2NvbCIpCkNjOiBz
+dGFibGVAdmdlci5rZXJuZWwub3JnClNpZ25lZC1vZmYtYnk6IFRldHN1byBIYW5kYSA8cGVu
+Z3Vpbi1rZXJuZWxASS1sb3ZlLlNBS1VSQS5uZS5qcD4KLS0tCiBuZXQvY2FuL2oxOTM5L2J1
+cy5jICAgICAgICB8IDE5ICsrKysrKysrKysrKysrKystLS0KIG5ldC9jYW4vajE5MzkvajE5
+MzktcHJpdi5oIHwgIDIgKysKIDIgZmlsZXMgY2hhbmdlZCwgMTggaW5zZXJ0aW9ucygrKSwg
+MyBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS9uZXQvY2FuL2oxOTM5L2J1cy5jIGIvbmV0
+L2Nhbi9qMTkzOS9idXMuYwppbmRleCBjZGMzYzBhNzE5MzcuLjUwMDhkNDc0YmFkMCAxMDA2
+NDQKLS0tIGEvbmV0L2Nhbi9qMTkzOS9idXMuYworKysgYi9uZXQvY2FuL2oxOTM5L2J1cy5j
+CkBAIC0xNCwxNyArMTQsMzAgQEAKIAogI2luY2x1ZGUgImoxOTM5LXByaXYuaCIKIAotc3Rh
+dGljIHZvaWQgX19qMTkzOV9lY3VfcmVsZWFzZShzdHJ1Y3Qga3JlZiAqa3JlZikKK3N0YXRp
+YyB2b2lkIF9fajE5MzlfZWN1X3JlbGVhc2Vfd29yayhzdHJ1Y3Qgd29ya19zdHJ1Y3QgKndv
+cmspCiB7Ci0Jc3RydWN0IGoxOTM5X2VjdSAqZWN1ID0gY29udGFpbmVyX29mKGtyZWYsIHN0
+cnVjdCBqMTkzOV9lY3UsIGtyZWYpOworCXN0cnVjdCBqMTkzOV9lY3UgKmVjdSA9IGNvbnRh
+aW5lcl9vZih3b3JrLCBzdHJ1Y3QgajE5MzlfZWN1LCByZWxlYXNlX3dvcmspOwogCXN0cnVj
+dCBqMTkzOV9wcml2ICpwcml2ID0gZWN1LT5wcml2OwogCi0JbGlzdF9kZWwoJmVjdS0+bGlz
+dCk7CisJLyogVGhlcmUgY2FuJ3QgYmUgYW55IHJlZiBvbiB0aGlzIEVDVSBiZWNhdXNlIF9f
+ajE5MzlfZWN1X3JlbGVhc2UoKQorCSAqIHdhcyBhbHJlYWR5IGNhbGxlZC4gQnV0IHdlIG5l
+ZWQgdG8gbWFrZSBzdXJlIHRoYXQKKwkgKiBqMTkzOV9lY3VfdGltZXJfaGFuZGxlcigpIGlz
+IG5vIGxvbmdlciBydW5uaW5nIGJlZm9yZSBrZnJlZSgpLgorCSAqLworCVdBUk5fT04oaHJ0
+aW1lcl9jYW5jZWwoJmVjdS0+YWNfdGltZXIpKTsKIAluZXRkZXZfcHV0KHByaXYtPm5kZXYs
+ICZlY3UtPnByaXZfZGV2X3RyYWNrZXIpOwogCWtmcmVlKGVjdSk7CiAJajE5MzlfcHJpdl9w
+dXQocHJpdik7CiB9CiAKK3N0YXRpYyB2b2lkIF9fajE5MzlfZWN1X3JlbGVhc2Uoc3RydWN0
+IGtyZWYgKmtyZWYpCit7CisJc3RydWN0IGoxOTM5X2VjdSAqZWN1ID0gY29udGFpbmVyX29m
+KGtyZWYsIHN0cnVjdCBqMTkzOV9lY3UsIGtyZWYpOworCisJbGlzdF9kZWwoJmVjdS0+bGlz
+dCk7CisJSU5JVF9XT1JLKCZlY3UtPnJlbGVhc2Vfd29yaywgX19qMTkzOV9lY3VfcmVsZWFz
+ZV93b3JrKTsKKwlxdWV1ZV93b3JrKGoxOTM5X3dxLCAmZWN1LT5yZWxlYXNlX3dvcmspOwor
+fQorCiB2b2lkIGoxOTM5X2VjdV9wdXQoc3RydWN0IGoxOTM5X2VjdSAqZWN1KQogewogCWty
+ZWZfcHV0KCZlY3UtPmtyZWYsIF9fajE5MzlfZWN1X3JlbGVhc2UpOwpkaWZmIC0tZ2l0IGEv
+bmV0L2Nhbi9qMTkzOS9qMTkzOS1wcml2LmggYi9uZXQvY2FuL2oxOTM5L2oxOTM5LXByaXYu
+aAppbmRleCBlZDgxNTYxNzIwMWYuLmFmMTc5ZWI0NGIxNSAxMDA2NDQKLS0tIGEvbmV0L2Nh
+bi9qMTkzOS9qMTkzOS1wcml2LmgKKysrIGIvbmV0L2Nhbi9qMTkzOS9qMTkzOS1wcml2LmgK
+QEAgLTQyLDYgKzQyLDggQEAgc3RydWN0IGoxOTM5X2VjdSB7CiAKIAkvKiBjb3VudCB1c2Vy
+cywgdG8gaGVscCB0cmFuc3BvcnQgcHJvdG9jb2wgZGVjaWRlIGZvciBpbnRlcmFjdGlvbiAq
+LwogCWludCBudXNlcnM7CisKKwlzdHJ1Y3Qgd29ya19zdHJ1Y3QgcmVsZWFzZV93b3JrOwog
+fTsKIAogc3RydWN0IGoxOTM5X3ByaXYgewotLSAKMi41Ni4xCgo=
+--------------4Oh91VkuMIZin0hInIp9J70X
+Content-Type: text/plain; charset=UTF-8;
+ name="v16-0004-can-j1939-fix-struct-j1939_ecu-refcount-leak.patch"
+Content-Disposition: attachment;
+ filename*0="v16-0004-can-j1939-fix-struct-j1939_ecu-refcount-leak.patch"
+Content-Transfer-Encoding: base64
 
-diff --git a/net/can/j1939/j1939-priv.h b/net/can/j1939/j1939-priv.h
-index 5ed4f4b592e3..3916c3ed9c93 100644
---- a/net/can/j1939/j1939-priv.h
-+++ b/net/can/j1939/j1939-priv.h
-@@ -46,6 +46,9 @@ struct j1939_ecu {
- };
+RnJvbSAyMDJlMjcxNjAwYjljNjViYmE4NmY3OTQxM2RkZWMzOWRiYjIyYTZkIE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBUZXRzdW8gSGFuZGEgPHBlbmd1aW4ta2VybmVsQEkt
+bG92ZS5TQUtVUkEubmUuanA+CkRhdGU6IFRodSwgMyBEZWMgMjAyNiAwODo0NDoxNSArMDkw
+MApTdWJqZWN0OiBbUEFUQ0ggdjE2IDQvNV0gY2FuOiBqMTkzOTogZml4ICJzdHJ1Y3QgajE5
+MzlfZWN1IiByZWZjb3VudCBsZWFrCgpzeXpib3QgaXMgcmVwb3J0aW5nICJzdHJ1Y3QgajE5
+MzlfZWN1IiByZWZjb3VudCBsZWFrLCBmb3IKCiAgajE5MzlfZWN1X2dldChlY3UpOwogIHBy
+aXYtPmVudHNbZWN1LT5hZGRyXSA9IGVjdTsKCmluIGoxOTM5X2VjdV9tYXBfbG9ja2VkKCkg
+ZnJvbSBqMTkzOV9lY3VfdGltZXJfaGFuZGxlcigpIGNhbiBzdWNjZWVkCmV2ZW4gYWZ0ZXIK
+CiAgcHJpdi0+ZW50c1tlY3UtPmFkZHJdID0gTlVMTDsKICBqMTkzOV9lY3VfcHV0KGVjdSk7
+CgppbiBqMTkzOV9lY3VfdW5tYXBfbG9ja2VkKCkgZnJvbSBqMTkzOV9lY3VfdW5tYXBfYWxs
+KCkgZnJvbQpfX2oxOTM5X3J4X3JlbGVhc2UoKSBmcm9tIGoxOTM5X25ldGRldl9zdG9wKCkg
+aGFzIGNvbXBsZXRlZC4KCkZpeCB0aGlzIHByb2JsZW0gYnkKCiAgKDEpIHByZXZlbnRpbmcg
+ZWN1LT5hY190aW1lciBmcm9tIHJlLWFybWluZyBpbiBqMTkzOV9lY3VfdGltZXJfc3RhcnQo
+KQogICgyKSBtYWtpbmcgajE5MzlfZWN1X21hcF9sb2NrZWQoKSBuby1vcAoKd2hlbiBfX2ox
+OTM5X3J4X3JlbGVhc2UoKSB3YXMgYWxyZWFkeSBjYWxsZWQgKGluZGljYXRlZCBieQplY3Ut
+PnByaXYtPnJ4X2tyZWYgPT0gMCkuCgpSZXBvcnRlZC1ieTogc3l6Ym90K2UyYWY0NjEyNmUw
+NjQ0Y2JlYmRkQHN5emthbGxlci5hcHBzcG90bWFpbC5jb20KQ2xvc2VzOiBodHRwczovL3N5
+emthbGxlci5hcHBzcG90LmNvbS9idWc/ZXh0aWQ9ZTJhZjQ2MTI2ZTA2NDRjYmViZGQKRml4
+ZXM6IDlkNzFkZDBjNzAwOSAoImNhbjogYWRkIHN1cHBvcnQgb2YgU0FFIEoxOTM5IHByb3Rv
+Y29sIikKQ2M6IHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmcKU2lnbmVkLW9mZi1ieTogVGV0c3Vv
+IEhhbmRhIDxwZW5ndWluLWtlcm5lbEBJLWxvdmUuU0FLVVJBLm5lLmpwPgotLS0KIG5ldC9j
+YW4vajE5MzkvYnVzLmMgfCA0ICsrKysKIDEgZmlsZSBjaGFuZ2VkLCA0IGluc2VydGlvbnMo
+KykKCmRpZmYgLS1naXQgYS9uZXQvY2FuL2oxOTM5L2J1cy5jIGIvbmV0L2Nhbi9qMTkzOS9i
+dXMuYwppbmRleCA1MDA4ZDQ3NGJhZDAuLmQxOGNjOThkNDFiOCAxMDA2NDQKLS0tIGEvbmV0
+L2Nhbi9qMTkzOS9idXMuYworKysgYi9uZXQvY2FuL2oxOTM5L2J1cy5jCkBAIC02NSw2ICs2
+NSw4IEBAIHN0YXRpYyB2b2lkIGoxOTM5X2VjdV9tYXBfbG9ja2VkKHN0cnVjdCBqMTkzOV9l
+Y3UgKmVjdSkKIAlzdHJ1Y3QgajE5MzlfYWRkcl9lbnQgKmVudDsKIAogCWxvY2tkZXBfYXNz
+ZXJ0X2hlbGQoJnByaXYtPmxvY2spOworCWlmICgha3JlZl9yZWFkKCZwcml2LT5yeF9rcmVm
+KSkKKwkJcmV0dXJuOwogCiAJaWYgKCFqMTkzOV9hZGRyZXNzX2lzX3VuaWNhc3QoZWN1LT5h
+ZGRyKSkKIAkJcmV0dXJuOwpAQCAtMTIyLDYgKzEyNCw4IEBAIHZvaWQgajE5MzlfZWN1X3Vu
+bWFwX2FsbChzdHJ1Y3QgajE5MzlfcHJpdiAqcHJpdikKIAogdm9pZCBqMTkzOV9lY3VfdGlt
+ZXJfc3RhcnQoc3RydWN0IGoxOTM5X2VjdSAqZWN1KQogeworCWlmICgha3JlZl9yZWFkKCZl
+Y3UtPnByaXYtPnJ4X2tyZWYpKQorCQlyZXR1cm47CiAJLyogVGhlIEVDVSBpcyBoZWxkIGhl
+cmUgYW5kIHJlbGVhc2VkIGluIHRoZQogCSAqIGoxOTM5X2VjdV90aW1lcl9oYW5kbGVyKCkg
+b3IgajE5MzlfZWN1X3RpbWVyX2NhbmNlbCgpLgogCSAqLwotLSAKMi41Ni4xCgo=
+--------------4Oh91VkuMIZin0hInIp9J70X
+Content-Type: text/plain; charset=UTF-8;
+ name="v16-0005-can-j1939-fix-possibility-of-list-corruption-in-.patch"
+Content-Disposition: attachment;
+ filename*0="v16-0005-can-j1939-fix-possibility-of-list-corruption-in-.pa";
+ filename*1="tch"
+Content-Transfer-Encoding: base64
 
- struct j1939_priv {
-+	/* kfree_rcu() needs the rcu_head in the first 4 KiB of the struct */
-+	struct rcu_head rcu;
-+
- 	struct list_head ecus;
- 	/* local list entry in priv
- 	 * These allow irq (& softirq) context lookups on j1939 devices
-diff --git a/net/can/j1939/main.c b/net/can/j1939/main.c
-index d9384cf0e356..e3aff40c028b 100644
---- a/net/can/j1939/main.c
-+++ b/net/can/j1939/main.c
-@@ -164,7 +164,7 @@ static void __j1939_priv_release(struct kref *kref)
- 	WARN_ON_ONCE(!list_empty(&priv->j1939_socks));
+RnJvbSAxYjAyZWQ4ZjYyZjMxYmMyNzUxNjBlY2ZlY2E1ZDlhNzJlNTE1MmZlIE1vbiBTZXAg
+MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBUZXRzdW8gSGFuZGEgPHBlbmd1aW4ta2VybmVsQEkt
+bG92ZS5TQUtVUkEubmUuanA+CkRhdGU6IFRodSwgMyBEZWMgMjAyNiAwODo1OTo0NyArMDkw
+MApTdWJqZWN0OiBbUEFUQ0ggdjE2IDUvNV0gY2FuOiBqMTkzOTogZml4IHBvc3NpYmlsaXR5
+IG9mIGxpc3QgY29ycnVwdGlvbiBpbiBfX2oxOTM5X2VjdV9yZWxlYXNlKCkKClNpbmNlIGox
+OTM5X2FjX3JlY3YoKSBhbmQgajE5MzlfYWNfZml4dXAoKSBhcmUgY2FsbGluZyBqMTkzOV9l
+Y3VfcHV0KCkKd2l0aG91dCBwcml2LT5sb2NrIGhlbGQgZm9yIHdyaXRlLCBsaXN0IGNvcnJ1
+cHRpb24gbWlnaHQgaGFwcGVuIGlmIHRoZQpsYXN0IHVzZXIgY2FsbGVkIGoxOTM5X2VjdV9w
+dXQoKSB3aXRob3V0IHByaXYtPmxvY2sgaGVsZCBmb3Igd3JpdGUuCgpGaXggdGhpcyBwcm9i
+bGVtIGJ5IGRlZmVycmluZyBsaXN0X2RlbCgpIHRvIFdRIGNvbnRleHQgd2hlcmUgd2UgY2Fu
+CnVuY29uZGl0aW9uYWxseSBob2xkIHByaXYtPmxvY2sgZm9yIHdyaXRlLiBCeSBkZWZlcnJp
+bmcgdG8gV1EgY29udGV4dCwKcmVhZGVycyBtaWdodCBmaW5kIEVDVXMgd2hpY2ggaGF2ZSBh
+bHJlYWR5IHJlYWNoZWQgX19qMTkzOV9lY3VfcmVsZWFzZSgpLgpUaGVyZWZvcmUsIGFsbG93
+IHVzaW5nIGFuIEVDVSBvbmx5IHdoZW4gX19qMTkzOV9lY3VfcmVsZWFzZSgpIGlzIG5vdCB5
+ZXQKY2FsbGVkIChpbmRpY2F0ZWQgYnkgZWN1LT5rcmVmID4gMCkuCgpGaXhlczogOWQ3MWRk
+MGM3MDA5ICgiY2FuOiBhZGQgc3VwcG9ydCBvZiBTQUUgSjE5MzkgcHJvdG9jb2wiKQpDYzog
+c3RhYmxlQHZnZXIua2VybmVsLm9yZwpTaWduZWQtb2ZmLWJ5OiBUZXRzdW8gSGFuZGEgPHBl
+bmd1aW4ta2VybmVsQEktbG92ZS5TQUtVUkEubmUuanA+Ci0tLQogbmV0L2Nhbi9qMTkzOS9i
+dXMuYyB8IDQ2ICsrKysrKysrKysrKysrKysrKysrKysrKysrKystLS0tLS0tLS0tLS0tLS0t
+LQogMSBmaWxlIGNoYW5nZWQsIDI5IGluc2VydGlvbnMoKyksIDE3IGRlbGV0aW9ucygtKQoK
+ZGlmZiAtLWdpdCBhL25ldC9jYW4vajE5MzkvYnVzLmMgYi9uZXQvY2FuL2oxOTM5L2J1cy5j
+CmluZGV4IGQxOGNjOThkNDFiOC4uNTQ4ZmJlMDQyNGE0IDEwMDY0NAotLS0gYS9uZXQvY2Fu
+L2oxOTM5L2J1cy5jCisrKyBiL25ldC9jYW4vajE5MzkvYnVzLmMKQEAgLTE5LDYgKzE5LDkg
+QEAgc3RhdGljIHZvaWQgX19qMTkzOV9lY3VfcmVsZWFzZV93b3JrKHN0cnVjdCB3b3JrX3N0
+cnVjdCAqd29yaykKIAlzdHJ1Y3QgajE5MzlfZWN1ICplY3UgPSBjb250YWluZXJfb2Yod29y
+aywgc3RydWN0IGoxOTM5X2VjdSwgcmVsZWFzZV93b3JrKTsKIAlzdHJ1Y3QgajE5MzlfcHJp
+diAqcHJpdiA9IGVjdS0+cHJpdjsKIAorCXdyaXRlX2xvY2tfYmgoJnByaXYtPmxvY2spOwor
+CWxpc3RfZGVsKCZlY3UtPmxpc3QpOworCXdyaXRlX3VubG9ja19iaCgmcHJpdi0+bG9jayk7
+CiAJLyogVGhlcmUgY2FuJ3QgYmUgYW55IHJlZiBvbiB0aGlzIEVDVSBiZWNhdXNlIF9fajE5
+MzlfZWN1X3JlbGVhc2UoKQogCSAqIHdhcyBhbHJlYWR5IGNhbGxlZC4gQnV0IHdlIG5lZWQg
+dG8gbWFrZSBzdXJlIHRoYXQKIAkgKiBqMTkzOV9lY3VfdGltZXJfaGFuZGxlcigpIGlzIG5v
+IGxvbmdlciBydW5uaW5nIGJlZm9yZSBrZnJlZSgpLgpAQCAtMzMsNyArMzYsNiBAQCBzdGF0
+aWMgdm9pZCBfX2oxOTM5X2VjdV9yZWxlYXNlKHN0cnVjdCBrcmVmICprcmVmKQogewogCXN0
+cnVjdCBqMTkzOV9lY3UgKmVjdSA9IGNvbnRhaW5lcl9vZihrcmVmLCBzdHJ1Y3QgajE5Mzlf
+ZWN1LCBrcmVmKTsKIAotCWxpc3RfZGVsKCZlY3UtPmxpc3QpOwogCUlOSVRfV09SSygmZWN1
+LT5yZWxlYXNlX3dvcmssIF9fajE5MzlfZWN1X3JlbGVhc2Vfd29yayk7CiAJcXVldWVfd29y
+ayhqMTkzOV93cSwgJmVjdS0+cmVsZWFzZV93b3JrKTsKIH0KQEAgLTQzLDkgKzQ1LDE2IEBA
+IHZvaWQgajE5MzlfZWN1X3B1dChzdHJ1Y3QgajE5MzlfZWN1ICplY3UpCiAJa3JlZl9wdXQo
+JmVjdS0+a3JlZiwgX19qMTkzOV9lY3VfcmVsZWFzZSk7CiB9CiAKLXN0YXRpYyB2b2lkIGox
+OTM5X2VjdV9nZXQoc3RydWN0IGoxOTM5X2VjdSAqZWN1KQorc3RhdGljIGJvb2wgX19tdXN0
+X2NoZWNrIGoxOTM5X2VjdV9nZXQoc3RydWN0IGoxOTM5X2VjdSAqZWN1KQoreworCS8qIERv
+bid0IGdldCBhbiBFQ1UgcmVmIGlmIF9fajE5MzlfZWN1X3JlbGVhc2UoKSB3YXMgY2FsbGVk
+LiAqLworCXJldHVybiBrcmVmX2dldF91bmxlc3NfemVybygmZWN1LT5rcmVmKTsKK30KKwor
+c3RhdGljIGJvb2wgX19tdXN0X2NoZWNrIGoxOTM5X2VjdV92YWxpZChzdHJ1Y3QgajE5Mzlf
+ZWN1ICplY3UpCiB7Ci0Ja3JlZl9nZXQoJmVjdS0+a3JlZik7CisJLyogVHJlYXQgYW4gRUNV
+IGFzIGludmFsaWQgaWYgX19qMTkzOV9lY3VfcmVsZWFzZSgpIHdhcyBjYWxsZWQuICovCisJ
+cmV0dXJuIGtyZWZfcmVhZCgmZWN1LT5rcmVmKTsKIH0KIAogc3RhdGljIGJvb2wgajE5Mzlf
+ZWN1X2lzX21hcHBlZF9sb2NrZWQoc3RydWN0IGoxOTM5X2VjdSAqZWN1KQpAQCAtNzEsMTUg
+KzgwLDE3IEBAIHN0YXRpYyB2b2lkIGoxOTM5X2VjdV9tYXBfbG9ja2VkKHN0cnVjdCBqMTkz
+OV9lY3UgKmVjdSkKIAlpZiAoIWoxOTM5X2FkZHJlc3NfaXNfdW5pY2FzdChlY3UtPmFkZHIp
+KQogCQlyZXR1cm47CiAKKwlpZiAoIWoxOTM5X2VjdV9nZXQoZWN1KSkKKwkJcmV0dXJuOwor
+CiAJZW50ID0gJnByaXYtPmVudHNbZWN1LT5hZGRyXTsKIAogCWlmIChlbnQtPmVjdSkgewog
+CQluZXRkZXZfd2Fybihwcml2LT5uZGV2LCAiVHJ5aW5nIHRvIG1hcCBhbHJlYWR5IG1hcHBl
+ZCBFQ1UsIGFkZHI6IDB4JTAyeCwgbmFtZTogMHglMDE2bGx4LiBTa2lwIGl0LlxuIiwKIAkJ
+CSAgICBlY3UtPmFkZHIsIGVjdS0+bmFtZSk7CisJCWoxOTM5X2VjdV9wdXQoZWN1KTsKIAkJ
+cmV0dXJuOwogCX0KLQotCWoxOTM5X2VjdV9nZXQoZWN1KTsKIAllbnQtPmVjdSA9IGVjdTsK
+IAllbnQtPm51c2VycyArPSBlY3UtPm51c2VyczsKIH0KQEAgLTEyNiwxMCArMTM3LDExIEBA
+IHZvaWQgajE5MzlfZWN1X3RpbWVyX3N0YXJ0KHN0cnVjdCBqMTkzOV9lY3UgKmVjdSkKIHsK
+IAlpZiAoIWtyZWZfcmVhZCgmZWN1LT5wcml2LT5yeF9rcmVmKSkKIAkJcmV0dXJuOwotCS8q
+IFRoZSBFQ1UgaXMgaGVsZCBoZXJlIGFuZCByZWxlYXNlZCBpbiB0aGUKKwkvKiBUaGUgY29y
+cmVzcG9uZGluZyBqMTkzOV9lY3VfcHV0KCkgaXMgaW4KIAkgKiBqMTkzOV9lY3VfdGltZXJf
+aGFuZGxlcigpIG9yIGoxOTM5X2VjdV90aW1lcl9jYW5jZWwoKS4KIAkgKi8KLQlqMTkzOV9l
+Y3VfZ2V0KGVjdSk7CisJaWYgKCFqMTkzOV9lY3VfZ2V0KGVjdSkpCisJCXJldHVybjsKIAog
+CS8qIFNjaGVkdWxlIHRpbWVyIGluIDI1MCBtc2VjIHRvIGNvbW1pdCBhZGRyZXNzIGNoYW5n
+ZS4gKi8KIAlocnRpbWVyX3N0YXJ0KCZlY3UtPmFjX3RpbWVyLCBtc190b19rdGltZSgyNTAp
+LApAQCAtMTM5LDYgKzE1MSw3IEBAIHZvaWQgajE5MzlfZWN1X3RpbWVyX3N0YXJ0KHN0cnVj
+dCBqMTkzOV9lY3UgKmVjdSkKIHZvaWQgajE5MzlfZWN1X3RpbWVyX2NhbmNlbChzdHJ1Y3Qg
+ajE5MzlfZWN1ICplY3UpCiB7CiAJaWYgKGhydGltZXJfY2FuY2VsKCZlY3UtPmFjX3RpbWVy
+KSkKKwkJLyogRHJvcCB0aGUgcmVmIGZyb20gajE5MzlfZWN1X3RpbWVyX3N0YXJ0KCkuICov
+CiAJCWoxOTM5X2VjdV9wdXQoZWN1KTsKIH0KIApAQCAtMTU0LDkgKzE2Nyw3IEBAIHN0YXRp
+YyBlbnVtIGhydGltZXJfcmVzdGFydCBqMTkzOV9lY3VfdGltZXJfaGFuZGxlcihzdHJ1Y3Qg
+aHJ0aW1lciAqaHJ0aW1lcikKIAkgKi8KIAlqMTkzOV9lY3VfbWFwX2xvY2tlZChlY3UpOwog
+Ci0JLyogVGhlIGNvcnJlc3BvbmRpbmcgajE5MzlfZWN1X2dldCgpIGlzIGluCi0JICogajE5
+MzlfZWN1X3RpbWVyX3N0YXJ0KCkuCi0JICovCisJLyogRHJvcCB0aGUgcmVmIGZyb20gajE5
+MzlfZWN1X3RpbWVyX3N0YXJ0KCkuICovCiAJajE5MzlfZWN1X3B1dChlY3UpOwogCXdyaXRl
+X3VubG9ja19iaCgmcHJpdi0+bG9jayk7CiAKQEAgLTIwNiw4ICsyMTcsOCBAQCBzdHJ1Y3Qg
+ajE5MzlfZWN1ICpqMTkzOV9lY3VfZ2V0X2J5X2FkZHJfbG9ja2VkKHN0cnVjdCBqMTkzOV9w
+cml2ICpwcml2LCB1OCBhZGRyKQogCQlyZXR1cm4gTlVMTDsKIAogCWVjdSA9IGoxOTM5X2Vj
+dV9maW5kX2J5X2FkZHJfbG9ja2VkKHByaXYsIGFkZHIpOwotCWlmIChlY3UpCi0JCWoxOTM5
+X2VjdV9nZXQoZWN1KTsKKwlpZiAoZWN1ICYmICFqMTkzOV9lY3VfZ2V0KGVjdSkpCisJCWVj
+dSA9IE5VTEw7CiAKIAlyZXR1cm4gZWN1OwogfQpAQCAtMjMyLDcgKzI0Myw3IEBAIHN0YXRp
+YyBzdHJ1Y3QgajE5MzlfZWN1ICpqMTkzOV9lY3VfZmluZF9ieV9uYW1lX2xvY2tlZChzdHJ1
+Y3QgajE5MzlfcHJpdiAqcHJpdiwKIAlsb2NrZGVwX2Fzc2VydF9oZWxkKCZwcml2LT5sb2Nr
+KTsKIAogCWxpc3RfZm9yX2VhY2hfZW50cnkoZWN1LCAmcHJpdi0+ZWN1cywgbGlzdCkgewot
+CQlpZiAoZWN1LT5uYW1lID09IG5hbWUpCisJCWlmIChlY3UtPm5hbWUgPT0gbmFtZSAmJiBq
+MTkzOV9lY3VfdmFsaWQoZWN1KSkKIAkJCXJldHVybiBlY3U7CiAJfQogCkBAIC0yNDksMTEg
+KzI2MCwxMiBAQCBzdHJ1Y3QgajE5MzlfZWN1ICpqMTkzOV9lY3VfZ2V0X2J5X25hbWVfbG9j
+a2VkKHN0cnVjdCBqMTkzOV9wcml2ICpwcml2LAogCWlmICghbmFtZSkKIAkJcmV0dXJuIE5V
+TEw7CiAKLQllY3UgPSBqMTkzOV9lY3VfZmluZF9ieV9uYW1lX2xvY2tlZChwcml2LCBuYW1l
+KTsKLQlpZiAoZWN1KQotCQlqMTkzOV9lY3VfZ2V0KGVjdSk7CisJbGlzdF9mb3JfZWFjaF9l
+bnRyeShlY3UsICZwcml2LT5lY3VzLCBsaXN0KSB7CisJCWlmIChlY3UtPm5hbWUgPT0gbmFt
+ZSAmJiBqMTkzOV9lY3VfZ2V0KGVjdSkpCisJCQlyZXR1cm4gZWN1OworCX0KIAotCXJldHVy
+biBlY3U7CisJcmV0dXJuIE5VTEw7CiB9CiAKIHN0cnVjdCBqMTkzOV9lY3UgKmoxOTM5X2Vj
+dV9nZXRfYnlfbmFtZShzdHJ1Y3QgajE5MzlfcHJpdiAqcHJpdiwgbmFtZV90IG5hbWUpCi0t
+IAoyLjU2LjEKCg==
 
- 	netdev_put(ndev, &priv->dev_tracker);
--	kfree(priv);
-+	kfree_rcu(priv, rcu);
- }
-
- void j1939_priv_put(struct j1939_priv *priv)
-
--- >8 --
-can: j1939: do not map an ECU after the RX side is released
-
-Skip the ECU map in j1939_ecu_map_locked() once priv->rx_kref has
-dropped to zero.
-
-__j1939_rx_release() unmaps all ECUs, but an address claim timer can
-still be pending. When it fires, j1939_ecu_timer_handler() maps the ECU
-again. Nobody unmaps it after that. The ECU, the priv and the netdev
-reference leak, and unregistering the netdev hangs with "waiting for
-vcan0 to become free".
-
-rx_kref drops to zero before __j1939_rx_release() takes priv->lock to
-unmap the ECUs. It never goes up again for this priv, so a handler that
-takes priv->lock after the unmap sees zero.
-
-The check uses rx_kref and not the unmap itself, because NETDEV_DOWN
-also unmaps all ECUs. After that, the next address claim must map the
-ECU again.
-
-Apply it after "can: j1939: free j1939_priv after an RCU grace period".
-Without that patch, the handler's ECU put can free priv while the
-handler holds priv->lock.
-
-Tested in QEMU with KASAN, lockdep and the netdev reference tracker:
-the syzbot reproducer leaks the netdev without this patch and runs
-clean with it.
-
-Reported-by: syzbot+e2af46126e0644cbebdd@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=e2af46126e0644cbebdd
-Reported-by: syzbot+489e907b2a026a6f5fa0@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=489e907b2a026a6f5fa0
-Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-Cc: stable@vger.kernel.org
----
- net/can/j1939/bus.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
-index eb9a3fd847f4..caa8f2e49949 100644
---- a/net/can/j1939/bus.c
-+++ b/net/can/j1939/bus.c
-@@ -62,6 +62,12 @@ static void j1939_ecu_map_locked(struct j1939_ecu *ecu)
-
- 	lockdep_assert_held(&priv->lock);
-
-+	/* rx_kref drops to zero only once, before __j1939_rx_release()
-+	 * unmaps all ECUs. A map after that would never be dropped.
-+	 */
-+	if (!kref_read(&priv->rx_kref))
-+		return;
-+
- 	if (!j1939_address_is_unicast(ecu->addr))
- 		return;
-
-
+--------------4Oh91VkuMIZin0hInIp9J70X--
