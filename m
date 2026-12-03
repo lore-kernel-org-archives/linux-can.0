@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=61.247.196.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296776;
-	b=5tdbdDBQDCO4/tpiBaD1uo2Dy2xGkF/5Iq8oe+dCMmqBv+r6jZaeveS89zeV8irnPEVW
-	 pVdy22xj9VlYuSk3toJxpQ7DL4NVEA5J8sEPLbvoULG6viP7H0OzihQYL7kTwHCof2VQL
-	 rvQz1T6etL/fmgMf5MQGShuQPpwuSiMHt+eSXrofdlP+KvOrdc3rGXE8To+YffECNyEKL
-	 pC4973vr82RqeCSkalaAWCROKX8IReHDeNpzyIBCw0DS8+12iHkSxV/Q06bfRuacdw/s5
-	 llmeQC0tC+lHsQOs9kHn667kkNqYMEvR/oJgnbMNsDcHvh30bfSYe0A2hFLg9iLUP2Q==
+	t=1796297011;
+	b=JHpjs99HmmOc/xDx0d+Wrko7dtlHOEbWu+YqGfVGx7gRsivUP4MaHDFkc4ZmfyxHN+aZ
+	 CTb+qfd34lVVNfbRTJK4PfxYvx7XMWSxXnLXjx3cg9mcr4NXsDY2eKQD+jmHYHMRyjL1m
+	 zNrm9ZinqMSCfWUFEIO2cdbqnyONokDFCzPm/hciBbeTIGqHx7cYx09wBGmKDFxFW3n5K
+	 qJz3IQvHgA+CAo8UEDn43CjxV/+eHt+a17MBVwPS0mfCCyXwTX6uSt66vzVsI7ohfctlR
+	 XH/tehuP6H79Bb4k4xdPu7GzRCzXLJ8K9+Ysg4GFZnM+ayRAr8e5m+e3bHkN3XGq2/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296776;
-	h=DMARC-Filter:X-Originating-IP:X-Works-Smtp-Source:Received:
-	 DKIM-Signature:X-Session-ID:MIME-Version:Message-ID:Date:From:
-	 In-Reply-To:References:Importance:To:Cc:Subject:X-Originating-IP:
-	 X-Works-Send-Opt:Content-Type:Content-Transfer-Encoding;
-	bh=x1TK++zaxN9BDN+dCYvyp+BEvE2JICMf/ChaELdbxNI=;
-	b=cZRAL8qrXasjsmdKmbvQtf8kwIA0IZV7nkXNARzdFyXVCupO5Tu3nluMmLz//XzNFSPx
-	 fWp5yyNxxZMXa9hEvVbVb+oN/tgRwFwqcXhYz62uWgEkAMkBlBZbKuxRM0iQLTJ8I6XF3
-	 zXI6T/LXlrG5KV2uji7PmTI5eGqTSQboPjutzAgml6KNxkDYiJDeqQAu+TS3V4+3zuGt9
-	 /yHBb8cuoSz1P+YZBTWlBBkdCu5/eMhVkIO8XDYd3nzmNvWQYgTZufo4bJmUBZA7sys8t
-	 5jMffzV/Q5h4iMtMoXPYqpAIbzmBiETb0n55SSuytSzE8qzJedRHQDFdGG/oZEnfa1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796297011;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=q+BUpanqjPFm9Tq9Z83camq9K4VMkEs+Vc6OI5cf3l8=;
+	b=FpbN2KjT5VpexgrFe8gdDafNB2rd7uCdL366WS/1Qtc7w2bUYTLDzjaP13GJ9pbQ2dlH
+	 4H/ncig5c1LFxLO0XnChIy5x4ApO6jaLvPrrmK5NTry9pJYVX3BhXtxPs2ddAraEpfmb6
+	 5+kQJ8FfCZDTevLHjFqzN/dxbUEj+SjUeV9W9cf+jDyCgLOyrdSDj6GQOQEC8vpzHp1N0
+	 SkZDDPRTSnYjhmHyfgyjWsdwDGhvPlHJrSNzpJVaTb0rNXnq/Yw72LfdOksyCpyCEV65K
+	 A0WEv0BwpS2ffZt4jwcGqp8h9Uz9bP8K4sSQ+ROnSEQLXUXfcxbW9yYatZSv8gDBQ8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=naver.com;
-	spf=pass smtp.mailfrom=naver.com;
-	dkim=pass header.d=naver.com header.i=@naver.com header.a=rsa-sha256 header.s=s20171208 header.b=Vt6AhEEF;
-	arc=none smtp.remote-ip=61.247.196.216
-Received: from mvsmtppost04.nm.naver.com (mvsmtppost04.nm.naver.com [61.247.196.216])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkLAhhBN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F439606A32C;
-	Thu,  3 Dec 2026 11:19:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F439606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=naver.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=naver.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18095606A32F
+	for <linux-can@vger.kernel.org>; Thu,  3 Dec 2026 11:23:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=naver.com header.i=@naver.com header.a=rsa-sha256 header.s=s20171208 header.b=Vt6AhEEF
-X-Works-Smtp-Source: frYrKoMlFqJCpNmXFoKdWHF0
-Received: from nv1s-hmac-real-37 ([10.180.31.91])
-  by mvsmtppost04.nm.naver.com with ESMTP id jYoluXOSRvaWC8XTWLADpQ
-  for <multiple recipients>;
-  Thu, 03 Dec 2026 11:19:27 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=naver.com; s=s20171208;
-	t=1796296767; bh=x1TK++zaxN9BDN+dCYvyp+BEvE2JICMf/ChaELdbxNI=;
-	h=Message-ID:Date:From:To:Subject:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=Vt6AhEEF4X8p7LUba/teDcrQPVLXyQepkI99dqhyPT7t7f5aQSERucClqAHLVhRYy
-	 5NgpVZ3GGNkgqBN3xLrOM9TJ/pW9fPyN5UBT7rQYNayMKabtEVPsL46Sp3p6UdXmQE
-	 5+MfRWqYF07qOhpIIS8U0YqDehXWVBSsemdZ7skg0cHxX2uzw/vp3xstw6Uj/wldIE
-	 S1hkxSJZLxUJtu4ibUtS18JDD7l557kdB7YdJdTYxYIxtkl+Xehxqd5VqWAOK6xq7h
-	 Tohng+QVOrQvG1lhIbv/Kj4q52VFsoRKXC7Yc/flm+yItcyG9ZDfxGaaTUqBewatvx
-	 e420Rh9MWmWaw==
-X-Session-ID: 18d037229550f7a358775a82d83db3b0969f6abeadf0f7799b982693e471ddf9
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nkLAhhBN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA6A91F00899;
+	Thu,  3 Dec 2026 11:23:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796297010;
+	bh=q+BUpanqjPFm9Tq9Z83camq9K4VMkEs+Vc6OI5cf3l8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=nkLAhhBN3LP/IbcykEDZxK7s7jnj5naVznwReLTcFccccRfAhJxZY0N9STZUbhCLH
+	 1yXkMZumLq/5yABPN+ndebGD5A+YOy+b0Uto5QphFDowi6g6MBPIj3d0Bng5Qhubar
+	 3TpZzzczx5tryn/sp+d6JxV8OcTQ9JNtKqz15H5txbJfnXAFv5W1vr4Ro8StVklqCo
+	 NlU6SUaU60BplBZ+vArcUptbeU2DPTCdN5dgoM1P7OQHCIt5oILeDRSCYUh9g54LZn
+	 u3uJIkGxelkjsrONAd8LPq06QHBty48QAyJ9R4kdv/PvYaa9n+8abO3z6HhVonvGUh
+	 JcSEzeMaSjcEQ==
+Message-ID: <sashiko-outbox-247668@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] can: vcan: use per-CPU stats to fix KCSAN data-race
+ in vcan_tx
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "T S Rameshkumar" <rameshsv06@gmail.com>
+Cc: linux-can@vger.kernel.org, "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver
+ Hartkopp" <socketcan@hartkopp.net>, "Vincent Mailhol" <mailhol@kernel.org>, "Oleksij
+ Rempel" <o.rempel@pengutronix.de>
+In-Reply-To: <20261203111103.379929-1-rameshsv06@gmail.com>
+References: <20261203111103.379929-1-rameshsv06@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 11:23:30 +0000
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -58,42 +61,50 @@ List-Subscribe: <mailto:linux-can+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Message-ID: <b03b7612b0387b80fbf979683d8e62fe@cweb004.nm>
-Date: Thu, 03 Dec 2026 20:19:27 +0900
-From: =?utf-8?B?U2VvbmdoeWVvbiBMaW0=?= <forfortuna@naver.com>
-In-Reply-To: <20261203033538-mutt-send-email-mst@kernel.org>
-References: <20261120-virtio-can-ready-v2-0-0defda2af8cb@naver.com>
-	<20261120-virtio-can-ready-v2-2-0defda2af8cb@naver.com>
-	<20261203033538-mutt-send-email-mst@kernel.org>
-Importance: normal
-To: =?utf-8?B?TWljaGFlbCBTLiBUc2lya2lu?= <mst@redhat.com>
-Cc: =?utf-8?B?SGFyYWxkIE1vbW1lcg==?= <harald.mommer@oss.qualcomm.com>,
-	=?utf-8?B?TWF0aWFzIEV6ZXF1aWVsIFZhcmEgTGFyc2Vu?= <mvaralar@redhat.com>,
-	=?utf-8?B?TWFyYyBLbGVpbmUtQnVkZGU=?= <mkl@pengutronix.de>,
-	=?utf-8?B?VmluY2VudCBNYWlsaG9s?= <mailhol@kernel.org>,
-	=?utf-8?B?TWlraGFpbCBHb2x1YmV2LUNpdWNoZWE=?= <mikhail.golubev-ciuchea@oss.qualcomm.com>,
-	=?utf-8?B?RnJhbmNlc2NvIFZhbGxh?= <francesco@valla.it>,
-	<virtualization@lists.linux.dev>,
-	<linux-can@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>,
-	=?utf-8?B?SmFzb24gV2FuZw==?= <jasowangio@gmail.com>,
-	<stable@vger.kernel.org>
-Subject: =?utf-8?B?UmU6IFtQQVRDSCB2MiAyLzJdIGNhbjogdmlydGlvOiBmaXggdmlydHF1ZXVlIHVzZSBiZQ==?=
-	=?utf-8?B?Zm9yZSBEUklWRVJfT0s=?=
-X-Works-Send-Opt: 0rR4b4e4jHwYM6l9+HiTKHmwKNmwFovXFxEqaA2ZjJkaBd9YKBmm
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
 
-T24gVGh1LCBEZWMgMDMsIDIwMjYgYXQgMDM6MzU6MzhBTSAtMDUwMCwgTWljaGFlbCBTLiBUc2ly
-a2luIHdyb3RlOgo+ID4gKyAgIHZpcnRpb19kZXZpY2VfcmVhZHkodmRldik7Cj4gPiArCj4gPiAg
-ICAgdmlydGlvX2Nhbl9wb3B1bGF0ZV9yeF92cSh2ZGV2KTsKPiA+Cj4gPiAgICAgZXJyID0gcmVn
-aXN0ZXJfdmlydGlvX2Nhbl9kZXYoZGV2KTsKPgo+IEJ1dCB0aGlzIG1lYW5zIGRldmljZSBpcyBu
-b3cgZW5hYmxlZCBvbiByZWdpc3RlciBmYWlsdXJlLgo+IFlvdSBoYXZlIHRvIHJlc2V0IGl0IG9u
-IGZhaWx1cmUgdGhlbi4KClRoZSBmYWlsdXJlIHBhdGggYWxyZWFkeSBkb2VzIHRoYXQ6IHdoZW4g
-cmVnaXN0ZXJfdmlydGlvX2Nhbl9kZXYoKQpmYWlscywgcHJvYmUgY2FsbHMgdmlydGlvX2Nhbl9k
-ZWxfdnEoKSwgd2hpY2ggc3RhcnRzIHdpdGgKdmlydGlvX3Jlc2V0X2RldmljZSgpIGJlZm9yZSBk
-ZWxldGluZyB0aGUgdmlydHF1ZXVlcy4gVGhlIHNhbWUgZ29lcyBmb3IKcmVzdG9yZSB3aGVuIHZp
-cnRpb19jYW5fb3BlbigpIGZhaWxzLgoKSSBjYW4gYWRkIGEgbm90ZSBhYm91dCB0aGlzIHRvIHRo
-ZSBjb21taXQgbWVzc2FnZSBpZiB5b3UnZCBsaWtlLgoKVGhhbmtzLApTZW9uZ2h5ZW9u
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] can: vcan: redundant ndo_get_stats64 callback with
+  NETDEV_PCPU_STAT_TSTATS
+--
+
+commit 3a0edae3f5983fb3bb0c7e6ae9f7865bc39dc626
+Author: T S Rameshkumar <rameshkumar.t@phytecembedded.in>
+
+can: vcan: use per-CPU stats to fix KCSAN data-race in vcan_tx
+
+This commit converts vcan to use per-CPU statistics via
+NETDEV_PCPU_STAT_TSTATS and dev_sw_netstats_{rx,tx}_add() instead of plain
+accesses to dev->stats.
+
+> diff --git a/drivers/net/can/vcan.c b/drivers/net/can/vcan.c
+> index 76e6b7b5c6a11..15ebd814fe75f 100644
+> --- a/drivers/net/can/vcan.c
+> +++ b/drivers/net/can/vcan.c
+
+[ ... ]
+
+> @@ -161,6 +155,7 @@ static int vcan_change_mtu(struct net_device *dev, in=
+t new_mtu)
+>  static const struct net_device_ops vcan_netdev_ops =3D {
+>  	.ndo_start_xmit =3D vcan_tx,
+>  	.ndo_change_mtu =3D vcan_change_mtu,
+> +	.ndo_get_stats64 =3D dev_get_tstats64,
+>  };
+
+[Severity: Low]
+Can .ndo_get_stats64 =3D dev_get_tstats64 be omitted here?
+
+Since commit 3e2f544dd8a3 ("net: get stats64 if device if driver is
+configured"), dev_get_stats() already calls dev_get_tstats64() directly when
+dev->pcpu_stat_type is NETDEV_PCPU_STAT_TSTATS (as set in vcan_setup()) and
+ndo_get_stats64 is unset.
+
+Setting .ndo_get_stats64 explicitly takes the ops->ndo_get_stats64 branch in
+dev_get_stats() instead, adding an unnecessary memset() and indirect call on
+every stats read before dev_get_tstats64() overwrites storage via
+netdev_stats_to_stats64().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203111103.3799=
+29-1-rameshsv06@gmail.com?part=3D1
