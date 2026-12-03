@@ -1,118 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287702;
-	b=C+g3QyebYATt59qWn9uK986neh1NzvFY6fV1uKFHoYmwlLlAvpRkWqCOHANBcqihn+fU
-	 /Bj5c7/20UCC/BTBoOrViPmhVjRv+vd6hJenOiqr4jxmvSJvOrkknkhwPM2hdBwOz/ptd
-	 5305aNejzs66Jvs0Ojoyr4I6r/B9nFEfK126ubmoaUC2TGaV1CFG8OjANhQ+glyqU3Ijb
-	 bfl5LLilxZH/T7uf2ksExipXak1Ovm3lDJU+PBXHCHYLVrbsXyeltbKJNV8oc6tLZABBU
-	 hFZ6AVqJjPk1edu2O7UVFN4JSVuSe4OYSn9bTol6RyqI/RvCz6ebKKD9ROdRq69mjsw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287702;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=z/3I5BzNlMe6DfT3rFBIADki47Re3waPREVo+9CV0ek=;
-	b=Xt4wm68FZ2ph5NQ8bfq6zDp8ewhRF9SfZkFOpmjdHJgCfqmoGzdtDbEu70w5cWlMu0bd
-	 t/PS65USEjaDEM5lFi1XHwAyL/V38cMd6plPzLhvIEPaafMMgt7Y9XervmSWQ4jtPQ3cF
-	 O8OpzxKWUGqqccgxt5yjNdePcVfyJ6bSAyuzAE/Dlr1cNIfbvspa2oZV/Gd1OnI9sTN1G
-	 6DR2EY0/URre+zxMoFLEq4S48K3hr4f6jKvq0XxCb/hsdKDFLMfuVUASNdLDc0YSWzI0v
-	 y6Wo9dbB2mmJRJ1u80EEVop25IJ+K1alqNVBPiXM3QVLYd5iIdzeBZVdUpxlz+UTHCg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=X9JcluhN;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=BVev8Wex;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796289554;
+	b=4vykSHK1YcINJhEyXzZFvZxto6mIgTj6bKFJc5YgxpHZF6REQEmcZBe8BoVGs5KOdfQb
+	 u5rq/ImDzVfipAe7OlLw6jrl0vR9o48ShMsMutLvcnQnvNNOmbD95kBsRO0emSfJxTlo0
+	 Hvc7wTuTVC+Xz2a+yHENIbvsnrAuWjMLRKU4grHdEM4H1bLYoa2f1C2Lbmi78A1M7LUaS
+	 opVc4YR3vUW0Q1os0nGgvKPVdJbvpwStrJK5FIjrfC66Sh7G+UYfcy+YVuSbIL4A4EIoT
+	 rFYJhlPN0sMUCCJmkSyR2pz2wrYUNFQjqxBadBkkasP+nP0GTG6T0nBW1h+IQ8hZatw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289554;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=oT39msIa8zk2nukq1ceJ3S7k0RDJ2lJ5jVNz+opUSpg=;
+	b=qHSO0mApolnv3cUhI62SUfiCg7KI1ygAKjRS69qbQJPwWLZ8Xejb5MX0A78wk6Dd+Nf6
+	 W9N9jG3oK41/76eAGJKYxbeg16F5IXeLKYHvDZN6tmuQ2GkOJO6PucS/pA1IlFoGGIuPz
+	 5QvcR6XtWzyl7rn72eOHjweKN7kEqFTBipNX64OmRTVi2SMBRd4UaioKp9mVJeEY1SqPx
+	 o83PB6QcXz7b4CPsAo5i7bQqQA6t8sQe0EqvmuXz7hiRxXGtgbQcJuuxJK2/YBMJ2rRlV
+	 tF0ssu4ZRUb3tFZbRk0jmUCgl6cEyndY9FIaKH10qv+16bGVsfi+HETdMil1tipf5nQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EnkqBPjI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 295FE606A322
-	for <linux-can@vger.kernel.org>; Thu,  3 Dec 2026 08:48:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 295FE606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE9F606A68C
+	for <linux-can@vger.kernel.org>; Thu,  3 Dec 2026 09:19:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AE9F606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=X9JcluhN;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=BVev8Wex
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796287701;
+	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EnkqBPjI
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id DACCF2024C3;
+	Thu, 03 Dec 2026 10:19:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796289550;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=z/3I5BzNlMe6DfT3rFBIADki47Re3waPREVo+9CV0ek=;
-	b=X9JcluhNgvZ31NtBG+BXZUM3Rh/2BwVCDGxk+M27azWOq9XU8Y2ZR0mdlvCbuF+8mGf7T3
-	HDGdM5+osVVUE1AmOQ//5vfQFz4nL7OcGEjKzz8ayGmSEyDJXkY3/3T4uf3sftK+ISWxnQ
-	8uphShCY0aEVIp/uW09rvr3ZjpKWCZg=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-678-1m2OoBwYMMCY3vgcYZmP6Q-1; Thu, 3 Dec 2026 08:48:13 +0000
-X-MC-Unique: 1m2OoBwYMMCY3vgcYZmP6Q-1
-X-Mimecast-MFC-AGG-ID: 1m2OoBwYMMCY3vgcYZmP6Q_1796287692
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bb64c99bb8so120572355e9.1
-        for <linux-can@vger.kernel.org>; Thu, 03 Dec 2026 00:48:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796287692; x=1796892492; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=z/3I5BzNlMe6DfT3rFBIADki47Re3waPREVo+9CV0ek=;
-        b=BVev8Wex/w4xQ2bz5Fg7S2hdR0qNuYHdjOJtmvKhWoEB1xekFm+eIBj/AarPlQ24Du
-         Anedtad9rKXNntLOQt9UBg1WbL5HlMW0HkqI587OCE3wuUR+L7fMjYtLKsiQqS+xtH9p
-         CMLjnLxfwoH6d6wUuD0ERU1IJ1lAYIMnwdVawTdcauv3N7yUGxwb79Y883kWwk0N+cvc
-         15FkIHZ1HCnM0r7Z9PfsnpxM+82WAqKF1RAL468FJivix+PhIjx88lgiVm4bXFG+UzHq
-         8kZiDBPSvIioBp6Lc+udNUePJJKDBKH/Tu4E9LoEAsLx359dO+CW9UNYMA+Pv7DCQFb/
-         /mHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796287692; x=1796892492;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z/3I5BzNlMe6DfT3rFBIADki47Re3waPREVo+9CV0ek=;
-        b=qRKW5D6agt2S+okxRCVg175haKUQePsQpePYVZaK9GcRmKhvNo73jD9X89P8BpD/Ai
-         ci/91wNvoVzyBuqzFM46S+pxLdbrmicpYKAq3xllLfPf6kLLQNZG/Lq/5e1KE4pxUA9C
-         j3IH/ZdvUcBz09Q8ACM4eXagMzgKcVC6sR+/TmurrwOFCG2bpUF7qVVMxNCr5+0Jr0j2
-         l/MAQrdHDw6A8vaBUgrUkdIzStQDMhPWH+7yqSe377MafVSvWqTWXEp1PVipCawe2wul
-         OiSfekSTsX/jUmQv8NO6dr8EPGvPteJEXdmGzJEGnSCSSTXQYPkva5UrdmVFDVY8W/6T
-         IxHg==
-X-Forwarded-Encrypted: i=1; AL+hErFOAP0Zr+t4ZOkGklKU1VNyNz+6N0aJTIgV1a5avJ8ktgLD04hjejT9oH5jw3GH4P88pFz0FM42+m8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z97iFPVUs6nqpFzpXNFQfYYEhiNfnpwRklHhDugr/AKZt39Zgt9
-	aRxLlMM1PjnPbGybFzK0GquPE5K0Cjwkj6/4ev0dwpJ4OsLF6p8uBorZDKLYujeQhv0M4xQfPmz
-	OsJixfbAi0wAHxUQEIn4Q3h4/sDFg5rBIJZzXc0jZtm5moT4SE50eLVZik8CGdw==
-X-Gm-Gg: AZFdTZejV4yVRlv9sRRHKL0uwiW5eIiMZRe2LUWAoZ+ao+0ABXBrD8fbCo+Zfkv6drn
-	Y2PV1llIQIPE1XP3Cr6CUy/3wjOutv0NjnJtGdXLaNmxE2rT9ohwPYV6cecEkPB7zZ9rkGvREoU
-	YJIG3BVhjhNBuC/u/L43pcqFzhQ55muyXwotSjav9CQzEkEBjIIyRs2R5XA8AEn840DJW4OVfBR
-	7ay6YAU2Ed66TrPOVRYJcEXJecsUhjJq9esx2nrLi4YcaU0lDE14JETY58X19RKbAoDopJPDZAL
-	ZXH+0MAt+va59mYc4jed9n2/32u3opMIn22aWCpVsZ4FzMW0dJroOnHz71tuzHcfZZ9kXLGk14U
-	1TVcE9N7zB+RZRZOSVoDjnrBMtJRC4pIr2eZ53dV3Cg==
-X-Received: by 2002:a05:600c:8b83:b0:4a3:59c9:a747 with SMTP id 5b1f17b1804b1-4bb8880642cmr804708765e9.17.1796287692135;
-        Thu, 03 Dec 2026 00:48:12 -0800 (PST)
-X-Received: by 2002:a05:600c:8b83:b0:4a3:59c9:a747 with SMTP id 5b1f17b1804b1-4bb8880642cmr804708225e9.17.1796287691613;
-        Thu, 03 Dec 2026 00:48:11 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906635c7sm805296885e9.2.2026.12.03.00.48.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 00:48:10 -0800 (PST)
-Date: Thu, 3 Dec 2026 03:48:07 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: forfortuna@naver.com
-Cc: Harald Mommer <harald.mommer@oss.qualcomm.com>,
-	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Mikhail Golubev-Ciuchea <mikhail.golubev-ciuchea@oss.qualcomm.com>,
-	Francesco Valla <francesco@valla.it>,
-	virtualization@lists.linux.dev, linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Jason Wang <jasowangio@gmail.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] can: virtio: fix virtqueue use before DRIVER_OK
-Message-ID: <20261203033538-mutt-send-email-mst@kernel.org>
-References: <20261120-virtio-can-ready-v2-0-0defda2af8cb@naver.com>
- <20261120-virtio-can-ready-v2-2-0defda2af8cb@naver.com>
+	bh=oT39msIa8zk2nukq1ceJ3S7k0RDJ2lJ5jVNz+opUSpg=;
+	b=EnkqBPjIWAJ3L3PCVH9BwBoTIiSddDkxX64hIcp8oYhcc+6Ue7sIImPUKkifU0mzGtwXVq
+	n0aAZLDh4xsyrw2fyW8TZ1a7t35wsnP3zemn3FumFDnkfMxjnmM+c8ENvlmvH1Q0+xRNOs
+	nCwRkasxv/tVRpoXuGcgIUEBea10//nBnQMyAm+SG1weBFtLHUjaF/d/M4/8dG4XcHFwax
+	SMLQJc4UorwxbNZPqmsJS1d12NRXrxNdFTSN9uLZ6KUNfz2tqOu9Uu6bsUtoPN6I6oBaFl
+	9VMvbwlZDoxk8gEVxTASbyqIVG7Tu0RQEDDnQUn/ayDjAj/bOscV47S0cqLaJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796289550;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=oT39msIa8zk2nukq1ceJ3S7k0RDJ2lJ5jVNz+opUSpg=;
+	b=QAOuyR5xTRTP5vhH7ZlMQJ0L1MryQej6U9ia1LTT0f5BfuBG4VZiZRj8HcBGtlsOcz8CRN
+	GdpiUZF4bIXD/3B4X7WrkOyEh97dVA08Eljv+mTEaAWG1ifqStsFe30MVsUhPMI2+OLkYh
+	0sPHdhWXLpmiVJb79irzW7OdVKsSuK5XMnoJwlMJyKpRfvn2b8ceMlspCG5P7ijuU/C0Ts
+	8zNu4N3gocpLiiLH1+I8o61z1aPJ7T32vhd1SLxGJ8tIQgHVsJgC0Y9ZEuHY/Ty0nsIDIg
+	JkwKqVWhW65cpMmt5DJwSvfmiVD6lUZosiRpDpVEED6US1cMN7ZRJhO5h0i2SQ==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796289550; a=rsa-sha256;
+	cv=none;
+	b=Jgzvt7++IT4Ma9AhbIR4Pn8zjIOlZUX04I2Oriq9A18cqfjPFJg3t2cZznKer+B0FexSa4
+	/OQu4aGG66dtZLLSxkmdlvsYpHTZ5lIvb9xlHW3T3DpdoAcmjdvCKPJbb/CECiMifQidc9
+	WamY+uuC6QWEYLe1RHpyjPi+lWYwD7QTUqQr1Y6oZU4I/SFr2Em3cRGM28r73W1IMwBxzN
+	MOvdmjPz5yVLJI1EcqQHUNZFSQ7QyfbDzAv0STO+9Yc9All+1DZPN7ZJUqgp+Yqg3An8wc
+	pTQLTiEUH8/wNckNGGVrmMKBTtjtqpqFFaD3/pnGzMQ1cnywgz64DY9mrLM+qw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
+	id B5B371BF334; Thu, 03 Dec 2026 10:19:10 +0100 (CET)
+Date: Thu, 3 Dec 2026 10:19:10 +0100
+From: Oleksij Rempel <o.rempel@pengutronix.de>
+To: Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
+Cc: linux-can@vger.kernel.org, Marc Kleine-Budde <mkl@pengutronix.de>,
+	Robin van der Gracht <robin@protonic.nl>, kernel@pengutronix.de,
+	Oliver Hartkopp <socketcan@hartkopp.net>
+Subject: Re: [PATCH v15 2/3] can: j1939: fix "struct j1939_ecu" refcount leak
+Message-ID: <axE0Dt6YtYYgDsUx@pengutronix.de>
+References: <98c16a74-5ea7-476e-ab36-c98fb77b6be4@I-love.SAKURA.ne.jp>
+ <f778db47-a217-448e-9dbd-f1860afab00b@I-love.SAKURA.ne.jp>
+ <awv_tkJZbviq3RBT@pengutronix.de>
+ <689ff061-6060-480f-b85e-1330e97c6aa2@I-love.SAKURA.ne.jp>
+ <197fec2f-c962-4bae-80ad-04e7e7aa07e2@I-love.SAKURA.ne.jp>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -122,81 +93,169 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261120-virtio-can-ready-v2-2-0defda2af8cb@naver.com>
+In-Reply-To: <197fec2f-c962-4bae-80ad-04e7e7aa07e2@I-love.SAKURA.ne.jp>
 
-On Fri, Nov 20, 2026 at 03:56:04PM +0900, Seonghyeon Lim via B4 Relay wrote:
-> From: Seonghyeon Lim <forfortuna@naver.com>
-> 
-> virtio_can_probe() and virtio_can_restore() fill the RX virtqueue and
-> kick it before the device is set DRIVER_OK. The virtio specification
-> does not allow the driver to notify the device before DRIVER_OK.
-> 
-> In restore, if the interface was up, virtio_can_open() then sends a
-> START control message and waits for the reply. DRIVER_OK is only set
-> by the virtio core after restore returns, so the device may never
-> handle the request and the wait never completes, which hangs system
-> resume:
-> 
->   task:kworker/u4:5 state:D
->   Workqueue: async async_run_entry_fn
->   Call Trace:
->    __wait_for_common
->    virtio_can_send_ctrl_msg
->    virtio_can_open
->    virtio_can_restore
->    virtio_device_restore_priv
->    dpm_run_callback
->    device_resume
-> 
-> In probe, an ndo_open() right after register_candev() can likewise
-> send the START message before DRIVER_OK.
-> 
-> Call virtio_device_ready() before the first virtqueue use in both
-> probe and restore, as virtio-net does. Config change callbacks are
-> still deferred by the virtio core until probe or restore returns, and
-> virtqueue callbacks that arrive before NAPI is enabled are handled in
-> virtio_can_napi_enable().
-> 
-> Fixes: 083082a4e6d8 ("can: virtio: Add virtio CAN driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Seonghyeon Lim <forfortuna@naver.com>
-> ---
->  drivers/net/can/virtio_can.c | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/drivers/net/can/virtio_can.c b/drivers/net/can/virtio_can.c
-> index 9055d7e43235..549e8d789d74 100644
-> --- a/drivers/net/can/virtio_can.c
-> +++ b/drivers/net/can/virtio_can.c
-> @@ -925,6 +925,9 @@ static int virtio_can_probe(struct virtio_device *vdev)
->  		err = -ENOMEM;
->  		goto on_failure;
->  	}
-> +
-> +	virtio_device_ready(vdev);
-> +
->  	virtio_can_populate_rx_vq(vdev);
->  
->  	err = register_virtio_can_dev(dev);
+Hi Tetsuo,
+
+On Wed, Dec 02, 2026 at 08:38:16PM +0900, Tetsuo Handa wrote:
+> Well, this does not work, for j1939_ecu_unmap_all() is also called from
+> j1939_netdev_notify(NETDEV_DOWN) event.
+>
+> Since j1939_netdev_stop() from j1939_sk_netdev_event_unregister() from
+> j1939_netdev_notify(NETDEV_UNREGISTER) event makes rx_kref == 0,
+> it seems that we don't need to check the reg_state. That is, below diff
+> will work for the j1939_ecu leak problem.
+
+Right, in j1939_ecu_unmap_all() the flag would also be set on
+NETDEV_DOWN. I meant __j1939_rx_release().
+
+But your rx_kref check may do the same job without a new field. As far
+as I can see, rx_kref drops to zero only once, before
+__j1939_rx_release() unmaps the ECUs. So I would be fine with your
+check instead of a flag.
+
+[...]
+>  void j1939_ecu_timer_start(struct j1939_ecu *ecu)
+>  {
+> +	if (!kref_read(&ecu->priv->rx_kref))
+> +		return;
+
+I think this hunk is not needed. As far as I can see, a timer that is already
+pending would still fire, and the check in j1939_ecu_map_locked() should catch
+it anyway. Unless I am missing something, I would drop it.
+
+Thank you for the reproducer. I could reproduce the leak in QEMU on current
+net.
+
+With only the check in j1939_ecu_map_locked(), KASAN reported a use-after-free
+in j1939_ecu_timer_handler() in my test. As far as I can tell, the handler can
+now drop the last ECU reference, and this can free priv while the handler still
+holds priv->lock. With kfree_rcu() for priv added first, the reproducer ran
+clean in my tests. The j1939 selftests I am working on also passed [1].
+
+Below are the two patches I tested on top of current net. Please check if they
+make sense to you. If yes, please send them as a new small series under your
+name. You can add my Suggested-by.
+
+[1] https://lore.kernel.org/r/20261130-j1939-selftests-v7-0-2491693ccb8d@pengutronix.de
+
+Regards,
+Oleksij
+
+-- >8 --
+can: j1939: free j1939_priv after an RCU grace period
+
+Free j1939_priv with kfree_rcu(), so that it stays valid until the
+current RCU readers are done.
+
+j1939_ecu_timer_handler() puts the ECU while it holds priv->lock. The
+ECU release puts a priv reference. If that is the last one, priv is
+freed, and the handler unlocks freed memory.
+
+The handler is a soft hrtimer callback and runs with bottom halves
+disabled. That counts as an RCU read-side critical section. With
+kfree_rcu(), priv is freed only after the handler returns.
+
+Today, when the handler puts the ECU, an ECU is always mapped at that
+address: this one, or the one that holds the address. The mapped ECU
+holds a priv reference, so the handler never drops the last one.
+"can: j1939: do not map an ECU after the RX side is released" skips the
+map after the RX side is released, so it needs this patch first.
+
+Found with KASAN in QEMU: with only the other patch applied, the syzbot
+reproducer triggers a slab-use-after-free in the handler's
+write_unlock(). With both patches, the reproducer runs clean.
+
+Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Cc: stable@vger.kernel.org
+---
+ net/can/j1939/j1939-priv.h | 3 +++
+ net/can/j1939/main.c       | 2 +-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/net/can/j1939/j1939-priv.h b/net/can/j1939/j1939-priv.h
+index 5ed4f4b592e3..3916c3ed9c93 100644
+--- a/net/can/j1939/j1939-priv.h
++++ b/net/can/j1939/j1939-priv.h
+@@ -46,6 +46,9 @@ struct j1939_ecu {
+ };
+
+ struct j1939_priv {
++	/* kfree_rcu() needs the rcu_head in the first 4 KiB of the struct */
++	struct rcu_head rcu;
++
+ 	struct list_head ecus;
+ 	/* local list entry in priv
+ 	 * These allow irq (& softirq) context lookups on j1939 devices
+diff --git a/net/can/j1939/main.c b/net/can/j1939/main.c
+index d9384cf0e356..e3aff40c028b 100644
+--- a/net/can/j1939/main.c
++++ b/net/can/j1939/main.c
+@@ -164,7 +164,7 @@ static void __j1939_priv_release(struct kref *kref)
+ 	WARN_ON_ONCE(!list_empty(&priv->j1939_socks));
+
+ 	netdev_put(ndev, &priv->dev_tracker);
+-	kfree(priv);
++	kfree_rcu(priv, rcu);
+ }
+
+ void j1939_priv_put(struct j1939_priv *priv)
+
+-- >8 --
+can: j1939: do not map an ECU after the RX side is released
+
+Skip the ECU map in j1939_ecu_map_locked() once priv->rx_kref has
+dropped to zero.
+
+__j1939_rx_release() unmaps all ECUs, but an address claim timer can
+still be pending. When it fires, j1939_ecu_timer_handler() maps the ECU
+again. Nobody unmaps it after that. The ECU, the priv and the netdev
+reference leak, and unregistering the netdev hangs with "waiting for
+vcan0 to become free".
+
+rx_kref drops to zero before __j1939_rx_release() takes priv->lock to
+unmap the ECUs. It never goes up again for this priv, so a handler that
+takes priv->lock after the unmap sees zero.
+
+The check uses rx_kref and not the unmap itself, because NETDEV_DOWN
+also unmaps all ECUs. After that, the next address claim must map the
+ECU again.
+
+Apply it after "can: j1939: free j1939_priv after an RCU grace period".
+Without that patch, the handler's ECU put can free priv while the
+handler holds priv->lock.
+
+Tested in QEMU with KASAN, lockdep and the netdev reference tracker:
+the syzbot reproducer leaks the netdev without this patch and runs
+clean with it.
+
+Reported-by: syzbot+e2af46126e0644cbebdd@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=e2af46126e0644cbebdd
+Reported-by: syzbot+489e907b2a026a6f5fa0@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=489e907b2a026a6f5fa0
+Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Cc: stable@vger.kernel.org
+---
+ net/can/j1939/bus.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
+index eb9a3fd847f4..caa8f2e49949 100644
+--- a/net/can/j1939/bus.c
++++ b/net/can/j1939/bus.c
+@@ -62,6 +62,12 @@ static void j1939_ecu_map_locked(struct j1939_ecu *ecu)
+
+ 	lockdep_assert_held(&priv->lock);
+
++	/* rx_kref drops to zero only once, before __j1939_rx_release()
++	 * unmaps all ECUs. A map after that would never be dropped.
++	 */
++	if (!kref_read(&priv->rx_kref))
++		return;
++
+ 	if (!j1939_address_is_unicast(ecu->addr))
+ 		return;
 
 
-But this means device is now enabled on register failure.
-You have to reset it on failure then.
-
-
-> @@ -979,6 +982,9 @@ static int __maybe_unused virtio_can_restore(struct virtio_device *vdev)
->  		virtio_can_del_vq(vdev);
->  		return -ENOMEM;
->  	}
-> +
-> +	virtio_device_ready(vdev);
-> +
->  	virtio_can_populate_rx_vq(vdev);
->  
->  	if (netif_running(ndev)) {
-> 
-> -- 
-> 2.43.0
-> 
