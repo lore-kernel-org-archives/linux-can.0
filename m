@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300522;
-	b=t3YuC2qYrBgjl31ZtvvWyRz6FU6I1Ht6hLg15eoPpf9uLmCxbH2VnRg7b9DLC19ZPx4y
-	 d1ype9DBcrwgU7Qmi4lGaNbX2MJd2A/24latoOQtjw1iFhv9QdkAFoO35l+jKUT86kQlA
-	 V6grqroSKYLxF2tDCiFeDUGWTZVlLcvzjxk05dhGa6qUE1U4FFD09+HHAYB4ibAdcMaNy
-	 YhRABNhs5L8gia1ptMS0d0DaqBs+3NLh6kFrOJeClrkN+/qOts8vYEjZcFJajD27gWucM
-	 YQrdkkERR/CI0qBXBEWsdluxIoiAg/IZAqCKlg+0FJgY1gz5O0VJmTOB9oqr+0USYew==
+	t=1796301427;
+	b=BvfKe2JqJd/LnG89CqMKwv9nxJVzkNVpGIEhGD2IFDfSDOH9U3d5bUUM105KUIGo55zZ
+	 5q5tpJSOOI3pBYPq2wR+Q94H761idmM6jAg6WUf2sA7JsRHW8EKFqBaX9OanHSaBil4ge
+	 15E+buwJjaxevgcXu6Jw4h7jPPxwya2RUTkStWAhtVPlCLlDzFCMKp2Heb2NIMIsXTVpw
+	 A+V/nFDwbLLvpqZ8bwlfYiGyB0MBaNksZgqrklKEsDY8FdQj2f1+W6xLix/3ICNkveVBe
+	 ggMrJvUUNrfKzEH196C8Eamu9FqpBGgLC9zunHbzHit5ywuVgYbd3hXkUmQNMxZjviQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301427;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=VHG+UkoF/l8RIlyr7FGJ3ceOT8/9XqY+Fyc4ZwSvaME=;
-	b=Sb/RlM/RUVwizgKYcn58DCnu4v3GO5WtrGgAU/iGTb7FVYbpjnmNAEMz2vm4lch9JzM/
-	 twzg4Eu03JdKVILMpnexogf9H0DLmQKofppSax/6UsCDLRBOeQ4lTo1OhFY9UaDalrHtX
-	 hjibx7z8iRkNmPrW6NFD+qMo1JTi2UT8kO+8r9gotsn/sXtrKSbW2vYtZTCKtMMOFwZ8M
-	 IuaamEBl4Hr/5Ik/eP49eWfVlJz/+PPjtk2x5rCeewwbWENrybeHM2u64zQk099YkhKZR
-	 aked6RNJQW5IDenfUqskln8r87HLW2mT2ovnGRQbvfzjDwKwWF8+hwg/B3uJMILiJUQ==
+	bh=NWhPvvXt0pBIEtrAQFB2icN5k4sO5qb0DgW3MNawGr4=;
+	b=HyaSkdOlRun/AtxamNdcXNjr0IHND7NTdB3TwDIalNT13dCMNvZDWJsQUHRrlf18l4mH
+	 haeqjJFQX9hlrw/50+vnAygWU3wN2aU39fuzOzjpjRiqc+ANK5rSEWT1n4Fev2Lfb7uTg
+	 dQbSpsW9JBN5Lb8XuXIyZAzXkCRv/dvJFc8+kdbAAYiAfJa+vIQiFMdIJobax/SubfOqJ
+	 rSNqwXWT2VjFEe22dRI+UihptxuPN6EkInnsEHrk4eD5QbFIGUeLSHbpzd+czxn5GSb2/
+	 weDgToR5yA/glKfNhTtxKdEES49hLK7VPtsTcHnCMKlk1qN9vNF8XwRuDdXP6Dny0+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGLG6YxB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxRd0way;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0676606A333
-	for <linux-can@vger.kernel.org>; Thu,  3 Dec 2026 12:22:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43982606A335
+	for <linux-can@vger.kernel.org>; Thu,  3 Dec 2026 12:37:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGLG6YxB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 362871F00899;
-	Thu,  3 Dec 2026 12:22:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FxRd0way
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7A1F1F000C1;
+	Thu,  3 Dec 2026 12:37:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796300522;
-	bh=VHG+UkoF/l8RIlyr7FGJ3ceOT8/9XqY+Fyc4ZwSvaME=;
+	s=k20260515; t=1796301427;
+	bh=NWhPvvXt0pBIEtrAQFB2icN5k4sO5qb0DgW3MNawGr4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FGLG6YxBBmthROd8x+PLRSEPXEimeNGdqUME0a2K+aJwykr146ks9vG71B9k93OfV
-	 RpVPRPlTJULjAYd+oMKh8DYDqW+5yWae3w7PRZLQWJ/qAk0VqIfTRetjpiOBLgPlNe
-	 TRUjcMmuusIoDK4p5mJCU18NSrG5ofmmOHc6nSunj2/tlWaEJWreLymU8F2DKIhFUO
-	 bbDXSA7HhaT+JVbRnVnB1unIjZFvIxSzZZT977wWtzVUdtlAvKUGfdbCBOBn/34QID
-	 0VA/tg3XkC5Oc35LO2cFTcbF41+ZNr2o9RflzNAooaIBR+cyk6PxRd8WBQglhpUPJj
-	 PAzcOg29Vi2kA==
-Message-ID: <sashiko-outbox-247710@kernel.org>
+	b=FxRd0waykO+GUaobwz6Vrie55KwQki9mLYGaRwerpgKGwsuiyM2J+DtcYP15Zl6Hw
+	 6h8tlJjcq4+PCIipArfYBZl49MR7jzTiCqWwB/GojAsbzyNp6lMQyLzBOQwpxWvNFW
+	 3TfjZ8uM/kBhwCfnjF8scYupnoaXz9K09T4N+Baijfuap5rGRoQX+5OuSxX91n4dEF
+	 t0voNTEhNX3hEutB/aznF6gMV5RACKtKMv506ZwmYlhD0OJvs9Kxc/gBCMymMdYmUg
+	 HIdzL1/KtMEPW7a09kiXRbX5H2wmF4knYhj8YwTYmiCxJOjbYiM6XFyBqoBmywbLBW
+	 mVqb0KMw6MGig==
+Message-ID: <sashiko-outbox-247769@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH can-next v5 02/24] can: isotp: read socket options under
- conf_lock in isotp_getsockopt()
+Subject: Re: [PATCH v2 2/2] selftests: net: can: add vcan concurrent
+ tx/stats test
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Oliver Hartkopp" <socketcan@hartkopp.net>, linux-can@vger.kernel.org
-Cc: "Marc Kleine-Budde" <mkl@pengutronix.de>, "Vincent Mailhol" <mailhol@kernel.org>, "Oleksij
+To: "T S Rameshkumar" <rameshsv06@gmail.com>
+Cc: linux-can@vger.kernel.org, "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver
+ Hartkopp" <socketcan@hartkopp.net>, "Vincent Mailhol" <mailhol@kernel.org>, "Oleksij
  Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261203-getsockopt-memcg-isotp-v5-2-bbe89b3d3b71@hartkopp.net>
-References: <20261203-getsockopt-memcg-isotp-v5-0-bbe89b3d3b71@hartkopp.net>
- <20261203-getsockopt-memcg-isotp-v5-2-bbe89b3d3b71@hartkopp.net>
+In-Reply-To: <20261203120559.421646-2-rameshsv06@gmail.com>
+References: <20261203111103.379929-1-rameshsv06@gmail.com>
+ <20261203120559.421646-1-rameshsv06@gmail.com>
+ <20261203120559.421646-2-rameshsv06@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 12:22:01 +0000
+Date: Thu, 03 Dec 2026 12:37:06 +0000
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -62,80 +64,141 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] can: isotp: uninitialized stack padding leak in
-  isotp_getsockopt()
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] selftests: net: can: CAN_RAW SKIP() in test_vcan_stats.c
+  reported as PASS
+- [Medium] selftests: net: can: raw RET=3D$rc in test_vcan_stats.sh masks
+  failures as PASS
+- [Medium] selftests: net: can: barrier race in stats_reader() causes
+  zero reader_reads
 --
 
-commit d17434ceea1b8050b1dc60722582615a030c16f4
-Author: Oliver Hartkopp <socketcan@hartkopp.net>
+commit f4c5f107871d0554eacce5fe33a073ddcc6bb5a8
+Author: T S Rameshkumar <rameshkumar.t@phytecembedded.in>
 
-can: isotp: read socket options under conf_lock in isotp_getsockopt()
+selftests: net: can: add vcan concurrent tx/stats test
 
-This commit copies the CAN_ISOTP socket options into a local stack union
-under so->conf_lock in isotp_getsockopt(), then copies the result to user
-space after releasing the mutex.
+This commit adds a kselftest (test_vcan_stats) that creates a vcan0
+interface in a network namespace, transmits CAN frames from concurrent
+threads while reading /proc/net/dev in parallel, and verifies monotonic
+reads and exact packet and byte counter deltas.
 
-> diff --git a/net/can/isotp.c b/net/can/isotp.c
-> index 642fec500af9d..98a7e489ca3e5 100644
-> --- a/net/can/isotp.c
-> +++ b/net/can/isotp.c
-
-[ ... ]
-
-> @@ -1862,8 +1862,14 @@ static int isotp_getsockopt(struct socket *sock, i=
-nt level, int optname,
->  {
->  	struct sock *sk =3D sock->sk;
->  	struct isotp_sock *so =3D isotp_sk(sk);
-> +	union {
-> +		struct can_isotp_options opt;
-> +		struct can_isotp_fc_options rxfc;
-> +		struct can_isotp_ll_options ll;
-> +		u32 stmin;
-> +	} val;
->  	int len;
-> -	void *val;
-> +	int err =3D 0;
+> diff --git a/tools/testing/selftests/net/can/test_vcan_stats.c b/tools/te=
+sting/selftests/net/can/test_vcan_stats.c
+> new file mode 100644
+> index 0000000000000..aca72cc0995fe
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/can/test_vcan_stats.c
 
 [ ... ]
 
->  	case CAN_ISOTP_RECV_FC:
->  		len =3D min_t(int, len, sizeof(struct can_isotp_fc_options));
-> -		val =3D &so->rxfc;
-> +		val.rxfc =3D so->rxfc;
->  		break;
+> +static void *stats_reader(void *arg)
+> +{
+> +	struct net_dev_stats prev =3D {}, st;
+> +	unsigned long reads =3D 0;
+> +
+> +	pthread_barrier_wait(&start_barrier);
+> +
+> +	while (!atomic_load(&stop_reader)) {
+
+[Severity: Medium]
+Can stats_reader() exit without performing any /proc/net/dev reads and
+cause EXPECT_GT(atomic_load(&reader_reads), 0UL) to fail spuriously?
+
+pthread_barrier_wait() only synchronizes arrival, not scheduling order.
+On a busy host or single-vCPU VM, all tx_worker() threads can finish
+their 1000 writes to vcan0 and be joined before stats_reader() runs
+again:
+
+stats_reader                      tx_worker / main
+pthread_barrier_wait()
+                                  pthread_barrier_wait()
+                                  tx_worker() writes all frames and exits
+                                  main joins tx_worker threads
+                                  atomic_store(&stop_reader, 1)
+while (!atomic_load(&stop_reader))  <-- exits with 0 reads
+                                  EXPECT_GT(reader_reads, 0UL) fails
+
+Using a do { ... } while (!atomic_load(&stop_reader)) loop in
+stats_reader() ensures at least one read completes.
 
 [ ... ]
 
->  	case CAN_ISOTP_LL_OPTS:
->  		len =3D min_t(int, len, sizeof(struct can_isotp_ll_options));
-> -		val =3D &so->ll;
-> +		val.ll =3D so->ll;
->  		break;
+> +TEST(vcan_concurrent_tx_stats)
+> +{
+> +	struct net_dev_stats before, after;
+> +	pthread_t tx[NUM_THREADS], reader;
+> +	unsigned long long exp_pkts, exp_bytes;
+> +	int probe_sock, ret;
+> +
+> +	probe_sock =3D socket(PF_CAN, SOCK_RAW, CAN_RAW);
+> +	if (probe_sock < 0) {
+> +		if (errno =3D=3D EPROTONOSUPPORT || errno =3D=3D EAFNOSUPPORT)
+> +			SKIP(return, "CAN_RAW protocol not supported");
+
+[Severity: Medium]
+Does SKIP() here cause test_vcan_stats.sh to report pass instead of skip
+when CAN_RAW is unavailable?
+
+In kselftest_harness.h, __test_passed() treats KSFT_SKIP as passed, so
+test_harness_run() calls ksft_exit(ret =3D=3D 0) and exits with 0 instead of
+KSFT_SKIP (4).  test_vcan_stats.sh checks for rc =3D=3D ksft_skip, so when
+CONFIG_CAN_VCAN is enabled without CONFIG_CAN_RAW it falls into the else
+branch and exits 0.
+
+Probing the CAN_RAW socket in main() before test_harness_run() and
+exiting with ksft_exit_skip() would return KSFT_SKIP to the wrapper.
 
 [ ... ]
 
->  	if (put_user(len, optlen))
->  		return -EFAULT;
-> -	if (copy_to_user(optval, val, len))
-> +	if (copy_to_user(optval, &val, len))
->  		return -EFAULT;
+> diff --git a/tools/testing/selftests/net/can/test_vcan_stats.sh b/tools/t=
+esting/selftests/net/can/test_vcan_stats.sh
+> new file mode 100755
+> index 0000000000000..2d182dd47b94f
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/can/test_vcan_stats.sh
 
-[Severity: Low]
-Can this leak an uninitialized stack byte to user space on ARM OABI?
+[ ... ]
 
-Both struct can_isotp_fc_options and struct can_isotp_ll_options have
-three __u8 fields without __packed, so under ARM OABI (!CONFIG_AEABI)
-they are padded to 4 bytes.
+> +test_vcan_stats()
+> +{
+> +	local rc
+> +
+> +	ip netns exec "$ns" ./test_vcan_stats
+> +	rc=3D$?
+> +	if ((rc =3D=3D ksft_skip)); then
+> +		log_test_skip "test_vcan_stats"
+> +	else
+> +		RET=3D$rc
+> +		log_test "test_vcan_stats"
+> +	fi
+> +}
 
-C struct assignment need not copy padding bytes, and val is uninitialized
-on the stack, so copy_to_user() can leak 1 uninitialized byte to an
-unprivileged caller when CONFIG_INIT_STACK_ALL_ZERO is disabled.
+[Severity: Medium]
+Can assigning the raw exit status to RET mask failures as a pass in
+EXIT_STATUS?
 
-Zero-initializing val with memset() or copying with memcpy() avoids this.
+log_test() merges RET into EXIT_STATUS via ksft_exit_status_merge(),
+which only assigns weights to ksft_xfail (2), ksft_pass (0),
+ksft_skip (4), and ksft_fail (1):
+
+tools/testing/selftests/net/lib.sh:__ksft_status_merge() {
+    ...
+	if [[ ${weights[$a]} -ge ${weights[$b]} ]]; then
+		echo "$a"
+		return 0
+    ...
+}
+
+If ./test_vcan_stats crashes or is missing (for example rc=3D127 or 139),
+weights[$rc] is empty and evaluates to 0, which loses to weights[0]=3D1
+and leaves EXIT_STATUS at 0.  An rc of 2 is also treated as xfail and
+leaves EXIT_STATUS at 0.
+
+Normalizing non-zero rc to ksft_fail (or using check_err $rc with RET=3D0)
+avoids masking these failures.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-getsockopt=
--memcg-isotp-v5-0-bbe89b3d3b71@hartkopp.net?part=3D2
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203120559.4216=
+46-1-rameshsv06@gmail.com?part=3D2
