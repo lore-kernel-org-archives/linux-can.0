@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796275815;
-	b=lQXas40WU6ol7Xa5j64F5ekiA/0wwKhok8tAswPf5AgVSB2pT+FYXwmfhZRk5TO9nzo1
-	 WiioVxupv9FdNNBmk1aC/o44g/PhSlJG9d4Fxmi3Jq/3rPVryseyC53SnhQZObSqnyaaC
-	 OaHKwYE9N70AZd+e761LuP+MyoMs8y1NSGyHWUne7+67omYtRZgyQ1yQfcQA+BeznB4eQ
-	 67w8UOgd8xsueQbFteZbNZKuTicKVLUCPCuc7uXgxSHUS8uuJMZuyE9gJ4cMIBZhqnpqf
-	 mqdzZuEZ5VJaN1aZ5T+JmU/RMRHmq5I4DUeg52kk1zGLNIh7/bEN4a69mx1edfA1zOw==
+	t=1796278527;
+	b=YrP+oNM0CDuncpX77Tqqctg/vqyzQCar4Rkr9YWUEQNFErk13PJ1e5SRs7VEApUii3LG
+	 nNIWquxp1rB88CvIhbYM/dbXS9fvtr0R9D58kd/wLQ/g7t/2cH3W0317KYWIZ7Id9SJbF
+	 rAf3SL9P7YNQpovjluj4ZHL7sWg3ykj1Gc0wd6axMGkYnT4vZxQC469WzDQaZWyiuibUC
+	 tpg8ONieoTTVQr2d8LIMBEFn+GsQ425D0QxAPw7LtysdFjX0YAGCxCKEapoGsPs/Lw6cn
+	 1xoa2ZqKDZoS1V1DREk83E6+XgeIbgxawrYlYcVIzoKr1iQycCxuFUQFN7nZ0np/kAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796275815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796278527;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=C/L/Ne26HyVfzyZVBk4ml8J7gK7bppZZmZrwbqV1uVs=;
-	b=dEmczseDBtTSa8cux9XRFccNJ9qnbudKSas6/KlDPGF4+ayfMwWJEsJZS5ThH1yKDuYK
-	 TjOM5raylbDEEChNFR9Z+bP5vQaiNosQVCNfpG84ATpPPKVlxyqySredPwF7Lw3pXby4L
-	 qAtBFgxhOLo8neFr8+hCZXzADmG2i+pjjLc29K19xRh5+HlOx3xXzQ6WWebGLFTCdwSI6
-	 POpvvlzz20B5874LL9KkMdzOF1Di3UHZC4o1+Ux0gDS7kSuayfK5x7BOpg+IWKgRj1ds1
-	 VuS+bnnijD6BEbqZSA1swBNYzgLMr+RywwQI/15ejEKmE/UH+/NpsIZX2IaM46tkO9Q==
+	bh=a1nPd9ZRva+rjib7vw1U3iEdGRNv1bbFOd1hROljaqc=;
+	b=KKb3GmoYaBzr/uvYXKaVQmnn8DiB/TYZ2b0Yo8s1y61n5FdQiFN377TN/cOaPFbFOy4K
+	 451G0Gdqhw6qjofANswLkuzS0nRZ/T6WTJ+tosHi8/LDUiEpl5bq/5MRFQ3lAr+hMMeBg
+	 zIxtkJKvnGVnpRnvQTyhh0Gv0mIFX2Awnaz62FgdNNv0xjOK02cJTUuAXNEtK1eeYUbSG
+	 QIagO4Qr7//uf9jrYR2/BiikeY62Si6Kaqd0cWj0mP93Dez80PhZycYHw7xUHZLQMC5uB
+	 oYI24uLYIQvvRNg2yYCarQlWgq+302s230K3qK4/0rZj/s13ng39Ozm3tlHwQBudILg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebBbgr6M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7NlZbgG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE76D606A32C
-	for <linux-can@vger.kernel.org>; Thu,  3 Dec 2026 05:30:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA430606A322
+	for <linux-can@vger.kernel.org>; Thu,  3 Dec 2026 06:15:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebBbgr6M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53F471F00893;
-	Thu,  3 Dec 2026 05:30:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7NlZbgG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 006921F000C1;
+	Thu,  3 Dec 2026 06:15:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796275815;
-	bh=C/L/Ne26HyVfzyZVBk4ml8J7gK7bppZZmZrwbqV1uVs=;
+	s=k20260515; t=1796278527;
+	bh=a1nPd9ZRva+rjib7vw1U3iEdGRNv1bbFOd1hROljaqc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ebBbgr6Mca0q4vwqGolleVAxZcWlOvKq3r6ReSneda+I4H7RIicURedfvp/UNM0bB
-	 M0oG3+lXgbQ6DZtRPOBrPjyjlxjt9lb/fid8HaUHWmXRdwovD1x5U4byr1kev5/hg2
-	 foPz+R0k3Id5u/+XawykYUeoJd5x9F3AZFwo4+wEjrrrVsweeZaWWqGF5T6khPQisC
-	 n38VBYidex+EaSApeQrXiQdCsCA8BeUHFWQyIU0SKUtMUw3Hajht732HDIc93d1TAj
-	 KaupumnKyef2boqbZVdFhCHiYb68ulClyHslu6gFQqEfYkymJDgqkPaiRViqLxwNVL
-	 NuwdXRCoLSchg==
-Subject: Re: [PATCH] can: j1939: fix possibility of UAF on module unload
+	b=S7NlZbgGbYNGByUZRl8eIB/EGq3GlnCLmyD4Fba14UDKMbmRrSGDdOD9/AsTtheWj
+	 lkR15YvYMyMsOjB051fHSQTOdbvX7j3Rd274uhzG9Ft7qJcNq5z9IrNy4x6fTOJ3Vw
+	 TgUnwMoS/IqP7uoH0ZRZFC7uUM+Dob8xYkRQ84xDtBiB89qdp1nsGXGHUPqTsws/yY
+	 eU4uQg1/ZFgSJYX/a4AGCXc5a1NpsXIBV0BAKM5/F7kAnL7+U+WUIDzvCE6f7G2XLT
+	 6mMDHpMTN/NshGgNYdNRzdcjqORhWd9nd+eBpgTLff2i0oW/j4IHfOD5dMj48QD5GF
+	 43ErBbNxgFA5w==
+Subject: Re: [PATCH can-next v4 03/23] can: enable memcg accounting for user
+ triggered allocations
 From: netdev-bot+sashiko@kernel.org
-To: penguin-kernel@I-love.SAKURA.ne.jp
-Cc: linux-can@vger.kernel.org, kuba@kernel.org
-Date: Thu, 03 Dec 2026 05:30:14 +0000
-Message-ID: <179627581487.3142.11386633307353405490@kernel.org>
-In-Reply-To: <aa93c245-399c-499b-a89e-dddefbf42fcb@I-love.SAKURA.ne.jp>
-References: <aa93c245-399c-499b-a89e-dddefbf42fcb@I-love.SAKURA.ne.jp>
-X-sashiko-severity: Medium
+To: socketcan@hartkopp.net
+Cc: linux-can@vger.kernel.org, mkl@pengutronix.de, sashiko-bot@kernel.org,
+ zihanx@nebusec.ai, o.rempel@pengutronix.de, yewentian395@gmail.com,
+ kuba@kernel.org
+Date: Thu, 03 Dec 2026 06:15:26 +0000
+Message-ID: <179627852655.3142.2481551623355948404@kernel.org>
+In-Reply-To: <20261201-getsockopt-memcg-isotp-v4-3-97261be8e38e@hartkopp.net>
+References: <20261201-getsockopt-memcg-isotp-v4-3-97261be8e38e@hartkopp.net>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
@@ -61,10 +64,10 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 3
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -72,199 +75,129 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] j1939_module_exit() now starts with
-  wait_event(j1939_unload_wait,…
-- [Low] The commit message body contains leftover MIME multipart text
-  from the mail client, directly after the subject: "This is a multi-…
-- [Low] The patch now makes j1939_module_exit() block forever in an
-  uninterruptible wait_event() whenever any j1939_priv reference leaks.
-- [Low] The new comment in j1939_module_exit() says the wait lasts "until
-  all 'struct j1939_priv', 'struct j1939_ecu' and 'struct j1939_session'…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch's
-  new unload wait now depends on it.
+- [High] The patch says it stops unprivileged users from getting around
+  their cgroup memory limit through CAN allocations, but the j1939…
+- [Medium] The isotp RX buffer for PDUs larger than DEFAULT_MAX_PDU_SIZE
+  is deliberately left without a memcg charge, and that leaves a large…
 
 --
 
-can: j1939: fix possibility of UAF on module unload
+can: enable memcg accounting for user triggered allocations
 
-This commit adds a counter of struct j1939_priv instances and moves the
-final release of struct j1939_priv onto a module-local workqueue.
-j1939_module_exit() waits for the counter to reach zero and then destroys
-the workqueue, so module text is not unmapped while j1939 objects are
-still being released.
+This commit charges CAN allocations that unprivileged users can trigger
+to the memory cgroup of the allocating process. These are the socket
+structures, receivers, BCM ops and frame arrays, raw and j1939 filters,
+the isotp TX buffer and j1939_priv. The isotp RX buffer and the j1939 RX
+sessions, which are allocated in softirq context, are deliberately left
+unaccounted.
 
-> can: j1939: fix possibility of UAF on module unload
->
-> This is a multi-part message in MIME format.
-> --------------M0teruDfX62dUvMUokgIwSJy
-> Content-Type: text/plain; charset=UTF-8
-> Content-Transfer-Encoding: 7bit
+Link: https://lore.kernel.org/linux-can/350df96b-5f69-490e-b39e-ed6e9bca4754@hartkopp.net/
 
-[Severity: Low]
-This isn't a bug, but the mail client's MIME multipart boilerplate has
-ended up in the commit body. Could these four lines be dropped before the
-patch is applied?
-
-[ ... ]
-
-> Subsequent patches might also defer release steps of "struct
-> j1939_ecu" and "struct j1939_session" to WQ context, for this patch will
-> guarantee that "rmmod can_j1939" no longer cause UAF.
-
-[ ... ]
-
-> Cc: stable@vger.kernel.org
-
-[Severity: Low]
-According to the notes below the --- line, the reproducer now gets a hung
-rmmod instead of a panic. The cause is the j1939_ecu refcount leak from
-j1939_ecu_timer_handler()->j1939_ecu_map_locked(). Those notes won't be
-recorded in git.
-
-Should the commit message say that rmmod can now block forever in
-j1939_module_exit() when a j1939_priv reference leaks? Should it also say
-that the ECU leak fix is needed together with this patch?
-
-The patch has Cc: stable but names no dependency. A stable tree that takes
-only this patch would get a D-state rmmod with the reproducer. It would
-also get one in the leak-only case, where rmmod used to complete.
-
-> diff --git a/net/can/j1939/main.c b/net/can/j1939/main.c
-> index d9384cf0e356f..858f9fa1a02ff 100644
-> --- a/net/can/j1939/main.c
-> +++ b/net/can/j1939/main.c
-
-[ ... ]
-
-> @@ -416,14 +441,28 @@ static __init int j1939_module_init(void)
-
-[ ... ]
-
->  static __exit void j1939_module_exit(void)
->  {
-> +#if defined(MODULE) && defined(CONFIG_MODULE_UNLOAD)
-> +	/* Wait until all "struct j1939_priv", "struct j1939_ecu" and
-> +	 * "struct j1939_session" are released.
-> +	 */
-
-[Severity: Low]
-Is this comment accurate? j1939_unload_blocker_count is decremented only
-in __j1939_priv_release_work(), after kfree(priv). ECUs and sessions are
-covered only indirectly, through the priv reference each one holds.
-
-j1939_session_destroy() drops the priv reference before it frees the
-session:
-
-net/can/j1939/transport.c:j1939_session_destroy() {
-    ...
-	netdev_put(session->priv->ndev, &session->priv_dev_tracker);
-	j1939_priv_put(session->priv);
-	kfree(session);
-}
-
-So the counter can reach zero while session teardown is still running in
-module text.
-
-This doesn't look like a reachable UAF. The remaining paths that can drop
-the last priv reference run from a soft hrtimer, from the CAN rx softirq,
-or from the netdev notifier under rtnl. The synchronize_rcu() in
-can_proto_unregister() and the rtnl_lock() in
-unregister_netdevice_notifier() cover those paths. The safety comes from
-those barriers, though, and not from the counter.
-
-Could the comment, and the "this patch will guarantee" sentence in the
-commit message, describe what is really relied on?
-
-Another option is to move j1939_priv_put() after kfree(session), which
-matches the order in __j1939_ecu_release():
-
-net/can/j1939/bus.c:__j1939_ecu_release() {
-    ...
-	kfree(ecu);
-	j1939_priv_put(priv);
-}
-
-> +	wait_event(j1939_unload_wait, !atomic_read(&j1939_unload_blocker_count));
-
-[Severity: Medium]
-Can this wait forever? wait_event() is uninterruptible and has no timeout.
-Its only wake-up is in __j1939_priv_release_work(), which runs only after
-priv->kref reaches zero.
-
-Every j1939_ecu and j1939_session holds a priv reference. Leaking either
-one keeps the wait condition false.
-
-There is a leak that can be reached today, and the hang log in the notes
-seems to hit it:
-
-j1939_ac_process()
-  j1939_ecu_timer_start()      /* arms 250ms soft hrtimer */
-
-last socket closes:
-  __j1939_rx_release()
-    j1939_ecu_unmap_all()      /* nothing mapped, timers not cancelled */
-    j1939_priv_set(ndev, NULL)
-
-timer fires:
-  j1939_ecu_timer_handler()
-    j1939_ecu_map_locked()     /* takes a new ECU reference */
-
-After that, j1939_netdev_notify() can no longer find the priv, so nothing
-drops the reference.
-
-When that happens, rmmod stays in D state. hung_task fires, or panics if
-hung_task_panic=1 is set. The module is left in MODULE_STATE_GOING, so
-can_j1939 cannot be reloaded until reboot.
-
-Before this patch, rmmod completed in the leak-only case.
-
-Would a fallback be worth adding, for example a wait_event_timeout() loop
-that reports the stuck priv?
+> The j1939 RX sessions are allocated in softirq context and
+> can not be attributed to a single process, as their data is delivered
+> to all matching sockets.
 
 [Severity: High]
-This isn't a bug introduced by this patch, but the new wait above now
-depends on it.
+Is this accurate for the receive path that creates these sessions?
 
-j1939_ecu_unmap_all() clears priv->ents[] under priv->lock. It does not
-cancel pending ac_timers, and it does not mark the priv as being torn
-down. j1939_ecu_map_locked() checks only ent->ecu before it takes a
-reference:
+j1939_xtp_rx_rts_session_new() in net/can/j1939/transport.c only creates a
+session for an RTS sent to a locally bound address. j1939_can_recv() sets
+J1939_ECU_LOCAL_DST when priv->ents[da].nusers is non-zero, and ETP
+sessions are point-to-point to that address. So could the buffer be
+charged to the memcg of the matching local socket, the same way socket
+receive memory is charged?
 
-net/can/j1939/bus.c:j1939_ecu_map_locked() {
+As things stand, can a user still bypass the cgroup limit through j1939?
+The announced length is only checked against the protocol limits:
+
+net/can/j1939/transport.c:j1939_xtp_rx_rts_session_new() {
     ...
-	if (ent->ecu) {
-		...
-		return;
-	}
-
-	j1939_ecu_get(ecu);
-	ent->ecu = ecu;
+		len = j1939_etp_ctl_to_size(dat);
+		if (len > J1939_MAX_ETP_PACKET_SIZE)
+			abort = J1939_XTP_ABORT_FAULT;
+		else if (len > priv->tp_max_packet_size)
+			abort = J1939_XTP_ABORT_RESOURCE;
     ...
 }
 
-If j1939_ecu_timer_handler() runs after __j1939_rx_release(), the ECU is
-mapped again into a priv that is already detached from the ndev. Does any
-path still drop that reference?
+tp_max_packet_size defaults to J1939_MAX_ETP_PACKET_SIZE (7 * 0xffffff,
+about 112 MiB). j1939_session_fresh_new() then allocates and zero fills
+the whole buffer with no memcg charge:
 
-The leaked ECU pins its priv reference and its netdev_hold() tracker, and
-the priv pins its own netdev_hold().
+net/can/j1939/transport.c:j1939_session_fresh_new() {
+    ...
+	skb = alloc_skb(size, GFP_ATOMIC);
+    ...
+	skb_put_zero(skb, size);
+    ...
+}
 
-Unregistering the CAN netdev would then seem to loop forever in
-netdev_wait_allrefs(). That covers ip link del, USB adapter removal, and
-netns teardown in cleanup_net(). With this patch applied, rmmod can_j1939
-hangs as well.
+Nothing limits the number of concurrent RX sessions per socket or per
+cgroup. j1939_session_activate() only rejects a second session with the
+same address tuple. That means each (sa, da) pair can hold its own
+buffer: up to about 254 sources times every locally bound destination
+address.
 
-Creating a J1939 socket needs no capability, and address claims can come
-from remote nodes on the bus. Untrusted traffic can therefore drive the
-timing.
+Consider an unprivileged user with a user and network namespace and a
+vcan device:
 
-> +#endif
-> +
->  	can_proto_unregister(&j1939_can_proto);
+1. Bind one small accounted j1939 socket per local address.
+2. Send ETP RTS frames from many source addresses over CAN_RAW.
+3. Keep the sessions alive with periodic DPO/DT frames.
+
+Would this pin large amounts of uncharged GFP_ATOMIC memory, including
+__GFP_HIGH reserves? Would it then cause the host-wide OOM kills of
+unrelated processes that this commit is meant to prevent?
+
+This code is unchanged at the end of the series.
+
+> diff --git a/net/can/isotp.c b/net/can/isotp.c
+> index 98a7e489ca3e5..3b83507a8c21b 100644
+> --- a/net/can/isotp.c
+> +++ b/net/can/isotp.c
+> @@ -609,7 +609,12 @@ static int isotp_rcv_ff(struct sock *sk, struct canfd_frame *cf, int ae)
+>  	if (so->rx.len + ae + off + ff_pci_sz < so->rx.ll_dl)
+>  		return 1;
+>  
+> -	/* PDU size > default => try max_pdu_size */
+> +	/* PDU size > default => try max_pdu_size
+> +	 *
+> +	 * This buffer is not accounted to a memory cgroup: In softirq
+> +	 * context the charge would either have to be forced beyond the
+> +	 * limit of the cgroup or the reception would fail at the limit.
+> +	 */
+>  	if (so->rx.len > so->rx.buflen && so->rx.buflen < max_pdu_size) {
+>  		u8 *newbuf = kmalloc(max_pdu_size, GFP_ATOMIC);
+>  
+
+[Severity: Medium]
+Once an administrator has raised max_pdu_size, can each isotp socket pin
+far more uncharged memory than its cgroup is charged for?
+
+isotp_module_init() clamps max_pdu_size to MAX_PDU_SIZE (1025 * 1024).
+This buffer stays attached to the socket until the socket is destroyed.
+
+Each socket is now charged about 17 KiB through
+sk_alloc(GFP_KERNEL_ACCOUNT): struct isotp_sock plus its two
+DEFAULT_MAX_PDU_SIZE buffers. A single First Frame announcing
+rx.len > rx.buflen pins about 1 MiB of uncharged atomic memory in
+isotp_rcv_ff(). That is roughly 60 times what the cgroup can see. An
+unprivileged user on a self-created vcan could open N isotp sockets and
+send one such First Frame to each.
+
+About the forced charge trade-off: even if a GFP_ATOMIC charge pushes the
+cgroup over its limit, the overshoot is bounded. The next accounted
+allocation in process context in that cgroup, such as creating another
+socket, would reclaim or OOM inside the cgroup.
+
+Would it be better to charge this buffer to the socket's memcg with
+set_active_memcg()? Left uncharged, it is invisible to the cgroup limit
+and to the OOM killer.
+
+By default max_pdu_size equals DEFAULT_MAX_PDU_SIZE, so this path is not
+taken. The code is unchanged at the end of the series.
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/aa93c245-399c-499b-a89e-dddefbf42fcb%40I-love.SAKURA.ne.jp
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-getsockopt-memcg-isotp-v4-0-97261be8e38e%40hartkopp.net
