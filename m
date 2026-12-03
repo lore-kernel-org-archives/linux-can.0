@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796278531;
-	b=YEo5rC82kPIk8abB4E+PiW5Pe3Oo9bnRJfEgwmJEYHxOHPiVo5t3c/ncR3y3TN9sCAl5
-	 SyTz62qxnJDv4G3cQb4bMSaZEii+bB4a5HAtZu1qJk6lJHPEpOIF8ycfZ6/DjJHXGzEfE
-	 gZwOBoVl4Kd03BeptuhEVsXdSF9BwLVNGW5p192QXKLWNuILezX2RbU9t2TkNoHmMbaD5
-	 iH2J8ed+Jm4dIkopqqM5lxT9tleVloAkHg5VRE4t33d+q8IQNa/W06ReVSqKmlDLf4xQO
-	 7LslNy9NLnJfpGllYe7p+lSqDHGUwwM6e6a3Yu7mlrzhiNUNtlu67/NHZwuwXzaZgAQ==
+	t=1796278533;
+	b=E+qqLDmeQQIR5rMmbLzg0NxxQs3YOaQHKiH7kvoZ2ZNWr+BdSG57/rHq39ObUrReC3FH
+	 4KIZMKFClnJyG/YOqI2CjGEYEuMyPpgDYGQl7SZ5z1t6mI+rUgsmRFc92kqDwPXEYBzPQ
+	 tQxWK2YPvy+xncH+TEe31q8WoO4dpzIbjav55iYYNlaC7pIZDfUlAEk96L+tHr+8YKMTj
+	 VpbE7ho+3UKdwFANM1aVSCG+CbPuVuiR525sOF1bTkDoLLnx7lG+SOgojodeRBalgRT/W
+	 0JPEW/0yxg9Z/fnE/+W28pAaJTFDEKqu+AJUoRsA1NXaCwY5TtBh9ZwBpPfPhB4eX4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796278531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796278533;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=eWqRhVCU/P85p0IID72Y8yM2eir1QpHjAkNUx5eagN8=;
-	b=QEIjybozYS6FxEU4XV2/yjx8P3btgQJOBnTA5hW8Fa+TSvJmzBXuW3zBLSYrb80aqaj+
-	 4izTibpHGWNxtSwKmKTiYEt3ox1TGFU+OTixI/8BACmzGSGTohAeiKv80RtXJm2VXShS7
-	 52ors34iH4tS3t+Vwf7ffQfO9Itv6JpiyzkJjjtZfZzCmIz7BQO4aGNL0z84NkJVeS5kX
-	 eYDNujwXsioB5FRMEmtf12wwliRmqXUiypM7+3LFHVqnnR3p8ibrR+NSqMCP2w9vLJNYr
-	 a7IfhjrIJxkxAJYR2w6YKoz+QVtoKV4R8Rx1tCb8YK2DO3+6cXMBh811lEjMc26w2Sg==
+	bh=Bu/1i0hkx/RqvczwfUNFgXdaVboi/1duaKZyzi8/BSo=;
+	b=ZJv5WwBVa4tqkYCiczOE8bPSyNloZbIxHlmDAdv7Ib++LQ6+V0T+1eK1Z1yeM4IhfV/R
+	 rC6aZZG3zfuvb0q6vgHauLe0XBqvwFMFE0slgL9x+juZVk+qQsQL22AWFMEcHpk9n2/fU
+	 AruWDYo3K8r+6INd81qP0F9kjzELMq071Y0esmYFgBCX2oIsNBExIv9/kTpy39Kk1x9bs
+	 1EMmqM02N5n4/2PTHdWPquIoQfws2payH5+KP9WOjJ9n0UYJeP8rXhPvJSxeqMe52ck8f
+	 KbXbjDFcmeOitIH95Hj2hRBBZWhDI+M34+VKGFiyMpnSwcAYV9SBub6KmbNk86IyjMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWbHfhzq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSNJ7YpP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D45C8606A322
-	for <linux-can@vger.kernel.org>; Thu,  3 Dec 2026 06:15:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBFE8606A322
+	for <linux-can@vger.kernel.org>; Thu,  3 Dec 2026 06:15:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWbHfhzq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1562E1F00893;
-	Thu,  3 Dec 2026 06:15:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSNJ7YpP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CDCC1F00893;
+	Thu,  3 Dec 2026 06:15:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796278531;
-	bh=eWqRhVCU/P85p0IID72Y8yM2eir1QpHjAkNUx5eagN8=;
+	s=k20260515; t=1796278532;
+	bh=Bu/1i0hkx/RqvczwfUNFgXdaVboi/1duaKZyzi8/BSo=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RWbHfhzqmwDyqNX6Ib7fPhoR9a0EbDzkS7N7+fkXCJUTHGSQWwunZE4S09Vsl9CXN
-	 NHV7qH3eDKIf13i9UMJpnc3zTJXrmDkyPQT23o/N6ztSBly236Xw/bDV91zyZ3b6Cw
-	 HPF4P4wLWpqdWSvxIgkWfwWjUEBU4ATNcAWcqhAF9inZPynsg2k8EGPq/Q/FksPKSW
-	 es+rtwu48HX7lem4eUALuP+frA71oVzUi2WWKcUwiy28oyQ+FUHQBc8iV+TvJJI8VQ
-	 RJditsyeYT9oKxWlHXDog+/o0gOIcHTPAVld86qxGQTQnMiJ3/ZKs1M6KJiCNZqhu+
-	 SzvU06sTrWKAQ==
-Subject: Re: [PATCH can-next v4 09/23] can: isotp: check the CAN FD tx_flags
- in CAN_ISOTP_LL_OPTS
+	b=CSNJ7YpPfSReu9gNl8o15mD1R41gPctuZgSjwEa/24QsthsaK9gOdf+x7pA5kZZnz
+	 WMa0njUPCORsEmH2ysP8z09ZsJzDh4xneFgyPF/3JSWbkgpERv276FkxIKalD8KVWu
+	 nztVSu6CF46q0/7KdAFzpVBWRTko6Pq67dJJCIxPN3CQgr55XgAKVB55FflKF8Vfzm
+	 f1UGri2GpCna9yYW0ZT6lD3LYmzPAQYaKCnciMZg4Qva9V4oWAfhFuMh2QJknXLE09
+	 c2xvB0PndvkfJkDGeYNaOdI4s/wgWUkbY+DgwdTWRGqd4e24DlSWSKBqF4VQ3jhkZv
+	 C4jJ57twVD+jg==
+Subject: Re: [PATCH can-next v4 17/23] can: isotp: rename rx_lock as it has
+ become state machine lock
 From: netdev-bot+sashiko@kernel.org
 To: socketcan@hartkopp.net
 Cc: linux-can@vger.kernel.org, mkl@pengutronix.de, sashiko-bot@kernel.org,
  zihanx@nebusec.ai, o.rempel@pengutronix.de, yewentian395@gmail.com,
  kuba@kernel.org
-Date: Thu, 03 Dec 2026 06:15:30 +0000
-Message-ID: <179627853066.3142.11128687057743464854@kernel.org>
-In-Reply-To: <20261201-getsockopt-memcg-isotp-v4-9-97261be8e38e@hartkopp.net>
-References: <20261201-getsockopt-memcg-isotp-v4-9-97261be8e38e@hartkopp.net>
-X-sashiko-severity: Medium
+Date: Thu, 03 Dec 2026 06:15:31 +0000
+Message-ID: <179627853164.3142.4785591419832350774@kernel.org>
+In-Reply-To: <20261201-getsockopt-memcg-isotp-v4-17-97261be8e38e@hartkopp.net>
+References: <20261201-getsockopt-memcg-isotp-v4-17-97261be8e38e@hartkopp.net>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
@@ -64,132 +64,86 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] In isotp_setsockopt_locked() (net/can/isotp.c), CANFD_FDF is
-  now ORed into the stored so->ll.tx_flags whenever ll.mtu == CANFD_MTU.
-- [Low] The comment this patch adds to the tx_flags field of struct
-  can_isotp_ll_options in include/uapi/linux/can/isotp.h reads 'only…
+- [Low] This patch's goal is to make the lock's name and comments match
+  what it protects, and it only partly gets there.
 
 --
 
-can: isotp: check the CAN FD tx_flags in CAN_ISOTP_LL_OPTS
+can: isotp: rename rx_lock as it has become state machine lock
 
-This commit restricts the CAN FD tx_flags in CAN_ISOTP_LL_OPTS to
-CANFD_BRS and CANFD_FDF, and rejects every other bit with -EINVAL. It
-also ORs CANFD_FDF into the stored tx_flags for CAN FD, so getsockopt()
-returns the flags of the created CAN FD frames. The isotp.h and
-iso15765-2.rst documentation is updated to match.
+This commit renames the isotp_sock rx_lock spinlock to sm_lock, because
+it now does more than lock parts of the receive path. It also updates
+the comment in isotp_rcv() to list the paths the lock serializes against.
 
-[ ... ]
+> can: isotp: rename rx_lock as it has become state machine lock
+>
+> rx_lock has been used to lock some receive path functionalities.
+> With the latest changes the semantic has been extended as a full
+> state machine locking primitive so give it a proper name sm_lock.
 
-> diff --git a/include/uapi/linux/can/isotp.h b/include/uapi/linux/can/isotp.h
-> index a2e5aa6f9e82d..eb8b5298f7a5b 100644
-> --- a/include/uapi/linux/can/isotp.h
-> +++ b/include/uapi/linux/can/isotp.h
-> @@ -119,6 +119,8 @@ struct can_isotp_ll_options {
->  
->  	__u8  tx_flags;		/* set into struct canfd_frame.flags	*/
->  				/* at frame creation: e.g. CANFD_BRS	*/
-> +				/* only CANFD_BRS and CANFD_FDF allowed */
-> +				/* CANFD_FDF is always set for CAN FD	*/
-
-[Severity: Low]
-This isn't a bug, but should this uAPI comment also mention the mtu
-dependency?
-
-isotp_setsockopt_locked() only accepts these bits when mtu == CANFD_MTU.
-With mtu == CAN_MTU any non-zero tx_flags still fails:
-
-	if (ll->mtu == CAN_MTU &&
-	    (ll->tx_dl > CAN_MAX_DLEN || ll->tx_flags != 0))
-		return -EINVAL;
-
-So a call like setsockopt(CAN_ISOTP_LL_OPTS, {mtu=CAN_MTU, tx_dl=8,
-tx_flags=CANFD_BRS}) returns -EINVAL, although the header says CANFD_BRS
-is allowed.
-
-The iso15765-2.rst text added by this patch gets it right ("has to be 0
-for classical CAN frames"). Only the exported header leaves that out.
-
->  				/* Obsolete when the BRS flag is fixed	*/
->  				/* by the CAN netdriver configuration	*/
->  };
 > diff --git a/net/can/isotp.c b/net/can/isotp.c
-> index aa7bfed15500e..992e8d016e9d4 100644
+> index d556f4152f07f..1d89dc7f64049 100644
 > --- a/net/can/isotp.c
 > +++ b/net/can/isotp.c
-> @@ -1796,8 +1796,17 @@ static int isotp_setsockopt_locked(struct socket *sock, int optname,
->  		    (ll->tx_dl > CAN_MAX_DLEN || ll->tx_flags != 0))
->  			return -EINVAL;
+> @@ -181,7 +181,7 @@ struct isotp_sock {
+>  	struct tpcon rx, tx;
+>  	struct list_head notifier;
+>  	wait_queue_head_t wait;
+> -	spinlock_t rx_lock; /* protect single thread state machine */
+> +	spinlock_t sm_lock; /* protect single thread state machine */
+
+[Severity: Low]
+This isn't a bug, but are the new name, the unchanged field comment and
+the "full state machine locking primitive" wording in the commit message
+accurate? Several state machine transitions still happen without
+sm_lock.
+
+isotp_rx_timer_handler() resets rx.state without the lock:
+
+	if (READ_ONCE(so->rx.state) == ISOTP_WAIT_DATA) {
+		...
+		WRITE_ONCE(so->rx.state, ISOTP_IDLE);
+	}
+
+isotp_tx_timeout(), which the txtimer and echotimer callbacks share,
+moves tx.state with cmpxchg() and is documented as "must stay
+lock-free".
+
+isotp_txfr_timer_handler()->isotp_send_cframe() updates the tx context
+without the lock:
+
+	cf->data[ae] = N_PCI_CF | so->tx.sn++;
+	so->tx.sn %= 16;
+	so->tx.bs++;
+	...
+	WRITE_ONCE(so->cfecho, csx->can_skb_uid);
+
+It also changes tx.idx through isotp_fill_dataframe().
+
+isotp_release() also writes rx.state after it drops the lock:
+
+	spin_unlock_bh(&so->sm_lock);
+	WRITE_ONCE(so->rx.state, ISOTP_IDLE);
+
+isotp_sendmsg() and isotp_rcv_echo() call hrtimer_cancel() on these
+timers while holding sm_lock. The timer callbacks therefore can never
+take sm_lock without deadlocking against the canceller.
+
+The new comment in isotp_rcv() lists the real serialization partners.
+Could the field comment do the same, and also say that the hrtimer
+callbacks run lock-free and must not take sm_lock?
+
+>  	struct mutex conf_lock; /* protects bind and sockopts */
+>  };
 >  
-> +		/* only CANFD_BRS (and the CANFD_FDF marker) for CAN FD frames */
-> +		if (ll->mtu == CANFD_MTU &&
-> +		    (ll->tx_flags & ~(CANFD_BRS | CANFD_FDF)))
-> +			return -EINVAL;
-> +
->  		memcpy(&so->ll, ll, sizeof(*ll));
->  
-> +		/* CAN FD frames are always marked with CANFD_FDF */
-> +		if (so->ll.mtu == CANFD_MTU)
-> +			so->ll.tx_flags |= CANFD_FDF;
 
-[Severity: Medium]
-Can this break a get/modify/set of the LL options when switching back
-to classical CAN?
-
-isotp_getsockopt() returns the stored options unchanged:
-
-	case CAN_ISOTP_LL_OPTS:
-		len = min_t(int, len, sizeof(struct can_isotp_ll_options));
-		val.ll = so->ll;
-
-Userspace now sees CANFD_FDF in tx_flags even when it never set that
-bit. Take this sequence on an unbound socket:
-
-  setsockopt(CAN_ISOTP_LL_OPTS, {mtu=CANFD_MTU, tx_dl=8, tx_flags=0})
-  getsockopt(CAN_ISOTP_LL_OPTS)    -> tx_flags == CANFD_FDF
-  set mtu = CAN_MTU in the returned struct
-  setsockopt(CAN_ISOTP_LL_OPTS)    -> -EINVAL
-
-The last call hits the unchanged CAN_MTU check above:
-
-	if (ll->mtu == CAN_MTU &&
-	    (ll->tx_dl > CAN_MAX_DLEN || ll->tx_flags != 0))
-		return -EINVAL;
-
-Before this patch, getsockopt() returned exactly what was written
-(tx_flags=0), so the same sequence worked. Every step happens before
-bind, and ISO-TP sockets need no capability.
-
-The commit message says getsockopt() now returns "the flags of the
-created CAN FD frames" and that "The CAN frames on the bus are not
-changed by this". It doesn't say that this round trip can now be
-rejected.
-
-The CAN core already sets the marker at send time in af_can.c:
-
-	cfd->flags |= CANFD_FDF;
-
-So keeping CANFD_FDF out of the stored so->ll.tx_flags would not change
-any frame on the bus.
-
-The same code is still there at the end of the series, after "can:
-isotp: introduce CAN_ISOTP_MIN_TX_DL".
-
-> +
->  		/* set ll_dl for tx path to similar place as for rx */
->  		so->tx.ll_dl = ll->tx_dl;
->  		break;
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201-getsockopt-memcg-isotp-v4-0-97261be8e38e%40hartkopp.net
