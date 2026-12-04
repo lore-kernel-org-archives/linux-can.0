@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796356305;
-	b=w2H85NjmmOEqzF2LiAmtrEGG6TAF+RxojpuahXJGb3yrL86fTwJLxAkedyRMwBLfXcQN
-	 quNI/isthGupZIc7/Gnys0abslp3RaTqSqaA/TmhCK13JVJfAgaciZx7HnQgOi36DEwCT
-	 lzwhvBZVpfvoEvIvEGlTRBUxDEfyi+MoykgPYEuGHAKzhnX8AlTXCuPcXr6LXbgf9Am6f
-	 5UpChDQNy8a/Eew92LkU/1W6l75WeXXfJEve6Dr3AVnE9mqoWNHWPn3Y4w6yl6HFRAQcc
-	 9rgHw/espvbwfEcL5yook8wCdsRNkLgtIcZIED4U9j07gO1rqktZ/Qz2fLzyM+zc27Q==
+	t=1796356306;
+	b=qLkmIpmxKnlP9HeINDo9OTUBaF3HGiRhHv4z3yGq9kIesYMNyg+SIceGEZmJo1AfgtZD
+	 nLufuh7TI3L9yb9A/xwt6CpH30oCQnKDM6wQfiST7+E/uBNEYu8iEnUtHB1UOIcoAgQPc
+	 9GIY6eIXJnfg+7oX3G3fZsvfGzaV2lxP9zFzfY2mtTCdRJ9vjxwBEUgUBqi6mx9vJ/Myj
+	 fyhDEjwkyk52CoN26LGbCNTN1thei86bs7Onh1yJFLMvFklWbtqb0MTemZmOgJAVuPWAQ
+	 Tr8XijqdP285JlphwJaK6v6c7e5et66rCO9TwYUDYQZAwK68yvWph4jLSxG6x+ASm1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796356305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356306;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=CgGSGU6ktg1S+8n8P81DT52FyF9z9VB32qhSRhF7N1k=;
-	b=ZPaxcdL7fqeqLs/GsEbx7ZH1ITLhOs4H82Je4iSeNxe14wgpMOtvtLbEPNAny5HU31S+
-	 0GeZ0LUWU7dzQTuJ25cEf0jXueEPloJR1trWNRZQ9SzIDCRweWUKZTp42LSIlD+KnjSBy
-	 TDrgGU88TyzD6nehpJMoeG3cmZaY0EPiKyzvqz8hSpEpVUaWtS3LPkNL81tVTB1eYE4gF
-	 iEfrkACM+PqSTVXEEZCQfCDZUoGP1GwSAbtegjiDtsXB/MrfpEBxcQagaA1NM4lOQwi5n
-	 ohyXl6ooHEuA71a8xO31UowhQsTCydeqCiZ/5sVMXMX5Q8RoPw0EH3DHmMnqZXmAVpg==
+	bh=zgg3lyIrhN5aox3KG2G+O/PEiwjUR8Ep7TugjrkmrK0=;
+	b=GyLfxwSGAZikcnC8JHqZmleQT5SN75p+SgWbov/kAIcQ4OkRJzyhyJEq6Didv4qBat2z
+	 aoq46rKpdrmfUFVOWH5SSHvuwnFWiH93g+2WGh6yaOsB5kodyXMDiDRWX2A7+RSqZPKkV
+	 IAZru7co0odBF89t3E8mLBt8iIL+wcXDdCyXs8XxxZse/bXbWn/EHWHfkLYpOD3OrCcLq
+	 vRzL+7NaHHrN+GcvKU9GPQjgQunvfGhLOSlXCBZi64l7eE4dBLbxXl0na4Uv+nJmNFq31
+	 JsEVoud92caX9/Uveg9TAHAuPSOkH9zrOKf2j2AzjynsP9kp9UYcXEi2tRHNQ5G1dLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWTteMxa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJ8FsfJy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9B21606A33B;
-	Fri,  4 Dec 2026 03:51:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9C41606A333;
+	Fri,  4 Dec 2026 03:51:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JWTteMxa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B82D41F00933;
-	Fri,  4 Dec 2026 03:51:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JJ8FsfJy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E73F21F00897;
+	Fri,  4 Dec 2026 03:51:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796356305;
-	bh=CgGSGU6ktg1S+8n8P81DT52FyF9z9VB32qhSRhF7N1k=;
+	s=k20260515; t=1796356306;
+	bh=zgg3lyIrhN5aox3KG2G+O/PEiwjUR8Ep7TugjrkmrK0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JWTteMxaR0/9+A17T3o3Dhk1182f02aWyKcoDqfbiYEOTf96PjeOPxo+bzd/tGUn4
-	 MMU+jzg8BeWfmWYuX2S31OaWvgxabtt4O+K5lCIYwZ9VgpvP7sP0EM2JYWHhafROxw
-	 jRGsmOIsuudLnjGMXWdfdkqvNuPvY4SJLbzC4ZVktKZU4MxZ8aUKynkcQdKq6YHBKq
-	 c21PuyAUMEYYOPxZF/acp6wxS624aAjWRVBsDkRnyx8Uph/I+etmFxyGVZPyZCw/+f
-	 dXH5X0WkFMuKRXlnTv3mEXiCqG9bV6TiGrpIpNK2A65tty2uK87IJeseo4Eh/ZW1bI
-	 yIHOKyrkS7ZwA==
-Subject: Re: [PATCH can-next v4 3/6] can: bittiming: can_calc_bittiming():
- harden bitrate error calculation on unsigned operands
+	b=JJ8FsfJyzmb3QgPggcWnePc15/RS22p2zYa4I2K9V89DVQcjkXGAhu2eLbsm63NJW
+	 pjY7CQ4p/zVzhlpkhfq5OB8c/o354+fgVk8XJHaZhp6S8Nh9KFdTehvAnbBoFdPOWq
+	 37dXFJDGv0zQ+J8YbT4i+E1/1d5WzAsCTEoJI/UeWujnJBsKoBs2gU01quKajK8l1/
+	 ytLUK4GcQcBVNze1Bxnc0bgHSQuJNgbxA9IPq/ELkiX2qID/cVb0i/Mc84RErAukxr
+	 t0zDL9QlrwDVgGCGImLvdfsrxwIa96WdnAYmCgHMkKriuvpDqPaEE4DYD4huT0X1bW
+	 lkU0W0w7kO/4w==
+Subject: Re: [PATCH can-next v4 4/6] can: bittiming:
+ can_update_sample_point(): harden sample point error calculation on unsigned
+ operands
 From: netdev-bot+sashiko@kernel.org
 To: mkl@pengutronix.de
 Cc: mailhol@kernel.org, socketcan@hartkopp.net, wg@grandegger.com,
  davem@davemloft.net, kernel@pengutronix.de, linux-can@vger.kernel.org,
  25031212351@stu.xidian.edu.cn, stable@vger.kernel.org, byu@xidian.edu.cn,
  wencheng@xidian.edu.cn, kuba@kernel.org
-Date: Fri, 04 Dec 2026 03:51:44 +0000
-Message-ID: <179635630432.3142.3704619545620624823@kernel.org>
-In-Reply-To: <20261202-bittiming-fix-conversion-v4-3-fae7aaaf3191@pengutronix.de>
-References: <20261202-bittiming-fix-conversion-v4-3-fae7aaaf3191@pengutronix.de>
+Date: Fri, 04 Dec 2026 03:51:45 +0000
+Message-ID: <179635630551.3142.12791372946774563795@kernel.org>
+In-Reply-To: <20261202-bittiming-fix-conversion-v4-4-fae7aaaf3191@pengutronix.de>
+References: <20261202-bittiming-fix-conversion-v4-4-fae7aaaf3191@pengutronix.de>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,17 +72,17 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message describes a bug that the old code did not
-  have.
+- [Low] The commit message describes a bug that does not exist in
+  can_update_sample_point() (drivers/net/can/dev/calc_bittiming.c).
 
 --
 
-can: bittiming: can_calc_bittiming(): harden bitrate error calculation on unsigned operands
+can: bittiming: can_update_sample_point(): harden sample point error calculation on unsigned operands
 
-This commit replaces abs(bt->bitrate - bitrate) with
-abs_diff(bt->bitrate, bitrate) in can_calc_bittiming(). The commit
-message says the old expression turned a wrapped unsigned difference into
-a small positive value, which would mis-score bitrate candidates.
+This commit changes how can_update_sample_point() computes
+sample_point_error. It now uses abs_diff() instead of abs() on the
+difference of two unsigned int operands, so the calculation stays
+unsigned.
 
 > Both operands are unsigned int, the subtraction may wrap instead of
 > becoming negative, abs() resolves an unsigned int argument to its int
@@ -89,43 +90,45 @@ a small positive value, which would mis-score bitrate candidates.
 > value instead of the large error it actually represents.
 
 [Severity: Low]
-Is this description accurate? The kernel's abs() converts an unsigned int
-to int before it takes the absolute value:
+Is this description accurate? It reads as if the old code mis-rated
+sample point candidates, but the change does not seem to alter behaviour.
 
-include/linux/math.h:
-#define __abs_choose_expr(x, type, other) __builtin_choose_expr(	\
-	__builtin_types_compatible_p(typeof(x),   signed type) ||	\
-	__builtin_types_compatible_p(typeof(x), unsigned type),		\
-	({ signed type __x = (x); __x < 0 ? -__x : __x; }), other)
+The abs() macro in include/linux/math.h handles an unsigned int through
+the int branch:
 
-Say the computed bitrate is larger than bt->bitrate by d. The subtraction
-wraps to 2^32 - d, the cast to int gives -d, and abs() returns d. That is
-the real bitrate error, not a hidden large one.
+	({ signed type __x = (x); __x < 0 ? -__x : __x; })
 
-The old result could only be wrong if the true difference were 2^31 or
-more. In can_calc_bittiming(), this check skips every candidate where
-tsegall * bt->bitrate overflows:
+Say sample_point is larger than sample_point_reference by a small d. The
+subtraction wraps to 2^32 - d, the int conversion turns that into -d, and
+abs() returns d. That is the true error, and abs_diff() returns the same
+value.
 
-		if (check_mul_overflow(tsegall, bt->bitrate, &div))
-			continue;
+Also, sample_point_error is only used under this guard in
+can_update_sample_point():
 
-Any constants with tseg1_min + tseg2_min >= 1 give tsegall >= 2, and every
-in-tree driver table meets that. So every candidate that gets evaluated
-has bt->bitrate below 2^31, and bitrate = priv->clock.freq / div is at
-most UINT_MAX / 2.
+	if (sample_point <= sample_point_reference &&
+	    sample_point_error < best_sample_point_error) {
 
-The only exception is tseg1_min == tseg2_min == 0, where tsegall can be 1.
-With those constants the unsigned loop condition tseg >= 0 is always true,
-so the loop does not end properly anyway. The later commit "can:
-bittiming: register_candev(): reject unusable bit-timing constants" also
-rejects such constants.
+*sample_point_error_ptr only gets best_sample_point_error, and that is
+only updated inside this branch. On that path the subtraction cannot
+wrap.
 
-So abs_diff() seems to give the same value as the old code on every
-reachable path. The word "harden" in the subject fits that.
+The reference also stays below 1000. For the nominal, FD data and XL data
+bittiming, can_validate_bittiming() in drivers/net/can/dev/netlink.c
+rejects larger user values:
 
-Could the body be reworded so it doesn't describe this as a fix for
-mis-scored bitrate candidates? As written, it could lead stable
-backporters to treat this cleanup as a functional fix.
+	if (bt->sample_point >= 1000) {
+		NL_SET_ERR_MSG(extack, "sample point must be between 0 and 100%");
+		return -EINVAL;
+	}
+
+The defaults from can_calc_sample_point_nrz() and
+can_calc_sample_point_pwm() are in the 520..875 range.
+
+The wording looks like it was carried over from the companion patch
+"can: bittiming: can_calc_bittiming(): harden bitrate error calculation
+on unsigned operands". Could the commit message describe this as a
+type-safety and consistency cleanup with no functional change?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-bittiming-fix-conversion-v4-0-fae7aaaf3191%40pengutronix.de
