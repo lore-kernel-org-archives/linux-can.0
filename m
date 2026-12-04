@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796401440;
-	b=T8SPxNIUcYzvIxVVFQJkP/xSLZ/r2Uj4ALQS3cNCLTTleDocU6L/wFnyq9pcNg1O3la1
-	 3MCQ78RczqzXl+tOWkLBgKAG5lMKFTfxX/oBN7C10s5wPScDBLoevu4Mw7DEWN12bm6/V
-	 Wr0kCFRCfnhkNvpz5ptEKenrZS2rnQJsnFFBdHi/2T/f5/CtbrhtpfHsx46qaxE8mnh5J
-	 BJHdD91Nu2nl+ZlNjldIz//aX/I31uU8Vt1mxj/wxZ75v6cKzXmknMLoCHZXA51jpdS1H
-	 EVRhK1fYKPqLZn1BIh4RD3JttB51pjG4xeevwVJtz2r0+0t4conzsO4Y9BjLXCtk5jA==
+	t=1796401796;
+	b=KXCdo4XA/YcLfeJrT6Yx3NnIaAKKmeDMpdY9NSI+zWlEqlCml5SFK6oFxa0JF8PjhcBb
+	 0StPX8PiVftxHa/KAPJwkkILY1HG+WPLUZLKraWsUx1Nv8IV/sHdhcaKJmhOEnw8wtfqe
+	 gKiMBiG+XXRQ6cWGSTlXakRXxo7z5MjVBdoryVyt6wM5CSvyv/VYUv5kzeD4eF4Ym/AjK
+	 WiECq9E7nGy2pJoa8A0iJuA0iVqpk8XWMgwAXbslYDA/3dT5uSpBsjwBbiJGMzKBCwl2W
+	 rknrklTDLtstWX/Go3Sna2KS2OD7xC2QAaFimQ8cNecwZgAoytB1hLWmC7OSI0ix90g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401440;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796401796;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=LTl8iNTWCdH366I1g0P4orUFcEo5Pc11SGdsefzZcQA=;
-	b=ACoAWNijXv7Vpk5lUqIBxGINmFQ/lv/3iov1VckLdqyW8zgbr378ZbZ9VDiwet4yb25+
-	 fH62uBHqkZQi6regOO3HiNafSCyxJyXQViVNdeJw9xVX+EGiWglDunf687Pd9AmcyL3U+
-	 TR+YLAofQskhkC+CX9gYvcDvD6LqTG7sLTbonCkEHPpCWQeqJAhO1COG8lvSUWxc5erWI
-	 ffMFyg/e6+HGUJbX5Rx9vM4ZvCj7Id6U+FRdH6q9xZtY/dpwt3fRa7kg517kkHZD+33J/
-	 /aSfuFFYlbYlTih1gQK2/z5Ab/T6cl03Q5qGZQAV/YvDT2qsKVu7mpUGsvyj7K/bVKQ==
+	bh=moWPWtn/Vn71jnVPIf2u8ohm3cB6XIrjgXzmhc4jHwc=;
+	b=pjuoyyo3WvKHYN8cho/1PzRxZUUapCTe7NrW3TEAkkkpI+qgQh+Rq0fnALgWJTOuRjKW
+	 hmmkXep8yqi529OvsmrG8ZPN+h7+4sMxVmZfP2N+bpfa7+6KdoLciD+ipZCkkRWlaThBn
+	 qLTpj4b3yK5lF1nPSN9r8Y78BlZUmZnX7kH8z8bioCG+jCE1READHMH6duNu/pQrpzgoV
+	 jSkoRdPktpIb4TaxL/8Lox8t0gPjX/0SGU51IeB5OsyxwmAaXHIZG+6XQSo3hwZ9JXR1o
+	 yg4eXRGyVYeXc4FsMbo9VBl6OMt65wK21QzBSmNBD6PQkOZl1U1jH1I6MVVixkmPt/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILtX2dm5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glcjbIgr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDAC606A322
-	for <linux-can@vger.kernel.org>; Fri,  4 Dec 2026 16:24:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 510E860A2610
+	for <linux-can@vger.kernel.org>; Fri,  4 Dec 2026 16:29:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ILtX2dm5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC7BD1F00897;
-	Fri,  4 Dec 2026 16:23:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glcjbIgr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 940DB1F00A1A;
+	Fri,  4 Dec 2026 16:29:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796401440;
-	bh=LTl8iNTWCdH366I1g0P4orUFcEo5Pc11SGdsefzZcQA=;
+	s=k20260515; t=1796401795;
+	bh=moWPWtn/Vn71jnVPIf2u8ohm3cB6XIrjgXzmhc4jHwc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ILtX2dm5VC3wvrD7Rx/2oSIt8aL/f6biguM3QzZMoh4cQZktVgF/3y7J5mMmo360O
-	 w2jb+nQ8q6vHLeywpqRXIrgFa2zQ6x8MhwG4l3/3coXN8y6y106iUgbPQnBIU/BHkp
-	 K9DMXJ3OmhdQj3RP/KPSlF0Hl3NR+xuL+Qd6oMHjsKjAqfU0CPNLuJUt2i+8XQoiJ4
-	 2uqskGcpCLV8dDytnlBcvoM8ScmWVZOJFf0rvsoH/dwTaya6f+BY1NGRMZFZ/iSqfO
-	 x+BELU/rfbK5tE00G8/UW1C+9TRgOBevv/P67N5XxQzTMwgAycFAFEx3w+S8jft0Sz
-	 DFHKVLDNLhvLg==
-Message-ID: <sashiko-outbox-250181@kernel.org>
+	b=glcjbIgr4QAJrXWVyrZykvOnZGZnKngnbpD0hB+2U2BAsGK0s3Xg7kC6nO2IaifYg
+	 UFgHiJ4WQkOoRKmwfNXXoUZoHH7PP0adXIGI4pt8JwFx1+H4+DcvWTz9dN01JPL3ht
+	 kldsocTpwSZoINSTmA5JdVuHsf7qi1rL23pqHYQGkWnSsbJ7/UFaFWUhQQeGP8NYri
+	 hZCj2cUd4f/jbMLiqIIQo9rLPpfqH7hhJpdFesOnvxlAJDznNghMGbgFVn89Klpi1r
+	 1tLw91s+tHLR/7McokS/DTR3aeGZe4BwFTKyiZVc00lkhcExoree+VuMU0nFbadgTX
+	 KU616I/GaM7NQ==
+Message-ID: <sashiko-outbox-250191@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 5/5] can: j1939: fix possibility of list corruption
- in __j1939_ecu_release()
+Subject: Re: [PATCH v16 2/5] can: j1939: fix possibility of UAF on
+ j1939_session upon module unload
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tetsuo Handa" <penguin-kernel@I-love.SAKURA.ne.jp>, linux-can@vger.kernel.org
 Cc: "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
  Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <006957f0-5a7b-4e2a-85ec-f0a08a0ad471@I-love.SAKURA.ne.jp>
+In-Reply-To: <0f2790b7-4586-4a3c-80a3-d329a3fce1de@I-love.SAKURA.ne.jp>
 References: <02d9f333-d774-4cec-9d12-cb181395fd8a@I-love.SAKURA.ne.jp>
- <006957f0-5a7b-4e2a-85ec-f0a08a0ad471@I-love.SAKURA.ne.jp>
+ <0f2790b7-4586-4a3c-80a3-d329a3fce1de@I-love.SAKURA.ne.jp>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 16:23:59 +0000
+Date: Fri, 04 Dec 2026 16:29:55 +0000
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -64,62 +64,58 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] can: j1939: O(N^2) zombie scan and lock fan-out from deferred
-  ECU list_del()
+- [Medium] can: j1939: unconditional WQ_HIGHPRI offload in
+  j1939_session_destroy()
 --
 
-commit 75cc65689af4612193f82d163f25817aea7da880
+commit ff8109ff98ecd01431b08fa480c06d1f155822f3
 Author: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 
-can: j1939: fix possibility of list corruption in __j1939_ecu_release()
+can: j1939: fix possibility of UAF on j1939_session upon module unload
 
-This commit defers list_del(&ecu->list) from __j1939_ecu_release() to
-__j1939_ecu_release_work() under write_lock_bh(&priv->lock), and updates
-j1939_ecu lookup and reference-taking helpers to skip zero-refcount entries.
+This commit defers the final teardown of struct j1939_session (hrtimer
+cancellation, netdev_put(), kfree(), and j1939_priv_put()) to j1939_wq so
+that module unload waits for session destruction to complete and neither
+hrtimer callback is still running before kfree().
 
-> diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
-> index b8e517c6ad1ce..a9dc565e34c22 100644
-> --- a/net/can/j1939/bus.c
-> +++ b/net/can/j1939/bus.c
-> @@ -28,6 +28,9 @@ static void __j1939_ecu_release_work(struct work_struct=
- *work)
->  	struct j1939_ecu *ecu =3D container_of(work, struct j1939_ecu, release_=
-work);
->  	struct j1939_priv *priv =3D ecu->priv;
-> =20
-> +	write_lock_bh(&priv->lock);
-> +	list_del(&ecu->list);
-> +	write_unlock_bh(&priv->lock);
->  	/* There can't be any ref on this ECU because __j1939_ecu_release()
->  	 * was already called. But we need to make sure that
->  	 * j1939_ecu_timer_handler() is no longer running before kfree().
-> @@ -42,7 +45,6 @@ static void __j1939_ecu_release(struct kref *kref)
->  {
->  	struct j1939_ecu *ecu =3D container_of(kref, struct j1939_ecu, kref);
-> =20
-> -	list_del(&ecu->list);
->  	INIT_WORK(&ecu->release_work, __j1939_ecu_release_work);
->  	queue_work(j1939_wq, &ecu->release_work);
+> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+> index fa30273df3263..4345921ede073 100644
+> --- a/net/can/j1939/transport.c
+> +++ b/net/can/j1939/transport.c
+
+[ ... ]
+
+> @@ -283,9 +301,8 @@ static void j1939_session_destroy(struct j1939_sessio=
+n *session)
+>  		kfree_skb(skb);
+>  	}
+>  	__j1939_session_drop(session);
+> -	netdev_put(session->priv->ndev, &session->priv_dev_tracker);
+> -	j1939_priv_put(session->priv);
+> -	kfree(session);
+> +	INIT_WORK(&session->release_work, j1939_session_destroy_work);
+> +	queue_work(j1939_wq, &session->release_work);
 >  }
 
 [Severity: Medium]
-Can deferring list_del(&ecu->list) to j1939_wq cause O(n^2) scans over
-priv->ecus under priv->lock?
+Does unconditionally queuing j1939_session_destroy_work() onto j1939_wq
+introduce a per-frame scheduling regression on the transmit path?
 
-j1939_ecu_create_locked() appends new entries with list_add_tail(), so
-zero-refcount entries accumulate at the head of priv->ecus ahead of live
-ones whenever create/release churn outpaces the workqueue.
+Every j1939_sk_sendmsg() allocates a struct j1939_session via
+j1939_sk_send_loop() -> j1939_tp_send(), including single-frame
+J1939_SIMPLE messages.  On loopback completion, j1939_can_recv() ->
+j1939_simple_recv() cancels the timers and calls j1939_session_put().
 
-During an address-claim burst in softirq, j1939_ac_process() alternating
-unicast and idle 0xfe claims preempts j1939_wq.  Lookup paths such as
-j1939_ecu_get_by_name_locked() and j1939_ecu_find_by_name_locked() then
-scan past all dead entries under priv->lock, starving the cleanup worker.
+Because j1939_wq is allocated with WQ_HIGHPRI | WQ_PERCPU, every
+transmitted frame now wakes a nice -20 kworker on the local CPU, which
+can preempt normal tasks, adds a context switch, and defers kfree() out
+of softirq.
 
-Separately, j1939_ecu_unmap_all() previously unlinked up to 254 mapped
-entries inside one write_lock_bh(&priv->lock) critical section, but now
-schedules up to 254 work items that each re-acquire write_lock_bh(),
-increasing contention with j1939_can_recv() readers.
+In the common path, both timers are already inactive and callers like
+j1939_can_recv() still hold a priv reference.  Could this check
+!hrtimer_active() on both timers and refcount_dec_not_one() on
+priv->kref.refcount to free inline, queueing work only otherwise?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/02d9f333-d774-4cec-=
-9d12-cb181395fd8a@I-love.SAKURA.ne.jp?part=3D5
+9d12-cb181395fd8a@I-love.SAKURA.ne.jp?part=3D2
