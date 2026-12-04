@@ -1,22 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.181.97.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400227;
-	b=deC4rm9f2kdfosBhd2E1ikh7qxRgmRuvUGsVngywIOUItbpAQRZvFvkgn33wYSqFyGrX
-	 k937XT/ima2GcDlDUxAsU5+xLeFFD1HnHGWEW6r3g6WtiK7RrthnTEffEriCmSkZ04bLC
-	 8PrSCXrNCC4/MA7A8g54y2qgEj7FDozH3JkRBTsbE1Ap73MFlbAMRDnV/EvDfCQq9v0Q1
-	 2L5ww+F3MJOgCEcUuyVESlLHRl7h57hJxx8jn3XLXANQQa4GPzYRPw/nCTXzgepSwVW+D
-	 aDDiB1r4gtGcbUqX6dqm1P439qMF9/FdyI6DIpbfik8fIJdfqLUvwcBDe36aQaawUig==
+	t=1796400236;
+	b=D7nfissoR9YSq4I+fS+0jFr/mo8fsMd/OEJmNuOvlI1Y96rQASHED/aVwUvgabHeQPnp
+	 nnUCu7SCiXkYnOD6TWWSe9ftAwux0Kw00yXYGCWIaVQm+zEdKYW+XxNb1vi4VC0hN3wDq
+	 Ue4TojPBd37hqeeoeQl2Z7Fukg+WiRr8Ta0dDtnv94PpzrikIXH5ytufqIoGp8++9aTW7
+	 xGA/v6HFY8R8qsuoB0h4C9X3bF8GeOfahBLfR3UOPKPrGIJt/FzVMpvP5bwBn8D6PLr2v
+	 ELuIucuuV9q1h8yMAWZpZyOIJ8kshmshdFe0h5Yu9tpcAFpiTlgHqbVUKApjxMDk1+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796400236;
 	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Content-Language:To:From:Subject:Content-Type:
-	 Content-Transfer-Encoding:X-Anti-Virus-Server:X-Virus-Status;
-	bh=QY3j6Qh73g0rfYTuShdMvUK+70qx6bfMaQMBtGd4dko=;
-	b=X2kboKvtrSjYBxgMIaTWPLlNlDH3E9Pd3wzR+BUlm81x+YJKIGvjw2xf+XXLnzp20TGP
-	 res4+cZxTraszPPKuIcH8P2tIIGYN8gioG6MyeFfUwGM8Oz86+5mwDymG9Wkbu63MwrlQ
-	 VMj1U8MeRtccUX1waApVbr5X+Epu5+VoDDJqQsjCpSCE1Ipd9CgJ+fsDszBoAAfY3YvFS
-	 mRYinGe48trnmqt3pXoASw/WXvtH7VIm3gzfLOYMG51lc4kEI2Ev0JjhvZfMEGDfy/5mp
-	 iFWDM063PABta4Baz45wLlO5EoDjGG3U+KXoDNCCf0pKETawf6nMQ1SWgwQDv+yf06A==
+	 User-Agent:Subject:From:To:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Anti-Virus-Server:
+	 X-Virus-Status;
+	bh=62AKcFCPJArssnbflN4HYnHjkeSEENDbyuSZINpwnFQ=;
+	b=fyKfYZTPCSDS5bGP0zOkgUAIzVvFFKzXk9lOq2Y+XjNkfiy4bf2A2SZpHO1piwMyBIAD
+	 MDh/pjf3r9XXrRKkdS2T3b/sMN8nh6lHSmVrRNThob00q/8aE97Sj9fICDXyNIdyk3Nbg
+	 ciRoRDqGDwPUaYT94XP9oTlkUI8BJj7SXI6ZStIDhi7xQNcn/adY6hQvrzm7HGHDzEAQP
+	 OCxSNFx73jG0BIGsH10Xfv7dMgJjPIZXuts9+a2BAISodU1rfYdIuv1vp8zFwlCBlT+lk
+	 AG2OAgFqlw9Kv+Wu5p3Q4g+YYJNLuGcQw6HhnwLYfvyKFfWTfcf/pCr9zHH+GB2RiZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=I-love.SAKURA.ne.jp;
 	spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp;
@@ -24,23 +25,23 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from www262.sakura.ne.jp (www262.sakura.ne.jp [202.181.97.72])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2CF5606A322
-	for <linux-can@vger.kernel.org>; Fri,  4 Dec 2026 16:03:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2CF5606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451BE606A322
+	for <linux-can@vger.kernel.org>; Fri,  4 Dec 2026 16:03:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 451BE606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=I-love.SAKURA.ne.jp
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp
 Received: from www262.sakura.ne.jp (localhost [127.0.0.1])
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6B4G3cdC010481
-	for <linux-can@vger.kernel.org>; Sat, 5 Dec 2026 01:03:38 +0900 (JST)
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6B4G3s76010506
+	for <linux-can@vger.kernel.org>; Sat, 5 Dec 2026 01:03:54 +0900 (JST)
 	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
 Received: from [192.168.1.6] (M106072072000.v4.enabler.ne.jp [106.72.72.0])
 	(authenticated bits=0)
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6B4G3cwx010478
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6B4G3sfU010503
 	(version=TLSv1.2 cipher=AES256-GCM-SHA384 bits=256 verify=NO)
-	for <linux-can@vger.kernel.org>; Sat, 5 Dec 2026 01:03:38 +0900 (JST)
+	for <linux-can@vger.kernel.org>; Sat, 5 Dec 2026 01:03:54 +0900 (JST)
 	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
-Message-ID: <02d9f333-d774-4cec-9d12-cb181395fd8a@I-love.SAKURA.ne.jp>
-Date: Sat, 5 Dec 2026 01:03:34 +0900
+Message-ID: <d50ea9d8-b4c6-46b5-8b63-b3e5830575dd@I-love.SAKURA.ne.jp>
+Date: Sat, 5 Dec 2026 01:03:50 +0900
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -51,18 +52,17 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: linux-can@vger.kernel.org
+Subject: [PATCH v16 1/5] can: j1939: fix possibility of UAF on j1939_priv upon
+ module unload
 From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
-Subject: [PATCH v16 0/5] can: j1939: make module more robust
+To: linux-can@vger.kernel.org
+References: <02d9f333-d774-4cec-9d12-cb181395fd8a@I-love.SAKURA.ne.jp>
+Content-Language: en-US
+In-Reply-To: <02d9f333-d774-4cec-9d12-cb181395fd8a@I-love.SAKURA.ne.jp>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Anti-Virus-Server: fsav113.rs.sakura.ne.jp
+X-Anti-Virus-Server: fsav213.rs.sakura.ne.jp
 X-Virus-Status: clean
-
-This series is intended to address the following problems.
-
-# Problem 1
 
 Since module refcount is currently associated with lifecycle of j1939
 sockets, we need to make sure that all resources associated with socket
@@ -71,72 +71,183 @@ synchronously destructed before socket is destructed. Otherwise,
 j1939_module_exit() can complete and memory for this module is unmapped
 and cause UAF.
 
-# Problem 2
+Fix this problem by making the following changes.
 
-This module takes a refcount upon arming a hrtimer and drops that refcount
-when the hrtimer is fired or canceled, but nothing guarantees that the
-callback is no longer running when the last refcount is dropped. We need
-to make sure that hrtimer callbacks are no longer running before calling
-kfree(). But we can't use hrtimer_cancel() from atomic context.
+(1) introduce a counter which tracks "struct j1939_priv" instances and
+    works like __module_get(THIS_MODULE) and module_put(THIS_MODULE) but
+    works in a way that prevents "rmmod can_j1939" from returning EBUSY
 
-# Problem 3
+(2) defer release steps of "struct j1939_priv" to WQ context using
+    a module-local WQ
 
-Since
+(3) introduce a wait queue that waits at the beginning of
+    j1939_module_exit() until the counter for (1) drops to 0
+    (this will hang up when any j1939_priv reference leaked)
 
-  j1939_ecu_get(ecu);
-  priv->ents[ecu->addr] = ecu;
+(4) wait for completion of (2) from j1939_module_exit() using
+    destroy_workqueue()
 
-in j1939_ecu_map_locked() from j1939_ecu_timer_handler() can succeed
-even after
+This patch calls alloc_workqueue() with WQ_HIGHPRI flag when creating
+j1939_wq, for we don't want to delay memory reclaim and completion of (3)
+for too long. Subsequent patches will defer release steps of "struct
+j1939_ecu" and "struct j1939_session" to j1939_wq context, for (4) is
+the gatekeeper for avoiding UAF upon "rmmod can_j1939".
 
-  priv->ents[ecu->addr] = NULL;
-  j1939_ecu_put(ecu);
+This patch calls alloc_workqueue() with WQ_PERCPU flag when creating
+j1939_wq due to commit 21c05ca88a54 ("workqueue: Add warnings and ensure
+one among WQ_PERCPU or WQ_UNBOUND is present"). You can drop WQ_PERCPU flag
+when backporting to older kernels.
 
-in j1939_ecu_unmap_locked() from j1939_ecu_unmap_all() from
-__j1939_rx_release() from j1939_netdev_stop() has completed.
-
-# Problem 4
-
-Since j1939_ac_recv() and j1939_ac_fixup() are calling j1939_ecu_put()
-without priv->lock held for write, list corruption might happen if the
-last user called j1939_ecu_put() without priv->lock held for write. But
-requiring all j1939_ecu_put() callers to hold priv->lock for write might
-be a difficult change.
-
-
-
-[PATCH v16 1/5] can: j1939: fix possibility of UAF on j1939_priv upon module unload
-[PATCH v16 2/5] can: j1939: fix possibility of UAF on j1939_session upon module unload
-[PATCH v16 3/5] can: j1939: fix possibility of UAF on j1939_ecu upon module unload
-[PATCH v16 4/5] can: j1939: fix "struct j1939_ecu" refcount leak
-[PATCH v16 5/5] can: j1939: fix possibility of list corruption in __j1939_ecu_release()
+Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 ---
-Changes since v15:
-- Break "can: j1939: fix possibility of UAF" into 4 smaller patches.
-- Updated "can: j1939: fix possibility of UAF" to use plain counter instead of module ref.
-- Updated "can: j1939: fix "struct j1939_ecu" refcount leak" not to depend on
-  "can: j1939: fix possibility of list corruption in __j1939_ecu_release()".
-- Dropped "can: j1939: fix possibility of hard-lockup/deadlock in j1939_ecu_timer_cancel()"
-  because 32ef7b4de77b ("can: j1939: avoid address-claim timer deadlock") was accepted.
+ net/can/j1939/j1939-priv.h |  4 +++
+ net/can/j1939/main.c       | 53 +++++++++++++++++++++++++++++++++-----
+ 2 files changed, 50 insertions(+), 7 deletions(-)
 
-Changes since v14:
-- Reorganized series, based on review comments by netdev-bot+sashiko in v14.
-- Re-added "can: j1939: fix possibility of hard-lockup/deadlock in j1939_ecu_timer_cancel()"
-  using a different approach.
+diff --git a/net/can/j1939/j1939-priv.h b/net/can/j1939/j1939-priv.h
+index 5ed4f4b592e3..68431534c57a 100644
+--- a/net/can/j1939/j1939-priv.h
++++ b/net/can/j1939/j1939-priv.h
+@@ -94,6 +94,8 @@ struct j1939_priv {
+ 
+ 	struct kref rx_kref;
+ 	u32 rx_tskey;
++
++	struct work_struct release_work;
+ };
+ 
+ void j1939_ecu_put(struct j1939_ecu *ecu);
+@@ -346,4 +348,6 @@ void j1939_session_timers_cancel(struct j1939_session *session);
+ /* CAN protocol */
+ extern const struct can_proto j1939_can_proto;
+ 
++extern struct workqueue_struct *j1939_wq;
++
+ #endif /* _J1939_PRIV_H_ */
+diff --git a/net/can/j1939/main.c b/net/can/j1939/main.c
+index d9384cf0e356..858f9fa1a02f 100644
+--- a/net/can/j1939/main.c
++++ b/net/can/j1939/main.c
+@@ -20,6 +20,12 @@
+ 
+ #include "j1939-priv.h"
+ 
++struct workqueue_struct *j1939_wq __ro_after_init;
++#if defined(MODULE) && defined(CONFIG_MODULE_UNLOAD)
++static atomic_t j1939_unload_blocker_count;
++static DECLARE_WAIT_QUEUE_HEAD(j1939_unload_wait);
++#endif
++
+ MODULE_DESCRIPTION("PF_CAN SAE J1939");
+ MODULE_LICENSE("GPL v2");
+ MODULE_AUTHOR("EIA Electronics (Kurt Van Dijck & Pieter Beyens)");
+@@ -132,6 +138,10 @@ static struct j1939_priv *j1939_priv_create(struct net_device *ndev)
+ 	if (!priv)
+ 		return NULL;
+ 
++#if defined(MODULE) && defined(CONFIG_MODULE_UNLOAD)
++	atomic_inc(&j1939_unload_blocker_count);
++#endif
++
+ 	rwlock_init(&priv->lock);
+ 	INIT_LIST_HEAD(&priv->ecus);
+ 	priv->ndev = ndev;
+@@ -152,9 +162,9 @@ static inline void j1939_priv_set(struct net_device *ndev,
+ 	can_ml->j1939_priv = priv;
+ }
+ 
+-static void __j1939_priv_release(struct kref *kref)
++static void __j1939_priv_release_work(struct work_struct *work)
+ {
+-	struct j1939_priv *priv = container_of(kref, struct j1939_priv, kref);
++	struct j1939_priv *priv = container_of(work, struct j1939_priv, release_work);
+ 	struct net_device *ndev = priv->ndev;
+ 
+ 	netdev_dbg(priv->ndev, "%s: 0x%p\n", __func__, priv);
+@@ -165,6 +175,18 @@ static void __j1939_priv_release(struct kref *kref)
+ 
+ 	netdev_put(ndev, &priv->dev_tracker);
+ 	kfree(priv);
++#if defined(MODULE) && defined(CONFIG_MODULE_UNLOAD)
++	if (atomic_dec_and_test(&j1939_unload_blocker_count))
++		wake_up(&j1939_unload_wait);
++#endif
++}
++
++static void __j1939_priv_release(struct kref *kref)
++{
++	struct j1939_priv *priv = container_of(kref, struct j1939_priv, kref);
++
++	INIT_WORK(&priv->release_work, __j1939_priv_release_work);
++	queue_work(j1939_wq, &priv->release_work);
+ }
+ 
+ void j1939_priv_put(struct j1939_priv *priv)
+@@ -281,8 +303,7 @@ struct j1939_priv *j1939_netdev_start(struct net_device *ndev)
+ 		 */
+ 		kref_get(&priv_new->rx_kref);
+ 		mutex_unlock(&j1939_netdev_lock);
+-		netdev_put(ndev, &priv->dev_tracker);
+-		kfree(priv);
++		j1939_priv_put(priv);
+ 		return priv_new;
+ 	}
+ 	j1939_priv_set(ndev, priv);
+@@ -297,9 +318,7 @@ struct j1939_priv *j1939_netdev_start(struct net_device *ndev)
+  out_priv_put:
+ 	j1939_priv_set(ndev, NULL);
+ 	mutex_unlock(&j1939_netdev_lock);
+-
+-	netdev_put(ndev, &priv->dev_tracker);
+-	kfree(priv);
++	j1939_priv_put(priv);
+ 
+ 	return ERR_PTR(ret);
+ }
+@@ -401,6 +420,12 @@ static __init int j1939_module_init(void)
+ 
+ 	pr_info("can: SAE J1939\n");
+ 
++	j1939_wq = alloc_workqueue("j1939_wq", WQ_HIGHPRI | WQ_PERCPU, 0);
++	if (!j1939_wq) {
++		ret = -ENOMEM;
++		goto fail_wq;
++	}
++
+ 	ret = register_netdevice_notifier(&j1939_netdev_notifier);
+ 	if (ret)
+ 		goto fail_notifier;
+@@ -416,14 +441,28 @@ static __init int j1939_module_init(void)
+  fail_sk:
+ 	unregister_netdevice_notifier(&j1939_netdev_notifier);
+  fail_notifier:
++	destroy_workqueue(j1939_wq);
++ fail_wq:
+ 	return ret;
+ }
+ 
+ static __exit void j1939_module_exit(void)
+ {
++#if defined(MODULE) && defined(CONFIG_MODULE_UNLOAD)
++	/* Wait until all "struct j1939_priv", "struct j1939_ecu" and
++	 * "struct j1939_session" are released.
++	 */
++	wait_event(j1939_unload_wait, !atomic_read(&j1939_unload_blocker_count));
++#endif
++
+ 	can_proto_unregister(&j1939_can_proto);
+ 
+ 	unregister_netdevice_notifier(&j1939_netdev_notifier);
++
++	/* Wait until __j1939_priv_release_work() completes
++	 * before unmapping memory for this module.
++	 */
++	destroy_workqueue(j1939_wq);
+ }
+ 
+ module_init(j1939_module_init);
+-- 
+2.56.1
 
-Changes since v13:
-- Dropped "can: j1939: fix possibility of hard-lockup/deadlock in j1939_ecu_timer_cancel()" for now.
-  Although sashiko will mention that this problem is not addressed, this problem is too complicated
-  to handle within this series.
-- Added "can: j1939: defer j1939_session_destroy() to WQ context", per findings by sashiko in v13.
-
-Changes since v12:
-- Added a cover letter and split the series into 6 logical patches (1 patch per problem).
-- Deferred __j1939_priv_release() to WQ context to simplify "struct j1939_ecu" refcount leak fix
-- Fixed findings by sashiko in v12.
-
- net/can/j1939/bus.c        |   60 ++++++++++++++++++++++++++++++++++++++++++++----------------
- net/can/j1939/j1939-priv.h |    8 ++++++++
- net/can/j1939/main.c       |   53 ++++++++++++++++++++++++++++++++++++++++++++++-------
- net/can/j1939/transport.c  |   23 ++++++++++++++++++++---
- 4 files changed, 118 insertions(+), 26 deletions(-)
