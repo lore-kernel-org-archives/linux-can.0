@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376086;
-	b=PIEKBhktshqhwrWcvI7zlMSzkOu0uJkC1sNp3EjrxWD2mKJZKKaLpNPsMu/P24f+3dGB
-	 NW+BiOx8SpyWUgLZYbo3VM+Js6Mvz4qg5iALnGU8CkT7Pl7g1tyBXYNlRSK/rGT54CK0W
-	 VkeVXjAngequdUWuxrC2C6GHGfFSTygm3gn1lXDpEna4iFIoj2kW3ecHbiw6EAKAeyTe+
-	 jviNZFbgkMVlxw/PnzMQE+qeShl5TydoLvMO3TCaAp0H+f3YO7nPrNJbg+0lMtJaIFdAb
-	 s4L39NzpLeBtaWC5yWIgFzH3kOiyFf/YFQezhAUzQZr7796AJjiFKyuSbtD7OwXhOsQ==
+	t=1796376088;
+	b=wA0XQ99D4Rb6TOOOQBcDfr8mQJqw01nHQv8t+udQfnR1IymIc6caYyzOosGyAE2vwh/h
+	 rz9S7/WBCPTmlI+hjPYS/pft8BrcjHJvXObgtnzyURhiHCXu4xgElW3fRm2YrZLlC8rta
+	 chBQJVeHKCZyyVxMuDGbxWOzZDN3ckl/f7UfA5cnmCGRDoJPlvBdWx7gsWngbMeSKtqAl
+	 VzrQLjMecPWshBoweOf5qlCKpmKB68siI562dAwWSm3QxcNXMWCvisHTqEq/Bk/s5gU1b
+	 iKorGAyUDiRdmQ5/OdkbqqkQBAsd+57PYqek1HiVjY8h443nPdsIUmFWcWBUaWOpnGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376088;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=sIhHXOG3AVuxXGDoFDyFWxl96uscGfAGm6/JPk1GQk0=;
-	b=rNOKYXyi3cPnhuWnryP/mR8XHBcrICToMd1/PGtrjZBwI02zQtvLlyVveyeo2rauA5BG
-	 lwos/15YodAq9VmtKoKLY/vvau59vp+PYTzSpGPdffZcb6ST5zNfLKxs6d92yQoatRLYD
-	 4B+YuyTuowlGufBEEwkLGvgf9E6TMEOcala3nZFt1sxE1uJarsrrJfl+E7XHkNJIW6qI/
-	 1RgQS6ud2TSPmcKtV+qXwaxwYplZW61WeHtjlJWwqCmMWZ/9sEBZemo7zv8k6t+rWQuWQ
-	 lC96l/QsLvedfM/0fHbmCec+Tf85pfdneJU29AxpgX35DAaj7b9OEcql9Nx66Rp7Mmg==
+	bh=xl1giyIVic9WD4wsKYWPCFSoYzqTeRtyun9DXwTd6kk=;
+	b=Nb6I5PyGZIquXljmvyDIx7lG8o/2a/ltVMVzdDvr5RMHIIgOiFJBrVYWqhX7HZlmI8MZ
+	 nv7mDyl31/g3Xxc07M1CDDAocDO+yVpD17Lq/EJToMigdDybmDoU2rhQ2CjwUV/+S/3G9
+	 wzWSgYIOK4U6mvl3eeCmzinPRrpIG36dg89gkvvX2U5gM2PTKxXHNbWCqSuxYKiUqfUe/
+	 mRh2u9oCd3Er5HduELu2gj/CR8XPqDk7KTvb8eG2oUmSDYlQItsxw7FyN2dCTtmKSUgsr
+	 yZu0dJFT/6xPVJKwAMjwG7aZI/QFolFd2+1D9UfFvstVXWRLe+Ly74zEaAYkaR2rD3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=free.fr;
 	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=Cy6iD+Xj;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=ldYCyQmf;
 	arc=none smtp.remote-ip=212.27.42.4
 Received: from smtp4-g21.free.fr (smtp4-g21.free.fr [212.27.42.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4196606A32C;
-	Fri,  4 Dec 2026 09:21:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F4196606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75D4C606A684;
+	Fri,  4 Dec 2026 09:21:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75D4C606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=Cy6iD+Xj
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=ldYCyQmf
 Received: from stf-laptop (unknown [IPv6:2a02:8424:8fef:6e01:4ccb:e0e2:59f2:f2f0])
 	(Authenticated sender: stephane.grosjean@free.fr)
-	by smtp4-g21.free.fr (Postfix) with ESMTPSA id CCBB319F59C;
-	Fri,  4 Dec 2026 10:21:09 +0100 (CET)
+	by smtp4-g21.free.fr (Postfix) with ESMTPSA id 867EB19F5B2;
+	Fri,  4 Dec 2026 10:21:17 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1796376077;
-	bh=sIhHXOG3AVuxXGDoFDyFWxl96uscGfAGm6/JPk1GQk0=;
+	s=smtp-20201208; t=1796376085;
+	bh=xl1giyIVic9WD4wsKYWPCFSoYzqTeRtyun9DXwTd6kk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Cy6iD+XjZXVKRbKFsvoKNwmhNqx2QXGE4k+yYgCiCRxcy7eo8Hn49s7SQrqTukRIh
-	 S4y4RoQ6xs9nuhmcgOOThs9lQ4tCUWZaDm8fSyRvgHHvT5t2HoIEAY0OoVLQOwu6Z1
-	 y0eUmYR/FK44CiaGI7v2f2RQKQrfdp9DVx8gelYYut/VCzVfdG+d9NAbgps9hvx/4r
-	 EuS4YZsDE61IyEGt/DbGFNtgXmIPKhHH4jUb73YdnPvKIfxH8fQUOd/lmt4gbWp0LY
-	 IsFoZK9sP2gbr0z+a17y/mIRH38s828uxdBvDvuWttOiTAe0wbUTxIepJgPcXnzluk
-	 YZ1QTZQ1Y8ZaQ==
+	b=ldYCyQmfnpLg46aC3u+4Ctd7yIzeyypJV76ArmHCz1fR6muGU6eWy50KhTpNXO5rl
+	 kRF/pzsFfvDlCZnacPd5cuufk2IrqywbwluIVYxBGERMZ3d7e/mCotuzVBxF+VhOjh
+	 LbXrEs2JhwQGjRlL/QCh+bApupOB6EvhqJQHzmM+heexWIIePd0cLwYmBEx8rWjQFu
+	 7J4V35yYAixvU8G3EUR84W3aJyNUKTooij2JO0KA8uYplRDXGE3FAvBXFTx+74byxA
+	 IsUhkjXp55REJypYEoctzGuBvJY99Nb2w8HzKefOnFG7P1yM9Ut1LOzJiSY0hjDZA9
+	 t4+x5aF/f1qSg==
 From: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <stephane.grosjean@free.fr>
 To: netdev-bot+sashiko@kernel.org
 Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
@@ -56,12 +56,12 @@ Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
 	linux-can@vger.kernel.org,
 	kernel@pengutronix.de,
 	s.grosjean@peak-system.fr
-Subject: Re: [PATCH net-next 13/23] can: peak_usb: harden channel handling in PCAN-USB FD
-Date: Fri,  4 Dec 2026 10:20:52 +0100
-Message-ID: <20261204092058.21192-1-stephane.grosjean@free.fr>
+Subject: Re: [PATCH net-next 15/23] can: peak_usb: reject records for unset channels in PCAN-USB Pro
+Date: Fri,  4 Dec 2026 10:20:53 +0100
+Message-ID: <20261204092058.21192-2-stephane.grosjean@free.fr>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179633953678.3146.7424646048119822986@kernel.org>
-References: <20261202230853.2665144-14-mkl@pengutronix.de> <179633953678.3146.7424646048119822986@kernel.org>
+In-Reply-To: <179633953785.3146.2072007949033451924@kernel.org>
+References: <20261202230853.2665144-16-mkl@pengutronix.de> <179633953785.3146.2072007949033451924@kernel.org>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -76,52 +76,82 @@ Content-Transfer-Encoding: 8bit
 
 On 04/12/2026 00:12, netdev-bot+sashiko@kernel.org wrote:
 [...]
-> [Severity: Low]
-> This isn't a bug, but this test_bit() and the clear_bit() calls in
-> peak_usb_stop_rx() only build on top of the preceding commit, "can:
-> peak_usb: replace open-coded bitmask operations with bitops".
-[...]
-> If a stable backport picks up only this commit, would it
-> fail to build?
-
-Yes, it would. This is intentional: the bitops patch is a prerequisite
-of this one, as its commit message says, so neither this patch nor
-"reject records for unset channels in PCAN-USB Pro" and "register the
-netdevs only once all channels are set up", which build on it, are
-tagged for stable. If they are selected for stable, the bitops patch
-must be taken first. I'll help with the backports if needed.
-
 > [Severity: Medium]
-> This is a pre-existing issue, but clearing CONNECTED on every channel
-> before any unregister_candev() makes the shutdown commands sent from
-> ndo_stop silent no-ops:
+> Should a well-formed record for a channel that is not set up yet really
+> return -EINVAL?
 [...]
-> The only path that changes is adap_dev_free in peak_usb_create_dev().
-> The later series commit "can: peak_usb: register the netdevs only once
-> all channels are set up" removes the peak_usb_stop_rx() call there, and
-> with it the window in which the netdev can be open.
+> Would it be better to skip the record and return 0 here?
+>
+> This replaces a NULL dereference, so it is still an improvement. Later in
+> this series, "can: peak_usb: register the netdevs only once all channels
+> are set up" appears to close the window where a slot can be NULL while RX
+> URBs run. "can: peak_usb: dump undecodable URBs once and rate limit
+> decode errors" removes the double dump.
 
-Right, the netdev can no longer be open on a probe error once that
-patch is applied. That the adapter is not set back to bus-off when the
-driver is unbound while the device is still attached is a known
-pre-existing issue, on my list for a separate patch.
+I'd rather keep -EINVAL. Once "register the netdevs only once all
+channels are set up" is applied, the netdevs are registered (and so
+can be opened, which submits the RX URBs) only after every channel has
+been set up, and peak_usb_disconnect() poisons the RX URBs of all the
+channels before dev_free() clears any slot. So a record for an empty
+slot can no longer come from that window: it can only come from a
+misbehaving device, and dropping the rest of such a buffer is what the
+decoders already do for any other invalid record. The PCAN-USB FD
+decoders handle an empty slot the same way since "harden channel
+handling in PCAN-USB FD". The window only exists between these two
+patches of the series.
+
+> [Severity: Low]
+> This is a pre-existing issue and was not introduced by this patch. While
+> looking at pcan_usb_pro_decode_buf(), though, can it read one byte past
+> the URB buffer?
+[...]
+> This looks to be fixed later in the series by "can: peak_usb: don't read
+> past the message in PCAN-USB Pro decoders".
+
+Yes, fixed by that patch.
 
 > [Severity: High]
-> This isn't a bug introduced by this patch, but is there a use-after-free
-> on this error path?
+> This isn't a bug introduced by this patch. Still, should the decoders
+> also reject records for a channel that is set up but not started?
 [...]
-> The later series commit "can: peak_usb: register the netdevs only once
-> all channels are set up" fixes this.
+> This needs a device that sends such a record for a bus-inactive channel,
+> for example a malicious USB device. It appears to still be present at the
+> end of the series. Would it fix this to check PCAN_USB_STATE_STARTED on
+> the target dev in the decoders, or to cancel restart_work before freeing?
+
+Right, and it is still there at the end of the series. The PCAN-USB FD
+decoders have the same issue (Sashiko already reported it on [1]). I'll
+send a separate fix to linux-can that makes the PCAN-USB Pro and FD
+decoders ignore the records of a channel that is not started.
+
+[1] https://lore.kernel.org/r/20261110-pcan-usb-fd-nodev-v1-1-fc11effbfafa@gmail.com
 
 > [Severity: High]
-> This isn't a bug introduced by this patch, but the PCAN-USB Pro decoders
-> still have the pattern removed here.
+> This is a pre-existing issue and was not introduced by this patch.
+> pdev->usb_if is only set here, but peak_usb_create_dev() has already
+> called register_candev() before dev_init():
 [...]
-> The next commit in the series, "can: peak_usb: reject records for unset
-> channels in PCAN-USB Pro", closes this gap.
+> This appears to be fixed later in this series by "can: peak_usb: register
+> the netdevs only once all channels are set up".
 
-Both are fixed later in this series, as noted: nothing left to do for
-them.
+> [Severity: Low]
+> This isn't a bug introduced by this patch, but the comment above
+> pcan_usb_pro_free() still says "called when PCAN-USB Pro adapter is
+> unplugged".
+[...]
+> Should this comment say the same?
+
+Yes, it should. I'll fix it in a follow-up patch.
+
+> [Severity: High]
+> This is a pre-existing issue and was not introduced by this patch. On the
+> channel 0 probe error path, can this kfree() leave pcan_usb_pro_stop()
+> using a freed usb_if?
+[...]
+> This appears to be fixed later in the series by "can: peak_usb: register
+> the netdevs only once all channels are set up".
+
+Both are fixed by that patch, as noted.
 
 Thanks!
 
