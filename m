@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=147.32.210.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402071;
-	b=IZbPogAbwP+BVsCI/wGZ7ibgUt3C70udP1NX9C6cEAKV87doXZmc7+7N+5ywSOT/8X75
-	 CUwpjirJh6FsaLApRPMAwXnJx+z23tlxfSu1eDcFVkO1nJYz3TFdTCrrP1NWDU867X86p
-	 rfhwxEqNGX4NrqV0gEta72x8K2Vmo98MYwM0LyUIg3aJg+snqZDSth7EXQbUDqcR3Ci5a
-	 xkvXW451Qe4F9wlx+Rs2BCdjX01DS98uBkB4qJtN3vCnKSV4zrkTwY2EiZxlZZ5kzK9QA
-	 SvvsYN7S959aQVaUd31JqaJTlqWkTz/tY92IE6XDNhtPksPE5vTHyGYenqRe2OmBMIg==
+	t=1796420548;
+	b=5lbxdFGw4whFWDz5yfXa0tlcWrAPet0iNpSswIOQ8i33LCp4X9EoeW/oDPS/xlAfo84t
+	 eI1A+TXj3kZcXhUn6dVz/TYIp33hxC1B6L5wpVgsfF8XAhY0JbVqBSycCe81QW/UXFQjW
+	 uunAOBAhf0PyIlSClYmoGSnMqiN99YOryiyrsNv3oxfWWUa1J5v/ZGUb1SUzPWknL945A
+	 NJ8Lpu6EU9rkTnGlPHeqYvTx5cFYMaBW3ahYjJPYl3i086ixzjgclr+0piu9XwiTXIFAB
+	 7K0TKZViQt+fKZY6NSSfwhwhZFDEhxNKUpIw1lOg26pt18Jl42gsT0FkBs3+0c+jC+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402071;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=JVolAVnfoVDLkwHiodauIjXSCuIyVK6RVgERq3DdqdM=;
-	b=1dEBqc6FIoZGPHBgvZafeAfY0LWy+oNERf7SLs5HgeC+rmqRpBCaybJoXQEXcQdi6LGI
-	 88dhs0lwCkfrvqVvh3WqpOQ6F5cJjbH7fqr7vvWNrzpn9o0y4LoDrqM68DuhfNu+rVRV6
-	 /UMhcQwZw+zfP6r+tY+sFRhVaq29WMyn+g8PNXEAnaI/3moKKTlKfK6gWPOoD6JF22s2C
-	 T8UAtG0FhiKJwenzBeZX6hNRkqn9KdU6dAVBM//CDU+vQXRmmGZl0qeDM4SXuZvmJj9sx
-	 zTXb1V229ZcnLZxEj5eJKiurY3+kibHX7hcELPAVoLjyDk11DM0K1Sh4Z972S/Ja0mQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796420548;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:From:To:Subject:Date:User-Agent:Cc:References:In-Reply-To:
+	 X-KMail-QuotePrefix:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Content-Disposition:Message-Id;
+	bh=2SYBiG891qYeFIfb5Xp7TfG0sCGCj5ZcgFRUzuv57iM=;
+	b=med7/5095Z92+TPq/E7tjkX+exOz26wW4n6rgCugTvLzy4+x1OWiQa5Xf9deCLmfZns4
+	 YIXDk8FYOVRHjK3A2FPT2cS1c0XUdyFiRd5oDL+kPznv4K/V72fkXV/gtp7g70XXr/VY8
+	 5w+3/a5O9FWLraZ3Gj0aHyTONg1/fwKoD4S5dZbWeJZAP5qQRIeVCNmaguCILxbGRue1Z
+	 1mNh8XXQOkcGR1kFRGOKIKmIAs7WmcVgRg7oEMfDk/K7EZXGrWwAcFEV/syhBPSxg9h4v
+	 KagEqnVxl6/fuemL+BLcDsvlaYswNglA7YcaiTMiKvygnk2Rw8p0wkh1/pltTJ+KNBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZijcpCU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=fel.cvut.cz;
+	spf=pass smtp.mailfrom=fel.cvut.cz;
+	dkim=pass header.d=fel.cvut.cz header.i=@fel.cvut.cz header.a=rsa-sha256 header.s=felmail header.b="o9/sOmV5";
+	arc=none smtp.remote-ip=147.32.210.153
+Received: from smtpx.fel.cvut.cz (smtpx.feld.cvut.cz [147.32.210.153])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40AAE606A32C
-	for <linux-can@vger.kernel.org>; Fri,  4 Dec 2026 16:34:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD507606A322;
+	Fri,  4 Dec 2026 21:42:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD507606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fel.cvut.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fel.cvut.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZijcpCU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8363D1F000CE;
-	Fri,  4 Dec 2026 16:34:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796402070;
-	bh=JVolAVnfoVDLkwHiodauIjXSCuIyVK6RVgERq3DdqdM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MZijcpCUZQ2SyhtmBv0gmFicvufN7d6j0Y5V3PMIx81USRGH/qoxM5iyfAc6/p8En
-	 imlO8qAOWwbHupIwlbrRFw7FMdK+AU+yEvVmT5MOKXpGVvI84IWpZNB/UzCE7tSdhE
-	 v5K9+tdcV+PVnVRGLt31js4ruf7+/r0LmGVt8WlOit1CVpdHWqhdHKJf+sIaQufLC5
-	 awAe7XrRKbWQ/uJH0Lo/Vofrs6RhKqgps4wJePupCncVkJYP54jC607ZObYZjXS4Bi
-	 k6gNaxktMJ0qqlbXjTlY9T8rvpHr1ygrrGUJGMxmM/ndS8I4puMqHRZ3q9c7RPDWdw
-	 +P5j+/cDyLJPA==
-Message-ID: <sashiko-outbox-250199@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v16 1/5] can: j1939: fix possibility of UAF on
- j1939_priv upon module unload
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tetsuo Handa" <penguin-kernel@I-love.SAKURA.ne.jp>, linux-can@vger.kernel.org
-Cc: "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
- Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <d50ea9d8-b4c6-46b5-8b63-b3e5830575dd@I-love.SAKURA.ne.jp>
-References: <02d9f333-d774-4cec-9d12-cb181395fd8a@I-love.SAKURA.ne.jp>
- <d50ea9d8-b4c6-46b5-8b63-b3e5830575dd@I-love.SAKURA.ne.jp>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 16:34:30 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=fel.cvut.cz header.i=@fel.cvut.cz header.a=rsa-sha256 header.s=felmail header.b=o9/sOmV5
+Received: from localhost (unknown [192.168.200.27])
+	by smtpx.fel.cvut.cz (Postfix) with ESMTP id 9CA6F416F1;
+	Fri, 04 Dec 2026 22:42:16 +0100 (CET)
+X-Virus-Scanned: IMAP STYX AMAVIS
+Received: from smtpx.fel.cvut.cz ([192.168.200.2])
+ by localhost (cerokez-250.feld.cvut.cz [192.168.200.27]) (amavis, port 10060)
+ with ESMTP id cDjQnof460db; Fri,  4 Dec 2026 22:42:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fel.cvut.cz;
+	s=felmail; t=1796420534;
+	bh=2SYBiG891qYeFIfb5Xp7TfG0sCGCj5ZcgFRUzuv57iM=;
+	h=From:To:Subject:Date:Cc:References:In-Reply-To:From;
+	b=o9/sOmV5L8iwv724E6M7achy4lBIgdxfd8hoZMCcblVFK3ktXObIoQtgaGfIFS8nb
+	 Il9zQxVBHZNSBUPSTpTgymHY1pl8CmoBMMmQ18C4N0X+3Bf+OMRK4Qtlrvxm8UiSaT
+	 RIlTFPuAovxVtvT+ikLkbAckqkc55xUzyOS91N50RW8JoIvL+tShY9PDPBBBkG3FXt
+	 ev+i8fT7rqIRgQL6sWXrK3j/Q3DCR7wEphxj74xfh5aUwaEJA/4nn0xCE+GZaIkQ0n
+	 zVeT37oiBclseFMDxPUZiBFic0E7pvjmqJwtn4RGLRuHKSgkjzK/AmXelXW0Lt4GnA
+	 oFFosw97rG8Sw==
+Received: from [147.32.86.179] (unknown [147.32.86.179])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pisa)
+	by smtpx.fel.cvut.cz (Postfix) with ESMTPSA id 2F33A4191B;
+	Fri, 04 Dec 2026 22:42:14 +0100 (CET)
+From: Pavel Pisa <pisa@fel.cvut.cz>
+To: Patrick Zhang <patrzhan@amazon.com>
+Subject: Re: [PATCH v3 0/2] can: enable NAPI before starting the controller in two drivers
+Date: Fri, 4 Dec 2026 22:42:13 +0100
+User-Agent: KMail/1.9.10
+Cc: "Marc Kleine-Budde" <mkl@pengutronix.de>,
+ Vincent Mailhol <mailhol@kernel.org>,
+ linux-can@vger.kernel.org,
+ Ondrej Ille <ondrej.ille@gmail.com>,
+ Harini T <harini.t@amd.com>,
+ Michal Simek <michal.simek@amd.com>,
+ linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261102230339.1260288-1-patrzhan@amazon.com> <20261201212436.1669947-1-patrzhan@amazon.com>
+In-Reply-To: <20261201212436.1669947-1-patrzhan@amazon.com>
+X-KMail-QuotePrefix: > 
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -61,73 +82,63 @@ List-Subscribe: <mailto:linux-can+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: Text/Plain;
+  charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+Message-Id: <202612042242.13230.pisa@fel.cvut.cz>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] can: j1939: unbounded wait_event() in j1939_module_exit() hangs
-  rmmod
---
+Dear Patrick,
 
-commit acd386211cb084e36e0fd335311a953078fa035b
-Author: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+On Tuesday 01 of December 2026 22:24:36 Patrick Zhang wrote:
+> On Mon, 2 Nov 2026 23:03:37 +0000, Patrick Zhang wrote:
+> > ctucanfd and xilinx_can open the device in the order "start the
+> > controller and unmask its RX interrupt, then napi_enable()".
+>
+> Gentle ping on this series. Patch 1 has Acked-by and Tested-by from
+> Pavel, patch 2 has Reviewed-by from Harini, and the netdev AI review
+> has no open items on v3. Is there anything else you need from me?
 
-can: j1939: fix possibility of UAF on j1939_priv upon module unload
+I can confirm that the patch is applied on our can latency
+tester with CTU CAN FD from our last iteration for every
+highly test series on mainline and RT stable and we have
+found no related problem.
 
-This commit tracks active struct j1939_priv instances with an atomic
-counter, defers __j1939_priv_release() to a module-local workqueue, and
-waits in j1939_module_exit() for all instances and release work to
-finish before unloading.
+The lines
 
-> diff --git a/net/can/j1939/main.c b/net/can/j1939/main.c
-> index d9384cf0e356f..858f9fa1a02ff 100644
-> --- a/net/can/j1939/main.c
-> +++ b/net/can/j1939/main.c
+Applying: can: ctucanfd: enable NAPI before starting the controller
 
-[ ... ]
+are there in
 
-> @@ -416,14 +441,28 @@ static __init int j1939_module_init(void)
->   fail_sk:
->  	unregister_netdevice_notifier(&j1939_netdev_notifier);
->   fail_notifier:
-> +	destroy_workqueue(j1939_wq);
-> + fail_wq:
->  	return ret;
->  }
-> =20
->  static __exit void j1939_module_exit(void)
->  {
-> +#if defined(MODULE) && defined(CONFIG_MODULE_UNLOAD)
-> +	/* Wait until all "struct j1939_priv", "struct j1939_ecu" and
-> +	 * "struct j1939_session" are released.
-> +	 */
-> +	wait_event(j1939_unload_wait, !atomic_read(&j1939_unload_blocker_count)=
-);
-> +#endif
+https://canbus.pages.fel.cvut.cz/can-latester/
 
-[Severity: High]
-Can this unbounded wait_event() permanently hang rmmod and wedge the
-module?
+in the log on bottom
 
-delete_module() transitions the module to MODULE_STATE_GOING before
-calling j1939_module_exit().  If a struct j1939_priv reference leaks,
-rmmod can_j1939 hangs forever in uninterruptible sleep and later module
-loads fail with -EBUSY until reboot.
+There is problem with IPv6 connectivity because due to
+attack I have been asked add strict nftables and
+for some reasons we gen dynamic public IPv6
+instead of assigned ones so I need to solve that
+with our admins...
 
-Such a leak is reachable via j1939_xtp_rx_dat_one(), which calls
-j1939_tp_schedule_txtimer(session, 0) without canceling a pending
-txtimer.  Two back-to-back block-boundary frames before the timer fires
-take two j1939_session_get() refs while j1939_tp_txtimer() drops one.
+But I agree that patch is needed for stable setup
+when the bus is busy.
 
-That leaks session->kref and its reference on priv->kref, keeping
-j1939_unload_blocker_count non-zero.  Even without a leak,
-__j1939_rx_release() leaves active RX sessions running when the last
-socket detaches, stalling rmmod until they time out and send aborts.
+Best wishes,
 
-Pinning the module with try_module_get()/module_put() so rmmod returns
--EBUSY while j1939_priv instances exist, or synchronously canceling
-active sessions and timers in __j1939_rx_release(), would avoid blocking
-indefinitely in module_exit().
+                Pavel
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/02d9f333-d774-4cec-=
-9d12-cb181395fd8a@I-love.SAKURA.ne.jp?part=3D1
+                Pavel Pisa
+    phone:      +420 603531357
+    e-mail:     pisa@cmp.felk.cvut.cz
+    Department of Control Engineering FEE CVUT
+    Karlovo namesti 13, 121 35, Prague 2
+    university: http://control.fel.cvut.cz/
+    personal:   http://cmp.felk.cvut.cz/~pisa
+    social:     https://social.kernel.org/ppisa
+    projects:   https://www.openhub.net/accounts/ppisa
+    CAN related:http://canbus.pages.fel.cvut.cz/
+    RISC-V education: https://comparch.edu.cvut.cz/
+    Open Technologies Research Education and Exchange Services
+    https://gitlab.fel.cvut.cz/otrees/org/-/wikis/home
+
