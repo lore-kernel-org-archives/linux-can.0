@@ -1,91 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.161
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796372723;
-	b=a1ihR9dsNGOi/Q9C0Xtz4Eo15+2ESJICKZTop0O1j92tiALvbJ521ZyfVa1H14jLG1Md
-	 w4p5Xo1FirhYxS8//579wrgUBxZI5i4P6iiFrMvqvyowA69SB0L9W7TMhxEmtxQz+lkd6
-	 mgBhb7c9aJ/p5QpWcfnsDFR2vvRAr3g1+ADJM4JGX43YlN2/THRh5UQZPGmCV8s7xIbMd
-	 odYOUfGLxCLEsAY3fG/4QZ3Hl4a1rZRQOrk5mvf38uJrKDAl5iykJR15Xe84LMrmxn3+F
-	 AyNy0zKqgiiTfeyzRVSsd/Lcaa2pD+AhGnAvk/Jh6ZTSuDmPy/KpWh362k8jzJCgtfA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372723;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796376086;
+	b=PIEKBhktshqhwrWcvI7zlMSzkOu0uJkC1sNp3EjrxWD2mKJZKKaLpNPsMu/P24f+3dGB
+	 NW+BiOx8SpyWUgLZYbo3VM+Js6Mvz4qg5iALnGU8CkT7Pl7g1tyBXYNlRSK/rGT54CK0W
+	 VkeVXjAngequdUWuxrC2C6GHGfFSTygm3gn1lXDpEna4iFIoj2kW3ecHbiw6EAKAeyTe+
+	 jviNZFbgkMVlxw/PnzMQE+qeShl5TydoLvMO3TCaAp0H+f3YO7nPrNJbg+0lMtJaIFdAb
+	 s4L39NzpLeBtaWC5yWIgFzH3kOiyFf/YFQezhAUzQZr7796AJjiFKyuSbtD7OwXhOsQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376086;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=sIoq2rL08X0sIQFPq+/IcjvgAiWhwqcf0xHnPqsdYNQ=;
-	b=bGSwN1nvaP0aDBcYOMMFNWeU5kfvpSL4WkeZ9IusCKwOu/JhVeuy5bJkbut4XPKKGyKl
-	 uUs2Ny/VkSY6Po5iiN+DqH8x7HdGhzGPF9DYYCA/aofe71PPtNlHKt5Tr9oKkUN3BHhG8
-	 ME2+VUDMViooCisMhKLZyb4A2LjL2MgNTc8w3eImbZpai29dl+h8R18DBb8mbJdjeJpLg
-	 XmgEm1WJLHDc19jR0GTRjN76p+3xxcsKLMSrctV8DYFz15aIzF8l09yXTF6xa9OIT/5Um
-	 sA1vmBT4+NsGgn8/QBcI447DOcwHSel1cb/sTWVXmmTi3pgsZSobtwKkTPba+6vV9Zg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hartkopp.net;
-	spf=fail smtp.mailfrom=hartkopp.net;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=XE32gSGL;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=knSz6xvf;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.161
-Received: from mo4-p00-ob.smtp.rzone.de (mo4-p00-ob.smtp.rzone.de [81.169.146.161])
+	bh=sIhHXOG3AVuxXGDoFDyFWxl96uscGfAGm6/JPk1GQk0=;
+	b=rNOKYXyi3cPnhuWnryP/mR8XHBcrICToMd1/PGtrjZBwI02zQtvLlyVveyeo2rauA5BG
+	 lwos/15YodAq9VmtKoKLY/vvau59vp+PYTzSpGPdffZcb6ST5zNfLKxs6d92yQoatRLYD
+	 4B+YuyTuowlGufBEEwkLGvgf9E6TMEOcala3nZFt1sxE1uJarsrrJfl+E7XHkNJIW6qI/
+	 1RgQS6ud2TSPmcKtV+qXwaxwYplZW61WeHtjlJWwqCmMWZ/9sEBZemo7zv8k6t+rWQuWQ
+	 lC96l/QsLvedfM/0fHbmCec+Tf85pfdneJU29AxpgX35DAaj7b9OEcql9Nx66Rp7Mmg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=Cy6iD+Xj;
+	arc=none smtp.remote-ip=212.27.42.4
+Received: from smtp4-g21.free.fr (smtp4-g21.free.fr [212.27.42.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12972606A32D;
-	Fri,  4 Dec 2026 08:25:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12972606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F4196606A32C;
+	Fri,  4 Dec 2026 09:21:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F4196606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=XE32gSGL;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=knSz6xvf
-ARC-Seal: i=1; a=rsa-sha256; t=1796372713; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=c4JPdNKjwbRvzQUqIDrkaQBnkj/PSaciC6X2nCWueC7gNu40gUSu6yx3ISBs1wbRgt
-    jtCuCGH5MZ6Bfm3+kQ8hajLVEOiJfiS6dK/EMzGdh/aT6rsjZHm/iAyZ8bS0KRpPl5dN
-    q+Q7+S47fz34vPVvHuyodjRSQPxeVoztjpD0h+hhDY8zReTKgtjsHYdXJzGqSak2oBU3
-    lxZ5luFg9S2LU7VSopTI0WnNvyZh/cuTbt731QgEDLj/YIuHfZ0VO9YGHACBXXxK0IHM
-    YiftzHVjtxvpdT6rcheNiRqAZ2KL6RzMlTYjEINlwRwsJBUpdg6jxwrwj0eZw8aVWxZS
-    QG2A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796372713;
-    s=strato-dkim-0002; d=strato.com;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=sIoq2rL08X0sIQFPq+/IcjvgAiWhwqcf0xHnPqsdYNQ=;
-    b=rBfzLAf0rQdDxhsYaNe8boty25UIPg+DJfn8hvpgmOexeQaL0KbqJXbiKepJFbk0a+
-    pbGbSbSoJukecfW7IgvcsPFIL3SQ2Qv8vAMldvn/8uibLPMMJwsrtn4LCBqgHWamQ/oD
-    aeFYq19bQJ6jhydqi15EbXF0qAM9euJFwd+J9GZq5eJmfdNrhMpw37CbxrFbBPMYm2J+
-    AHtApdnzU2YqdywXbw21GX/QW9zgCwOP1xH1fp7l70PgbZ+R2ZhfPvgACMCdDAd8lg/b
-    K/G+GaYRpsh0OkCRDGBVJJrL5FFlY+5IqfBnI/sKFtp4CocgGqEczDRv6dpweyGT1Lv1
-    xIOg==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo00
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796372713;
-    s=strato-dkim-0002; d=hartkopp.net;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=sIoq2rL08X0sIQFPq+/IcjvgAiWhwqcf0xHnPqsdYNQ=;
-    b=XE32gSGLz6v6Re7EDwWgCpFGDbUaz6r03cUUuaZQ9E0BrqZfZHCNML7OdGM7WvSqbG
-    G6+M7lWMqqgdZA4ZTBhe1Ns8E5OfsXlXVwgTUqejIkJRh0G4XNw+WahHD+0c6YlSFCdK
-    km4/9uOknhKYmI/SMhl9T92/2RN0JxwSxQHPWvbBy7xoI52xU2eWliTtQVgmhheB9cTs
-    eaNKPhN75Xl4Nc9284nlKiCzsfAh5qFqrXpL5bdwzvPmrNPd16l0mcHL1JYASnKt54HI
-    teix1zL6pw4m6ZOIF41tNPnf4NiyAn8KUbnvKpJTW4qbEUj0fDj+UutX77J2tZdjUy7P
-    0aXw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796372713;
-    s=strato-dkim-0003; d=hartkopp.net;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=sIoq2rL08X0sIQFPq+/IcjvgAiWhwqcf0xHnPqsdYNQ=;
-    b=knSz6xvfSHFNirlkqL9fhGhNDBM+oZ8oprkOk6sLIWbu/vxCZzCRzpG4Vr7jG3+dqh
-    mDKUM8Bf1CFfKz6EylCA==
-X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
-Received: from [IPV6:2a00:6020:4a38:6810::989]
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Kfdf2a2B48PDW81
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Fri, 4 Dec 2026 09:25:13 +0100 (CET)
-Message-ID: <a6792ccb-6edd-4dd1-88c2-c98dc878f1c3@hartkopp.net>
-Date: Fri, 4 Dec 2026 09:25:08 +0100
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=Cy6iD+Xj
+Received: from stf-laptop (unknown [IPv6:2a02:8424:8fef:6e01:4ccb:e0e2:59f2:f2f0])
+	(Authenticated sender: stephane.grosjean@free.fr)
+	by smtp4-g21.free.fr (Postfix) with ESMTPSA id CCBB319F59C;
+	Fri,  4 Dec 2026 10:21:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1796376077;
+	bh=sIhHXOG3AVuxXGDoFDyFWxl96uscGfAGm6/JPk1GQk0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Cy6iD+XjZXVKRbKFsvoKNwmhNqx2QXGE4k+yYgCiCRxcy7eo8Hn49s7SQrqTukRIh
+	 S4y4RoQ6xs9nuhmcgOOThs9lQ4tCUWZaDm8fSyRvgHHvT5t2HoIEAY0OoVLQOwu6Z1
+	 y0eUmYR/FK44CiaGI7v2f2RQKQrfdp9DVx8gelYYut/VCzVfdG+d9NAbgps9hvx/4r
+	 EuS4YZsDE61IyEGt/DbGFNtgXmIPKhHH4jUb73YdnPvKIfxH8fQUOd/lmt4gbWp0LY
+	 IsFoZK9sP2gbr0z+a17y/mIRH38s828uxdBvDvuWttOiTAe0wbUTxIepJgPcXnzluk
+	 YZ1QTZQ1Y8ZaQ==
+From: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <stephane.grosjean@free.fr>
+To: netdev-bot+sashiko@kernel.org
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
+	netdev@vger.kernel.org,
+	davem@davemloft.net,
+	kuba@kernel.org,
+	linux-can@vger.kernel.org,
+	kernel@pengutronix.de,
+	s.grosjean@peak-system.fr
+Subject: Re: [PATCH net-next 13/23] can: peak_usb: harden channel handling in PCAN-USB FD
+Date: Fri,  4 Dec 2026 10:20:52 +0100
+Message-ID: <20261204092058.21192-1-stephane.grosjean@free.fr>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <179633953678.3146.7424646048119822986@kernel.org>
+References: <20261202230853.2665144-14-mkl@pengutronix.de> <179633953678.3146.7424646048119822986@kernel.org>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -95,79 +71,58 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v2] can: gw: reject frame format changes in UID
- updates
-To: Hungyu Lin <dennylin0707@gmail.com>, mkl@pengutronix.de
-Cc: linux-can@vger.kernel.org, netdev@vger.kernel.org
-References: <20261204070726.53955-1-dennylin0707@gmail.com>
-Content-Language: en-US
-From: Oliver Hartkopp <socketcan@hartkopp.net>
-In-Reply-To: <20261204070726.53955-1-dennylin0707@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hello Hungyu,
+On 04/12/2026 00:12, netdev-bot+sashiko@kernel.org wrote:
+[...]
+> [Severity: Low]
+> This isn't a bug, but this test_bit() and the clear_bit() calls in
+> peak_usb_stop_rx() only build on top of the preceding commit, "can:
+> peak_usb: replace open-coded bitmask operations with bitops".
+[...]
+> If a stable backport picks up only this commit, would it
+> fail to build?
 
-On 04.12.26 08:07, Hungyu Lin wrote:
-> UID updates replace only the modification rules of an existing gateway
-> job. The job keeps its original flags, while cgw_parse_attr() selects
-> modification functions using the flags supplied with the update. A
-> request that changes CGW_FLAGS_CAN_FD can therefore install CAN FD data
-> operations on a Classical CAN job.
-> 
-> Require all flags to match when updating a job by UID. Changes to the
-> other flags are equally ineffective because the job keeps its original
-> settings.
-> 
-> Fixes: 456a8a646b25 ("can: gw: add support for CAN FD frames")
+Yes, it would. This is intentional: the bitops patch is a prerequisite
+of this one, as its commit message says, so neither this patch nor
+"reject records for unset channels in PCAN-USB Pro" and "register the
+netdevs only once all channels are set up", which build on it, are
+tagged for stable. If they are selected for stable, the bitops patch
+must be taken first. I'll help with the backports if needed.
 
-Please add
+> [Severity: Medium]
+> This is a pre-existing issue, but clearing CONNECTED on every channel
+> before any unregister_candev() makes the shutdown commands sent from
+> ndo_stop silent no-ops:
+[...]
+> The only path that changes is adap_dev_free in peak_usb_create_dev().
+> The later series commit "can: peak_usb: register the netdevs only once
+> all channels are set up" removes the peak_usb_stop_rx() call there, and
+> with it the window in which the netdev can be open.
 
-Cc: stable@vger.kernel.org
+Right, the netdev can no longer be open on a probe error once that
+patch is applied. That the adapter is not set back to bus-off when the
+driver is unbound while the device is still attached is a known
+pre-existing issue, on my list for a separate patch.
 
-here.
+> [Severity: High]
+> This isn't a bug introduced by this patch, but is there a use-after-free
+> on this error path?
+[...]
+> The later series commit "can: peak_usb: register the netdevs only once
+> all channels are set up" fixes this.
 
-> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-> ---
-> Changes in v2:
-> - Reject changes to all flags, as suggested by Oliver Hartkopp.
-> 
->   net/can/gw.c | 3 ++-
->   1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/net/can/gw.c b/net/can/gw.c
-> index 8a5327d8a00e8..14fa2e5ef505c 100644
-> --- a/net/can/gw.c
-> +++ b/net/can/gw.c
-> @@ -1123,7 +1123,8 @@ static int cgw_create_job(struct sk_buff *skb,  struct nlmsghdr *nlh,
->   				continue;
->   
->   			/* interfaces & filters must be identical */
-> -			if (memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
-> +			if (gwj->flags != r->flags ||
-> +			    memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
+> [Severity: High]
+> This isn't a bug introduced by this patch, but the PCAN-USB Pro decoders
+> still have the pattern removed here.
+[...]
+> The next commit in the series, "can: peak_usb: reject records for unset
+> channels in PCAN-USB Pro", closes this gap.
 
-I've looked into cgw_remove_job() where limit_hops is also checked to 
-identify the gw job:
+Both are fixed later in this series, as noted: nothing left to do for
+them.
 
-         if (gwj->flags != r->flags)
-                 continue;
+Thanks!
 
-         if (gwj->limit_hops != limhops)
-                 continue;
-
-Therefore I would suggest to be consistent in the UID update:
-
-	if (gwj->flags != r->flags ||
-	    gwj->limit_hops != limhops ||
-	    memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
-
-
->   				err = -EINVAL;
->   				goto out_free_cf;
->   			}
-
-Many thanks,
-Oliver
-
+Stéphane
