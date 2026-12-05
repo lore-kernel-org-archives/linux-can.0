@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=147.32.210.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420548;
-	b=5lbxdFGw4whFWDz5yfXa0tlcWrAPet0iNpSswIOQ8i33LCp4X9EoeW/oDPS/xlAfo84t
-	 eI1A+TXj3kZcXhUn6dVz/TYIp33hxC1B6L5wpVgsfF8XAhY0JbVqBSycCe81QW/UXFQjW
-	 uunAOBAhf0PyIlSClYmoGSnMqiN99YOryiyrsNv3oxfWWUa1J5v/ZGUb1SUzPWknL945A
-	 NJ8Lpu6EU9rkTnGlPHeqYvTx5cFYMaBW3ahYjJPYl3i086ixzjgclr+0piu9XwiTXIFAB
-	 7K0TKZViQt+fKZY6NSSfwhwhZFDEhxNKUpIw1lOg26pt18Jl42gsT0FkBs3+0c+jC+A==
+	t=1796429680;
+	b=WUA/No4wC8maLVCeAdxwiG9D2NIlQtxMRthLRQZs1MAOZgPFhtJh/HQhRY9tvhF10so9
+	 V89Q7OZGC1L9EgKlqtGNj2jXdPD/oLn2x0unFGpAcp2QML+p/Yo1c95wFl1GQSRbBBhru
+	 qy8ZV3kq65oSWmDw5HXMxEFMIg6ifjkFBGmRgJ00qpnmGMyrVFwuyFryaplI3ZvNJxu5C
+	 uMLuViUta94WO7flMDmfE2K12nVqZgY4665JnDTjhLYcSx0uLqMY4/eFjmhxUumhkaDOD
+	 5rfL4R3lTYs5/9yW0pqaBQyOeZ02cWlAEvRECtmgn1+GxEAIC61Tbv2rE1eEhBp9nSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420548;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:From:To:Subject:Date:User-Agent:Cc:References:In-Reply-To:
-	 X-KMail-QuotePrefix:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Content-Disposition:Message-Id;
-	bh=2SYBiG891qYeFIfb5Xp7TfG0sCGCj5ZcgFRUzuv57iM=;
-	b=med7/5095Z92+TPq/E7tjkX+exOz26wW4n6rgCugTvLzy4+x1OWiQa5Xf9deCLmfZns4
-	 YIXDk8FYOVRHjK3A2FPT2cS1c0XUdyFiRd5oDL+kPznv4K/V72fkXV/gtp7g70XXr/VY8
-	 5w+3/a5O9FWLraZ3Gj0aHyTONg1/fwKoD4S5dZbWeJZAP5qQRIeVCNmaguCILxbGRue1Z
-	 1mNh8XXQOkcGR1kFRGOKIKmIAs7WmcVgRg7oEMfDk/K7EZXGrWwAcFEV/syhBPSxg9h4v
-	 KagEqnVxl6/fuemL+BLcDsvlaYswNglA7YcaiTMiKvygnk2Rw8p0wkh1/pltTJ+KNBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796429680;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=j7DtvzJez3dV6pbAYV+3OtzKtosN1f+A6v+lj7NFddE=;
+	b=FqYyKuPUCCXSkNGWizQnofZI+3pINbngUrlB9EB/hPTELRpq4H0tTjCtmfdx1T46FZjs
+	 Zd1kF8/9mrGcyVxrqeMBvZzA1EomFV7pdlLOv7zH+s7MJNoVCHSXXB2IAzVsi1KmRAkg9
+	 nfzfEhdnD/BpKMwqc6gYD+SYhCFOZA1NMsMWYWbS3mUSkJWNcYV5YJqCRTTJJYJjzK6o3
+	 GVYzYKJRYyVEdXgTcE7zVc+SBIXAYrtFyaXvms/gewon4h1xjz87jNGRHX9teFmlgsk8B
+	 5e0NG/yaAn0+FcKCnZ0kUewO2ZLCH10xQWN/e00aU1JUywfhVIuMnt3BSebl/DDBiwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fel.cvut.cz;
-	spf=pass smtp.mailfrom=fel.cvut.cz;
-	dkim=pass header.d=fel.cvut.cz header.i=@fel.cvut.cz header.a=rsa-sha256 header.s=felmail header.b="o9/sOmV5";
-	arc=none smtp.remote-ip=147.32.210.153
-Received: from smtpx.fel.cvut.cz (smtpx.feld.cvut.cz [147.32.210.153])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5i3Ms9z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD507606A322;
-	Fri,  4 Dec 2026 21:42:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD507606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fel.cvut.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fel.cvut.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB8CD606A322
+	for <linux-can@vger.kernel.org>; Sat,  5 Dec 2026 00:14:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fel.cvut.cz header.i=@fel.cvut.cz header.a=rsa-sha256 header.s=felmail header.b=o9/sOmV5
-Received: from localhost (unknown [192.168.200.27])
-	by smtpx.fel.cvut.cz (Postfix) with ESMTP id 9CA6F416F1;
-	Fri, 04 Dec 2026 22:42:16 +0100 (CET)
-X-Virus-Scanned: IMAP STYX AMAVIS
-Received: from smtpx.fel.cvut.cz ([192.168.200.2])
- by localhost (cerokez-250.feld.cvut.cz [192.168.200.27]) (amavis, port 10060)
- with ESMTP id cDjQnof460db; Fri,  4 Dec 2026 22:42:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fel.cvut.cz;
-	s=felmail; t=1796420534;
-	bh=2SYBiG891qYeFIfb5Xp7TfG0sCGCj5ZcgFRUzuv57iM=;
-	h=From:To:Subject:Date:Cc:References:In-Reply-To:From;
-	b=o9/sOmV5L8iwv724E6M7achy4lBIgdxfd8hoZMCcblVFK3ktXObIoQtgaGfIFS8nb
-	 Il9zQxVBHZNSBUPSTpTgymHY1pl8CmoBMMmQ18C4N0X+3Bf+OMRK4Qtlrvxm8UiSaT
-	 RIlTFPuAovxVtvT+ikLkbAckqkc55xUzyOS91N50RW8JoIvL+tShY9PDPBBBkG3FXt
-	 ev+i8fT7rqIRgQL6sWXrK3j/Q3DCR7wEphxj74xfh5aUwaEJA/4nn0xCE+GZaIkQ0n
-	 zVeT37oiBclseFMDxPUZiBFic0E7pvjmqJwtn4RGLRuHKSgkjzK/AmXelXW0Lt4GnA
-	 oFFosw97rG8Sw==
-Received: from [147.32.86.179] (unknown [147.32.86.179])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pisa)
-	by smtpx.fel.cvut.cz (Postfix) with ESMTPSA id 2F33A4191B;
-	Fri, 04 Dec 2026 22:42:14 +0100 (CET)
-From: Pavel Pisa <pisa@fel.cvut.cz>
-To: Patrick Zhang <patrzhan@amazon.com>
-Subject: Re: [PATCH v3 0/2] can: enable NAPI before starting the controller in two drivers
-Date: Fri, 4 Dec 2026 22:42:13 +0100
-User-Agent: KMail/1.9.10
-Cc: "Marc Kleine-Budde" <mkl@pengutronix.de>,
- Vincent Mailhol <mailhol@kernel.org>,
- linux-can@vger.kernel.org,
- Ondrej Ille <ondrej.ille@gmail.com>,
- Harini T <harini.t@amd.com>,
- Michal Simek <michal.simek@amd.com>,
- linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261102230339.1260288-1-patrzhan@amazon.com> <20261201212436.1669947-1-patrzhan@amazon.com>
-In-Reply-To: <20261201212436.1669947-1-patrzhan@amazon.com>
-X-KMail-QuotePrefix: > 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O5i3Ms9z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB00F1F0092B;
+	Sat,  5 Dec 2026 00:14:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796429680;
+	bh=j7DtvzJez3dV6pbAYV+3OtzKtosN1f+A6v+lj7NFddE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=O5i3Ms9zLpuNyVTpyfaC+Weg5Vghwlm+MN5QAd19Q8ZOilt1HdvPHk2RMRVKrzYia
+	 KK2p0/YpqJjOdkD7vESzdaRGfL7Xmp1IGaqbWkE4G7uFkw18u1GgxY+PcmW4fkmOtw
+	 N8rwNZsL09bShQsruRk6JJjXieOHGv065IrfeZ1DiX9DhSbKAhrYaOCaByEql90J/d
+	 RVEe87Eohn18JqORcnu//Z04UbflgeYNnqs8pWrWa5+8gKF9O02I1nTSoIo5ouZky1
+	 Sylg1xrCVwlpDlxmnZevCMAeF38zG9aWRqsffLfCpMw944SvTQbUPHiZ2o1b/MyCeF
+	 KJYfrfwGjIa5w==
+Subject: Re: [PATCH 1/2] can: vcan: use per-CPU stats to fix KCSAN data-race
+ in vcan_tx
+From: netdev-bot+sashiko@kernel.org
+To: rameshsv06@gmail.com
+Cc: mkl@pengutronix.de, mailhol@kernel.org, linux-can@vger.kernel.org,
+ rameshkumar.t@phytecembedded.in, kuba@kernel.org
+Date: Sat, 05 Dec 2026 00:14:39 +0000
+Message-ID: <179642967950.3142.12522487186781373167@kernel.org>
+In-Reply-To: <20261203111103.379929-1-rameshsv06@gmail.com>
+References: <20261203111103.379929-1-rameshsv06@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -83,62 +62,135 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: Text/Plain;
-  charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-Message-Id: <202612042242.13230.pisa@fel.cvut.cz>
 
-Dear Patrick,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On Tuesday 01 of December 2026 22:24:36 Patrick Zhang wrote:
-> On Mon, 2 Nov 2026 23:03:37 +0000, Patrick Zhang wrote:
-> > ctucanfd and xilinx_can open the device in the order "start the
-> > controller and unmask its RX interrupt, then napi_enable()".
->
-> Gentle ping on this series. Patch 1 has Acked-by and Tested-by from
-> Pavel, patch 2 has Reviewed-by from Harini, and the netdev AI review
-> has no open items on v3. Is there anything else you need from me?
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-I can confirm that the patch is applied on our can latency
-tester with CTU CAN FD from our last iteration for every
-highly test series on mainline and RT stable and we have
-found no related problem.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The lines
+- [High] The patch only partly fixes the KCSAN data race in vcan_tx()
+  that it claims to fix.
+- [Low] can: vcan: redundant ndo_get_stats64 callback with
+  NETDEV_PCPU_STAT_TSTATS
 
-Applying: can: ctucanfd: enable NAPI before starting the controller
+--
 
-are there in
+can: vcan: use per-CPU stats to fix KCSAN data-race in vcan_tx
 
-https://canbus.pages.fel.cvut.cz/can-latester/
+This commit moves the vcan tx/rx packet and byte counters from plain
+dev->stats updates to per-CPU tstats with dev_sw_netstats_tx_add() and
+dev_sw_netstats_rx_add(). It also installs dev_get_tstats64() as
+ndo_get_stats64, so dev->stats.tx_dropped is still reported.
 
-in the log on bottom
+> diff --git a/drivers/net/can/vcan.c b/drivers/net/can/vcan.c
+> index 76e6b7b5c6a11..15ebd814fe75f 100644
+> --- a/drivers/net/can/vcan.c
+> +++ b/drivers/net/can/vcan.c
 
-There is problem with IPv6 connectivity because due to
-attack I have been asked add strict nftables and
-for some reasons we gen dynamic public IPv6
-instead of assigned ones so I need to solve that
-with our admins...
+[ ... ]
 
-But I agree that patch is needed for stable setup
-when the bus is busy.
+> @@ -93,8 +89,7 @@ static netdev_tx_t vcan_tx(struct sk_buff *skb, struct net_device *dev)
+>  		return NETDEV_TX_OK;
+>  
+>  	len = can_skb_get_data_len(skb);
+> -	stats->tx_packets++;
+> -	stats->tx_bytes += len;
+> +	dev_sw_netstats_tx_add(dev, 1, len);
 
-Best wishes,
+[Severity: High]
+Does this fully fix the data race in vcan_tx() that the subject refers to?
 
-                Pavel
+Just above this, vcan_tx() still calls can_dropped_invalid_skb(). For an
+invalid skb, that helper does a plain read-modify-write on dev->stats:
 
-                Pavel Pisa
-    phone:      +420 603531357
-    e-mail:     pisa@cmp.felk.cvut.cz
-    Department of Control Engineering FEE CVUT
-    Karlovo namesti 13, 121 35, Prague 2
-    university: http://control.fel.cvut.cz/
-    personal:   http://cmp.felk.cvut.cz/~pisa
-    social:     https://social.kernel.org/ppisa
-    projects:   https://www.openhub.net/accounts/ppisa
-    CAN related:http://canbus.pages.fel.cvut.cz/
-    RISC-V education: https://comparch.edu.cvut.cz/
-    Open Technologies Research Education and Exchange Services
-    https://gitlab.fel.cvut.cz/otrees/org/-/wikis/home
+drivers/net/can/dev/skb.c:can_dropped_invalid_skb() {
+    ...
+inval_skb:
+	dev_kfree_skb_any(skb);
+	dev->stats.tx_dropped++;
+	return true;
+}
 
+With dev_get_tstats64() installed as ndo_get_stats64, the reader still
+goes through netdev_stats_to_stats64(s, &dev->stats). That function reads
+each field with atomic_long_read(). So the plain tx_dropped++ can still
+race with dev_get_stats(), which is reached from /proc/net/dev,
+rtnetlink or sysfs:
+
+vcan_tx()
+  can_dropped_invalid_skb()
+    dev->stats.tx_dropped++
+
+dev_get_stats()
+  dev_get_tstats64()
+    netdev_stats_to_stats64()
+      atomic_long_read()
+
+KCSAN treats ++ as a compound read-write access, so it would still report
+this race under the default config.
+
+vcan can be created with several TX queues and is not LLTX. Could two
+CPUs then run this increment at the same time and lose updates?
+
+The commit message relies on this counter:
+
+  "dev_get_tstats64() also preserves dev->stats.tx_dropped updated by
+  can_dropped_invalid_skb()"
+
+Would it make sense to convert can_dropped_invalid_skb() to
+DEV_STATS_INC(dev, tx_dropped) as part of this fix?
+
+An invalid frame sent to a vcan device through AF_PACKET, for example one
+with the wrong length or protocol, would reach this path. The selftest in
+the series ("selftests: net: can: add vcan concurrent tx/stats test")
+only sends valid CAN_RAW frames, so it does not exercise this path.
+
+[ ... ]
+
+> @@ -161,6 +155,7 @@ static int vcan_change_mtu(struct net_device *dev, int new_mtu)
+>  static const struct net_device_ops vcan_netdev_ops = {
+>  	.ndo_start_xmit = vcan_tx,
+>  	.ndo_change_mtu = vcan_change_mtu,
+> +	.ndo_get_stats64 = dev_get_tstats64,
+>  };
+>  
+>  static const struct ethtool_ops vcan_ethtool_ops = {
+
+[Severity: Low]
+Is the explicit ndo_get_stats64 assignment needed here?
+
+vcan_setup() now sets dev->pcpu_stat_type to NETDEV_PCPU_STAT_TSTATS.
+With that set, dev_get_stats() in net/core/dev.c already calls
+dev_get_tstats64() itself when the driver provides neither
+ndo_get_stats64 nor ndo_get_stats:
+
+net/core/dev.c:dev_get_stats() {
+    ...
+	} else if (dev->pcpu_stat_type == NETDEV_PCPU_STAT_TSTATS) {
+		dev_get_tstats64(dev, storage);
+    ...
+}
+
+Because the callback is set, dev_get_stats() takes the
+ops->ndo_get_stats64 branch instead. That branch does a
+memset(storage, 0, sizeof(*storage)) and an indirect call. Then
+dev_get_tstats64() overwrites and zero-pads the whole buffer through
+netdev_stats_to_stats64() anyway, so the memset is wasted work.
+
+The reported values are identical either way, so this is only a
+small cleanup. Drivers that opt into NETDEV_PCPU_STAT_TSTATS normally
+leave ndo_get_stats64 unset and let the core handle the collection.
+
+Could this line be dropped, with the commit message updated so it no
+longer says dev_get_tstats64() is wired up explicitly? The core path
+still goes through dev_get_tstats64(), so dev->stats.tx_dropped from
+can_dropped_invalid_skb() is still reported.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203111103.379929-1-rameshsv06%40gmail.com
