@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796434042;
-	b=uAv6E2iVj99efgyU5lJuFcX4mAN+9zYc43XGOTIVYxd2VHG6rpPQ9Yp1ZQugnTX+Wc5C
-	 flVDF25cDlX6t2EcztFzJ9vqeQc0KKSzFckYjqdlzIEKsa9VizG8BqjvZd9bsFAhCjSTE
-	 s1t8XSD17db7LypbF+TwrYfaUQBH6Rp2rtFDUtE0os0fPedNloGE4nUWwIM5J9Oz1IRFI
-	 2JrbHfUwYlJrNUR89SmyI/EtrJJUkxP8StJCYhcEYx3llrFf9ny4yq+RH6m9LlnHP2EYg
-	 V1MWgSh+JB9ZxhW5vZPXqQyYlYigb0hwTHeCqHiQ5swl6eSaQChcjA2OmCcNILhJZsQ==
+	t=1796434043;
+	b=v87y3fVsanQZVEJwYLwVp7usCnxkmDgstikXNBTLIPAf3XwFQmBGokfIGI51cVLHKJqt
+	 bM54aNVqJ80tjVR/57SiuETcwGYh4PtHHGYsgkGRykgJKjynwLg1yr4cr6VG8LpFhQhMo
+	 d+2Y8UNGQjsTPevKptisnJQFp9mTjKGW3aYs+BzFGSp56odsZzshsOTk+Ymtviv9hYZcd
+	 Mv5YFJMQDB5pD9IO/tVsLzomGT0dMBQqEKqpwpB60s10ZIoINkc/N+sb/5fy8aQaJYRmC
+	 MYmUZXoEDO0zRcX+BjzvDSzINViBPSg9iHPvD1ani9O+opwz9rhacbvlthWDTVb2FBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796434042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796434043;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=fGwmDV/+b38vhXTqjcEAakHFdgBQrCRB0BMF8k528qs=;
-	b=MyMB5a2PRTQtOM58uxRVwoCAkFqdH/qVjYIOETdGxSnPP7l8YnY/8wPoUTw9l0m5njjg
-	 oBJsF1vocWZWXekmee2HQ0LTLrDldUsy4uNoOEyLRfx/BIYKG9C7ioBmQpcnDwD0g6eVo
-	 /7Ubvs6SzAhePbBU75aNPTRu8SXidU0KU9mKEv5TkyiafCRXKXlH/vJDuVX0acNV9XXtJ
-	 62Eer4Ut1GQhKrdQyQSnlnUo+P+gKgN0ChCgk3VKLeENAwLC47e65HnJ5eJqs7ZwucKqR
-	 r/OacBXuANIcVTdjGNdNcfoDJlEG8spAw6fw0qq5Yp1vDqQhSGCUSkR+EQvurwyws2Q==
+	bh=QC3RepMqXD1OcYKG1nOKH4/8AcmMjuE4w9zr5/4T6uU=;
+	b=Iv+h3tegBvUIfUGRdx6ZpHixLfH1N/K6qT2FflorMYwGg1L0m7HkHNq7VyyplbEdR0so
+	 rR23pFaxh2KDCMojPQVe+pi4a1nny5bUDz8D3zPfJSJArn+LyXynN0bXN8XzgTqk5B51M
+	 ogo5Fu+ojOeL5rtotuA1RL0Hn3JG3IirsamXcrXloWY8RFXauXXwDkJNsGrwawTIILtGb
+	 Nfh/sB+mRYKGKULsjAeBJfPv23NLyEsbSW6ZLtCO7hpGJXEhKopBBQtToH7DuqdCf4ZLw
+	 LDjR5Pm/PH4kw3Ggk8CFkcFnv+30LCU+DIDyxZLpfkhFtap2gRs9v+h8qGEPOsLIcjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mt+X6ctG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kj8SU5YS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30964606A322
-	for <linux-can@vger.kernel.org>; Sat,  5 Dec 2026 01:27:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E735606A322
+	for <linux-can@vger.kernel.org>; Sat,  5 Dec 2026 01:27:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mt+X6ctG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B88E51F0092B;
-	Sat,  5 Dec 2026 01:27:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kj8SU5YS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BA8C1F0092B;
+	Sat,  5 Dec 2026 01:27:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796434042;
-	bh=fGwmDV/+b38vhXTqjcEAakHFdgBQrCRB0BMF8k528qs=;
+	bh=QC3RepMqXD1OcYKG1nOKH4/8AcmMjuE4w9zr5/4T6uU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mt+X6ctGa16H9/9kKiyzgyRl7W0uK827beKozdYpkeXnv+FK4GoyiFpiHtp2IRx3M
-	 peOeWekMpoAPmtbI/o9xUnL3gXdK6urV5vy0lkOabOQRS4qv5QIOXjZABc59PMo7gd
-	 Gv82NHQ2YSIoN/ZS8FmeTTXZcqYfRApUdKdKjn8dv3brV6gG3ChTumPoeBDFlnoLCL
-	 ZI9T3ykkqQdcwEFX5e85Zb9XC+ZRjmbhIn29M03q3JYwtYMikZ4a8nZgzWLChnTBC6
-	 cwta2tw13VlZUSrIKnWpZIIhQRZ+JXdp1A00g6nmmx55CtlSn1kF3RjmdEf6ShQ4lV
-	 HEPIJlFNjtFhg==
-Subject:
- Re: [PATCH can-next v5 09/24] can: isotp: add N_Ar timeout monitoring for FC
+	b=Kj8SU5YSXn+8goOlC+EhdKQf+B+P/rNMIpGXMkZCCgvlQZPuvd4A3vnz6ErXDPXwZ
+	 7ahVZA45exXB6SxPgkXoqXTn9y8LEHM47xZu6yN3R4zaRSUrTXiEzonhbTAQORhWY6
+	 B+2/vsI5tpZzFkFxTyekSf4hreoZNVoWIu/YGZDUGMvuiE4meTV/i81jbWAYa5Y7q1
+	 KxZHYOvcO7MRn2wbhKx6tCzhfnRdWpol5dUXC8yT/SpmjTCEzhLTuHVod97I5Y8N9v
+	 nCn0owogHoSSiZ0K975zRi2Qq4KcVSPqMgSvdC7JXFrb5UnAHHnCqmh0dF1b94HBE/
+	 LDFmx9EbF5bVQ==
+Subject: Re: [PATCH can-next v5 10/24] can: isotp: check the CAN FD tx_flags
+ in CAN_ISOTP_LL_OPTS
 From: netdev-bot+sashiko@kernel.org
 To: socketcan@hartkopp.net
 Cc: linux-can@vger.kernel.org, mkl@pengutronix.de, kuba@kernel.org
-Date: Sat, 05 Dec 2026 01:27:21 +0000
-Message-ID: <179643404128.3142.14055274426478600467@kernel.org>
-In-Reply-To: <20261203-getsockopt-memcg-isotp-v5-9-bbe89b3d3b71@hartkopp.net>
-References: <20261203-getsockopt-memcg-isotp-v5-9-bbe89b3d3b71@hartkopp.net>
-X-sashiko-severity: Low
+Date: Sat, 05 Dec 2026 01:27:22 +0000
+Message-ID: <179643404216.3142.8251952005737867211@kernel.org>
+In-Reply-To: <20261203-getsockopt-memcg-isotp-v5-10-bbe89b3d3b71@hartkopp.net>
+References: <20261203-getsockopt-memcg-isotp-v5-10-bbe89b3d3b71@hartkopp.net>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
@@ -62,155 +62,149 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] Documentation is incomplete, and one new comment overstates what
-  the code does.
-- [Low] A late FC local echo restarts the N_Cr timer even after a CF has
-  already proven that the FC was sent.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] can: isotp: forcing CANFD_FDF in tx_flags breaks getsockopt()
+  UAPI
+- [Low] The comment this patch adds to the uAPI header
+  (include/uapi/linux/can/isotp.h, struct…
 
 --
 
-can: isotp: add N_Ar timeout monitoring for FC
+can: isotp: check the CAN FD tx_flags in CAN_ISOTP_LL_OPTS
 
-This patch uses the CAN local echo to supervise transmission of the flow
-control frame on the receiver side (N_Ar). The FC skb gets its own uid,
-stored in so->fcecho. When isotp_rcv_echo() sees that echo, it starts
-the CF timeout (N_Cr). Before this change, N_Cr started when the FC
-transmission was requested.
+This commit restricts the CAN FD tx_flags in CAN_ISOTP_LL_OPTS to
+CANFD_BRS and CANFD_FDF and rejects any other flags with -EINVAL. It also
+always adds CANFD_FDF to the stored tx_flags for CAN FD, so getsockopt()
+returns the flags of the created frames. The accepted flags are
+documented in isotp.h and iso15765-2.rst.
+
+> diff --git a/Documentation/networking/iso15765-2.rst b/Documentation/networking/iso15765-2.rst
+> index 139bca8cdaa7e..bac298ebe6bbc 100644
+> --- a/Documentation/networking/iso15765-2.rst
+> +++ b/Documentation/networking/iso15765-2.rst
+> @@ -288,7 +288,11 @@ where the ``can_isotp_ll_options`` structure has the following contents:
+>    traffic (i.e.: ``mtu = CANFD_MTU``).
+>  
+>  * ``tx_flags``: flags set into ``struct canfd_frame.flags`` at frame creation.
+> -  Only applies to CAN FD traffic (i.e.: ``mtu = CANFD_MTU``).
+> +  Only applies to CAN FD traffic (i.e.: ``mtu = CANFD_MTU``) and has to be
+> +  ``0`` for classical CAN frames. Only the ``CANFD_BRS`` flag (and the
+> +  ``CANFD_FDF`` marker) can be set, other flags are rejected with ``-EINVAL``.
+
+[ ... ]
+
+> diff --git a/include/uapi/linux/can/isotp.h b/include/uapi/linux/can/isotp.h
+> index a2e5aa6f9e82d..eb8b5298f7a5b 100644
+> --- a/include/uapi/linux/can/isotp.h
+> +++ b/include/uapi/linux/can/isotp.h
+> @@ -119,6 +119,8 @@ struct can_isotp_ll_options {
+>  
+>  	__u8  tx_flags;		/* set into struct canfd_frame.flags	*/
+>  				/* at frame creation: e.g. CANFD_BRS	*/
+> +				/* only CANFD_BRS and CANFD_FDF allowed */
+
+[Severity: Low]
+This isn't a bug, but should this uAPI comment say that the rule only
+applies to CAN FD?
+
+As written, the comment allows CANFD_BRS and CANFD_FDF for any mtu. The
+existing check in isotp_setsockopt_locked() still rejects any non-zero
+tx_flags for classical CAN:
+
+net/can/isotp.c:isotp_setsockopt_locked() {
+    ...
+		if (ll->mtu == CAN_MTU &&
+		    (ll->tx_dl > CAN_MAX_DLEN || ll->tx_flags != 0))
+			return -EINVAL;
+    ...
+}
+
+With mtu = CAN_MTU and tx_flags = CANFD_BRS, setsockopt() returns
+-EINVAL even though the header comment suggests the value is valid.
+
+The iso15765-2.rst text added by this patch says tx_flags "has to be 0
+for classical CAN frames", so the two descriptions of the same field
+don't match.
+
+Could the header comment say something like "CAN FD: only CANFD_BRS and
+CANFD_FDF allowed, CAN CC (CAN_MTU): must be 0"?
+
+> +				/* CANFD_FDF is always set for CAN FD	*/
+>  				/* Obsolete when the BRS flag is fixed	*/
+>  				/* by the CAN netdriver configuration	*/
+>  };
+
+[ ... ]
 
 > diff --git a/net/can/isotp.c b/net/can/isotp.c
-> index 368e50bd82fd7..d1f98c8d5c851 100644
 > --- a/net/can/isotp.c
 > +++ b/net/can/isotp.c
-
-[ ... ]
-
-> @@ -339,6 +344,9 @@ static int isotp_send_fc(struct sock *sk, int ae, u8 flowstatus)
+> @@ -1820,12 +1820,21 @@ static int isotp_setsockopt_locked(struct socket *sock, int optname,
 >  
->  	ncf->flags = so->ll.tx_flags;
+>  		if (ll->mtu == CAN_MTU &&
+>  		    (ll->tx_dl > CAN_MAX_DLEN || ll->tx_flags != 0))
+>  			return -EINVAL;
 >  
-> +	/* set flow control echo tag to start the CF timeout */
-> +	WRITE_ONCE(so->fcecho, csx->can_skb_uid);
+> +		/* only CANFD_BRS (and the CANFD_FDF marker) for CAN FD frames */
+> +		if (ll->mtu == CANFD_MTU &&
+> +		    (ll->tx_flags & ~(CANFD_BRS | CANFD_FDF)))
+> +			return -EINVAL;
 > +
->  	can_send_ret = can_send(nskb, 1);
->  	if (can_send_ret)
->  		pr_notice_once("can-isotp: %s: can_send_ret %pe\n",
-> @@ -352,7 +360,7 @@ static int isotp_send_fc(struct sock *sk, int ae, u8 flowstatus)
->  	/* reset last CF frame rx timestamp for rx stmin enforcement */
->  	so->lastrxcf_tstamp = ktime_set(0, 0);
+>  		memcpy(&so->ll, ll, sizeof(*ll));
 >  
-> -	/* start rx timeout watchdog */
-> +	/* start rx timeout watchdog for the FC transmission (N_Ar) */
->  	hrtimer_start(&so->rxtimer, ktime_set(ISOTP_TIMEOUT, 0),
->  		      HRTIMER_MODE_REL_SOFT);
-
-[Severity: Low]
-Is this comment accurate for an FC with overflow status? isotp_rcv_ff()
-sets rx.state to ISOTP_IDLE before it sends the overflow FC:
-
-net/can/isotp.c:isotp_rcv_ff() {
-	hrtimer_cancel(&so->rxtimer);
-	WRITE_ONCE(so->rx.state, ISOTP_IDLE);
-	...
-	if (so->rx.len > so->rx.buflen) {
-		/* send FC frame with overflow status */
-		isotp_send_fc(sk, ae, ISOTP_FC_OVFLW);
-		return 1;
-	}
-	...
-}
-
-isotp_rx_timer_handler() only acts when rx.state is ISOTP_WAIT_DATA. So
-for ISOTP_FC_OVFLW this N_Ar watchdog does nothing.
-
-There is a related documentation gap. With this change, an FC whose local
-echo never arrives is reported as ETIMEDOUT by isotp_rx_timer_handler().
-That function still describes the condition as "we did not get new data
-frames in time".
-
-The RX error table in Documentation/networking/iso15765-2.rst still reads:
-
--ETIMEDOUT   timeout of data reception
-
-The header comment in net/can/isotp.c also still reads:
-
- * - RX path timeout of data reception leads to -ETIMEDOUT
-
-The earlier N_As patch in this series updated the TX entries to "flow
-control or local echo reception timeout" for -ECOMM.
-
-Could the RX entries be extended in the same way to cover the FC local
-echo timeout?
-
->  	return 0;
-
-[ ... ]
-
-> @@ -1008,6 +1016,16 @@ static void isotp_rcv_echo(struct sk_buff *skb, void *data)
->  	 */
->  	spin_lock(&so->rx_lock);
->  
-> +	/* the FC has been sent => start the CF timeout (N_Cr) */
-> +	if (READ_ONCE(so->fcecho) == csx->can_skb_uid) {
-> +		WRITE_ONCE(so->fcecho, 0);
-> +		if (READ_ONCE(so->rx.state) == ISOTP_WAIT_DATA)
-> +			hrtimer_start(&so->rxtimer,
-> +				      ktime_set(ISOTP_TIMEOUT, 0),
-> +				      HRTIMER_MODE_REL_SOFT);
-
-[Severity: Low]
-What happens if the peer's first CF is handled before this FC echo
-arrives?
-
-isotp_rcv_cf() restarts so->rxtimer for 1 s on every valid CF, but it
-leaves so->fcecho set:
-
-net/can/isotp.c:isotp_rcv_cf() {
-	...
-	/* start rx timeout, isotp_send_fc() restarts it */
-	hrtimer_start(&so->rxtimer, ktime_set(ISOTP_TIMEOUT, 0),
-		      HRTIMER_MODE_REL_SOFT);
-	...
-}
-
-When the late FC echo then reaches isotp_rcv_echo(), so->fcecho still
-matches and rx.state is ISOTP_WAIT_DATA, so rxtimer is restarted once
-more. N_Cr then counts from when the echo is processed, not from the last
-CF reception. That stretches the timeout by the echo latency, which is
-always under 1 s.
-
-This ordering looks possible. The echo comes through netif_rx() or the
-driver's TX completion, while the CF comes through the normal RX path.
-
-On the TX side, isotp_rcv_fc() handles the matching case (peer reply
-before our own echo) by clearing the pending tag:
-
-	if (READ_ONCE(so->tx.state) == ISOTP_WAIT_FIRST_FC) {
-		hrtimer_cancel(&so->echotimer);
-		WRITE_ONCE(so->cfecho, 0);
-	}
-
-A received CF already proves the FC was sent. Should isotp_rcv_cf() clear
-so->fcecho in the same way?
-
-The commit message says:
-
-    A CF that is received before the local echo of the FC restarts the rx
-    timeout as before.
-
-It doesn't say that the late echo restarts the timeout again after that.
-
-> +		goto out_unlock;
-> +	}
+> +		/* CAN FD frames are always marked with CANFD_FDF */
+> +		if (so->ll.mtu == CANFD_MTU)
+> +			so->ll.tx_flags |= CANFD_FDF;
 > +
->  	/* so->cfecho may since belong to a new transfer; recheck under lock */
->  	if (READ_ONCE(so->cfecho) != csx->can_skb_uid)
->  		goto out_unlock;
+>  		/* set ll_dl for tx path to similar place as for rx */
+>  		so->tx.ll_dl = ll->tx_dl;
+>  		break;
+>  	}
+>  
+>
+
+[Severity: Medium]
+Does storing CANFD_FDF in so->ll change what existing users see from
+getsockopt()?
+
+Since CAN_ISOTP_LL_OPTS was added, isotp_getsockopt() has returned
+so->ll exactly as userspace passed it in. With this change, a CAN FD
+socket configured with tx_flags = 0 reads back CANFD_FDF (0x04). One
+configured with CANFD_BRS reads back CANFD_BRS | CANFD_FDF (0x05).
+Userspace that compares the result with what it set, or that tests
+"if (ll.tx_flags)" to see whether BRS is enabled, now gets a
+different answer.
+
+The commit message calls this a tightening of the uAPI. Rejecting
+CANFD_ESI and unknown bits fits that description. Changing the value
+returned to callers that passed valid flags goes further than that.
+
+It also affects callers doing a read-modify-write before bind().
+Suppose a program sets mtu = CANFD_MTU with tx_flags = 0 and reads
+the options back. It then changes only mtu to CAN_MTU and tx_dl to 8
+and calls setsockopt() again. The existing CAN_MTU check in
+isotp_setsockopt_locked() now rejects this with -EINVAL, because
+tx_flags contains the CANFD_FDF that the kernel added.
+
+can_send() in net/can/af_can.c already sets CANFD_FDF on every CAN FD
+frame. The commit message also says the frames on the bus don't
+change. So the stored flag doesn't seem to be needed on the transmit
+path.
+
+Would it be better to keep storing the value userspace supplied? If
+getsockopt() really should report the frame flags, could the CAN_MTU
+check at least ignore CANFD_FDF, so that the read-modify-write case
+keeps working?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-getsockopt-memcg-isotp-v5-0-bbe89b3d3b71%40hartkopp.net
