@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796429681;
-	b=vNltznAgNXbCz4PW9gG6e4Hb9MA6/caz6DoBRyuVjLC1hsMhCi8EOYPlQN0iLVlPMXC+
-	 2Vd7WO2MWHqGyxALvbIKfqciztLgXtMP6lChqsepoqAOblJRirWYrpHWe78hhIB3WR1p0
-	 kwWyegai02DzmR6+wwCV9DGzXULUo8FQKhld8CLqnx0CvJpjBI7mPhAhl/KdkJfIK/dF5
-	 2EKX/W3eklyEPvwJf1SY1L2hEwOxMBTeM2dcw22lqUEsskk8zQiHL09USb6OGDkX91tB/
-	 7QYRkUUEzu0d+etIlyy3dj0/Oa4xpjpU7rzEug99SfzJfUEllNfYd6SE7KJmB4aSWUg==
+	t=1796431319;
+	b=uq2+pNIc+r0bBJWO4dy7Y/Cht6hatkFZfg4bbeStYDeg2a56umEMFVJE6xcuYRsgZSPz
+	 OLZggAnV3qwGuMmq8IC2xUYIBQ6XBTkmjT913TL7wWLUDrTd0ZRvpDVyEXRnUeciMjyhd
+	 +xkKhQvvbLpgIxW02MRfxFkRxQE2uouu6zMw/cpzx6U8a/RhmT7onSu39W/BEmA6qk53F
+	 GQAhuPcxGPmhnXYIYNisbFjYCGL5T6tyniQ0UZerwvBQkg7tBeN3yQ7T1uwKD0mxmHnsU
+	 ArJMnK49pYg8+RHc4VdD0tuQPl28LCvpvBkxiRVFKHyGmkRnIvZ20HprQt78aGGxW+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796429681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796431319;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=pXoVRHnYhRTXXPles3/sYa7B1BUt2m+6AD+I3i/ld6U=;
-	b=wRO6bRRGh3wKRJUHWiUKr2zDxtPYdq2HbULIRSc67DVYvhFcfR61JZZnwqcNCl4grYOO
-	 iRG50Brlk18ts4tUAoSbIXHSPW9qQHBaGyIoA51GqzxepGd8EXk0hNjX8mEYpcsHH3VkA
-	 eV73FlvBfNOF4XGhrHdkCFw+FPDYLPEcYY/6cuHnGFA1wogffNJ1QRe/i2bDcNzmV+RWB
-	 Kx8bn0QQy5+p4Kw3NMn6BScoMOs0/wavQsXpA4wvKYKPQA5LJsNb9p5NREftmRB/2tINs
-	 87NjUWyzLMRxFKXjAcLNq+XDRp4/G6c70bPogjwK103nLOMFyCehPrKp9Vf1k0oVtGQ==
+	bh=uQeUA2IeJ3V+b7Ygy/yv/eWTMT76Atve8UqweQu5/aY=;
+	b=2JiA2CWPLchH1iXrr1L7yeT8v5yZDUzocfonp8hR9oERreJHNsfiADMO7L6LVfCLnjmS
+	 1LGucJVeT2rds/72bMdWtep7lQR3anUdl9MAVIslu4tNaXlqJ4yBKhVcngN4HgCQBQ+0w
+	 wdnFj4MLyU+Swj5uFg75pDIaY5HLZg4h+GmUHs2iCTUADaR/tElsJIejfhLfqBt4UabiH
+	 EgWp09+0r5Bovh4AMlL2NwnlHaeTMiQTIMElJcQCIeDEPLVoHbnFI6b4e7hhhbzxDMxEK
+	 Ih29poqX9Up8H3UAHZpbHOb67Ve9w6IxWqz5sjLWLuvqgP5Lc7KYuaAkE+FiL6DQoEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mU9RUCzQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqk2cO8u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A5AD606A322
-	for <linux-can@vger.kernel.org>; Sat,  5 Dec 2026 00:14:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B80E0606A330
+	for <linux-can@vger.kernel.org>; Sat,  5 Dec 2026 00:41:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mU9RUCzQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE1BD1F0092B;
-	Sat,  5 Dec 2026 00:14:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqk2cO8u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A54A1F0092B;
+	Sat,  5 Dec 2026 00:41:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796429681;
-	bh=pXoVRHnYhRTXXPles3/sYa7B1BUt2m+6AD+I3i/ld6U=;
+	s=k20260515; t=1796431319;
+	bh=uQeUA2IeJ3V+b7Ygy/yv/eWTMT76Atve8UqweQu5/aY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mU9RUCzQW3GNivM1vEOL9H+JSnuT5Wpv09LE3nTl9ytekxDBEbck+OEyVQ4J8R6it
-	 N9madVCpzbV74MCbdyH2SGHBvU3MEl1XdaTyDwmVKPuxUbCFDg93dZOJX5/LX/Fqso
-	 J/nER3SuA+OlXVb0jdE/dYo4vIl44jTZ+rLepdkwV0j9ke3fBzRPAVYZVdDK8xumqW
-	 mSUx5pMYNBsZQrOObYah6uzPwBCh+gDhMwniQyZWso7injWh6FnnH6Ex8D90QZaNjh
-	 i3h7AieKquD8xN5ZyGfmxHNPih2xMrS+MyJal5c9cos9OXosFjXC0Z0zprHdk2YTLy
-	 OzGwO1a7hubHg==
-Subject:
- Re: [PATCH 2/2] selftests: net: can: add vcan concurrent tx/stats test
+	b=jqk2cO8uvyzoK/ZMVi6r509sMdScUQlC5XyT8XUt4xB/aBcp0GPG9fnagO3LmkkFW
+	 PalfjZLbejNgl+WD7L+vxPBTT4x9Xo8S0JAuFEngNhBwAOs5p2St+7qownnMQEenH0
+	 1l+7A6XmLzfLl+LVMd6vhMbiBwS9zLMDiI1DLfMxv5ElDeniE2fN2R06/GT1Pom7y9
+	 s8vlSMbLQzSjH7Rs3vyhpekEXO5jlKqu/goV9GFMqEGC5KglsNC7LD8FakzQcrDqKS
+	 ZWRo+GYlQhg4n0WqZHmfsNUHhMPiE8cNXXN7HPfo2YrwYz9YAN7m8Fu3zhaU7zggWQ
+	 s1luIE4z/ruYg==
+Subject: Re: [PATCH v2 1/2] can: vcan: use per-CPU stats to fix KCSAN
+ data-race in vcan_tx
 From: netdev-bot+sashiko@kernel.org
 To: rameshsv06@gmail.com
 Cc: mkl@pengutronix.de, mailhol@kernel.org, linux-can@vger.kernel.org,
  rameshkumar.t@phytecembedded.in, kuba@kernel.org
-Date: Sat, 05 Dec 2026 00:14:40 +0000
-Message-ID: <179642968042.3142.2861763799301446361@kernel.org>
-In-Reply-To: <20261203111103.379929-2-rameshsv06@gmail.com>
-References: <20261203111103.379929-2-rameshsv06@gmail.com>
+Date: Sat, 05 Dec 2026 00:41:58 +0000
+Message-ID: <179643131859.3142.7946077821412216658@kernel.org>
+In-Reply-To: <20261203120559.421646-1-rameshsv06@gmail.com>
+References: <20261203120559.421646-1-rameshsv06@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -63,10 +63,10 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,162 +74,72 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] test_vcan_stats passes the same way on kernels with and
-  without the companion fix "can: vcan: use per-CPU stats to fix KCSAN…
-- [Medium] test_vcan_stats.sh sets `trap cleanup EXIT` (line 32) before
-  it calls `setup` (line 33).
-- [Low] The new test_vcan_stats.sh runs `source $net_dir/lib.sh` (line 9,
-  i.e. tools/testing/selftests/net/lib.sh), and net/lib.sh in turn…
+- [Medium] The fix is incomplete: vcan_tx() still makes a plain, non-
+  atomic dev->stats update.
 
 --
 
-selftests: net: can: add vcan concurrent tx/stats test
+can: vcan: use per-CPU stats to fix KCSAN data-race in vcan_tx
 
-This adds a kselftest, test_vcan_stats. It starts four concurrent PF_CAN
-raw transmitters on vcan0 while another thread reads /proc/net/dev. It
-then checks the exact rx/tx packet and byte counter deltas. A wrapper
-script creates the vcan interface and deletes it afterwards.
+This patch converts vcan to NETDEV_PCPU_STAT_TSTATS. The plain dev->stats
+tx/rx packet and byte updates in vcan_tx() and vcan_rx() become
+dev_sw_netstats_tx_add() and dev_sw_netstats_rx_add() calls. Reporting
+goes through the core dev_get_tstats64() path, so the dev->stats.tx_dropped
+value from can_dropped_invalid_skb() still shows up in the totals.
 
-> diff --git a/tools/testing/selftests/net/can/Makefile b/tools/testing/selftests/net/can/Makefile
-> index 5b82e60a03e75..c2e4903b9f43b 100644
-> --- a/tools/testing/selftests/net/can/Makefile
-> +++ b/tools/testing/selftests/net/can/Makefile
-> @@ -3,9 +3,10 @@
->  top_srcdir = ../../../../..
->  
->  CFLAGS += -Wall -Wl,--no-as-needed -O2 -g -I$(top_srcdir)/usr/include $(KHDR_INCLUDES)
-> +LDLIBS += -lpthread
->  
-> -TEST_PROGS := test_raw_filter.sh
-> +TEST_PROGS := test_raw_filter.sh test_vcan_stats.sh
-
-[Severity: Low]
-test_vcan_stats.sh sources $net_dir/lib.sh, and net/lib.sh in turn
-sources lib/sh/defer.sh. Should these files be listed in TEST_INCLUDES
-here? net/mptcp/Makefile and net/forwarding/Makefile both do this:
-
-TEST_INCLUDES := ../lib.sh $(wildcard ../lib/sh/*.sh)
-
-Only the parent net target ships net/lib.sh, through its TEST_FILES. So
-after "make -C tools/testing/selftests TARGETS=net/can install" the
-installed script can't source lib.sh. That leaves ksft_skip, check_err,
-log_test and tests_run undefined, and the test doesn't run.
-
-test_raw_filter.sh already has the same gap. This patch adds a second
-script that depends on lib.sh.
-
->  
-> -TEST_GEN_FILES := test_raw_filter
-> +TEST_GEN_FILES := test_raw_filter test_vcan_stats
->  
->  include ../../lib.mk
-> diff --git a/tools/testing/selftests/net/can/test_vcan_stats.c b/tools/testing/selftests/net/can/test_vcan_stats.c
-> new file mode 100644
-> index 0000000000000..1a4f715adead8
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/can/test_vcan_stats.c
-> @@ -0,0 +1,181 @@
+> diff --git a/drivers/net/can/vcan.c b/drivers/net/can/vcan.c
+> index 76e6b7b5c6a11..0108c674262ee 100644
+> --- a/drivers/net/can/vcan.c
+> +++ b/drivers/net/can/vcan.c
 
 [ ... ]
 
-> +static void *stats_reader(void *arg)
-> +{
-> +	struct net_dev_stats st;
-> +
-> +	while (!atomic_load(&stop_reader))
-> +		read_if_stats(canif, &st);
-> +
-> +	return NULL;
-> +}
-
-[ ... ]
-
-> +	EXPECT_EQ(after.tx_packets - before.tx_packets, exp_pkts);
-> +	EXPECT_EQ(after.tx_bytes - before.tx_bytes, exp_bytes);
-> +	EXPECT_EQ(after.rx_packets - before.rx_packets, exp_pkts);
-> +	EXPECT_EQ(after.rx_bytes - before.rx_bytes, exp_bytes);
-> +}
+> @@ -93,8 +89,7 @@ static netdev_tx_t vcan_tx(struct sk_buff *skb, struct net_device *dev)
+>  		return NETDEV_TX_OK;
+>  
+>  	len = can_skb_get_data_len(skb);
+> -	stats->tx_packets++;
+> -	stats->tx_bytes += len;
+> +	dev_sw_netstats_tx_add(dev, 1, len);
 
 [Severity: Medium]
-Can these checks ever fail because of the stats race this test seems to
-target?
+Does this conversion fully close the KCSAN race in vcan_tx()?
 
-vcan_setup() sets dev->tx_queue_len = 0, so vcan gets the noqueue
-qdisc, and vcan does not set lltx. That means every vcan_tx() call is
-serialized by the txq xmit lock:
+The return just above comes from the can_dropped_invalid_skb() check at
+the top of vcan_tx(). For an invalid frame, that helper still does a plain
+read-modify-write on dev->stats:
 
-write()->can_send()->dev_queue_xmit()->__dev_queue_xmit()
-    HARD_TX_LOCK(dev, txq, cpu);
-    dev_hard_start_xmit()->vcan_tx()
+drivers/net/can/dev/skb.c:can_dropped_invalid_skb() {
+    ...
+inval_skb:
+	dev_kfree_skb_any(skb);
+	dev->stats.tx_dropped++;
+	return true;
+}
 
-All the tx and rx counter updates in vcan_tx(), and in vcan_rx() for
-echo mode, happen inside that one critical section. So the older plain
-dev->stats increments already gave exact deltas.
+With NETDEV_PCPU_STAT_TSTATS set, the reader path is
+dev_get_stats()->dev_get_tstats64()->netdev_stats_to_stats64(s,
+&dev->stats). That reads the same fields with atomic_long_read(), and it
+can run on any CPU, for example from rtnetlink or /proc/net/dev. Can this
+still trigger a KCSAN report against the tx path?
 
-As far as I can tell, these EXPECT_EQ checks pass the same way with or
-without the companion change "can: vcan: use per-CPU stats to fix KCSAN
-data-race in vcan_tx".
+Two writers can also race here and lose tx_dropped increments. vcan has no
+ndo_select_queue, and rtnl_create_link() accepts IFLA_NUM_TX_QUEUES. So
+"ip link add type vcan numtxqueues N" lets vcan_tx() run on several CPUs
+at once under different txq locks.
 
-That race is between a serialized writer and the lockless /proc/net/dev
-reader. It only shows up as a KCSAN report in dmesg.
+A CAP_NET_RAW sender can reach this path. One example is an AF_PACKET
+socket bound to vcan that sends a frame whose skb->protocol is not
+ETH_P_CAN, ETH_P_CANFD or ETH_P_CANXL, or whose length is wrong.
 
-stats_reader() throws away every sample and ignores the return value of
-read_if_stats(). Nothing in the test looks at dmesg for KCSAN reports.
+Could can_dropped_invalid_skb() use DEV_STATS_INC(dev, tx_dropped)? If
+not, could the commit message say this counter is out of scope? Right now
+it only says:
 
-Could the commit message say which defect this test is meant to catch,
-and whether it needs a KCSAN-enabled kernel? Alternatively, could the
-test check something the concurrent reader side can actually get wrong?
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/net/can/test_vcan_stats.sh b/tools/testing/selftests/net/can/test_vcan_stats.sh
-> new file mode 100755
-> index 0000000000000..1153699cb176b
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/can/test_vcan_stats.sh
-> @@ -0,0 +1,37 @@
+    and dev->stats.tx_dropped
+    updated by can_dropped_invalid_skb() is preserved.
 
 [ ... ]
-
-> +setup()
-> +{
-> +	ip link add name $CANIF type vcan || exit $ksft_skip
-> +	ip link set dev $CANIF up
-> +}
-> +
-> +cleanup()
-> +{
-> +	ip link set dev $CANIF down
-> +	ip link delete $CANIF
-> +}
-
-[ ... ]
-
-> +trap cleanup EXIT
-> +setup
-
-[Severity: Medium]
-What happens when "ip link add" fails in setup()? Two ways that can
-happen are vcan0 already existing, or CANIF being exported as a real
-CAN device such as can0.
-
-setup() then runs exit $ksft_skip. The EXIT trap is already armed, so
-cleanup() runs:
-
-	ip link set dev $CANIF down
-	ip link delete $CANIF
-
-Won't that take down or delete an interface this script didn't create?
-With CANIF=can0 the hardware CAN interface is set down. With a
-pre-existing vcan0, the user's interface is deleted.
-
-test_raw_filter.sh uses the same CANIF variable and guards the delete
-with:
-
-	if [[ $CANIF == vcan* ]]; then
-
-The new script has no such guard. It also doesn't record whether it
-created the link, and it doesn't use a private netns.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203111103.379929-1-rameshsv06%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203120559.421646-1-rameshsv06%40gmail.com
