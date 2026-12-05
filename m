@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796434041;
-	b=OfatKZIs9AHH/xutx7XI/wIcLXG8EGsM0QcA+8PlIDmYrGOTLuZ4K6DE/9diWOocApTL
-	 gUzGf7SenT42EYQYn8+luul5s5NoTBVfgi11cgkM/3gBfN0lVrFalNIwI3DPTMpSVKIs1
-	 b4PE8fYeEr10mhMCIWWLfWxOfSbbxQ57nXHSH3vRVvuR75TQGVBXWqCVKNRw4BbnPp4LK
-	 1H6MB7dFDjcDKOjjip/7lisIw2Z70oLTK4F+VzZ/92CxKak+z/jki9yJbhWPbb0Isdeot
-	 eTjODJMd/Wm4U0ynjyZ7dLdNCfVypGNKsWrmhyx3XKVnJ448JcLvEidEcp7GKAO3JGA==
+	t=1796434042;
+	b=uAv6E2iVj99efgyU5lJuFcX4mAN+9zYc43XGOTIVYxd2VHG6rpPQ9Yp1ZQugnTX+Wc5C
+	 flVDF25cDlX6t2EcztFzJ9vqeQc0KKSzFckYjqdlzIEKsa9VizG8BqjvZd9bsFAhCjSTE
+	 s1t8XSD17db7LypbF+TwrYfaUQBH6Rp2rtFDUtE0os0fPedNloGE4nUWwIM5J9Oz1IRFI
+	 2JrbHfUwYlJrNUR89SmyI/EtrJJUkxP8StJCYhcEYx3llrFf9ny4yq+RH6m9LlnHP2EYg
+	 V1MWgSh+JB9ZxhW5vZPXqQyYlYigb0hwTHeCqHiQ5swl6eSaQChcjA2OmCcNILhJZsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796434041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796434042;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=yGn4psZyYEuEhnThVaJyaYip15k6Ij0A2W04OsHVW5U=;
-	b=ZqDVh45w09Fa9tvJztukKethAlug8zcg6dHT7ca0NOh5M4hh/iEA8t+ZGlharmdU6FC8
-	 rWMcdngJWuOk6kkM2Eieb/d9kgRf/BjzHNrrRGvPoqTq/ws8thDA/yOv1DHkQKNZtTqdv
-	 KVjFCXQtakeko9KKZLOUZH9nITCSc7U0PeHsgbYvsiPTICCb7qssSGGALRPOVf9yJl92+
-	 3MR8bJCZT+19W0Z2YWGulM6hK6lJYEiQx8/HuTEIf1sTYdchMI55HJ2WCUt1F/eLWOG1r
-	 UsjlK8I/x2dkEY8BzBsWsZfmBLMOyFIwPInEYMhkFxjLrvPVJmXJgaXLK6MaYl8f+tQ==
+	bh=fGwmDV/+b38vhXTqjcEAakHFdgBQrCRB0BMF8k528qs=;
+	b=MyMB5a2PRTQtOM58uxRVwoCAkFqdH/qVjYIOETdGxSnPP7l8YnY/8wPoUTw9l0m5njjg
+	 oBJsF1vocWZWXekmee2HQ0LTLrDldUsy4uNoOEyLRfx/BIYKG9C7ioBmQpcnDwD0g6eVo
+	 /7Ubvs6SzAhePbBU75aNPTRu8SXidU0KU9mKEv5TkyiafCRXKXlH/vJDuVX0acNV9XXtJ
+	 62Eer4Ut1GQhKrdQyQSnlnUo+P+gKgN0ChCgk3VKLeENAwLC47e65HnJ5eJqs7ZwucKqR
+	 r/OacBXuANIcVTdjGNdNcfoDJlEG8spAw6fw0qq5Yp1vDqQhSGCUSkR+EQvurwyws2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ifru6MEM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mt+X6ctG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA4F606A322
-	for <linux-can@vger.kernel.org>; Sat,  5 Dec 2026 01:27:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30964606A322
+	for <linux-can@vger.kernel.org>; Sat,  5 Dec 2026 01:27:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ifru6MEM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E0FDD1F0092B;
-	Sat,  5 Dec 2026 01:27:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mt+X6ctG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B88E51F0092B;
+	Sat,  5 Dec 2026 01:27:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796434041;
-	bh=yGn4psZyYEuEhnThVaJyaYip15k6Ij0A2W04OsHVW5U=;
+	s=k20260515; t=1796434042;
+	bh=fGwmDV/+b38vhXTqjcEAakHFdgBQrCRB0BMF8k528qs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Ifru6MEMZSnxq+4GzEAQMoOL2/B3cQ1IoARvzUummXtP4IDcaRf4prjFwQDLwTA1d
-	 4wCwUrvR32acu5eDkzk2yf2wPHesqraQgDlAhvPV9S/AXnPlGk9smLCZkLFFNKxssi
-	 iARI1OP2+oc2bpLhCKzM2k6XwhrPGhR+JtBB6p+ckyyXFhHtee8c1OGsg1Nk2jBO+P
-	 +qWDwsh78ZgYMCR5N1BEk6fc24WUnpSscKuGyqV6PB/qBbczNRysWHZcpoTl/WcCpQ
-	 iA97FkgHwTNQeShAKbsjfF+nKUvxXpPl6MKlXC5kz7vQ8cuSxhdqNZ8TSBMJKB3RdB
-	 Pk4bGogE4V/ag==
-Subject: Re: [PATCH can-next v5 08/24] can: isotp: add N_As timeout monitoring
- for SF/FF/CF
+	b=mt+X6ctGa16H9/9kKiyzgyRl7W0uK827beKozdYpkeXnv+FK4GoyiFpiHtp2IRx3M
+	 peOeWekMpoAPmtbI/o9xUnL3gXdK6urV5vy0lkOabOQRS4qv5QIOXjZABc59PMo7gd
+	 Gv82NHQ2YSIoN/ZS8FmeTTXZcqYfRApUdKdKjn8dv3brV6gG3ChTumPoeBDFlnoLCL
+	 ZI9T3ykkqQdcwEFX5e85Zb9XC+ZRjmbhIn29M03q3JYwtYMikZ4a8nZgzWLChnTBC6
+	 cwta2tw13VlZUSrIKnWpZIIhQRZ+JXdp1A00g6nmmx55CtlSn1kF3RjmdEf6ShQ4lV
+	 HEPIJlFNjtFhg==
+Subject:
+ Re: [PATCH can-next v5 09/24] can: isotp: add N_Ar timeout monitoring for FC
 From: netdev-bot+sashiko@kernel.org
 To: socketcan@hartkopp.net
 Cc: linux-can@vger.kernel.org, mkl@pengutronix.de, kuba@kernel.org
-Date: Sat, 05 Dec 2026 01:27:20 +0000
-Message-ID: <179643404050.3142.8094561093795801558@kernel.org>
-In-Reply-To: <20261203-getsockopt-memcg-isotp-v5-8-bbe89b3d3b71@hartkopp.net>
-References: <20261203-getsockopt-memcg-isotp-v5-8-bbe89b3d3b71@hartkopp.net>
+Date: Sat, 05 Dec 2026 01:27:21 +0000
+Message-ID: <179643404128.3142.14055274426478600467@kernel.org>
+In-Reply-To: <20261203-getsockopt-memcg-isotp-v5-9-bbe89b3d3b71@hartkopp.net>
+References: <20261203-getsockopt-memcg-isotp-v5-9-bbe89b3d3b71@hartkopp.net>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,153 +68,149 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit fixes a reported protocol timing defect but has no
-  Fixes: tag and no Cc: stable or explicit no-backport statement.
-- [Low] The commit message only says ECOMM 'may be reported earlier'
-  because the echo timeout drops from 2 s to 1 s.
-- [Low] Several comments in net/can/isotp.c still describe the old
-  behaviour after this patch made the local echo and so->echotimer…
+- [Low] Documentation is incomplete, and one new comment overstates what
+  the code does.
+- [Low] A late FC local echo restarts the N_Cr timer even after a CF has
+  already proven that the FC was sent.
 
 --
 
-can: isotp: add N_As timeout monitoring for SF/FF/CF
+can: isotp: add N_Ar timeout monitoring for FC
 
-This commit uses the local echo to supervise the transmission of all SF,
-FF and CF frames with the ISO 15765-2 N_As timeout of 1 s. The FC timeout
-(N_Bs) now starts only after the FF transmission is confirmed, either by
-its local echo or by an early FC. ISOTP_FC_TIMEOUT and ISOTP_ECHO_TIMEOUT
-are replaced by a single ISOTP_TIMEOUT of 1 s.
-
-Closes: https://lore.kernel.org/linux-can/eb5e9618-3dbf-42cb-a635-752ff9fbcb99@hartkopp.net/
-
-> The FF with flow control was not supervised at all and the FC timeout
-> was started with the transmission request of the FF, so that a delayed
-> transmission of the FF shortened the time for the FC of the receiver.
-
-[ ... ]
-
-> Reported-by: Wentian Ye <yewentian395@gmail.com>
-> Closes: https://lore.kernel.org/linux-can/eb5e9618-3dbf-42cb-a635-752ff9fbcb99@hartkopp.net/
-
-[Severity: Low]
-The commit message describes a reported defect, but the patch has no
-Fixes: tag. It also has no Cc: stable and no note saying it should not be
-backported. Should one of these be added?
-
-In the baseline isotp_sendmsg(), the FC timer armed at FF request time
-comes from:
-
-    hrtimer_sec = ISOTP_FC_TIMEOUT;   (866337865f37)
-    tx_hrt = &so->txtimer;            (cf070fe33bfb)
-
-The surrounding send logic goes back to e057dd3fc20f ("can: add ISO
-15765-2:2016 transport protocol").
-
-Other patches in this series either carry Fixes:/Cc: stable (for example
-"can: isotp: do not send FC.OVFLW in listen mode") or explain why they
-don't (for example "can: isotp: check the minimum FF_DL"). This patch also
-changes user-visible timing, since the SF/CF echo timeout drops from 2 s
-to 1 s.
-
-The follow-up "can: isotp: add N_Ar timeout monitoring for FC" does not
-add a Fixes: tag for this either.
+This patch uses the CAN local echo to supervise transmission of the flow
+control frame on the receiver side (N_Ar). The FC skb gets its own uid,
+stored in so->fcecho. When isotp_rcv_echo() sees that echo, it starts
+the CF timeout (N_Cr). Before this change, N_Cr started when the FC
+transmission was requested.
 
 > diff --git a/net/can/isotp.c b/net/can/isotp.c
-> index 2ef4cbc9962ea..368e50bd82fd7 100644
+> index 368e50bd82fd7..d1f98c8d5c851 100644
 > --- a/net/can/isotp.c
 > +++ b/net/can/isotp.c
 
 [ ... ]
 
-> @@ -1007,9 +1015,16 @@ static void isotp_rcv_echo(struct sk_buff *skb, void *data)
->  	/* cancel local echo timeout */
->  	hrtimer_cancel(&so->echotimer);
+> @@ -339,6 +344,9 @@ static int isotp_send_fc(struct sock *sk, int ae, u8 flowstatus)
 >  
-> -	/* local echo skb with consecutive frame has been consumed */
-> +	/* local echo skb has been consumed */
->  	WRITE_ONCE(so->cfecho, 0);
+>  	ncf->flags = so->ll.tx_flags;
 >  
-> +	/* the FF has been sent => start the FC timeout (N_Bs) */
-> +	if (READ_ONCE(so->tx.state) == ISOTP_WAIT_FIRST_FC) {
-> +		hrtimer_start(&so->txtimer, ktime_set(ISOTP_TIMEOUT, 0),
-> +			      HRTIMER_MODE_REL_SOFT);
-> +		goto out_unlock;
-> +	}
+> +	/* set flow control echo tag to start the CF timeout */
+> +	WRITE_ONCE(so->fcecho, csx->can_skb_uid);
 > +
+>  	can_send_ret = can_send(nskb, 1);
+>  	if (can_send_ret)
+>  		pr_notice_once("can-isotp: %s: can_send_ret %pe\n",
+> @@ -352,7 +360,7 @@ static int isotp_send_fc(struct sock *sk, int ae, u8 flowstatus)
+>  	/* reset last CF frame rx timestamp for rx stmin enforcement */
+>  	so->lastrxcf_tstamp = ktime_set(0, 0);
+>  
+> -	/* start rx timeout watchdog */
+> +	/* start rx timeout watchdog for the FC transmission (N_Ar) */
+>  	hrtimer_start(&so->rxtimer, ktime_set(ISOTP_TIMEOUT, 0),
+>  		      HRTIMER_MODE_REL_SOFT);
 
 [Severity: Low]
-The commit message says:
+Is this comment accurate for an FC with overflow status? isotp_rcv_ff()
+sets rx.state to ISOTP_IDLE before it sends the overflow FC:
 
-    As the transmission is now supervised with the N_As timeout of 1 s
-    instead of the former local echo timeout of 2 s, the ECOMM error may be
-    reported earlier.
+net/can/isotp.c:isotp_rcv_ff() {
+	hrtimer_cancel(&so->rxtimer);
+	WRITE_ONCE(so->rx.state, ISOTP_IDLE);
+	...
+	if (so->rx.len > so->rx.buflen) {
+		/* send FC frame with overflow status */
+		isotp_send_fc(sk, ae, ISOTP_FC_OVFLW);
+		return 1;
+	}
+	...
+}
 
-For a standard FF (ISOTP_WAIT_FIRST_FC), isn't the ECOMM for a missing FC
-now reported later rather than earlier?
+isotp_rx_timer_handler() only acts when rx.state is ISOTP_WAIT_DATA. So
+for ISOTP_FC_OVFLW this N_Ar watchdog does nothing.
 
-Before this patch, isotp_sendmsg() armed so->txtimer for ISOTP_FC_TIMEOUT
-(1 s) at the FF send request. With a silent peer, ECOMM came about 1 s
-after write().
+There is a related documentation gap. With this change, an FC whose local
+echo never arrives is reported as ETIMEDOUT by isotp_rx_timer_handler().
+That function still describes the condition as "we did not get new data
+frames in time".
 
-Now isotp_sendmsg() arms so->echotimer for 1 s. Only when the FF echo
-arrives does isotp_rcv_echo() arm so->txtimer for another 1 s. So the time
-to ECOMM is the FF echo latency plus 1 s, which can reach about 2 s under
-bus load.
+The RX error table in Documentation/networking/iso15765-2.rst still reads:
 
-This matches ISO 15765-2, but CAN_ISOTP_WAIT_TX_DONE users and
-applications watching SO_ERROR will see the difference.
+-ETIMEDOUT   timeout of data reception
 
-Could the commit message mention this case too? The follow-up "can:
-isotp: add N_Ar timeout monitoring for FC" does describe the matching RX
-side change ("a delayed transmission of the FC may lead to a later
-ETIMEDOUT error").
+The header comment in net/can/isotp.c also still reads:
+
+ * - RX path timeout of data reception leads to -ETIMEDOUT
+
+The earlier N_As patch in this series updated the TX entries to "flow
+control or local echo reception timeout" for -ECOMM.
+
+Could the RX entries be extended in the same way to cover the FC local
+echo timeout?
+
+>  	return 0;
 
 [ ... ]
 
-> @@ -1308,12 +1321,8 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
->  			/* standard flow control check */
->  			new_state = ISOTP_WAIT_FIRST_FC;
+> @@ -1008,6 +1016,16 @@ static void isotp_rcv_echo(struct sk_buff *skb, void *data)
+>  	 */
+>  	spin_lock(&so->rx_lock);
 >  
-> -			/* start timeout for FC */
-> -			hrtimer_sec = ISOTP_FC_TIMEOUT;
-> -			tx_hrt = &so->txtimer;
-> -
-> -			/* no CF echo tag for isotp_rcv_echo() (FF-mode) */
-> -			WRITE_ONCE(so->cfecho, 0);
-> +			/* set FF echo tag to start the FC timeout (FF-mode) */
-> +			WRITE_ONCE(so->cfecho, csx->can_skb_uid);
->  		}
->  	}
+> +	/* the FC has been sent => start the CF timeout (N_Cr) */
+> +	if (READ_ONCE(so->fcecho) == csx->can_skb_uid) {
+> +		WRITE_ONCE(so->fcecho, 0);
+> +		if (READ_ONCE(so->rx.state) == ISOTP_WAIT_DATA)
+> +			hrtimer_start(&so->rxtimer,
+> +				      ktime_set(ISOTP_TIMEOUT, 0),
+> +				      HRTIMER_MODE_REL_SOFT);
 
 [Severity: Low]
-This isn't a bug, but so->cfecho and so->echotimer now also cover the SF
-and FF, and a few comments in net/can/isotp.c weren't updated.
+What happens if the peer's first CF is handled before this FC echo
+arrives?
 
-struct isotp_sock still says:
+isotp_rcv_cf() restarts so->rxtimer for 1 s on every valid CF, but it
+leaves so->fcecho set:
 
-    u32 cfecho; /* consecutive frame echo tag */
+net/can/isotp.c:isotp_rcv_cf() {
+	...
+	/* start rx timeout, isotp_send_fc() restarts it */
+	hrtimer_start(&so->rxtimer, ktime_set(ISOTP_TIMEOUT, 0),
+		      HRTIMER_MODE_REL_SOFT);
+	...
+}
 
-The comment above isotp_echo_timer_handler() still says:
+When the late FC echo then reaches isotp_rcv_echo(), so->fcecho still
+matches and rx.state is ISOTP_WAIT_DATA, so rxtimer is restarted once
+more. N_Cr then counts from when the echo is processed, not from the last
+CF reception. That stretches the timeout by the echo latency, which is
+always under 1 s.
 
-    /* so->echotimer: fires when a sent CF/SF's local echo does not arrive */
+This ordering looks possible. The echo comes through netif_rx() or the
+driver's TX completion, while the CF comes through the normal RX path.
 
-However, isotp_sendmsg() now arms this timer for the standard FF too, and
-isotp_rcv_fc() cancels it in ISOTP_WAIT_FIRST_FC.
+On the TX side, isotp_rcv_fc() handles the matching case (peer reply
+before our own echo) by clearing the pending tag:
 
-The invariant comments in isotp_send_cframe() and isotp_sendmsg() are:
+	if (READ_ONCE(so->tx.state) == ISOTP_WAIT_FIRST_FC) {
+		hrtimer_cancel(&so->echotimer);
+		WRITE_ONCE(so->cfecho, 0);
+	}
 
-    /* zero'ed by init/isotp_rcv_echo(); reached lock-free via
-    /* cfecho should have been zero'ed by init / former isotp_rcv_echo() */
+A received CF already proves the FC was sent. Should isotp_rcv_cf() clear
+so->fcecho in the same way?
 
-Neither mentions that isotp_rcv_fc() now also clears cfecho:
+The commit message says:
 
-    if (READ_ONCE(so->tx.state) == ISOTP_WAIT_FIRST_FC) {
-            hrtimer_cancel(&so->echotimer);
-            WRITE_ONCE(so->cfecho, 0);
-    }
+    A CF that is received before the local echo of the FC restarts the rx
+    timeout as before.
 
-These comments are still unchanged at the end of the series ("can:
-isotp: introduce CAN_ISOTP_MIN_TX_DL").
+It doesn't say that the late echo restarts the timeout again after that.
+
+> +		goto out_unlock;
+> +	}
+> +
+>  	/* so->cfecho may since belong to a new transfer; recheck under lock */
+>  	if (READ_ONCE(so->cfecho) != csx->can_skb_uid)
+>  		goto out_unlock;
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-getsockopt-memcg-isotp-v5-0-bbe89b3d3b71%40hartkopp.net
