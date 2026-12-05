@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796434038;
-	b=mtOJx0Uu3pdpmraMQCM16aOqVCP5QFIk0DlNGynuTG3YBmUJcJwkz/z72JizPW4QLyP3
-	 /IT6GN7yR2Y9f1b40djv/AJDrkMGqW6sfTVNh9Wy3Ms1uzEF78Uy4s7fPIye5Ev+LLgQF
-	 nM3R9BUDu6RfdFoExJaTboSvS9SRbqTGgRDMtVMOTpz85ooABsV3d2XpO/XuCmmFaJfCd
-	 No7ne9PUdSEn00zrqXMzXPzbJaAhL8R+mKu3HOyIy2wi0IORMMMfBjkQ8FidJm3/u3ZPZ
-	 5MFatMq1hV6/sF4VRwLh38JIumHzW/9WAjWfLmIi4uv8VCnMcVw991Do9I8SCQLSWFg==
+	t=1796434039;
+	b=XDL+1k7L3I6r5VUydZZFKJZj73cH4G67oXI1sf/wd78/wCBdMPk9lZqX8KLN18tAk/UC
+	 tLtLTclHRgTtVFetJ1UMARKaaIbH5/zEmiFnMYcJsB6tp1iT1bYABTMUucy1T/G6oueua
+	 eX5j+TpKGTl5XwM+Axmo6APFGAAobwFd6WI+ex4p+tgTOk2uEq0u+u/E7/6cwz+lreJ2z
+	 GbPrME845OWgW6ie8c3J67ust451ykITYca0DGQuOi85i2EHnxWtDu7GB65ztYZjeaP+P
+	 tBC8oTUt9prYYZh36kN1nGraIwF9A257ll0SEcKTh6siW0zbX+QOb52qJLZWZTyd2Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796434038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796434039;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=7HdhwpZX7aVsHRbb7+6kME0t7f5+iHfSMrZ4LxSJZsM=;
-	b=wYqWDU/y2GavzxdF1Z8OGJo0NT8hWwLm7xHN2Jv8+mopZtPKd0DuOcAln33j/9g9SNj3
-	 +gnw3IIlmMtQSp+mMj/JOQMauGZk6Sbl+7YGEBB58NXuo8VFu8fqFGtJhvI0AzYrIzM0H
-	 JTNaUVAA0m+QG1PaHRklEjxIK7h7EjfyOjYyltihx9FTld4D4r6ryC2WaaN+1v2fhEuJM
-	 Dz+I0NBbP5Sao8tpxBcVEhTR4fYPqtoWWHhy3N1Ri/FBdJHTMKJAv4g94NKCqIR0TGwUZ
-	 pf8bbuFQF/b8St8P75MLNmURq+1FF47RDzOAgNQC1+47kjow6FMG4AO7dw6PN1BZm0g==
+	bh=Bb8bKAa5YEBMuMTq5UA2UlJ6myvJRLeqAsfMmJnjOcE=;
+	b=pPvGLPx/GerC/2WogqLa10ngT9gLjqc9IAePz1oI6VkpGV65Yqz5CZ+eQH1D4E6NNvwS
+	 U1DM02vN/RVVhsjIK8xHyj59WfpwncPeQZiUPoQSsstzPlo5L6E9rsLkKkueDgPaumuYb
+	 nnl+iM5i/zDdICi58DnyD8NONfcKqa/a8fgyEz52GPjXo5YOnOQVqF2K7iYy/wVIl8J3L
+	 BaW0g1eUUspGt89nkWmpkw4exOQssX21cl4zZM0AHORIMr23YShNjWMyFnW3cULyMYIsF
+	 pmnHr9dOYwpWrbDRusqLpq+JwtcaMnYY1btbcf6VQRMh9kpFtVKB5F/gwqxEgfIWT7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2Jcpv03;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Bz2/U/Ll";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A3A606A322
-	for <linux-can@vger.kernel.org>; Sat,  5 Dec 2026 01:27:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F0B3606A322
+	for <linux-can@vger.kernel.org>; Sat,  5 Dec 2026 01:27:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2Jcpv03
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 734F01F0092B;
-	Sat,  5 Dec 2026 01:27:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bz2/U/Ll
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45B471F0092B;
+	Sat,  5 Dec 2026 01:27:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796434038;
-	bh=7HdhwpZX7aVsHRbb7+6kME0t7f5+iHfSMrZ4LxSJZsM=;
+	s=k20260515; t=1796434039;
+	bh=Bb8bKAa5YEBMuMTq5UA2UlJ6myvJRLeqAsfMmJnjOcE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=O2Jcpv03zaIEyb8WjwaLCEew+BkrrqPP2436gluVGE9Ny9wWd02gw3Y3uykxOLxA6
-	 FYAnm2luPk/b+wvtYrSLspjCNCOMH8pzCheTkJmva8RxOOQeWh/vEIM4XSeJrF/OrV
-	 Mj1A4368yoYFbDXlKTsybvS79E6ZLFVU7/HRpNaspFSCMJ7W4Pn5z5vnkloBNoCoXR
-	 BOTVsqgm/zLKTkyATUdyRZdp4luOageRAaG/QdxqOu7ECvd2rbruxA5Bab4ikQw5xI
-	 /mJZbg8gVdkTuPlr1OWD3cuuniCCfek7MGuDsObojya2SHHtDkTr0yXqKk+bVFkdph
-	 hjcYoHtfEH6vQ==
-Subject:
- Re: [PATCH can-next v5 04/24] can: isotp: do not send FC.OVFLW in listen mode
+	b=Bz2/U/LlNVltw6RXwmJU0KDwDIIcVAW59n8cbZmx8foIJPLAhZn4nZF9AlesTJYCu
+	 q+8nM16BWqUd7KuxSJmVdm9zSmEaFt9PagbH/JSuvXCe7lkIcrqc3cDqRolmxLeTmq
+	 wFJVjotF50meHEWGMX3bTm1pQGAEmMezB0HAruH/uquRERAbVb2Se4TcVoZm++Ou7m
+	 q9inGIsNWnObk4UHGKZedXdFi0ab8dk0mH3smrnozkTGNCAHzxDCuxUPI+Y7uhXsE/
+	 zfEDwqX2pUYC4wHIbUTtBYSvggAAHeFQ8JDkuuHTnjo2Pp1M+V1e+w9/VEazkuYM8F
+	 q+qCD8F6Rf4Mw==
+Subject: Re: [PATCH can-next v5 05/24] can: isotp: check the CAN_ISOTP_OPTS
+ values before applying them
 From: netdev-bot+sashiko@kernel.org
 To: socketcan@hartkopp.net
 Cc: linux-can@vger.kernel.org, mkl@pengutronix.de, kuba@kernel.org
 Date: Sat, 05 Dec 2026 01:27:18 +0000
-Message-ID: <179643403805.3142.6130284252643886346@kernel.org>
-In-Reply-To: <20261203-getsockopt-memcg-isotp-v5-4-bbe89b3d3b71@hartkopp.net>
-References: <20261203-getsockopt-memcg-isotp-v5-4-bbe89b3d3b71@hartkopp.net>
+Message-ID: <179643403883.3142.4950991542041862335@kernel.org>
+In-Reply-To: <20261203-getsockopt-memcg-isotp-v5-5-bbe89b3d3b71@hartkopp.net>
+References: <20261203-getsockopt-memcg-isotp-v5-5-bbe89b3d3b71@hartkopp.net>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,78 +68,69 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] This patch moves the CAN_ISOTP_LISTEN_MODE check out of
-  isotp_rcv_ff() and isotp_rcv_cf() and into the top of isotp_send_fc().
+- [Low] The commit message of "can: isotp: check the CAN_ISOTP_OPTS
+  values before applying them" says neither whether this is a fix nor…
 
 --
 
-can: isotp: do not send FC.OVFLW in listen mode
+can: isotp: check the CAN_ISOTP_OPTS values before applying them
 
-A socket in CAN_ISOTP_LISTEN_MODE could send a FC.OVFLW frame on the bus
-from isotp_rcv_ff() when FF_DL exceeded its receive buffer, because the
-listen mode check was only done before the FC.CTS sends. This patch moves
-the listen mode check into isotp_send_fc() so that no flow control frame
-of any kind is sent in listen mode.
+This patch makes isotp_setsockopt_locked() check the broadcast flags in
+the local copy of the CAN_ISOTP_OPTS values before they are copied into
+so->opt. A setsockopt() call with more than one broadcast flag set is now
+rejected with -EINVAL and leaves all socket options unchanged. hweight32()
+is used so that more flags can later be added to ISOTP_ALL_BC_FLAGS.
 
-> diff --git a/net/can/isotp.c b/net/can/isotp.c
-> index 3b83507a8c21b..650d93e84c8eb 100644
-> --- a/net/can/isotp.c
-> +++ b/net/can/isotp.c
-> @@ -294,6 +294,10 @@ static int isotp_send_fc(struct sock *sk, int ae, u8 flowstatus)
->  	struct isotp_sock *so = isotp_sk(sk);
->  	int can_send_ret;
->  
-> +	/* no creation of flow control frames in listen mode */
-> +	if (so->opt.flags & CAN_ISOTP_LISTEN_MODE)
-> +		return 0;
-> +
->  	nskb = alloc_skb(so->ll.mtu, gfp_any());
->  	if (!nskb)
->  		return 1;
-> @@ -643,10 +647,6 @@ static int isotp_rcv_ff(struct sock *sk, struct canfd_frame *cf, int ae)
->  	hrtimer_start(&so->rxtimer, ktime_set(ISOTP_FC_TIMEOUT, 0),
->  		      HRTIMER_MODE_REL_SOFT);
->  
-> -	/* no creation of flow control frames */
-> -	if (so->opt.flags & CAN_ISOTP_LISTEN_MODE)
-> -		return 0;
-> -
->  	/* send our first FC frame */
->  	isotp_send_fc(sk, ae, ISOTP_FC_CTS);
->  	return 0;
-
-[Severity: Low]
-This isn't a bug, but the comment just above this hrtimer_start() in
-isotp_rcv_ff() is now misleading in listen mode:
-
-	/* start rx timeout, isotp_send_fc() restarts it */
-	hrtimer_start(&so->rxtimer, ktime_set(ISOTP_FC_TIMEOUT, 0),
-		      HRTIMER_MODE_REL_SOFT);
-
-	/* send our first FC frame */
-	isotp_send_fc(sk, ae, ISOTP_FC_CTS);
-
-The new early return at the top of isotp_send_fc() happens before the
-so->rx.bs reset, the so->lastrxcf_tstamp reset and the
-hrtimer_start(&so->rxtimer, ...) at the end of that function. In listen
-mode isotp_send_fc() never restarts the rx timer.
-
-Before this patch the explicit CAN_ISOTP_LISTEN_MODE return sat between
-the comment and the call, so the skip was visible. Now the call site reads
-as if the restart always happens.
-
-isotp_rcv_cf() has the same comment above its hrtimer_start(), followed
-by the same isotp_send_fc() call once the blocksize is reached.
-
-The runtime behaviour doesn't change, since the timer the caller just
-armed is still the one that applies in listen mode. Could the comments in
-both functions mention that the restart is skipped in listen mode?
-
-The later N_Ar monitoring patch in this series changes the timer value to
-ISOTP_TIMEOUT, but it keeps the same comment and the same early return,
-so the mismatch is still there at the end of the series.
+> isotp_setsockopt_locked() copies the CAN_ISOTP_OPTS values into so->opt
+> before it checks them. When CAN_ISOTP_SF_BROADCAST and
+> CAN_ISOTP_CF_BROADCAST are set together, CAN_ISOTP_CF_BROADCAST is
+> removed and the remaining options are applied, although -EINVAL is
+> returned to give user feedback on the wrong configuration.
 
 [ ... ]
+
+> Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+
+[Severity: Low]
+Should this patch have a Fixes: tag and say whether it is meant for
+stable?
+
+Before this patch, setsockopt(CAN_ISOTP_OPTS) with both
+CAN_ISOTP_SF_BROADCAST and CAN_ISOTP_CF_BROADCAST set returned -EINVAL.
+By then isotp_setsockopt_locked() had already overwritten so->opt. It
+had removed CF_BROADCAST and applied ext_address/rx_ext_address and
+frame_txtime.
+
+A later bind() still sees SF_BROADCAST in so->opt:
+
+net/can/isotp.c:isotp_register_rxid() {
+	/* no broadcast modes => register rx_id for FC frame reception */
+	return (isotp_bc_flags(so) == 0);
+}
+
+So the rx_id registration is skipped, and getsockopt() returns the
+partly applied options. Any unprivileged user can reach this.
+
+The apply-then-fail block came from 9f39d36530e5 ("can: isotp: add
+support for transmission without flow control"). That looks like the
+right target:
+
+Fixes: 9f39d36530e5 ("can: isotp: add support for transmission without flow control")
+
+The other patches in this series say how they are classified. For
+example, "can: isotp: do not send FC.OVFLW in listen mode" has Fixes:
+and Cc: stable. "can: isotp: read socket options under conf_lock in
+isotp_getsockopt()" states "so this is no fix".
+
+The new check also relies on the option values being copied into a
+local buffer before conf_lock is taken. That copy came with 43c973a0887d
+("can: raw, isotp: copy socket options outside of lock_sock()"). The
+conf_lock itself came from "can: isotp: use a private mutex instead of
+lock_sock()".
+
+If this is meant for stable, could that dependency be noted for
+backporters? If it is meant only as a uAPI tightening, could the commit
+message say so?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261203-getsockopt-memcg-isotp-v5-0-bbe89b3d3b71%40hartkopp.net
