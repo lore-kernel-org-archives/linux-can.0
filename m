@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796594109;
-	b=QNIcn69BDW1yO0PuUZj+pDUE3SuJYisZ5TlRYy30fvkipJeK2oOSZODoFCBi1soBXPad
-	 zLkdudWxHwqhGM++AiboNQl4pSzbjbeTjvVeJPiuWWSZo0GUEAOuSRbUpWsg4ycmvu3a0
-	 Ae3E8f43H5FRO7BFUROYh1hHbZ/gqrgTSHbGzOcKvA3/CFsS7y9NaDg3VYwz96E1HmQQH
-	 F1dlkL7rTrrumj2nBkcjaXJxFzM0W0QL92yGzgpBQ1z7jEFMnrU1RaZegu5Fm6UTT4CGU
-	 xJqfA9Ve84sc/sPSA3bskTEiSWEbGDoqOTRwKMAq9J3IMXUghVZeJAqtLes+sL4YKAQ==
+	t=1796594110;
+	b=Y27EKJbZg0/8RLeuHJGnKMqFjzAD1ZPVEay9LVIpzCI+7tSspksw5NSXclMRyZDBXk3c
+	 QydFJ/0hKXlIcqaVfLtli4dlFdj2PZYKjhU+CWD/KnOUBZQeyrKoxDtdiIGwRIbvvSKEa
+	 U+quZNPuk5sUeVMQQeYNasD0AT1Mz8tFA0fwBpKChdpvBPQ7dJOGNIv9/F8YLHHk0gFuG
+	 f1iVJkNfgoSOqrG6gHWuR99H6uorOKc3CwGGeQhRwYaI5PL0myKQEqaxCuPpurp0y3Pu4
+	 moEKeXKfClC8s0T7F/OKc/4t8cJb62N6F3fqdp+VxsEeRd0FjQJq2ZHjBvn0dB6G0Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796594109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796594110;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=iUwyoUI2p3022jbsQEtOp4mKSTHd/460H4bGVeyk+ZQ=;
-	b=seQxAplDK63ks/oIHlWRKcPxy1+glDFxtF29mK+uD1naSWju9vqniq8rS931hjFFbFRx
-	 xZ5JGZlTKCMGJdtnKkeNKd+2DXRm/kl5BvnciuJOGlnKKZ6HvE3KfCvDK0uP+NhY+rJeS
-	 TBzP9ZWECocxG2mUQ5S5WFw5ODHYC5utN57tVxdhrmPBwQA6JUuwZnkdUVC+efjdhnvNG
-	 6XA+2s5A1dMtloY0NfyKzBiEvvsIwSOpauwleN2FWFAoxeIKAayqbCFJdO4l8UMa9lhrR
-	 KtnE/RnIijdgLpom1EjAJ3sJD63ETggcp6pZFfTXH/YyXZoFHqA7Zba9pEHs0aSZ+Tg==
+	bh=1sCrWJq4ZdNpgbo6mnxGiR7/4GmiU74wO8oPL6i4EHw=;
+	b=vSY+k78W2lDm92ZCivbisLQ7n77jJm2e/6pWN3QtVPpp7eoj5ON98UolJudTIO3T4FiL
+	 JJDA1wsloFBaLpveNVLB2+cmgx9tzGHSi5uhBBard9K5bU8HZ2J6GtDSlIkfOS0NvXxxd
+	 LPc5Xs6I8B/BXuhRcPCshdCarlRNmMstryU9ivuhrItw9LeQXiClJFpHg8yzbmWdu/4Vw
+	 UleHgrjWde2iPWAWdRu8ueinVnoFyrF7ESQrhima0kpsdmJLBMlv0MkS8Y4s8nC+oq1Sl
+	 qNrWHPflNC5OWyjkQUqLFFknaDTkT5vLz65kW2RXlps2PbJdfZHI/N2WZbhpl0M3OLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fza6k2eU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z58u1WJo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80C87606A31F
-	for <linux-can@vger.kernel.org>; Sun,  6 Dec 2026 21:55:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FAE9606A32F
+	for <linux-can@vger.kernel.org>; Sun,  6 Dec 2026 21:55:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fza6k2eU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DB091F00A07;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z58u1WJo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D45F11F0093B;
 	Sun,  6 Dec 2026 21:55:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796594109;
-	bh=iUwyoUI2p3022jbsQEtOp4mKSTHd/460H4bGVeyk+ZQ=;
+	s=k20260515; t=1796594110;
+	bh=1sCrWJq4ZdNpgbo6mnxGiR7/4GmiU74wO8oPL6i4EHw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Fza6k2eUxeS2VsrJES4eBH+3QHhaZstUBqwIh/gEn7z1vk/BCvZKt6X2nQYQycF8H
-	 BprijAGHONSp5Lo5rW34/cfsyu2yp9GiJvanTlLDomU5ydRKJUcd0Q1/i9LfDR2Fue
-	 jVI56iUpjbiSOLxR7I88D/FHJXw8R2LFevUWW+RmSihj5vwqZX2FF0oxKwnAQNE39+
-	 qb8T3nrAHYF+CQesRYQSZSVDKOZ1GFiHtnWNMvpzB2y1XkhQFJjtJJpKboM6LD+kc7
-	 nehhdTWl0muSuEA8Tqm1MXKK+/NB81TsLxf438J6y12P7NTJ6Z+qc2bJ379Neojawe
-	 kYcK4gtjh3hxw==
-Message-ID: <sashiko-outbox-252909@kernel.org>
+	b=Z58u1WJog/u41ZH9jqmbFTYHD2v7ffXTyt/QyctX6mycJo5CqyynIpL6+mzfcUSv8
+	 st0lVFLKkJbkgeUsmcNux/zeX8Bu5AmS13y07v9Aw/G4wPpToikOwWIjZ71I3lY2If
+	 GLVKjMvSZr/e97vnrulhEWoe3E0xKSwmBWcPQxeQhxzlQGecECC5c8l/YAskQ/RUXm
+	 TXipsMbJp5uQqcQ1zLIGi/O5oULdpEZIPqy/79eWsVoMLEmaRlEnG+vJ53iOmKf96Z
+	 II1fkca3SGtPRz4IEZAz8xGhGr3jeJOqI7IkGOwlXAAr0gJs9Fqm+LP/U6AMEv2v39
+	 +8KOJfBmsuIpQ==
+Message-ID: <sashiko-outbox-252922@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 04/24] selftests: can: add J1939 socket option
- and metadata tests
+Subject: Re: [PATCH net-next 17/24] can: peak_usb: register the netdevs only
+ once all channels are set up
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Marc Kleine-Budde" <mkl@pengutronix.de>
 Cc: linux-can@vger.kernel.org, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
  Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261206173931.2992820-5-mkl@pengutronix.de>
+In-Reply-To: <20261206173931.2992820-18-mkl@pengutronix.de>
 References: <20261206173931.2992820-1-mkl@pengutronix.de>
- <20261206173931.2992820-5-mkl@pengutronix.de>
+ <20261206173931.2992820-18-mkl@pengutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 21:55:08 +0000
+Date: Sun, 06 Dec 2026 21:55:09 +0000
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -64,77 +64,108 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] selftests: can: obsolete setsockopt workaround in
-  j1939_set_flag_ok()
+- [Medium] can: peak_usb: RX decoders race with register_candev() on
+  sibling channel
 --
 
-commit 5b36962a80d7823a8be8acb07bb909e3e34337c9
-Author: Oleksij Rempel <o.rempel@pengutronix.de>
+commit d0f1d1ae1db7ccf9a233c39032f796b4f5db0313
+Author: St=C3=A9phane Grosjean <s.grosjean@peak-system.fr>
 
-selftests: can: add J1939 socket option and metadata tests
+can: peak_usb: register the netdevs only once all channels are set up
 
-This commit adds a selftest for J1939 socket options and send metadata,
-covering SO_J1939_FILTER, SO_J1939_SEND_PRIO, unconnected sendto(),
-wrong-family bind(), SO_J1939_ERRQUEUE TX-completion ACKs, and
-getsockopt() round-trips.
+This commit defers register_candev() from peak_usb_create_dev() to
+peak_usb_probe() so that all channels of an interface are initialized
+before any of their netdevs are exposed. It tracks registered channels
+with PCAN_USB_STATE_REGISTERED so peak_usb_disconnect() only unregisters
+channels that were registered.
 
-Link: https://patch.msgid.link/20261130-j1939-selftests-v7-4-2491693ccb8d@p=
-engutronix.de
+Link: https://patch.msgid.link/20261126-canfd_check_channel_idx-v9-7-abe009=
+9b4585@peak-system.fr
 
-> diff --git a/tools/testing/selftests/net/can/j1939_helpers.c b/tools/test=
-ing/selftests/net/can/j1939_helpers.c
-> index 1045575a8a4ef..c705a89577760 100644
-> --- a/tools/testing/selftests/net/can/j1939_helpers.c
-> +++ b/tools/testing/selftests/net/can/j1939_helpers.c
-> @@ -503,6 +503,65 @@ bool recv_cm_cmd_ok(int raw, uint8_t want_pf, uint8_=
-t want_da, uint8_t want_sa,
->  	return frame->data[J1939_CM_CMD_OFF] =3D=3D want_cmd;
->  }
-> =20
-> +bool j1939_set_flag_ok(int s, int optname, int val)
-> +{
-> +	return setsockopt(s, SOL_CAN_J1939, optname, &val, sizeof(val)) >=3D 0;
-> +}
+> diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_core.c b/drivers/net/c=
+an/usb/peak_usb/pcan_usb_core.c
+> index f5c39b43b0fa1..e5198ec5c760d 100644
+> --- a/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+> +++ b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
 
 [ ... ]
 
-> diff --git a/tools/testing/selftests/net/can/j1939_helpers.h b/tools/test=
-ing/selftests/net/can/j1939_helpers.h
-> index 0235d8ce2a8e7..bc4ffeea06c4a 100644
-> --- a/tools/testing/selftests/net/can/j1939_helpers.h
-> +++ b/tools/testing/selftests/net/can/j1939_helpers.h
-
-[ ... ]
-
-> @@ -279,6 +281,30 @@ bool recv_for_peer_ok(int raw, uint8_t want_pf, uint=
-8_t want_da,
->  bool recv_cm_cmd_ok(int raw, uint8_t want_pf, uint8_t want_da, uint8_t w=
-ant_sa,
->  		    struct can_frame *frame, int timeout_ms, uint8_t want_cmd);
+> @@ -1117,13 +1104,40 @@ static int peak_usb_probe(struct usb_interface *i=
+ntf,
 > =20
-> +/*
-> + * Set the J1939 flag option optname (SO_J1939_PROMISC or SO_J1939_ERRQU=
-EUE)
-> + * to val. A stack bug makes setsockopt() return val instead of 0 on suc=
-cess
-> + * (j1939_sk_setsockopt_flag()), so any value >=3D 0 counts as success.
-> + */
-> +bool j1939_set_flag_ok(int s, int optname, int val);
+>  	for (i =3D 0; i < peak_usb_adapter->ctrl_count; i++) {
+>  		err =3D peak_usb_create_dev(peak_usb_adapter, intf, i);
+> +		if (err)
+> +			goto lbl_disconnect;
+> +	}
+> +
+> +	/* register the netdevs only once all the channels are set up: the
+> +	 * channels of an interface share resources (command buffer, firmware
+> +	 * info, ctrlmode copied from the 1st channel...) that must not be
+> +	 * used through a netdev while a sibling is being initialized.
+> +	 */
+> +	for (dev =3D usb_get_intfdata(intf); dev->prev_siblings;
+> +	     dev =3D dev->prev_siblings)
+> +		;
+> +
+> +	for (; dev; dev =3D dev->next_siblings) {
+> +		err =3D register_candev(dev->netdev);
+>  		if (err) {
+> -			/* deregister already created devices */
+> -			peak_usb_disconnect(intf);
+> -			break;
+> +			dev_err(&intf->dev, "couldn't register CAN device: %d\n",
+> +				err);
+> +			goto lbl_disconnect;
+>  		}
+> +		set_bit(PCAN_USB_STATE_REGISTERED, &dev->state);
 
-[Severity: Low]
-Is this workaround in j1939_set_flag_ok() still needed?  Commit
-f8308e0e3715 ("can: j1939: return 0 instead of user value in
-j1939_sk_setsockopt_flag()") already fixed j1939_sk_setsockopt_flag() to
-return 0 on success in this tree.
+[Severity: Medium]
+Can RX URB handlers for an already-registered channel race with
+register_candev() on a sibling channel?
 
-Accepting any return value >=3D 0 (and special-casing flag options in
-sockopt_roundtrip()) prevents the selftest from catching a regression of
-that fix and leaves the comment contradicting current kernel behavior.
+peak_usb_create_dev() now runs dev_init() for every channel before the
+registration loop, so pcan_usb_fd_init() and pcan_usb_pro_init() publish
+usb_if->dev[1] while channel 1 is unregistered. Once channel 0 registers,
+userspace can open it and start RX URBs while channel 1 is registering.
 
-Requiring setsockopt() =3D=3D 0 uniformly removes the special case; if
-tolerating older unfixed kernels is intentional, the comment can note
-that the bug has been fixed.
+The decoders in pcan_usb_fd_decode_*() and pcan_usb_pro_handle_*() only
+check READ_ONCE(usb_if->dev[ctrl_idx]) without checking
+PCAN_USB_STATE_REGISTERED or PCAN_USB_STATE_STARTED on the target channel:
+
+CPU0 (probe)                      CPU1 (open / RX URB)
+peak_usb_create_dev(ch1)
+  pcan_usb_fd_init()
+    usb_if->dev[1] =3D dev1
+register_candev(dev0->netdev)
+                                  peak_usb_ndo_open(dev0->netdev)
+                                    peak_usb_start(dev0)
+register_candev(dev1->netdev)
+  register_netdevice()
+    dev_get_valid_name()          peak_usb_read_bulk_callback()
+    dev1->netdev->ifindex =3D ret     pcan_usb_fd_decode_status()
+                                      dev =3D READ_ONCE(usb_if->dev[1])
+                                      alloc_can_err_skb(dev->netdev)
+                                        <-- data race on ifindex / name
+    WRITE_ONCE(reg_state, ...)        can_bus_off(dev->netdev)
+                                        netif_carrier_off(dev->netdev)
+                                          <-- races on reg_state
+
+On the normal path this causes data races on dev1->netdev->name, ifindex,
+and reg_state, and mutates dev1->can.state and stats before registration
+completes.
+
+If netif_carrier_off() sets __LINK_STATE_NOCARRIER before register_candev()
+and sees NETREG_UNREGISTERED on a failed netdev_register_kobject(),
+linkwatch_fire_event() queues dev1->netdev on lweventlist.
+
+peak_usb_disconnect() then skips unregister_candev() because
+PCAN_USB_STATE_REGISTERED is unset and frees dev1->netdev via
+free_candev(), leaving a use-after-free in __linkwatch_run_queue().
+
+Checking PCAN_USB_STATE_REGISTERED (or PCAN_USB_STATE_STARTED) on the
+target channel in the decoders would avoid touching an unregistered sibling.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206173931.2992=
-820-1-mkl@pengutronix.de?part=3D4
+820-1-mkl@pengutronix.de?part=3D17
