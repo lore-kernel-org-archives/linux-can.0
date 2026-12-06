@@ -1,46 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.181.97.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796524078;
-	b=DTuMAWOT/k4v1ypwRCqm2a286kC6l2He2zUrmwNvy7lnXKWFKGPKzMamXGoK98Ox5Lnd
-	 SAxsYZ9RJ0yT2vreScWJT6vaIm1ueTWJQRBZCV2KsnBU/ZaWNzi3cY5hrCFIFbtVqph6D
-	 bIY8QavNAEyJjBWbk2isF/TyBO53cnnnG+YcuCYbUgaAWY7ECK/cl1IKfPbPHLVGKg7xm
-	 qB6BIQ3uy95/1Ba+vxUzCCIFiAbgMY6JZOGiXnHn9h074bK+lyOfxEI7xmGLubVDO8kDt
-	 aXtrPdOv0pccRNrRBZdlIn5r9kjLwFJmTy654gRW3bB/h7XMI8W22wJ0Tr/+SVyiJXQ==
+	t=1796525127;
+	b=Tfmx35sea4nmbtHxzV7OBJ1MmVZBj+8l/9q/71xJIvRPRfKdOXn1Fft/sOeSMVqmqDYB
+	 buhSq9BB7/bu2z763AdfuqpEPGDycivk9tBubzOs4nimb3lz3EGwWPkufBiyNu9nQIZIh
+	 WlP1N8G1S5UtXXH44B4ldMvYxvqn6nuT1iuc/3tmvuWN29YHhxyCAz02OgOQHDhlZ2s81
+	 i+DvixQdu8pwMvnKPdVZaAm4WhFNAICAHmzLE9FHlgrTCZzsi9oBhTam3KaVJtF/pzhxA
+	 L1Pw21ZnymAFHyqhKuVp+1zeUzZB41wjw2WikUaegwDRxqp6T4M1mKbZTr8g712NxuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796524078;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Content-Language:To:From:Subject:Content-Type:
-	 Content-Transfer-Encoding:X-Anti-Virus-Server:X-Virus-Status;
-	bh=dyUkeWZs6nvzlQilMsFOQkVEUdGD8bJbYg/nplgWOpk=;
-	b=4NTDivB0xWzWP2DF35a9M+53qWGuaFMq8E7mm18hXV6uvYUQeHHthsy7nLGhsCrCl/eP
-	 +kvRq0SeBaiuWzkFIHYh2lMMdN9uo2QxRZekpIDlVREkb0G+KsCyPLruIFXMh4BBORLQN
-	 nNEBOaMOpttb+ulWEBaLlBOG5DESlFe3MF3+RPZ2s3eunL7M6WRawDSgRJ0uasYsODqOz
-	 LkLucwsNZLyXmWaO4SqlPQTMegGZazBuGKoi+tg1PV6obIN0F+CutD86NJ0LYtRdokYK+
-	 /pNeyAT8HO5nDEWQPR53olPCgyse53HRNbSwbz6b6ZRgcCnk1SWhVlj6vew2X15BIDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796525127;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=rHZwSiQS3RAdP6iOp0dYRL7Kobjn1TV01WeMhRgiESU=;
+	b=ERP9XWbOoRsT3tuKpzf9HRfsrOUO9BtfljIo0eVeMLUrhaorAHMpuZj75dmmr+Hxz6Yj
+	 aNWeRmxh1LyKuU0wBhF8/p6YVYs3AE0Zp6dTFzCAo9PhsudDpzVQDnoemKmCpf14R93Ob
+	 tEWVR0LuCgM6/wkndJyfLF9n93kYowHLcEL6HAyMH0PuBuoxoUHgwJr/IbMOrRfIX84VN
+	 3+6/LomQmU7asWQ+e7pmkRSB9US6S+XMobuCVvBZ+JnQsWx3X8B2cAsnvcs8l9r1TWLDC
+	 iCKXXTbk9A9YBCHTex/T3PacgSIMkpmJuDY+s/LVQdfEImk9nWWVeWetU8n/1P25ZQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=I-love.SAKURA.ne.jp;
-	spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp;
-	arc=none smtp.remote-ip=202.181.97.72
-Received: from www262.sakura.ne.jp (www262.sakura.ne.jp [202.181.97.72])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QB4XReby;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8349B606A31F
-	for <linux-can@vger.kernel.org>; Sun,  6 Dec 2026 02:27:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8349B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=I-love.SAKURA.ne.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp
-Received: from www262.sakura.ne.jp (localhost [127.0.0.1])
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6B62Rmeo051379
-	for <linux-can@vger.kernel.org>; Sun, 6 Dec 2026 11:27:48 +0900 (JST)
-	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
-Received: from [192.168.1.6] (M106072072000.v4.enabler.ne.jp [106.72.72.0])
-	(authenticated bits=0)
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6B62Rmiu051376
-	(version=TLSv1.2 cipher=AES256-GCM-SHA384 bits=256 verify=NO)
-	for <linux-can@vger.kernel.org>; Sun, 6 Dec 2026 11:27:48 +0900 (JST)
-	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
-Message-ID: <9118bc1c-d410-4db1-a19c-c522c18c2b03@I-love.SAKURA.ne.jp>
-Date: Sun, 6 Dec 2026 11:27:48 +0900
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA95F606A337
+	for <linux-can@vger.kernel.org>; Sun,  6 Dec 2026 02:45:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QB4XReby
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53D961F00A11;
+	Sun,  6 Dec 2026 02:45:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796525127;
+	bh=rHZwSiQS3RAdP6iOp0dYRL7Kobjn1TV01WeMhRgiESU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QB4XRebyGPS9ArNXtGscfVrFKbFsLUBfFNp/BjfXQUk3vqCqCd/5B0EL7OETKUT41
+	 Jn3iJKkmLWv97iHkp3vhrvkUhno5Sp8E2mchWH2/NqReuVDBl994dlkxeEYSHVVLKo
+	 2wA1md2vDr9SsZt3VtMhPmuK7vCqAyGQN6ORKMz2Zbi0ov/62I0vLpivjBzNoW/ENY
+	 0juiHkABaj6Ml1F2A9Rpd2cPp0qFFvmpBNdPNL+X2gVhlkf99h8o8jd8E/1T7XVhBq
+	 oVbh8axw/WnuNZT1RzlqlBCWxPIPMaXdZ65o8L4x8XvHS1z8UpINL2vsf3voTP2/D4
+	 +3puH0KY6ynrg==
+Message-ID: <sashiko-outbox-252079@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v17] can: j1939: fix "struct j1939_ecu" refcount leak
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tetsuo Handa" <penguin-kernel@I-love.SAKURA.ne.jp>, linux-can@vger.kernel.org
+Cc: "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
+ Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
+In-Reply-To: <9118bc1c-d410-4db1-a19c-c522c18c2b03@I-love.SAKURA.ne.jp>
+References: <9118bc1c-d410-4db1-a19c-c522c18c2b03@I-love.SAKURA.ne.jp>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 06 Dec 2026 02:45:26 +0000
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -49,156 +59,118 @@ List-Subscribe: <mailto:linux-can+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: linux-can@vger.kernel.org
-From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
-Subject: [PATCH v17] can: j1939: fix "struct j1939_ecu" refcount leak
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Anti-Virus-Server: fsav115.rs.sakura.ne.jp
-X-Virus-Status: clean
 
-* Problem 1
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] can: j1939: missing rcu_barrier() in j1939_module_exit() for
+  call_rcu()
+- [Medium] can: j1939: missing rcu_barrier() for __j1939_ecu_release()
+  call_rcu()
+--
 
-syzbot is reporting "struct j1939_ecu" refcount leak, for
+commit 72f10982ed821fa0b2b5d890bf51c72e33be31e3
+Author: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 
-  j1939_ecu_get(ecu);
-  priv->ents[ecu->addr] = ecu;
+can: j1939: fix "struct j1939_ecu" refcount leak
 
-in j1939_ecu_map_locked() from j1939_ecu_timer_handler() can succeed
-even after
+This commit makes j1939_ecu_map_locked() a no-op once priv->rx_kref
+reaches zero and defers the body of __j1939_ecu_release() to an RCU
+callback via call_rcu().
 
-  priv->ents[ecu->addr] = NULL;
-  j1939_ecu_put(ecu);
+Link: https://lore.kernel.org/all/ffdcdd9a-408b-40a0-bbb6-652900766b26@I-lo=
+ve.SAKURA.ne.jp/2-repro.c [1]
+Link: https://lore.kernel.org/all/aa93c245-399c-499b-a89e-dddefbf42fcb@I-lo=
+ve.SAKURA.ne.jp/4-repro.c [2]
 
-in j1939_ecu_unmap_locked() from j1939_ecu_unmap_all() from
-__j1939_rx_release() from j1939_netdev_stop() has completed.
+> diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
+> index eb9a3fd847f42..7f4f854e30296 100644
+> --- a/net/can/j1939/bus.c
+> +++ b/net/can/j1939/bus.c
+> @@ -23,17 +23,24 @@
+>   */
+>  #define J1939_ECU_TIMER_RETRY_WARN 5
+> =20
+> -static void __j1939_ecu_release(struct kref *kref)
+> +static void __j1939_ecu_release_rcu(struct rcu_head *rcu)
+>  {
+> -	struct j1939_ecu *ecu =3D container_of(kref, struct j1939_ecu, kref);
+> +	struct j1939_ecu *ecu =3D container_of(rcu, struct j1939_ecu, rcu);
+>  	struct j1939_priv *priv =3D ecu->priv;
+> =20
+> -	list_del(&ecu->list);
+>  	netdev_put(priv->ndev, &ecu->priv_dev_tracker);
+>  	kfree(ecu);
+>  	j1939_priv_put(priv);
+>  }
+> =20
+> +static void __j1939_ecu_release(struct kref *kref)
+> +{
+> +	struct j1939_ecu *ecu =3D container_of(kref, struct j1939_ecu, kref);
+> +
+> +	list_del(&ecu->list);
+> +	call_rcu(&ecu->rcu, __j1939_ecu_release_rcu);
+> +}
 
-Fix this problem by making j1939_ecu_map_locked() no-op
-when __j1939_rx_release() was already called (indicated by
-ecu->priv->rx_kref == 0).
+[Severity: Medium]
+Can unloading can-j1939 crash with a use-after-free while
+__j1939_ecu_release_rcu() is still pending?
 
-This hung up was reproduced using a reproducer [1].
+j1939_module_exit() only calls can_proto_unregister() and
+unregister_netdevice_notifier(), neither of which waits for queued
+call_rcu() callbacks to execute.  synchronize_rcu() only waits for RCU
+read-side critical sections to finish, so the module text can be unmapped
+before __j1939_ecu_release_rcu() runs on another CPU:
 
-* Problem 2
+CPU0                                 CPU1
+j1939_sk_release()
+  j1939_local_ecu_put()
+    call_rcu(..., __j1939_ecu_release_rcu)
+  j1939_netdev_stop() /* sleeps */
+                                     sock_put(sk)
+                                       __sk_destruct()
+                                         module_put(THIS_MODULE)
+                                     rmmod can-j1939
+                                       j1939_module_exit()
+                                         can_proto_unregister()
+                                           synchronize_rcu()
+                                         unregister_netdevice_notifier()
+                                       /* module text unmapped */
+__j1939_ecu_release_rcu()  <-- use-after-free
 
-Oleksij Rempel has confirmed using the reproducer [1] that the change for
-problem 1 can cause UAF on "struct j1939_priv" at write_unlock(&priv->lock)
-which follows j1939_ecu_put(ecu) in j1939_ecu_timer_handler(), for
-kfree(priv) is synchronously called from __j1939_priv_release() from
-j1939_priv_put() from __j1939_ecu_release() from j1939_ecu_put(ecu) from
-j1939_ecu_timer_handler().
+Adding rcu_barrier() to j1939_module_exit() (as in bcm_module_exit() and
+cgw_module_exit()) would drain pending callbacks before module unload.
 
-Since ecu->ac_timer runs in HRTIMER_MODE_REL_SOFT, waiting for an RCU grace
-period can make sure that j1939_ecu_timer_handler() is no longer running
-when kfree(priv) is called from __j1939_priv_release() from
-j1939_priv_put(). Therefore, fix this problem by deferring all but
-list_del() in __j1939_ecu_release() to RCU context.
+Also, the commit message under Problem 3 states that synchronize_rcu() in
+j1939_module_exit() can wait for __j1939_ecu_release_rcu() completion;
+that requires rcu_barrier() rather than synchronize_rcu().
 
-Note that this patch intentionally makes two changes at once in order to
-avoid by error applying only "making j1939_ecu_map_locked() no-op" part.
+[ ... ]
 
-* Problem 3
+> diff --git a/net/can/j1939/j1939-priv.h b/net/can/j1939/j1939-priv.h
+> index 5ed4f4b592e36..9e1380becab78 100644
+> --- a/net/can/j1939/j1939-priv.h
+> +++ b/net/can/j1939/j1939-priv.h
+> @@ -43,6 +43,8 @@ struct j1939_ecu {
+> =20
+>  	/* count users, to help transport protocol decide for interaction */
+>  	int nusers;
+> +
+> +	struct rcu_head rcu;
+>  };
 
-Since module refcount is currently associated with lifecycle of j1939
-sockets, we need to make sure that all resources associated with socket
-("struct j1939_priv", "struct j1939_ecu", "struct j1939_session") are
-synchronously destructed before socket is destructed. Otherwise,
-j1939_module_exit() can complete and memory for this module is unmapped
-and cause UAF. This UAF was confirmed using a reproducer [2].
+[Severity: Medium]
+Does fixing Problem 2 need call_rcu() deferral and struct rcu_head rcu in
+struct j1939_ecu at all?
 
-The change for problem 2 at a glance sounds like going against synchronous
-destruction. However, this is a good direction because calling
-synchronize_rcu() from j1939_module_exit() can wait for completion of
-__j1939_ecu_release_rcu(). But addressing this problem is a separate patch.
+j1939_ecu_timer_handler() is the only j1939_ecu_put() caller that holds
+priv->lock without an independent priv reference.  Taking a reference with
+j1939_priv_get(priv) before j1939_ecu_put(ecu) and releasing it after
+write_unlock(&priv->lock) fixes Problem 2 synchronously.
 
-* Problem 4
+Keeping call_rcu() widens the module-unload use-after-free window to
+seconds on CONFIG_RCU_LAZY=3Dy kernels unless j1939_module_exit() calls
+rcu_barrier().
 
-Since j1939_ac_recv() and j1939_ac_fixup() are calling j1939_ecu_put()
-without priv->lock held for write, list corruption might happen at
-list_del() if the last user called j1939_ecu_put() without priv->lock held
-for write.
-
-But the change for problem 2 does not defer list_del() to RCU context, for
-deferring list_del() to RCU context can cause readers to find ECUs which
-have already reached __j1939_ecu_release().
-
-We haven't decided how to address this problem (moving list_del() to
-__j1939_ecu_release_rcu() where we can hold priv->lock for write and asking
-readers to check ecu->kref > 0, or keeping list_del() in
-__j1939_ecu_release() and making sure that all j1939_ecu_put() callers are
-holding priv->lock for write), but either way a separate patch.
-
-Link: https://lore.kernel.org/all/ffdcdd9a-408b-40a0-bbb6-652900766b26@I-love.SAKURA.ne.jp/2-repro.c [1]
-Link: https://lore.kernel.org/all/aa93c245-399c-499b-a89e-dddefbf42fcb@I-love.SAKURA.ne.jp/4-repro.c [2]
-Reported-by: syzbot+e2af46126e0644cbebdd@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=e2af46126e0644cbebdd
-Reported-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Closes: https://lkml.kernel.org/r/axE0Dt6YtYYgDsUx@pengutronix.de
-Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
----
- net/can/j1939/bus.c        | 15 ++++++++++++---
- net/can/j1939/j1939-priv.h |  2 ++
- 2 files changed, 14 insertions(+), 3 deletions(-)
-
-diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
-index eb9a3fd847f4..7f4f854e3029 100644
---- a/net/can/j1939/bus.c
-+++ b/net/can/j1939/bus.c
-@@ -23,17 +23,24 @@
-  */
- #define J1939_ECU_TIMER_RETRY_WARN 5
- 
--static void __j1939_ecu_release(struct kref *kref)
-+static void __j1939_ecu_release_rcu(struct rcu_head *rcu)
- {
--	struct j1939_ecu *ecu = container_of(kref, struct j1939_ecu, kref);
-+	struct j1939_ecu *ecu = container_of(rcu, struct j1939_ecu, rcu);
- 	struct j1939_priv *priv = ecu->priv;
- 
--	list_del(&ecu->list);
- 	netdev_put(priv->ndev, &ecu->priv_dev_tracker);
- 	kfree(ecu);
- 	j1939_priv_put(priv);
- }
- 
-+static void __j1939_ecu_release(struct kref *kref)
-+{
-+	struct j1939_ecu *ecu = container_of(kref, struct j1939_ecu, kref);
-+
-+	list_del(&ecu->list);
-+	call_rcu(&ecu->rcu, __j1939_ecu_release_rcu);
-+}
-+
- void j1939_ecu_put(struct j1939_ecu *ecu)
- {
- 	kref_put(&ecu->kref, __j1939_ecu_release);
-@@ -61,6 +68,8 @@ static void j1939_ecu_map_locked(struct j1939_ecu *ecu)
- 	struct j1939_addr_ent *ent;
- 
- 	lockdep_assert_held(&priv->lock);
-+	if (!kref_read(&priv->rx_kref))
-+		return;
- 
- 	if (!j1939_address_is_unicast(ecu->addr))
- 		return;
-diff --git a/net/can/j1939/j1939-priv.h b/net/can/j1939/j1939-priv.h
-index 5ed4f4b592e3..9e1380becab7 100644
---- a/net/can/j1939/j1939-priv.h
-+++ b/net/can/j1939/j1939-priv.h
-@@ -43,6 +43,8 @@ struct j1939_ecu {
- 
- 	/* count users, to help transport protocol decide for interaction */
- 	int nusers;
-+
-+	struct rcu_head rcu;
- };
- 
- struct j1939_priv {
--- 
-2.56.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/9118bc1c-d410-4db1-=
+a19c-c522c18c2b03@I-love.SAKURA.ne.jp?part=3D1
