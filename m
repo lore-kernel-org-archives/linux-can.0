@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796578780;
-	b=kCL6KkHYSxV1mbo9EVN1PIgqlbnhridYJ2aRF5OGEKnt4InJ+p7Dwhe8IerlXucKBELp
-	 Er3q4xYQI4GV272EYvGKyzTgdcTZ+98slw/XONMLEBmAfE69cG9x5gxeXhmSeH9Ie/O61
-	 /irTeOUdN6rSviqiB77zVj02p4pd8c6lT5ji35mvm18qZjrdViAx+nYi7xOU6jXOiEPfe
-	 sXUbWXbGvy/MGZnfMDTGN7ws35RBaoVIUguXd5a8UShwUecgiQzUzrfAfGFWwIRC5hB90
-	 qKW2f3SnB0yEpcnAZx4fGhBAqV+RXfTzgILxCtKbGbCDE22D7G0TcOrSYgynSv/hm+A==
+	t=1796578781;
+	b=yqV/L1Iz/jw47k6+//jtGm2eS5Rg2H57Ptipz4KXH7+EH7Sm5d5J00YwxFOpZk1EIe/l
+	 hxFtrXI3QyfCILCzJrry/0IAWBxNlwR8XU+N128ES5AISNiaTcUWUgB9DiG4dmeIiuuIw
+	 QF3gOO26wFz8bL3vQMPMozNaDjRY/1JGghFAxNIGknU7XRQGd4L6TQpZ129bw8/Zi3hSQ
+	 BFJ2pb9OwcL+YDLOTak/WvleC4VlAgVEs3WRkGqAAJ0r0Y5i8gTdjGkYuCdH89rHTXKOd
+	 0sZQXnE/LNrcY0bCcyAeolGCTCzQL7dG+qKgGPkv2vIVyneEUpCMfW2Qnn7eBl+MYpQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796578780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796578781;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=10az6F9dc7ejlF7ymN1Z1lPMDoMeGEWa9rhBG6LgRgo=;
-	b=FuDWX9pLOggvVc3oEDeB6J8o4xOmAmVpr8cHG41L+qQksT5WtACUwMy/Fn+nyBl0FLBp
-	 zqWEnmT+JRqfvUzgLuX7SObL7v2h72uYDMaVG3Tyj2T1O/C8mxgKNuGXStlUpS21xCNZL
-	 HsKNsunPZTkGHR29U4/ZR+ARIc3LDVtTKwxceUZpptjozEV3oT6Xk3Q0wnpWZY/Bcyknp
-	 YK+hR+y08eoa1qMmvJr1Iq6rLiKSWkiqmklxTXHUqWJFFTZnMDKF8ID51TA5FyoH/TGUd
-	 qkAyQG07LtxMfSn+A0ecnzRx2X8Xu9DQWuhwcdKzaxu2zH2iFKm+vvua9+QiUa5/FvA==
+	bh=0qvqLtlE8xRQMGpsWYK4xW3puyDqm/4kwq2Iew4rl+Y=;
+	b=P14sC/KzQgpGMRlqvR+WERFg/kUPcoiGEIKyk/uT99+ifppOli49F6DPinUMtp0wHbr5
+	 67Ww5gt0Yh0LFzrjey09zDNMG54mzsZ42vn2slq2FcBwWeTKYoWuzpAbQtIDj4MmqREGd
+	 PXz9r976fXxnAQRZIBYFh2EPWlMjCzAn71Qj+CYfpmAGGAkAQ4ynTVqnjf37ALihr+SDY
+	 vjx6PaPpQ8GrkGYswyL5oz9s3iO0CHzYl3hI41CyoxhMXO4ATlk7TVsbxETIWPkSHN9Aw
+	 b2e+UX/tr0Jm3+Ihs0/jOC4ByI4JMhpWSvgi945uPzWv0br2TxwUVkKOX4GMDsFwCtw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=U9BB72Qv;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Zm4DI+rp;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B67606A334;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA0B606A68C;
 	Sun,  6 Dec 2026 17:39:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51B67606A334
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADA0B606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=U9BB72Qv
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Zm4DI+rp
 Received: from pengutronix.de (p20030102af17cb00de37061c349f40a6.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:de37:61c:349f:40a6])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 6BBBD205B3D;
-	Sun, 06 Dec 2026 18:39:35 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9EAD3205C1C;
+	Sun, 06 Dec 2026 18:39:36 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796578775;
+	s=20260414; t=1796578776;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=10az6F9dc7ejlF7ymN1Z1lPMDoMeGEWa9rhBG6LgRgo=;
-	b=U9BB72QvU7wnVQ0CAAln8UqKx2J7V8S6SMFOoArqhoSHJ2QiUYcWzdMJZ1+Uu0zA5eNcu4
-	sUqHB41LNTAJxCpFE8MwRZAKAPF1kF2bPqqAiOQr8tHer//O7SfnBHyx9t3sZ4EIBubmS+
-	TTBLln4Qda9Fi10C2JOVqgvtc/uiAU07a3XqI3QcQwAm9LdPl43UFjKewYIUsQaIuSWq4X
-	LG1Wy0NYgCASnKr5G7ABAwT+sQPPg26TsIwt8uI7huGteiu+oH9BiuacLakWIZm7vkT2zp
-	XdG7wg7sayqLjioyz+53Cm644HXfT3KmJQ0nM0jx0yihKwA2dO29jHoClstUug==
+	bh=0qvqLtlE8xRQMGpsWYK4xW3puyDqm/4kwq2Iew4rl+Y=;
+	b=Zm4DI+rp5K7n+hdcbRCbnpld5QpDbomhDU5SxidLuWs5cTNc8xjQtFxvIGrq1lhhf3QEiL
+	zVDP6ZDWlA8GRUwqKpNqXAf8L9jjt5Xim6f2WK7I6pWfo4zGXbUgcIs2DN+2sEXmO8CYnv
+	8/76BN+0nAD+wMQzvdXtLKq46LxzeIlXdiq1k11Vf4Iz2uHP/V75ZT9lBsDKKX/FqgWfiD
+	hRcjcSGdGY0uvK41R+yjPdK9QKgZvxXow5q6oCWw+bcD8lJBTbcsPxnY/+vt589njQ9cF5
+	kOiQ+uYDV5CJPJ5DmRouTyZDLgYzv5uUGtqoAf060ML/EFRNzP2qLKG4LAuhvQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796578775;
+	s=20260414; t=1796578776;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=10az6F9dc7ejlF7ymN1Z1lPMDoMeGEWa9rhBG6LgRgo=;
-	b=SQ3cOR9E8UpSdt6zGpWPSwcEbFXQ6Z9j2Hss5tCsJvHme0gt2zil+8KNAaaYXY0TfvY28y
-	snxS9ADs+A9Up8pFRCEll3mfx+E8cuwchaC01mpuBSAeXhkbJh/lB/vDCw/YxdKnNPc9tI
-	0tgQCsq9/rtzpHfXWF+iUEPsmx2Mo749rcnFIc/LIfyBKpPZ07/1eR53YXoC39/MVbcQCQ
-	xSCgHUOLtZurddqShayYcmxa8NTMLyUibhBmxuto4wNCnIvDhgu0fYbb1N1Gzvuw5Yg6o5
-	w0l0e+xC/SESdcMdIv4RJBoacEMMcIQFWBuoG2wKlfakGo27UrQXA4FdRwpGWA==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796578775; a=rsa-sha256;
+	bh=0qvqLtlE8xRQMGpsWYK4xW3puyDqm/4kwq2Iew4rl+Y=;
+	b=TAvCZnLvjdzBhiEtuMN0IaC6r7zxYAlte2YtjRU+rSgBE9nSFDmV/cNiBJgVXWVGJqPFM4
+	fLC7WPnj+UnHO0ar58pSGsIL7BNCrq7REghFFxONF1yAVyXdWi5sAnAGF4x/g7Auz2rXvA
+	QQq6FZSOdhsTHR6fE+mWCp7Wue5x834YO+6JRDFrcQiQr47VcSnBZ1KcuQSqS1pedWGDrw
+	Mo8mFWqPyaciSDwaIEiCyVEBtbgV7/eMulVZn33C0N6nYzjtMbYPY6W89lBEJnRpwg401y
+	oebKZAs9MDkaK/G6QwHdl/KyliLcVD82iSpB7GqcaRdK12jrB+qTxIY7rJgO9g==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796578776; a=rsa-sha256;
 	cv=none;
-	b=Ynd583fKpWWDQ6BOc8I4oO8KrSH4UNQZ1VgUoxRyuqyEc9sQkxNz+OAwsoUdxSNa6WIy8u
-	T6PwE9CvfDA8kgH6Tas08xVrzkHtjX+T8zIP6GSPYQmwFkj+9ak/+BdoFEe5dRYJ8OxPCo
-	oHENcNKHUkLi80t4taQvALhlTh4FhTljPNgRAglX6uWWm8qbuwLUOhIOYwoUC2qa+RX48T
-	dQJlBZJJm6MNYtyJilaa3Ejc1QP7J/Qag5wKOIyNM1cEaUiI2aREU0Z1JW5hw5gCStAEf0
-	5SqBRTkmVnc3NyeDBoz+xMPDV9V0Ej0E/L4UEynfQViZ/HsW7AaOeV1/r71eEg==
+	b=L0KbBHFpVkAIzemV/nSiEuIWpqag40bU3nBhmvh2TXyosLPyiM+fPWsN5OxBpNS9xuQnDn
+	sE3Fbv3so50rqGmxclXdtQnp4ZzvVxwk54QrTYZxzzgdleGhuNreFRKD+QfLmRcpofWev1
+	yqUGnldjbvxTY/3Hf7jY4STe04sRLvPRlkNlvYk7OG+9BS/k8K3DIEMuMVz5SjVP6KlkBe
+	+Wxg9aECfI3rAttlP5eJUisvWO5LyDQZXCK9RjCHxskJiy6swuZ1pN5tzvWJ4PvPPARlem
+	jliB/cayKR2AuvCfWskxDoL+FOloouvHbeP92PIxDYDsgmjGxqXoY5hznu3ECg==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
@@ -77,11 +77,11 @@ Cc: davem@davemloft.net,
 	kuba@kernel.org,
 	linux-can@vger.kernel.org,
 	kernel@pengutronix.de,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
+	=?UTF-8?q?St=C3=A9phane=20Grosjean?= <s.grosjean@peak-system.fr>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 08/24] selftests: can: cover J1939 transport abort and timeout paths
-Date: Sun,  6 Dec 2026 18:37:13 +0100
-Message-ID: <20261206173931.2992820-9-mkl@pengutronix.de>
+Subject: [PATCH net-next 14/24] can: peak_usb: harden channel handling in PCAN-USB FD
+Date: Sun,  6 Dec 2026 18:37:19 +0100
+Message-ID: <20261206173931.2992820-15-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206173931.2992820-1-mkl@pengutronix.de>
 References: <20261206173931.2992820-1-mkl@pengutronix.de>
@@ -94,366 +94,267 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Oleksij Rempel <o.rempel@pengutronix.de>
+From: Stéphane Grosjean <s.grosjean@peak-system.fr>
 
-Add transport edge cases to the multi-frame tests. The round-trip tests
-only run transfers that succeed, and no TP transfer there is split into
-CTS blocks. They leave out these cases:
+Records received from PCAN-USB FD family devices carry a CAN channel
+number used to index the adapter CAN device table usb_if->dev[].
 
-- a CTS that asks for fewer packets than the message has
-- the T3 timeout, when no CTS follows the RTS
-- the T2 timeout, when no DT follows the CTS
-- an Abort from the peer
+The decoders only checked this number against the size of the table
+(2 entries). On single-channel adapters (PCAN-USB FD, PCAN-Chip USB),
+dev[1] is never set, so a record for channel 1 led to a NULL pointer
+dereference in URB completion context. On two-channel adapters, a
+channel slot is also NULL until that channel has been initialized,
+while the RX URBs of channel 0 may already be running.
 
-The timeouts must end in a Connection Abort. The Abort from the peer must
-cancel an incoming session.
+Check the channel number against the number of controllers of the
+adapter and reject records for a channel whose slot is empty. Such a
+record makes the decoder stop processing the rest of the URB.
 
-Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Link: https://patch.msgid.link/20261130-j1939-selftests-v7-8-2491693ccb8d@pengutronix.de
-[mkl: switch to static_assert()]
+When probing a channel fails after its slot has been filled, the channel
+is freed but its slot kept pointing to it. Clear the slot in
+pcan_usb_fd_free() and, before freeing the channel, stop RX on this
+channel and on the sibling channels already created, since the whole
+interface is then released anyway. Slots are published with
+smp_store_release() and read with READ_ONCE().
+
+Finally, peak_usb_disconnect() now stops RX on all channels before
+unregistering any of them: it clears CONNECTED, which makes
+peak_usb_ndo_open() fail, then poisons the RX anchors. This matters
+when it is called from the probe error path, where the USB core has
+not disabled the interface.
+
+CONNECTED is cleared under RTNL, to serialize with peak_usb_ndo_open():
+otherwise, an ndo_open() that has already passed the CONNECTED test
+may have anchored an RX URB without having submitted it yet, which
+makes usb_poison_anchored_urbs() busy-wait until it is submitted.
+
+Fixes: 0a25e1f4f185 ("can: peak_usb: add support for PEAK new CANFD USB adapters")
+Signed-off-by: Stéphane Grosjean <s.grosjean@peak-system.fr>
+Link: https://patch.msgid.link/20261126-canfd_check_channel_idx-v9-4-abe0099b4585@peak-system.fr
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- .../testing/selftests/net/can/j1939_helpers.h |   7 +-
- .../selftests/net/can/test_j1939_multi.c      | 271 +++++++++++++++++-
- 2 files changed, 276 insertions(+), 2 deletions(-)
+ drivers/net/can/usb/peak_usb/pcan_usb_core.c | 39 +++++++++++-
+ drivers/net/can/usb/peak_usb/pcan_usb_fd.c   | 62 +++++++++++++++-----
+ 2 files changed, 84 insertions(+), 17 deletions(-)
 
-diff --git a/tools/testing/selftests/net/can/j1939_helpers.h b/tools/testing/selftests/net/can/j1939_helpers.h
-index 7f8004f02c3b..8ce10c445a1c 100644
---- a/tools/testing/selftests/net/can/j1939_helpers.h
-+++ b/tools/testing/selftests/net/can/j1939_helpers.h
-@@ -12,7 +12,12 @@
-  *
-  * Timing modes: timer checks use relaxed bounds by default, so that slow
-  * machines such as QEMU in CI pass. Set J1939_STRICT_TIMING in the
-- * environment (any value) for tight bounds on a real machine.
-+ * environment (any value) for tight bounds on a real machine:
-+ *
-+ *	J1939_STRICT_TIMING=1 ./test_j1939_multi.sh
-+ *
-+ * Where a bound differs between the modes, the check picks it with
-+ * j1939_timing_ms().
-  */
- #ifndef __SELFTESTS_NET_CAN_J1939_HELPERS_H__
- #define __SELFTESTS_NET_CAN_J1939_HELPERS_H__
-diff --git a/tools/testing/selftests/net/can/test_j1939_multi.c b/tools/testing/selftests/net/can/test_j1939_multi.c
-index 410e602a475c..ad1085472cbb 100644
---- a/tools/testing/selftests/net/can/test_j1939_multi.c
-+++ b/tools/testing/selftests/net/can/test_j1939_multi.c
-@@ -5,7 +5,8 @@
-  * A CAN_RAW socket plays the transport peer against the kernel J1939 stack,
-  * in both directions. It takes the other side of the RTS/CTS/DT/EOMA
-  * exchange, for TP with a short message and for ETP with a payload that
-- * spans several CTS blocks (DPO windows).
-+ * spans several CTS blocks (DPO windows). The tests also cover the TP CTS
-+ * block limit and the TP abort and timeout paths.
-  *
-  * Known stack race: the stack updates a session from the loopback echo of
-  * its own TP and ETP frames. A CAN_RAW peer on the same vcan can read
-@@ -58,6 +59,7 @@ static_assert(!J1939_IS_PDU1(PGN_DATA) && PGN_DATA <= J1939_PGN_MAX,
- #define TP_CMD_RTS		0x10
- #define TP_CMD_CTS		0x11
- #define TP_CMD_EOMA		0x13
-+#define TP_CMD_ABORT		0xff
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_core.c b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+index a1b17e1e6fea..f5c39b43b0fa 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb_core.c
++++ b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+@@ -13,6 +13,7 @@
+ #include <linux/init.h>
+ #include <linux/module.h>
+ #include <linux/netdevice.h>
++#include <linux/rtnetlink.h>
+ #include <linux/signal.h>
+ #include <linux/slab.h>
+ #include <linux/sysfs.h>
+@@ -574,6 +575,9 @@ static int peak_usb_ndo_open(struct net_device *netdev)
+ 	struct peak_usb_device *dev = netdev_priv(netdev);
+ 	int err;
  
- #define ETP_CMD_RTS		0x14
- #define ETP_CMD_CTS		0x15
-@@ -72,6 +74,7 @@ static_assert(!J1939_IS_PDU1(PGN_DATA) && PGN_DATA <= J1939_PGN_MAX,
- #define TP_CTS_NEXT_OFF		2
- #define TP_EOMA_SIZE_OFF	1	/* le16 */
- #define TP_EOMA_PKTS_OFF	3
-+#define TP_ABORT_REASON_OFF	1
- 
- /* TP.CM_RTS max packets per CTS: no limit (SAE J1939-21:2001 section 5.10.3) */
- #define TP_RTS_NO_LIMIT		0xff
-@@ -118,6 +121,67 @@ static_assert(J1939_NUM_PKTS(ETP_SIZE) % ETP_CTS_MAX_PKTS != 0,
- #define TP_CTS_ALL		J1939_NUM_PKTS(TP_SIZE)
- static_assert(TP_CTS_ALL <= UINT8_MAX, "the TP.CM packet counts are one byte");
- 
-+/*
-+ * arbitrary limit on packets per CTS, sent in the RTS, below the packet
-+ * count of TP_SIZE
-+ */
-+#define TP_CTS_LIMIT		3U
-+static_assert(J1939_NUM_PKTS(TP_SIZE) > TP_CTS_LIMIT,
-+	      "TP_SIZE must need more packets than TP_CTS_LIMIT");
-+static_assert(J1939_NUM_PKTS(TP_SIZE) % TP_CTS_LIMIT != 0,
-+	      "the last TP CTS window must be partial");
++	if (!test_bit(PCAN_USB_STATE_CONNECTED, &dev->state))
++		return -ENODEV;
 +
-+/*
-+ * Connection Abort reasons (SAE J1939-21:2001 Table 6); the kernel names them
-+ * J1939_XTP_ABORT_*.
-+ */
-+#define ABORT_REASON_BUSY	1
-+#define ABORT_REASON_TIMEOUT	3
-+
-+/*
-+ * TP responder T2: wait for the next DT after CTS (SAE J1939-21:2001
-+ * section 5.10.2.4 and Figure C1).
-+ */
-+#define TP_T2_MS		1250
-+/*
-+ * TP originator T3: wait for a CTS after RTS (SAE J1939-21:2001 section
-+ * 5.10.2.4 and Figure C1).
-+ */
-+#define TP_T3_MS		1250
-+
-+/*
-+ * Bounds for the time from before the test opens its socket to the kernel's
-+ * abort.
-+ * The values below are guesses, not spec values.
-+ */
-+
-+/* relaxed (default, for slow VMs): catches a timer that fires early or never */
-+#define TP_RELAXED_EARLY_MS	450
-+#define TP_RELAXED_LATE_MS	1250
-+#define TP_RELAXED_MIN_MS(t)	((t) - TP_RELAXED_EARLY_MS)
-+#define TP_RELAXED_MAX_MS(t)	((t) + TP_RELAXED_LATE_MS)
-+
-+/* strict: also catches a doubled timer */
-+#define TP_STRICT_EARLY_MS	100
-+#define TP_STRICT_LATE_MS	200
-+#define TP_STRICT_MIN_MS(t)	((t) - TP_STRICT_EARLY_MS)
-+#define TP_STRICT_MAX_MS(t)	((t) + TP_STRICT_LATE_MS)
-+
-+/* for any timer: the relaxed bounds must contain the strict bounds */
-+static_assert(TP_RELAXED_EARLY_MS >= TP_STRICT_EARLY_MS,
-+	      "the relaxed minimum must not be above the strict one");
-+static_assert(TP_RELAXED_LATE_MS >= TP_STRICT_LATE_MS,
-+	      "the relaxed maximum must not be below the strict one");
-+static_assert(TP_T2_MS > TP_RELAXED_EARLY_MS,
-+	      "TP_T2_MS must exceed TP_RELAXED_EARLY_MS");
-+static_assert(TP_T3_MS > TP_RELAXED_EARLY_MS,
-+	      "TP_T3_MS must exceed TP_RELAXED_EARLY_MS");
-+/* so that strict mode catches a doubled T2 or T3 */
-+static_assert(TP_STRICT_LATE_MS < TP_T2_MS,
-+	      "TP_STRICT_LATE_MS must stay below TP_T2_MS");
-+static_assert(TP_STRICT_LATE_MS < TP_T3_MS,
-+	      "TP_STRICT_LATE_MS must stay below TP_T3_MS");
-+
- FIXTURE(j1939_multi)
- {
- 	int ifindex;
-@@ -567,6 +631,116 @@ TEST_F(j1939_multi, tp_tx_to_raw)
- 		TH_LOG("no TX-completion ACK after the EOMA");
+ 	/* common open */
+ 	err = open_candev(netdev);
+ 	if (err)
+@@ -904,6 +908,29 @@ int pcan_get_ts_info(struct net_device *dev, struct kernel_ethtool_ts_info *info
+ 	return 0;
  }
  
 +/*
-+ * TP RX, per-CTS block limit: the RTS asks for at most TP_CTS_LIMIT packets
-+ * per CTS, fewer than the message has. Each CTS from the kernel must ask
-+ * for TP_CTS_LIMIT packets, or for the rest.
-+ */
-+TEST_F(j1939_multi, tp_rx_cts_block_limit)
-+{
-+	struct can_frame frame;
-+
-+	ASSERT_TRUE(tp_rx_roundtrip_ok(self, TP_CTS_LIMIT, &frame))
-+		TH_LOG("TP RX round-trip against the raw peer failed");
-+
-+	/* frame is the kernel's EOMA */
-+	EXPECT_EQ(get_le16(&frame.data[TP_EOMA_SIZE_OFF]), TP_SIZE);
-+	EXPECT_EQ(frame.data[TP_EOMA_PKTS_OFF], J1939_NUM_PKTS(TP_SIZE));
-+}
-+
-+/* Set *min_ms and *max_ms to the abort bounds of a TP timer of timer_ms. */
-+static void tp_abort_window(int timer_ms, int *min_ms, int *max_ms)
-+{
-+	*min_ms = j1939_timing_ms(TP_RELAXED_MIN_MS(timer_ms),
-+				  TP_STRICT_MIN_MS(timer_ms));
-+	*max_ms = j1939_timing_ms(TP_RELAXED_MAX_MS(timer_ms),
-+				  TP_STRICT_MAX_MS(timer_ms));
-+}
-+
-+/*
-+ * Wait until max_ms after t0 for the kernel's Connection Abort to the peer
-+ * and store it in *frame; *elapsed_ms gets the time from t0 to its arrival.
-+ */
-+static bool recv_abort_timed_ok(int raw, const struct timespec *t0, int max_ms,
-+				struct can_frame *frame, long *elapsed_ms)
-+{
-+	struct timespec now;
-+	bool ok;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &now);
-+	*elapsed_ms = timespec_diff_ms(t0, &now);
-+	if (*elapsed_ms > max_ms)
-+		return false;
-+
-+	ok = recv_kernel_cm_ok(raw, TP_CM, TP_CMD_ABORT, frame,
-+			       max_ms - *elapsed_ms);
-+	clock_gettime(CLOCK_MONOTONIC, &now);
-+	*elapsed_ms = timespec_diff_ms(t0, &now);
-+	return ok;
-+}
-+
-+/*
-+ * Wait for an error on s and return it (SO_ERROR), or 0 if none came within
-+ * J1939_RECV_TIMEOUT_MS.
-+ */
-+static int sock_wait_error(int s)
-+{
-+	struct pollfd pfd = { .fd = s };
-+	socklen_t len;
-+	int err;
-+
-+	if (poll(&pfd, 1, J1939_RECV_TIMEOUT_MS) <= 0)
-+		return 0;
-+	if (!(pfd.revents & POLLERR))
-+		return 0;
-+
-+	len = sizeof(err);
-+	if (getsockopt(s, SOL_SOCKET, SO_ERROR, &err, &len))
-+		return 0;
-+	return err;
-+}
-+
-+/*
-+ * TP TX, RTS->CTS timeout: the J1939 socket starts a TP transmit; the raw peer
-+ * receives the RTS but never answers with a CTS. The kernel must give up after
-+ * T3 (TP_T3_MS), send a Connection Abort and report the error to the sender.
++ * stop RX on dev and on all its previous siblings: clearing CONNECTED makes
++ * peak_usb_ndo_open() fail, then poisoning the RX anchors waits for running
++ * completion handlers and makes any later submission on them fail.
 + *
-+ * The kernel starts T3 when it sends the RTS, and starts it again when it
-+ * receives its own RTS back from the CAN echo (j1939_xtp_rx_rts() in
-+ * net/can/j1939/transport.c). The wait is timed from before the socket is
-+ * opened, so a delay in this test cannot make the abort look early.
++ * peak_usb_ndo_open() runs under RTNL: clearing CONNECTED under RTNL ensures
++ * that no ndo_open() is in progress (so no RX URB is anchored but not yet
++ * submitted, which usb_poison_anchored_urbs() would busy-wait on) and that
++ * any later one fails.
 + */
-+TEST_F(j1939_multi, tp_tx_rts_cts_timeout)
++static void peak_usb_stop_rx(struct peak_usb_device *dev)
 +{
-+	uint8_t payload[TP_SIZE];
-+	struct can_frame frame;
-+	struct timespec t0;
-+	int min_ms, max_ms;
-+	long elapsed_ms;
++	struct peak_usb_device *d;
 +
-+	fill_pattern(payload, sizeof(payload));
-+	tp_abort_window(TP_T3_MS, &min_ms, &max_ms);
++	rtnl_lock();
++	for (d = dev; d; d = d->prev_siblings)
++		clear_bit(PCAN_USB_STATE_CONNECTED, &d->state);
++	rtnl_unlock();
 +
-+	clock_gettime(CLOCK_MONOTONIC, &t0);
-+	ASSERT_TRUE(tp_tx_start_session_ok(self, payload, sizeof(payload),
-+					   &frame));
-+
-+	ASSERT_TRUE(recv_abort_timed_ok(self->raw, &t0, max_ms, &frame,
-+					&elapsed_ms))
-+		TH_LOG("kernel did not send a Connection Abort within %d ms",
-+		       max_ms);
-+
-+	/* the T3 timer has to run before the abort */
-+	ASSERT_GE(elapsed_ms, min_ms)
-+		TH_LOG("abort after only %ld ms, expected at least %d ms",
-+		       elapsed_ms, min_ms);
-+	EXPECT_EQ(frame.data[TP_ABORT_REASON_OFF], ABORT_REASON_TIMEOUT);
-+
-+	/* j1939_xtp_abort_to_errno() reports a timeout as EHOSTUNREACH */
-+	EXPECT_EQ(sock_wait_error(self->j1939), EHOSTUNREACH)
-+		TH_LOG("the sender did not see the aborted session");
++	for (d = dev; d; d = d->prev_siblings)
++		usb_poison_anchored_urbs(&d->rx_submitted);
 +}
 +
  /*
-  * ETP RX: the CAN_RAW peer transmits an ETP message to the J1939 socket.
-  * The kernel requests blocks with ETP.CTS; raw answers each with a DPO and
-@@ -689,6 +863,101 @@ TEST_F(j1939_multi, etp_tx_to_raw)
- 		TH_LOG("no TX-completion ACK after the EOMA");
+  * create one device which is attached to CAN controller #ctrl_idx of the
+  * usb adapter.
+@@ -1014,6 +1041,13 @@ static int peak_usb_create_dev(const struct peak_usb_adapter *peak_usb_adapter,
+ 	return 0;
+ 
+ adap_dev_free:
++	/* the whole interface is released when probing a channel fails:
++	 * stop RX on this channel, which may already be open, and on the
++	 * channels already created, since their RX URBs may carry records
++	 * for this one.
++	 */
++	peak_usb_stop_rx(dev);
++
+ 	if (dev->adapter->dev_free)
+ 		dev->adapter->dev_free(dev);
+ 
+@@ -1038,13 +1072,14 @@ static void peak_usb_disconnect(struct usb_interface *intf)
+ 	struct peak_usb_device *dev;
+ 	struct peak_usb_device *dev_prev_siblings;
+ 
+-	/* unregister as many netdev devices as siblings */
++	/* stop RX on all channels before unregistering and freeing them */
++	peak_usb_stop_rx(usb_get_intfdata(intf));
++
+ 	for (dev = usb_get_intfdata(intf); dev; dev = dev_prev_siblings) {
+ 		struct net_device *netdev = dev->netdev;
+ 		char name[IFNAMSIZ];
+ 
+ 		dev_prev_siblings = dev->prev_siblings;
+-		clear_bit(PCAN_USB_STATE_CONNECTED, &dev->state);
+ 		strscpy(name, netdev->name, IFNAMSIZ);
+ 
+ 		unregister_candev(netdev);
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_fd.c b/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
+index 729d294f71e5..43c16e743c15 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
++++ b/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
+@@ -60,6 +60,7 @@ struct __packed pcan_ufd_fw_info {
+ 
+ /* handle device specific info used by the netdevices */
+ struct pcan_usb_fd_if {
++	const struct peak_usb_adapter *adapter;
+ 	struct peak_usb_device	*dev[PCAN_USB_MAX_CHANNEL];
+ 	struct pcan_ufd_fw_info	fw_info;
+ 	struct peak_time_ref	time_ref;
+@@ -536,10 +537,16 @@ static int pcan_usb_fd_decode_canmsg(struct pcan_usb_fd_if *usb_if,
+ 	struct sk_buff *skb;
+ 	const u16 rx_msg_flags = le16_to_cpu(rm->flags);
+ 
+-	if (pucan_msg_get_channel(rm) >= ARRAY_SIZE(usb_if->dev))
+-		return -ENOMEM;
++	/* Reject invalid channel numbers reported by the firmware */
++	if (pucan_msg_get_channel(rm) >= usb_if->adapter->ctrl_count)
++		return -EINVAL;
++
++	dev = READ_ONCE(usb_if->dev[pucan_msg_get_channel(rm)]);
++
++	/* reject records for a channel that is not (or no longer) set up */
++	if (!dev)
++		return -EINVAL;
+ 
+-	dev = usb_if->dev[pucan_msg_get_channel(rm)];
+ 	netdev = dev->netdev;
+ 
+ 	if (rx_msg_flags & PUCAN_MSG_EXT_DATA_LEN) {
+@@ -605,10 +612,16 @@ static int pcan_usb_fd_decode_status(struct pcan_usb_fd_if *usb_if,
+ 	struct can_frame *cf;
+ 	struct sk_buff *skb;
+ 
+-	if (pucan_stmsg_get_channel(sm) >= ARRAY_SIZE(usb_if->dev))
+-		return -ENOMEM;
++	/* Reject invalid channel numbers reported by the firmware */
++	if (pucan_stmsg_get_channel(sm) >= usb_if->adapter->ctrl_count)
++		return -EINVAL;
++
++	dev = READ_ONCE(usb_if->dev[pucan_stmsg_get_channel(sm)]);
++
++	/* reject records for a channel that is not (or no longer) set up */
++	if (!dev)
++		return -EINVAL;
+ 
+-	dev = usb_if->dev[pucan_stmsg_get_channel(sm)];
+ 	pdev = container_of(dev, struct pcan_usb_fd_device, dev);
+ 	netdev = dev->netdev;
+ 
+@@ -662,10 +675,16 @@ static int pcan_usb_fd_decode_error(struct pcan_usb_fd_if *usb_if,
+ 	struct pcan_usb_fd_device *pdev;
+ 	struct peak_usb_device *dev;
+ 
+-	if (pucan_ermsg_get_channel(er) >= ARRAY_SIZE(usb_if->dev))
++	/* Reject invalid channel numbers reported by the firmware */
++	if (pucan_ermsg_get_channel(er) >= usb_if->adapter->ctrl_count)
++		return -EINVAL;
++
++	dev = READ_ONCE(usb_if->dev[pucan_ermsg_get_channel(er)]);
++
++	/* reject records for a channel that is not (or no longer) set up */
++	if (!dev)
+ 		return -EINVAL;
+ 
+-	dev = usb_if->dev[pucan_ermsg_get_channel(er)];
+ 	pdev = container_of(dev, struct pcan_usb_fd_device, dev);
+ 
+ 	/* keep a trace of tx and rx error counters for later use */
+@@ -685,10 +704,16 @@ static int pcan_usb_fd_decode_overrun(struct pcan_usb_fd_if *usb_if,
+ 	struct can_frame *cf;
+ 	struct sk_buff *skb;
+ 
+-	if (pufd_omsg_get_channel(ov) >= ARRAY_SIZE(usb_if->dev))
++	/* Reject invalid channel numbers reported by the firmware */
++	if (pufd_omsg_get_channel(ov) >= usb_if->adapter->ctrl_count)
++		return -EINVAL;
++
++	dev = READ_ONCE(usb_if->dev[pufd_omsg_get_channel(ov)]);
++
++	/* reject records for a channel that is not (or no longer) set up */
++	if (!dev)
+ 		return -EINVAL;
+ 
+-	dev = usb_if->dev[pufd_omsg_get_channel(ov)];
+ 	netdev = dev->netdev;
+ 
+ 	/* allocate an skb to store the error frame */
+@@ -986,6 +1011,9 @@ static int pcan_usb_fd_init(struct peak_usb_device *dev)
+ 		if (!pdev->usb_if)
+ 			goto err_out;
+ 
++		/* needed by the decoders to check channel numbers */
++		pdev->usb_if->adapter = dev->adapter;
++
+ 		/* allocate command buffer once for all for the interface */
+ 		pdev->cmd_buffer_addr = kzalloc(PCAN_UFD_CMD_BUFFER_SIZE,
+ 						GFP_KERNEL);
+@@ -1059,7 +1087,8 @@ static int pcan_usb_fd_init(struct peak_usb_device *dev)
+ 		fw_info = &pdev->usb_if->fw_info;
+ 	}
+ 
+-	pdev->usb_if->dev[dev->ctrl_idx] = dev;
++	/* publish dev to the decoders, after the ctrlmode copies above */
++	smp_store_release(&pdev->usb_if->dev[dev->ctrl_idx], dev);
+ 	dev->can_channel_id =
+ 		le32_to_cpu(pdev->usb_if->fw_info.dev_id[dev->ctrl_idx]);
+ 
+@@ -1129,14 +1158,17 @@ static void pcan_usb_fd_exit(struct peak_usb_device *dev)
+ 	}
  }
  
-+/* Send a TP.CM_Abort control frame from the peer to the kernel. */
-+static bool send_abort_ok(int raw, uint8_t reason)
-+{
-+	uint8_t dat[CAN_MAX_DLEN];
-+
-+	cm_dat_init(dat, TP_CMD_ABORT);
-+	dat[TP_ABORT_REASON_OFF] = reason;
-+	return peer_send_cm_ok(raw, TP_CM, dat);
-+}
-+
-+/*
-+ * Open a TP RX j1939 socket, send an RTS that allows all packets in one CTS
-+ * and check that the first CTS asks for all of them.
-+ */
-+static bool tp_rx_start_session_ok(int *j1939, int raw, int ifindex,
-+				   struct can_frame *cts)
-+{
-+	unsigned int sent = 0;
-+
-+	if (!tp_rx_open_and_send_rts_ok(j1939, raw, ifindex, TP_CTS_ALL))
-+		return false;
-+
-+	if (!recv_kernel_cm_ok(raw, TP_CM, TP_CMD_CTS, cts,
-+			       J1939_RECV_TIMEOUT_MS))
-+		return false;
-+
-+	return cts_accept_ok(cts->data[TP_CTS_PKTS_OFF],
-+			     cts->data[TP_CTS_NEXT_OFF], sent,
-+			     J1939_NUM_PKTS(TP_SIZE), TP_CTS_ALL);
-+}
-+
-+/*
-+ * TP RX timeout: the CAN_RAW peer opens a session with RTS but never sends the
-+ * data; the kernel's T2 timer must abort the session and emit a TP.CM_Abort.
-+ * The kernel starts its receive timer when it gets the RTS
-+ * (j1939_xtp_rx_rts()). It starts it again as T2 when it sends the CTS
-+ * (j1939_session_tx_cts()) and on the CAN echo of that CTS
-+ * (j1939_xtp_rx_cts_one()). The wait is timed from before the socket is
-+ * opened.
-+ */
-+TEST_F(j1939_multi, tp_rx_timeout)
-+{
-+	struct can_frame frame;
-+	struct timespec t0;
-+	int min_ms, max_ms;
-+	long elapsed_ms;
-+
-+	tp_abort_window(TP_T2_MS, &min_ms, &max_ms);
-+
-+	clock_gettime(CLOCK_MONOTONIC, &t0);
-+	ASSERT_TRUE(tp_rx_start_session_ok(&self->j1939, self->raw,
-+					   self->ifindex, &frame))
-+		TH_LOG("failed to open and start the TP rx session");
-+
-+	ASSERT_TRUE(recv_abort_timed_ok(self->raw, &t0, max_ms, &frame,
-+					&elapsed_ms))
-+		TH_LOG("kernel did not abort the stalled rx session");
-+
-+	/* the T2 timer has to run before the abort */
-+	ASSERT_GE(elapsed_ms, min_ms)
-+		TH_LOG("abort after only %ld ms, expected at least %d ms",
-+		       elapsed_ms, min_ms);
-+	EXPECT_EQ(frame.data[TP_ABORT_REASON_OFF], ABORT_REASON_TIMEOUT);
-+}
-+
-+/*
-+ * TP RX abort: the CAN_RAW peer aborts an open session; the kernel must cancel
-+ * it and deliver nothing to the J1939 socket.
-+ */
-+TEST_F(j1939_multi, tp_rx_abort_from_raw)
-+{
-+	unsigned int num_pkts = J1939_NUM_PKTS(TP_SIZE);
-+	uint8_t payload[TP_SIZE];
-+	struct can_frame frame;
-+
-+	fill_pattern(payload, sizeof(payload));
-+
-+	ASSERT_TRUE(tp_rx_start_session_ok(&self->j1939, self->raw,
-+					   self->ifindex, &frame))
-+		TH_LOG("failed to open and start the TP rx session");
-+
-+	ASSERT_TRUE(send_abort_ok(self->raw, ABORT_REASON_BUSY));
-+
-+	/*
-+	 * Send all DT frames anyway. A kernel that ignored the abort would
-+	 * deliver the message.
-+	 */
-+	ASSERT_TRUE(send_tp_dt_burst_ok(self->raw, SA_LOCAL, SA_PEER,
-+					TP_FIRST_PKT, num_pkts, payload,
-+					sizeof(payload)));
-+
-+	EXPECT_TRUE(recv_none_ok(self->j1939))
-+		TH_LOG("socket delivered data despite the abort");
-+}
-+
- int main(int argc, char **argv)
+-/* called when the USB adapter is unplugged */
++/* called when the USB adapter is unplugged, or when probing a sibling fails */
+ static void pcan_usb_fd_free(struct peak_usb_device *dev)
  {
- 	return j1939_test_main(argc, argv, J1939_NEEDS_RAW);
++	struct pcan_usb_fd_device *pdev =
++		container_of(dev, struct pcan_usb_fd_device, dev);
++
++	/* clear this channel's slot: dev is going to be freed */
++	WRITE_ONCE(pdev->usb_if->dev[dev->ctrl_idx], NULL);
++
+ 	/* last device: can free shared objects now */
+ 	if (!dev->prev_siblings && !dev->next_siblings) {
+-		struct pcan_usb_fd_device *pdev =
+-			container_of(dev, struct pcan_usb_fd_device, dev);
+-
+ 		/* free commands buffer */
+ 		kfree(pdev->cmd_buffer_addr);
+ 
 -- 
 2.53.0
 
