@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796534273;
-	b=mN1wqCJ34KCLFzoXd1b75LYHe/yBoISH1tWK5Jd+nKpROrcdqXBAwePMscASiRT8yfQi
-	 AqXdrITbXJe58mBnhPX+dgGTtBnRZKyqIRnxext+uioXNtcwDnK9GkwLfm2/+6P8u4xgE
-	 6UsEhvwzMjxuC+UrvSqQPKQjiU30d4JS2lueFvn6Gl+TVJ2uAiDX/HdUHr97060cy/ihO
-	 w2ghmZM6sij7l2pyGzN2AKDi/eGNtyUW4Uwa5tzcWMucBtzCbGjpP+Ak4cUvTn4qxI4rC
-	 URoB6X8ZW72e03NzgyxnF7Xzcjgfdf8+lpFRlNriOBtimiTW/8kGniMPudRK2UenuMg==
+	t=1796534274;
+	b=dLzx+QN8MpdZwP+d1kEs0C3bn3KBWZ+kC2d7jw74Q1eyIXe/r08GaH9ycXgUfP0b44/7
+	 f/U29ckUPbhavQoPkkmVva5TtaLOsZurj8yXXQNZ7z2z31ykqVxJycSGcBVEyfRl66uys
+	 AA7yKyJnxQXeSwKp3dYwqJeW7N6ZoLwNvss28Tp6vIhdywT2SXdJ5uQGvP3L+tDj8lYCl
+	 CIEIee9qPv/8mzArmEQVEMOHvk98LHUhWDDwx7x3ONVv4arsSWvIviJ2S4TiA3fjSZ2lJ
+	 KtBW69bI9LRbQ+7PyMsEsPfMjsnZE6cl5hNrODfwOIw/sGSQzvbgeDDYNv4nDaEee+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796534273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796534274;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=8xoqPe9Re2oAgxfYe3wT7OF3Xt9UHz7K/EcDp90S+xc=;
-	b=25cd5navENBnfSSHASS2ignj/ekdB+NJQK0irjkTLz9m7EMoto2cWarsvI12PdsGpr9g
-	 O0RJoB1Ly+hDrp+AKG3v+7RilyZuKP9h6UsTvUIsf03YV1VFppEBphdQFeV85igmzaGLe
-	 VAZ40haoclhIr5/v4870RRqg/KJjF9Tf1NA4CvVpO32WjL0c1/I6r6mcb4bo3k6o/TEfO
-	 5l61ftSW86ZdaLjY5pMpxIzUFl8xHfDjv58tFzHVl89AXmRmrPTEthfgRls+1Mz4ciIyF
-	 knMd8wMWTZWDlrcGguzW3SwBmC5t6nmyTife14IY1166NVFYLUjQ7HhXHarHWfbJmbQ==
+	bh=SumhPQV7l95SWmPkiGQUYf+B6T83bH9uwtJbhpQWN24=;
+	b=VJVnsd5XTNiAVu0HS4+ZjO4v51ahQWh/1nK0Vn7k2sgqA4RyXugZlMvJg5Vubz1woZOR
+	 WZrG2WzygXN7zuw/8xsF9BOYLHcnaWQeRtX5Qa77cR0gnpzAHzr3uSFza/2D+fg30vAtP
+	 XSJ59ftVV7cemDHn3ZPNjHtzyuX65VTjoBxsdF1muEY+T++Ioiagli91TzusMFTdVmG2I
+	 a8wd5AY+XHM2FeKQ2YZGRNSxV++LDYr2ORqLlGFMVs13IWnw77U5aTKSoClYJuReoIcdd
+	 Ht90MDvfTce2XzFDqbw/ETFgG4f9+GqCRqFa9grUXgGH6xxdIfzQR3dk5f5JnjLzfQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZBq5n+a;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AhpMqYQ7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A71606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B053606A31F
 	for <linux-can@vger.kernel.org>; Sun,  6 Dec 2026 05:17:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZBq5n+a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEDD01F0093B;
-	Sun,  6 Dec 2026 05:17:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AhpMqYQ7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BFA41F0092B;
+	Sun,  6 Dec 2026 05:17:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796534272;
-	bh=8xoqPe9Re2oAgxfYe3wT7OF3Xt9UHz7K/EcDp90S+xc=;
+	s=k20260515; t=1796534273;
+	bh=SumhPQV7l95SWmPkiGQUYf+B6T83bH9uwtJbhpQWN24=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eZBq5n+aUXeV/zCKDOM08YUTacV4OcVEc/GCSbbVsOSHeTc4cSc/Tqh3FeaLOIdoL
-	 a++IjduzgG9L3QeZt1vVbVMabSbH03yaXRhJJrmnhTlzCkS+Imguh4KsI+nydlAkUa
-	 v2AIdIbk7p0oQjx3vBG7i4/3HMnaVdRm8UgO84dONbaC0Wo13l64RQiBq/6GkaijbZ
-	 dgKz5cSsk87UI9YxqTZbIw6ja1CoDIrzF0uv5jtBXmzLBOc9mOd1r7PBK8JIZxewp8
-	 vEKk787tP+7lNXOEYKkziEM41TiwQ0EvyePHZsl/VEmmA0JvF+ZhvJ8NJlEbNWz4g2
-	 4Rzd/Moc9ddzQ==
-Subject: Re: [PATCH v16 1/5] can: j1939: fix possibility of UAF on j1939_priv
- upon module unload
+	b=AhpMqYQ7ujY0iN1Ve6L5gGLLszdaaGLz16OHpujOynhlcVz21Nwq86IiC37Hdm1OH
+	 83M/+aUeJFOxDY0XbB7fcbDmBP6B558N43/VqLU/ikaEG3AMTvlzF8bl9wB4jFqM59
+	 ySx9Y24jnt3grcBKhV+7VI9XMrPetPqzBthMMod03WsVufFe324Zf8o+qpuEtxg2se
+	 QR3Pagf9HCffVeQyLC89t5Q6LArqafpYcxYvQYGhQDgCnAZdlXfDnlFqAP9NzDpyrI
+	 h0UzVpjCfNT6AJi0tKy3ybvotKOzDzufXvdqQI2kQ20IWvXq7rsQmDuJfdLg410YMg
+	 uaq/QZeaACysQ==
+Subject: Re: [PATCH v16 2/5] can: j1939: fix possibility of UAF on
+ j1939_session upon module unload
 From: netdev-bot+sashiko@kernel.org
 To: penguin-kernel@I-love.SAKURA.ne.jp
 Cc: linux-can@vger.kernel.org, kuba@kernel.org
-Date: Sun, 06 Dec 2026 05:17:52 +0000
-Message-ID: <179653427229.3144.15628492792888012475@kernel.org>
-In-Reply-To: <d50ea9d8-b4c6-46b5-8b63-b3e5830575dd@I-love.SAKURA.ne.jp>
-References: <d50ea9d8-b4c6-46b5-8b63-b3e5830575dd@I-love.SAKURA.ne.jp>
-X-sashiko-severity: High
+Date: Sun, 06 Dec 2026 05:17:53 +0000
+Message-ID: <179653427312.3144.2875298289520449653@kernel.org>
+In-Reply-To: <0f2790b7-4586-4a3c-80a3-d329a3fce1de@I-love.SAKURA.ne.jp>
+References: <0f2790b7-4586-4a3c-80a3-d329a3fce1de@I-love.SAKURA.ne.jp>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
@@ -62,93 +62,114 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- [Low] The comment above destroy_workqueue(j1939_wq) in
+  j1939_module_exit() (net/can/j1939/main.c:462-465) says it waits only…
 
-- [High] can: j1939: unbounded wait_event() in j1939_module_exit() hangs
-  rmmod
+Pre-existing issues:
+- [Low] Concern: __j1939_ecu_release() in net/can/j1939/bus.c still frees
+  the ecu and then calls j1939_priv_put() directly in the caller's…
 
 --
 
-> diff --git a/net/can/j1939/main.c b/net/can/j1939/main.c
-> --- a/net/can/j1939/main.c
-> +++ b/net/can/j1939/main.c
-> @@ -416,14 +441,28 @@ static __init int j1939_module_init(void)
->   fail_sk:
->  	unregister_netdevice_notifier(&j1939_netdev_notifier);
->   fail_notifier:
-> +	destroy_workqueue(j1939_wq);
-> + fail_wq:
->  	return ret;
+can: j1939: fix possibility of UAF on j1939_session upon module unload
+
+This patch moves the final release steps of struct j1939_session (netdev_put,
+kfree and j1939_priv_put) into a work item on j1939_wq. With that change,
+destroy_workqueue() in j1939_module_exit() waits for them to finish. It also
+cancels the txtimer and rxtimer hrtimers before the session is freed.
+
+> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+> index fa30273df3263..4345921ede073 100644
+> --- a/net/can/j1939/transport.c
+> +++ b/net/can/j1939/transport.c
+> @@ -259,6 +259,24 @@ static void __j1939_session_drop(struct j1939_session *session)
+>  	sock_put(session->sk);
 >  }
 >  
->  static __exit void j1939_module_exit(void)
+> +static void j1939_session_destroy_work(struct work_struct *work)
+> +{
+
+[ ... ]
+
+> +	netdev_put(priv->ndev, &session->priv_dev_tracker);
+> +	kfree(session);
+> +	j1939_priv_put(priv);
+> +}
+
+[Severity: Low]
+Should the comment above destroy_workqueue() in j1939_module_exit() be
+updated now that j1939_session_destroy_work() also runs on j1939_wq?
+
+net/can/j1939/main.c:j1939_module_exit() {
+    ...
+	/* Wait until __j1939_priv_release_work() completes
+	 * before unmapping memory for this module.
+	 */
+	destroy_workqueue(j1939_wq);
+}
+
+The final j1939_priv_put(priv) here can queue __j1939_priv_release_work().
+That can bring j1939_unload_blocker_count to 0 and wake the wait_event() in
+j1939_module_exit() while j1939_session_destroy_work() is still returning
+through module text. Only the destroy_workqueue() drain keeps the module
+mapped until this function finishes.
+
+The code is correct today because both work items are on j1939_wq. The
+comment is still the same at the end of the series, and by then
+__j1939_ecu_release_work() depends on the same drain.
+
+Would it help to say in the comment that session and ecu teardown also
+depend on this drain? Otherwise a later change could move this work to
+another workqueue, or replace destroy_workqueue() with a targeted flush of
+the priv work.
+
+> +
+>  static void j1939_session_destroy(struct j1939_session *session)
 >  {
-> +#if defined(MODULE) && defined(CONFIG_MODULE_UNLOAD)
-> +	/* Wait until all "struct j1939_priv", "struct j1939_ecu" and
-> +	 * "struct j1939_session" are released.
-> +	 */
-> +	wait_event(j1939_unload_wait, !atomic_read(&j1939_unload_blocker_count));
-> +#endif
-> +
->  	can_proto_unregister(&j1939_can_proto);
->  
->  	unregister_netdevice_notifier(&j1939_netdev_notifier);
-> +
-> +	/* Wait until __j1939_priv_release_work() completes
-> +	 * before unmapping memory for this module.
-> +	 */
-> +	destroy_workqueue(j1939_wq);
+>  	struct sk_buff *skb;
+> @@ -283,9 +301,8 @@ static void j1939_session_destroy(struct j1939_session *session)
+>  		kfree_skb(skb);
+>  	}
+>  	__j1939_session_drop(session);
+> -	netdev_put(session->priv->ndev, &session->priv_dev_tracker);
+> -	j1939_priv_put(session->priv);
+> -	kfree(session);
+> +	INIT_WORK(&session->release_work, j1939_session_destroy_work);
+> +	queue_work(j1939_wq, &session->release_work);
 >  }
->  
->  module_init(j1939_module_init);
 
-[Severity: High]
-This wait_event() runs after delete_module() has already moved the
-module to MODULE_STATE_GOING, so there is no way to back out of it.
-If j1939_unload_blocker_count never reaches zero, rmmod sits in
-TASK_UNINTERRUPTIBLE forever and the hung task detector fires.
-can_j1939 also stays wedged in GOING, so any later modprobe or
-socket autoload fails with -EBUSY until reboot.
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch.
+At this commit, __j1939_ecu_release() in net/can/j1939/bus.c still has the
+pattern this patch removes for sessions:
 
-The commit message says this will hang if a j1939_priv reference
-leaks. I think such a leak can be triggered from the bus.
+net/can/j1939/bus.c:__j1939_ecu_release() {
+    ...
+	list_del(&ecu->list);
+	netdev_put(priv->ndev, &ecu->priv_dev_tracker);
+	kfree(ecu);
+	j1939_priv_put(priv);
+}
 
-In j1939_xtp_rx_dat_one(), the do_cts_eoma path calls
-j1939_tp_schedule_txtimer(session, 0) without first cancelling a
-pending txtimer. j1939_xtp_rx_cts_one() and j1939_xtp_rx_rts() do
-cancel it first. j1939_tp_schedule_txtimer() always takes a session
-reference before hrtimer_start().
+j1939_priv_put() is called outside j1939_wq, so destroy_workqueue() in
+j1939_module_exit() does not wait for this function to return.
+ecu->ac_timer is also not cancelled before kfree(ecu).
 
-Suppose a peer sends two DAT frames at the block boundary before the
-soft hrtimer runs. We take two references, but j1939_tp_txtimer()
-only drops one. The session holds a priv reference until
-j1939_session_destroy_work() runs. So the counter is stuck and the
-next rmmod hangs.
+The next patch in this series, "can: j1939: fix possibility of UAF on
+j1939_ecu upon module unload", fixes this. It queues
+__j1939_ecu_release_work() on j1939_wq, and that work does list_del() under
+priv->lock, hrtimer_cancel(&ecu->ac_timer), netdev_put(), kfree(ecu) and
+j1939_priv_put(priv).
 
-The ecu->ac_timer leak that a later patch in the series fixes also
-hangs rmmod at this point in the series.
-
-Even with no leak, __j1939_rx_release() does not call
-j1939_cancel_active_session(priv, NULL). j1939_sk_release() only
-cancels sessions owned by that socket. RX sessions with
-session->sk == NULL keep running after the last socket closes.
-rmmod then blocks until the rxtimer and abort timeout expire (about
-1.75s), and the module sends ABORT frames from the exit path.
-
-Would it be better to keep the module pinned while priv instances
-exist, so rmmod fails with -EBUSY? Or should the remaining sessions
-be cancelled when the last user goes away, so this wait is bounded?
-Either way, the txtimer double get looks like it needs fixing before
-an unbounded wait here is safe.
+So the gap only exists between these two adjacent patches. Is that
+bisection window acceptable for the stable backports, given both patches
+carry Cc: stable?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/02d9f333-d774-4cec-9d12-cb181395fd8a%40I-love.SAKURA.ne.jp
