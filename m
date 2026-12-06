@@ -1,46 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.181.97.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796543801;
-	b=zyTc6z6iS1DIasKZl42++Wl5s7i1DcWIbNfSXaxiO2OuLcJRNfkszozDKoilwn8ENkKK
-	 qZwFANsj+yqMEGs1rxM6wtCHlAqztGy7I1CeTRYWRWL+FSkaYrWED0r2sSDhZOi0023+g
-	 5G/aqe//COMzL7Bz08ktfQ2vtUfz0zD+BcImSX6/sJj44fAFcvksUKmmLZnShUeI7M2o4
-	 IlhgjF634KWXKJbuZ59AojuRlZHgzaKhvor8waxkoTfpASexhhJVo0WNTxxhYNWAuQKMY
-	 DQ1fNYpw5q+hbcZn0s7jJdVSs9sziSQe6hD5orFnj0rQo9YOWqsdE3p7wh1vSXV0GCw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796543801;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Content-Language:To:From:Subject:Content-Type:
-	 Content-Transfer-Encoding:X-Virus-Status:X-Anti-Virus-Server;
-	bh=kVuqBtq1TOqI5CGoP5uPzMH2GXp3EGujU60RnUHHGTo=;
-	b=wwSWvK3D8QFcbzhXs6FHA9iio2Im+LHemdPpJMe/l2A+Cp2PTnamN87867KMdz2Mv2My
-	 R5rrtJsF0wLs1bDyit9jTja8sZfXloWC77mUGdvBlKefISPVIAP+a2+8BCiwbKEgD5f2D
-	 Fz5GjwenxwSegZ68gjkcGWrA/5hnhHXvXraQMIvzHkM/U5Cq1kt5ui+GHTyPHfNpi4+YL
-	 mn6eHgLou2I7mAH7ElXqRAPpMsyxxzCJss8Cq5RapY2tkmznBbpwpPIUxMpdiYBWOP5jH
-	 Z7I7jLLhxywUIq0TatTp6J/SB8RIO7kIPJrU/rvKv2t4hvk+H13nvETnSpv4SQK1zcw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=I-love.SAKURA.ne.jp;
-	spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp;
-	arc=none smtp.remote-ip=202.181.97.72
-Received: from www262.sakura.ne.jp (www262.sakura.ne.jp [202.181.97.72])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796578777;
+	b=KRSIw4A3ZtnTzhZ/J/Q04OH5RXIYoYTGKZOjQQJYCuLfWzMTagCTxbGMIsHd8jKkzWJY
+	 4rX82fQ1Cfz+TYMtgF5xQ53IDIFXmSuEucMfH5afqJETbj9AeFgonni0jYJY5gdoVbZ9p
+	 eyr9TzC1uP/W2yc3aL6NJeVhiWgLurjv5NIGFfedErYt2WjnXOPrLb+c5YuC4HIawkVCO
+	 xz0VQLNBKhNluTksZzvWNmXVJUd042Oettiv5sVR2uQGdQt5Bgng9KveiB5vU1dSN92Ju
+	 eZM7NAtPRRwW2ntQ8YuymLNvYk1dggRnEmj4zdXh7Yh2d5Ss7QpFR4Nwgs2b+ngpNkg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796578777;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7eKEkWSQjRjSb5lVgkmlQJkxiSRkqocnyu6W2Qux+Hg=;
+	b=kijrQh1xgWrKI9pGPvWCZwVq5saOPKqn1Q4W4RnYTFIWqB5xYaW9zgi0NPqPA4YHR6NL
+	 DMdkk7tSv7jk6B7wyEoIzLnKzdKp7CZ/dpFdsSWdyqvHgRoSCFhK846veMDGtztMGpYQI
+	 F7wPF0pqmnArssCZUY5q+ZkGA9iY65VNGnVZxynfJHUX2QfQtqXwY4ZfOeESyyuqZ/fFx
+	 ApHeJvgibL9eWaQiSpDFYMEfP/kI2q3VANYlWO/ejTTS13Ltu3gm2kxn3uk1XT/mNPhTA
+	 KyHE9gRWu6zgyEiMZPfT6433WZrgVHeNUvk6evW7F9ENjyavCHiciNJK/MnXobX8QaA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=WN21HYvF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0951606A31F
-	for <linux-can@vger.kernel.org>; Sun,  6 Dec 2026 07:56:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0951606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=I-love.SAKURA.ne.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp
-Received: from www262.sakura.ne.jp (localhost [127.0.0.1])
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6B67ubTQ076153
-	for <linux-can@vger.kernel.org>; Sun, 6 Dec 2026 16:56:37 +0900 (JST)
-	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
-Received: from [192.168.1.6] (M106072072000.v4.enabler.ne.jp [106.72.72.0])
-	(authenticated bits=0)
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6B67ubBS076149
-	(version=TLSv1.2 cipher=AES256-GCM-SHA384 bits=256 verify=NO)
-	for <linux-can@vger.kernel.org>; Sun, 6 Dec 2026 16:56:37 +0900 (JST)
-	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
-Message-ID: <68d977b7-b119-4db3-9f86-cfe6613ecf70@I-love.SAKURA.ne.jp>
-Date: Sun, 6 Dec 2026 16:56:37 +0900
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99748606A321;
+	Sun,  6 Dec 2026 17:39:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99748606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=WN21HYvF
+Received: from pengutronix.de (p20030102af17cb00de37061c349f40a6.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:de37:61c:349f:40a6])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 0B0D82017FA;
+	Sun, 06 Dec 2026 18:39:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796578774;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7eKEkWSQjRjSb5lVgkmlQJkxiSRkqocnyu6W2Qux+Hg=;
+	b=WN21HYvFRSMUy6Fr01t49EfZeKVZ4kOhblKYRBBupPfpHYJnj0+qqp6udLgoabaZWZkJkv
+	WpV8tIbiWbiaAqn3CBnuIjJwzuW7nqJseQDnvj1petdGyUw6VZ+qHzeeynQQXt8dhkQHIl
+	uSI2q9gH1+7+cjVkHY6IzHhp5oypCycH3PacWctN8RzjVzxosZY8hUl6l5bdbq5+kRVVQs
+	b6qpxo3RT6qDcwFM0RD6aZF5heDsIlhU+F2l4joUEeTUHquYLDb1x7GP9zDfP4JpLvThYj
+	MlvZLA0kJr477kfb6qLzjnnPtscepsfpKbJuTaHdSZPuxRhb7LRFvvP0XjeYPw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796578774;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7eKEkWSQjRjSb5lVgkmlQJkxiSRkqocnyu6W2Qux+Hg=;
+	b=DmflxBPZeAylwGZRAJs5Pqz5olwq0QZdB1/q8BR1QW5tzvuk1vSlV5JQkb2iBC7loEGZMi
+	V+Cah+613SgtMwlEpjRbvTLFg5ies+gbOV62WDnexeesx+3erx9CqUZvvi4VKnlG8x5+FE
+	Rm/8eKGI/cKJ3Kc5c3z8HWN0IH1TPxomGxl1YaKTQkmP96z60eyJG4XKB6ON5NzOH7PoAv
+	oxeSNm6F69H6bZpPlRAw9YWsVsNX3PkWfZe0uOe5ElNpPRaPeoc7iSXimteeDVhrwq778v
+	BnmMhgXGyIaFtPA/swx5urPUhozV6d/OaQ9nGadVToUMRLjmh315CprBeJ9Ftw==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796578774; a=rsa-sha256;
+	cv=none;
+	b=KpjB4tUsAASVZCi3zS6f/QS9fFSc93DDZOOF3WBN2zsFMraM0ANRZa4lSzhga0KWgvuG5n
+	JyklRAWYkBa87HD7T9dyXXcHsfVx2Ke8BMoFn3S6H9q0sp+kBZnvnXiuFCuveMSbEC8dfu
+	9O5FrDJD7IiG1UzzUfdz9eadgBfr/H7EhMD/xjEs4KgpZxL6f5mEpqkvrpuE2iXjTdzja4
+	/i9R67MVBTJuyZYvK2PAiEKTrRernENY9zi995C8rsP/bqNGQvwMFlJOne5/lZ9wtJpxII
+	3ov1teFJEvjyzG89+yJuamN3YKLULUOQeJrbUUZh7QzzKfBy6FjHe4Ea6TBXzg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	kuba@kernel.org,
+	linux-can@vger.kernel.org,
+	kernel@pengutronix.de,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Marc Kleine-Budde <mkl@pengutronix.de>
+Subject: [PATCH net-next 01/24] selftests: can: install net/lib.sh with the CAN tests
+Date: Sun,  6 Dec 2026 18:37:06 +0100
+Message-ID: <20261206173931.2992820-2-mkl@pengutronix.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261206173931.2992820-1-mkl@pengutronix.de>
+References: <20261206173931.2992820-1-mkl@pengutronix.de>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -50,170 +94,44 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: linux-can@vger.kernel.org
-From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
-Subject: [PATCH v18] can: j1939: fix "struct j1939_ecu" refcount leak
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Virus-Status: clean
-X-Anti-Virus-Server: fsav112.rs.sakura.ne.jp
+Content-Transfer-Encoding: 8bit
 
-* Problem 1
+From: Oleksij Rempel <o.rempel@pengutronix.de>
 
-syzbot is reporting "struct j1939_ecu" refcount leak, for
+Add ../lib.sh and ../lib/sh/*.sh to TEST_INCLUDES. net/lib.sh sources
+lib/sh/defer.sh. The install needs lib.sh and the lib/sh scripts.
 
-  j1939_ecu_get(ecu);
-  priv->ents[ecu->addr] = ecu;
+test_raw_filter.sh sources ../lib.sh, but the Makefile does not install
+lib.sh. A full selftest install works, because the net tests install
+lib.sh. An install of only net/can does not work. The installed
+test_raw_filter.sh cannot find lib.sh.
 
-in j1939_ecu_map_locked() from j1939_ecu_timer_handler() can succeed
-even after
+Found by installing the tests with "make TARGETS=net/can install". With
+this change the installed test_raw_filter.sh runs.
 
-  priv->ents[ecu->addr] = NULL;
-  j1939_ecu_put(ecu);
-
-in j1939_ecu_unmap_locked() from j1939_ecu_unmap_all() from
-__j1939_rx_release() from j1939_netdev_stop() has completed.
-
-Fix this problem by making j1939_ecu_map_locked() no-op
-when __j1939_rx_release() was already called (indicated by
-ecu->priv->rx_kref == 0).
-
-This hung up was reproduced using a reproducer [1].
-
-* Problem 2
-
-Oleksij Rempel has confirmed using the reproducer [1] that the change for
-problem 1 can cause UAF on "struct j1939_priv" at write_unlock(&priv->lock)
-which follows j1939_ecu_put(ecu) in j1939_ecu_timer_handler(), for
-kfree(priv) is synchronously called from __j1939_priv_release() from
-j1939_priv_put() from __j1939_ecu_release() from j1939_ecu_put(ecu) from
-j1939_ecu_timer_handler().
-
-Since ecu->ac_timer runs in HRTIMER_MODE_REL_SOFT, waiting for an RCU grace
-period can make sure that j1939_ecu_timer_handler() is no longer running
-when kfree(priv) is called from __j1939_priv_release() from
-j1939_priv_put(). Therefore, fix this problem by deferring all but
-list_del() in __j1939_ecu_release() to RCU context.
-
-Note that this patch intentionally makes two changes at once in order to
-avoid by error applying only "making j1939_ecu_map_locked() no-op" part.
-
-* Problem 3
-
-Since module refcount is currently associated with lifecycle of j1939
-sockets, we need to make sure that all resources associated with socket
-("struct j1939_priv", "struct j1939_ecu", "struct j1939_session") are
-synchronously destructed before socket is destructed. Otherwise,
-j1939_module_exit() can complete and memory for this module is unmapped
-and cause UAF. This UAF was confirmed using a reproducer [2].
-
-The change for problem 2 at a glance sounds like going against synchronous
-destruction. However, this is a good direction because calling
-rcu_barrier() from j1939_module_exit() can wait for completion of
-__j1939_ecu_release_rcu(). But addressing the UAF upon module unload is
-a separate patch.
-
-* Problem 4
-
-Since j1939_ac_recv() and j1939_ac_fixup() are calling j1939_ecu_put()
-without priv->lock held for write, list corruption might happen at
-list_del() if the last user called j1939_ecu_put() without priv->lock held
-for write.
-
-But the change for problem 2 does not defer list_del() to RCU context, for
-deferring list_del() to RCU context can cause readers to find ECUs which
-have already reached __j1939_ecu_release().
-
-We haven't decided how to address this problem (moving list_del() to
-__j1939_ecu_release_rcu() where we can hold priv->lock for write and asking
-readers to check ecu->kref > 0, or keeping list_del() in
-__j1939_ecu_release() and making sure that all j1939_ecu_put() callers are
-holding priv->lock for write), but either way a separate patch.
-
-Link: https://lore.kernel.org/all/ffdcdd9a-408b-40a0-bbb6-652900766b26@I-love.SAKURA.ne.jp/2-repro.c [1]
-Link: https://lore.kernel.org/all/aa93c245-399c-499b-a89e-dddefbf42fcb@I-love.SAKURA.ne.jp/4-repro.c [2]
-Reported-by: syzbot+e2af46126e0644cbebdd@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=e2af46126e0644cbebdd
-Reported-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Closes: https://lkml.kernel.org/r/axE0Dt6YtYYgDsUx@pengutronix.de
-Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+Fixes: 77442ffa83e8 ("selftests: can: Import tst-filter from can-tests")
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Link: https://patch.msgid.link/20261130-j1939-selftests-v7-1-2491693ccb8d@pengutronix.de
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- net/can/j1939/bus.c        | 15 ++++++++++++---
- net/can/j1939/j1939-priv.h |  2 ++
- net/can/j1939/main.c       |  2 ++
- 3 files changed, 16 insertions(+), 3 deletions(-)
+ tools/testing/selftests/net/can/Makefile | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
-index eb9a3fd847f4..7f4f854e3029 100644
---- a/net/can/j1939/bus.c
-+++ b/net/can/j1939/bus.c
-@@ -23,17 +23,24 @@
-  */
- #define J1939_ECU_TIMER_RETRY_WARN 5
+diff --git a/tools/testing/selftests/net/can/Makefile b/tools/testing/selftests/net/can/Makefile
+index 5b82e60a03e7..3adaa13dcbfa 100644
+--- a/tools/testing/selftests/net/can/Makefile
++++ b/tools/testing/selftests/net/can/Makefile
+@@ -6,6 +6,8 @@ CFLAGS += -Wall -Wl,--no-as-needed -O2 -g -I$(top_srcdir)/usr/include $(KHDR_INC
  
--static void __j1939_ecu_release(struct kref *kref)
-+static void __j1939_ecu_release_rcu(struct rcu_head *rcu)
- {
--	struct j1939_ecu *ecu = container_of(kref, struct j1939_ecu, kref);
-+	struct j1939_ecu *ecu = container_of(rcu, struct j1939_ecu, rcu);
- 	struct j1939_priv *priv = ecu->priv;
+ TEST_PROGS := test_raw_filter.sh
  
--	list_del(&ecu->list);
- 	netdev_put(priv->ndev, &ecu->priv_dev_tracker);
- 	kfree(ecu);
- 	j1939_priv_put(priv);
- }
- 
-+static void __j1939_ecu_release(struct kref *kref)
-+{
-+	struct j1939_ecu *ecu = container_of(kref, struct j1939_ecu, kref);
++TEST_INCLUDES := ../lib.sh $(wildcard ../lib/sh/*.sh)
 +
-+	list_del(&ecu->list);
-+	call_rcu(&ecu->rcu, __j1939_ecu_release_rcu);
-+}
-+
- void j1939_ecu_put(struct j1939_ecu *ecu)
- {
- 	kref_put(&ecu->kref, __j1939_ecu_release);
-@@ -61,6 +68,8 @@ static void j1939_ecu_map_locked(struct j1939_ecu *ecu)
- 	struct j1939_addr_ent *ent;
+ TEST_GEN_FILES := test_raw_filter
  
- 	lockdep_assert_held(&priv->lock);
-+	if (!kref_read(&priv->rx_kref))
-+		return;
- 
- 	if (!j1939_address_is_unicast(ecu->addr))
- 		return;
-diff --git a/net/can/j1939/j1939-priv.h b/net/can/j1939/j1939-priv.h
-index 5ed4f4b592e3..9e1380becab7 100644
---- a/net/can/j1939/j1939-priv.h
-+++ b/net/can/j1939/j1939-priv.h
-@@ -43,6 +43,8 @@ struct j1939_ecu {
- 
- 	/* count users, to help transport protocol decide for interaction */
- 	int nusers;
-+
-+	struct rcu_head rcu;
- };
- 
- struct j1939_priv {
-diff --git a/net/can/j1939/main.c b/net/can/j1939/main.c
-index d9384cf0e356..9943ec2dc9d0 100644
---- a/net/can/j1939/main.c
-+++ b/net/can/j1939/main.c
-@@ -424,6 +424,8 @@ static __exit void j1939_module_exit(void)
- 	can_proto_unregister(&j1939_can_proto);
- 
- 	unregister_netdevice_notifier(&j1939_netdev_notifier);
-+
-+	rcu_barrier();
- }
- 
- module_init(j1939_module_init);
+ include ../../lib.mk
+
+base-commit: 76c4fde2458287eb92924f35fe7888e5fc427ed5
 -- 
-2.56.1
+2.53.0
 
