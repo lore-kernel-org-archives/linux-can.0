@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796578783;
-	b=cwC2CM146xQD0c2P2dhgigrRlgETyCY3NH07tq8XaqMDUdGbvJO/W0TzkAOqI+vvG4IX
-	 QRZ7tuhx92xUB3gQVuUITAPDQTojz3uRY7JFD7sNrhQ/72T1SvjaUhCKdsqYdt7CG8i99
-	 M3UZeJDiLo6fpsrAT8xWg/PDNHZDnClyO/uQNdN8Nyketfn0t+MlHl6OHdbXQEFFjijXL
-	 ySLvHiXjmuLRk75/kOzpC6veszFzsLNNG1UV8c/e5nW36O2A5p1zvIx1mDngId1L/ao8I
-	 TttZ0nIJD4pQSJZG2HuBrl+ZH4QIVc7ah5Z99R48yBc/OCkGkYtBgDeWMlYfwYO6t6A==
+	t=1796578777;
+	b=WvQsPhecPrK+NmpPrHYegu/E/vCtWdf8kbcZB4R8AdNpE8rheXMrZt9BDsgsZBPpfaI4
+	 R5/VETMF2HaxEcFNRB6NEOclSM14ZgUsorVkkILygR9ZwmlIwI83K2PC4R9J0gAWuKK3G
+	 Za48jm87Vpuf+KsMwlyWdUo2MzQbtju3P9i6A4tbJDRk7aDMqmcimvSI5IBBA43AD2WPb
+	 hN4thU1ZD/auRUXfaCE/kg4HYgjcP6NsZ+zKSOEJO7PVreE8wzDlSITEGF4LhWId34D2h
+	 KsKOq5MoDQyrh3vKcy7BDh1u8X+AMeg4vB76qi9D+bvo3hutl7x2YV9p6/ng9SjimcA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796578783;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796578777;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AZ5xcHoCiJEcYTIfQ1PfqjpM96vfAWvnzrIGmoGTkOw=;
-	b=F07pid3LvVfUKnsUmtd0rSP5e6DjoEfN8Oj8ceupJoJDVBKO6dI2+MvE4upVQJTmK3Ib
-	 pt+1spUfNiP8p11Cxhg/o0Pyq7BCScc1c85K9tjEUT7YQpwqkVZtRi6szL977t91J/vLM
-	 VTc7j+xLbKBMreACuZUb9t0N7sQ0UvSd/1tKlC/xWOhqHzOYZi9rhUXImAHnDOlzdYJ1w
-	 c55f+3U5vqDj1kNGe0drntPoJFSG93dKUMdP5Y7BNMl3vPhedk/DuiBvdc4gRPZfBi2n8
-	 EEZr3Vt9vnfnLxGxtpc46CGIYnVATowcsSgWOIX71krsYCqNOCt77ZUYxg0jLsxZ0pA==
+	bh=IQNZCnibYSmhIjtxhkfk+YVM+0ZY7rAB9higxVuhtLU=;
+	b=e48YnLvK8JkOU/IjcX8kagTZcEoaZRpTrH+9T1PO0ItVk2BvXN2uMIR5H8XJ0j5Jkh4k
+	 e9QNWLhSnHoLsliqI//0NPEKOnEZc4LR/ZkjQkWcHeXHU2EWfw3bT9GInoiRebXuZ2myp
+	 Iu+WpbUaK+J6yU1VtaNL879+zyCCYD/JfDnXbvBv0WIghDhM10sfFxhda1xaE5ogfS/kY
+	 MSTKTziq6PruY45TlaZ3SJxZVflrNGN4ed1JZJLSGW4leB4EgIlastcLlS4rxt1ZQ1IRy
+	 5drEZENfL/eNVn70W0lQ9Odi3mgcN9FyE6RIEUZZ4kpYWBBIiBgs8m40uDdM804oJzg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZL3HdiwU;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dqseG2rV;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C29E9606A69C;
-	Sun,  6 Dec 2026 17:39:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C29E9606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99767606A322;
+	Sun,  6 Dec 2026 17:39:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99767606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZL3HdiwU
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dqseG2rV
 Received: from pengutronix.de (p20030102af17cb00de37061c349f40a6.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:de37:61c:349f:40a6])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C65E2205C28;
-	Sun, 06 Dec 2026 18:39:37 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 70987201A3F;
+	Sun, 06 Dec 2026 18:39:34 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796578777;
+	s=20260414; t=1796578774;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=AZ5xcHoCiJEcYTIfQ1PfqjpM96vfAWvnzrIGmoGTkOw=;
-	b=ZL3HdiwUkLR0IAGcevKaIj2sPGnzzGO2Jc2YxjBkCxsi9KkofURAvxmAudKLvPzF5NYWYM
-	nr1o4C48XtNT65aO3QHe6t9iwCjWF0mqcxpKmFxL+pMhBIVmQkAB6nVj/YoMjOtCcSDKd0
-	uVJFkXMS15n+E3KfUXcELY/XlHxuoCXkAQmpp18Bo+wSVLh/Bt8MBe0WNBOoKPbNzz3wr3
-	/195ZHy5A2fD3vg/mFmHRm+rB6E3ul9POHTiACWDPWfX0gTkkZX7RcnJ0MldElfROH8xw+
-	Q0DIpv6CmD/giTetcGv4pWbDtekyhPJvo2G/9573H4s4l9MqdQHNNFh/+Dk3Hg==
+	bh=IQNZCnibYSmhIjtxhkfk+YVM+0ZY7rAB9higxVuhtLU=;
+	b=dqseG2rVOwBCwMJvQMk6C/yS4X4E/z2O2X/nufTH8RmaPpMP/ckx5/TLP1aC8qIh9h2IcU
+	O9MTqPrR7sGnc5RH6JXe21Ea/wDehP6WTN5oxByJ1AxSGTOCYi3y+L2RA5CWyYo0sFO3Wp
+	4Go7Y5DaYC+l5PShGN3pVlRoGRVrbbhbFnYyhdADG94ZGS9p44z9dVlGevtr5DeBkx8mC+
+	NYE05oACbMYClHtH7hofCh6Kk5fLt2Bnn9NXoFqtPhGc/CQGwrLsx/+imXW/RM2ItfPa2G
+	qAuxqAXVLLqD3GhabYpIq8wI30AIo2lY/GShCoHqAgZAGdyqE4hMfzKvQI3Ppg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796578777;
+	s=20260414; t=1796578774;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=AZ5xcHoCiJEcYTIfQ1PfqjpM96vfAWvnzrIGmoGTkOw=;
-	b=dwlK5QnL/QZzUgNJlXNHYrOrvaBhCpw7ggbsFydSrJI0n2QbPBI9I815XTJ/to3cYvyJqc
-	VwxLAUVtwL4feniUEO1/OnlvnbKOtb/VMmP0A1aBv7QciWgc+ZzvryG2imWRZQ72agfE/W
-	6N96PwFGUViYnErp+0YPir0osIZAXVxUZae6oEaZuxTo3vX4TgUUUbA3UPO5C2QpLhbKhk
-	rgQEfrYN+NqDFlw0MdJIIiwEmwhHOYgTOpTWPfrL6mjb8kGC1o608Jq5fh56/TYNtv7atl
-	223IKaIi43YecZT8yw0ar0KixvPdid/qLmbY68RTdepBl/leUbw8EwmXggbVdw==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796578777; a=rsa-sha256;
+	bh=IQNZCnibYSmhIjtxhkfk+YVM+0ZY7rAB9higxVuhtLU=;
+	b=GUOAvLTN9CRKMhWTI6TOhUAwdU7CFQ28tcVyuKy1FBZt4O7KW6i8Od3tRBlhNIghYdiIWF
+	pYe+GrmPL1jMlhKRK7iqBwIfQ0LZ7LTpGZqI/8PefxwcFo2y6y27jQL0ke9gJ5nn79psqN
+	GFATazN3EPGJGM2DR2XUMypLaK6lah0W3hGdxHadLXnLHcuS77oSs4q7Ane0wa9LJkpLOX
+	nuCvuHT3qosZkmvH7YfDuxnDJCIFv3Bjj9lcE92XVtVMlQs8vk2M0MdQ/PMw3h51QwK74q
+	jMXUpGwi0t220wgzkacgcGNUhDVINnRS02Vpyl0E/ItW4BI5p4M8dnI614Jj+w==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796578774; a=rsa-sha256;
 	cv=none;
-	b=Plfi2pzpeOLU98ijxDv7a1/DoYwgHK74DXzteZv4FB2oqPRusGCbnhhpfhdyzfL/aMwcRF
-	ndsRm1tqhCusrS+opgbB2+lT3Wh9x0+KG/0GBx5B/fRcDup+afka9p95/t9ei+b7Ge4+/7
-	orLsff+YeEvSCUdfzxjKH2VMGogZd4nBp3dYHbyDXmYPsd8RuO4gxQf3qOPAIlJPBJudWw
-	Y8Hu+Gni77sEbqEMaJEoI7QrZvaWzwAylLlS8CxL5+tW8KRMpb4pbX/QyZhN7W4F63eum5
-	Yzfw62gtyjA9FHFxLL9zOFhoeP9HMUqSYYWioUA8YGmW67IGYY72t47n/BTIsA==
+	b=dgwRLGB8+xa9KQPXYfbum/Skx33ELaqrNN65YSRVGxJVFS16gEtX9srBPBlHPv2U38VGfG
+	eP0T0VC6LfSV7IhtTUCc3cOQVXBsV6Jpyi4JBrQebeh3d9tYTAIhuHbUNEXjJSgCov1O2T
+	5F1qFWJtqU4pdNidbA/d562tuqO8j0Mog4bQ2mAHb+wnurnJHEDKU7R9mxxt/JiRiWayC+
+	NkKmbe619WNStvUIsiv7pntmviblisnRoi6T5B/ap5E6S58rb4Tckn3CYuCJWtKfBUZ5OS
+	bv2L8z9kdDj2hRgf5v1RvbEa5c5IoWLWZc4S9CCXqNLvvdnHm35h6/XdyOSBDQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
@@ -77,11 +77,11 @@ Cc: davem@davemloft.net,
 	kuba@kernel.org,
 	linux-can@vger.kernel.org,
 	kernel@pengutronix.de,
-	=?UTF-8?q?St=C3=A9phane=20Grosjean?= <s.grosjean@peak-system.fr>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 20/24] can: peak_usb: dump undecodable URBs once and rate limit decode errors
-Date: Sun,  6 Dec 2026 18:37:25 +0100
-Message-ID: <20261206173931.2992820-21-mkl@pengutronix.de>
+Subject: [PATCH net-next 03/24] selftests: can: add J1939 base functional tests
+Date: Sun,  6 Dec 2026 18:37:08 +0100
+Message-ID: <20261206173931.2992820-4-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206173931.2992820-1-mkl@pengutronix.de>
 References: <20261206173931.2992820-1-mkl@pengutronix.de>
@@ -94,245 +94,389 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Stéphane Grosjean <s.grosjean@peak-system.fr>
+From: Oleksij Rempel <o.rempel@pengutronix.de>
 
-When the decoding of a received URB fails, peak_usb_read_bulk_callback()
-dumps the whole RX buffer to the kernel log. The buffer is allocated with
-kmalloc() and its size is the adapter RX buffer size (up to 2048 bytes),
-so the bytes beyond urb->actual_length are uninitialized memory or
-leftovers from previous transfers.
+Add a functional selftest for the SAE J1939 socket interface. It sends
+between CAN_J1939 sockets over a vcan interface and checks payload
+integrity for single frame, TP and ETP sizes, the boundaries between
+them, and single-frame and BAM broadcast. A single-frame broadcast
+reaches a receiver only with SO_BROADCAST.
 
-Moreover, the PCAN-USB Pro and PCAN-USB FD decoders already dump the
-received bytes themselves before returning the error, so the same URB is
-dumped twice. Neither these dumps nor the error messages printed by the
-decoders are rate limited, while a faulty or malicious device can make
-every transfer fail to decode, or carry unknown records.
+Enable CONFIG_CAN_J1939, CONFIG_CAN_RAW and CONFIG_CAN_GW in the test
+config: CAN_RAW for the CAN_RAW peer of the later tests, CAN_GW for the
+gateway that j1939_lib.sh sets up. This test opens no CAN_RAW socket and
+skips only without CAN_J1939.
 
-Dump only the urb->actual_length bytes received, from
-peak_usb_read_bulk_callback() only, and rate limit this dump as well as
-the error messages the decoders print about the received data.
-
-The dump and these messages are rate limited separately, so during a
-burst one of them may be printed without the other. Drop the trailing
-colon of the PCAN-USB Pro "got unsupported rec in usb msg" message,
-which announced a dump that may no longer follow it.
-
-The dumps and messages of the adapter decoders were pointed out by
-Sashiko AI review.
-
-Fixes: bb4785551f64 ("can: usb: PEAK-System Technik USB adapters driver core")
-Signed-off-by: Stéphane Grosjean <s.grosjean@peak-system.fr>
-Link: https://patch.msgid.link/20261126-canfd_check_channel_idx-v9-10-abe0099b4585@peak-system.fr
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Link: https://patch.msgid.link/20261130-j1939-selftests-v7-3-2491693ccb8d@pengutronix.de
+[mkl: switch to static_assert()]
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/usb/peak_usb/pcan_usb.c      |  8 ++++--
- drivers/net/can/usb/peak_usb/pcan_usb_core.c |  4 +--
- drivers/net/can/usb/peak_usb/pcan_usb_fd.c   | 27 +++++++++---------
- drivers/net/can/usb/peak_usb/pcan_usb_pro.c  | 30 ++++++++++----------
- 4 files changed, 35 insertions(+), 34 deletions(-)
+ tools/testing/selftests/net/can/.gitignore    |   1 +
+ tools/testing/selftests/net/can/Makefile      |  14 +-
+ tools/testing/selftests/net/can/config        |   3 +
+ .../testing/selftests/net/can/j1939_helpers.c |  11 +
+ .../testing/selftests/net/can/j1939_helpers.h |   8 +
+ .../selftests/net/can/test_j1939_base.c       | 241 ++++++++++++++++++
+ .../selftests/net/can/test_j1939_base.sh      |   7 +
+ 7 files changed, 283 insertions(+), 2 deletions(-)
+ create mode 100644 tools/testing/selftests/net/can/test_j1939_base.c
+ create mode 100755 tools/testing/selftests/net/can/test_j1939_base.sh
 
-diff --git a/drivers/net/can/usb/peak_usb/pcan_usb.c b/drivers/net/can/usb/peak_usb/pcan_usb.c
-index c243b8f85e32..6d423b38e9c1 100644
---- a/drivers/net/can/usb/peak_usb/pcan_usb.c
-+++ b/drivers/net/can/usb/peak_usb/pcan_usb.c
-@@ -637,7 +637,8 @@ static int pcan_usb_decode_status(struct pcan_usb_msg_context *mc,
- 			return err;
- 		break;
- 	default:
--		netdev_err(mc->netdev, "unexpected function %u\n", f);
-+		if (net_ratelimit())
-+			netdev_err(mc->netdev, "unexpected function %u\n", f);
- 		break;
- 	}
+diff --git a/tools/testing/selftests/net/can/.gitignore b/tools/testing/selftests/net/can/.gitignore
+index 30cd8b40d0f8..e566019425c8 100644
+--- a/tools/testing/selftests/net/can/.gitignore
++++ b/tools/testing/selftests/net/can/.gitignore
+@@ -1,3 +1,4 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ j1939_gw
++test_j1939_base
+ test_raw_filter
+diff --git a/tools/testing/selftests/net/can/Makefile b/tools/testing/selftests/net/can/Makefile
+index 8baa3e27d2d7..c4434deaa994 100644
+--- a/tools/testing/selftests/net/can/Makefile
++++ b/tools/testing/selftests/net/can/Makefile
+@@ -4,14 +4,24 @@ top_srcdir = ../../../../..
  
-@@ -776,8 +777,9 @@ static int pcan_usb_decode_buf(struct peak_usb_device *dev, struct urb *urb)
- 			urb->actual_length);
+ CFLAGS += -Wall -Wl,--no-as-needed -O2 -g -I$(top_srcdir)/tools/include $(KHDR_INCLUDES)
  
- 	} else if (urb->actual_length > 0) {
--		netdev_err(dev->netdev, "usb message length error (%u)\n",
--			urb->actual_length);
-+		if (net_ratelimit())
-+			netdev_err(dev->netdev, "usb message length error (%u)\n",
-+				   urb->actual_length);
- 		err = -EINVAL;
- 	}
+-TEST_PROGS := test_raw_filter.sh
++LOCAL_HDRS := j1939_helpers.h j1939_tests.h ../../clock-helpers.h
++
++TEST_PROGS := \
++	test_j1939_base.sh \
++	test_raw_filter.sh \
++# end of TEST_PROGS
  
-diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_core.c b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
-index e5198ec5c760..1d306160fa35 100644
---- a/drivers/net/can/usb/peak_usb/pcan_usb_core.c
-+++ b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
-@@ -266,10 +266,10 @@ static void peak_usb_read_bulk_callback(struct urb *urb)
- 		/* handle these kinds of msgs only if _start callback called */
- 		if (test_bit(PCAN_USB_STATE_STARTED, &dev->state)) {
- 			err = dev->adapter->dev_decode_buf(dev, urb);
--			if (err)
-+			if (err && net_ratelimit())
- 				pcan_dump_mem("received usb message",
- 					      urb->transfer_buffer,
--					      urb->transfer_buffer_length);
-+					      urb->actual_length);
- 		}
- 	}
+ TEST_FILES := j1939_lib.sh
  
-diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_fd.c b/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
-index 43c16e743c15..cb5c457756da 100644
---- a/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
-+++ b/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
-@@ -801,15 +801,17 @@ static int pcan_usb_fd_decode_buf(struct peak_usb_device *dev, struct urb *urb)
+ TEST_INCLUDES := ../lib.sh $(wildcard ../lib/sh/*.sh)
  
- 		/* check if the record goes out of current packet */
- 		if (rx_msg_size > msg_end - msg_ptr) {
--			netdev_err(netdev,
--				   "got frag rec: should inc usb rx buf sze\n");
-+			if (net_ratelimit())
-+				netdev_err(netdev,
-+					   "got frag rec: should inc usb rx buf sze\n");
- 			err = -EBADMSG;
- 			break;
- 		}
+-TEST_GEN_FILES := test_raw_filter
++# each .sh in TEST_PROGS runs the binary of the same name
++TEST_GEN_FILES := $(TEST_PROGS:.sh=)
++
+ # sets up the CAN gateway for j1939_lib.sh
+ TEST_GEN_FILES += j1939_gw
  
- 		rx_msg_min_size = pcan_usb_fd_rx_msg_min_size(rx_msg_type);
- 		if (rx_msg_size < rx_msg_min_size) {
--			netdev_err(netdev, "got short rec\n");
-+			if (net_ratelimit())
-+				netdev_err(netdev, "got short rec\n");
- 			err = -EBADMSG;
- 			break;
- 		}
-@@ -818,7 +820,7 @@ static int pcan_usb_fd_decode_buf(struct peak_usb_device *dev, struct urb *urb)
- 		case PUCAN_MSG_CAN_RX:
- 			err = pcan_usb_fd_decode_canmsg(usb_if, rx_msg);
- 			if (err < 0)
--				goto fail;
-+				return err;
- 			break;
- 
- 		case PCAN_UFD_MSG_CALIBRATION:
-@@ -828,35 +830,32 @@ static int pcan_usb_fd_decode_buf(struct peak_usb_device *dev, struct urb *urb)
- 		case PUCAN_MSG_ERROR:
- 			err = pcan_usb_fd_decode_error(usb_if, rx_msg);
- 			if (err < 0)
--				goto fail;
-+				return err;
- 			break;
- 
- 		case PUCAN_MSG_STATUS:
- 			err = pcan_usb_fd_decode_status(usb_if, rx_msg);
- 			if (err < 0)
--				goto fail;
-+				return err;
- 			break;
- 
- 		case PCAN_UFD_MSG_OVERRUN:
- 			err = pcan_usb_fd_decode_overrun(usb_if, rx_msg);
- 			if (err < 0)
--				goto fail;
-+				return err;
- 			break;
- 
- 		default:
--			netdev_err(netdev,
--				   "unhandled msg type 0x%02x (%d): ignored\n",
--				   rx_msg_type, rx_msg_type);
-+			if (net_ratelimit())
-+				netdev_err(netdev,
-+					   "unhandled msg type 0x%02x (%d): ignored\n",
-+					   rx_msg_type, rx_msg_type);
- 			break;
- 		}
- 
- 		msg_ptr += rx_msg_size;
- 	}
- 
--fail:
--	if (err)
--		pcan_dump_mem("received msg",
--			      urb->transfer_buffer, urb->actual_length);
- 	return err;
+ include ../../lib.mk
++
++# the J1939 tests link the shared helper code
++$(filter $(OUTPUT)/test_j1939_%,$(TEST_GEN_FILES)): j1939_helpers.c
+diff --git a/tools/testing/selftests/net/can/config b/tools/testing/selftests/net/can/config
+index 188f79796670..e124727f63b6 100644
+--- a/tools/testing/selftests/net/can/config
++++ b/tools/testing/selftests/net/can/config
+@@ -1,3 +1,6 @@
+ CONFIG_CAN=m
+ CONFIG_CAN_DEV=m
++CONFIG_CAN_GW=m
++CONFIG_CAN_J1939=m
++CONFIG_CAN_RAW=m
+ CONFIG_CAN_VCAN=m
+diff --git a/tools/testing/selftests/net/can/j1939_helpers.c b/tools/testing/selftests/net/can/j1939_helpers.c
+index 38c584d9c286..1045575a8a4e 100644
+--- a/tools/testing/selftests/net/can/j1939_helpers.c
++++ b/tools/testing/selftests/net/can/j1939_helpers.c
+@@ -243,6 +243,17 @@ static ssize_t recv_timeout(int s, void *buf, size_t len, int timeout_ms)
+ 	return recv(s, buf, len, 0);
  }
  
-diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_pro.c b/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
-index 88d21806207b..840658723648 100644
---- a/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
-+++ b/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
-@@ -741,7 +741,9 @@ static int pcan_usb_pro_decode_buf(struct peak_usb_device *dev, struct urb *urb)
- 	rec_ptr = pcan_msg_init(&usb_msg, urb->transfer_buffer,
- 					urb->actual_length);
- 	if (!rec_ptr) {
--		netdev_err(netdev, "bad msg hdr len %d\n", urb->actual_length);
-+		if (net_ratelimit())
-+			netdev_err(netdev, "bad msg hdr len %d\n",
-+				   urb->actual_length);
- 		return -EINVAL;
- 	}
++bool recv_none_ok(int s)
++{
++	struct pollfd pfd = { .fd = s, .events = POLLIN };
++	uint8_t drop;
++
++	if (poll(&pfd, 1, J1939_NEG_RECV_TIMEOUT_MS) == 0)
++		return true;
++	recv(s, &drop, sizeof(drop), MSG_DONTWAIT);
++	return false;
++}
++
+ bool recvfrom_verify_ok(int s, const void *want, size_t len, int timeout_ms,
+ 			struct sockaddr_can *src)
+ {
+diff --git a/tools/testing/selftests/net/can/j1939_helpers.h b/tools/testing/selftests/net/can/j1939_helpers.h
+index 87961b5bbb15..0235d8ce2a8e 100644
+--- a/tools/testing/selftests/net/can/j1939_helpers.h
++++ b/tools/testing/selftests/net/can/j1939_helpers.h
+@@ -198,6 +198,14 @@ int open_raw_rcvbuf(int rcvbuf);
+ /* open_raw_rcvbuf() with the default receive buffer. */
+ int open_raw(void);
  
-@@ -760,16 +762,18 @@ static int pcan_usb_pro_decode_buf(struct peak_usb_device *dev, struct urb *urb)
- 
- 		sizeof_rec = pcan_usb_pro_sizeof_rec[pr->data_type];
- 		if (!sizeof_rec) {
--			netdev_err(netdev,
--				   "got unsupported rec in usb msg:\n");
-+			if (net_ratelimit())
-+				netdev_err(netdev,
-+					   "got unsupported rec in usb msg\n");
- 			err = -ENOTSUPP;
- 			break;
- 		}
- 
- 		/* check if the record goes out of current packet */
- 		if (rec_ptr + sizeof_rec > msg_end) {
--			netdev_err(netdev,
--				"got frag rec: should inc usb rx buf size\n");
-+			if (net_ratelimit())
-+				netdev_err(netdev,
-+					   "got frag rec: should inc usb rx buf size\n");
- 			err = -EBADMSG;
- 			break;
- 		}
-@@ -781,13 +785,13 @@ static int pcan_usb_pro_decode_buf(struct peak_usb_device *dev, struct urb *urb)
- 		case PCAN_USBPRO_RXRTR:
- 			err = pcan_usb_pro_handle_canmsg(usb_if, &pr->rx_msg);
- 			if (err < 0)
--				goto fail;
-+				return err;
- 			break;
- 
- 		case PCAN_USBPRO_RXSTATUS:
- 			err = pcan_usb_pro_handle_error(usb_if, &pr->rx_status);
- 			if (err < 0)
--				goto fail;
-+				return err;
- 			break;
- 
- 		case PCAN_USBPRO_RXTS:
-@@ -795,20 +799,16 @@ static int pcan_usb_pro_decode_buf(struct peak_usb_device *dev, struct urb *urb)
- 			break;
- 
- 		default:
--			netdev_err(netdev,
--				   "unhandled rec type 0x%02x (%d): ignored\n",
--				   pr->data_type, pr->data_type);
-+			if (net_ratelimit())
-+				netdev_err(netdev,
-+					   "unhandled rec type 0x%02x (%d): ignored\n",
-+					   pr->data_type, pr->data_type);
- 			break;
- 		}
- 
- 		rec_ptr += sizeof_rec;
- 	}
- 
--fail:
--	if (err)
--		pcan_dump_mem("received msg",
--			      urb->transfer_buffer, urb->actual_length);
--
- 	return err;
- }
- 
++/*
++ * Return true if poll() on s times out after J1939_NEG_RECV_TIMEOUT_MS.
++ * Otherwise (a message, a socket error or a poll() failure) do one recv()
++ * with MSG_DONTWAIT and return false. That recv() drops a waiting message
++ * or clears a pending socket error.
++ */
++bool recv_none_ok(int s);
++
+ /*
+  * recvfrom() one message on s within timeout_ms, check that it is the len
+  * bytes in want, and return the sender in *src unless src is NULL. The buffer
+diff --git a/tools/testing/selftests/net/can/test_j1939_base.c b/tools/testing/selftests/net/can/test_j1939_base.c
+new file mode 100644
+index 000000000000..e36f5117a54e
+--- /dev/null
++++ b/tools/testing/selftests/net/can/test_j1939_base.c
+@@ -0,0 +1,241 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
++/*
++ * J1939 base functional selftests.
++ *
++ * Send between SOCK_DGRAM/CAN_J1939 sockets over a vcan interface and verify
++ * payload integrity across the transport-size transitions:
++ * a single frame (PDU1), Transport Protocol, Extended Transport Protocol, the
++ * exact boundaries between them, and single-frame and BAM broadcast (PDU2).
++ *
++ * Run by test_j1939_base.sh, see j1939_tests.h.
++ */
++#include <errno.h>
++
++#include "j1939_tests.h"
++
++/* arbitrary addresses and PGNs, within the asserts below */
++#define SA_TX			0x80
++#define SA_RX			0x90
++#define PGN_PDU1		0x0ab00	/* destination specific */
++#define PGN_PDU2		0x0feee	/* broadcast */
++static_assert(J1939_IS_PDU1(PGN_PDU1) && !J1939_IS_PDU1(PGN_PDU2),
++	      "PGN_PDU1 must be PDU1 and PGN_PDU2 must be PDU2");
++static_assert((PGN_PDU1 & UINT8_MAX) == 0,
++	      "the kernel rejects a PDU1 PGN whose PS byte is not 0");
++static_assert(PGN_PDU1 <= J1939_PGN_MAX && PGN_PDU2 <= J1939_PGN_MAX,
++	      "PGN_PDU1 and PGN_PDU2 must be valid PGNs");
++static_assert(SA_TX != SA_RX && SA_TX <= J1939_MAX_UNICAST_ADDR &&
++	      SA_RX <= J1939_MAX_UNICAST_ADDR,
++	      "SA_TX and SA_RX must be two different unicast addresses");
++
++/* An arbitrary TP size inside the TP range, and one that needs ETP. */
++#define TP_SIZE			128
++#define ETP_SIZE		2000
++static_assert(TP_SIZE > J1939_SF_MAX_SIZE, "TP_SIZE must need TP");
++static_assert(TP_SIZE < J1939_TP_MAX_SIZE, "TP_SIZE must fit TP");
++static_assert(ETP_SIZE > J1939_TP_MAX_SIZE, "ETP_SIZE must need ETP");
++
++/*
++ * Longest gap the spec allows before a BAM data packet (SAE J1939-21:2001
++ * section 5.12.3). The kernel waits 50 ms, see j1939_session_tx_rts() and
++ * j1939_session_tx_dat().
++ */
++#define BAM_PKT_GAP_MAX_MS	200
++
++FIXTURE(j1939_base)
++{
++	int ifindex;
++	int tx;
++	int rx;
++	int rx_no_bcast;	/* a receiver without SO_BROADCAST */
++	bool bcast;
++};
++
++FIXTURE_SETUP(j1939_base)
++{
++	self->tx = -1;
++	self->rx = -1;
++	self->rx_no_bcast = -1;
++	J1939_SETUP_IFINDEX(self);
++}
++
++FIXTURE_TEARDOWN(j1939_base)
++{
++	if (self->tx >= 0)
++		close(self->tx);
++	if (self->rx >= 0)
++		close(self->rx);
++	if (self->rx_no_bcast >= 0)
++		close(self->rx_no_bcast);
++}
++
++/*
++ * Set up a receiver bound to (rx_addr, pgn) and a sender bound to SA_TX and
++ * connected to (tx_dst, pgn). Any pair opened by a previous call is closed
++ * first. bcast opens both sockets with J1939_OPEN_BCAST, for the PDU2 and BAM
++ * tests.
++ */
++static bool pair_up_ok(FIXTURE_DATA(j1939_base) *self, uint8_t rx_addr,
++		       uint8_t tx_dst, pgn_t pgn, bool bcast)
++{
++	int flags;
++
++	flags = bcast ? J1939_OPEN_BCAST : J1939_OPEN_NONE;
++	self->bcast = bcast;
++	if (self->tx >= 0) {
++		close(self->tx);
++		self->tx = -1;
++	}
++	if (self->rx >= 0) {
++		close(self->rx);
++		self->rx = -1;
++	}
++
++	self->rx = j1939_open_flags(self->ifindex, J1939_NO_NAME, rx_addr, pgn,
++				    flags);
++	if (self->rx < 0) {
++		fprintf(stderr, "# open rx failed: %d\n", errno);
++		return false;
++	}
++
++	self->tx = j1939_open_flags(self->ifindex, J1939_NO_NAME, SA_TX,
++				    J1939_NO_PGN, flags);
++	if (self->tx < 0) {
++		fprintf(stderr, "# open tx failed: %d\n", errno);
++		return false;
++	}
++
++	if (!j1939_connect_ok(self->tx, self->ifindex, tx_dst, pgn)) {
++		fprintf(stderr, "# connect tx failed: %d\n", errno);
++		return false;
++	}
++
++	return true;
++}
++
++/*
++ * Send a deterministic payload of the given size on tx and verify it is
++ * received byte for byte on rx.
++ */
++static bool roundtrip_ok(FIXTURE_DATA(j1939_base) *self, size_t size)
++{
++	int timeout_ms = J1939_RECV_TIMEOUT_MS;
++	uint8_t *tx_buf;
++	bool ok;
++
++	/* a BAM message arrives only after all its packet gaps */
++	if (self->bcast && size > J1939_SF_MAX_SIZE)
++		timeout_ms += J1939_NUM_PKTS(size) * BAM_PKT_GAP_MAX_MS;
++
++	tx_buf = malloc(size);
++	if (!tx_buf) {
++		fprintf(stderr, "# alloc failed\n");
++		return false;
++	}
++	fill_pattern(tx_buf, size);
++
++	errno = 0;
++	ok = send_recv_verify_ok(self->tx, self->rx, tx_buf, size, timeout_ms);
++	if (!ok) {
++		fprintf(stderr, "# round-trip failed at size %zu: %s\n", size,
++			errno ? strerror(errno) : "no or wrong data");
++	}
++
++	free(tx_buf);
++	return ok;
++}
++
++/* Largest single frame, unicast PDU1. */
++TEST_F(j1939_base, single_frame_pdu1)
++{
++	ASSERT_TRUE(pair_up_ok(self, SA_RX, SA_RX, PGN_PDU1, false));
++	EXPECT_TRUE(roundtrip_ok(self, J1939_SF_MAX_SIZE));
++}
++
++/* Transport Protocol, unicast. */
++TEST_F(j1939_base, tp_roundtrip)
++{
++	ASSERT_TRUE(pair_up_ok(self, SA_RX, SA_RX, PGN_PDU1, false));
++	EXPECT_TRUE(roundtrip_ok(self, TP_SIZE));
++}
++
++/* Extended Transport Protocol, unicast. */
++TEST_F(j1939_base, etp_roundtrip)
++{
++	ASSERT_TRUE(pair_up_ok(self, SA_RX, SA_RX, PGN_PDU1, false));
++	EXPECT_TRUE(roundtrip_ok(self, ETP_SIZE));
++}
++
++/*
++ * Sizes on both sides of the single frame / TP and TP / ETP limits. Only the
++ * payload is checked here, not which transport carried it.
++ */
++TEST_F(j1939_base, size_boundaries)
++{
++	static const size_t sizes[] = {
++		J1939_SF_MAX_SIZE, J1939_SF_MAX_SIZE + 1,
++		J1939_TP_MAX_SIZE, J1939_TP_MAX_SIZE + 1,
++	};
++	size_t k;
++
++	for (k = 0; k < ARRAY_SIZE(sizes); k++) {
++		ASSERT_TRUE(pair_up_ok(self, SA_RX, SA_RX, PGN_PDU1, false));
++		EXPECT_TRUE(roundtrip_ok(self, sizes[k]))
++			TH_LOG("failed at boundary size %zu", sizes[k]);
++	}
++}
++
++/* Single-frame broadcast, PDU2. */
++TEST_F(j1939_base, single_frame_broadcast_pdu2)
++{
++	ASSERT_TRUE(pair_up_ok(self, SA_RX, J1939_NO_ADDR, PGN_PDU2, true));
++	EXPECT_TRUE(roundtrip_ok(self, J1939_SF_MAX_SIZE));
++}
++
++/* BAM (broadcast transport). */
++TEST_F(j1939_base, bam_broadcast)
++{
++	ASSERT_TRUE(pair_up_ok(self, SA_RX, J1939_NO_ADDR, PGN_PDU2, true));
++	EXPECT_TRUE(roundtrip_ok(self, TP_SIZE));
++}
++
++/* A single-frame broadcast reaches only a receiver with SO_BROADCAST. */
++TEST_F(j1939_base, bcast_needs_so_broadcast)
++{
++	uint8_t second_buf[J1939_SF_MAX_SIZE];
++	uint8_t tx_buf[J1939_SF_MAX_SIZE];
++	int enable = 1;
++
++	fill_pattern(tx_buf, sizeof(tx_buf));
++	memcpy(second_buf, tx_buf, sizeof(second_buf));
++	second_buf[0] ^= UINT8_MAX;
++
++	ASSERT_TRUE(pair_up_ok(self, SA_RX, J1939_NO_ADDR, PGN_PDU2, true));
++	self->rx_no_bcast = j1939_open(self->ifindex, SA_RX, PGN_PDU2);
++	ASSERT_GE(self->rx_no_bcast, 0)
++		TH_LOG("open rx_no_bcast failed: %d", errno);
++
++	/* the receiver with SO_BROADCAST shows that the frame went out */
++	ASSERT_TRUE(send_recv_verify_ok(self->tx, self->rx, tx_buf,
++					sizeof(tx_buf), J1939_RECV_TIMEOUT_MS));
++	EXPECT_TRUE(recv_none_ok(self->rx_no_bcast))
++		TH_LOG("a receiver without SO_BROADCAST got a frame or error");
++
++	/*
++	 * Set SO_BROADCAST and send a second frame. It must arrive now.
++	 * That shows the first frame was dropped for the missing flag,
++	 * not for another reason. The second frame has its own payload,
++	 * so a late first frame cannot be mistaken for it.
++	 */
++	ASSERT_EQ(setsockopt(self->rx_no_bcast, SOL_SOCKET, SO_BROADCAST,
++			     &enable, sizeof(enable)), 0);
++	EXPECT_TRUE(send_recv_verify_ok(self->tx, self->rx_no_bcast,
++					second_buf, sizeof(second_buf),
++					J1939_RECV_TIMEOUT_MS))
++		TH_LOG("second broadcast missing or not the expected payload");
++}
++
++int main(int argc, char **argv)
++{
++	return j1939_test_main(argc, argv, J1939_NEEDS_NONE);
++}
+diff --git a/tools/testing/selftests/net/can/test_j1939_base.sh b/tools/testing/selftests/net/can/test_j1939_base.sh
+new file mode 100755
+index 000000000000..dd19cd469651
+--- /dev/null
++++ b/tools/testing/selftests/net/can/test_j1939_base.sh
+@@ -0,0 +1,7 @@
++#!/bin/bash
++# SPDX-License-Identifier: GPL-2.0
++
++# test_j1939_base opens no CAN_RAW socket
++# shellcheck disable=SC2034 # read by j1939_lib.sh
++J1939_NO_PEER=1
++source "$(dirname "$0")/j1939_lib.sh"
 -- 
 2.53.0
 
