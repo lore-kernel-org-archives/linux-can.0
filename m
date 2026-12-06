@@ -1,60 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796579013;
-	b=WlDPVMXnb9NS8wzH8tuQCtr8D0mOR/bC5IZ6M1eOAuTEdR3t+OeevbGnL/m1wAYAtt4e
-	 Xld3J2TC9NnpPoO7RiHS1Zq11T6aeNkB2r28cohPG+u+YEyXoVrbe2f09WvqDBUnfMSkp
-	 lJNUNSVrrcBDNuvhdgFMG9lh1I+GrPIsku9eNxj8VhmD6U4TMaXu20qQpU/StNQ+4oTFn
-	 jB0LwS3FshgdISepZNMEBIkC/DulRz9iLr4c247hcjCY0uGfgeGNy3uQ6LHuTAUegT6jH
-	 KyHBe+QpcQxXlqgPun45JIhSOjGbWU1A+MkPJ4y/EKl8ytTx+2ASw7/ThLe2Acyne6Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796579013;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=asrHnwygFLqLHGb297oUlE661P/djzLJF1QFOV4B20jLGymAfnrXluvKyMQnUTyFd/lK
-	 9nc7Hzvzw7zLvAZJJY1VI1HwuNKknlEN+qme5jjkVIv4nrUKuJz5SB/ko7AIYQoQ5NPiP
-	 k05C6zcEBY/Vqi+bhuH7e/FKXfJs5+Y37lfspAOAPjhs+ExD6iPxklhmZS3pc94OABaaA
-	 KnT5tbozMntGBAUSZpTPj9u5A5NQehpok6KfKEEZ1v/LBWEyMNikc8krVgTEk39w8eqAB
-	 nT8YzxaJkt+ovKrST1SnOWJwfWMQ5xfcGS+CjZjnbCzXBAsD0pCBpOCSjgV5f0Yse7w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCv+u6P4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796593564;
+	b=ww6+yCpiStAB+zMm96c9S2INgJmrPali7F1dzVhyLN3ThumcTxryqpdI48eLNjaTjAG1
+	 B7JnJCl1vFtHu56Du/Axq9JEvaWGF/bc81cKEHQ5+yIZegP5I0b/TXY7XuFYSEfE8bOL0
+	 2JL3Fw3tWFhm+tTk9zu9szgqRXcOyQNnaYX7xtBagp4M1iM3WPDpWRQlr0V7bIHwKnbkQ
+	 UoHSr0GMiikC8gQy9mpptby6wQxEivrvC5R8TMNQjas/J9RVQcB+AwNmHKCo2F/O6kLdG
+	 MpMHV7WDk091uAwOPoQocTef6iPeP+Fg7c70OM2XgnrWmcDtVtQBNKl/Y+eQj4i7tXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796593564;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=dHjByWK5h2TJ66qBE/6VEeS9ykDOftdrdtmrMUXUnSg=;
+	b=CMqJSsnxZ8+Ce8Yzju7r9ketETOTLq5iVsCVlCv0REHXCzuf9xYiq5E6C0WB1FHYIIGt
+	 ntRpDiLlVmRXgk54dq2muChScUPHWs2cwatpdhl+ge9KNatoMRxaGBXO9YnT2eIs1UA+I
+	 5cqp07id0AiC/KLiGX6I3AQr0Qd64CtYcZhtXFcjbhYjvvLKv/alwTZVzzHoxCA0STU5W
+	 TWv4F7gHRkbm0b7g8UGzyNh3Xg5OtJXEtS/wXkHRQ6Bq3qz4SiGVHvX4ddFKaudbP/Qt9
+	 1CEHlpO5LE5Og5Jn8+G0/f0atulyU9wJutZBGPK2zFm4MGdy/mUrF9WiMy2503Mi1+g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Fr9Rdfwz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4E44606A31F;
-	Sun,  6 Dec 2026 17:43:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A91606A326;
+	Sun,  6 Dec 2026 21:46:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50A91606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCv+u6P4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E5081F0093B;
-	Sun,  6 Dec 2026 17:43:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796579013;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BCv+u6P4T4XKhR978YVdkrcCRWPHj3lzPJFefXke32FgvhNiaBLS8yfdOTDMviChF
-	 LxiAlMqf/fwIkc4wivV/vwWzCut1JuEjEI//kwDw5aRQU4aU7QkuvLRYKTo/10gHnr
-	 B5Br4rmvZQpm6rh3ioT54AZV+L3fKhGplI+xzyasQ3xLcV8WM//cAmJsSj7KP7dQhY
-	 5QGDk0odgQV/EqJ+op+UF//Cjdn/XOp4oW0e36fNi+MDrH/vjybNgKnOzlHZVlYrcq
-	 +WYrwc/KO2vuOOenvqC41QvsmfZjF4cq0TwfJ6jULWHCeFez8LBZPrvdWGBGRhkgE4
-	 rExkecnHCm7kA==
-From: netdev-bot+sinfo@kernel.org
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- linux-can@vger.kernel.org, kernel@pengutronix.de,
- Oleksij Rempel <o.rempel@pengutronix.de>
-Subject: Re: [PATCH net-next 01/24] selftests: can: install net/lib.sh with
- the CAN tests
-Date: Sun, 06 Dec 2026 17:43:32 +0000
-Message-ID: <179657901267.3307.8512175148814175011@kernel.org>
-In-Reply-To: <20261206173931.2992820-2-mkl@pengutronix.de>
-References: <20261206173931.2992820-1-mkl@pengutronix.de>
- <20261206173931.2992820-2-mkl@pengutronix.de>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Fr9Rdfwz
+Received: from pengutronix.de (p20030102af17cb002bab8040d808c877.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:2bab:8040:d808:c877])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id AA0C3201ACF;
+	Sun, 06 Dec 2026 22:46:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796593561;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dHjByWK5h2TJ66qBE/6VEeS9ykDOftdrdtmrMUXUnSg=;
+	b=Fr9Rdfwz8lIiYxiU+2BXjXfXethNbcEfuWfYC3EKrtF/yOL5yEa0+ZDuIcxWYXuuYfGbpS
+	nkie0RzNGPcyOSU2+iePuv7XM1JE/iRXSwWxk9pzcaB6aA0SX/r4G6jp7YpjDb/bem333R
+	WFxu8dpWuQ1xivsmgjXRnKb6HvE8dAB515sO2mULogwxBwfkDjbDevz9vzJ4i4hN8Gat90
+	MyAkajrtQWoYpCSKb1E2STXujw7jcjTbT28OSRlH3t6vkybTv2f2hTWF9r9et/V7g5ugfr
+	qRL6II6z9ahTn8v+Y97w0QAh/YxZlCBikkc960uU0wJno6IcE4cVpvqq0HHdkw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796593561;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dHjByWK5h2TJ66qBE/6VEeS9ykDOftdrdtmrMUXUnSg=;
+	b=Qyssn2wnrt5a3Qb68iny3NpvGIR/bfmbVfQ3bq/FKKSRBnW1PmDVVZAsT7lyVDl7ZOQb+g
+	VR3pwPbiMRU6FMZEm05AU7lDtIMcwfrWO6kI3n7nJjKY4XTMvsSR3Xh89bCjv2HSWNh1cQ
+	BzaPxJ3cu7rqCzMWI98GnkiHyw4MpCoAIoGcNgeW8g8ooLIS7Ddle9J8JOj9q3M3MOVoe/
+	pwhAb+p/1OrSDGI0rPiar6fRyyllDE0W/YY60UkYaRANX1Z/Eo6pqnEoAgvcCciXKq2IBa
+	DW2xJydAI1ABT4JA9cy3qfAIRaBVvrMDHqPmul816zhYBnZG+tUxjLZQxd2Ttw==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796593561; a=rsa-sha256;
+	cv=none;
+	b=PupmjbFw/a9Qz48pW6S4sJ9Js+nOmbnOO+dNbH6cHnlOUco9tU+defJfrb8x8M9tR6355o
+	TqKmPMS8U9IT4F5MHEk4G0bc5rOMH9ZlCwXeaA0bk3c9IrUyzTScDK+1afQqB9D9waTBha
+	MSjYyB2K29d+82H2d6h6JzrY6kBOglsrrJR1k/sazUk56waPiE/cdziDFtBBq/FmzoGeJp
+	BE+xpKkJ9TM78Mo8xwGnxvBYt+ZhgXqr340zw8DeATmd+tDsRDxXeVIK1SOjJGC7vnw9r+
+	Xh9Jk4eg8oAkD2Yo4b3rb5pK/ksqG9aqQgdMzLWzMfW1IZYSfcPrLVs1cXTJuA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+Date: Sun, 06 Dec 2026 22:45:47 +0100
+Subject: [PATCH can-next v5 4/4] can: bittiming: can_fixup_bittiming():
+ reject too high values for prop-seg/phase-seg1
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -64,26 +84,67 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261206-bittiming-fix-conversion-v5-4-ad91d197836f@pengutronix.de>
+References: <20261206-bittiming-fix-conversion-v5-0-ad91d197836f@pengutronix.de>
+In-Reply-To: <20261206-bittiming-fix-conversion-v5-0-ad91d197836f@pengutronix.de>
+To: Marc Kleine-Budde <mkl@pengutronix.de>, 
+ Vincent Mailhol <mailhol@kernel.org>, 
+ Oliver Hartkopp <socketcan@hartkopp.net>, 
+ Wolfgang Grandegger <wg@grandegger.com>, 
+ "David S. Miller" <davem@davemloft.net>
+Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.17-dev-79e7b
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1603; i=mkl@pengutronix.de;
+ h=from:subject:message-id; bh=86A4qPJqj4Y7hGabOFL5j9PdcARiSqmwyv6eHLq6gKk=;
+ b=owGbwMvMwCV2xirl17qZay8xnlZLYsgWvT7Nqdjunws/u+OBnYl+fY+La5zelEe8nGMo/r+L6
+ 6/m/dLkjlIWBjEuBlkxRZalP04oCgQ6lPa+TJgEM4eVCWQIAxenAEzE6D0jw4fT5lL+X05yW8ns
+ CrVaIvlYou733utfQ9c6SHO8lX52bjPD/xjjlnX/v1R9Dny6yGxzuLPlgd7WnNBtlqx9H/5+V3y
+ +khkA
+X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
+ fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
-Hi!
+In can_fixup_bittiming() the sum pf `bt->prop_seg + bt->phase_seg1` is
+calculated. These are user space supplied values, and the sum can overflow
+and still pass the following tseg1_min and tseg1_max checks.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Refuse too high values for bt->prop_seg and bt->phase_seg1 by using
+check_add_overflow() to calculate the sum.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Closes: https://sashiko.dev/#/bug/linux-afe8ea64-0e1f-42a4-a82c-6275ddeeaebc
+Fixes: 39549eef3587 ("can: CAN Network device driver and Netlink interface")
+Cc: stable@vger.kernel.org
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+---
+ drivers/net/can/dev/bittiming.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+diff --git a/drivers/net/can/dev/bittiming.c b/drivers/net/can/dev/bittiming.c
+index 8f82418230ce..40a571f6f939 100644
+--- a/drivers/net/can/dev/bittiming.c
++++ b/drivers/net/can/dev/bittiming.c
+@@ -51,11 +51,17 @@ static int can_fixup_bittiming(const struct net_device *dev, struct can_bittimin
+ 			       const struct can_bittiming_const *btc,
+ 			       struct netlink_ext_ack *extack)
+ {
+-	const unsigned int tseg1 = bt->prop_seg + bt->phase_seg1;
+ 	const struct can_priv *priv = netdev_priv(dev);
++	unsigned int tseg1;
+ 	u64 brp64;
+ 	int err;
+ 
++	if (check_add_overflow(bt->prop_seg, bt->phase_seg1, &tseg1)) {
++		NL_SET_ERR_MSG_FMT(extack, "prop-seg + phase-seg1: greater than tseg1-max: %u",
++				   btc->tseg1_max);
++		return -EINVAL;
++	}
++
+ 	if (tseg1 < btc->tseg1_min) {
+ 		NL_SET_ERR_MSG_FMT(extack, "prop-seg + phase-seg1: %u less than tseg1-min: %u",
+ 				   tseg1, btc->tseg1_min);
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.53.0
+
