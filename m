@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796578777;
-	b=xp2kTRe4LLDCsdUGXztXJTuBip5LokqKTYUO/aIE8BjQJncXciSymK8CRqooRVJUQLZz
-	 2Q9F/7P4dqLFzRuIXTlEzADIAdF3PVrrArn4h5Y0z3YwU9suZZNY5itnSpsH6GpyV6wfe
-	 TXOcOKcJvE9RVZ53FIXmG8IirRlyRDDZ/1YXsDF9di6HhXQxtpUHEV0LbCTLseQ7nMjN4
-	 jHTDGAyHuES73fcIhboQhJSrYCOAYJqQ7/+duMpSTAgUVPiQOja90/+wjy++vkvoSk5L2
-	 F4tAzRMmczkRqIW3aHickMWOOVD43PODKt8zDO5atHQMSBpMdSkTHH3X8QOrwHLz5SQ==
+	t=1796578782;
+	b=ZkcUq97u0iSIrWRfw9RGVnq1oDYfBS7E3aQtsUMqoIGmqiyHpO6d3yKQmyXDUz/i8+8v
+	 XQvxpuDL1QF1F8IfWUeYmrklMDAQ0hPiS/xDy+d4EPgtCjhnOQb7XPjkTlzyID4fqWf6b
+	 owq/O2lXaEmfQtq54JyWg0AyWDXRLcXyTvrzR4a0ACB5MfL1JWH/bZYYRI9EylPy8ancR
+	 Nz0JxZWrNlfiCxoEPE5cQA5DY3EFbgXth+7OFYqq4+fD5msocla+r/iP11h35X3YUhhkf
+	 7vBH+LbIPE7/Zwpn2/HpSkYrz56a+15iGa9PSkCIRwTFJPYitpxeeKdYX09xxat9Rew==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796578777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796578782;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=P5WtHMTsI2xIrypiVG+kqEoKobB/sBQh1tibhqU9324=;
-	b=V023sLb+j1GVnpUG/P3WaQTvQgqBpkQuLsbnFtVqwurZ77355iEm+P6O756qMsm6vlYZ
-	 8MAPB62Zq0/ImfpyzkyRL3CZ6IqKT03EDiGdFeTJxo06wTtIBb7wSMHPmHIHRCIktsrNr
-	 smlvVzwUl9I0qS+7dvUw+MglKGS1B94SIbhmPB184AnIBxyi6kUDqlPn6YidC9OaM0AZg
-	 c4OQxO0HHl1RPL/AEdpMj1orfdoNaF4EKKlW/vPoz4+tw8HtR0kG2lcT9fWg0Yg7K1+S5
-	 7VEXZToW5BiiQEI6lWQagL4bmNTK1UKkX0YtlIo6/E8qIItUjvHnkp1V9Vc6v6T08GA==
+	bh=xjsSG/xhst6T9/06MRryi8DEfZdykMZDKaR5Rx6nGDA=;
+	b=yWKnbeWUWGw32IF0cz5Y0YcC7I12ve6nNtUjzOHAF625GZW+dZzC1nMlpO1NiuhPChh7
+	 kCIV0Clh4HpZyYTZv/b9IDCOlqx5C44yE9cNquzyJ1P2tPH6FhuuaWEHYS3FEVmYo0B6/
+	 PoHIoTg4dxNVhOzQXHBBpXqD4zjnarbZTmGZxcnDrRv9LccoIIMbra1kK/pKLt9GlnbSC
+	 uXafLh3lRh+WTdseUrALSE2pvNcOOzkQgn6inds9ZaQdVBH9l8++wUaoTwZKWDukxX3wB
+	 xYw1NAeY0eKxwgpk+ac2CuVwBbMkk7m6/Pq5rW2dxhFqK+xD+oJwDdT5yHxAm0FMoHA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="bV98Qs/1";
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=PWKooTXh;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 997E3606A326;
-	Sun,  6 Dec 2026 17:39:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 997E3606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B8E0606A68D;
+	Sun,  6 Dec 2026 17:39:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B8E0606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=bV98Qs/1
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=PWKooTXh
 Received: from pengutronix.de (p20030102af17cb00de37061c349f40a6.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:de37:61c:349f:40a6])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id A08C22027D6;
-	Sun, 06 Dec 2026 18:39:34 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 380D3205C20;
+	Sun, 06 Dec 2026 18:39:37 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796578774;
+	s=20260414; t=1796578777;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=P5WtHMTsI2xIrypiVG+kqEoKobB/sBQh1tibhqU9324=;
-	b=bV98Qs/1/dSJ+c+mZVPTO0fB3WK9YRcWELyC0SVa3CoGHA5BEh8brHUACSfQ+rVq6rxgor
-	zStsN/q3TTb8YKCMQY5m9XSB1fjQ/NkaEs6xtnfe2m1TSgFz2FPPUT7ccABuO0z/hWlKXG
-	qpvGKyn2Pans6y7VPkH9sR17iFlOBfyrCZFAVtYdSS4gJr3mrZoq7U61R6x1cgbGFl1prm
-	3yQ60EUPxNaUJW28OYjwDc6HSDPHM0+eXKsV+fjGZCPIWKja0/B/04jcxwpYHHifh6sLHF
-	SbqJFkS2NDO108A4JfpSYni0GwHRcjzdlBdzIaFiZlv3EegAwW/auLMViUzJOg==
+	bh=xjsSG/xhst6T9/06MRryi8DEfZdykMZDKaR5Rx6nGDA=;
+	b=PWKooTXhxJN84EzupiCEJjexPkrRTfQFFXbnXoqOWtRSYt8NEfdc3rJOJPoJmf9T3it1Yj
+	F4EqcHFs2wJ/MgjVjnalg67yZ7KJiw5X+mTsccMV5rksZJwy3hkVlPDSTUsXfvoh59fGAS
+	h1dJnN0VBex6pgy/qH4YUmVyU0mtMXL8EQUCX9T6RlSbKA/zN8zkkOxv6Q9inKWdTs1Xp1
+	30IIE+Y42tKDki/cYPoeRBBROUbHBaAqxeL6rCrPsr7P6uwAzZfcvI4ZXBpsSB0qC4YBw4
+	w+YNri/Isyx+lr17KpgRZSpI5YU+pwHE/fjML6mPN+v6X8Cqc8xLT8PyrKuBnA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796578774;
+	s=20260414; t=1796578777;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=P5WtHMTsI2xIrypiVG+kqEoKobB/sBQh1tibhqU9324=;
-	b=FafJ16NmFuqqQgslCVut+d/QCwTI/6om5gxqelB3gTol95qCIirPwYrcYC71wRZJdVGyfz
-	sbO7AUoMYueTuX930iUurfdnyOIaqza/+Gj2ieNR5KxlHiyP2QzqV5sabVwJmG2fYRdJR4
-	d9SHrvwRcezKH6oYNWzyhGrMzgGlvFk/FXk3yrZkPvWi63JGnJSoXllUuZaLMDbliOWrIk
-	EG4Q9OJ8zckuorhVsKtSTuaiCTyiLwnZrfNHHJTqhh9tXbnpGgIXe8Xr03KANoZCMEiza3
-	6u5QysaWrVxpuVfm3J/IUmqMq5AxzrVdchbcJopWUGfLtvHmmTPBjfL4HCxohg==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796578774; a=rsa-sha256;
+	bh=xjsSG/xhst6T9/06MRryi8DEfZdykMZDKaR5Rx6nGDA=;
+	b=A8dEj2phltiKKOUq3SElx2UGgKRNHCQTq2ruIUpwOnVrp3jkRqBK3Nr9XzWJOfMeqZ+woV
+	fEJkKUH8/n80bfAluWGRJWkE5toKBn6JpWog74UbhpFaYHSXpXq2KaDqNOtt2elk9vxKgQ
+	PcTVLi+hdqoYyLSCEH6QK5FAAeTSXAWt/eNqwA7W6UqQLz/HJaCWXiTZothljUBXZe+1vu
+	JHrU2VmN9TOcnl0dzsDZ1YvgWr9rTHKA91VN8RXLDv6K4r8Hx9qsp/IrJf9QVYSJdQ7uSl
+	3D9QoL158xS63zQfL011PDdwVWtAbQ25t7wkJm+5jjAY03qbUs44lAuWZN3hPA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796578777; a=rsa-sha256;
 	cv=none;
-	b=gDTEQRdX8f9C9ObnCR6+hbtIROTkndTxF543F90CRr4zY2NMgBeByySiYHWmvsWTSP4i47
-	cE+s6F1th9xwoEEAD9oObx3/Krv4UT7BgRK/kobVRzck6Q3HrZn82xLf9qpt5eLvXEPmVU
-	0NeGVvVygF4wvjYCtl/jgf3pNLmfAqI5cBRl5c5SUFWvMLZyKkiGVrFMEUuLcjJXxO2PQW
-	3SmqUjXWnqQMvlRdQ8SFpbesslE37NRUlaVWjWuhmPNT+fdXq8hC6VSaKGTTwfyFcTcByQ
-	EAKGZlVAeWIDq2wngoo2D2qhbhgrwA2VDZlPBpeK3/DIOI+RFd2ZNsWfEAWfSg==
+	b=MTBLJK/rx2sPEU74s3U4bf27/2ZjdS8DGPWUUpISNCV2OmzhosIjf5gPHEc1v2PXjr79vI
+	CxvqgpZb2uXInLUWe3kTbA2AFLGtjAXK4wXaLqzjcW44RYsyQMgMxN6ZJ7nA8pMdR1JdGe
+	g79CO1zhX3opsEa3fzx00Vg8NZwSh4ub7rxrtQNAA4U62/dJ81dOef11WEyJ8Sb8denNnQ
+	650c9ZO30v+8lyrLJ6GvJXussWUtgVH0UgS6xg1AASUspEBbgluaEMRhYJeYWNwcXdgRsj
+	K4ABK7yusxFFi5WViX1a6y+voYWW0k1y5qONoY/xfDAZWAQg/uTW8unbvndWrQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
@@ -77,11 +77,11 @@ Cc: davem@davemloft.net,
 	kuba@kernel.org,
 	linux-can@vger.kernel.org,
 	kernel@pengutronix.de,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
+	=?UTF-8?q?St=C3=A9phane=20Grosjean?= <s.grosjean@peak-system.fr>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 04/24] selftests: can: add J1939 socket option and metadata tests
-Date: Sun,  6 Dec 2026 18:37:09 +0100
-Message-ID: <20261206173931.2992820-5-mkl@pengutronix.de>
+Subject: [PATCH net-next 17/24] can: peak_usb: register the netdevs only once all channels are set up
+Date: Sun,  6 Dec 2026 18:37:22 +0100
+Message-ID: <20261206173931.2992820-18-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206173931.2992820-1-mkl@pengutronix.de>
 References: <20261206173931.2992820-1-mkl@pengutronix.de>
@@ -94,493 +94,224 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Oleksij Rempel <o.rempel@pengutronix.de>
+From: Stéphane Grosjean <s.grosjean@peak-system.fr>
 
-Add a selftest for the J1939 socket options and send metadata. The send
-priority is checked on the wire via a CAN_RAW peer, and the option values
-are read back with getsockopt. The test also covers the SO_J1939_FILTER
-PGN whitelist, unconnected sendto(), a bind() with a wrong address family
-and the SO_J1939_ERRQUEUE TX-completion ACK.
+peak_usb_create_dev() registers the netdev of a channel before calling
+dev_init(), dev_set_bus() and dev_get_can_channel_id(). Userspace can
+therefore open or configure the netdev while the channel is still being
+initialized, outside of rtnl_lock():
 
-Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Link: https://patch.msgid.link/20261130-j1939-selftests-v7-4-2491693ccb8d@pengutronix.de
-[mkl: switch to static_assert()]
+- peak_usb_ndo_open() may run before dev_init() has set up the adapter
+  private data, e.g. pdev->usb_if, which is then dereferenced while
+  still NULL by pcan_usb_pro_start() or pcan_usb_fd_start();
+- the commands sent by the open or bittiming callbacks may race with
+  the ones sent by dev_init() on the same command buffer;
+- dev_set_bus(dev, 0) may switch the controller off right after
+  peak_usb_ndo_open() has started it.
+
+On multi-channel adapters, the same applies to the channels already
+created while a sibling is being initialized, since they share the
+interface resources: on PCAN-USB Pro FD and PCAN-USB X6, the command
+buffer and the firmware info used by the sibling init, and the
+ctrlmode copied from the first channel.
+
+Moreover, if dev_init() or dev_set_bus() fails, the adapter private
+data is released before unregister_candev(), which closes the netdev
+if it has been opened in the meantime, and then accesses the released
+data (interface object and, on the CAN FD adapters, command buffer).
+
+Register the netdevs in peak_usb_probe(), only once all the channels of
+the interface have been initialized, and only unregister (and report as
+removed) the registered ones in peak_usb_disconnect(). Since no netdev
+is registered while the channels are being created, there is no RX to
+stop anymore when creating a channel fails. If registering a netdev
+fails, peak_usb_disconnect() still stops RX on the channels already
+registered, which may have been opened in the meantime. Since the
+channel id is now read before the netdev is registered, PCAN-USB reports
+a failure to read it with dev_err() instead of netdev_err().
+
+Fixes: bb4785551f64 ("can: usb: PEAK-System Technik USB adapters driver core")
+Signed-off-by: Stéphane Grosjean <s.grosjean@peak-system.fr>
+Link: https://patch.msgid.link/20261126-canfd_check_channel_idx-v9-7-abe0099b4585@peak-system.fr
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- tools/testing/selftests/net/can/.gitignore    |   1 +
- tools/testing/selftests/net/can/Makefile      |   1 +
- .../testing/selftests/net/can/j1939_helpers.c |  59 ++++
- .../testing/selftests/net/can/j1939_helpers.h |  26 ++
- .../selftests/net/can/test_j1939_opts.c       | 308 ++++++++++++++++++
- .../selftests/net/can/test_j1939_opts.sh      |   4 +
- 6 files changed, 399 insertions(+)
- create mode 100644 tools/testing/selftests/net/can/test_j1939_opts.c
- create mode 100755 tools/testing/selftests/net/can/test_j1939_opts.sh
+ drivers/net/can/usb/peak_usb/pcan_usb.c      |  7 +-
+ drivers/net/can/usb/peak_usb/pcan_usb_core.c | 72 ++++++++++++--------
+ drivers/net/can/usb/peak_usb/pcan_usb_core.h |  1 +
+ 3 files changed, 49 insertions(+), 31 deletions(-)
 
-diff --git a/tools/testing/selftests/net/can/.gitignore b/tools/testing/selftests/net/can/.gitignore
-index e566019425c8..75c078a2492e 100644
---- a/tools/testing/selftests/net/can/.gitignore
-+++ b/tools/testing/selftests/net/can/.gitignore
-@@ -1,4 +1,5 @@
- # SPDX-License-Identifier: GPL-2.0-only
- j1939_gw
- test_j1939_base
-+test_j1939_opts
- test_raw_filter
-diff --git a/tools/testing/selftests/net/can/Makefile b/tools/testing/selftests/net/can/Makefile
-index c4434deaa994..964830ccfb13 100644
---- a/tools/testing/selftests/net/can/Makefile
-+++ b/tools/testing/selftests/net/can/Makefile
-@@ -8,6 +8,7 @@ LOCAL_HDRS := j1939_helpers.h j1939_tests.h ../../clock-helpers.h
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb.c b/drivers/net/can/usb/peak_usb/pcan_usb.c
+index 5dfc2292362d..c243b8f85e32 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb.c
++++ b/drivers/net/can/usb/peak_usb/pcan_usb.c
+@@ -390,9 +390,12 @@ static int pcan_usb_get_can_channel_id(struct peak_usb_device *dev, u32 *can_ch_
+ 	int err;
  
- TEST_PROGS := \
- 	test_j1939_base.sh \
-+	test_j1939_opts.sh \
- 	test_raw_filter.sh \
- # end of TEST_PROGS
+ 	err = pcan_usb_wait_rsp(dev, PCAN_USB_CMD_DEVID, PCAN_USB_GET, args);
++	/* explicit use of dev_xxx() instead of netdev_xxx() here: this is
++	 * also called during probe, before the netdev is registered.
++	 */
+ 	if (err)
+-		netdev_err(dev->netdev, "getting can channel id failure: %d\n", err);
+-
++		dev_err(dev->netdev->dev.parent,
++			"getting can channel id failure: %d\n", err);
+ 	else
+ 		*can_ch_id = args[0];
  
-diff --git a/tools/testing/selftests/net/can/j1939_helpers.c b/tools/testing/selftests/net/can/j1939_helpers.c
-index 1045575a8a4e..c705a8957776 100644
---- a/tools/testing/selftests/net/can/j1939_helpers.c
-+++ b/tools/testing/selftests/net/can/j1939_helpers.c
-@@ -503,6 +503,65 @@ bool recv_cm_cmd_ok(int raw, uint8_t want_pf, uint8_t want_da, uint8_t want_sa,
- 	return frame->data[J1939_CM_CMD_OFF] == want_cmd;
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_core.c b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+index f5c39b43b0fa..e5198ec5c760 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb_core.c
++++ b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+@@ -1006,15 +1006,6 @@ static int peak_usb_create_dev(const struct peak_usb_adapter *peak_usb_adapter,
+ 	SET_NETDEV_DEV(netdev, &intf->dev);
+ 	netdev->dev_id = ctrl_idx;
+ 
+-	err = register_candev(netdev);
+-	if (err) {
+-		dev_err(&intf->dev, "couldn't register CAN device: %d\n", err);
+-		goto lbl_restore_intf_data;
+-	}
+-
+-	if (dev->prev_siblings)
+-		(dev->prev_siblings)->next_siblings = dev;
+-
+ 	/* keep hw revision into the netdevice */
+ 	tmp16 = le16_to_cpu(usb_dev->descriptor.bcdDevice);
+ 	dev->device_rev = tmp16 >> 8;
+@@ -1022,7 +1013,7 @@ static int peak_usb_create_dev(const struct peak_usb_adapter *peak_usb_adapter,
+ 	if (dev->adapter->dev_init) {
+ 		err = dev->adapter->dev_init(dev);
+ 		if (err)
+-			goto lbl_unregister_candev;
++			goto lbl_restore_intf_data;
+ 	}
+ 
+ 	/* set bus off */
+@@ -1035,25 +1026,15 @@ static int peak_usb_create_dev(const struct peak_usb_adapter *peak_usb_adapter,
+ 	/* get CAN channel id early */
+ 	dev->adapter->dev_get_can_channel_id(dev, &dev->can_channel_id);
+ 
+-	netdev_info(netdev, "attached to %s channel %u (device 0x%08X)\n",
+-		    peak_usb_adapter->name, ctrl_idx, dev->can_channel_id);
++	if (dev->prev_siblings)
++		(dev->prev_siblings)->next_siblings = dev;
+ 
+ 	return 0;
+ 
+ adap_dev_free:
+-	/* the whole interface is released when probing a channel fails:
+-	 * stop RX on this channel, which may already be open, and on the
+-	 * channels already created, since their RX URBs may carry records
+-	 * for this one.
+-	 */
+-	peak_usb_stop_rx(dev);
+-
+ 	if (dev->adapter->dev_free)
+ 		dev->adapter->dev_free(dev);
+ 
+-lbl_unregister_candev:
+-	unregister_candev(netdev);
+-
+ lbl_restore_intf_data:
+ 	usb_set_intfdata(intf, dev->prev_siblings);
+ 	kfree(dev->cmd_buf);
+@@ -1078,11 +1059,15 @@ static void peak_usb_disconnect(struct usb_interface *intf)
+ 	for (dev = usb_get_intfdata(intf); dev; dev = dev_prev_siblings) {
+ 		struct net_device *netdev = dev->netdev;
+ 		char name[IFNAMSIZ];
++		bool registered;
+ 
+ 		dev_prev_siblings = dev->prev_siblings;
+ 		strscpy(name, netdev->name, IFNAMSIZ);
+ 
+-		unregister_candev(netdev);
++		/* on probe error, some netdevs may not be registered yet */
++		registered = test_bit(PCAN_USB_STATE_REGISTERED, &dev->state);
++		if (registered)
++			unregister_candev(netdev);
+ 
+ 		kfree(dev->cmd_buf);
+ 		dev->next_siblings = NULL;
+@@ -1090,7 +1075,8 @@ static void peak_usb_disconnect(struct usb_interface *intf)
+ 			dev->adapter->dev_free(dev);
+ 
+ 		free_candev(netdev);
+-		dev_info(&intf->dev, "%s removed\n", name);
++		if (registered)
++			dev_info(&intf->dev, "%s removed\n", name);
+ 	}
+ 
+ 	usb_set_intfdata(intf, NULL);
+@@ -1103,6 +1089,7 @@ static int peak_usb_probe(struct usb_interface *intf,
+ 			  const struct usb_device_id *id)
+ {
+ 	const struct peak_usb_adapter *peak_usb_adapter;
++	struct peak_usb_device *dev;
+ 	int i, err = -ENOMEM;
+ 
+ 	/* get corresponding PCAN-USB adapter */
+@@ -1117,13 +1104,40 @@ static int peak_usb_probe(struct usb_interface *intf,
+ 
+ 	for (i = 0; i < peak_usb_adapter->ctrl_count; i++) {
+ 		err = peak_usb_create_dev(peak_usb_adapter, intf, i);
+-		if (err) {
+-			/* deregister already created devices */
+-			peak_usb_disconnect(intf);
+-			break;
+-		}
++		if (err)
++			goto lbl_disconnect;
+ 	}
+ 
++	/* register the netdevs only once all the channels are set up: the
++	 * channels of an interface share resources (command buffer, firmware
++	 * info, ctrlmode copied from the 1st channel...) that must not be
++	 * used through a netdev while a sibling is being initialized.
++	 */
++	for (dev = usb_get_intfdata(intf); dev->prev_siblings;
++	     dev = dev->prev_siblings)
++		;
++
++	for (; dev; dev = dev->next_siblings) {
++		err = register_candev(dev->netdev);
++		if (err) {
++			dev_err(&intf->dev, "couldn't register CAN device: %d\n",
++				err);
++			goto lbl_disconnect;
++		}
++		set_bit(PCAN_USB_STATE_REGISTERED, &dev->state);
++
++		netdev_info(dev->netdev,
++			    "attached to %s channel %u (device 0x%08X)\n",
++			    peak_usb_adapter->name, dev->ctrl_idx,
++			    dev->can_channel_id);
++	}
++
++	return 0;
++
++lbl_disconnect:
++	/* unregister (if needed) and free already created devices */
++	peak_usb_disconnect(intf);
++
+ 	return err;
  }
  
-+bool j1939_set_flag_ok(int s, int optname, int val)
-+{
-+	return setsockopt(s, SOL_CAN_J1939, optname, &val, sizeof(val)) >= 0;
-+}
-+
-+bool errqueue_enable_ack_ok(int s)
-+{
-+	int tstamp_flags = SOF_TIMESTAMPING_TX_ACK;
-+
-+	if (!j1939_set_flag_ok(s, SO_J1939_ERRQUEUE, 1))
-+		return false;
-+
-+	return !setsockopt(s, SOL_SOCKET, SO_TIMESTAMPING, &tstamp_flags,
-+			   sizeof(tstamp_flags));
-+}
-+
-+/* Does the error-queue message msg carry the TX-completion ACK? */
-+static bool msg_has_tstamp_ack(struct msghdr *msg)
-+{
-+	struct cmsghdr *cmsg;
-+
-+	for (cmsg = CMSG_FIRSTHDR(msg); cmsg; cmsg = CMSG_NXTHDR(msg, cmsg)) {
-+		struct sock_extended_err *serr;
-+
-+		if (cmsg->cmsg_level != SOL_CAN_J1939 ||
-+		    cmsg->cmsg_type != SCM_J1939_ERRQUEUE)
-+			continue;
-+
-+		serr = (struct sock_extended_err *)CMSG_DATA(cmsg);
-+		if (serr->ee_errno == ENOMSG &&
-+		    serr->ee_origin == SO_EE_ORIGIN_TIMESTAMPING &&
-+		    serr->ee_info == SCM_TSTAMP_ACK)
-+			return true;
-+	}
-+	return false;
-+}
-+
-+bool errqueue_read_ack_ok(int s)
-+{
-+	struct pollfd pfd = { .fd = s, .events = POLLERR };
-+	union {
-+		char buf[CMSG_SPACE(sizeof(struct sock_extended_err))];
-+		struct cmsghdr align;	/* portable cmsg alignment */
-+	} ctrl;
-+	struct msghdr msg = {
-+		.msg_control = ctrl.buf,
-+		.msg_controllen = sizeof(ctrl.buf),
-+	};
-+
-+	if (poll(&pfd, 1, J1939_RECV_TIMEOUT_MS) <= 0)
-+		return false;
-+	if (recvmsg(s, &msg, MSG_ERRQUEUE) < 0)
-+		return false;
-+	if (msg.msg_flags & MSG_CTRUNC)
-+		return false;
-+
-+	return msg_has_tstamp_ack(&msg);
-+}
-+
- /* Arbitrary; keeps fill_pattern() from being the plain byte offset. */
- #define J1939_PATTERN_SEED	0x3c
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_core.h b/drivers/net/can/usb/peak_usb/pcan_usb_core.h
+index 234d20f81154..bed2b3c70f82 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb_core.h
++++ b/drivers/net/can/usb/peak_usb/pcan_usb_core.h
+@@ -108,6 +108,7 @@ struct peak_tx_urb_context {
+  */
+ #define PCAN_USB_STATE_CONNECTED	0
+ #define PCAN_USB_STATE_STARTED		1
++#define PCAN_USB_STATE_REGISTERED	2
  
-diff --git a/tools/testing/selftests/net/can/j1939_helpers.h b/tools/testing/selftests/net/can/j1939_helpers.h
-index 0235d8ce2a8e..bc4ffeea06c4 100644
---- a/tools/testing/selftests/net/can/j1939_helpers.h
-+++ b/tools/testing/selftests/net/can/j1939_helpers.h
-@@ -35,8 +35,10 @@
- #include <linux/can.h>
- #include <linux/can/j1939.h>
- #include <linux/can/raw.h>
-+#include <linux/errqueue.h>
- #include <linux/if.h>
- #include <linux/math.h>
-+#include <linux/net_tstamp.h>
- 
- #include "clock-helpers.h"
- 
-@@ -279,6 +281,30 @@ bool recv_for_peer_ok(int raw, uint8_t want_pf, uint8_t want_da,
- bool recv_cm_cmd_ok(int raw, uint8_t want_pf, uint8_t want_da, uint8_t want_sa,
- 		    struct can_frame *frame, int timeout_ms, uint8_t want_cmd);
- 
-+/*
-+ * Set the J1939 flag option optname (SO_J1939_PROMISC or SO_J1939_ERRQUEUE)
-+ * to val. A stack bug makes setsockopt() return val instead of 0 on success
-+ * (j1939_sk_setsockopt_flag()), so any value >= 0 counts as success.
-+ */
-+bool j1939_set_flag_ok(int s, int optname, int val);
-+
-+/*
-+ * Enable the error queue of s with SOF_TIMESTAMPING_TX_ACK only: a finished
-+ * send then queues one TX-completion ACK, or an abort entry if the session
-+ * fails (__j1939_sk_errqueue() in net/can/j1939/socket.c). The kernel reads
-+ * the timestamping flags when the session ends, so the caller may call this
-+ * function after the send, as long as the session has not ended.
-+ */
-+bool errqueue_enable_ack_ok(int s);
-+
-+/*
-+ * Read one message from the error queue of s, set up by
-+ * errqueue_enable_ack_ok(), and check that it is the TX-completion ACK. With
-+ * those flags the kernel returns each entry with one cmsg, SCM_J1939_ERRQUEUE.
-+ * No iovec is passed, so no message data is read.
-+ */
-+bool errqueue_read_ack_ok(int s);
-+
- /*
-  * Fill buf with a deterministic, position-dependent byte pattern. The
-  * i >> CHAR_BIT term makes each 256-byte block of the first 64 KiB differ.
-diff --git a/tools/testing/selftests/net/can/test_j1939_opts.c b/tools/testing/selftests/net/can/test_j1939_opts.c
-new file mode 100644
-index 000000000000..b535acea198c
---- /dev/null
-+++ b/tools/testing/selftests/net/can/test_j1939_opts.c
-@@ -0,0 +1,308 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
-+/*
-+ * J1939 socket option and metadata selftests.
-+ *
-+ * On top of the basic transport, cover the user-visible J1939 socket options
-+ * and addressing: the SO_J1939_FILTER PGN whitelist, the SO_J1939_SEND_PRIO
-+ * send priority seen in the CAN id (via a CAN_RAW peer, including the kernel's
-+ * default), unconnected sendto(2), a wrong-family bind rejection,
-+ * SO_J1939_ERRQUEUE TX-completion notifications, and set/getsockopt
-+ * round-trips of SO_J1939_SEND_PRIO, SO_J1939_PROMISC and SO_J1939_ERRQUEUE.
-+ *
-+ * Run by test_j1939_opts.sh, see j1939_tests.h.
-+ */
-+#include <errno.h>
-+
-+#include "j1939_tests.h"
-+
-+/* arbitrary addresses */
-+#define SA_TX			0x80
-+#define SA_RX			0x90
-+static_assert(SA_TX != SA_RX && SA_TX <= J1939_MAX_UNICAST_ADDR &&
-+	      SA_RX <= J1939_MAX_UNICAST_ADDR,
-+	      "SA_TX and SA_RX must be two different unicast addresses");
-+
-+/* two different destination-specific PGNs, otherwise arbitrary */
-+#define PGN_A			0x0ab00
-+#define PGN_B			0x0cd00
-+static_assert(J1939_IS_PDU1(PGN_A) && J1939_IS_PDU1(PGN_B) && PGN_A != PGN_B,
-+	      "PGN_A and PGN_B must be two different PDU1 PGNs");
-+static_assert((PGN_A & UINT8_MAX) == 0 && (PGN_B & UINT8_MAX) == 0,
-+	      "the kernel rejects a PDU1 PGN whose PS byte is not 0");
-+static_assert(PGN_A <= J1939_PGN_MAX && PGN_B <= J1939_PGN_MAX,
-+	      "PGN_A and PGN_B must be valid PGNs");
-+
-+/*
-+ * SO_J1939_SEND_PRIO values below this one need CAP_NET_ADMIN
-+ * (j1939_sk_setsockopt()).
-+ */
-+#define PRIO_MIN_UNPRIV		2
-+
-+/* a valid priority that needs no privilege and differs from the default */
-+#define PRIO_SET		3
-+static_assert(PRIO_SET >= PRIO_MIN_UNPRIV && PRIO_SET <= J1939_ID_PRIO_MASK &&
-+	      PRIO_SET != J1939_PRIO_DEFAULT,
-+	      "PRIO_SET must be a valid, unprivileged, non-default priority");
-+
-+/*
-+ * An arbitrary size that needs TP, so that the ACK ends a multi-frame
-+ * session.
-+ */
-+#define ERRQUEUE_MSG_SIZE	128
-+static_assert(ERRQUEUE_MSG_SIZE > J1939_SF_MAX_SIZE,
-+	      "ERRQUEUE_MSG_SIZE must need TP");
-+static_assert(ERRQUEUE_MSG_SIZE <= J1939_TP_MAX_SIZE,
-+	      "ERRQUEUE_MSG_SIZE must fit TP");
-+
-+/*
-+ * Read the next CAN frame from a raw socket and return its J1939 priority, or
-+ * -1 on timeout or if it is not a J1939 data frame.
-+ */
-+static int raw_prio(int raw, int timeout_ms)
-+{
-+	struct can_frame frame;
-+
-+	if (!recv_frame_ok(raw, &frame, timeout_ms) ||
-+	    !j1939_is_data_frame(frame.can_id))
-+		return -1;
-+	return j1939_id_prio(frame.can_id);
-+}
-+
-+/*
-+ * Set an int J1939 sockopt, read it back, and return the value read, or -1 if
-+ * a call fails. errno is 0 if both calls succeed. SO_J1939_SEND_PRIO must
-+ * return 0; the flag options go through j1939_set_flag_ok().
-+ */
-+static int sockopt_roundtrip(int s, int optname, int val)
-+{
-+	socklen_t len;
-+	bool set_ok;
-+	int got;
-+
-+	errno = 0;
-+	if (optname == SO_J1939_SEND_PRIO) {
-+		set_ok = !setsockopt(s, SOL_CAN_J1939, optname, &val,
-+				     sizeof(val));
-+	} else {
-+		set_ok = j1939_set_flag_ok(s, optname, val);
-+	}
-+	if (!set_ok)
-+		return -1;
-+	len = sizeof(got);
-+	if (getsockopt(s, SOL_CAN_J1939, optname, &got, &len) < 0)
-+		return -1;
-+	return got;
-+}
-+
-+FIXTURE(j1939_opts)
-+{
-+	int ifindex;
-+	int tx;
-+	int rx;
-+	int raw;
-+};
-+
-+FIXTURE_SETUP(j1939_opts)
-+{
-+	self->tx = -1;
-+	self->rx = -1;
-+	self->raw = -1;
-+
-+	J1939_SETUP_IFINDEX(self);
-+
-+	J1939_SETUP_RAW(self, J1939_RAW_RCVBUF_DEFAULT);
-+}
-+
-+FIXTURE_TEARDOWN(j1939_opts)
-+{
-+	if (self->tx >= 0)
-+		close(self->tx);
-+	if (self->rx >= 0)
-+		close(self->rx);
-+	if (self->raw >= 0)
-+		close(self->raw);
-+}
-+
-+/* SO_J1939_FILTER whitelists PGN_A; PGN_A is received, PGN_B is dropped. */
-+TEST_F(j1939_opts, filter_pgn)
-+{
-+	struct j1939_filter filt = {
-+		.pgn = PGN_A,
-+		.pgn_mask = J1939_PGN_MAX,
-+	};
-+	struct sockaddr_can src = {};
-+	uint8_t tx_buf[CAN_MAX_DLEN];
-+
-+	fill_pattern(tx_buf, sizeof(tx_buf));
-+
-+	self->rx = j1939_open(self->ifindex, SA_RX, J1939_NO_PGN);
-+	ASSERT_GE(self->rx, 0);
-+	ASSERT_EQ(setsockopt(self->rx, SOL_CAN_J1939, SO_J1939_FILTER,
-+			     &filt, sizeof(filt)), 0)
-+		TH_LOG("SO_J1939_FILTER failed: %d", errno);
-+
-+	self->tx = j1939_open(self->ifindex, SA_TX, J1939_NO_PGN);
-+	ASSERT_GE(self->tx, 0);
-+
-+	/* PGN_A must pass the filter */
-+	ASSERT_TRUE(j1939_sendto_ok(self->tx, tx_buf, sizeof(tx_buf),
-+				    self->ifindex, J1939_NO_NAME, SA_RX, PGN_A))
-+		TH_LOG("sendto PGN_A failed: %d", errno);
-+	EXPECT_TRUE(recv_verify_ok(self->rx, tx_buf, sizeof(tx_buf),
-+				   J1939_RECV_TIMEOUT_MS))
-+		TH_LOG("PGN_A was not received despite matching filter");
-+
-+	/*
-+	 * The filter must drop PGN_B. Send PGN_B, then PGN_A, and read PGN_A.
-+	 * A leaked PGN_B shows up before PGN_A, or during the recv_none_ok()
-+	 * wait after it.
-+	 */
-+	ASSERT_TRUE(j1939_sendto_ok(self->tx, tx_buf, sizeof(tx_buf),
-+				    self->ifindex, J1939_NO_NAME, SA_RX, PGN_B))
-+		TH_LOG("sendto PGN_B failed: %d", errno);
-+	ASSERT_TRUE(j1939_sendto_ok(self->tx, tx_buf, sizeof(tx_buf),
-+				    self->ifindex, J1939_NO_NAME, SA_RX, PGN_A))
-+		TH_LOG("sendto PGN_A failed: %d", errno);
-+	ASSERT_TRUE(recvfrom_verify_ok(self->rx, tx_buf, sizeof(tx_buf),
-+				       J1939_RECV_TIMEOUT_MS, &src))
-+		TH_LOG("PGN_A after PGN_B was not received");
-+	EXPECT_EQ(src.can_addr.j1939.pgn, filt.pgn)
-+		TH_LOG("PGN_B was received before PGN_A");
-+	EXPECT_TRUE(recv_none_ok(self->rx))
-+		TH_LOG("rx got another frame or an error after PGN_A");
-+}
-+
-+/* Without SO_J1939_SEND_PRIO the kernel's default priority is used. */
-+TEST_F(j1939_opts, send_prio_default)
-+{
-+	uint8_t buf[CAN_MAX_DLEN] = {};
-+
-+	self->tx = j1939_open(self->ifindex, SA_TX, J1939_NO_PGN);
-+	ASSERT_GE(self->tx, 0);
-+
-+	ASSERT_TRUE(j1939_sendto_ok(self->tx, buf, sizeof(buf), self->ifindex,
-+				    J1939_NO_NAME, SA_RX, PGN_A));
-+
-+	EXPECT_EQ(raw_prio(self->raw, J1939_RECV_TIMEOUT_MS),
-+		  J1939_PRIO_DEFAULT);
-+}
-+
-+/* SO_J1939_SEND_PRIO changes the priority carried in the CAN id. */
-+TEST_F(j1939_opts, send_prio_set)
-+{
-+	uint8_t buf[CAN_MAX_DLEN] = {};
-+	int prio = PRIO_SET;
-+
-+	self->tx = j1939_open(self->ifindex, SA_TX, J1939_NO_PGN);
-+	ASSERT_GE(self->tx, 0);
-+	ASSERT_EQ(setsockopt(self->tx, SOL_CAN_J1939, SO_J1939_SEND_PRIO,
-+			     &prio, sizeof(prio)), 0)
-+		TH_LOG("SO_J1939_SEND_PRIO failed: %d", errno);
-+
-+	ASSERT_TRUE(j1939_sendto_ok(self->tx, buf, sizeof(buf), self->ifindex,
-+				    J1939_NO_NAME, SA_RX, PGN_A));
-+
-+	EXPECT_EQ(raw_prio(self->raw, J1939_RECV_TIMEOUT_MS), PRIO_SET);
-+}
-+
-+/* An unconnected socket can address a peer via sendto(2). */
-+TEST_F(j1939_opts, sendto_unconnected)
-+{
-+	uint8_t tx_buf[CAN_MAX_DLEN];
-+
-+	fill_pattern(tx_buf, sizeof(tx_buf));
-+
-+	self->rx = j1939_open(self->ifindex, SA_RX, PGN_A);
-+	ASSERT_GE(self->rx, 0);
-+	self->tx = j1939_open(self->ifindex, SA_TX, J1939_NO_PGN);
-+	ASSERT_GE(self->tx, 0);
-+
-+	ASSERT_TRUE(j1939_sendto_ok(self->tx, tx_buf, sizeof(tx_buf),
-+				    self->ifindex, J1939_NO_NAME, SA_RX,
-+				    PGN_A));
-+
-+	EXPECT_TRUE(recv_verify_ok(self->rx, tx_buf, sizeof(tx_buf),
-+				   J1939_RECV_TIMEOUT_MS));
-+}
-+
-+/* A bind(2) with a wrong address family is rejected. */
-+TEST_F(j1939_opts, bind_wrong_family)
-+{
-+	struct sockaddr_can addr = {
-+		.can_family = AF_INET,
-+		.can_ifindex = self->ifindex,
-+	};
-+	int s;
-+
-+	s = socket(PF_CAN, SOCK_DGRAM, CAN_J1939);
-+	ASSERT_GE(s, 0);
-+	EXPECT_LT(bind(s, (struct sockaddr *)&addr, sizeof(addr)), 0)
-+		TH_LOG("bind with AF_INET unexpectedly succeeded");
-+	EXPECT_EQ(errno, EINVAL);
-+	close(s);
-+}
-+
-+/* SO_J1939_ERRQUEUE delivers TX completion notifications for a TP send. */
-+TEST_F(j1939_opts, errqueue_tx_completion)
-+{
-+	uint8_t tx_buf[ERRQUEUE_MSG_SIZE];
-+
-+	fill_pattern(tx_buf, sizeof(tx_buf));
-+
-+	self->tx = j1939_open(self->ifindex, SA_TX, J1939_NO_PGN);
-+	ASSERT_GE(self->tx, 0);
-+
-+	ASSERT_TRUE(errqueue_enable_ack_ok(self->tx))
-+		TH_LOG("enabling the error queue failed: %d", errno);
-+
-+	/* A receiver lets the TP session complete and be acknowledged. */
-+	self->rx = j1939_open(self->ifindex, SA_RX, PGN_A);
-+	ASSERT_GE(self->rx, 0);
-+
-+	ASSERT_TRUE(j1939_sendto_ok(self->tx, tx_buf, sizeof(tx_buf),
-+				    self->ifindex, J1939_NO_NAME, SA_RX,
-+				    PGN_A));
-+
-+	ASSERT_TRUE(recv_verify_ok(self->rx, tx_buf, sizeof(tx_buf),
-+				   J1939_RECV_TIMEOUT_MS));
-+
-+	EXPECT_TRUE(errqueue_read_ack_ok(self->tx))
-+		TH_LOG("no SCM_TSTAMP_ACK TX completion on the error queue");
-+}
-+
-+/* getsockopt(2) reads back SO_J1939_SEND_PRIO. */
-+TEST_F(j1939_opts, getsockopt_send_prio)
-+{
-+	self->tx = j1939_open(self->ifindex, SA_TX, J1939_NO_PGN);
-+	ASSERT_GE(self->tx, 0);
-+	EXPECT_EQ(sockopt_roundtrip(self->tx, SO_J1939_SEND_PRIO, PRIO_SET),
-+		  PRIO_SET)
-+		TH_LOG("SO_J1939_SEND_PRIO round-trip failed: %d", errno);
-+}
-+
-+/* getsockopt(2) reads back the SO_J1939_PROMISC flag, set and cleared. */
-+TEST_F(j1939_opts, getsockopt_promisc)
-+{
-+	self->tx = j1939_open(self->ifindex, SA_TX, J1939_NO_PGN);
-+	ASSERT_GE(self->tx, 0);
-+	EXPECT_EQ(sockopt_roundtrip(self->tx, SO_J1939_PROMISC, 1), 1)
-+		TH_LOG("SO_J1939_PROMISC set round-trip failed: %d", errno);
-+	EXPECT_EQ(sockopt_roundtrip(self->tx, SO_J1939_PROMISC, 0), 0)
-+		TH_LOG("SO_J1939_PROMISC clear round-trip failed: %d", errno);
-+}
-+
-+/* getsockopt(2) reads back the SO_J1939_ERRQUEUE flag, set and cleared. */
-+TEST_F(j1939_opts, getsockopt_errqueue)
-+{
-+	self->tx = j1939_open(self->ifindex, SA_TX, J1939_NO_PGN);
-+	ASSERT_GE(self->tx, 0);
-+	EXPECT_EQ(sockopt_roundtrip(self->tx, SO_J1939_ERRQUEUE, 1), 1)
-+		TH_LOG("SO_J1939_ERRQUEUE set round-trip failed: %d", errno);
-+	EXPECT_EQ(sockopt_roundtrip(self->tx, SO_J1939_ERRQUEUE, 0), 0)
-+		TH_LOG("SO_J1939_ERRQUEUE clear round-trip failed: %d", errno);
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	return j1939_test_main(argc, argv, J1939_NEEDS_RAW);
-+}
-diff --git a/tools/testing/selftests/net/can/test_j1939_opts.sh b/tools/testing/selftests/net/can/test_j1939_opts.sh
-new file mode 100755
-index 000000000000..61f65365ec56
---- /dev/null
-+++ b/tools/testing/selftests/net/can/test_j1939_opts.sh
-@@ -0,0 +1,4 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+
-+source "$(dirname "$0")/j1939_lib.sh"
+ /* PEAK-System USB device */
+ struct peak_usb_device {
 -- 
 2.53.0
 
