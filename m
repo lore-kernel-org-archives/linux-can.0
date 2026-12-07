@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665337;
-	b=5kqFNLh4hTb907/E54U3tIIRC3uxtZ85nyoIiUmZGiJnRRoWnttnS7DGMh9WQSo/y3oz
-	 VntgxnAup65FT+keTs+r+94FA/vKlq+MfNbz5wnL4vt6P2zKlDGuZP4WErj8XZczL8xo8
-	 fUUL9zlH6KfmYJJXzVA5rkwoxgtC9KvsAW+wX8jnb7AA/uVVb/ytF6sucTfQw1taQ0Q+c
-	 z+YWNVFSWFHyLPBSBAym8Y8Brom4v1GxC4SSRYBVV/bny6Puucb8OLE7n7tWTfrjikYqx
-	 LCIBBSt2ztLAhOY7dS9LbIVh7RDQrNvD8xpywH9tXh8jsXkuw1sbrdEK2bujd6XCX7w==
+	t=1796665335;
+	b=ZKRvDdngoreDDnNIFqg7Ej8Vcq8bQC1b8C9yhAryoZKhE16qHQr/sVxoSOTbYH0bmE/V
+	 /BuaKZMWJjSg4ZAuvXe2C6580I12r+4Hy+V2gJs/hd0NrgHpvKdzVWIsTlpr0Esq58BjH
+	 X9PD6NrsYeaB3Y/AsEkeBbDlcJQEmXaPSNdDZzc0Ws6EbLwSiDi6+TxC92su58EgpohtX
+	 8/GBwgrwTjILTTSmVQjyaIemR6dcdRpi2jL/JIlbWzHxiOyP+2whbcoHvsZ4DeOVikxl4
+	 ewOO5jawQub5LkWMq000JETeSMzS1OWYPvYncg5llGc286vaxC0KXl8EBMtHrtleigA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665335;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=W5uCQadgG9z4E/4jnP72giByzloCs3q5yqG+6UJNgec=;
-	b=oiCpMGT2ha1c5Gf52bssaCvdvQXabMmHxPoTpOT/PMZYQv0+YzqdphXMYI5S44CJCt8Y
-	 6FwmuIrTTIP0jYxUg/gCCH0EPpjQFLC/BuoEuaVl9i9e0SBDAVP1F82HM6TQSSWk3tBMH
-	 YKz6Y9tI1NJwJmxUbkKwbRMJP5aiNlFnZGyUMtECy1Mnh1mkAj3RamJbU0ZR8vYi601Tf
-	 5CCzwcRVRvxjiZs05VPh8Z2/pmo1zWYIvwNuw+2sr7lX4RElUPRt5ewmNwPgh2RGZjy2K
-	 xEXHCagYsvnVpfmzfyb1RE/Af2RZZweQW3PrYlz9/OTRAH9vOfaz+H+nzvxQMjxnU4w==
+	bh=AU9sp/XOr0PPwrXwLRnuKwOafo18slNgb9dULnjSpLc=;
+	b=ai75wlGVmhfbo0DS04NZr2oqU5nLRJjX8seug9elgoiiNmAfO0YYfOEPefHnlKd5H0OU
+	 y2n18Q7UAv2bIl01XLqOuobGOHbPg+p5sBv6akfQuuH+kxY18g/B7IQrtpAn26nQeU/pc
+	 9880G8/VMD7wI+pInv3CYYCKXNYQeac755pryZ+53dJZdD5uqRdIhYR/G1KtpaffULQAI
+	 JWyFE2Fkr0dH/2nONyO0D8taIbuCUean00L21xvSeCg5MhCFVjrLBspQffNikddB60/rC
+	 a1fc72fU5g5fH9/8DEfhMvWvySZhQkrMBf9Lr/CI/PeRVd3hbVQiN9Ofwwu143uQx7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JIEGmmr1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tr5s4f+c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EDE0606A333;
-	Mon,  7 Dec 2026 17:42:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52972606A31D;
+	Mon,  7 Dec 2026 17:42:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JIEGmmr1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95C7B1F00936;
-	Mon,  7 Dec 2026 17:42:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tr5s4f+c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 904051F00936;
+	Mon,  7 Dec 2026 17:42:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796665337;
-	bh=W5uCQadgG9z4E/4jnP72giByzloCs3q5yqG+6UJNgec=;
+	s=k20260515; t=1796665335;
+	bh=AU9sp/XOr0PPwrXwLRnuKwOafo18slNgb9dULnjSpLc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JIEGmmr16942LWttPAQrXeR5OA34/n74vsuBovtjHFBiILoMlVuUZN/nzP886fumA
-	 PlwCrJQpMDulbiDHkYGwRyet6sLt4IxfDKTr1s0NdW958nEPojAkskpY0tlw+ABvQq
-	 2ve79o64tFpvQ74cVTbUQ/OWZLaUH0n71YRkcUJQOMn/ZNukrtXNzHtFCAVQCbu+x5
-	 nrmJa58lATWuSmKnEw/0RdPuimcAa4ImqBnxSw6yy4LSXmhdos0OFyEcSpGTfSHm/I
-	 pRhKt1wrMY09WzmBupPd1TBH4CCG+Hfe+dapFP53WuVggQ+PajCAZ0PVopUaA7OJEC
-	 HomM8VO2cWOPw==
-Subject: Re: [PATCH net-next 21/24] can: peak_usb: don't return an
- uninitialized PCAN-USB CAN channel ID
+	b=Tr5s4f+cnk0vOl9FA6WZA3egOtGPb2rRDgmFjbWKJdjf5O+0CAh+dJYaAL8zkAkUl
+	 HrGl2Yl9umiXPD5uH+zUx+jviXXjxPD5BWl8P4SNv12h9oDAFk7PFWU59EwZuvlFft
+	 sD3IuQTR8rirktk81I67fyQYEsICtK1on2Oo+ozwlyfhX5/qpOI4b1lxtRQsIVAGF0
+	 KCgPpx/EUZVfvSnq/VdcZZD5NOopr0hVXKSnbiams1kMV4trSZQ9p1twtNCxEYf4sA
+	 frZK4e83exrK3yuMpT6Thrp9cGL/X97kfBu8xHJExXvi3tJd+LsjR+ppyw/wyvTLta
+	 IWHHTYDK/YziQ==
+Subject: Re: [PATCH net-next 04/24] selftests: can: add J1939 socket option
+ and metadata tests
 From: netdev-bot+sashiko@kernel.org
 To: mkl@pengutronix.de
 Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
  linux-can@vger.kernel.org, kernel@pengutronix.de, o.rempel@pengutronix.de
-Date: Mon, 07 Dec 2026 17:42:16 +0000
-Message-ID: <179666533616.3148.10996511563907821892@kernel.org>
-In-Reply-To: <20261206173931.2992820-22-mkl@pengutronix.de>
-References: <20261206173931.2992820-22-mkl@pengutronix.de>
+Date: Mon, 07 Dec 2026 17:42:14 +0000
+Message-ID: <179666533409.3148.224274079556100993@kernel.org>
+In-Reply-To: <20261206173931.2992820-5-mkl@pengutronix.de>
+References: <20261206173931.2992820-5-mkl@pengutronix.de>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -69,78 +69,81 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] This patch zero-initializes args[] in
-  pcan_usb_get_can_channel_id()…
+- [Low] The new helper j1939_set_flag_ok() and its comment describe a
+  kernel bug that this tree no longer has.
 
 --
 
-can: peak_usb: don't return an uninitialized PCAN-USB CAN channel ID
+selftests: can: add J1939 socket option and metadata tests
 
-This patch zero-initializes the args[] array in
-pcan_usb_get_can_channel_id(). The goal is that an ETHTOOL_GEEPROM request
-handled after PCAN_USB_STATE_CONNECTED has been cleared no longer copies an
-uninitialized stack byte to userspace.
+This adds a J1939 selftest for SO_J1939_SEND_PRIO, which is checked on the
+wire through a CAN_RAW peer. It also covers the SO_J1939_FILTER PGN
+whitelist, unconnected sendto(), a bind() with the wrong address family,
+the SO_J1939_ERRQUEUE TX-completion ACK, and getsockopt() round-trips of
+the option values.
 
-Link: https://patch.msgid.link/20261126-canfd_check_channel_idx-v9-11-abe0099b4585@peak-system.fr
+Link: https://patch.msgid.link/20261130-j1939-selftests-v7-4-2491693ccb8d@pengutronix.de
 
-> diff --git a/drivers/net/can/usb/peak_usb/pcan_usb.c b/drivers/net/can/usb/peak_usb/pcan_usb.c
-> index 6d423b38e9c1e..fccec53b84404 100644
-> --- a/drivers/net/can/usb/peak_usb/pcan_usb.c
-> +++ b/drivers/net/can/usb/peak_usb/pcan_usb.c
-> @@ -386,7 +386,7 @@ static int pcan_usb_get_serial(struct peak_usb_device *dev, u32 *serial_number)
->   */
->  static int pcan_usb_get_can_channel_id(struct peak_usb_device *dev, u32 *can_ch_id)
->  {
-> -	u8 args[PCAN_USB_CMD_ARGS_LEN];
-> +	u8 args[PCAN_USB_CMD_ARGS_LEN] = {};
->  	int err;
+> diff --git a/tools/testing/selftests/net/can/j1939_helpers.c b/tools/testing/selftests/net/can/j1939_helpers.c
+> index 1045575a8a4ef..c705a89577760 100644
+> --- a/tools/testing/selftests/net/can/j1939_helpers.c
+> +++ b/tools/testing/selftests/net/can/j1939_helpers.c
+> @@ -503,6 +503,65 @@ bool recv_cm_cmd_ok(int raw, uint8_t want_pf, uint8_t want_da, uint8_t want_sa,
+>  	return frame->data[J1939_CM_CMD_OFF] == want_cmd;
+>  }
 >  
->  	err = pcan_usb_wait_rsp(dev, PCAN_USB_CMD_DEVID, PCAN_USB_GET, args);
+> +bool j1939_set_flag_ok(int s, int optname, int val)
+> +{
+> +	return setsockopt(s, SOL_CAN_J1939, optname, &val, sizeof(val)) >= 0;
+> +}
+
+[ ... ]
+
+> diff --git a/tools/testing/selftests/net/can/j1939_helpers.h b/tools/testing/selftests/net/can/j1939_helpers.h
+> index 0235d8ce2a8e7..bc4ffeea06c4a 100644
+> --- a/tools/testing/selftests/net/can/j1939_helpers.h
+> +++ b/tools/testing/selftests/net/can/j1939_helpers.h
+
+[ ... ]
+
+> @@ -279,6 +281,30 @@ bool recv_for_peer_ok(int raw, uint8_t want_pf, uint8_t want_da,
+>  bool recv_cm_cmd_ok(int raw, uint8_t want_pf, uint8_t want_da, uint8_t want_sa,
+>  		    struct can_frame *frame, int timeout_ms, uint8_t want_cmd);
+>  
+> +/*
+> + * Set the J1939 flag option optname (SO_J1939_PROMISC or SO_J1939_ERRQUEUE)
+> + * to val. A stack bug makes setsockopt() return val instead of 0 on success
+> + * (j1939_sk_setsockopt_flag()), so any value >= 0 counts as success.
+> + */
+> +bool j1939_set_flag_ok(int s, int optname, int val);
 
 [Severity: Low]
-This stops the stack leak. Does it also mean a read that never reached
-the device is now reported as a successful read of channel ID 0?
+Is this comment still accurate? In this tree, j1939_sk_setsockopt_flag()
+already returns 0 on success:
 
-Once peak_usb_disconnect()->peak_usb_stop_rx() clears
-PCAN_USB_STATE_CONNECTED, pcan_usb_wait_rsp() returns success without
-doing any USB transfer:
-
-pcan_usb_wait_rsp() {
-	/* usb device unregistered? */
-	if (!test_bit(PCAN_USB_STATE_CONNECTED, &dev->state))
-		return 0;
-	...
+net/can/j1939/socket.c:j1939_sk_setsockopt_flag() {
+    ...
+	release_sock(&jsk->sk);
+	return 0;
 }
 
-pcan_usb_get_can_channel_id() then takes the success branch and sets
-*can_ch_id = args[0], which is now 0.
+That change came from commit f8308e0e3715 ("can: j1939: return 0 instead
+of user value in j1939_sk_setsockopt_flag()").
 
-peak_usb_get_eeprom() in pcan_usb_core.c handles this as a real device
-read. It copies the value to userspace and overwrites the ID that was
-cached from flash at probe:
+j1939_set_flag_ok() accepts any setsockopt() return value >= 0. In
+test_j1939_opts.c, sockopt_roundtrip() requires an exact 0 only for
+SO_J1939_SEND_PRIO. The flag options go through j1939_set_flag_ok().
 
-	ch_id_le = cpu_to_le32(ch_id);
-	memcpy(data, (u8 *)&ch_id_le + eeprom->offset, eeprom->len);
+Suppose setsockopt(SO_J1939_PROMISC, 1) or setsockopt(SO_J1939_ERRQUEUE, 1)
+started returning 1 again. Wouldn't getsockopt_promisc,
+getsockopt_errqueue, errqueue_enable_ack_ok() and the later promisc_effect
+test all still pass?
 
-	/* update cached value */
-	dev->can_channel_id = ch_id;
+The comment and the check are still the same at the end of the series.
 
-So until unregister_candev() runs, both ethtool and the can_channel_id
-sysfs attribute (can_channel_id_show()) report 00000000. Since 0 is a
-valid user-programmable ID, userspace can't tell it apart from a real
-value.
-
-The window only exists during hot-unplug, and the netdev is freed right
-afterwards. The commit message also says the null ID is intended.
-
-Would it make sense to return -ENODEV in this case instead, the way
-peak_usb_ndo_open() already does?
-
-	if (!test_bit(PCAN_USB_STATE_CONNECTED, &dev->state))
-		return -ENODEV;
-
-That would make peak_usb_get_eeprom() fail early, and dev->can_channel_id
-would keep its cached value.
+Could the helper check for == 0 instead? If the loose check is meant for
+older or stable kernels that lack the fix, could the comment name
+f8308e0e3715 and say the bug is fixed upstream?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206173931.2992820-2-mkl%40pengutronix.de
