@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796652357;
-	b=L5funRC/CtZTu+aOhga+iIpU1eSSK/91s5vp1aOQ4fIaRuYBZmA8IdrA89kPs/BX565i
-	 3TM+mtPEBLZIeXwdRaK6KaFejCRP+xdLRABnTUCq9WFa/C2ZwkRpYB4EX7J2D5PkEVXai
-	 vH2gjk/RioQENchx6KkZtMAeERx3bvdxXtSVJIHPTq8aggiMwqTBN0T1BqdgK1JCKaHx+
-	 jBUSkO27NFLief4dFXiBXS5v/q8DLsPeNhKvHJa9DagrsOPDpJ0MRm3VpWPuRM+gsy0Ly
-	 JxE+84v9qxOhltSMmdgHir3tClBhFTXBY3xi6DT2uZgruAYcnsynSnY9/O6W7zlG60g==
+	t=1796654725;
+	b=D91O6geIoVknO0udwYNY9mhKePJ1MMMmXnYs4nM1O7tx4wG046JiW9+ERm6qmO+pvMfe
+	 KMNkrwL8fHvk5xpwRT+56K9ciowAsxrXi087bR8nVhZbvrRyTiXFDSm//cf1ZU75MUNI3
+	 QjzeC7Hr8Lau14cHH1JqUkJAUEobwbLjtAvkyFDtMXrWY41LSMmGI3PsxoVOrFP26kIzF
+	 fThMQoyjQ5+ImmlVzpJnI2DvJVbdnN/Y6N1ST2CTST/uERDotSamGg0gGRQcd9+5O4Peh
+	 agtVBeulCNG6Dok9fdAb3otaKf8tA12BQmorKt1uCyOkKYywzMP0p742X55MWaYb0aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796652357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654725;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=KsgDJXGyvN1T5DMZ5rYY5IFjPT9ibJK6oYhYX7Z1TUU=;
-	b=ZDeXL78DyFrpHLU3xFMWD8gU6VUKVlXw/OYI6HkJ58MkH96yKqjrp8dTuiNFmeHnGs9e
-	 xKWlHj9vz5S9Pc3Tt6TR2ZDdsFc7Nsib+bHgIwtsVtiQZHeix4gSOHFQJ4XZtnd9XFGyc
-	 kScywJAWPp8HPJqVd+dNIUvhHHm/Ij9N4atkl4qinH7Ubt4vbgRMt5LVw3JQhlywq6ZgK
-	 eNNOV6ZKEenlnABRV7pMoF7GDUkT9hP6AFQ9vsKxMApwAXV9l6Psnvkhn3y9g7M++Ah3x
-	 9ghKWsUl6FfUaTcJmeoypqJf/9QbQd7NYljPKZKGNkxpQtzLPuFcbLeH1o9QNzkP+Sg==
+	bh=xxMPG20dfgI+fH5g/5u05vUk1MoO3qMIYSDl/ufsc8w=;
+	b=m3JcLLHwkSsQCTeoY+PIS24K8VlblIZWFGixCe5LlSVgeRInL9i1rTFnfBjT0aglpKD1
+	 X5E/Yvz9CzTNl8u5DZxBe87grPk8D03TITGjj5kSQ3szrzSpiKOu9BPPxh9hQqgkUE5n5
+	 NJpZ0MBw2SPr3dPoACkIvK2DPddcyYS0T3FaxVZ7rhwmYsYr2PXQnWYvY+WLuZebaio/v
+	 Wpcwzwufs+jQbKt0QCZo0s3c8cuJ3fm41hbXGNzymoCfwHY36Pr34IKxUzlHHgHyw/8RB
+	 dLJWvvWyqNgvpPgomwwq/8dTacZAVMJnfR6qpaMdu5vxpR5Bj+pDIyRG9vfntF52YjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPYOlNud;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zy6mtVT8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4A76606A33E
-	for <linux-can@vger.kernel.org>; Mon,  7 Dec 2026 14:05:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8833D606A321
+	for <linux-can@vger.kernel.org>; Mon,  7 Dec 2026 14:45:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KPYOlNud
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23DDF1F0093B;
-	Mon,  7 Dec 2026 14:05:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zy6mtVT8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B6401F00A13;
+	Mon,  7 Dec 2026 14:45:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796652357;
-	bh=KsgDJXGyvN1T5DMZ5rYY5IFjPT9ibJK6oYhYX7Z1TUU=;
+	s=k20260515; t=1796654725;
+	bh=xxMPG20dfgI+fH5g/5u05vUk1MoO3qMIYSDl/ufsc8w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KPYOlNudGOuYAOuztPps7AUTHVZNE6WT2bTQ/TRPweZElg/FBj6kK4JiuXll9uwna
-	 kl/a5IhfRKWxkDkUrCD6K6toSMFj/hM2DYYAJavN2jL3x06QgUTgIx4mp7rJa7IfHg
-	 MGoaWruMWKMv3VP5ATM1yibAzZggKH9YsfdWDG6cYW8uNVzYgprbxD9AnL8NqByYJc
-	 mcKgsPzVEXFZGmdNjaQxDDgYETuiMIa4PvC/JMX952pH2hYZRhjqJoxEOP5km/+REM
-	 GdpfOjzclfAPNMiFA8s1SjHsn4wBWJdhCB49rZ0hVm7uWVpeJJUVN9SKrJL0b8TcOh
-	 15umpRMML11iw==
-Message-ID: <sashiko-outbox-254199@kernel.org>
+	b=Zy6mtVT8ZeIaV5zSNHqMf4CrET2/mVvh2PNPAs/rgbwOqhzwmUhM4XurW1hH+n/9U
+	 VCNMCTOj53TYVJH7rmmDtuIy41n4OinnWfk3mR524adOEhg38vGMvfKjIgc17nwMo+
+	 wFU3urBVrds9qTj5lYB2spxBRrcU9W4IP5gobTCJO+ll7Faof24YIRH1N8+wUeZVsA
+	 h97yjnUDIE8WNrazEh891GKv4OGPGmLvpQHlumQCDEMc3NZizbHadMebJMBBzm/BG5
+	 3169g1E2IGNRgwjDYUhElbUB2XyMXj3SEW+iRxlzqQf5XtJzqm5r3xkwGl0ad4YDy3
+	 piFoPuJWHDfUA==
+Message-ID: <sashiko-outbox-254276@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH can-next v7 08/24] can: isotp: add N_As timeout
- monitoring for SF/FF/CF
+Subject: Re: [PATCH can-next v7 10/24] can: isotp: check the CAN FD tx_flags
+ in CAN_ISOTP_LL_OPTS
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Oliver Hartkopp" <socketcan@hartkopp.net>, linux-can@vger.kernel.org
 Cc: "Marc Kleine-Budde" <mkl@pengutronix.de>, "Vincent Mailhol" <mailhol@kernel.org>, "Oleksij
  Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261207-getsockopt-memcg-isotp-v7-8-7f0eff3b5354@hartkopp.net>
+In-Reply-To: <20261207-getsockopt-memcg-isotp-v7-10-7f0eff3b5354@hartkopp.net>
 References: <20261207-getsockopt-memcg-isotp-v7-0-7f0eff3b5354@hartkopp.net>
- <20261207-getsockopt-memcg-isotp-v7-8-7f0eff3b5354@hartkopp.net>
+ <20261207-getsockopt-memcg-isotp-v7-10-7f0eff3b5354@hartkopp.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 14:05:56 +0000
+Date: Mon, 07 Dec 2026 14:45:24 +0000
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -62,97 +62,56 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] can: isotp: duplicated cfecho set and timer cancel in
-  isotp_sendmsg()
-- [Low] can: isotp: inaccurate FC echo uid-0 rationale in commit message
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] can: isotp: isotp_setsockopt_locked() mutates tx_flags
+  breaking getsockopt()
 --
 
-commit 8f445538a481d03c4a8e6e2a36df34e90ad38c79
+commit c11d4e323a421b3020283bb484d10051d18fbb62
 Author: Oliver Hartkopp <socketcan@hartkopp.net>
 
-can: isotp: add N_As timeout monitoring for SF/FF/CF
+can: isotp: check the CAN FD tx_flags in CAN_ISOTP_LL_OPTS
 
-This commit adds 1-second N_As local echo timeout monitoring for SF, FF,
-and CF transmissions, starts the N_Bs flow control timeout upon FF echo
-confirmation, and unifies ISOTP_FC_TIMEOUT and ISOTP_ECHO_TIMEOUT into
-ISOTP_TIMEOUT.
-
-> The SF/FF/CF echo tag so->cfecho is set to zero when no local echo is
-> pending. The local echo of the FF is now monitored and starts the FC
-> timeout (N_Bs). A FC echo with skb uid 0 would restart this FC timeout,
-> as it matches the zero tag ("no pending echo"). Set the skb uid for the
-> FC, so that its local echo is not mixed up with the SF/FF/CF echo
-> frames.
-
-[Severity: Low]
-Is the commit message rationale for setting the skb uid in
-isotp_send_fc() accurate?
-
-can_rcv(), canfd_rcv(), and canxl_rcv() in net/can/af_can.c all call
-can_set_skb_uid(csx) before can_receive(), and can_set_skb_uid() loops
-until csx->can_skb_uid is non-zero.  An FC echo therefore cannot reach
-isotp_rcv_echo() with uid 0 or match so->cfecho =3D=3D 0.
-
-The follow-up commit "can: isotp: add N_Ar timeout monitoring for FC"
-uses this uid for so->fcecho, so can_set_skb_uid(csx) could move there,
-or this paragraph could be updated.
+This commit rejects CAN FD tx_flags other than CANFD_BRS and CANFD_FDF
+with -EINVAL in CAN_ISOTP_LL_OPTS, always sets CANFD_FDF on stored CAN FD
+tx_flags, and updates the uAPI header comments and documentation.
 
 > diff --git a/net/can/isotp.c b/net/can/isotp.c
-> index d327b56333a07..37fc3d9fddc44 100644
+> index ea572b58be500..fbb58beb0e930 100644
 > --- a/net/can/isotp.c
 > +++ b/net/can/isotp.c
-
-[ ... ]
-
-> @@ -1308,12 +1325,8 @@ static int isotp_sendmsg(struct socket *sock, stru=
-ct msghdr *msg, size_t size)
->  			/* standard flow control check */
->  			new_state =3D ISOTP_WAIT_FIRST_FC;
+> @@ -1836,8 +1836,17 @@ static int isotp_setsockopt_locked(struct socket *=
+sock, int optname,
+>  		    (ll->tx_dl > CAN_MAX_DLEN || ll->tx_flags !=3D 0))
+>  			return -EINVAL;
 > =20
-> -			/* start timeout for FC */
-> -			hrtimer_sec =3D ISOTP_FC_TIMEOUT;
-> -			tx_hrt =3D &so->txtimer;
-> -
-> -			/* no CF echo tag for isotp_rcv_echo() (FF-mode) */
-> -			WRITE_ONCE(so->cfecho, 0);
-> +			/* set FF echo tag to start the FC timeout (FF-mode) */
-> +			WRITE_ONCE(so->cfecho, csx->can_skb_uid);
->  		}
->  	}
-
-[ ... ]
-
-> @@ -1356,8 +1369,13 @@ static int isotp_sendmsg(struct socket *sock, stru=
-ct msghdr *msg, size_t size)
->  			return err;
->  		}
+> +		/* allow only CANFD_FDF and CANFD_BRS for CAN FD frames */
+> +		if (ll->mtu =3D=3D CANFD_MTU &&
+> +		    (ll->tx_flags & ~(CANFD_BRS | CANFD_FDF)))
+> +			return -EINVAL;
+> +
+>  		memcpy(&so->ll, ll, sizeof(*ll));
 > =20
-> -		/* no transmission -> no timeout monitoring */
-> -		hrtimer_cancel(tx_hrt);
-> +		/* no transmission -> no timeout monitoring. A FC that has
-> +		 * been received in the meantime may have armed the other
-> +		 * tx timers as well.
-> +		 */
-> +		hrtimer_cancel(&so->txfrtimer);
-> +		hrtimer_cancel(&so->txtimer);
-> +		hrtimer_cancel(&so->echotimer);
->  		goto err_out_drop_locked;
->  	}
+> +		/* compat: CAN FD frames are always marked with CANFD_FDF */
+> +		if (so->ll.mtu =3D=3D CANFD_MTU)
+> +			so->ll.tx_flags |=3D CANFD_FDF;
 
-[Severity: Low]
-This isn't a bug, but two small cleanups in isotp_sendmsg() are now
-possible:
+[Severity: Medium]
+Does mutating so->ll.tx_flags here break getsockopt(CAN_ISOTP_LL_OPTS)
+round-trip checks for existing CAN FD applications?
 
-Now that the standard FF branch also sets so->cfecho to csx->can_skb_uid,
-all three frame-type branches perform the same WRITE_ONCE() and could be
-collapsed into a single assignment after the if/else block (dropping the
-stale CF echo tag comments on the SF and CF broadcast branches).
+isotp_getsockopt() returns so->ll directly, so since e057dd3fc20f ("can:
+add ISO 15765-2:2016 transport protocol"), callers setting tx_flags to 0
+or CANFD_BRS have read back the same value.  Setting CANFD_FDF breaks
+userspace checks for round-trip equality such as memcmp() or tx_flags =3D=
+=3D 0.
 
-Similarly, the can_send() error path now matches err_event_drop verbatim
-and could jump directly to err_event_drop after logging pr_notice_once().
+can_send() in net/can/af_can.c already sets CANFD_FDF unconditionally on
+transmitted CAN FD frames, so keeping the -EINVAL validation while leaving
+so->ll.tx_flags unmodified preserves getsockopt() compatibility without
+affecting frames on the wire.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-getsockopt=
--memcg-isotp-v7-0-7f0eff3b5354@hartkopp.net?part=3D8
+-memcg-isotp-v7-0-7f0eff3b5354@hartkopp.net?part=3D10
