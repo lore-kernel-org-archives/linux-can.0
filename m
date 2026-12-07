@@ -1,96 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.196
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796613315;
-	b=Aj/ktNE7bhjj5+kM8TyIp8CYPKSm9FQqXd//IueyvMoFrs/Z9/8mp3qJxfwEZSkBLivE
-	 18oZwVdmms+1rTh6dAO4O250hNAluMIBuL+eOyI+xdia3q5oRuJd6MTZEb4CSNjwSRp3V
-	 hzNNldpO/h6diB0ntaK+6e8mJHKTEEOORlhkTwE8HjVZ+Kj8RK4z09f/GZh0NQjnUx3BI
-	 XNf/j/df/VYzAcarUNF9vI5EYcy2xwMSorYUQUOAQfckPNpmAusf6o/CBTaLyc7p2GYSq
-	 8X2Fb3smq992gCC4Nuuq9zH864bCSDy9v1IQoJHxvoYSTkba5abw295vpwX/J+okf0w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796613315;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=llmti6uiqlII6duyx3OnKMvcIHEy6iFaMWwHeD6AK68=;
-	b=t3GpZx9P76VAPzL7nW6nUrWzVT67abfCE0YLzlKVnyBVJEZ8PDZLAv4rJiRY3ZL1/XSZ
-	 GpYFiXtEOwS6UjLcXd1FFoXw12Cq1qWL8oPgfVc8qGsq7yZ7wkQJQDmDhL/UXCs0H3Jgy
-	 OcxeUidyLK3zpsFeMMLMs5d8oFH9s8lFlOfUx+3R1T8pIRvsNVSgUx1+wPE0JIZnrN6+9
-	 q72uPd+g/ENlUELDhvnsNnA5YN1VaFVMywq5+V9d7pXzZb2bpeEWexICU7J4Yt8raHT64
-	 NnRc+mMQ6fIuL9gtYb7ikrbSjDFRvpryEbmD8x2Qwlxd8xgIf1MHeIxUMlMoHSu2SBw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BfC1ZSkk;
-	arc=none smtp.remote-ip=74.125.82.196
-Received: from mail-dy1-f196.google.com (mail-dy1-f196.google.com [74.125.82.196])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796644948;
+	b=j0d8y5fdLYaRVBINncaqOfdcAhKoN3Qhpjf2GFEvJYY731T/dp1MG8HVUL7N6IX2sZiJ
+	 oSGIryBUtWWaOghKH7zq3DW2y/9Ppfhhqa0yPXMlYuOO2LpMZlvkLaQOUD34DNJKpTAI3
+	 Y9LGwV066zf8LMZ0Hgxox/Hee4w/KfRPCpGNspfGYZifT9Eb1ElfdjvyyGr5R+gUdfufP
+	 gZR4w/xqiEsHURFxfOEhDHzALhuKUlgHgKB2MDkVG+Th+3F0ailGQDkLEptL52muJUYlJ
+	 lXurdiIS3ydklEhg856upgyJKQQP4o1DQQ6+TakYwGNYqX/93IBDEAKRrWZVIu8a6xw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644948;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=67uZtBsmSnYUufzGZTs8kZB2uw86YGfICeRuwyyZKa8=;
+	b=rhURu1Zt6HACXFS8Lp27LqfeeA/8M8sLYDhsYq2I4oooS9cUXS+kI1B3CG6nfhjUmkw+
+	 otIfUVIgkq+0LWlVXSKJKOjr405OqK9uh4Z0b2Nw4yB62llRE/+Gn+m1bvnEOHOrL53Vr
+	 6AsFDyHRXFM+AHs+px/BNJvzVHLMuf31Ru/iJVfeYfrxmAo7NkIaGRnqSKCU8IBLJ7kuf
+	 jGYoumfV1cEhUBTByG/TS5aLyoB9WJTtpRg/T71L/pHLjsk67UDOh2L0sx5CnXje1V87q
+	 p2axRlVfG1gbts5S6uOy+wHYRsbwtihTsnRIQrkjIgZDwbVDn3hqSp89qqaODkRQ+4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hartkopp.net;
+	spf=fail smtp.mailfrom=hartkopp.net;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=fDcfZIPk;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=fFIyZy9k;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.170
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [81.169.146.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D25606A333
-	for <linux-can@vger.kernel.org>; Mon,  7 Dec 2026 03:15:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58D25606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CC04606A322
+	for <linux-can@vger.kernel.org>; Mon,  7 Dec 2026 12:02:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CC04606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BfC1ZSkk
-Received: by mail-dy1-f196.google.com with SMTP id 5a478bee46e88-3869f03af6aso3528014eec.1
-        for <linux-can@vger.kernel.org>; Sun, 06 Dec 2026 19:15:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796613314; x=1797218114; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=llmti6uiqlII6duyx3OnKMvcIHEy6iFaMWwHeD6AK68=;
-        b=BfC1ZSkk5XGH+3NGgIrKvl55LDG9UG6rw0tET+hy63q6vv/EefPTKaqf+1mZP6/RBh
-         xwQjdWRCalN0AEak5edCTZ2idbs3+ELTG7GKeqHb7eZ+gCww5l7DEr3lhYtT+zHQbQTZ
-         SM3lOvtcrIHkELlCht2RnilRi9QZdLmnqko2pSrGC7ZnpEC1ICXgku7YAW/M0Nv/Kra+
-         X2RqIkJg2gxvXDumQBDOEov8LR/j8AkUXs/LP1ItNVSu8ozHbJyYCO8BzWui/GrkaUV/
-         3Sf5BTaa2m9cuSQJ/LFsie7pgVnLJ0R2a1hHKa6ayoWnKXDKKySnobfs/vIBCHJ26s5L
-         FTdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796613314; x=1797218114;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=llmti6uiqlII6duyx3OnKMvcIHEy6iFaMWwHeD6AK68=;
-        b=V66lUZ+bTaODzGzXOKzQVn/ayoW8m7r8eIrQHaoK0Y4dJNql30nHTpL/Y5pTIv7BUW
-         hgwiAVnXSpHxKXNSfxwSqrTgo7tkXVyPtUDiDpwVRa16gK+s87Mqw39X21N44kIgD7ts
-         /Bi/YorvzHIotYZTTq8uq7uq2TVsfswZyAvt3m4Jrz5kaLiMc4eVNi8W4593TPuDerJD
-         sBnMbz5GQlw/cabCHknEPt2mta/vDEvfsk/IqcGZX5r7lZ7ARb6eJJ9FxBg9gD7cVgga
-         RGaCYwfiuP/BSWbExnugnRh3ydU7CZRpFHkgkYyNknv7zF37h+cdjIgyzpGeEOG0Yo+h
-         I/+Q==
-X-Forwarded-Encrypted: i=1; AL+hErHlRodxHeGb1F6l3ZC1dl+SvLJ45tV3HfqPm7gBehkmMcPByPmgOBUlwbDzrkiJd6wMycyjGccLWUw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF30+ugbU3tggOmLte1raiJ309/FJk4xVG+b27EfVn+NMeuAz6f
-	yOTRJYF275jgqF/A0nEza8unN0VUTBsKvr6VyLB5qXTnRvgJU0fUQtCTPcsH0pV6
-X-Gm-Gg: AZFdTZdg1Fob19SDaTuYe/GJ8G8psFYpMSu1wMmQyZZ73kOK7J+HLn4XgnkE7aZHchy
-	vwrq0q8SwLTgtQZwGi/8DjSrmMk172G4hKMVA9BBU0oRheCJfmfxJ8J00IiEV51EvfMOBSn+4aC
-	tRSm8osrtUR0kUeu5OQJzI/H/+Wihp3d6Hiu49PfHW+g/3Qf2r+YbV/SS+LRI8yxbpARKu9Dykh
-	hBciMCjqsB2bBcHQDyD71tEPJP/bmyxmYdWxvfo7ETBTYtS4ghsCFlWISd/TLbrbDHJRZXkdhx/
-	jss59KiJGZKMVs8mhOnBp3zOUaGaudN7xU30FzvSU23TBPEfuiX14c0BxusiLY66NeqFPfVdvp8
-	hgCR1/aYdApouTdEzQadjgRSeCpJfThBNpYq6ZZVKTgxAyvSqKMS4Wx1jy25F1TKPIX4L4P9fIG
-	N2c3Ci0Yft0spVUqVBd73DtnOMiz9+SK4ZQoVgo0v+Wu2ML6pcDctT/m95zGvE+C8ApPxeivPRR
-	TDedZ/Nk+B+8WuLZ66m5AvowmA2vb0jt0aKAHWUxRSPAbw3OdyCwRaTMNSailKslF3td74eHm32
-	uDS08beIGR1rI/XghduCp3l+qzzVpPhWF7lxClXnrG6X90rH3OzXsZtOkJGKkbWRKcyRPjyn2t+
-	rKtsLKRi1eWzSRyvSe3qLETOet0naQAVuUWs0i7z+nlZm4H6RIyXtJApZR6rngcDqYgQ8NiawO7
-	fEe9/mkiQ0ZW6szfJYTDk=
-X-Received: by 2002:a05:7300:81:b0:386:b4f1:dab0 with SMTP id 5a478bee46e88-38742bbf464mr11514931eec.1.1796613314312;
-        Sun, 06 Dec 2026 19:15:14 -0800 (PST)
-Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm37674747eec.5.2026.12.06.19.15.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:15:14 -0800 (PST)
-From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
-To: Marc Kleine-Budde <mkl@pengutronix.de>,
-	Lucas Martins Alves <lucas.alves@lumal21.com.br>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Siddharth Vadapalli <s-vadapalli@ti.com>,
-	linux-can@vger.kernel.org
-Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-	Vincent Mailhol <mailhol@kernel.org>
-Subject: [PATCH] can: replace GPLv2 license headers with SPDX-License-Identifier
-Date: Sun,  6 Dec 2026 19:14:46 -0800
-Message-ID: <20261207031506.12262-1-enelsonmoore@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=fDcfZIPk;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=fFIyZy9k
+ARC-Seal: i=1; a=rsa-sha256; t=1796644944; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=E2fsZo6UHt5Cnn2gQMUtPSeXVJYcNIXTtRSj0/9DhKMhUkksZ8Mrj9Uo44GOnJObwh
+    7sEnzlSiKwwR4mP2ZzKBkgSVHXyjcKRadnolgAE6GkP9xqbeuFDzvzMdb6gD0Yuz1HnY
+    PR4vdQMOjkRVZYA0QdVqvo2JMW77BQOEgAiz5EbKI9DEBg06WgZ96WJDrB6uShnn85tt
+    fU1m30LTkKunJGtrX4ySJQqYpjvKLD5mz6biByFTfaPXpN2DhHFTaNPkCtvI9sbjtrrn
+    RPmaw+g7f/JfwDFByzzPNuoPAOvd2cCsU5yxbJb9vj6DkNfJ3lSpA1zxje7+V4kTlpO3
+    NwzQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796644944;
+    s=strato-dkim-0002; d=strato.com;
+    h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
+    From:Subject:Sender;
+    bh=67uZtBsmSnYUufzGZTs8kZB2uw86YGfICeRuwyyZKa8=;
+    b=ervyWpUlTHwajd7E7iNQrcUyqL/Zx8OYg697p4bR/XONoNsoGO6P4Zf0Dq8Br0CeU7
+    atTEyC2p6UCik4oZ6oaJay6QFFTTKSNIny1ybTRse6Fx1bplKAmSY7GZpXcPlk3ji/ym
+    rA26TOJ9R9pF3eJEi8kRPvjFlZwyNKR4XCNN8qPPqUTwEcG+LBAW2pf96SFJBVwAoabv
+    oW36HUjXEXx1QfYwB/MKXYcGp2aHKZb+Pgn6nvJluWMW+lfOqvhbkXtFwGtuIXQozfmL
+    e8FXGIMLqJ/mO6c+B0uScUDSLENA8rQIYSVokZCPUdBdxFTMNjOPfHU5enfSxtH8H+jr
+    POyg==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo02
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796644944;
+    s=strato-dkim-0002; d=hartkopp.net;
+    h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
+    From:Subject:Sender;
+    bh=67uZtBsmSnYUufzGZTs8kZB2uw86YGfICeRuwyyZKa8=;
+    b=fDcfZIPksf8ebu7XlP4r/FNbYcue6e6YwPNmY1PIUykvbGo5BHdEr5+xOsh3bKquHB
+    /7rvqhaDcczUmurF2t214S1+qWuTmrWZi5XXC17hx92miSKrAg01tO8NEZA227vgadDO
+    iHUPhXmDUwcCNqI1gPZjEh5lfBCgywL9R3SX+GmjqvdxtiOUxi4VujrKvxesK1LyC5v7
+    /cBmRje98pRCB4IaFix5+ic3zUltcusVoot0/J0x26a++AlVQ6lTd8hzXszxvkdpQM10
+    5ddPTZYbyT5Rymx31F3EDMukBajEYVzoGC7LXSeuPIG3r6WLED/+W/yLHmcUHsvj3v8s
+    3bCQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796644944;
+    s=strato-dkim-0003; d=hartkopp.net;
+    h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
+    From:Subject:Sender;
+    bh=67uZtBsmSnYUufzGZTs8kZB2uw86YGfICeRuwyyZKa8=;
+    b=fFIyZy9kLI+I+Dj1Y5+JFgFdAD4XEQLNSExKdM/15HRUN3zcO0ZxJSbk2QEqQpFYCB
+    MIlQxjXrOtDfIXY3LvAA==
+X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeFQ7s8bDup0Q=="
+Received: from [127.0.1.1]
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Kfdf2a2B7C2OoFd
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Mon, 7 Dec 2026 13:02:24 +0100 (CET)
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+Date: Mon, 07 Dec 2026 13:02:35 +0100
+Subject: [PATCH can-next v7 19/24] can: isotp: introduce
+ isotp_invalid_canid() to verify proper CAN-IDs
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -100,122 +97,101 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-getsockopt-memcg-isotp-v7-19-7f0eff3b5354@hartkopp.net>
+References: <20261207-getsockopt-memcg-isotp-v7-0-7f0eff3b5354@hartkopp.net>
+In-Reply-To: <20261207-getsockopt-memcg-isotp-v7-0-7f0eff3b5354@hartkopp.net>
+To: linux-can@vger.kernel.org
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>, 
+ Oliver Hartkopp <socketcan@hartkopp.net>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796644941; l=2258;
+ i=socketcan@hartkopp.net; s=20260128; h=from:subject:message-id;
+ bh=OGKetZm0tge/vOolzXt2h03dmduLdaMatuNl6nHV0u4=;
+ b=xxo27SB3yl2LZnrmTL+WYJhuzH4BE18w9O5x38ndHkaDfKLKhGa/jH/C36lNqzv3iLsJTF1s0
+ vty2LNGYxdFCNMk/2QUdzmdze7+teul1XKp78ZOG5HijlrFdSWqe0NG
+X-Developer-Key: i=socketcan@hartkopp.net; a=ed25519;
+ pk=/gU/7/wBqak3kTsTeFbCCqUi9dnh+1i6ITEkfPj/BvU=
 
-Several files in drivers/net/can contain GPLv2 boilerplate text in their
-header comments. Replace this text with SPDX-License-Identifier
-comments.
+Move duplicated code into a separate function as preparation for the
+CAN XL support which will need this functionality too.
 
-These changes were largely scripted.
-
-Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
 ---
- drivers/net/can/c_can/c_can.h          | 5 +----
- drivers/net/can/c_can/c_can_main.c     | 5 +----
- drivers/net/can/c_can/c_can_pci.c      | 5 +----
- drivers/net/can/c_can/c_can_platform.c | 5 +----
- drivers/net/can/ifi_canfd/ifi_canfd.c  | 5 +----
- 5 files changed, 5 insertions(+), 20 deletions(-)
+ net/can/isotp.c | 41 ++++++++++++++++++++++-------------------
+ 1 file changed, 22 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/net/can/c_can/c_can.h b/drivers/net/can/c_can/c_can.h
-index 029cd8194ed5..cc251629ff34 100644
---- a/drivers/net/can/c_can/c_can.h
-+++ b/drivers/net/can/c_can/c_can.h
-@@ -1,3 +1,4 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
- /*
-  * CAN bus driver for Bosch C_CAN controller
-  *
-@@ -13,10 +14,6 @@
-  * Bosch C_CAN user manual can be obtained from:
-  * http://www.semiconductors.bosch.de/media/en/pdf/ipmodules_1/c_can/
-  * users_manual_c_can.pdf
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
+diff --git a/net/can/isotp.c b/net/can/isotp.c
+index 2b269db5cb3a..3be0c478e797 100644
+--- a/net/can/isotp.c
++++ b/net/can/isotp.c
+@@ -1607,10 +1607,27 @@ static int isotp_release(struct socket *sock)
+ 	sock_put(sk);
  
- #ifndef C_CAN_H
-diff --git a/drivers/net/can/c_can/c_can_main.c b/drivers/net/can/c_can/c_can_main.c
-index b3b321d9ce68..129b45a8c92f 100644
---- a/drivers/net/can/c_can/c_can_main.c
-+++ b/drivers/net/can/c_can/c_can_main.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * CAN bus driver for Bosch C_CAN controller
-  *
-@@ -19,10 +20,6 @@
-  * Bosch C_CAN user manual can be obtained from:
-  * http://www.semiconductors.bosch.de/media/en/pdf/ipmodules_1/c_can/
-  * users_manual_c_can.pdf
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
+ 	return 0;
+ }
  
- #include <linux/kernel.h>
-diff --git a/drivers/net/can/c_can/c_can_pci.c b/drivers/net/can/c_can/c_can_pci.c
-index 093bea597f4e..91934af733f8 100644
---- a/drivers/net/can/c_can/c_can_pci.c
-+++ b/drivers/net/can/c_can/c_can_pci.c
-@@ -1,13 +1,10 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * PCI bus driver for Bosch C_CAN/D_CAN controller
-  *
-  * Copyright (C) 2012 Federico Vaga <federico.vaga@gmail.com>
-  *
-  * Borrowed from c_can_platform.c
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
++static bool isotp_invalid_canid(canid_t canid)
++{
++	canid_t sanitized_id = canid;
++
++	/* sanitize CAN identifier */
++	if (sanitized_id & CAN_EFF_FLAG)
++		sanitized_id &= (CAN_EFF_FLAG | CAN_EFF_MASK);
++	else
++		sanitized_id &= CAN_SFF_MASK;
++
++	/* give feedback on wrong CAN-ID value */
++	if (sanitized_id != canid)
++		return true;
++
++	return false;
++}
++
+ static int isotp_bind(struct socket *sock, struct sockaddr_unsized *uaddr, int len)
+ {
+ 	struct sockaddr_can *addr = (struct sockaddr_can *)uaddr;
+ 	struct sock *sk = sock->sk;
+ 	struct isotp_sock *so = isotp_sk(sk);
+@@ -1625,31 +1642,17 @@ static int isotp_bind(struct socket *sock, struct sockaddr_unsized *uaddr, int l
+ 		return -EINVAL;
  
- #include <linux/kernel.h>
-diff --git a/drivers/net/can/c_can/c_can_platform.c b/drivers/net/can/c_can/c_can_platform.c
-index 75607b1afd2e..04559a0ba003 100644
---- a/drivers/net/can/c_can/c_can_platform.c
-+++ b/drivers/net/can/c_can/c_can_platform.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * Platform CAN bus driver for Bosch C_CAN controller
-  *
-@@ -13,10 +14,6 @@
-  * Bosch C_CAN user manual can be obtained from:
-  * http://www.semiconductors.bosch.de/media/en/pdf/ipmodules_1/c_can/
-  * users_manual_c_can.pdf
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
+ 	if (addr->can_family != AF_CAN)
+ 		return -EINVAL;
  
- #include <linux/kernel.h>
-diff --git a/drivers/net/can/ifi_canfd/ifi_canfd.c b/drivers/net/can/ifi_canfd/ifi_canfd.c
-index 9eecfe5a87bd..15264ed89d13 100644
---- a/drivers/net/can/ifi_canfd/ifi_canfd.c
-+++ b/drivers/net/can/ifi_canfd/ifi_canfd.c
-@@ -1,3 +1,4 @@
-+// SPDX-License-Identifier: GPL-2.0-only
- /*
-  * CAN bus driver for IFI CANFD controller
-  *
-@@ -5,10 +6,6 @@
-  *
-  * Details about this controller can be found at
-  * http://www.ifi-pld.de/IP/CANFD/canfd.html
-- *
-- * This file is licensed under the terms of the GNU General Public
-- * License version 2. This program is licensed "as is" without any
-- * warranty of any kind, whether express or implied.
-  */
+-	/* sanitize tx CAN identifier */
+-	if (tx_id & CAN_EFF_FLAG)
+-		tx_id &= (CAN_EFF_FLAG | CAN_EFF_MASK);
+-	else
+-		tx_id &= CAN_SFF_MASK;
+-
+-	/* give feedback on wrong CAN-ID value */
+-	if (tx_id != addr->can_addr.tp.tx_id)
++	/* check for correct tx CAN identifier */
++	if (isotp_invalid_canid(tx_id))
+ 		return -EINVAL;
  
- #include <linux/clk.h>
+-	/* sanitize rx CAN identifier (if needed) */
+-	if (isotp_register_rxid(so)) {
+-		if (rx_id & CAN_EFF_FLAG)
+-			rx_id &= (CAN_EFF_FLAG | CAN_EFF_MASK);
+-		else
+-			rx_id &= CAN_SFF_MASK;
+-
+-		/* give feedback on wrong CAN-ID value */
+-		if (rx_id != addr->can_addr.tp.rx_id)
+-			return -EINVAL;
+-	}
++	/* check for correct rx CAN identifier (if needed) */
++	if (isotp_register_rxid(so) && isotp_invalid_canid(rx_id))
++		return -EINVAL;
+ 
+ 	if (!addr->can_ifindex)
+ 		return -ENODEV;
+ 
+ 	/* so->conf_lock serializes the binding with isotp_notify() */
+
 -- 
-2.43.0
+2.53.0
 
