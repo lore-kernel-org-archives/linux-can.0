@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677790;
-	b=LeeuWEZewnktmoShEfgarSvtnNKauqfBenfj/9Z0UB4GqtzDiME4Vbi7hnLh9cOpP7IF
-	 AVG1wBmYDucshfU4glp/0EmeUWgdrjFbORHhglX+rZWpHGMOEcen/1wE7qlXRR4jUmTYK
-	 wwzp5hL1Gx6jJbKzu+JVR0RAU8FHpF/2/OFkr5goobTYithDtSARoFbH+oZX+Mw8hAiOr
-	 k+h605fsqItt8nnWGx67mJwvmu761SYaaeAwOLWu4ggAf08GgRcj3G4KjP+A6ykuz8cBD
-	 sW5B+t5z6rXUmH0LjYvRG2c67G16H73VQ3y6/uKFfDQhTuP4S+gtLp8pvgeG7kdBlcw==
+	t=1796677791;
+	b=ovOx9QXzWxB59Alu6sH5f8iZDlCPOZyEwyqtea0AXtYDWEPX35ulp99KcQlP1HBMUbTd
+	 8SLGkbtKBP5foRr0JsYc5bdTka4tEDJKYNTpHxY9D1wSuemhJeYwH4Au35OBXA0JM+tOX
+	 Wc3zssk8Ayj9FAIMVqcO6Hr2tyBhIaMhtbDLljig8tihzdgmeNd23EXeLnLbco+9Ya/XE
+	 n3Kgla79Ew5QixJfuN+Q8JLlc7nAwLJ/ChcAU4hCnveXbvXv5JGwejMv18hfu1I1cyn0K
+	 XkPzcF+Dt6ijLd4X/NWYsXeQffsiuflCxR896oSVsIyWTHiEBxizSfNJdBkYJ8NzyOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677790;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677791;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=VtUAbSkeOuSUHfCPNiL4yyZKqX88CWA4DXHvKaGmFyk=;
-	b=OoG3PUPrZao+6KmDdkCnDj1GVVGJa0JhyujVXJGSQQolTGBIPHCiJ9+vfzNqpq/KnlJe
-	 64/ao3w9SwsVIL2eChL+bGxV4rPsITJI9/GgLniRA1eb6GmP1DQ9MqadBxMtQbHWaJmC2
-	 AxrgLbuAfc/BulJzJK5FJSb3bgTtGUFXvEKc2Jckz6hCdc0FMM6M/at0/mMfeuij05PpF
-	 Xs1KVO4a128TjIi5OVMiBL/gPV+eJ3y38QctszSX+5S1LWA8YbhXMkcXlyYAWoL44Va8F
-	 0RTsfhqq0XIv1h6d1TWIuBzXSpwJokcItKAzugWQ7AcNhcJRUiLzhi5nEWRdLBABYuw==
+	bh=Oe7cvL+cPt+Q4WYFgL19PS5mGTydxDFtrST3CGvLDWI=;
+	b=21Cu1be+HdI+hiwt8cbWGVRKrnuh4loewlKMgL98FWPZVG/6iKRJp6qSYcsjLEeXxovs
+	 pfD9KPq9VX/2VpZmfMoEgIX/d4A1rdpqotGCfwt5DukSqGPPcRH75tzMn9eloGaC+xNbi
+	 /UpSQC3qckHvb/e5520O+Dmv9sSoatBSiV3bL0HmwA2s6sC4GoXLY728+R3s9MU336fwC
+	 Neu2TAclqJcvGOGrzIn+saSLqWa5KO0i/ebToHyDZ5o5E07VYHp9sQuFD5IA7isBp6Az9
+	 9Ahz+IC66W7Zx1zS11sseBbbhu9RxtZT1SVD0oJF3dT3DETpYPU25U/LUZIrBUGHJNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3dl2IsO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTlxayqX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D4EA606A336
-	for <linux-can@vger.kernel.org>; Mon,  7 Dec 2026 21:09:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4054A606A338
+	for <linux-can@vger.kernel.org>; Mon,  7 Dec 2026 21:09:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3dl2IsO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076F01F00936;
-	Mon,  7 Dec 2026 21:09:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTlxayqX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB4771F00A07;
+	Mon,  7 Dec 2026 21:09:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796677790;
-	bh=VtUAbSkeOuSUHfCPNiL4yyZKqX88CWA4DXHvKaGmFyk=;
+	bh=Oe7cvL+cPt+Q4WYFgL19PS5mGTydxDFtrST3CGvLDWI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y3dl2IsObWLqE2JEUaBzUJKRBXcBvAdFazKoeJBPDdPSJKbl4rP3wTwtqsc+Mkke5
-	 AcEnf0sadqIriYImBoMKh7K8UN4Kj2Wvv7L6I4qgXPUKNv1B+pqKDmc0RuSpLCAMzT
-	 2GXNdso1m0EBTPGO+z6mh+hZsQXWQ3joumEpslAJpX5haAY9bqGkw9xpmMxFV7fSPe
-	 edekMKVVGCLxksx7Iu4WyokJ9o5d0gleECv5mediKXb+CCCa31iXVXr9DdUJoqGe31
-	 VD9EqCZJL7Kx7WoLjovSKIAjxb0jCL8izDxU+wINCIGKYMDjKMpc3SNyQ857QlvEEA
-	 VZ1HQv7Hg+pAA==
-Message-ID: <sashiko-outbox-255112@kernel.org>
+	b=oTlxayqXAvDPrZaLHtbzh6UK4LWBSbd5foFsCSH1Tc5hUAPvTPwxLX9exRe3Kyjty
+	 H5D0nGeaeDLcFql0UwdadyblH54cCXTgvYZ7auLqw/I+OkjHD95UOajwRBvH7b3knJ
+	 bimUrp5wsieieba7sI1Dvm1oRLTJYb+Tq4CGMIxE3CWih6VNf7WdZekV4l77A1eDDp
+	 NGfOy4GO9Rk2gZMogwX+lqckUaYhozSt4Bv1U2yG04DKKLtC6u2QoSz6JFSlRB9j1D
+	 m1SDTYYhxl7l0cDe8gXES9Eliv3zs4d4BPAafK3hZUIts+Cvmmcg9swF0F84uf1s2Y
+	 ISPiJpvplL6eg==
+Message-ID: <sashiko-outbox-255113@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 5/9] selftests: can: add J1939 addressing and
- concurrency tests
+Subject: Re: [PATCH net-next 6/9] selftests: can: add J1939 wire-format
+ tests against CAN_RAW
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Marc Kleine-Budde" <mkl@pengutronix.de>
 Cc: linux-can@vger.kernel.org, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
  Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261207190408.3269333-6-mkl@pengutronix.de>
+In-Reply-To: <20261207190408.3269333-7-mkl@pengutronix.de>
 References: <20261207190408.3269333-1-mkl@pengutronix.de>
- <20261207190408.3269333-6-mkl@pengutronix.de>
+ <20261207190408.3269333-7-mkl@pengutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 21:09:49 +0000
+Date: Mon, 07 Dec 2026 21:09:50 +0000
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -64,54 +64,57 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] selftests: can: j1939_if_index() returns 0 on error, bypassing
-  ASSERT_GE()
+- [Low] selftests: can: j1939_if_index() returns 0 instead of -1 on
+  lookup failure
 --
 
-commit df926af1af66b6c5c8875070a82f1b9ba1ab8f1c
+commit 16840c364701795264b9d1b8412e66f3ceb3ff4a
 Author: Oleksij Rempel <o.rempel@pengutronix.de>
 
-selftests: can: add J1939 addressing and concurrency tests
+selftests: can: add J1939 wire-format tests against CAN_RAW
 
-This commit adds kselftests for J1939 NAME binding with getsockname(),
-bound source address verification on the wire, and concurrent TP sessions.
+This commit adds J1939 wire-format selftests that validate single-frame
+PDU1 and PDU2 transmission and reception against a CAN_RAW socket.
 
-Link: https://patch.msgid.link/20261130-j1939-selftests-v7-5-2491693ccb8d@p=
+Link: https://patch.msgid.link/20261130-j1939-selftests-v7-6-2491693ccb8d@p=
 engutronix.de
 
-> diff --git a/tools/testing/selftests/net/can/test_j1939_addr.c b/tools/te=
-sting/selftests/net/can/test_j1939_addr.c
+> diff --git a/tools/testing/selftests/net/can/test_j1939_wire.c b/tools/te=
+sting/selftests/net/can/test_j1939_wire.c
 > new file mode 100644
-> index 0000000000000..b73e4b59fbe57
+> index 0000000000000..334975425ca85
 > --- /dev/null
-> +++ b/tools/testing/selftests/net/can/test_j1939_addr.c
-> @@ -0,0 +1,233 @@
+> +++ b/tools/testing/selftests/net/can/test_j1939_wire.c
+> @@ -0,0 +1,202 @@
 
 [ ... ]
 
-> +FIXTURE_SETUP(j1939_addr)
+> +FIXTURE_SETUP(j1939_wire)
 > +{
-> +	self->tx =3D -1;
+> +	self->j1939 =3D -1;
 > +	self->raw =3D -1;
 > +
 > +	J1939_SETUP_IFINDEX(self);
+> +
+> +	J1939_SETUP_RAW(self, J1939_RAW_RCVBUF_DEFAULT);
 > +}
 
 [Severity: Low]
-Does J1939_SETUP_IFINDEX() abort fixture setup when CANIF cannot be resolve=
-d?
+Does J1939_SETUP_IFINDEX() catch interface lookup failures when CANIF
+cannot be resolved?
 
-j1939_if_index() in tools/testing/selftests/net/can/j1939_helpers.c returns
-if_nametoindex(CANIF) directly, which returns 0 on failure rather than -1.
-J1939_SETUP_IFINDEX() in tools/testing/selftests/net/can/j1939_tests.h chec=
-ks
-ASSERT_GE((self)->ifindex, 0), so a failed lookup passes the assertion.
+j1939_if_index() in j1939_helpers.c returns if_nametoindex(CANIF)
+directly, which returns 0 on error instead of the -1 documented in
+j1939_helpers.h.  J1939_SETUP_IFINDEX() in j1939_tests.h then checks
+ASSERT_GE((self)->ifindex, 0), which passes for 0.
 
-If the test binary runs against a missing CANIF, setup succeeds with
-self->ifindex set to 0 instead of failing with its TH_LOG message, and the
-test only fails later in bind() with ENODEV.  Having j1939_if_index() return
--1 when if_nametoindex() returns 0 would fail setup as intended.
+If CANIF does not exist (e.g. when running the binary without the
+wrapper script), setup skips the TH_LOG message and continues with
+ifindex 0 until a later socket call fails with ENODEV.
+
+Returning -1 from j1939_if_index() when if_nametoindex() returns 0 (and
+checking ASSERT_GT((self)->ifindex, 0)) would fail fast as intended.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207190408.3269=
-333-1-mkl@pengutronix.de?part=3D5
+333-1-mkl@pengutronix.de?part=3D6
