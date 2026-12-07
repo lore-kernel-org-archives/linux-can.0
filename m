@@ -1,87 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796663489;
-	b=sZkSumqcdLesPGpCERQwxzk9RV9krGTfY7PcaLixT+H1GuSypTewsieAiYRYkvod+CZZ
-	 JatlRzOsLR7QtLan0QviFrxWO7fxun25ykz72aAqEr4TMNaV0gSsIE/XAw1pSUrB/nIvH
-	 SofVwgc6qKH1HkSbyQ9lz2fH9S1PoCS9r/0DSBiXuUKS3LuVBB52ZIJd9IvG9C5q6Ojaj
-	 /FNOOlz/Qx8Ewsxcz0OECDh4vIL1UfV1Uw8wEnwJgnesNktOyX2ecLOdFYDF7KCW9/OQo
-	 Cy3NbiRz7jUNf2I3OLZ1ZEO4ZrlP1XboJhBK3Xi+LsqIbs+iTP/x5kntFpJa4T5dxmw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663489;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=AvxxFNWv7U7X6CG+u/c+mc3XXs20NX8EOB/py8RNDhQ=;
-	b=sF5k+5YTXWGspT7XZFpYwd5Edal+3+jM0B/NYXct2P2xu/GHpJ2Dg1OGwOr3VwopSwCU
-	 2JaQUqD5LXhaWAee1ODM10cJuyxdGT+iu9l4uD0aNlLimNXF5jSazWU28Ar1TiQ/oboIB
-	 Bf1cVqVXyobF6Ah+SBIvdgML54h5TnMihvwgSYiL6QYgrxylsLuDIGC/mmBMqUFKqb8yg
-	 wEW/jkcor0N3yHVeXh6Fa1vT8zKiy88WCGeJAti10emmognbrfFa48O+h91e5YLN2AJ4x
-	 tpipn5ZcmrjdqPbySvQB1Gttx++3HxOUyAGzMkFsMu3r5MUBrM0QFmMUYY1G8UQQHQQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=PKMpLRoN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796665336;
+	b=fE8/LNh1Kfo31+6+pmb+eOs7GOXLBgvliWQAdyaN4VqY+QEDySPS4VqEpnaZ9IgPIuV3
+	 ub6yeIuwjuzNq2EC4SPWPg5S6vmAzwUsB1/BF6lDAynPH+ZMu27+cge/sKDKcHIuEv+A6
+	 PV9qbOw4MXGi6mkcWPR25ZfNRPgLB3Q2WALG69DuzYhIlqeSEei6XFwqIqxyy/QN9jEWu
+	 NnTelCQnUVdoI6j+VVjlzEHFUIgq5zBcstrrk9bVfs5602FuPWZ8cPU/Wqkho7pfw46Ua
+	 lcUyPxPX9VXl50Rw3dW8pYZsNYVxS8teaY493JAwGClFfNUrtbm/RaWgNDaL/s9DZZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796665336;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=gxudJyPbwTIfU8IMcrKScQRHOr7XJ+iQPY5V3wV+sZY=;
+	b=XBMljEl3gP1f9BU2x8I+wBLNxloF4pyq1PqXdhxxJ3JetkzJomj20w3qIP3l89xaWKnQ
+	 t15SabgewHgX0dphlUUiebq92/YufCngvKg/YfQgbRBfhTdflWDzPs9pHxKLATv2VO+Fg
+	 Gh3Ax40/2V1rr0Y42iHPG75KObjKj4HWMqW79qyhoafAupNAg7jO/FCmxW5bUhOVOZ28E
+	 aP7H2gwfupOgiGPL99Fs9CEWvYHVosTnKuvrT9BUdEeZ0sR97cQWQbD22ecnOgfn+AKZj
+	 tmNEmQY63lclDGI8vOx52ZNiFGM6xj/TF4H7/CmlgF/mDUvWEp+aCt9KW+DsNGdc7pg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJL80vUU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4582606A33A;
-	Mon,  7 Dec 2026 17:11:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4582606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F9E2606A336;
+	Mon,  7 Dec 2026 17:42:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=PKMpLRoN
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id BE02E201F7C;
-	Mon, 07 Dec 2026 18:11:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796663481;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=AvxxFNWv7U7X6CG+u/c+mc3XXs20NX8EOB/py8RNDhQ=;
-	b=PKMpLRoN9/MzzFxMZc8ptDYNn/7TZrJsp7TMHK6alNxJk6T6Qw+hkPxo4Yq2YWXorwNTKK
-	lw9WMZJ+uRHcCggkrmGQTg4hb6wM05KIA+Gd1Z/6YNy9wQaQ5EktrAPeHjU3qG6zq/9qDY
-	EXYZYXTfqrvxO+DwXEYMGaw9kcE1gki4ujZXaTXDH+bJM2vdUJqt/OVnZWzbMtRl+vABmg
-	KxztvFF3bY6x3wIcdrbRKwpA5/URAP6/I1XY35VLz6zB8I615jsLh86jC0enWnMwBnOVBB
-	C9n98ICfAWZUU+tGcnf7uPMMmi4pt6LdOI8LHtVztcujOhCzfHLMPQhpnBwdMw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796663481;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=AvxxFNWv7U7X6CG+u/c+mc3XXs20NX8EOB/py8RNDhQ=;
-	b=Gv+BgigoNOHT4dPZBhSk4lQHQx5s/B2lBLXlLPpZmBqjI5/Z8wKIjxmRrT1eYpBz6wSSHY
-	FfAKyQrtsHtJMr4Y9hFzof3qc6BbyFThwaBvE4NpX6vYdtK4A6XZ5xKtQ14Byrv5oEf35G
-	2LhLJTBdM1y94cDq90Ng64hbI6jCm/Mgzf2bxMyb06EkKrbDXP20/4gkDqwO/XzOOnSi06
-	lXizEqtFB5W6zOVeDB9sv4een9X+16EVRE10HYTmhBG0KAUMD/9y7+QAuMic9B7FmFnMSe
-	BiulMaC5Q052G3OYCdVetw9eTk7AngvmjTVExL/vQ2LRdOThPg7Fz7+gIDadWg==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796663481; a=rsa-sha256;
-	cv=none;
-	b=XW3lemrcxeM0Ydlybw7KrADGL5P7DOK3TCEuNosQuaBoALK/zY01rh+/ZZNAPltsxXKFbr
-	FwKyig+UDrlh4lEA8sYj9N/1JsIDxHZIMQMOEjx2UAn67ZZnwPDDEVYteG/BadY0V0yoA7
-	VwX5iwxIqsJyAvfrnMK+yg6DhMp6GOmIUPMmKe1NU1EhTxA3kQjAYykIl7mksQKuZPXexA
-	wL9MF/fRmn1LbyaPVFJOZacFtn+1uVUWERr44P08SwgpjjudO8yeNcukscWKz07CEy+ALq
-	h/x0iZFjxm+3Hpbo2ygBDtkvp/CIgbeKJ+Y1aQiU+0T7nEuqzmH8Mgwmfx744A==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-Date: Mon, 7 Dec 2026 18:11:21 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: =?utf-8?B?U3TDqXBoYW5l?= Grosjean via B4 Relay <devnull+s.grosjean.peak-system.fr@kernel.org>
-Cc: Vincent Mailhol <mailhol@kernel.org>, 
-	PEAK-System Linux support <socketcan@peak-system.fr>, Oliver Hartkopp <socketcan@hartkopp.net>, 
-	Andri Yngvason <andri.yngvason@marel.com>, Wolfgang Grandegger <wg@grandegger.com>, 
-	linux-can@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	=?utf-8?B?U3TDqXBoYW5l?= Grosjean <s.grosjean@peak-system.fr>
-Subject: Re: [PATCH] can: peak_usb: ignore the records of a channel that is
- not started
-Message-ID: <20261207-curious-laughing-grasshopper-9834ab-mkl@pengutronix.de>
-References: <20261207-peak_usb_not_started-v1-1-ba95ea384ee9@peak-system.fr>
- <20261207-innocent-tuatara-of-fury-873439-mkl@pengutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UJL80vUU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94DBE1F00936;
+	Mon,  7 Dec 2026 17:42:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796665336;
+	bh=gxudJyPbwTIfU8IMcrKScQRHOr7XJ+iQPY5V3wV+sZY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=UJL80vUUgKMOhDL5ixZs1mXEqyq5x5zSum9s8MoDRPR8ueshbjbC7pjV5P6DVmL7c
+	 Hhh1lDxMyLgZrD3Fh/z/d3ry9+9P1zGD6Beyc8ehcL77o4KWhLRbBNwWX0Ns27cKf+
+	 odPNbYXNxyst81eQnckIkkwDmCo+o+8aVEdhP9wHwX5fejRjrknYtc3G+SVCgA494f
+	 XQy3AxHhKeIAr7MeM2dDvyyDpgfmmlUO6xmhn2RxO8Il/qO1DxQuvfXm8WMHPe85tK
+	 dKPgxvDMBBExgNcEYZMzt3XOf5k0zQm/SOsbWHMNRpYm0b/VwYBMiG8yEX7kLCctZU
+	 Zqf9iuWhEJfGQ==
+Subject: Re: [PATCH net-next 17/24] can: peak_usb: register the netdevs only
+ once all channels are set up
+From: netdev-bot+sashiko@kernel.org
+To: mkl@pengutronix.de
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ linux-can@vger.kernel.org, kernel@pengutronix.de, o.rempel@pengutronix.de
+Date: Mon, 07 Dec 2026 17:42:15 +0000
+Message-ID: <179666533514.3148.1632499371940744479@kernel.org>
+In-Reply-To: <20261206173931.2992820-18-mkl@pengutronix.de>
+References: <20261206173931.2992820-18-mkl@pengutronix.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -91,63 +62,255 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="tevajlmx3ahpekqa"
-Content-Disposition: inline
-In-Reply-To: <20261207-innocent-tuatara-of-fury-873439-mkl@pengutronix.de>
 
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
---tevajlmx3ahpekqa
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] can: peak_usb: ignore the records of a channel that is
- not started
-MIME-Version: 1.0
+Critical: 0 · High: 0 · Medium: 1 · Low: 1 (1)
 
-On 07.12.2026 18:01:19, Marc Kleine-Budde wrote:
-> Hey St=C3=A9phane,
->
-> On 07.12.2026 16:51:56, St=C3=A9phane Grosjean via B4 Relay wrote:
-> > From: St=C3=A9phane Grosjean <s.grosjean@peak-system.fr>
-> >
-> > The PCAN-USB Pro and PCAN-USB FD decoders only check that the channel a
-> > record is for has a device. They still handle the records of a channel
-> > that is set up but not started:
-> >
-> > - since commit fb9ef2260256 ("can: peak_usb: register the netdevs only
-> >   once all channels are set up"), all the channels of an interface are
-> >   set up before any netdev is registered. Once the first netdev is
-> >   registered and opened, its RX URBs may carry a record for a sibling
-> >   whose register_candev() is still running: the decoder then changes the
-> >   state and the statistics of that netdev, or calls can_bus_off() on it,
-> >   while it is being registered;
->
-> can you prepare, just in case a v10 of your series, where you squash
-> this fix into the problematic patch?
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Seems this patch needs rework. I think I'll postpone your peak_usb fixes
-until sashiko is happy.
+- [Medium] can: peak_usb: RX decoders race with register_candev() on
+  sibling channel
+- [Low] This patch moves dev_init(), dev_set_bus(dev, 0) and
+  dev_get_can_channel_id() in peak_usb_create_dev()…
 
-pr-bot: cr
+Pre-existing issues:
+- [Low] On PCAN-USB Pro and the PCAN-USB FD family, the first channel's
+  dev_init() changes device state.
 
-Marc
+--
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+can: peak_usb: register the netdevs only once all channels are set up
 
---tevajlmx3ahpekqa
-Content-Type: application/pgp-signature; name="signature.asc"
+This patch moves register_candev() out of peak_usb_create_dev() and into
+peak_usb_probe(). The netdevs are now registered only after dev_init(),
+dev_set_bus(dev, 0) and dev_get_can_channel_id() have run for every
+channel. peak_usb_disconnect() now unregisters only the netdevs flagged
+with the new PCAN_USB_STATE_REGISTERED bit.
 
------BEGIN PGP SIGNATURE-----
+Link: https://patch.msgid.link/20261126-canfd_check_channel_idx-v9-7-abe0099b4585@peak-system.fr
 
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxbotwAKCRDMOmT6rpmt
-0lewAQCsB7/b0RgSTGILhcpoakdyNwae+orvxOJhVXxGiP5pyAD/QP43WuHkDNE+
-5dZnDalIsM8J9F1Jk/r7syS7B3veQwc=
-=NqyQ
------END PGP SIGNATURE-----
+> diff --git a/drivers/net/can/usb/peak_usb/pcan_usb.c b/drivers/net/can/usb/peak_usb/pcan_usb.c
+> index 5dfc2292362da..c243b8f85e32d 100644
+> --- a/drivers/net/can/usb/peak_usb/pcan_usb.c
+> +++ b/drivers/net/can/usb/peak_usb/pcan_usb.c
+> @@ -390,9 +390,12 @@ static int pcan_usb_get_can_channel_id(struct peak_usb_device *dev, u32 *can_ch_
+>  	int err;
+>  
+>  	err = pcan_usb_wait_rsp(dev, PCAN_USB_CMD_DEVID, PCAN_USB_GET, args);
+> +	/* explicit use of dev_xxx() instead of netdev_xxx() here: this is
+> +	 * also called during probe, before the netdev is registered.
+> +	 */
+>  	if (err)
+> -		netdev_err(dev->netdev, "getting can channel id failure: %d\n", err);
+> -
+> +		dev_err(dev->netdev->dev.parent,
+> +			"getting can channel id failure: %d\n", err);
 
---tevajlmx3ahpekqa--
+[Severity: Low]
+This comment says netdev_xxx() should not be used before registration.
+Should the same rule apply to the command helpers that run on the same
+probe paths?
+
+With this patch, dev_init(), dev_set_bus(dev, 0) and
+dev_get_can_channel_id() all run before register_candev(). Several helpers
+they call still log on the unregistered netdev.
+
+In pcan_usb.c, there is pcan_usb_send_cmd():
+
+	if (err)
+		netdev_err(dev->netdev,
+			"sending cmd f=0x%x n=0x%x failure: %d\n",
+			f, n, err);
+
+and pcan_usb_wait_rsp():
+
+	if (err)
+		netdev_err(dev->netdev,
+			"waiting rsp f=0x%x n=0x%x failure: %d\n", f, n, err);
+
+In pcan_usb_pro.c, the netdev_err() calls in pcan_usb_pro_send_cmd() and
+pcan_usb_pro_wait_rsp() and the netdev_info() in pcan_usb_pro_send_req()
+are on the same paths. So is the netdev_err() in pcan_usb_fd_send_cmd() in
+pcan_usb_fd.c.
+
+These are reached from pcan_usb_init(), pcan_usb_pro_init() and
+pcan_usb_fd_init() (firmware info, drv_loaded, clock domain, LED). They are
+also reached from the dev_set_bus(dev, 0) callbacks and the PCAN-USB Pro
+channel-id read.
+
+If a USB command fails during probe, these messages now print with
+"(unnamed net_device) (uninitialized)" instead of the canN name.
+
+On PCAN-USB, a failed channel-id read now prints two lines in two styles:
+the netdev_err() from pcan_usb_wait_rsp(), then the new dev_err() here.
+
+The commit message only mentions the PCAN-USB channel-id message. These
+netdev_err() and netdev_info() calls are also still unchanged at the end
+of the series, in "can: peak_usb: don't send uninitialized heap bytes in
+restart commands".
+
+>  	else
+>  		*can_ch_id = args[0];
+>  
+> diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_core.c b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+> index f5c39b43b0fa1..e5198ec5c760d 100644
+> --- a/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+> +++ b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+
+[ ... ]
+
+> @@ -1117,13 +1104,40 @@ static int peak_usb_probe(struct usb_interface *intf,
+>  
+>  	for (i = 0; i < peak_usb_adapter->ctrl_count; i++) {
+>  		err = peak_usb_create_dev(peak_usb_adapter, intf, i);
+> +		if (err)
+> +			goto lbl_disconnect;
+> +	}
+> +
+> +	/* register the netdevs only once all the channels are set up: the
+> +	 * channels of an interface share resources (command buffer, firmware
+> +	 * info, ctrlmode copied from the 1st channel...) that must not be
+> +	 * used through a netdev while a sibling is being initialized.
+> +	 */
+> +	for (dev = usb_get_intfdata(intf); dev->prev_siblings;
+> +	     dev = dev->prev_siblings)
+> +		;
+> +
+> +	for (; dev; dev = dev->next_siblings) {
+> +		err = register_candev(dev->netdev);
+>  		if (err) {
+> -			/* deregister already created devices */
+> -			peak_usb_disconnect(intf);
+> -			break;
+> +			dev_err(&intf->dev, "couldn't register CAN device: %d\n",
+> +				err);
+> +			goto lbl_disconnect;
+>  		}
+
+[Severity: Medium]
+With this patch, dev_init() now runs for every channel before any
+netdev is registered. On the multi-channel adapters, pcan_usb_fd_init()
+and pcan_usb_pro_init() end by publishing the channel to the RX
+decoders with smp_store_release() on usb_if->dev[ctrl_idx]. So
+usb_if->dev[1] is already visible while dev1->netdev is still
+unregistered. Before this patch that could not happen, because
+register_candev() completed before dev_init() was called.
+
+This loop then registers the channels one at a time, and
+register_netdev() drops rtnl_lock() after channel 0. Can userspace, or
+udev/systemd-networkd, bring up can0 before register_candev() has run
+for can1?
+
+If so, peak_usb_ndo_open() on can0 submits RX URBs on the shared
+bulk-IN endpoint. The decoders only check that usb_if->dev[ctrl_idx] is
+non-NULL. They don't check whether that channel is registered or
+started. This applies to pcan_usb_fd_decode_canmsg(),
+pcan_usb_fd_decode_status(), pcan_usb_fd_decode_error(),
+pcan_usb_fd_decode_overrun(), pcan_usb_pro_handle_canmsg() and
+pcan_usb_pro_handle_error().
+
+A record tagged for channel 1 then runs can_change_state(),
+can_bus_off(), alloc_can_skb() and netif_rx() on dev1->netdev. That
+runs concurrently with register_netdevice() writing dev->name,
+dev->ifindex and dev->reg_state on the same netdev.
+
+The registration failure path looks worse. can_bus_off() calls
+netif_carrier_off():
+
+	if (!test_and_set_bit(__LINK_STATE_NOCARRIER, &dev->state)) {
+		if (dev->reg_state == NETREG_UNINITIALIZED)
+			return;
+		atomic_inc(&dev->carrier_down_count);
+		linkwatch_fire_event(dev);
+	}
+
+Suppose the decoder sets __LINK_STATE_NOCARRIER before
+register_candev() does. Suppose it then reads dev->reg_state after
+register_netdevice() has failed in netdev_register_kobject() and set
+NETREG_UNREGISTERED. Then linkwatch_fire_event() queues dev1->netdev on
+lweventlist with a tracker reference.
+
+register_candev() returns an error, so PCAN_USB_STATE_REGISTERED is
+never set on that channel. peak_usb_disconnect() skips
+unregister_candev() and calls free_candev() on a netdev that is still
+queued for linkwatch. __linkwatch_run_queue() then uses the freed
+netdev.
+
+This needs a multi-channel adapter, can0 opened inside this window,
+and the device sending a record for a channel that was never started.
+That makes it unlikely, but nothing later in the series closes the
+window.
+
+Should the decoders drop records for a channel without
+PCAN_USB_STATE_STARTED set? Or should usb_if->dev[] only be published
+once the netdev has been registered?
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but this register_candev()
+failure path adds one more way to leave the adapter in its "driver loaded"
+state with no driver bound.
+
+On the PCAN-USB FD family, pcan_usb_fd_init() calls
+pcan_usb_fd_drv_loaded(dev, 1), pcan_usb_fd_set_clock_domain() and
+pcan_usb_fd_set_can_led(dev, PCAN_UFD_LED_DEF). On PCAN-USB Pro,
+pcan_usb_pro_init() calls pcan_usb_pro_drv_loaded(dev, 1) and
+pcan_usb_pro_set_led().
+
+When probe fails after that, cleanup goes through:
+
+peak_usb_probe()
+  lbl_disconnect:
+    peak_usb_disconnect()
+      dev->adapter->dev_free(dev)
+
+pcan_usb_fd_free() and pcan_usb_pro_free() only release software state.
+Only pcan_usb_fd_exit() and pcan_usb_pro_exit() send drv_loaded(0) and
+LED-off:
+
+pcan_usb_fd_exit() {
+	...
+	pcan_usb_fd_set_can_led(dev, PCAN_UFD_LED_OFF);
+	...
+		pcan_usb_fd_drv_loaded(dev, 0);
+	...
+}
+
+These exit callbacks are only reached from peak_usb_do_device_exit() at
+module unload. That function walks usb_get_intfdata(intf), which
+peak_usb_disconnect() has already set to NULL.
+
+The baseline code already did this after a dev_set_bus() failure, after a
+sibling probe failure, and on every normal unbind. With this patch, a
+register_candev() failure on single-channel FD adapters now also happens
+after dev_init() rather than before it.
+
+Should peak_usb_disconnect() call dev_exit() for the channels whose
+dev_init() succeeded?
+
+> +		set_bit(PCAN_USB_STATE_REGISTERED, &dev->state);
+> +
+> +		netdev_info(dev->netdev,
+> +			    "attached to %s channel %u (device 0x%08X)\n",
+> +			    peak_usb_adapter->name, dev->ctrl_idx,
+> +			    dev->can_channel_id);
+>  	}
+>  
+> +	return 0;
+> +
+> +lbl_disconnect:
+> +	/* unregister (if needed) and free already created devices */
+> +	peak_usb_disconnect(intf);
+> +
+>  	return err;
+>  }
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206173931.2992820-2-mkl%40pengutronix.de
