@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796610843;
-	b=at15rNryObXyIcO9o881shyv1QnfSV4P/PATYdYz8OBKUwl/P6zw/rZtJ+HsbaA1V96H
-	 7tg24bAcKSt4LoXvBHx4Ju3M5sm5c1CSyYFsWE0ffN++c2wOdI8omxzXoS4+BgNgVFV6R
-	 iwMDFfWZvGPK2VHv/yeBHLk3lSIXMD35tS+hVIvGRSPYd0MzNOPezbFfVWHDUJVyIOsCm
-	 E5srutll8tO6kSilKw68aYmnE41prSsPjVTNUzrmDdnS/SeetqlnrVF2aZ7FCmxBGNOhS
-	 AuwgNH9QTEDBhE3nqcBXArL2a+wPvGB6l1DrI+wdk2/LUaSwDHp1FaUJBrujPYCLbEA==
+	t=1796610844;
+	b=y5f7pEdXisvvnJ4n8+AxLqpc/2XSOTvVLegG6EatfeFB4+7psczCNIjKBwiOLi47x7h/
+	 e0ThwajjrtjV1IXNGvjAAXdqiVDpRtl+7jBv5T6VWkNzk5r3wvmm+2/qZjpFkJr3J/Ytw
+	 3YhwWF2L7EBo7kIAiWJdv6TKBillrWf1adm8aQ7yu7WaP5lML2Oe9tYJEg8H3ayPTOhnY
+	 MN0Nx1PfJy9NQ/OFjLE8MAYd2h8BdL6qj6C9tBKv5KyvP2Z1hlc4uQvGbmKj4L8c7wEHB
+	 of1BNCKinOtrW4YvrFewyhjgsWuoFDLq0P4UJEM/fToCysmoPsC6hIhL9LLsA3LMffA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796610843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796610844;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=1kdJzkwOYRsIH08tblmRTuBAV/4rFubsEfYFVWoCUDs=;
-	b=jiaU5q6WHwy3A3B7guuHAAtU20289QWo74Rw23jgAJc1nMo/YUepe5T1jkzP2oUZ4cKu
-	 oge6xgrHDOfW5BfGnUOIenFW4wTfV54YDbkYj5bHeRTubpjqEWslBD52HMj3L4zSZ1sTL
-	 Q13u+tnvyZ7631V2KoX6pB+nm2AudCgRk/fs+DXWofTY+YdEddvCJDAgnLpYXK1z1J8Ay
-	 S5/ZVNdRlWi3o7mYKx4kpDkmjyTFHsnf0NyNSmUsECwNnXEQDi3u3oeuioBN2P4GZ6iIf
-	 KzntK8j3RrBRVrezawrD0lvxltjgMiLEs97H/L9vbto21WejtOGlQFS7GkUllb/e0xA==
+	bh=9akp6rkQ2qWo+LM17EA+LzekFd2e11/l6dyAkH29LUw=;
+	b=gnuYtAzycz/Z5EXuBZHoFMZa91RV2x+bl9zfYNT1YxTAmvzPQVn1bFE5xb5xmVN9ED4D
+	 D5tsh3w5XIwnWvOnM/yzLQmj3WJkrAo+t0GBMKO9owXT2Aig69TK8qdOn53BZxCaQ7zCR
+	 A0ltqaZVXQlI+YgG07vwM4V8RBIo97m6i/X9FUepJwbl3IL7xHJDqw1PgtvOp0oBRHUmQ
+	 ePjShs821wtdXdOddKcJLmqaOPWp8F66OUI5+RrtxSx1N1beb2NAY6fOgujegTftQIv7P
+	 4EP1nKry92Ka3wfatA472+W+Q6akwVpFksKBfbZtZTkYxxcKCEn8vXFecDHUnOljVVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQqbV2hJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNDI1iTv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1CB7606A31F
-	for <linux-can@vger.kernel.org>; Mon,  7 Dec 2026 02:34:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 490B7606A31F
+	for <linux-can@vger.kernel.org>; Mon,  7 Dec 2026 02:34:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQqbV2hJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D79991F00936;
-	Mon,  7 Dec 2026 02:34:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNDI1iTv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C65851F00936;
+	Mon,  7 Dec 2026 02:34:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796610843;
-	bh=1kdJzkwOYRsIH08tblmRTuBAV/4rFubsEfYFVWoCUDs=;
+	s=k20260515; t=1796610844;
+	bh=9akp6rkQ2qWo+LM17EA+LzekFd2e11/l6dyAkH29LUw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZQqbV2hJ/E6PkLuCDGOwwpi0vATKomKpDN6SB20MaTh7AXXr5lXnnwWlbhlu8FYrF
-	 VQvKjwpIxalhgvPOAP6KbBRLyiYqxjo30KeWwhVTpV5jshgV232tD78YxkbOZhzER/
-	 FMWlMS/pVTlzIzVRecGjesJJ2rzDGvelwCx5IMTos11FsRntrO4ZXm/IuoidDIGypK
-	 L/1ba2JcngHHhDl4burb+nh1KtAcR04K8lgj7sMaSWqU4UlU/s/rs+mRdQxhpPx2fe
-	 m/xsYewiel0gS3Jnw/wPLXrSIMKoIEVV+NIEdX34SftHSDKOgtTf+2w3fSbbUjW3QF
-	 Jk9oJnehoh7jw==
-Subject: Re: [PATCH can-next v6 13/24] can: isotp: drop frames without N_PCI
+	b=VNDI1iTvXjaDyvabO972uq0FxIat2892eBT4eNR65PjAH9jKodH2WqoqjSycxl2P/
+	 mSziNXFFSDvkokvedAEZU2V/MYRUFXXP4M4jsKyKC4+FhLUjnbtfanPwO673a0SXwZ
+	 lj/evS0sVRJ91NaZs5ZLPTd1Kclsz02NJEGID7DE6hJB7ETqh9FHsyu1ylPW0hN52U
+	 grInN1Fd6rLT8Re5+mnq1R5CTbUtjWlPAkBJQi9sYMEobgJLHWidmMvKw2v1XbLrct
+	 I6IF1eYUXDOcXZ9HaxYvPGS8Nfi5wfsyb9gdXuWl6ZrP7ypSiTkfoKM59uVlbSxKwg
+	 qasD/EGaTpOKA==
+Subject: Re: [PATCH can-next v6 18/24] can: isotp: rename rx_lock as it has
+ become state machine lock
 From: netdev-bot+sashiko@kernel.org
 To: socketcan@hartkopp.net
 Cc: linux-can@vger.kernel.org, mkl@pengutronix.de, sashiko-bot@kernel.org,
  zihanx@nebusec.ai, o.rempel@pengutronix.de, kuba@kernel.org
-Date: Mon, 07 Dec 2026 02:34:02 +0000
-Message-ID: <179661084244.3144.8892500783686389169@kernel.org>
-In-Reply-To: <20261205-getsockopt-memcg-isotp-v6-13-9d42c52a90df@hartkopp.net>
-References: <20261205-getsockopt-memcg-isotp-v6-13-9d42c52a90df@hartkopp.net>
+Date: Mon, 07 Dec 2026 02:34:03 +0000
+Message-ID: <179661084339.3144.5942341248642588441@kernel.org>
+In-Reply-To: <20261205-getsockopt-memcg-isotp-v6-18-9d42c52a90df@hartkopp.net>
+References: <20261205-getsockopt-memcg-isotp-v6-18-9d42c52a90df@hartkopp.net>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -68,74 +69,95 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message of "can: isotp: drop frames without N_PCI"
-  (net/can/isotp.c, isotp_rcv()) leaves out the main user-visible effect…
+- [Low] The commit message's new description of sm_lock does not match
+  the code, and the field comment it keeps is misleading.
 
 --
 
-can: isotp: drop frames without N_PCI
+can: isotp: rename rx_lock as it has become state machine lock
 
-This commit adds a length check to isotp_rcv(). CAN frames with a CAN_DL
-smaller than ae + N_PCI_SZ are now dropped before the address extension
-and N_PCI bytes are read. Before this change, those bytes were taken from
-the frame data beyond CAN_DL.
+This commit renames rx_lock in struct isotp_sock to sm_lock and updates
+all its users. The lock now serializes the rx path with the transfer
+claim in isotp_sendmsg(), with isotp_rcv_echo() and with the tx shutdown
+in isotp_release(). The comment in isotp_rcv() is updated to match.
 
-> As the data of the CAN frame structure is always present, the reads stay
-> within the skb. But the processed values are no content of the received
-> CAN frame, e.g. a frame with CAN_DL 0 was processed as SF with SF_DL 0
-> from the zero-filled data of the CAN drivers.
->
-> Drop these frames as they are no valid N_PDUs. The new check only
-> ensures that the N_PCI (and the AE) is contained in the CAN frame. The
-> content of the N_PCI is checked afterwards when the specific N_PDU type
-> is processed. As only invalid frames are affected, there is no Fixes
-> tag.
+> The timer callbacks run without sm_lock, as the timers are cancelled
+> under sm_lock. Their state changes are limited to the timeouts to
+> ISOTP_IDLE.
+
+> diff --git a/net/can/isotp.c b/net/can/isotp.c
+> index ef57200bba8fd..6dcac294d8914 100644
+> --- a/net/can/isotp.c
+> +++ b/net/can/isotp.c
+> @@ -182,7 +182,7 @@ struct isotp_sock {
+>  	struct tpcon rx, tx;
+>  	struct list_head notifier;
+>  	wait_queue_head_t wait;
+> -	spinlock_t rx_lock; /* protect single thread state machine */
+> +	spinlock_t sm_lock; /* protect single thread state machine */
 
 [Severity: Low]
 
-This isn't a bug in the code, but is the impact description complete?
-When a CAN_DL 0 frame is processed as an SF with SF_DL 0, it also seems to
-silently abort any multi-frame reception already in progress on the
-socket.
+Is the commit message paragraph quoted above accurate for all of the
+timer callbacks?
 
-With driver-zeroed data, cf->data[ae] reads as 0x00, which is N_PCI_SF.
-While rx.state != ISOTP_IDLE, the CAN_ISOTP_HALF_DUPLEX filter in
-isotp_rcv() does not block SFs. isotp_rcv_sf() then resets the rx state
-before it validates SF_DL:
+isotp_rx_timer_handler() and isotp_tx_timeout() (used by txtimer and
+echotimer) do only time out to ISOTP_IDLE. isotp_txfr_timer_handler()
+does more than that, and it runs without sm_lock:
 
-net/can/isotp.c:isotp_rcv_sf() {
+net/can/isotp.c:isotp_txfr_timer_handler() {
     ...
-	hrtimer_cancel(&so->rxtimer);
-	WRITE_ONCE(so->rx.state, ISOTP_IDLE);
+	hrtimer_start(&so->echotimer, ktime_set(ISOTP_TIMEOUT, 0),
+		      HRTIMER_MODE_REL_SOFT);
 
-	if (!len || len > cf->len - pcilen)
-		return 1;
+	/* cfecho should be consumed by isotp_rcv_echo() here */
+	if (READ_ONCE(so->tx.state) == ISOTP_SENDING && !READ_ONCE(so->cfecho))
+		isotp_send_cframe(so);
     ...
 }
 
-The N_Cr timer is cancelled and the in-progress PDU is dropped. Nothing
-sets sk_err or calls sk_error_report(). The rx.state != ISOTP_WAIT_DATA
-check in isotp_rcv_cf() then throws away the CFs that follow.
+isotp_send_cframe() does the following:
 
-The bytes beyond CAN_DL are not always zero. One example is a local
-CAN_RAW socket writing a full CAN_MTU struct to vcan. In that case a zero
-length frame could be taken as:
+  - advances so->tx.idx through isotp_fill_dataframe()
+  - increments so->tx.sn and so->tx.bs
+  - writes so->cfecho
+  - calls can_send()
 
-- an FC, which aborts a pending tx with EBADMSG through the
-  cf->len < ae + FC_CONTENT_SZ path in isotp_rcv_fc(), or
-- a CF whose SN comes from bytes that are not part of the frame.
+Its own comment already says this path is lock-free:
 
-An invalid frame can therefore break valid transfers in progress. Could
-the commit message mention this? The "only invalid frames are affected"
-reason for leaving out a Fixes tag may also be worth another look. If
-this is meant for stable, blame points to:
+	/* zero'ed by init/isotp_rcv_echo(); reached lock-free via
+	 * isotp_txfr_timer_handler() too, so use READ_ONCE()/WRITE_ONCE()
+	 */
 
-Fixes: e057dd3fc20f ("can: add ISO 15765-2:2016 transport protocol")
+isotp_rcv_echo() reads and writes the same tx.idx, tx.bs and cfecho
+fields while holding sm_lock.
 
-There is also a related case. A one byte frame with data[0] = 0x00 still
-passes the new cf->len < ae + N_PCI_SZ check. It reaches isotp_rcv_sf()
-with SF_DL 0 and resets the rx state in the same way. A backport of this
-patch alone would only fix part of the problem.
+The statement "the timers are cancelled under sm_lock" also leaves out
+isotp_release(). It cancels all four timers after synchronize_rcu(),
+without sm_lock held:
+
+	synchronize_rcu();
+
+	hrtimer_cancel(&so->txfrtimer);
+	hrtimer_cancel(&so->txtimer);
+	hrtimer_cancel(&so->echotimer);
+	hrtimer_cancel(&so->rxtimer);
+
+No actual race was found here. The txfrtimer path is safe because of the
+order in which the state machine hands off control, not because of
+sm_lock. isotp_sendmsg() cancels txfrtimer under sm_lock before it sets
+ISOTP_SENDING, and txfrtimer is only armed from isotp_rcv_echo() in
+ISOTP_SENDING.
+
+Could the commit message mention the txfrtimer exception?
+
+The field comment also seems worth adjusting. With the new state machine
+lock name, the kept comment reads as if every state machine change is
+serialized by sm_lock, and the txfrtimer path shows that is not true.
+The field comment and the lock-free txfrtimer path are both unchanged at
+the end of the series.
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-getsockopt-memcg-isotp-v6-0-9d42c52a90df%40hartkopp.net
