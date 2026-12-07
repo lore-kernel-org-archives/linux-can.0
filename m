@@ -1,86 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796662889;
-	b=n4SWB3lh7HO9DurcALcqWhi9SmYkwbiW4ejK4uvF1H9C5GCG4eo2iGDT1QFTvU6xc7/d
-	 /qgEG0nGewdRPeVEZFi1nXsQkr/T/Hmg9wks8K5PNqgYG1OR7ulBgp8qUD89cMj6dn/xt
-	 NttKBBInH4cSC7OhxxCM5B4CeTaFjl5upKPfyXBLTFGLfjIU0kGmyonR2WAiMWbN+U4eX
-	 b+Y5vOG6GfW3mz6jQcCM0b+COwD643LM5kVgppy8lareaTlHJnyNdHjyo3Zjhb3ZoFiX8
-	 YXRiWMvRdmHqck+wYcOamSF+gln7d27shPttjzO6Km1+RLKtFhHAm08jChPxMTzblgg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662889;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=IxJfdTujnRfswl7WtAmgOUY/Lx4rqewFwRSXR0jgMA0=;
-	b=g2PmFBSoS7mlS/ms1ktqOXUpjONk5IAywnAYOwNTTBLxZ3Wxj5RmB0821Hs444giUBII
-	 Ooib0D/d1XGY2q9v5s0Y1/WkwSpfNTrkSr20/9+IQdq4zZV4GPV9B9h2XqU17ACc4f8OA
-	 tNOD5x4ztwRJIOHf/Fks+RdMAeMs6NjeQnxGK/KqJes6b+i73VfAqFETpuSoxk3aAOUc8
-	 zWWB4aS6Gy1v4v3323vagEIPH/zh1GEpKkZPfh6Q2Jf/z0x87WXwWXZs+qnN+qy6j0eWc
-	 XdNTK/1ZcQGK2LAJ9aNSoZ02owRRSu0T+G+pvPzZsdyjUXSJe/ApsuThsR/8MYm8XnQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="f2vo41/+";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796663060;
+	b=zUSOPm9xQVyHy3v2CIa+zkk+H/jLi6bsFlG53xUXVKSAwW0Pa5mICqRvgsJGJINDIJ41
+	 w+Yyv1D+bOGjGbVvnkubAxPiQNe8FZGVNTKknvHD0XR5ttwWTV0DDWyYIyXu1S+wxaZgE
+	 hc6v6TsUL26EBI1qWMGu2O6YCSKlFEx3or0GH0r9Xg84vmYoL51KWJ3gPAB0gSpVQdIRC
+	 sAbFi4bnpl6w9Ccq2pBIbzGQy8JaelREXLbiscHRvLGvLUzmz3X/oPoEUAdL96m7zVOVz
+	 KzBsahtugRvpuH+qBQmlBgYeDftQgeifW8fG3zSCNSKL/+hTWUghI3Y2/ES2L5tWRyg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663060;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=SfinChnkayxYXbKDKvvZX0UDC2pTRI5+0te9a9gfpTU=;
+	b=IswpaqrvR3JeIyzr5Nwvw0wTy2TM+HpUNlb9v40icINsQMXJDHxTfpkqne20uTQLdBck
+	 LldSALwWKVZ4OfXHdUrdEX6ZLwB/NmtozhtPnU6qmplmzQbHH4t8Y6bBA0c60V/PosZ7P
+	 peumiX33UCH1v6zsznhwasIpnNWcCBQ8M7Q/L10bRM5ddUtE6rvKys4bRIMd11RQ/zRdh
+	 +6zUimZZ6kWj2vUln5gGLtSAadV6tTjiGPzRCIHgcvX/TPoD1/b5Y+uxLIB4uxyagZbTO
+	 QzoSgy3VN5fIxDK53DsW7P80Fg+BtX+tTn+8UU0jnrD/Q0ls0RYa/V3ghXmY1qdFZuQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwfiDisk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 292C9606A31D;
-	Mon,  7 Dec 2026 17:01:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 292C9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3EF9606A31D
+	for <linux-can@vger.kernel.org>; Mon,  7 Dec 2026 17:04:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=f2vo41/+
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 05DDC2017DC;
-	Mon, 07 Dec 2026 18:01:20 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796662880;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IxJfdTujnRfswl7WtAmgOUY/Lx4rqewFwRSXR0jgMA0=;
-	b=f2vo41/+gQStLWzkBgvn50ahJLvJOz2s3f7D7x7RLqLCJIRfOcHnQJcAxq6wtN0FOdvHrJ
-	7JNSJ6fI3yljLw9rgIDChgQNOBiNdK7U3j5SpLdndjrMgKi8OnC5vWUUb9xzUFaaJARBwf
-	HmZvKx90YkhGkgUql7nwVb3ToeTSNxeKzudPLN84bkDC8Oq4mKuY8IxyY/hL4qav+GsXCL
-	GuDGTv2JGplo1Y6VDOe+HIwPlMPoy79ZqRyrwMdevgEmMEW7nBDcRqqALILcp+AewB1p/u
-	XVMYZ4JO1DH5x8c4zPjs0sMLuMPqqkpKU/hwFkLvdJDkak4RjcPvHTYyy2q/6A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796662880;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IxJfdTujnRfswl7WtAmgOUY/Lx4rqewFwRSXR0jgMA0=;
-	b=THDoiaY71JxGoZkrJ4PbM6J8UXyGnXAEUpe91W9XFFwfxuqoegPA9vcyOaSi+UPJDU5hiu
-	VFyf+bKzdvp5bR+Ppk0EUgb+Z+8EBLkq4kwjDsb68debINoHOwFcKYANml2LAt/+a83dEt
-	OqVJ2aX6mxo80k3/B0MnmJmvpmC2p0nzh+wyPeR+vVCnYSHI9dv2gwiXoeYrziPE9FggJy
-	e0QRvKIAEhlRmTRbyEdWl5R9JRGn1viJyOvod5WJjEhGNIsP/xShlmgCZDkmOC17IWPO5l
-	FfY22VwFdSv1qGnjKmIU+jQppEjtww/plReCSPjzyWs2Sj4qbLlTgyFyO/xWTg==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796662880; a=rsa-sha256;
-	cv=none;
-	b=ZQKH4EAW2QFPmL9ZdnQVP0OHqLlo7xTH4VCWntDM2Uspme12uAQRvkznT8qalOsgQs6mic
-	yDcQgwdTeUwCGdqJhXu9POoFIxVZ5GsnCMnRI3j1jPt4ga0Wn/hB70UIfWXZwQlvDB9Pic
-	FW0GxOltpSTbyrfd0Hi0R+zOFn/L2qAXUx3aMbwuqLmhWGI3SB3y+Bo7w7O0wtxoV2ZwXi
-	ga2gBeRJ30wYbnJeQoDCqgjc9luFpSw6CDzg2+xAPZqGH3Y/r/6FpbGkBunCWT+zC9CZ5d
-	Q0+Nz78XbU1hRA7pAUX/7p+UadJ2VMQomwpyH8vwPlmgzlpjYMwjUyhAzgJa3A==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-Date: Mon, 7 Dec 2026 18:01:19 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: =?utf-8?B?U3TDqXBoYW5l?= Grosjean via B4 Relay <devnull+s.grosjean.peak-system.fr@kernel.org>
-Cc: Vincent Mailhol <mailhol@kernel.org>, 
-	PEAK-System Linux support <socketcan@peak-system.fr>, Oliver Hartkopp <socketcan@hartkopp.net>, 
-	Andri Yngvason <andri.yngvason@marel.com>, Wolfgang Grandegger <wg@grandegger.com>, 
-	linux-can@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	=?utf-8?B?U3TDqXBoYW5l?= Grosjean <s.grosjean@peak-system.fr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dwfiDisk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B8291F0093B;
+	Mon,  7 Dec 2026 17:04:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796663060;
+	bh=SfinChnkayxYXbKDKvvZX0UDC2pTRI5+0te9a9gfpTU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dwfiDiskrp58TJHrnQuPgRpYoiI+9KFDT9D0bV+aHXa9t/8OUQSUDQubArrOfia3M
+	 klaKdDNEKHXVqO7d2f/IsDIIMJz/pfBA8iXoIdrXZcpecEi5Hayr82oH9kNCYHuPUH
+	 dyfWq9f5Crcl/0hk4z8reBeba5nEOV0Kd8Xes9Rqs5z4USS8yqnqM52JmEM///EnfT
+	 JJg1LYBrM8sMenTTZbso1OZ1ZTz79qYeEE9kCKGpa8CEE37Z1oddY3biNl9R+xdtoA
+	 ykRzb+eLmd+Sj8v409sFZjMQVqT9Gj1qHr5R5IJY1FClT/4bNfilJVQTBWWuAb+rH5
+	 dmZS+gn0Q8IBw==
+Message-ID: <sashiko-outbox-254537@kernel.org>
+From: sashiko-bot@kernel.org
 Subject: Re: [PATCH] can: peak_usb: ignore the records of a channel that is
  not started
-Message-ID: <20261207-innocent-tuatara-of-fury-873439-mkl@pengutronix.de>
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?U3TDqXBoYW5lIEdyb3NqZWFu?= <s.grosjean@peak-system.fr>
+Cc: linux-can@vger.kernel.org, "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver
+ Hartkopp" <socketcan@hartkopp.net>, "Vincent Mailhol" <mailhol@kernel.org>, "Oleksij
+ Rempel" <o.rempel@pengutronix.de>
+In-Reply-To: <20261207-peak_usb_not_started-v1-1-ba95ea384ee9@peak-system.fr>
 References: <20261207-peak_usb_not_started-v1-1-ba95ea384ee9@peak-system.fr>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 17:04:19 +0000
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -89,68 +61,169 @@ List-Subscribe: <mailto:linux-can+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="26ov3swhbuwyjs6g"
-Content-Disposition: inline
-In-Reply-To: <20261207-peak_usb_not_started-v1-1-ba95ea384ee9@peak-system.fr>
 
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] can: peak_usb: NULL deref and race on time_ref in timestamp
+  decoders
+- [Medium] can: peak_usb: missing release/acquire ordering on
+  PCAN_USB_STATE_STARTED
+- [Medium] can: peak_usb: synchronize_rcu() under RTNL in
+  peak_usb_ndo_stop()
+- [Medium] can: peak_usb: decode TS records before
+  peak_usb_init_time_ref()
+--
 
---26ov3swhbuwyjs6g
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] can: peak_usb: ignore the records of a channel that is
- not started
-MIME-Version: 1.0
+commit ffc2620c7da8060ae38a818ad304f1af264a20d2
+Author: St=C3=A9phane Grosjean <s.grosjean@peak-system.fr>
 
-Hey St=C3=A9phane,
+can: peak_usb: ignore the records of a channel that is not started
 
-On 07.12.2026 16:51:56, St=C3=A9phane Grosjean via B4 Relay wrote:
-> From: St=C3=A9phane Grosjean <s.grosjean@peak-system.fr>
->
-> The PCAN-USB Pro and PCAN-USB FD decoders only check that the channel a
-> record is for has a device. They still handle the records of a channel
-> that is set up but not started:
->
-> - since commit fb9ef2260256 ("can: peak_usb: register the netdevs only
->   once all channels are set up"), all the channels of an interface are
->   set up before any netdev is registered. Once the first netdev is
->   registered and opened, its RX URBs may carry a record for a sibling
->   whose register_candev() is still running: the decoder then changes the
->   state and the statistics of that netdev, or calls can_bus_off() on it,
->   while it is being registered;
+This commit checks PCAN_USB_STATE_STARTED in the PCAN-USB Pro and
+PCAN-USB FD record decoders and waits for active RX callbacks with
+synchronize_rcu() in peak_usb_ndo_stop(). It also decodes RX URBs on
+multi-channel adapters regardless of whether the channel that owns the
+URB is started.
 
-can you prepare, just in case a v10 of your series, where you squash
-this fix into the problematic patch?
+Link: https://lore.kernel.org/r/179633953785.3146.2072007949033451924@kerne=
+l.org
+Link: https://lore.kernel.org/r/sashiko-outbox-252922@kernel.org
 
-Note, I've updated the patch description of: "can: peak_usb: reject
-records for unset channels in PCAN-USB Pro", see:
+> diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_core.c b/drivers/net/c=
+an/usb/peak_usb/pcan_usb_core.c
+> index 95c1454b41160..47e5356d8755e 100644
+> --- a/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+> +++ b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
 
-| https://lore.kernel.org/all/20261206173931.2992820-17-mkl@pengutronix.de/
+[ ... ]
 
-Please also include this fix in your series.
+> @@ -263,14 +264,26 @@ static void peak_usb_read_bulk_callback(struct urb =
+*urb)
+> =20
+>  	/* protect from any incoming empty msgs */
+>  	if ((urb->actual_length > 0) && (dev->adapter->dev_decode_buf)) {
+> -		/* handle these kinds of msgs only if _start callback called */
+> -		if (test_bit(PCAN_USB_STATE_STARTED, &dev->state)) {
+> +		/* handle these kinds of msgs only if _start callback called.
+> +		 * The RX URBs of a multi-channel adapter also carry the
+> +		 * records of the other channels, and its decoders check that
+> +		 * the channel each record is for is started: decode them
+> +		 * whatever the state of the channel that owns the URB, else
+> +		 * the records of its siblings would be dropped while it is
+> +		 * being opened or closed. peak_usb_ndo_stop() waits for the
+> +		 * end of this RCU read-side section once its channel is no
+> +		 * longer started.
+> +		 */
+> +		rcu_read_lock();
+> +		if (dev->adapter->ctrl_count > 1 ||
+> +		    test_bit(PCAN_USB_STATE_STARTED, &dev->state)) {
+>  			err =3D dev->adapter->dev_decode_buf(dev, urb);
 
-| https://lore.kernel.org/all/20261206173931.2992820-11-mkl@pengutronix.de/
+[Severity: High]
+Can decoding multi-channel URBs before PCAN_USB_STATE_STARTED is set race
+with peak_usb_init_time_ref() and dereference a NULL time_ref->adapter?
 
-regards,
-Marc
+While the per-channel record decoders now check PCAN_USB_STATE_STARTED,
+pcan_usb_fd_decode_ts() and pcan_usb_pro_handle_ts() update
+usb_if->time_ref unconditionally. On close, peak_usb_ndo_stop() unlinks
+RX URBs before dev_stop() disables calibration and timestamp messages,
+leaving cm_ignore_count at 0 and allowing stale timestamp records to
+remain in the bulk IN FIFO.
+
+On reopen (when dev_opened_count is 0), peak_usb_start() submits RX URBs
+before calling dev_start():
+
+CPU0 (peak_usb_start)             CPU1 (URB completion)
+usb_submit_urb(urb, ...)
+                                  peak_usb_read_bulk_callback()
+                                    dev_decode_buf()
+                                      pcan_usb_fd_decode_ts()
+dev_start()
+  peak_usb_init_time_ref()
+    memset(time_ref, 0, ...)
+                                        peak_usb_set_ts_now()
+                                          peak_usb_update_ts_now()
+                                            time_ref->adapter->ts_used_bits
+                                              <-- NULL pointer dereference
+    time_ref->adapter =3D adapter
+
+This data race corrupts usb_if->time_ref and causes a NULL pointer
+dereference in URB completion context if peak_usb_update_ts_now() reads
+time_ref->adapter while memset() has cleared it.
+
+[Severity: Medium]
+Can timestamp records arriving on initial open also trigger a NULL pointer
+dereference before peak_usb_init_time_ref() has ever run?
+
+pcan_usb_fd_init() and pcan_usb_pro_init() allocate usb_if with
+kzalloc_obj() without calling peak_usb_init_time_ref(), leaving
+usb_if->time_ref.adapter NULL. In peak_usb_start(), RX URBs are submitted
+before TX URB allocation and synchronous USB commands inside dev_start()
+complete, so if enough calibration or timestamp records arrive in that
+window to drain cm_ignore_count to 0 and wrap ts_dev,
+peak_usb_update_ts_now() dereferences time_ref->adapter->ts_used_bits
+while time_ref->adapter is still NULL.
+
+[ ... ]
+
+> @@ -636,6 +649,14 @@ static int peak_usb_ndo_stop(struct net_device *netd=
+ev)
+>  	struct peak_usb_device *dev =3D netdev_priv(netdev);
+> =20
+>  	clear_bit(PCAN_USB_STATE_STARTED, &dev->state);
+> +
+> +	/* the RX URBs of a sibling channel may be decoding a record for
+> +	 * this one: wait for them to see that it is no longer started, so
+> +	 * that no bus-off record re-arms the restart work after
+> +	 * close_candev() has cancelled it
+> +	 */
+> +	synchronize_rcu();
+
+[Severity: Medium]
+Should this use synchronize_net() instead of synchronize_rcu()?
+
+peak_usb_ndo_stop() always runs under rtnl_lock(), so an unconditional
+non-expedited synchronize_rcu() stalls all RTNL operations system-wide for
+a full grace period on every channel close, and sequentially for every
+open channel during peak_usb_disconnect(). synchronize_net() automatically
+uses synchronize_rcu_expedited() when rtnl_is_locked() is true while
+keeping the same RCU synchronization guarantee.
+
+> diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_fd.c b/drivers/net/can=
+/usb/peak_usb/pcan_usb_fd.c
+> index cb5c457756dab..8a4253ebb8aa0 100644
+> --- a/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
+> +++ b/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
+> @@ -547,6 +547,12 @@ static int pcan_usb_fd_decode_canmsg(struct pcan_usb=
+_fd_if *usb_if,
+>  	if (!dev)
+>  		return -EINVAL;
+> =20
+> +	/* ignore the records of a channel that is not started: not opened
+> +	 * yet (maybe not even registered) or already closed
+> +	 */
+> +	if (!test_bit(PCAN_USB_STATE_STARTED, &dev->state))
+> +		return 0;
+
+[Severity: Medium]
+Do the PCAN_USB_STATE_STARTED flag transitions need release and acquire
+ordering?
+
+peak_usb_start() publishes startup with an unordered
+set_bit(PCAN_USB_STATE_STARTED, &dev->state) right after
+pcan_usb_fd_start() resets pdev->bec.txerr and pdev->bec.rxerr with plain
+stores. On the reader side, the relaxed test_bit() checks in
+pcan_usb_fd_decode_*(), pcan_usb_pro_handle_*(), and
+peak_usb_read_bulk_callback() provide only a control dependency, which
+does not order subsequent loads on weakly ordered architectures.
+
+A concurrent RX decoder can therefore observe stale pdev->bec counters,
+dev->can.ctrlmode, or netdev->ifindex =3D=3D 0 in alloc_can_skb(), or have
+fresh error counters overwritten by reordered zeroing stores. Adding
+smp_mb__before_atomic() before set_bit() in peak_usb_start() and using
+test_bit_acquire() in the decoders and peak_usb_read_bulk_callback() would
+order the publication properly.
 
 --=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---26ov3swhbuwyjs6g
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxbmXQAKCRDMOmT6rpmt
-0la9AQCYEMLkS+fWBAUW98tsFl6pIA9N0BefxAfze+caswPF8AEA8E63nnNv6agu
-qe0uYbgB/djEF145xnZVvp4Jvrj75Qg=
-=Wj7z
------END PGP SIGNATURE-----
-
---26ov3swhbuwyjs6g--
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-peak_usb_n=
+ot_started-v1-1-ba95ea384ee9@peak-system.fr?part=3D1
