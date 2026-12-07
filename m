@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.82
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796644951;
-	b=lDZxa9fRV4cXAakIlA/kjI+eWcef3XwsgY3kr25HkJJ/cbZ2fnLiPGhxMaE1X/rXW/y4
-	 xLwcnPct2Mfk5wdBvJ7FvTo9y+YEQgju7Rj0gEe2NlOA5NN7lZCv0SUImm13byy1YzgLJ
-	 w2XpCfPnWSBIbt2gU7A1SZMz6/ZPbT1Y9HtZfJYcpxasQjdNAqQMalY1BTci3THTjW9UY
-	 8PWD8NRdouaZ54EDXbYHOh8tK9HEeAi630cm42WZ5l+897HTAZeqC4MLp0hPCwYXKaqb5
-	 5mhmVqBdRTeL49MXqd6WQ5BmvNKcytD4euNg/miQYxA0N3GHH0jnV8qn2agNnbYi2iA==
+	b=mwctKyI4orEhYcn/l1z6tasp9IhMDbg8K0UB+Kmr1LwUYOz61nmrilGqLxa4FEV6Qo6S
+	 x8Ro8o5uzKunj5H84wrmeYFlIEr9bVJsn9KOG0Cx1PQqxwQux0RZpzy111fKGZe6dh92W
+	 v8skzwDuj4Voio6PkQtvChrIG5xl2M3TdLASUoHkvM5+P4aZqgvMZSw0NqQtiCK1OBh4P
+	 xlIUCNcoZpiskMW1TOKnBDJ/tWWiYZphVVSZb6nftN945FtJW0sVXfav/n/LYt3Txd+Rs
+	 5NOufG8Pqw2t/MCaFBfPRvAQ+lW6J9Ei/jXrYyOvry4eXY4g9ROl99f5r/Xp7TqaqaA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796644951;
 	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=EaynvLpI/Rz74mdnHyRi0nPqxz7RXgdnOFr67Jy//7w=;
-	b=J9VcMdMWNyH3lX/42IuiR4WmkWw7RjxjUPcoqnHGcH1iQ1I0ZppdI8PewZxcYTx46ajB
-	 VJZB6yug4JzWFLHXgVTNm6dXNvloaEyWgEywbaO5bKKWMp0id5qWksrtaZbnZf6syd9Q6
-	 NXgic1fzENG5WcWU/hpbjAYTsakMxFjw8+dr2+8e15+Imyq9BFvbc+TCouM6bppelaTu6
-	 vaQBojmxtI1fdN7KXUuc37xzG/FMpnBt6CtiJ23OCXELMYOf4g/lGYo/zm8E10smfWlu8
-	 c1lKFhm8vVmDUNa0GuHLX/JEEZ4gxjypoUDhYkphyFHAOUl4Xrlnp4QwcvG2Rw3ld/A==
+	bh=FmhcpN4EdJa9Y9nmVUctnZSmHvNSIfUtg5X9MHij6ZU=;
+	b=VlgexGWCqrK5Ez01oNSQNZpkQtIKXVZLtC2ZnxJlsKhKbIX+w3NCCmvOIkoi2cj4ajpY
+	 tT9ldaYHh1CCf2D1kPGWzebSVuQcIvBUlUm37fE8bAaZfsPOSj9PwDc2VWy1Njx9tHpLW
+	 e1y1GAobQPwfj63KNeWN22xWmtc3h1aJufCWM4ZrT9IyV47wImKW74+MdskI0pwYF89Iz
+	 i4pPqrm112bsFMbL8C4hcPrMimrW4NIQbFl2Nrs9Uk7aOKG8yKiwd0cyldBvXXxKmzzsm
+	 ZP5/JrdhEyCcoubuT5lygK2KdlLOkHUEnvnI7hpi4RzI6ANXqp3mi8iZjnL913bolGA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hartkopp.net;
 	spf=fail smtp.mailfrom=hartkopp.net;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=Pa4Z7neo;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=3HXIJm9m;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.53
-Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.53])
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=oW8c7+Vw;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="GEdp/8xe";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.82
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [85.215.255.82])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 974B7606A324
-	for <linux-can@vger.kernel.org>; Mon,  7 Dec 2026 12:02:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 974B7606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC11606A322
+	for <linux-can@vger.kernel.org>; Mon,  7 Dec 2026 12:02:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC11606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=Pa4Z7neo;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=3HXIJm9m
-ARC-Seal: i=1; a=rsa-sha256; t=1796644941; cv=none;
+	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=oW8c7+Vw;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=GEdp/8xe
+ARC-Seal: i=1; a=rsa-sha256; t=1796644942; cv=none;
     d=strato.com; s=strato-dkim-0002;
-    b=mLw1CAuKQAgKwbLx3WC6K1oNo8Ph2Jfjx8FZGq0Xjk1RtgpsbHn6na1nuvkVzTSUE8
-    ls28zoU3+5goPsUME5msDYjm+fHrKYHfxg/AyER+CiH6QoO2F1IJl9bPldcPtWxW8jyr
-    9xRFM5xwShCBf/7aCdwVSHKTeEiCPXDoGAs1saamoMcgbSeJuxxGjhaiROHL4HYIIWhh
-    Ybmvof3WgH1bQc9m7R6QcpRW2LDYjlohaPL9+hh3/qxmvU9B7WZNLoRBMWQ1KljxR08h
-    6LbPNamfEbxbECqX3Gp/uCTBZPm9CmfkgJ9Fvcj8NTQ1VwVO9dmhXcqLJQWiKKUUKAcE
-    E1rQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796644941;
+    b=byR0Cb3uEigFj7GTcd4XJsKCBjFHUY4kZj3CERtjqa7PeQ10XxCRsMSs1zCSNcUa3E
+    phuzrexBBDEli6E6mu1ruvleV/AlLNGXdQvwQF/CKCcuRNMiqNuHkDsTu5qaSJ5Mypd+
+    nOXcXcW2e7DBjTXkY5opTOkt2M80CDWcVjcPYLpu5GQEywnJ05ObYgdztfUg7Hg9RIqF
+    jIQF1F2YqvDqUU9w3VwJq3lbZ1Ctv54zxJL7hGygGTiZTgs1GGD6IB8t2IqLDJOBX7rO
+    5GgzmPpVKHF1sY0GkifsF3kP1xOdv/0Uh3hOqhgr47CiInLuvV6no6RHTC9jk4jc8yGW
+    DJKg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796644942;
     s=strato-dkim-0002; d=strato.com;
     h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
     From:Subject:Sender;
-    bh=EaynvLpI/Rz74mdnHyRi0nPqxz7RXgdnOFr67Jy//7w=;
-    b=j/oGQDPLHJxu6eOuXlHb5n55fxGJDrtgnGk0g1KfD6Tgm4zAFr68zyjm/q9+BU41kB
-    nKeS3GYiLuj39qYAULOr5RKI8PLuEtZBOUqxDDQC5HcbUvaNqxf9kSjIwngn7m5+Ecvp
-    5GN8WCtkjizE1mVbM4hG9FthDOt0FsXVA6JwSbP71TL495gZ1XsqgfqcZc/DRB0ZEq5w
-    e8EhLZriIazL9cy31i/uyNOYjR23S6FfxoiwtQr1FLMepToj3TID8GqgaOyfvbWEAznT
-    URsTl2P/rYlu4ho0yJjCW+PCESJIihOc3EQTq6Nx9wF9SZ3vpByz0vbZT9vJX+yzZ/j3
-    PY6g==
+    bh=FmhcpN4EdJa9Y9nmVUctnZSmHvNSIfUtg5X9MHij6ZU=;
+    b=rpLFiVJ71yTK/X0ozFCAvVZ76T+ezRZ/5KNlGgn44G0hkgHhtnSCrMVZjEZusWXkDs
+    RQDEjsJWBYCy3uZcY58HjymI4p5CzpiFmyqUkpKH4/NGW2nHbV4WM+ztdWXoApbyQ7yB
+    dXQLg93d+/71I1fQYn6cgrHZ7n4uBJuUc28qvZkIvCpB4XTeeS28ESpEYSJg1K0rQdsU
+    Y0vhhcTUXkHcC6P89KXff+qCoBbFDSNlnQxe4KQYum5CGe6dJzvmAVY61GBdHGlndYbC
+    YBII6NpjkNC1TLV0ByJasqjY26HmlqH9wAsKWpu7+cNXmKqdzKeoICPhcsPE8KTRe7Zu
+    jOlg==
 ARC-Authentication-Results: i=1; strato.com;
     arc=none;
     dkim=none
-X-RZG-CLASS-ID: mo01
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796644941;
+X-RZG-CLASS-ID: mo02
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796644942;
     s=strato-dkim-0002; d=hartkopp.net;
     h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
     From:Subject:Sender;
-    bh=EaynvLpI/Rz74mdnHyRi0nPqxz7RXgdnOFr67Jy//7w=;
-    b=Pa4Z7neoZ+GEmLNYbKCij27rSN3DLzD7zxvtuB1q/SPxmC+hvO8kZwsxaE1tIW1whs
-    qmXWmipGMZv+hHy0LpHSTv8HIOpas3GKyLcWCy41nymRG+mcQKjXed2Tx+5N8NZHNBiu
-    qjBiaBxbPWQ365mbkg6Z1heTsP3e68xdeMyZwmnNQhxfaXX02hhliUbLGG+9Hpr6yg/O
-    4GZ1L7jl7iEOIfafPDME8+t/xeuQ5R80GGGUww7KCdNzkHRvz4L8Aies1eyslMx0G1zd
-    O7fTopsmsn1h+OptGryH3uHMnXRfZy3PYVG7KVAf30w30iE+Os7nNTSuIS9NteYZTWr2
-    CGqA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796644941;
+    bh=FmhcpN4EdJa9Y9nmVUctnZSmHvNSIfUtg5X9MHij6ZU=;
+    b=oW8c7+VwQgxtFbtSiwBzMCPIBsVw/YFiZge8yiNuw3VwVLfjzt0qx00mgNC/BkRv1Z
+    WlmRz2SjJHn63HWcIp0Qbyqt7zzAoyKipxp8SrxVwnqyJmZ9BzYYB9aSJbXq5tM/KXCq
+    MqxYenaX7iYYNwyczABzfLZuDM3R0X3CXZMg2dG1CBsxIz//aD/2kPpEXfIn5UdD1iwj
+    Lazh1/ifN4645DRtyBaQ615oGQeubprfte/3Stb9KdrpbmbH9QAQVj3JhtWoVWwAc7DA
+    vWh+CmEImrPPXpEff5w2PuEKB0YCy6u/m9pGF82yJUMMhjRO9Gv4R+upBAkErgyd9pht
+    ePkQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796644942;
     s=strato-dkim-0003; d=hartkopp.net;
     h=Cc:To:In-Reply-To:References:Message-Id:Subject:Date:From:Cc:Date:
     From:Subject:Sender;
-    bh=EaynvLpI/Rz74mdnHyRi0nPqxz7RXgdnOFr67Jy//7w=;
-    b=3HXIJm9mkiv3lMxA0dk/gV48pEl03zqipw5Jzwx5kAmqNEZp+g1Qe5iKO7B1saERXX
-    4RbBZ6pZp4l2fNzXhNDA==
+    bh=FmhcpN4EdJa9Y9nmVUctnZSmHvNSIfUtg5X9MHij6ZU=;
+    b=GEdp/8xe7zBwBWy/oy7ma14ysgxI+4J/m0W/PpH4rTkJopOYWh93TUE7pOTJh5Q7LP
+    tHtdkHqLX6ztOl1EDCDg==
 X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeFQ7s8bDup0Q=="
 Received: from [127.0.1.1]
     by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Kfdf2a2B7C2LoFM
+    with ESMTPSA id Kfdf2a2B7C2MoFR
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
 	(Client did not present a certificate);
-    Mon, 7 Dec 2026 13:02:21 +0100 (CET)
+    Mon, 7 Dec 2026 13:02:22 +0100 (CET)
 From: Oliver Hartkopp <socketcan@hartkopp.net>
-Date: Mon, 07 Dec 2026 13:02:18 +0100
-Subject: [PATCH can-next v7 02/24] can: isotp: read socket options under
- conf_lock in isotp_getsockopt()
+Date: Mon, 07 Dec 2026 13:02:23 +0100
+Subject: [PATCH can-next v7 07/24] can: isotp: limit the frame transmission
+ time to the N_As/N_Ar timeout
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -99,142 +99,117 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-getsockopt-memcg-isotp-v7-2-7f0eff3b5354@hartkopp.net>
+Message-Id: <20261207-getsockopt-memcg-isotp-v7-7-7f0eff3b5354@hartkopp.net>
 References: <20261207-getsockopt-memcg-isotp-v7-0-7f0eff3b5354@hartkopp.net>
 In-Reply-To: <20261207-getsockopt-memcg-isotp-v7-0-7f0eff3b5354@hartkopp.net>
 To: linux-can@vger.kernel.org
 Cc: Marc Kleine-Budde <mkl@pengutronix.de>, 
  Oliver Hartkopp <socketcan@hartkopp.net>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796644941; l=3806;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796644941; l=4488;
  i=socketcan@hartkopp.net; s=20260128; h=from:subject:message-id;
- bh=/KJDBwt3rcnyuYZuaNnGmZzcSG05OsR9NPe16ctsOAU=;
- b=0XfGacxtDRnY6ef2jQ5iC4NhdoYjqj5/qVivTqNOWvsO3515E4odNYpzK47PlasXiHqnDkPso
- Yz448uP6WcqAcYA9BVOyZ0n3w1uIfmr5vMAvhNgh7gVkLa18vCv1d+/
+ bh=YlCcHaUdg7fH3uNKFkAx17SVOgDVB2+txpSgq97+QH4=;
+ b=Hrx5YHWVGCCUnzP8tbNAqH5TiJumAekOvXipTmaCeKUzh8TtZa2Ie2JATt9rJ5NIB2kF5FwZ7
+ 9JAmpGm20MAAPBidvMyua9ckmOHUz6R9uDzJXwr4H3jIMqnFllysxMZ
 X-Developer-Key: i=socketcan@hartkopp.net; a=ed25519;
  pk=/gU/7/wBqak3kTsTeFbCCqUi9dnh+1i6ITEkfPj/BvU=
 
-isotp_getsockopt() copies the CAN_ISOTP socket options to user space
-directly from the socket without taking conf_lock, while
-isotp_setsockopt() updates them under conf_lock. For the options that
-consist of several values, i.e. CAN_ISOTP_OPTS, CAN_ISOTP_RECV_FC and
-CAN_ISOTP_LL_OPTS, a concurrent setsockopt() can lead to a mix of old
-and new values.
+The frame_txtime element of struct can_isotp_options is documented as
+the frame transmission time (N_As/N_Ar). It is added to the gap between
+the consecutive frames in the tx path.
 
-Read the option values under conf_lock into a local variable and copy
-them to user space after mutex_unlock(), like isotp_setsockopt() does
-it in the other direction. So no user space access happens while the
-mutex is held and a stalled copy can not block isotp_notify() under
-RTNL. The local variable is zeroed, so that no uninitialized padding
-bytes are copied to user space.
+ISO 15765-2 defines a timeout of 1000 ms for N_As/N_Ar, i.e. for the
+transmission of a CAN frame on the sender and the receiver side. So far
+frame_txtime accepted any value up to 0xFFFFFFFE ns (about 4.3 s).
 
-The socket options have been read without a lock before commit
-c781fc329528 ("can: isotp: use a private mutex instead of lock_sock()")
-as well, so this is no fix.
+Reject frame_txtime values above the N_As/N_Ar timeout of 1 s with
+-EINVAL before the options are applied. This intentionally tightens the
+uAPI and is no bug fix. Document the limit and the unit in isotp.h and
+iso15765-2.rst. Larger gaps between the consecutive frames can be
+configured with the CAN_ISOTP_TX_STMIN socket option and the
+CAN_ISOTP_FORCE_TXSTMIN flag.
 
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
 ---
- net/can/isotp.c | 37 ++++++++++++++++++++++++++++---------
- 1 file changed, 28 insertions(+), 9 deletions(-)
+ Documentation/networking/iso15765-2.rst | 11 +++++++----
+ include/uapi/linux/can/isotp.h          |  1 +
+ net/can/isotp.c                         |  6 ++++++
+ 3 files changed, 14 insertions(+), 4 deletions(-)
 
+diff --git a/Documentation/networking/iso15765-2.rst b/Documentation/networking/iso15765-2.rst
+index badcd16c070b..32d324543d65 100644
+--- a/Documentation/networking/iso15765-2.rst
++++ b/Documentation/networking/iso15765-2.rst
+@@ -206,14 +206,17 @@ where the ``can_isotp_options`` structure has the following contents:
+     NOTE: this is not covered by the ISO 15765-2 standard.
+ 
+   * ``CAN_ISOTP_DYN_FC_PARMS``: enable dynamic update of flow control
+     parameters.
+ 
+-* ``frame_txtime``: frame transmission time (defined as N_As/N_Ar inside the
+-  ISO standard); if ``0``, the default (or the last set value) is used.
+-  To set the transmission time to ``0``, the ``CAN_ISOTP_FRAME_TXTIME_ZERO``
+-  macro (equal to 0xFFFFFFFF) shall be used.
++* ``frame_txtime``: frame transmission time in nanoseconds (defined as
++  N_As/N_Ar inside the ISO standard); if ``0``, the default (or the last set
++  value) is used. To set the transmission time to ``0``, the
++  ``CAN_ISOTP_FRAME_TXTIME_ZERO`` macro (equal to 0xFFFFFFFF) shall be used.
++  The frame transmission time is limited to the N_As/N_Ar timeout of 1 s
++  (1000000000 ns) defined in the ISO standard. It is added to the gap between
++  the consecutive frames.
+ 
+ * ``ext_address``: extended addressing byte, used if the
+   ``CAN_ISOTP_EXTEND_ADDR`` flag is specified.
+ 
+ * ``txpad_content``: byte used as padding value for transmitted frames.
+diff --git a/include/uapi/linux/can/isotp.h b/include/uapi/linux/can/isotp.h
+index bd990917f7c4..a2e5aa6f9e82 100644
+--- a/include/uapi/linux/can/isotp.h
++++ b/include/uapi/linux/can/isotp.h
+@@ -72,10 +72,11 @@ struct can_isotp_options {
+ 	__u32 flags;		/* set flags for isotp behaviour.	*/
+ 				/* __u32 value : flags see below	*/
+ 
+ 	__u32 frame_txtime;	/* frame transmission time (N_As/N_Ar)	*/
+ 				/* __u32 value : time in nano secs	*/
++				/* max. 1 s (N_As/N_Ar timeout)		*/
+ 
+ 	__u8  ext_address;	/* set address for extended addressing	*/
+ 				/* __u8 value : extended address	*/
+ 
+ 	__u8  txpad_content;	/* set content of padding byte (tx)	*/
 diff --git a/net/can/isotp.c b/net/can/isotp.c
-index 642fec500af9..80ea1f168adb 100644
+index e10f4f7bf711..d327b56333a0 100644
 --- a/net/can/isotp.c
 +++ b/net/can/isotp.c
-@@ -180,11 +180,11 @@ struct isotp_sock {
- 	u32 tx_result[ISOTP_TX_RESULT_SLOTS]; /* per-generation result slots */
- 	struct tpcon rx, tx;
- 	struct list_head notifier;
- 	wait_queue_head_t wait;
- 	spinlock_t rx_lock; /* protect single thread state machine */
--	struct mutex conf_lock; /* protects bind and setsockopt */
-+	struct mutex conf_lock; /* protects bind and sockopts */
- };
+@@ -125,10 +125,11 @@ MODULE_PARM_DESC(max_pdu_size, "maximum isotp pdu size (default "
+ #define ISOTP_FC_WT 1		/* wait */
+ #define ISOTP_FC_OVFLW 2	/* overflow */
  
- static LIST_HEAD(isotp_notifier_list);
- static DEFINE_SPINLOCK(isotp_notifier_lock);
- static struct isotp_sock *isotp_busy_notifier;
-@@ -1860,53 +1860,72 @@ static int isotp_setsockopt(struct socket *sock, int level, int optname,
- static int isotp_getsockopt(struct socket *sock, int level, int optname,
- 			    char __user *optval, int __user *optlen)
- {
- 	struct sock *sk = sock->sk;
- 	struct isotp_sock *so = isotp_sk(sk);
-+	union {
-+		struct can_isotp_options opt;
-+		struct can_isotp_fc_options rxfc;
-+		struct can_isotp_ll_options ll;
-+		u32 stmin;
-+	} val;
- 	int len;
--	void *val;
-+	int err = 0;
+ #define ISOTP_FC_TIMEOUT 1	/* 1 sec */
+ #define ISOTP_ECHO_TIMEOUT 2	/* 2 secs */
++#define ISOTP_MAX_FRAME_TXTIME_NS NSEC_PER_SEC /* N_As/N_Ar timeout */
  
- 	if (level != SOL_CAN_ISOTP)
- 		return -EINVAL;
- 	if (get_user(len, optlen))
- 		return -EFAULT;
- 	if (len < 0)
- 		return -EINVAL;
+ /* so->tx_result[so->tx_gen % ISOTP_TX_RESULT_SLOTS] holds the packed value
+  * (err << ISOTP_TX_RESULT_GEN_BITS | gen) for each tx generation slot, so it
+  * can be handled with a single READ_ONCE()/WRITE_ONCE() access.
+  */
+@@ -1745,10 +1746,15 @@ static int isotp_setsockopt_locked(struct socket *sock, int optname,
  
-+	/* no uninitialized padding bytes of the structures to user space */
-+	memset(&val, 0, sizeof(val));
+ 		/* only one broadcast flag at a time */
+ 		if (hweight32(opt->flags & ISOTP_ALL_BC_FLAGS) > 1)
+ 			return -EINVAL;
+ 
++		/* frame_txtime must not exceed the N_As/N_Ar timeout */
++		if (opt->frame_txtime != CAN_ISOTP_FRAME_TXTIME_ZERO &&
++		    opt->frame_txtime > ISOTP_MAX_FRAME_TXTIME_NS)
++			return -EINVAL;
 +
-+	/* Read the option value under so->conf_lock and copy it to user
-+	 * space after mutex_unlock(), see isotp_setsockopt().
-+	 */
-+	mutex_lock(&so->conf_lock);
-+
- 	switch (optname) {
- 	case CAN_ISOTP_OPTS:
- 		len = min_t(int, len, sizeof(struct can_isotp_options));
--		val = &so->opt;
-+		val.opt = so->opt;
- 		break;
+ 		memcpy(&so->opt, opt, sizeof(*opt));
  
- 	case CAN_ISOTP_RECV_FC:
- 		len = min_t(int, len, sizeof(struct can_isotp_fc_options));
--		val = &so->rxfc;
-+		val.rxfc = so->rxfc;
- 		break;
- 
- 	case CAN_ISOTP_TX_STMIN:
- 		len = min_t(int, len, sizeof(u32));
--		val = &so->force_tx_stmin;
-+		val.stmin = so->force_tx_stmin;
- 		break;
- 
- 	case CAN_ISOTP_RX_STMIN:
- 		len = min_t(int, len, sizeof(u32));
--		val = &so->force_rx_stmin;
-+		val.stmin = so->force_rx_stmin;
- 		break;
- 
- 	case CAN_ISOTP_LL_OPTS:
- 		len = min_t(int, len, sizeof(struct can_isotp_ll_options));
--		val = &so->ll;
-+		val.ll = so->ll;
- 		break;
- 
- 	default:
--		return -ENOPROTOOPT;
-+		err = -ENOPROTOOPT;
- 	}
- 
-+	mutex_unlock(&so->conf_lock);
-+
-+	if (err)
-+		return err;
-+
- 	if (put_user(len, optlen))
- 		return -EFAULT;
--	if (copy_to_user(optval, val, len))
-+	if (copy_to_user(optval, &val, len))
- 		return -EFAULT;
- 	return 0;
- }
- 
- static void isotp_notify(struct isotp_sock *so, unsigned long msg,
+ 		/* no separate rx_ext_address is given => use ext_address */
+ 		if (!(so->opt.flags & CAN_ISOTP_RX_EXT_ADDR))
+ 			so->opt.rx_ext_address = so->opt.ext_address;
 
 -- 
 2.53.0
