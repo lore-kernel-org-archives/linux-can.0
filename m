@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796610838;
-	b=SRD8TU6Kay6yeuuqjZaektDf34dVGieUY9TAodPm21MN+KI3AbUY9pr2pa16kFja0yut
-	 d5xi3j1hQTgdi3KP6W4onnqyvmD5x4Ef9Bcv8w6p527uSu9x8bY9F7yaQJCwordY2YNci
-	 Jp3WY1OSUY3ctyHB8HVXPK7GdR9l2WXQ5THrqgYopKSfYLUQBMRCmVUUA299re3/bMJa2
-	 Fg9Dv2EW/q8xosj8ifQOUO1DASi1+7LaOcsjGySAzEWCoEs0U20mjmwJtjh3HXZzw/piz
-	 P5J/Rj/asmGjM2lb+JjHYHCyN3UfzWdPQ7GcbowchtrwCbuJab8ferFnM4x0+M6S0XA==
+	t=1796610839;
+	b=YFsJIMVaB6jHAkPMGfFTpcKbQi9uw7cl7SdBq5t8rC+naRrUkkQGoG1a6WkQZcyah3UR
+	 IdrONVoXbzGK60mbwrVMbpLFvaTTx8nOxzdGKQSdrPCKh+f6I8qWdu33BcZjZJXEcDciD
+	 cUUFBBGyrU4yUU+0VVwWg6drV2yHR2Ri7jFJrQDdcW+J0mNm9VbFzyWUBK/zml0VqzEO4
+	 Mu6/gIRKl5fKLLvKk9eDAhNwzsn3/9KoZX0N3W1b0Wu8T804NmKvRRbLHCQylqKmjsZa2
+	 tCJDnoYlDJnSMmyX8eCydu944fIempsrOUsgx9YKQLdSPg/VauXTtMtRnHyF0GK5PKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796610838;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796610839;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=wy/fVUEEG0LSr9dNaAEqqa/jbZl7vMGjZvYxxrAcnx0=;
-	b=uUUA70kLjjjvzqHfIwnRhmAM+H4c9rMM8Uu3xl5Xl0pPZ0Z8g3kEhTR+ssFVeRPvVCcM
-	 FG2grgvxvKKmA/pqyf3ey/U7nWD9lhXddVJxt4ifqbmxyotAxGOOsomuxz9aC3oXYAGGS
-	 Gu7kvZ8EkOJTMyK2O7C9dSXJfe/mk2ikA7CDH9a7rkdFE/V0sCucsQ2VA2QIYr0+Rw/Lf
-	 sigjKx83dvJcfh2cQEeuPs843IpUaRbc6BxAc5qYTJ7J8fip3QXN3pj22hhX22JT+mf6j
-	 ohgIguk00FSHF3egf03bZUYACK+t9lJLofZJsujk50H//skLEL7JlQcuKHjIhvFXAZA==
+	bh=VsN6av4BjSd9o3BjDehNmiAz8YxAxl7LVIXsi9P3KvM=;
+	b=zpykaIpQDT/8mVTQPMmC11X5DURJSPiidLTnq9X10vqiUgqUE8++wf6c5TBH6z5kKmKz
+	 +owMmCs2htGwDhlKwyv9zH/gerul3byOvpu33EAr0xpbcOYZfsNAeXOYyImIZlMYbsR4p
+	 MW2w+fzbnCynsBCF09z3ON+XUddxr0L4SrPG+5fvUXMfzEvJb7rRZBJIXAI8HAwMLxeiX
+	 itn4+uIGygqG0HMPo/dOdDKGabsxkyyBu7GVOIe3+0J2x4bTqeypaoQ0Ja3bpT1i1hhBl
+	 mEB93fIgGOTDptLwcC1Fd7JgI9k5eMJDFakEu6pYblBELN08twU5u9Z+lu9KgfzFkqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k8W0T6Iu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="R/J/55DY";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75D4E606A31F
-	for <linux-can@vger.kernel.org>; Mon,  7 Dec 2026 02:33:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8012E606A31F
+	for <linux-can@vger.kernel.org>; Mon,  7 Dec 2026 02:33:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k8W0T6Iu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC0861F00936;
-	Mon,  7 Dec 2026 02:33:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R/J/55DY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2E141F00936;
+	Mon,  7 Dec 2026 02:33:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796610838;
-	bh=wy/fVUEEG0LSr9dNaAEqqa/jbZl7vMGjZvYxxrAcnx0=;
+	s=k20260515; t=1796610839;
+	bh=VsN6av4BjSd9o3BjDehNmiAz8YxAxl7LVIXsi9P3KvM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=k8W0T6Iu3+MGEml+hRMNkAkQb4wk1a/pOjVgfh5TLwpiU7uqmNa3eSPO52RPjX02u
-	 fL1IfXczTe9MbClcVxlRKVpQCcF8sX5ArfP96FGSeMtT9xsj+l0bq46ruEOd3xcL2Q
-	 a2B0LWpIdogIjIDD9zq0InRzDDlVXRg5WoGJblxPxAPMuCMkn9i1QdghOI0GBLfPtO
-	 riW87KoZWt/ZhnqE9v57NNLmCcC5CoGV7zLsNo9GAOgJsMEzIMnMbj04rfjDrI5phb
-	 w0LrIKHMuqCyRaB7ele2ioENK/wWCZhMyHfOSNHoXXE+Ft267kh9VP38zvUS20PN/2
-	 YoRBRduryGLCw==
-Subject: Re: [PATCH can-next v6 05/24] can: isotp: check the CAN_ISOTP_OPTS
- values before applying them
+	b=R/J/55DYYhZgniZnzNmPxhJgUYcmWCZdTN88tOT3JyoIqot+xX0f9OuKL3fdNJvVK
+	 YD+9AYxRfzFQUraFBJQt7kSmbaVNyKXmr3B4DD6UWyK+tTpc3+1scqDndsIG4mSSgo
+	 CZIjbKK1W8zrpNR7pAs7L26ahks08dUoYlLTCi5gGQVnZ4QmRru6+ac2AkfI12inNQ
+	 eiRZFqAvMNeKasU2SppQR/2JzJFs8iWxMDIhmHWo164vEBrbpPiw9qQoBWX5szETS2
+	 D+7e/q5yOVbiXoyblyX9wj+wYQ1mgBLC1PR/9AIryAZfySXOFG02OsBgRSUSjnMvtQ
+	 yig4Is5/71VSA==
+Subject: Re: [PATCH can-next v6 08/24] can: isotp: add N_As timeout monitoring
+ for SF/FF/CF
 From: netdev-bot+sashiko@kernel.org
 To: socketcan@hartkopp.net
 Cc: linux-can@vger.kernel.org, mkl@pengutronix.de, sashiko-bot@kernel.org,
  zihanx@nebusec.ai, o.rempel@pengutronix.de, kuba@kernel.org
-Date: Mon, 07 Dec 2026 02:33:57 +0000
-Message-ID: <179661083728.3144.605022982037175067@kernel.org>
-In-Reply-To: <20261205-getsockopt-memcg-isotp-v6-5-9d42c52a90df@hartkopp.net>
-References: <20261205-getsockopt-memcg-isotp-v6-5-9d42c52a90df@hartkopp.net>
+Date: Mon, 07 Dec 2026 02:33:58 +0000
+Message-ID: <179661083831.3144.5031920241554035716@kernel.org>
+In-Reply-To: <20261205-getsockopt-memcg-isotp-v6-8-9d42c52a90df@hartkopp.net>
+References: <20261205-getsockopt-memcg-isotp-v6-8-9d42c52a90df@hartkopp.net>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -69,48 +69,58 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message credits the wrong commit for the local options
-  buffer.
+- [Low] The commit message presents the old behaviour of net/can/isotp.c
+  as a defect and carries Reported-by: and Closes: tags, but it neither…
 
 --
 
-can: isotp: check the CAN_ISOTP_OPTS values before applying them
+can: isotp: add N_As timeout monitoring for SF/FF/CF
 
-This patch moves the broadcast flag check in isotp_setsockopt_locked()
-so it runs before so->opt is written. An invalid CAN_ISOTP_OPTS
-combination is now rejected with -EINVAL and the socket options stay
-unchanged. Before, a modified set of options was applied. The check now
-uses hweight32() on the ISOTP_ALL_BC_FLAGS bits, so more broadcast
-flags can be added later.
+With this patch, every SF, FF and CF transmission in net/can/isotp.c is
+supervised by the local echo with a 1 s N_As timeout. The FC timeout
+(N_Bs) now starts at the FF tx confirmation, not at the FF tx request.
+ISOTP_FC_TIMEOUT and ISOTP_ECHO_TIMEOUT are replaced by a single
+ISOTP_TIMEOUT of 1 s.
 
-> Since commit c781fc329528 ("can: isotp: use a private mutex instead of
-> lock_sock()") the option values are copied from user space into a local
-> buffer before conf_lock is taken.
+Closes: https://lore.kernel.org/linux-can/eb5e9618-3dbf-42cb-a635-752ff9fbcb99@hartkopp.net/
+
+> The FF with flow control was not supervised at all and the FC timeout
+> was started with the transmission request of the FF, so that a delayed
+> transmission of the FF shortened the time for the FC of the receiver.
+
+[ ... ]
+
+> Reported-by: Wentian Ye <yewentian395@gmail.com>
+> Closes: https://lore.kernel.org/linux-can/eb5e9618-3dbf-42cb-a635-752ff9fbcb99@hartkopp.net/
+> Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
 
 [Severity: Low]
-Is this the right commit to credit for the local buffer?
+Is this patch meant to be a fix?
 
-The new hweight32() check in isotp_setsockopt_locked() reads opt->flags
-from the kernel-side copy passed in as val. Blame on the baseline points
-to a different commit for that copy:
+The commit message calls the old behaviour of isotp_sendmsg() a defect.
+It also carries Reported-by: and Closes: tags. Yet there is no Fixes:
+tag, and no note that this is not a fix.
 
-  43c973a0887d ("can: raw, isotp: copy socket options outside of lock_sock()")
+The old code in isotp_sendmsg() started so->txtimer with
+ISOTP_FC_TIMEOUT when the FF was requested for transmission. That
+behaviour seems to go back to the original ISO-TP code (e057dd3fc20f).
+On a busy bus, or with a low priority CAN ID, it could cause a spurious
+-ECOMM.
 
-That commit's message says the option values are copied to kernel memory
-before lock_sock(), and that isotp_setsockopt_locked() gets the copied
-values directly.
+The other patches in this series state how they should be classified.
+"can: isotp: do not send FC.OVFLW in listen mode" has a Fixes: tag and
+Cc: stable. Others say "no bug fix" or "there is no Fixes tag" and give
+the reason.
 
-c781fc329528 only replaced lock_sock() with conf_lock. Its own message
-says the CAN_ISOTP options were already copied outside the socket lock
-since 43c973a0887d.
+The patch also changes user visible timing:
 
-The words "before conf_lock is taken" are only literally true since
-c781fc329528, because conf_lock did not exist before that. But the patch
-depends on the local copy being there to check before so->opt changes,
-and that came from 43c973a0887d.
+  - the local echo timeout for SF/CF drops from 2 s to 1 s
+  - the N_Bs timeout now starts at the FF echo, so after a delayed FF
+    transmission it ends later
 
-Could the paragraph reference 43c973a0887d instead, or mention both
-commits?
+Could the commit message either add a Fixes: tag or say that this is
+not a fix? That would show whether it is meant for net or net-next,
+and whether it should go to stable.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-getsockopt-memcg-isotp-v6-0-9d42c52a90df%40hartkopp.net
