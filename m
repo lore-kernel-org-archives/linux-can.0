@@ -1,58 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796665335;
-	b=ZKRvDdngoreDDnNIFqg7Ej8Vcq8bQC1b8C9yhAryoZKhE16qHQr/sVxoSOTbYH0bmE/V
-	 /BuaKZMWJjSg4ZAuvXe2C6580I12r+4Hy+V2gJs/hd0NrgHpvKdzVWIsTlpr0Esq58BjH
-	 X9PD6NrsYeaB3Y/AsEkeBbDlcJQEmXaPSNdDZzc0Ws6EbLwSiDi6+TxC92su58EgpohtX
-	 8/GBwgrwTjILTTSmVQjyaIemR6dcdRpi2jL/JIlbWzHxiOyP+2whbcoHvsZ4DeOVikxl4
-	 ewOO5jawQub5LkWMq000JETeSMzS1OWYPvYncg5llGc286vaxC0KXl8EBMtHrtleigA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665335;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=AU9sp/XOr0PPwrXwLRnuKwOafo18slNgb9dULnjSpLc=;
-	b=ai75wlGVmhfbo0DS04NZr2oqU5nLRJjX8seug9elgoiiNmAfO0YYfOEPefHnlKd5H0OU
-	 y2n18Q7UAv2bIl01XLqOuobGOHbPg+p5sBv6akfQuuH+kxY18g/B7IQrtpAn26nQeU/pc
-	 9880G8/VMD7wI+pInv3CYYCKXNYQeac755pryZ+53dJZdD5uqRdIhYR/G1KtpaffULQAI
-	 JWyFE2Fkr0dH/2nONyO0D8taIbuCUean00L21xvSeCg5MhCFVjrLBspQffNikddB60/rC
-	 a1fc72fU5g5fH9/8DEfhMvWvySZhQkrMBf9Lr/CI/PeRVd3hbVQiN9Ofwwu143uQx7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tr5s4f+c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796666524;
+	b=IqqTvrUWXCqpkSk21XCYALOwN9OHl2TuElN4TdpAKTLCznOqwdi61J7LPainyYO5+jtG
+	 L1qKwrN0B0QJBb4GFJcxY7F0gsnD000PhUA2c2ycX0KVN8ZeQSMn7ysxJvYTmUKyYfnTh
+	 3MYloX8JrWC7FXYPtcPfVQfd62sDJZdSw+2om9utdg555miaWa2XS3H8NayPBN4ufF4WT
+	 JbBLVG5AC3tlsTfNdC7YzeZ0/yo63vkmwwwbBnUK2FCen68NeyunUZtBkOlRxErurqtqN
+	 Dxi0zYIrqOXhv/0F7xUWuqU/YzqWJO+dH2WS30d2pCC6nUhiP9xRP2XyqIPEr5LSYvA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666524;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=2VCWXRHRO+uH0JsqHD02y9UpheC/LYabyLufH4EMInI=;
+	b=HMH2i4ex9l7dIQINtGChMU1KuPNQvRHl5wNoI70JUp0K/vs2XrDkcVpbyygAlvnJGTu8
+	 zqP66WwtLvqVh6DbI0DWjIUzMKhBnp7yd1PbSWjB+ruIQNaIy2IsM+UI7JUgx9/rH4MmT
+	 /58UtnGWeVnKSZGhGlZwmdRsa9yeFqN+m8Vvk5enKuevyJbia8T+m4ywZ4ocHFIbOQ3w5
+	 582LoamkJpcD5SJ62JMuh3ttT27hECfKzqmR4rpslMuXggmbisXeF25PPdi/vppce5w1a
+	 wPot240jTg7+Kk1DMhGPMCrbuLcr7SNvDFjVoa7fT9IyUHrk5vDwVdHJaDPwfnmabAw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=aXV73biu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52972606A31D;
-	Mon,  7 Dec 2026 17:42:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E11A606A33C;
+	Mon,  7 Dec 2026 18:02:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E11A606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tr5s4f+c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 904051F00936;
-	Mon,  7 Dec 2026 17:42:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796665335;
-	bh=AU9sp/XOr0PPwrXwLRnuKwOafo18slNgb9dULnjSpLc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Tr5s4f+cnk0vOl9FA6WZA3egOtGPb2rRDgmFjbWKJdjf5O+0CAh+dJYaAL8zkAkUl
-	 HrGl2Yl9umiXPD5uH+zUx+jviXXjxPD5BWl8P4SNv12h9oDAFk7PFWU59EwZuvlFft
-	 sD3IuQTR8rirktk81I67fyQYEsICtK1on2Oo+ozwlyfhX5/qpOI4b1lxtRQsIVAGF0
-	 KCgPpx/EUZVfvSnq/VdcZZD5NOopr0hVXKSnbiams1kMV4trSZQ9p1twtNCxEYf4sA
-	 frZK4e83exrK3yuMpT6Thrp9cGL/X97kfBu8xHJExXvi3tJd+LsjR+ppyw/wyvTLta
-	 IWHHTYDK/YziQ==
-Subject: Re: [PATCH net-next 04/24] selftests: can: add J1939 socket option
- and metadata tests
-From: netdev-bot+sashiko@kernel.org
-To: mkl@pengutronix.de
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- linux-can@vger.kernel.org, kernel@pengutronix.de, o.rempel@pengutronix.de
-Date: Mon, 07 Dec 2026 17:42:14 +0000
-Message-ID: <179666533409.3148.224274079556100993@kernel.org>
-In-Reply-To: <20261206173931.2992820-5-mkl@pengutronix.de>
-References: <20261206173931.2992820-5-mkl@pengutronix.de>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=aXV73biu
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 1800C201A8C;
+	Mon, 07 Dec 2026 19:01:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796666517;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2VCWXRHRO+uH0JsqHD02y9UpheC/LYabyLufH4EMInI=;
+	b=aXV73biusjt0Yp1wmx81gW1mZVrIVuPcAw4jlEv7xbsaF+X0KA6zNXp08ib2zKwfKLuVen
+	TyTFOhg0MEXVfD8z8AiKviwSvj2DTYnOqHC2EmivG455eDNYkepaEnf8ZaIjvml9glNXY8
+	5fIsmLOwUJCMRuXwauexs8g3oI0UGsS7mOBzCVoCZamTiTqh7inv7E7386ElYa5bXk2D2B
+	VGh+ypsYSmu+uTqvYXzlZbIhvLERNrmF3JSAYPLW+hP5Ullc7Ju9qBXL/f30l2uDwnlKxL
+	ZCioF7P7nBmkdKaHLM4wSzmLTQSdZq3L6pJdVkZ+EMgmqxUOUDU8Liiu35MGjQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796666517;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2VCWXRHRO+uH0JsqHD02y9UpheC/LYabyLufH4EMInI=;
+	b=bWwIzQA93LGgVfN3x+biMoRvi2ezecKGEUM6CnNcBYwdrUfNQppXhvExsaJbNpMtFD4Zn1
+	0zkDMNBWnQ9L7Sl7dFXzHUWYsgXlzZyatjeLycpoj+2y4z/xojXaIlNtUKQDF6mKl/2Iif
+	t8/4FXyF8Jvbf37C32KKpUaLWOd4At5yPQgEqGYKZ9nO6X3eMAdjxmd5xGJ3iQFWZLf7aI
+	XxjOWLTxxDZcZz3Jz1kP3xMjqut1QigcEmYibEB9zEjbpImKSAiRTofVphK5Jf3MLPdPSK
+	ufFY/IrqHHnrvpm1s4azRszaKizAmf6qpQMcSxolotWS8F+QmMTQw028qCsELQ==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796666517; a=rsa-sha256;
+	cv=none;
+	b=bH+bkWHdzxQ8AhTnMohE0gtslUje3itPGTeNowFGPseekJXP8Vt6POqQnXTOD0V+/YsL8O
+	V8lMgZMpEm9lvfcTGY+SmmlzKcvq0tF3bRH+ouKokDK6U97dPa/S8v9HXZV76Uvw0B5Cw5
+	10wxlCJsYsNv4hNXQsTAO0GktAFFmfXtYUl1w2YRKP80iY9/VY0LKJcWfIvdbdUMLPEuUx
+	r9gy+Tt6Z1LUxpn3DMUR/KcSWjmHyOHGUQ8pi1Ok1YN6NrzUQQ01BW2I9ujZztbOzp7Cap
+	C2hFESNqdSnWDZoT0DQ6khgMbOelP8qmKoqvCvXhz6AV6nJMF8ZQwJIMtM6CCw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+Date: Mon, 7 Dec 2026 19:01:56 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
+	linux-can@vger.kernel.org, kernel@pengutronix.de, o.rempel@pengutronix.de
+Subject: Re: [PATCH net-next 17/24] can: peak_usb: register the netdevs only
+ once all channels are set up
+Message-ID: <20261207-upbeat-flashy-swine-2a02f8-mkl@pengutronix.de>
+References: <20261206173931.2992820-18-mkl@pengutronix.de>
+ <179666533514.3148.1632499371940744479@kernel.org>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -62,88 +88,62 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="r2ujtm7ifpqdlnws"
+Content-Disposition: inline
+In-Reply-To: <179666533514.3148.1632499371940744479@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
 
-Low priority / nit picks for your consideration:
+--r2ujtm7ifpqdlnws
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH net-next 17/24] can: peak_usb: register the netdevs only
+ once all channels are set up
+MIME-Version: 1.0
 
-- [Low] The new helper j1939_set_flag_ok() and its comment describe a
-  kernel bug that this tree no longer has.
+On 07.12.2026 17:42:15, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1 (1)
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+>
+> - [Medium] can: peak_usb: RX decoders race with register_candev() on
+>   sibling channel
+> - [Low] This patch moves dev_init(), dev_set_bus(dev, 0) and
+>   dev_get_can_channel_id() in peak_usb_create_dev()=E2=80=A6
+>
+> Pre-existing issues:
+> - [Low] On PCAN-USB Pro and the PCAN-USB FD family, the first channel's
+>   dev_init() changes device state.
 
---
+Will fix.
 
-selftests: can: add J1939 socket option and metadata tests
+pw-bot: cr
 
-This adds a J1939 selftest for SO_J1939_SEND_PRIO, which is checked on the
-wire through a CAN_RAW peer. It also covers the SO_J1939_FILTER PGN
-whitelist, unconnected sendto(), a bind() with the wrong address family,
-the SO_J1939_ERRQUEUE TX-completion ACK, and getsockopt() round-trips of
-the option values.
+Marc
 
-Link: https://patch.msgid.link/20261130-j1939-selftests-v7-4-2491693ccb8d@pengutronix.de
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
-> diff --git a/tools/testing/selftests/net/can/j1939_helpers.c b/tools/testing/selftests/net/can/j1939_helpers.c
-> index 1045575a8a4ef..c705a89577760 100644
-> --- a/tools/testing/selftests/net/can/j1939_helpers.c
-> +++ b/tools/testing/selftests/net/can/j1939_helpers.c
-> @@ -503,6 +503,65 @@ bool recv_cm_cmd_ok(int raw, uint8_t want_pf, uint8_t want_da, uint8_t want_sa,
->  	return frame->data[J1939_CM_CMD_OFF] == want_cmd;
->  }
->  
-> +bool j1939_set_flag_ok(int s, int optname, int val)
-> +{
-> +	return setsockopt(s, SOL_CAN_J1939, optname, &val, sizeof(val)) >= 0;
-> +}
+--r2ujtm7ifpqdlnws
+Content-Type: application/pgp-signature; name="signature.asc"
 
-[ ... ]
+-----BEGIN PGP SIGNATURE-----
 
-> diff --git a/tools/testing/selftests/net/can/j1939_helpers.h b/tools/testing/selftests/net/can/j1939_helpers.h
-> index 0235d8ce2a8e7..bc4ffeea06c4a 100644
-> --- a/tools/testing/selftests/net/can/j1939_helpers.h
-> +++ b/tools/testing/selftests/net/can/j1939_helpers.h
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxb0kgAKCRDMOmT6rpmt
+0nQOAQDw1t3Pz+jEPKEgZuZkO2JG99Ry5WAV7oIgEUeyGZiuFQEAov0MsjDiMfCg
+fvDd6FaxLfXBl/ut5haG7xVO6OMXAwY=
+=qjLv
+-----END PGP SIGNATURE-----
 
-[ ... ]
-
-> @@ -279,6 +281,30 @@ bool recv_for_peer_ok(int raw, uint8_t want_pf, uint8_t want_da,
->  bool recv_cm_cmd_ok(int raw, uint8_t want_pf, uint8_t want_da, uint8_t want_sa,
->  		    struct can_frame *frame, int timeout_ms, uint8_t want_cmd);
->  
-> +/*
-> + * Set the J1939 flag option optname (SO_J1939_PROMISC or SO_J1939_ERRQUEUE)
-> + * to val. A stack bug makes setsockopt() return val instead of 0 on success
-> + * (j1939_sk_setsockopt_flag()), so any value >= 0 counts as success.
-> + */
-> +bool j1939_set_flag_ok(int s, int optname, int val);
-
-[Severity: Low]
-Is this comment still accurate? In this tree, j1939_sk_setsockopt_flag()
-already returns 0 on success:
-
-net/can/j1939/socket.c:j1939_sk_setsockopt_flag() {
-    ...
-	release_sock(&jsk->sk);
-	return 0;
-}
-
-That change came from commit f8308e0e3715 ("can: j1939: return 0 instead
-of user value in j1939_sk_setsockopt_flag()").
-
-j1939_set_flag_ok() accepts any setsockopt() return value >= 0. In
-test_j1939_opts.c, sockopt_roundtrip() requires an exact 0 only for
-SO_J1939_SEND_PRIO. The flag options go through j1939_set_flag_ok().
-
-Suppose setsockopt(SO_J1939_PROMISC, 1) or setsockopt(SO_J1939_ERRQUEUE, 1)
-started returning 1 again. Wouldn't getsockopt_promisc,
-getsockopt_errqueue, errqueue_enable_ack_ok() and the later promisc_effect
-test all still pass?
-
-The comment and the check are still the same at the end of the series.
-
-Could the helper check for == 0 instead? If the loose check is meant for
-older or stable kernels that lack the fix, could the comment name
-f8308e0e3715 and say the bug is fixed upstream?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206173931.2992820-2-mkl%40pengutronix.de
+--r2ujtm7ifpqdlnws--
