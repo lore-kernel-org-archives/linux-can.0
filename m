@@ -1,56 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796656947;
-	b=maIw24HkQ236hOEqMloptfBPeQiJIOLcSMQIQTdxcvw5C2KGz7k3HB/etuA4mFnd8xIU
-	 3s8R8D6mIF0WQwo9KYjzvca/mX6y8D7xmA2AdF21Uf7kCLV9nP1TWIJR4YGsHHJcO7rzd
-	 xgbLefGGOhA9rt3SEbrzBJmTfrgaZqwFhWzNInulucDBI24McP0V2LmM7063T/OmWYXkt
-	 ktIZ5Hq+dSfndhksW11gt4vW484P8NPKXiQxdemiJCPb6wVvDvpEPO0ZeVXvm4iDqcpnW
-	 xp6lCxh9QOL031d3IRrfbLds4wgF+URDKG1JRM9RbHl7OPdI6kyxwE89dOdb0Toappg==
+	t=1796657483;
+	b=3ZJ6zIbAUcqVz/BAaNT78VR2BxYfIFqNA80dyvX3QRIvgHc1U9Qbu6hYXHLIEgLqKyvt
+	 AHfoJiqHSIVzvAf0YdgS7RjL596MUqr0VO7vr3iweJFW5aacShNzCqhHmzn4WI74XoELa
+	 p3o1gjOXK+pvVj82bIgE6EYaKiHiCVN1XNIPncg+e+5C6ku8ls0UPz4byuhAuh/uEISgT
+	 WkenMvzIJvaRSut74QYaZo71k2sraS9IzQ2VMtHPmTBf98f3zTgTxuOazN3TrZeOKKiW4
+	 /6Zpc2l2bdS+PQjW01dsxYECDIG4xoxG6U4vQhX0T0GO9KOwcdszoAibWtemuQvn/Vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656947;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=DCe2hARrgPO2CJnhsfBCgboBNVkvUNSGk2VmGJ1QAec=;
-	b=nGsF991ynAFSErSM7xQ1VVzgLLLa21HYl+QkA5ftLobUjrRcX+dwXQjpdG5UHjQCNyW3
-	 xzLMzw3CM5twrXf/WU9omlztNizU5AoHXf9/OQ58QiENatkxxYlVLuzA4SU9ISO4/WvX/
-	 rjSnKMoFQ4oPiHTE/zKaGjFK8TEGHuCWvvCCdsytjFLwW63xQ34MsIQD4wVgx1ax4Ie1W
-	 LSYH2MREVd+8u/apvjCmWqdYlLWIMO60BnSBSzyvSUe6SOvL/kioVqe8e72m5iP2bbuZc
-	 4Ox1G+kjgdAZZ3R63OrQg5CYsFzsnPlft6pYrF9S3afT8pUs+ApYhQFMcJV7znb+b7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657483;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WVciyT4NvrjmmF9dAvgnaNEPUd0pB9fexVlxaJLEMhs=;
+	b=ktNrUgGQ0Cau2Amk1m904tzs6iklgNfEopQP07+tL+hkYc3wENNBzdU+MVROpQLdWV1k
+	 Ot95Rg2cCEeYykj0NOI9XCoLcTgIx1NWD2IUO7iHasodJtmc1jm4Fj9YdQnDyHGdngoth
+	 hHUdJHzgQDneZQM87alDGTlHPTkCMA9kyobOs550xeM/YxPI7VWaic+Vq/JJWTIXBlnt/
+	 PfZccSjc1iOoSb2hsch5sOLssUs+V/1bDqa7iskvR1HJ/7O8gdAMnm+wxHi6X8Dcyd3wW
+	 8QASI0eTV7Eqh5l80yBcSMOIo4NNPg0fzKWQxRCUfx/49Pd31N1lDdX5aQF23YlXucQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hv9uCVlj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=rkkmxcIT;
+	arc=none smtp.remote-ip=212.27.42.6
+Received: from smtp6-g21.free.fr (smtp6-g21.free.fr [212.27.42.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 601F0606A692
-	for <linux-can@vger.kernel.org>; Mon,  7 Dec 2026 15:22:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF8B606A336
+	for <linux-can@vger.kernel.org>; Mon,  7 Dec 2026 15:31:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FF8B606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hv9uCVlj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26851F00936;
-	Mon,  7 Dec 2026 15:22:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656947;
-	bh=DCe2hARrgPO2CJnhsfBCgboBNVkvUNSGk2VmGJ1QAec=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Hv9uCVljIjhk5Ft8NtD6UBUF3k4a5P3QyogvshskkTZBFWcNkh7HlAY/Gcz7PEdyG
-	 ebfstUhwXcRJxuSJmXOd1q/9R56b7YOPyu8ilNff0/joQoqMeILPCyy0h71riJwmUR
-	 0DshGT5NcOmlV0paUnUzsjYk6EISxgGLER92ZTSBuqD/Ir6EUD32Lr+Z+Rn/D4fFCr
-	 IYlyVzih10tLdmrPJ9rJt09eFC4Upsfs+jBRGnmioharbPrE9li+38IpOFux9bEgEi
-	 xrGnWXhJYr5FNQxX5eoaxUF7tq/LIIep8YLMkPkAdUUIoq/8+Vl0Pkp9X+lHdLnJRA
-	 HdaWxRxjjPpUw==
-Subject: Re: [PATCH v17] can: j1939: fix "struct j1939_ecu" refcount leak
-From: netdev-bot+sashiko@kernel.org
-To: penguin-kernel@I-love.SAKURA.ne.jp
-Cc: linux-can@vger.kernel.org, kuba@kernel.org
-Date: Mon, 07 Dec 2026 15:22:26 +0000
-Message-ID: <179665694650.3144.5593804593293582546@kernel.org>
-In-Reply-To: <9118bc1c-d410-4db1-a19c-c522c18c2b03@I-love.SAKURA.ne.jp>
-References: <9118bc1c-d410-4db1-a19c-c522c18c2b03@I-love.SAKURA.ne.jp>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=rkkmxcIT
+Received: from stf-desktop.peak-system.com (unknown [82.96.140.143])
+	(Authenticated sender: stephane.grosjean@free.fr)
+	by smtp6-g21.free.fr (Postfix) with ESMTPSA id 26E36780589;
+	Mon,  7 Dec 2026 16:31:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1796657480;
+	bh=WVciyT4NvrjmmF9dAvgnaNEPUd0pB9fexVlxaJLEMhs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=rkkmxcITmvrMZAxBPoxWIWGpobJRgiqyh2C920Eu7URfNGrlooU7HdUPpZPyZYb47
+	 hkwgFIWBAg0Om5e5ApLwR/AyyTt0X8LErq/DOWWwieCpxNKGrbJ6jPwAmEN8wRb3b4
+	 0uLt2quLusO6tG1rJwE7lVvDp++dY2TdDXezQ5aEOibxzZB89T6czcf9M2qBP1qlG5
+	 hE2MC3J9hwbqcVN+yiS5vVzOCz2H7ra8sfSI7nUJVxDjvGVTFeb1bgKBx+NN0VIAUe
+	 jo7WYsMRHeRqyrQ1Z7xwPQobAUY46H6VvJINnNixaZdBlgQVOGmwgbI500CxNrE/T1
+	 i0BFZmJSpbGIA==
+From: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <stephane.grosjean@free.fr>
+To: sashiko-reviews@lists.linux.dev
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
+	linux-can@vger.kernel.org,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	s.grosjean@peak-system.fr
+Subject: Re: [PATCH net-next 17/24] can: peak_usb: register the netdevs only once all channels are set up
+Date: Mon,  7 Dec 2026 16:30:51 +0100
+Message-ID: <20261207153054.1586123-1-stephane.grosjean@free.fr>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261207144535.1551729-1-stephane.grosjean@free.fr>
+References: <20261206173931.2992820-1-mkl@pengutronix.de> <20261206173931.2992820-18-mkl@pengutronix.de> <sashiko-outbox-252922@kernel.org> <20261207144535.1551729-1-stephane.grosjean@free.fr>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -60,165 +70,29 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch adds the first call_rcu() user in the j1939 module:
-  __j1939_ecu_release() now queues __j1939_ecu_release_rcu().
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it is a high-
-  severity pre-existing bug that the patch knowingly leaves open…
-
---
-
-can: j1939: fix "struct j1939_ecu" refcount leak
-
-Once priv->rx_kref has dropped to zero, this patch turns
-j1939_ecu_map_locked() into a no-op. That stops an ECU from being
-re-mapped after j1939_ecu_unmap_all(). It also moves the netdev_put(),
-kfree() and j1939_priv_put() part of __j1939_ecu_release() into an RCU
-callback, to avoid a use-after-free of priv in j1939_ecu_timer_handler().
-
-Link: https://lore.kernel.org/all/ffdcdd9a-408b-40a0-bbb6-652900766b26@I-love.SAKURA.ne.jp/2-repro.c [1]
-Link: https://lore.kernel.org/all/aa93c245-399c-499b-a89e-dddefbf42fcb@I-love.SAKURA.ne.jp/4-repro.c [2]
-
-> diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
-> index eb9a3fd847f42..7f4f854e30296 100644
-> --- a/net/can/j1939/bus.c
-> +++ b/net/can/j1939/bus.c
-> @@ -23,17 +23,24 @@
->   */
->  #define J1939_ECU_TIMER_RETRY_WARN 5
->  
-> -static void __j1939_ecu_release(struct kref *kref)
-> +static void __j1939_ecu_release_rcu(struct rcu_head *rcu)
->  {
-> -	struct j1939_ecu *ecu = container_of(kref, struct j1939_ecu, kref);
-> +	struct j1939_ecu *ecu = container_of(rcu, struct j1939_ecu, rcu);
->  	struct j1939_priv *priv = ecu->priv;
->  
-> -	list_del(&ecu->list);
->  	netdev_put(priv->ndev, &ecu->priv_dev_tracker);
->  	kfree(ecu);
->  	j1939_priv_put(priv);
->  }
->  
-> +static void __j1939_ecu_release(struct kref *kref)
-> +{
-> +	struct j1939_ecu *ecu = container_of(kref, struct j1939_ecu, kref);
-> +
-> +	list_del(&ecu->list);
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. The
-patch leaves it open on purpose (Problem 4 in the commit message). Can
-this list_del() run on priv->ecus without priv->lock held?
-
-j1939_ac_recv() and j1939_ac_fixup() both drop their ECU reference with
-no lock held:
-
-net/can/j1939/address-claim.c:j1939_ac_recv() {
-    ...
-		ecu = j1939_ecu_get_by_addr(priv, skcb->addr.sa);
-		if (ecu) {
-			skcb->addr.src_name = ecu->name;
-			j1939_ecu_put(ecu);
-		}
-    ...
-}
-
-net/can/j1939/address-claim.c:j1939_ac_fixup() {
-    ...
-		if (ecu->addr != skcb->addr.sa)
-			/* hold further traffic for ecu, remove from parent */
-			j1939_ecu_unmap(ecu);
-		j1939_ecu_put(ecu);
-    ...
-}
-
-As an example, take a remote ECU whose only reference is its ents[]
-mapping:
-
-CPU A
-j1939_ac_recv()
-  j1939_ecu_get_by_addr()          /* refcount 2 */
-
-CPU B
-j1939_ac_process()                 /* idle SA claim, same NAME */
-  write_lock_bh(&priv->lock)
-  j1939_ecu_unmap_locked(ecu)
-  write_unlock_bh(&priv->lock)     /* refcount 1 */
-
-CPU A
-  j1939_ecu_put(ecu)               /* refcount 0, no lock held */
-    __j1939_ecu_release()
-      list_del(&ecu->list)
-
-Meanwhile, other CPUs may be walking priv->ecus under read_lock in
-j1939_ecu_find_by_name_locked(), or adding to it with list_add_tail()
-in j1939_ecu_create_locked(). Could this corrupt the list, or make
-those walkers dereference LIST_POISON pointers?
-
-Moving kfree() to RCU doesn't help here. The list readers rely on
-priv->lock, not RCU.
-
-> +	call_rcu(&ecu->rcu, __j1939_ecu_release_rcu);
-
-[Severity: Medium]
-This is the first call_rcu() user in the j1939 module. Can
-__j1939_ecu_release_rcu() still be pending when the module is unloaded?
-
-The callback is in module text and calls
-j1939_priv_put()->__j1939_priv_release(). j1939_module_exit() does not
-wait for queued callbacks:
-
-net/can/j1939/main.c:
-static __exit void j1939_module_exit(void)
-{
-	can_proto_unregister(&j1939_can_proto);
-
-	unregister_netdevice_notifier(&j1939_netdev_notifier);
-}
-
-free_module() only calls synchronize_rcu(). That waits for a grace
-period, but not for queued callbacks to run.
-
-Closing the last j1939 socket goes through
-j1939_netdev_stop()->__j1939_rx_release()->j1939_ecu_unmap_all(). That
-can drop the last ECU reference and queue the callback. A late ac_timer
-handler can do the same.
-
-The socket's module reference is released separately, so rmmod could
-free the module text before __j1939_ecu_release_rcu() runs. With
-CONFIG_RCU_LAZY the window gets wider.
-
-The other CAN modules that use call_rcu() call rcu_barrier() on exit
-(net/can/af_can.c, net/can/gw.c, net/can/bcm.c). Since this patch is
-Cc: stable, should it also add an rcu_barrier() to j1939_module_exit()?
-
-Related to this, the commit message says:
-
-    However, this is a good direction because calling
-    synchronize_rcu() from j1939_module_exit() can wait for completion of
-    __j1939_ecu_release_rcu().
-
-Is that accurate? synchronize_rcu() does not wait for callbacks already
-queued with call_rcu(). rcu_barrier() is what gives that guarantee.
-
-> +}
-> +
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/9118bc1c-d410-4db1-a19c-c522c18c2b03%40I-love.SAKURA.ne.jp
+On 07/12/2026 15:45, St=C3=A9phane Grosjean wrote:=0D
+[...]=0D
+> It needs a device that sends records for a channel nobody has opened.=0D
+> Besides a misbehaving device, a channel left bus-on by a previous user of=
+=0D
+> the adapter does that: I see it on hardware with the records of a=0D
+> channel left active by another driver unbound while the channel was=0D
+> open.=0D
+=0D
+A correction: this is wrong. I drew it from another test, where all the=0D
+channels were opened. Tested since: once peak_usb has probed the device,=0D
+the channels left bus-on by another driver send nothing until they are=0D
+opened. So this case needs a misbehaving device, while the close case=0D
+reported on 15/23 does not.=0D
+=0D
+The fix will be posted soon; it also makes ndo_stop() wait for the=0D
+decoders still handling a record for the channel being closed.=0D
+=0D
+Sorry for the noise,=0D
+=0D
+Regards,=0D
+=0D
+St=C3=A9phane=0D
