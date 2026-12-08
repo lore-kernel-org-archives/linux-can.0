@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796713028;
-	b=oZWGcoygfDp+ic4XdcI0OCSNWFgDy5ndMtQDknFBOLBLqRcYvQbOMP0ZwuCTaTJndJEW
-	 lUNwG8J24/jNYsNbJsQ9utqDKxRXwJBawVYdpl5Q+M9J5ATk80VTGfVAhIm8W9jqKz3Ga
-	 hhborjLYVAl3q6h8Lnja+oJ2sjlEqTj5cGaHeyVKEh4FAtewNUBX4MeviWJJLY/Oq5T0l
-	 d89Onfph6SYU0LDOERuJdCRDHY94Cbfq/r2L+A1QpH5+XhtKq+mKEuny4armQmbGKoT5M
-	 gME91WywgI54ETawPjYQfZH2V/hO/mEhRsedgVdSazjN+tIZPC7ELwZKNT+3dC6mk+A==
+	t=1796713092;
+	b=phF+JDdKdZ+KZk7bLe6r+PmJ6IsQPyxSQvoFnneb/P6a5WJJD1XvN5zIDv97zCa/7oLr
+	 gPrrHJOXlj42jF8nrwqVQNtZW7RAc3EtHtC7dz8YWac/8mmF9fPdGGbu2wvEBve37I2FT
+	 at+pwbwtT2AdlOn8QqQ6NlfXxLYquOyjJsmaVn+ipWgFRf354cgUiyWBE4rFoEI3/ywpU
+	 MXG/NYYbxbegJOq4E0p6DexxJ/LcSvMKPzmoN/sIYTG2RXMdetcJJU9gN2LwnVoQ8XCYT
+	 IwudFlJ2MzVIR/FphTJofBT4YKXCWLko+Dnj5OHU3z/kx5XXilCEvQMdt+/rzEEgPlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796713028;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796713092;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0fBVkOr2i6cUytUJEym2x/7i11dRgv6cukB31tvagO0=;
-	b=gMMON1U0YmrMzWE/sWH8sF1H5HaafmmpuxR//dn02GzElFpw8OOIqulLKzk0UebFTX2y
-	 cQfTALk1c4s3DPP/ER8YvjnB0TGWbiz+BOQ1Ye7lxeugqLACwHPLB7kI5ZDTQUvcNKKRz
-	 A1K8ij3Idt3YQOUSYTDwggDhlwkiVBtAecybz7/r0bAR7hzJnXiiQRr9ZtMts34BpQPHl
-	 LXeMb2tMgh2sOZfqGkDlbdHoDSXVO06JH5hCW1NYy4jU/uDg14EWKoN7Tjmz78GKyuBT1
-	 ULLVS+XMvJx1MJRowHZe4rBIdyRIDxiY2/AUfnANLKNZoHYwiOBWMZFVeZ/OQ/N60zA==
+	bh=r+0gBhnsRM2lSKnNjQJm9ol0jw1AMnkzrf//TKDfgtc=;
+	b=2/S5stnJOcTDcnZfkI3Pv6B5YIdtLeR9qqc0zmPNy02cpTYxD4RbznFD23rKxS9OS0FH
+	 UI1PcHr3ajEPIx3QoE5LrxN1v6KEJ2XkPLV9l+djLWKojdq8iZIY/FGT6TdmHcWcxqUTG
+	 ppl7VKXgAk/TFz6qZ4SLAIRcQjFiF7T3+0QYMPR/IFoHvWo3rv8BaZoji16uPtfizJcgh
+	 5uLyvOvmLV7rOnfAwlFaUJvfxjPx8Szw910UsJjxvMtcPeD/RfTybGEttvlbDGl6d8KD9
+	 cjejLURX6ZSrBfWGZHC3k3ppH2yosTe5zqtQwSrzRThG6hmbYGcPC1NBrJB5Z3ke81A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcdXaNM0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HoM+HQTb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D256606A31D;
-	Tue,  8 Dec 2026 06:57:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A800606A32D;
+	Tue,  8 Dec 2026 06:58:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IcdXaNM0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A13E71F0092B;
-	Tue,  8 Dec 2026 06:57:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HoM+HQTb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70C541F0092B;
+	Tue,  8 Dec 2026 06:58:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796713028;
-	bh=0fBVkOr2i6cUytUJEym2x/7i11dRgv6cukB31tvagO0=;
+	s=k20260515; t=1796713091;
+	bh=r+0gBhnsRM2lSKnNjQJm9ol0jw1AMnkzrf//TKDfgtc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IcdXaNM0n35OZw/OpbXgzKiuNZ7Qa/A3r2zPtY6ZaBMYW0BTxevjNEVOS/wWMjsnb
-	 IFeX2BRViTNn7ZGi/zEd77X96fPoZC125IBK3DTz8GsFVwwH26gAyn70yemuwYGF6x
-	 b9DwajnmAHhCSLLNhVA8Mh1OyIDhLyZ8bIjmVvnrwPzUlha1wlkqSM8it9XsF/oKor
-	 GCu1eYcwmOBMufcc4XsvcKBpnZLPKmBAI/9gFXa11kVvZa9TiI1wg8MDlv48iAXk1T
-	 PN4dtkLsPlfwiH1kJ8MNFyKC7TjN9HDyLr93yE3OqdiewvH6paqCYWxNkocF+h2a1h
-	 keeeNFpNKSwDQ==
-Message-ID: <sashiko-outbox-255896@kernel.org>
+	b=HoM+HQTbb4XC2XwHhALn3I9KzozciqOwaHDQT9zBqvd3hEzqk9rB3oNoEFbqwztbE
+	 YRz/mX3agClw3txbbsxAlgeaoprj/+QZXLLjRZMNuyGovTno2mr1CXnzwGq951/WbB
+	 kpptZD3ycgDcmUO/NS+vqmp0ZXH1K0G9KhJyA4uyM2B0UwNu5aietlhc1q/15nBhXC
+	 HMj2ld65uO7q5EuwlXqSPuYekvq0bKsbQaeu1Hwo6emH8VDQCMmsaUHITMkgbEBz4k
+	 NmVOIvQQyfxYXJpTXKYLcvcfBC2xo9uLI2bJGan/UNP2Yc6iPCnLS/8POEMH7aEZWq
+	 Y3xl3hH6jfVQA==
+Message-ID: <sashiko-outbox-255898@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
+Subject: Re: [PATCH v1 1/3] dt-bindings: net: can: flexcan: add amlogic a9
+ support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "zelong dong" <zelong.dong@amlogic.com>
 Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, linux-can@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, "Marc
  Kleine-Budde" <mkl@pengutronix.de>, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
  Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261208064513.857997-3-zelong.dong@amlogic.com>
+In-Reply-To: <20261208064513.857997-2-zelong.dong@amlogic.com>
 References: <20261208064513.857997-1-zelong.dong@amlogic.com>
- <20261208064513.857997-3-zelong.dong@amlogic.com>
+ <20261208064513.857997-2-zelong.dong@amlogic.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
@@ -62,133 +63,50 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 06:57:07 +0000
+Date: Tue, 08 Dec 2026 06:58:11 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] can: flexcan: top-level registers lost after power-off or
-  suspend/resume
-- [Medium] can: flexcan: unconditional ioremap of resource 1 logs errors
-  on other SoCs
-- [Medium] can: flexcan: flexcan_probe() swallows core clock errors and
-  EPROBE_DEFER
-- [Low] can: flexcan: unreachable -ENODEV check after
-  devm_phy_optional_get()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: fsl,flexcan: interrupts listed before clocks in new
+  example
 --
 
-commit 09483ed02f34852ba5bf8d7794e689010ff8a560
+commit 13edaf137eeb89dd70962704e25a0affc062f9d1
 Author: Zelong Dong <zelong.dong@amlogic.com>
 
-can: flexcan: add support for Amlogic A9 SoC
+dt-bindings: net: can: flexcan: add amlogic a9 support
 
-This commit adds FlexCAN support for the Amlogic A9 SoC, introducing a new
-devtype, a core clock, and initialization for an additional top-level
-register block during probe.
+This commit adds the amlogic,a9-flexcan compatible to the FlexCAN
+devicetree binding, documenting its second register region, additional
+"core" clock, and example node.
 
-> diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/fle=
-xcan/flexcan-core.c
-> index e9b8226782135..ec910f75ed053 100644
-> --- a/drivers/net/can/flexcan/flexcan-core.c
-> +++ b/drivers/net/can/flexcan/flexcan-core.c
-
-[ ... ]
-
-> @@ -1879,6 +1933,9 @@ static int register_flexcandev(struct net_device *d=
-ev)
->  	if (err)
->  		return err;
-> =20
-> +	if (priv->top_regs)
-> +		flexcan_top_level_init(priv);
-> +
->  	/* select "bus clock", chip must be disabled */
-
-[Severity: High]
-Are the top-level registers lost when the CAN power domain powers off?
-
-register_flexcandev() is the only caller of flexcan_top_level_init(), and
-it calls pm_runtime_put() before returning.  In meson-secure-pwrc.c,
-A9_CAN0 and A9_CAN1 are not GENPD_FLAG_ALWAYS_ON, so runtime or system
-suspend powers the domain off.
-
-Neither flexcan_runtime_resume() nor flexcan_chip_start() restores
-top_regs, leaving timestamps (needed for FLEXCAN_QUIRK_USE_RX_MAILBOX) and
-the glitch filter disabled.  Calling flexcan_top_level_init() in
-flexcan_chip_start() or flexcan_runtime_resume() would restore them.
+> diff --git a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml b=
+/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
+> index f81d56f7c12a5..7149d6d1b2b6a 100644
+> --- a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
+> +++ b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
 
 [ ... ]
 
-> @@ -2106,7 +2165,9 @@ static int flexcan_probe(struct platform_device *pd=
-ev)
->  		return PTR_ERR(reg_xceiver);
-> =20
->  	transceiver =3D devm_phy_optional_get(&pdev->dev, NULL);
-> -	if (IS_ERR(transceiver))
-> +	if (PTR_ERR(transceiver) =3D=3D -ENODEV)
-> +		transceiver =3D NULL;
-> +	else if (IS_ERR(transceiver))
->  		return dev_err_probe(&pdev->dev, PTR_ERR(transceiver),
->  				     "failed to get phy\n");
+> @@ -223,3 +258,13 @@ examples:
+>          termination-gpios =3D <&gpio1 0 GPIO_ACTIVE_LOW>;
+>          termination-ohms =3D <120>;
+>      };
+> +  - |
+> +    can@3a8000 {
+> +        compatible =3D "amlogic,a9-flexcan";
+> +        reg =3D <0x3a8000 0x3200>,
+> +              <0x3ab800 0x3c>;
+> +        interrupts =3D <0 82 1>;
+> +        clocks =3D <&clkc_periphs 1>, <&clkc_periphs 2>, <&clkc_periphs =
+3>;
+> +        clock-names =3D "core", "ipg", "per";
 
 [Severity: Low]
-Can devm_phy_optional_get() ever return -ENODEV?
-
-devm_phy_optional_get() already converts -ENODEV to NULL internally (and
-its !CONFIG_GENERIC_PHY stub returns NULL), so this branch is unreachable
-and the commit message description of it is inaccurate.
-
-[ ... ]
-
-> @@ -2124,6 +2185,10 @@ static int flexcan_probe(struct platform_device *p=
-dev)
->  	}
-> =20
->  	if (!clock_freq) {
-> +		clk_core =3D devm_clk_get(&pdev->dev, "core");
-> +		if (IS_ERR(clk_core))
-> +			clk_core =3D NULL;
-> +
->  		clk_ipg =3D devm_clk_get(&pdev->dev, "ipg");
-
-[Severity: Medium]
-Does clearing clk_core on any error swallow -EPROBE_DEFER and other clock
-failures?
-
-If the core clock defers or fails to resolve on Amlogic A9, probe continues
-with priv->clk_core =3D=3D NULL and register_flexcandev() accesses top_regs=
- and
-regs without enabling the required core clock.
-
-Using devm_clk_get_optional() and propagating IS_ERR(clk_core), or
-requiring devm_clk_get() after resolving devtype_data, would preserve
-deferred probe and lookup errors.
-
-[ ... ]
-
-> @@ -2145,6 +2210,12 @@ static int flexcan_probe(struct platform_device *p=
-dev)
->  	regs =3D devm_platform_ioremap_resource(pdev, 0);
->  	if (IS_ERR(regs))
->  		return PTR_ERR(regs);
-> +	top_regs =3D devm_platform_ioremap_resource(pdev, 1);
-> +	if (IS_ERR(top_regs)) {
-> +		if (PTR_ERR(top_regs) !=3D -EINVAL)
-> +			return PTR_ERR(top_regs);
-> +		top_regs =3D NULL;
-> +	}
-
-[Severity: Medium]
-Will calling devm_platform_ioremap_resource(pdev, 1) unconditionally log
-an error on every non-Amlogic FlexCAN platform?
-
-All other FlexCAN bindings define only one reg entry, so
-platform_get_resource() returns NULL and __devm_ioremap_resource() logs a
-dev_err_probe() error on every probe.  Ignoring -EINVAL also silently skips
-flexcan_top_level_init() on Amlogic A9 if its second reg entry is missing.
-
-Resolving devtype_data earlier and mapping resource 1 only for devtypes
-with top-level registers would avoid both issues.
+Should clocks and clock-names be listed before interrupts in this example
+node?  The canonical DT property order puts clocks and clock-names after
+reg and before interrupts.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208064513.8579=
-97-1-zelong.dong@amlogic.com?part=3D2
+97-1-zelong.dong@amlogic.com?part=3D1
