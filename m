@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796762078;
-	b=l4zfOS14EpXecfhMHBSf/Vj+u6qxWKvW1I8gYxmtgzUXEByg0uhOAYf0Bk819d1VWJHE
-	 K5tG//aSbTqhBt73dsBXMctOYGZoQpQXrpVATCtFmktRswif4zfH45QvhZCnpmEzxLaqL
-	 QJ+zKUybzvMm02NFyOpz+p8be4AytqCI52LDM822i94+E3XZrR6Zs6oZBlLui0ZSKaVc7
-	 h4mwzXWOuwQtgOuM2u0hkhIStpTe7/iyuhUSKpxkVTOSC0bIP7eH/i13SLdyrCxI+WbjR
-	 qMEjivbelSYSibcgsNC2d2nyduxWmXONf6gPkWudOLm6tu10xeL/NNfTALY5dR1Tigg==
+	t=1796762087;
+	b=CuEyO/YGB1NerN36qe30s6NGzH0ldgbnN6YT80XzpMJOWAHMx9a0sCkqOHIhcKodb0mW
+	 y1oHlixtyJDWWRGOE2ptHilQPjy8X/tantvIC+r9dNvg7yvvCUh9np3GrQfgG/NJT28I+
+	 gzxvzE3W2ORLzM7q9yi3Vt2X694KfhM2tsHelPbg5+5g5kH8iA1UhSypx08NQFUZ0w12I
+	 PvXwimKWLpE3LnwMoW0S1IxFjVmqF2kvzd4WEIOJZwbSXuEdx6wlsJ3i88fX6OICRG/rF
+	 T00MVBy8i6U4kimFV4XwbHmP7unAkoE2SpEkGr0eQecxsrtoTD662zpWu7Ka8y4mD+Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762078;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762087;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=p4kfftWPcwAtlJrVdQSLbTtepZEGlz3zNA6p/0cc7Hw=;
-	b=NS5mWmX8CTx23vhvikFohgSDbhi6pLMj1FilgxThlG7084zxMvQXUYeVhMySi6HTOVUU
-	 l3NluWXag5afzlzaXofdiyuYA/Y7wkRlcme0NNJgFI5EGg6EprN3s3g0lJWi2dpfxrFjE
-	 MGn7ip7wAb/0+re18Zp5xFHoLym6sNdj0nmPrCt4faWhCu6TqrnhnZlMZI+imaKllFsMn
-	 Ujimj0vAfItDMBsAAHfJmztqYSRWmYDBcLDsoXEIPdzS7GGzoLgcTL13jx+GuJeJIlP3k
-	 zMVAysiGN5oCtanCUI0Gp7IB/kNMMF24J69KiunQpn5OJCiM27mp8nzpwXanVhR80QQ==
+	bh=bKQDzDPb52HkiFsxq1X7shpvLx7UIaNAzkc8KSEbd9U=;
+	b=BButGIIrmR/eNBltCFlcPKbT1AcZ/I5i5AmEPQsZiFpBkDzyqJOk1EX3jfvCCq2gCB9Y
+	 PscT6+eFFQkTtGqLphFOo8xM8VGjhas8mrAgJdo1UNMZEq8Rok/scbhfgOeOClR78gFo/
+	 f/u/uDmFZ2n5eG02y6JrQvM6VDt3i2LrSFPXSPeYfqSURb/FrkHg4Lcv/D4rDPd1p8AJf
+	 2iZCw6xfCSwRx9VM+KYVy6DOnUWopzmyLhYDGpMgindwHmT1aIONPoMTb1Oky6UD8ABrs
+	 ialkEZj/b2jgoHdWtHZ6/LSWv712TKC13qzCud+rSlAAmz82uDRli+hU/S3bYTMG7/g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Npa1CSp8;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=KaCvQ3sr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 035C7606A333;
-	Tue,  8 Dec 2026 20:34:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 035C7606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A39DF606A33E;
+	Tue,  8 Dec 2026 20:34:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A39DF606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Npa1CSp8
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=KaCvQ3sr
 Received: from pengutronix.de (p20030102af17cb00a0c5f6d9cd7f933d.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:a0c5:f6d9:cd7f:933d])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 25E87200F45;
-	Tue, 08 Dec 2026 21:34:32 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D01E4201923;
+	Tue, 08 Dec 2026 21:34:40 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796762072;
+	s=20260414; t=1796762080;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=p4kfftWPcwAtlJrVdQSLbTtepZEGlz3zNA6p/0cc7Hw=;
-	b=Npa1CSp8+C5i7/meQeT+e5ITayR/jZVZMvU0IwbQt42miWj02v5o5BRDRFmEreL9wzVSTB
-	rc8dnSh4CEoGhTp1/iwEfp4yPZ7n96jHhlWkm9Ldli8gbK0sSE65SAjlRoHXZyub7XxT3W
-	rh9bQLn3xqZU4Pm9WfcT6oxIpWdqBoNKhSmKsf2Q1JFMMMLgq3JwZ/l/Dvzz4eAgYB6h9Q
-	uzfK+mJuwyxnifhduSgkY/gtMeGHtrRUKlpqoIWQy6tM+KbgSd1jpYVOMCpUeD6Hm4Zjyc
-	wtsAKlQeLFrwcK9RjvBzkccBkUClhy2BV7/6tVEP2+UbTtxc9nxTDuHKa0RF9Q==
+	bh=bKQDzDPb52HkiFsxq1X7shpvLx7UIaNAzkc8KSEbd9U=;
+	b=KaCvQ3srea+xr2AZtB5AHMoDoU5TW97zCI7bryjXnm68h9Mg8qyei+fanTe+B/TbtlfHp/
+	TE8v1rzSMHO5+9GMv6xHMIrmdLfWX++4f3ouXkn96njvBmhzFkhVrioSsVaRIlp95bq5Or
+	ZuJtFqC1sTNLibHP1a3cX+iQvPO6oa9wj5QXthtv6mOXmXEVktXKW0ho2EYN58C8sv7wsy
+	7QZP/oHl+vhzspFngm0JKRuVTnVgqA7Jr34e3SBmJn59br06++AiacZRvHmMqR92y5famS
+	dFlfKfLMXwYvqxYdh10ocnsChpGmX/mFtytkPm8BvJ5C6q1NteDNvLxcSfzmhQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796762072;
+	s=20260414; t=1796762080;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=p4kfftWPcwAtlJrVdQSLbTtepZEGlz3zNA6p/0cc7Hw=;
-	b=BLjC/phubsg00nmS6faOZsnLcIv+FQ47Bstw6alUunqabkbdgT1/mmga5r8ZASTOZJPJel
-	QeFnV4L/AUlQH9xXktS+wPZ1dzJZ5eMKjQYcBYcXlpVyTNKybNi8hStYEs7Osy7in13anR
-	Nf4ZJoTohi7zt63m6I8ne2n4KDI0qp3UKEIMzK2WbNFpz7dh+6cX8GcuI9M0GhOSqAlieA
-	qTO2dBUhWr6VlB1z8vNs03yeZqeXwlNoIu+LRBOK/LBq+lMg+9yapA9kns/mFspsrOAyLj
-	hQ8eIR7nw8yZLZw/AeW2My9aJe03u9FWxkC2lyOsLJ2StY12XxFZMTNApLZOfQ==
+	bh=bKQDzDPb52HkiFsxq1X7shpvLx7UIaNAzkc8KSEbd9U=;
+	b=MGdEnv33F1e5+7VupgsDy+tWrj/6PQNICEq9zQ/XLbm6NUgsE77qzXC2X2PHASpDEg7NU+
+	494Nb7TlLBVKC7UPWFQFR2qOnDAfw82wnOtZK3kWBNygF+BrlFYmZ66Vn+V/33H4O1cbMr
+	R0sMM2uB4ekCxI/TazSIgBuVoVfbnjnM5+y36uuHi0iQvMFsZKpmY5c6TsGqxLPVh3diKa
+	cwJkKNE7lwDdBuzrjt73Qa0EPf+yZ9N8vQkWyc9VntedsvcW7bmH4lNrW/78OeUmx6JOOy
+	tXMv1j+l9tPdUfsXHZo2R2Ckf9UfuU5aws/20ZolQ1enCt6pLLY4UewA15MnSw==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796762072; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796762080; a=rsa-sha256;
 	cv=none;
-	b=XOs0W7ordtJP66sx5ttZoJ2ipZdfRcql7sz/+19Go+kb4KDNwRorOouXAdycRKQCVzTcel
-	jcKa58lbGQl+d5upwX5AGkXOV8lgcBnwKBabEv0TnDF4ABRH6KwbAnonkCQwZvn+4MrOx9
-	2EWkWKo5ZKsinYeVUso/5S6FSY86T5qe0Ul4qOJKak2qiYfrTb52LACQlrK3xZgeh+bDrD
-	BaRMaK5QblTPOHzh+bfHDUUKVLg9KjI98CR/g+wpNR0kheZTWh5LP+s+C1YYjLh5uA03FZ
-	75x7/W2x1qp25ZeC6bluG0BRDjQhiIb7Cs1lNR6zlslO7sksi3dBWxmNJY9vug==
+	b=G5+QEQcXOSeMlEueK3xPKq9q09A5dkYHUYqMKZ2xSS8u2nvrFF8vVQ0PL7a796p9KtUrcU
+	IrhiSMSd0bwOCBDE6p9e1zCa3UgLFDWMr7ErCIp3UHjvIf0VfC3D7nXdgFJik6t9XFJ5kA
+	emQvelOwQweHt3dTAQt3YHQZNNZY40BxijNXc816lwq8S15aqPF3iK2DQ5iTJwvLa7rd3G
+	Mx5SBk5unZ5FMsMRz8nUAG6gf0vLpvEBg+uqxRXmhySnCcIg+x+gBakr1KZMISt857Ye21
+	MbfUQBqIzgADJIykdZZsjw/EzTODnXNPEKWVKwKbSYwyKI4t3JhFh83R0x8vvQ==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -80,9 +80,9 @@ Cc: davem@davemloft.net,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 20/33] can: isotp: reject reserved STmin values in CAN_ISOTP_RECV_FC
-Date: Tue,  8 Dec 2026 21:30:27 +0100
-Message-ID: <20261208203310.3507667-21-mkl@pengutronix.de>
+Subject: [PATCH net-next 22/33] can: isotp: drop frames without N_PCI
+Date: Tue,  8 Dec 2026 21:30:29 +0100
+Message-ID: <20261208203310.3507667-23-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208203310.3507667-1-mkl@pengutronix.de>
 References: <20261208203310.3507667-1-mkl@pengutronix.de>
@@ -99,102 +99,37 @@ Content-Transfer-Encoding: 8bit
 
 From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-The STmin value of struct can_isotp_fc_options is sent in the flow
-control frames of the receiver. ISO 15765-2 reserves the values 0x80 -
-0xF0 and 0xFA - 0xFF, but CAN_ISOTP_RECV_FC accepted any value and the
-reserved values were sent on the bus.
+isotp_rcv() reads the address extension and the N_PCI without checking
+the CAN frame data length. So frames with CAN_DL < ae + N_PCI_SZ are
+processed with the data bytes beyond CAN_DL, e.g. as SF, CF or FC.
 
-So far the STmin value was intentionally not checked, as stated in the
-remark on the CAN_ISOTP_DEFAULT_RECV_* values in isotp.h, so that a
-CAN_ISOTP socket could also act like a non-compliant ECU for testing
-purposes. This was a bad design decision in the initial implementation:
-a CAN_ISOTP socket should only send flow control frames that comply
-with ISO 15765-2.
-
-Flow control frames with reserved STmin values to test other ISO-TP
-implementations can be created with CAN_RAW based test programs.
-
-Reject the reserved STmin values with -EINVAL before the options are
-applied. This intentionally tightens the uAPI and is no bug fix.
-
-Update the remark in isotp.h and document the rejected values in
-iso15765-2.rst. Additionally fix the name of struct
-can_isotp_fc_options in iso15765-2.rst.
+Drop these frames as N_PDUs without N_PCI do not comply with
+ISO 15765-2. The content of the N_PCI is checked afterwards when the
+specific N_PDU type is processed.
 
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-11-9048c0f3919d@hartkopp.net
+Fixes: e057dd3fc20f ("can: add ISO 15765-2:2016 transport protocol")
+Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-13-9048c0f3919d@hartkopp.net
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- Documentation/networking/iso15765-2.rst |  5 +++--
- include/uapi/linux/can/isotp.h          |  7 +++----
- net/can/isotp.c                         | 12 ++++++++++--
- 3 files changed, 16 insertions(+), 8 deletions(-)
+ net/can/isotp.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/Documentation/networking/iso15765-2.rst b/Documentation/networking/iso15765-2.rst
-index 7a0adbcc0969..e0f7df0a6043 100644
---- a/Documentation/networking/iso15765-2.rst
-+++ b/Documentation/networking/iso15765-2.rst
-@@ -243,7 +243,7 @@ where the ``can_isotp_fc_options`` structure has the following contents:
- 
- .. code-block:: C
- 
--    struct can_isotp_options {
-+    struct can_isotp_fc_options {
-         u8 bs;
-         u8 stmin;
-         u8 wftmax;
-@@ -252,7 +252,8 @@ where the ``can_isotp_fc_options`` structure has the following contents:
- * ``bs``: blocksize provided in flow control frames.
- 
- * ``stmin``: minimum separation time provided in flow control frames; can
--  have the following values (others are reserved):
-+  have the following values (others are reserved and rejected with
-+  ``-EINVAL``):
- 
-   * 0x00 - 0x7F : 0 - 127 ms
- 
-diff --git a/include/uapi/linux/can/isotp.h b/include/uapi/linux/can/isotp.h
-index 7f9fb59bad71..8b1cf7cc68ca 100644
---- a/include/uapi/linux/can/isotp.h
-+++ b/include/uapi/linux/can/isotp.h
-@@ -154,10 +154,9 @@ struct can_isotp_ll_options {
-  *
-  * We can strongly assume, that the Linux Kernel implementation of
-  * CAN_ISOTP is capable to run with BS=0, STmin=0 and WFTmax=0.
-- * But as we like to be able to behave as a commonly available ECU,
-- * these default settings can be changed via sockopts.
-- * For that reason the STmin value is intentionally _not_ checked for
-- * consistency and copied directly into the flow control (FC) frame.
-+ * These default settings can be changed with the CAN_ISOTP_RECV_FC
-+ * sockopt to behave like other ECUs. The reserved STmin values are
-+ * rejected with -EINVAL.
-  */
- 
- /* link layer default values => make use of Classical CAN frames */
 diff --git a/net/can/isotp.c b/net/can/isotp.c
-index 4352cf3e7e0b..f7bb3e54d28c 100644
+index fffd33935f83..e662d4972d65 100644
 --- a/net/can/isotp.c
 +++ b/net/can/isotp.c
-@@ -1794,9 +1794,17 @@ static int isotp_setsockopt_locked(struct socket *sock, int optname,
- 		break;
- 	}
+@@ -797,6 +797,10 @@ static void isotp_rcv(struct sk_buff *skb, void *data)
  
--	case CAN_ISOTP_RECV_FC:
--		memcpy(&so->rxfc, val, sizeof(so->rxfc));
-+	case CAN_ISOTP_RECV_FC: {
-+		const struct can_isotp_fc_options *fc = val;
-+
-+		/* reject the reserved STmin values 0x80 - 0xF0, 0xFA - 0xFF */
-+		if (fc->stmin > 0x7F &&
-+		    (fc->stmin < 0xF1 || fc->stmin > 0xF9))
-+			return -EINVAL;
-+
-+		memcpy(&so->rxfc, fc, sizeof(*fc));
- 		break;
-+	}
+ 	cf = (struct canfd_frame *)skb->data;
  
- 	case CAN_ISOTP_TX_STMIN:
- 		so->force_tx_stmin = *(const u32 *)val;
++	/* frames without N_PCI (and AE) are no N_PDUs */
++	if (cf->len < ae + N_PCI_SZ)
++		return;
++
+ 	/* if enabled: check reception of my configured extended address */
+ 	if (ae && cf->data[0] != so->opt.rx_ext_address)
+ 		return;
 -- 
 2.53.0
 
