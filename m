@@ -1,85 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796714256;
-	b=B5UATm71ufSKeYAm5E2/d/LEbuX851L1yhT4YJGucSz1IFO8SDsS+aZt5sBHwTqJF3W+
-	 H3VOug65ZaINxYsGvvhBeEThCVXsXAP8LIFQfSie9UrqwBz+pInocziEeuNzq5Fg2wpHA
-	 SPD7A1oucF1B+MrzLtJph+fdKoWXYjL5v+5Bg14ASqAYIuvTaQ9DpZYv2PEJJejdJTHUt
-	 M5khcNFdF5TMRHB6UP9DM+ttx+QPCN819GPHv8pUyGLImmjHFxd1rq99P1kELsciHe0QR
-	 eeW0Og8R+ZNf+tjv9wiBqSpn5nlVSd5IdXfUCMlFJi8I7E9WB1DDzI3hxqeVJutn3oQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796714256;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=oCPVyrxk7kseKgmCocOsJvDDypLDBIINZ5t8anHnuB4=;
-	b=CNoZygx+D4tFgEB8I/nUzGwTy6sa9LSLGa6LVrdWfHIwVWOS1r1Bls5FAi6hpNgVUN8Z
-	 INoDCzFhRGcQkkN3ni0D2Zl25KPW2+mRBURIpkkMfQEextrDIZTW5ednwV8IsQFYWNcM/
-	 J9r0O6M3uLpZvBW6GWvkkkaATSS4GOoqTGlDgPUOdq35zXXaZwb7GN/bPwV5drlxSPQS9
-	 Ek+LNXBAWrGY8UG4SCS5EttPE3E2z5FQsVe5zMCDRfcMcX4c2K3LfWYUNvepkKsnDzNyH
-	 AOHbcVuG4djMEkrhVeB7k43Qwkp4vgzLG8okaqudKi/HjeVOyYcWdmWqyRFWO9RjFlQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=I1WbGQ+B;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796717721;
+	b=rj9osR197Ami+0o0oyrmRo3L85MqXNKKIkhwQgdL6QUAgg+/nSTq37BqftFuu2CLDp0o
+	 ZQLbyPufcoIn2tL5JanFUfSmmOGxm+//CPX9VH8PXWCrd8MqDu/kWzrpqBfA8LkqA1akd
+	 OybTSBB/9MONulww/gcb8h2gN4EyNsCcYyIUCRSl8UqvoXdnddygXi2lXhcvzt0RL6tJM
+	 qhG7zaMVAwcAAq+8nb7WqRw/2QZvDKd9wShTHN2vzSdtqWzGMKuC6NnJ6DYx/lFi5nDAX
+	 nHRMCZxuZIBNRFVVlDOuXTklvAOBLJH2xx0sVYx+jslUhjpxMgafvwJMfdZVktoGJsg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796717721;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=D4oYGnAaY51gmprYigCzXKsW2fZLfnVwGEZCU2WW+UQ=;
+	b=U99VX2Tyg2HCOX4LjcwzU4qM24o3A0RO13836gb0xYzJ68IGzCXgEMeHKrOo5AlL++ro
+	 u2MZXySCQMgCRPKOFEF8nzwSspkTmH71v9HHtr3TS82k4O7ChBo94b2FuBR5Mf3nyyAuz
+	 FerWlNcpgDmpRu7Weypb+kpHurHn2/AMGFOopaztV+exzGbX0A+OwjnqZ6nTV2skRV2Ce
+	 fDYzYalBO7VQY4KzajDQjL3cuQeAQYGLTUmq4FXLxRdZusnCnolD8hIvPM35+DU2R8mji
+	 aY1ETeega2CRTBKWBCj8tRuUAcCDcT15o3cCaimdag3huEp6T1YHBFQ4lbwvU3x4rXg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Te8sdebf;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ERCFkFKu;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1786F606A31D;
-	Tue,  8 Dec 2026 07:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1786F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 513B3606A32F
+	for <linux-can@vger.kernel.org>; Tue,  8 Dec 2026 08:15:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 513B3606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=I1WbGQ+B
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 6A76D205BD6;
-	Tue, 08 Dec 2026 08:17:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796714252;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Te8sdebf;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=ERCFkFKu
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796717720;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=oCPVyrxk7kseKgmCocOsJvDDypLDBIINZ5t8anHnuB4=;
-	b=I1WbGQ+BhveOhPx99XNNUZc1dXZi/URaEN9xhTcqSilKqPHHKGravwkvqGaSetCfidOh9S
-	zXpnv8s9Vcf2PK3A5izWMJI9xmWMtUUn0M0ylQLAenYPmcVkGI1AzAkqXp8XZV99Kldj1g
-	vqB61Mmb3R0k7JtfikAFOCfkXfCVUlq9jcDL4pc3gJJc58gzIqR4MQiR64Dn7f5YTOK+c9
-	zW5zfbwBT6Jv3Np/WVqhBjRYyY391P+PyJZBPIbEsNc7Be0xUFQxHonVgh0c0w/9a34Rhr
-	Q6kYDZn6bWt3l7Oeg5mSnNPomfBFk5V93jWiOlYC8vW/KuQgzz632YxUFvtMrg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796714252;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oCPVyrxk7kseKgmCocOsJvDDypLDBIINZ5t8anHnuB4=;
-	b=O7AwGSINdww08rPzn2HhKqMSrfPSkysBFm/1B/7mLBhv8DdTjunLeEcsUda1sRIn8Vcz34
-	78ATQZDG9CvpHYX4n4JcH5f1RQrKjfZzl0adKFdKLcbGiBDN79YheoIQv7lRWdHdon7ZAf
-	klY3JD6abONQXg99CKWIqcj9IDVbn+oVMmE9FsWLVWW8UyNJFejSVRf1W/JVJTX4/vctQB
-	3REaOC4GG83Fsk7sEpzkRCkX/TqIRPCP99c1xuLtUkHKpHmOPEQ5F+oQh4Tyg1trG8v6+0
-	bcSaRIOuBrmBjFXwUPqO1Loptk/YSsd1qe8k6Jn+dS1l58TPtZ6CA5eyZXWGLw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796714252; a=rsa-sha256;
-	cv=none;
-	b=c+D88kmeOAq8oeRvbr80bxNP5Snnkju6SwI0smyzEumr1WdiUKlMW/3u6ct46NyADMsi9J
-	xhSfIyuiUiX7Jc+zqjsSeWlBQxx09NLfGb425qeNQfdnHYMDaROnEj/1uI8HNSEcsuj91q
-	OjtK/Juu11YjE6ZQTfYeLUrLPI5S0v2LERg21T9Y/I2K8K+c63rw6P4emvvdcmr3MLJ/yQ
-	QWP3McWd5vqZ6fxJH2U89EWcZB/xqwDDyWMzP2QmbhKr0+TWCo+8zUGOKx9LK2u1h9xpwa
-	Cv+/qGT/7XNVy3fhpXbdViqIGrzipE5cGXC4tm9a4WdjYGjDTyU7adoO+me0/Q==
-Date: Tue, 8 Dec 2026 08:17:32 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: zelong dong <zelong.dong@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Vincent Mailhol <mailhol@kernel.org>, linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, linux-can@vger.kernel.org
-Subject: Re: [PATCH v1 0/3] can: flexcan: add support for Amlogic A9 SoC
-Message-ID: <20261208-solid-adamant-panda-13e51f-mkl@pengutronix.de>
-References: <20261208064513.857997-1-zelong.dong@amlogic.com>
+	bh=D4oYGnAaY51gmprYigCzXKsW2fZLfnVwGEZCU2WW+UQ=;
+	b=Te8sdebfkwfLDjEYDMjQpLnL51etJTtcbXYo4ZXO790yMyloN/MqcZpOUIivrruo5r32+0
+	jgf3mMed0J370+3uFsU+2hb5Hs+rbzE/W7e1ohk0mrYMc8zlUMxHEx/SaAjJbEIjuXvHG9
+	J8IPg+/In/LBfW1j99dkztl5HS7DVYM=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-171-NBS3O3j5NY-DlDkGh85RSg-1; Tue, 8 Dec 2026 08:15:18 +0000
+X-MC-Unique: NBS3O3j5NY-DlDkGh85RSg-1
+X-Mimecast-MFC-AGG-ID: NBS3O3j5NY-DlDkGh85RSg_1796717717
+Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-4deca7972c7so153501f8f.1
+        for <linux-can@vger.kernel.org>; Tue, 08 Dec 2026 00:15:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796717717; x=1797322517; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=D4oYGnAaY51gmprYigCzXKsW2fZLfnVwGEZCU2WW+UQ=;
+        b=ERCFkFKuM5FDflDuYUpk0oSz/FXigq/5eJ/r4zog0XPPQvP98CXMiMpRiI0XjRNjM4
+         ZoEIuX3QrJcUK4I/kDKNqWh30cTQdD3xwS91aGBhv/M7fSR3kXrkd2g0cCkNat7WbzaP
+         wxsADwiBuipmOBrmaBjx3iDHBdfKSsJRn1KdQ66MFIfZv3yLKytdJAGlkmg5lHfcq9En
+         taW0Jk0GRQp9KFyi6/jfzvPluVKg4oClPdUP9t+KdOPxGnBtrqPbMFzdxtpcikY9HOba
+         YSnLmhzKl9yEv5WwUqHfczeAWzbNYDai3A5cTX/BWRcZjZUuOntMM4aDOcxFTImT6qt3
+         PC6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796717717; x=1797322517;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D4oYGnAaY51gmprYigCzXKsW2fZLfnVwGEZCU2WW+UQ=;
+        b=l/N1AH1NCKveqLRiiLo/aFD/jAZolJbwJ/4hPUCdgG3ktzY9HOGi4wkAJHaHNyEKZS
+         lXdR3cNJ3pGI8aXhBir7G1beNgdNt/7CRAPGTyYdAYDi5L2EQ/SwQkFW7O0piYxVvJpU
+         0uhuqzXknEHIrMASvHxIo1UA6S1R/5eUBnX0Kk+0XHeLh9RhJsNjQBAGDxKx7WArfER2
+         BKRYbAG5ZTc+Dv9r35afwQV5iSXAdPrnYuI928qsdxqUvJaQQbPURhr9qGo87u5X2O/F
+         hFzNDXwpNV83IKv/drNsrzCXPVfPPTB1K12mtZAtvPgJbebFqIiP7Pr0cPLQxOX0WoAz
+         wvLQ==
+X-Forwarded-Encrypted: i=1; AL+hErHehX24HjJ8HFsy5Nc+eCKiceIr0CDIFqHeDwvmtJbFuDCyjnf6aU0zOUVon22HlIpUinTPm6gsX3Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFugiMrlO58lJ1PVPugVOisxJXlghV4KcZVOMJjXHgFFH8Kn2e
+	zyfLmYX9h++qR5+EEMPuYgxApAn3A2uoF5IOtqlVfq5qiQq40AkOzu4OOSh2PhlHT1Ylro7gUSM
+	6Zumb0w2ppcUEaFGbzEF3Ju2yFn8HgwIZp7DjI0c3INl/e2EdV4jbMmC1uyvfcA==
+X-Gm-Gg: AZFdTZf/aboiEkpGFoHJQ8KWKjqwNP++2ZX8cYGhc9stXjjsqOUPpCL9LpfXhgA9ZhC
+	o0RS5tLYMnZmlh1jhcHzuK1ZzyYxqbBfUAFE9NiM86HV3SBqgy8jWh8lSPbWnZx8ZpX4mXNDAff
+	mH36Cr6+RqVFXVXiMIhARTFQWm8ImFHKXp+oOMPlXxp7YXMipIwAyUuOD/I7xl3kr7WgmDEsxR/
+	EIDm0+WQEGhma85Q9j6TUfnJaD3PNu3dRcuRCgDo7CgdDP4POtoNWJJJ5FIyWjPMBaqYrq0lBYr
+	ElJ0auLn72CtI98fU2r8ByR91xcJ47AU5DHLTnRIoro43YuB8406Gjh0OqlBCpVUplgfkg0l5nT
+	RM0Na0JLz5zcrdJQgxaDZhJnvRto1Fm4ouH9veBy2/XKiyYXS0e/FKwct7wReim1JovXEezzBZl
+	XL6DC7mI9NxLlIssXWC/fOJLFn+JZ8b1TXkkHtDRAoQEE=
+X-Received: by 2002:a05:6000:4b1e:b0:48d:ff71:dd87 with SMTP id ffacd0b85a97d-4d1e89e5b45mr24189575f8f.17.1796717717034;
+        Tue, 08 Dec 2026 00:15:17 -0800 (PST)
+X-Received: by 2002:a05:6000:4b1e:b0:48d:ff71:dd87 with SMTP id ffacd0b85a97d-4d1e89e5b45mr24189527f8f.17.1796717716580;
+        Tue, 08 Dec 2026 00:15:16 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8e0bsm30866284f8f.38.2026.12.08.00.15.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 00:15:16 -0800 (PST)
+Message-ID: <31c314c2-2bf4-40be-961a-107a45475220@redhat.com>
+Date: Tue, 8 Dec 2026 09:15:14 +0100
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -89,49 +112,33 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ya4j6r3mrnx5ms3a"
-Content-Disposition: inline
-In-Reply-To: <20261208064513.857997-1-zelong.dong@amlogic.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 0/9] pull-request: can-next 2026-12-07
+To: Marc Kleine-Budde <mkl@pengutronix.de>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, linux-can@vger.kernel.org,
+ mailhol@kernel.org, kernel@pengutronix.de, linux-kselftest@vger.kernel.org,
+ fmaurer@redhat.com
+References: <20261207190408.3269333-1-mkl@pengutronix.de>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261207190408.3269333-1-mkl@pengutronix.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+Hi Marc,
 
---ya4j6r3mrnx5ms3a
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v1 0/3] can: flexcan: add support for Amlogic A9 SoC
-MIME-Version: 1.0
+On 12/7/26 20:02, Marc Kleine-Budde wrote:
+> this is a pull request of 9 patches for net-next/main.
+> 
+> This pull request consists of 9 patches by Oleksij Rempel that add
+> self tests for the CAN J1939 protocol.
+To be sure I'm not misreading this one - keeping up with the
+incoming flow is hard.
 
-On 08.12.2026 14:45:10, zelong dong wrote:
-> From: Zelong Dong <zelong.dong@amlogic.com>
->
-> The Amlogic A9 SoC integrates a FlexCAN controller. Besides the standard
-> FlexCAN register set it has a second register block holding the top-level
-> controls (version, DMA configuration, timestamp and glitch filter), and it
-> needs a dedicated "core" clock in addition to the "ipg" and "per" clocks.
+This obsoletes can-next 2026-12-06 that in turn obsoletes
+can-next 2026-12-03, am I correct? Note that you don't need to
+resolved any sashiko reported issue: when/where it makes sense
+solution could be deferred to follow-up (especially for net-next)
 
-Thanks for the patches! They look quite good. Please fix the sashiko
-feedback.
+/P
 
-pw-bot: cr
-
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---ya4j6r3mrnx5ms3a
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxevCQAKCRDMOmT6rpmt
-0v95AQDlz724qOHQg9wRx0cbyu9gQY1sGUbZZPGm2oy8Z8S9agD+LXlDQosEOQee
-9go2qHoKtW24I8A+qW9uhdGNqGznXQ4=
-=LHVq
------END PGP SIGNATURE-----
-
---ya4j6r3mrnx5ms3a--
