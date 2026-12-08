@@ -1,56 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737397;
-	b=XYk2ugcGF9YA6+C/NvEoqbRzbVGn0zVXwSVi547ubbTcAchz6tCHmuinyFnJhYH4RYwC
-	 HPn62raowNzZjtSlq0ZWKwwdfqfrrXJnXeB6IQCYyafIBKG9Wq3ONQ8V0AFDbXgI8F6ag
-	 AfrOHoIMINI3MD2RcaxpBFPvW2leqfZZ+cSaTJz4YWVYX0HYWgGMwo3GlImnEXYhgJ3w8
-	 g4sg3n0xqn12kj7BOn608lfXJUHH5tb73oOyJx7cJZm9ePF7XlIQy2PseyKINaecbAY/X
-	 0y+aGAC6oqOz+FF7kqjYbDIr1ib0/e0Y5LJrxrrrAg81MucDwgfAJ6hksYH0QkCZQXQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737397;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=JtJo+UDkWDJ64bYBYoNlSE634zrlJ9p5BPkUyy0rKIE=;
-	b=zDhYAWSpydJBOTHggDfS1UH1dC7R8WjXIjr6QHhuJmCKUF6n0vfDca25POYGRnkFSgWY
-	 eVmkpQ8mlDPdELlB9OZ83543CpvSPF6Tk4wrF54iJOAl+hW66kVmMipxnQKSUw3rT34us
-	 UH6EADTHNeqqyaK617t011+MUaEE+WMj6WDm1H06Fqbl8C0aWmi+EMxE0rrlMsjMee7Mc
-	 AArR3qFprcnQHNJiMAuDHZm89g+83imW/te0ZXsDRhUvdF1XNHZ22pqSI0jAo0KUizVN8
-	 Ge79XSuuAqUf3RTADksyz56lJXfgUwHVX9i+L+gKNg+u9Ul6xq3hxh/9Zt9JjXAAmhg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z2A0R6rq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796737759;
+	b=ZbHPid5I/jw1eeozx/wjMXQ5+Ocnln0E99I6EH//gcPodmYq2DSUkg4HzZSw4OFp8SBU
+	 zCsZ/xfvDAOTy9o09QYYS3Pt5bZAec4gApWR+Fia4u8sUboScDCeLtYW2DmrGIe0CxJ0D
+	 Ssc59jFzj39Wv8rBt5qidgXb+w9Dqw08WYpibdVa/qrTPSvms3oMHHtjfF3s/WACKhwjB
+	 sHhF+5fqC8GsnrIpYnU6FtmgI9dTzI9bFU+jVHJvLHfo3GTtIcQ4f5xzl80nN6olavejc
+	 2R56EwyhKVvuvr1/bIk1KfsAdSGviPxIdBatkYfpDM0BDN2RwTjX+gBgI7wOi9JwosA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737759;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xzTAPORYsLiziWAV3iizClwi9Fs7mT/MijmJQFBIJOY=;
+	b=lVSfhjk9lpQRuGc2uxHvg0QMUehU8S7V/Aytfs8Eo4lTETyScXA2CCWVl9/LcVQ751rw
+	 LS+Nh8dXawzH3AqLfCDXfEpPx2wxJ5Yyv3iQ+Ba5xh9Ngob6nf8eKMfzTcDT4dwmioQn7
+	 V+F2nq558totnDvMXMYEJgdqWoGxVEmYf9coqA7CBTZC/lW0EZy0cLCnqD+vwejjIAxbw
+	 gMYF3lwRUz5uZtKfKyg+npiuf2/Vvd9BPzjUgWsCB/Z8WyYW845x2h619HD0m+8oHS5lz
+	 LNwBbwcR1KEagPKfOCJ83rLv4lEj3J+L6MvAKYyJCzmrGCzhsexKQsr/xmusr88h6JQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hartkopp.net;
+	spf=fail smtp.mailfrom=hartkopp.net;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=CtUcYoGW;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=phcKywQh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.169
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [81.169.146.169])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 459D9606A31D
-	for <linux-can@vger.kernel.org>; Tue,  8 Dec 2026 13:43:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA5F5606A31D
+	for <linux-can@vger.kernel.org>; Tue,  8 Dec 2026 13:49:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA5F5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z2A0R6rq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A22371F00936;
-	Tue,  8 Dec 2026 13:43:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796737396;
-	bh=JtJo+UDkWDJ64bYBYoNlSE634zrlJ9p5BPkUyy0rKIE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z2A0R6rqXHBAfdVpczW8a3MDPzfEC3a6rXqQTMBZN5jVH2oMfGOPV67Qw12Vu1jpA
-	 m1IP1livNFYSBLhAQexeX6B5z/c0/gkNaq6BO2Jj/ZyiIdiQ7V472Ebnr4bv/eyPZh
-	 IDyE9l/dIv/ecoyl3ImPvHWCFGXoIqFgjZjO5A0jR3xpq22zKRtKMtGuXe/E9dExH3
-	 oGbCCGKdbRzTj8emY9gYhIvmSBn8m2BgAOWZbTkQalm3L0Z+56QIUkLnFtGCCJbmHt
-	 9vct6XcOqV1fZd0tW1eshDRBX6CNSeStSh8aSg5+eqkai4AMntXyATsYTUpbok2w7e
-	 ZW0LnG4Of4mvg==
-Message-ID: <sashiko-outbox-256650@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v19] can: j1939: fix "struct j1939_ecu" refcount leak
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tetsuo Handa" <penguin-kernel@I-love.SAKURA.ne.jp>, linux-can@vger.kernel.org
-Cc: "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
- Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <92bcfe6b-e058-495c-a5ec-9e6956a68ed4@I-love.SAKURA.ne.jp>
-References: <92bcfe6b-e058-495c-a5ec-9e6956a68ed4@I-love.SAKURA.ne.jp>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=CtUcYoGW;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=phcKywQh
+ARC-Seal: i=1; a=rsa-sha256; t=1796737747; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=JSfxy/vk8M985VR1nQoLii4ab/1ff8rt4G0orwFRz90Zzl8A8u2fdg7w+LFwzwrkxg
+    NeAaw7MdtT3mj7VtNODX7aPbi/yZzVE4J5c6QZ7NMf1gQ+uCNBrDhVAPgZSmrRjc736K
+    joxvXAZNVZ/VTZxoyz9Y1jeVtQXoQIy/RL+RP/STjD2yNR5kYRn9uQqSsj/ts3wl+j8w
+    Bfl332EB8hIECLFIqfwBbJubuhcVCdSxPGlUt2I2HRCH8wz/qFNSnYLwMZ3P6R5QJ1tl
+    9567+R7Z8UojsADi/cnQgOYEFvWr8y2594wYcNeZxeBWRt1OPkbIQZqEK/7hkbzApVvC
+    YdJQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796737747;
+    s=strato-dkim-0002; d=strato.com;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=xzTAPORYsLiziWAV3iizClwi9Fs7mT/MijmJQFBIJOY=;
+    b=UQS8SbCILDBc9y32yAtAmHPTlfyXyTg3ynSOih+3u4vNIrqSc+8vVMy0sQjadTTce9
+    Pb61RoLWarOr6J0kdCuCS9ZYpP0bl03/mi1i9xgtO2SlNTwdevTE9TmUw6b0GmoVzhfl
+    uue5Z4Z1NRIFMWFCDCQar3Gul/IpZshGI0Yfuync7nuWbDw7Xtm4M2VdwBuUB7MM5aC8
+    oxvlRQfA5tgPvmMlmo0LYEwI1xK4R9KymvX7F814eMim7aWuy4UjSEwdNtg2u9O3bBnt
+    9Eaq30LuNbe0hEODyMhQnZiK1/3sdByKvQxBK2Ggplpm6FQT6tPbK0uNafa4i7tUdX3q
+    gDrg==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo02
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796737747;
+    s=strato-dkim-0002; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=xzTAPORYsLiziWAV3iizClwi9Fs7mT/MijmJQFBIJOY=;
+    b=CtUcYoGWWnKPoJOt8RmlfP6biNFxvzpfxZ/g0kz4bX0MxXEgmeTZi9GCkDy6yGuIta
+    Fd3XZHAAIpiwdyKl99oWYOpOfSfYclkBDcMpdbapmox6Lc1abJNXfHR66BImcLSO9yW3
+    BGqCf03FoC0qW4mH3vPbRu59keCNlKWkV4bnh1Saz8BDdgORsSRhIhofk8v6c8pznutI
+    Yu65cAXdohdH+sjAEH8zh0CBZ+t7leEnT2JK550bCc37wqTQbtkK2xM5HKbszg2HdiI8
+    FIR41P5xjFyGqCkoz+qftecNF/EF79uzfXjLYOgW5+otmnkGWUo85ildrLT/TGAsIZta
+    h0ig==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796737747;
+    s=strato-dkim-0003; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=xzTAPORYsLiziWAV3iizClwi9Fs7mT/MijmJQFBIJOY=;
+    b=phcKywQh96PObzl59s4rwyTrKaMO1aHzWQm6QN0pby5G5tYGpSKnJYdXaUZrbEZmPI
+    WrMEnE4Cfqh5DAiz4DDw==
+X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
+Received: from [IPV6:2a00:6020:4a38:6810::989]
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Kfdf2a2B8Dn7wjh
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Tue, 8 Dec 2026 14:49:07 +0100 (CET)
+Message-ID: <ffe12e6d-dfd5-4467-857e-03edf50c85c9@hartkopp.net>
+Date: Tue, 8 Dec 2026 14:49:02 +0100
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -60,80 +95,129 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 13:43:16 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH can-next v7 08/24] can: isotp: add N_As timeout monitoring
+ for SF/FF/CF
+To: sashiko-reviews@lists.linux.dev, linux-can@vger.kernel.org
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
+ Vincent Mailhol <mailhol@kernel.org>,
+ Oleksij Rempel <o.rempel@pengutronix.de>
+References: <20261207-getsockopt-memcg-isotp-v7-0-7f0eff3b5354@hartkopp.net>
+ <20261207-getsockopt-memcg-isotp-v7-8-7f0eff3b5354@hartkopp.net>
+ <sashiko-outbox-254199@kernel.org>
+Content-Language: en-US
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+In-Reply-To: <sashiko-outbox-254199@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] can: j1939: unnecessary RCU deferral in __j1939_ecu_release()
---
 
-commit 2913811311dada30e33ed7ee1be590f716a32df2
-Author: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 
-can: j1939: fix "struct j1939_ecu" refcount leak
+On 07.12.26 15:05, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] can: isotp: duplicated cfecho set and timer cancel in
+>    isotp_sendmsg()
+> - [Low] can: isotp: inaccurate FC echo uid-0 rationale in commit message
+> --
+> 
+> commit 8f445538a481d03c4a8e6e2a36df34e90ad38c79
+> Author: Oliver Hartkopp <socketcan@hartkopp.net>
+> 
+> can: isotp: add N_As timeout monitoring for SF/FF/CF
+> 
+> This commit adds 1-second N_As local echo timeout monitoring for SF, FF,
+> and CF transmissions, starts the N_Bs flow control timeout upon FF echo
+> confirmation, and unifies ISOTP_FC_TIMEOUT and ISOTP_ECHO_TIMEOUT into
+> ISOTP_TIMEOUT.
+> 
+>> The SF/FF/CF echo tag so->cfecho is set to zero when no local echo is
+>> pending. The local echo of the FF is now monitored and starts the FC
+>> timeout (N_Bs). A FC echo with skb uid 0 would restart this FC timeout,
+>> as it matches the zero tag ("no pending echo"). Set the skb uid for the
+>> FC, so that its local echo is not mixed up with the SF/FF/CF echo
+>> frames.
+> 
+> [Severity: Low]
+> Is the commit message rationale for setting the skb uid in
+> isotp_send_fc() accurate?
+> 
+> can_rcv(), canfd_rcv(), and canxl_rcv() in net/can/af_can.c all call
+> can_set_skb_uid(csx) before can_receive(), and can_set_skb_uid() loops
+> until csx->can_skb_uid is non-zero.  An FC echo therefore cannot reach
+> isotp_rcv_echo() with uid 0 or match so->cfecho == 0.
 
-This commit makes j1939_ecu_map_locked() return early when priv->rx_kref
-is zero and defers ECU teardown in __j1939_ecu_release() via call_rcu()
-with an rcu_barrier() on module exit.
+Correct. This paragraph and the move of can_set_skb_uid() for the FC
+from the N_Ar patch into this patch have been added in v7 to follow the
+Sashiko review of v6. That review claimed that a FC echo with uid 0
+would match the zero SF/FF/CF echo tag and restart the N_Bs timeout.
+This analysis was wrong, as af_can assigns a non-zero uid to every
+received frame including the local echo.
 
-Link: https://lore.kernel.org/all/ffdcdd9a-408b-40a0-bbb6-652900766b26@I-lo=
-ve.SAKURA.ne.jp/2-repro.c [1]
-Link: https://lore.kernel.org/all/aa93c245-399c-499b-a89e-dddefbf42fcb@I-lo=
-ve.SAKURA.ne.jp/4-repro.c [2]
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/02d9f333-d774-4ce=
-c-9d12-cb181395fd8a@I-love.SAKURA.ne.jp [3]
+v8 moves the can_set_skb_uid() call for the FC back to the N_Ar patch,
+where it is needed for the FC echo tag, and removes the paragraph.
 
-> diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
-> index eb9a3fd847f42..7f4f854e30296 100644
-> --- a/net/can/j1939/bus.c
-> +++ b/net/can/j1939/bus.c
-> @@ -23,17 +23,24 @@
->   */
->  #define J1939_ECU_TIMER_RETRY_WARN 5
-> =20
-> -static void __j1939_ecu_release(struct kref *kref)
-> +static void __j1939_ecu_release_rcu(struct rcu_head *rcu)
->  {
-> -	struct j1939_ecu *ecu =3D container_of(kref, struct j1939_ecu, kref);
-> +	struct j1939_ecu *ecu =3D container_of(rcu, struct j1939_ecu, rcu);
->  	struct j1939_priv *priv =3D ecu->priv;
-> =20
-> -	list_del(&ecu->list);
->  	netdev_put(priv->ndev, &ecu->priv_dev_tracker);
->  	kfree(ecu);
->  	j1939_priv_put(priv);
->  }
-> =20
-> +static void __j1939_ecu_release(struct kref *kref)
-> +{
-> +	struct j1939_ecu *ecu =3D container_of(kref, struct j1939_ecu, kref);
-> +
-> +	list_del(&ecu->list);
-> +	call_rcu(&ecu->rcu, __j1939_ecu_release_rcu);
-> +}
-> +
->  void j1939_ecu_put(struct j1939_ecu *ecu)
->  {
->  	kref_put(&ecu->kref, __j1939_ecu_release);
+> 
+> The follow-up commit "can: isotp: add N_Ar timeout monitoring for FC"
+> uses this uid for so->fcecho, so can_set_skb_uid(csx) could move there,
+> or this paragraph could be updated.
+> 
+>> diff --git a/net/can/isotp.c b/net/can/isotp.c
+>> index d327b56333a07..37fc3d9fddc44 100644
+>> --- a/net/can/isotp.c
+>> +++ b/net/can/isotp.c
+> 
+> [ ... ]
+> 
+>> @@ -1308,12 +1325,8 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+>>   			/* standard flow control check */
+>>   			new_state = ISOTP_WAIT_FIRST_FC;
+>>   
+>> -			/* start timeout for FC */
+>> -			hrtimer_sec = ISOTP_FC_TIMEOUT;
+>> -			tx_hrt = &so->txtimer;
+>> -
+>> -			/* no CF echo tag for isotp_rcv_echo() (FF-mode) */
+>> -			WRITE_ONCE(so->cfecho, 0);
+>> +			/* set FF echo tag to start the FC timeout (FF-mode) */
+>> +			WRITE_ONCE(so->cfecho, csx->can_skb_uid);
+>>   		}
+>>   	}
+> 
+> [ ... ]
+> 
+>> @@ -1356,8 +1369,13 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+>>   			return err;
+>>   		}
+>>   
+>> -		/* no transmission -> no timeout monitoring */
+>> -		hrtimer_cancel(tx_hrt);
+>> +		/* no transmission -> no timeout monitoring. A FC that has
+>> +		 * been received in the meantime may have armed the other
+>> +		 * tx timers as well.
+>> +		 */
+>> +		hrtimer_cancel(&so->txfrtimer);
+>> +		hrtimer_cancel(&so->txtimer);
+>> +		hrtimer_cancel(&so->echotimer);
+>>   		goto err_out_drop_locked;
+>>   	}
+> 
+> [Severity: Low]
+> This isn't a bug, but two small cleanups in isotp_sendmsg() are now
+> possible:
+> 
+> Now that the standard FF branch also sets so->cfecho to csx->can_skb_uid,
+> all three frame-type branches perform the same WRITE_ONCE() and could be
+> collapsed into a single assignment after the if/else block (dropping the
+> stale CF echo tag comments on the SF and CF broadcast branches).
+> 
+> Similarly, the can_send() error path now matches err_event_drop verbatim
+> and could jump directly to err_event_drop after logging pr_notice_once().
+> 
 
-[Severity: Low]
-Is the call_rcu() deferral in __j1939_ecu_release() needed to avoid the
-use-after-free on priv in j1939_ecu_timer_handler()?
+Both done in v8.
 
-j1939_ecu_timer_handler() is the only caller holding priv->lock across
-j1939_ecu_put() without its own priv reference.  Taking a temporary
-reference with j1939_priv_get(priv) before j1939_ecu_put(ecu) and dropping
-it after write_unlock(&priv->lock) keeps priv alive across the unlock.
+v8: 
+https://lore.kernel.org/linux-can/20261208-getsockopt-memcg-isotp-v8-0-9048c0f3919d@hartkopp.net/
 
-Freeing ecu synchronously inside an HRTIMER_NORESTART callback is safe in
-__run_hrtimer(), and j1939_tp_txtimer() and j1939_tp_rxtimer() already do
-this for j1939_session.
-
-Holding a local priv reference avoids enlarging struct j1939_ecu with
-struct rcu_head, adding rcu_barrier() to j1939_module_exit(), and
-introducing asynchronous teardown when Problem 4 notes that synchronous
-destruction is needed.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/92bcfe6b-e058-495c-=
-a5ec-9e6956a68ed4@I-love.SAKURA.ne.jp?part=3D1
+pw-bot: cr
