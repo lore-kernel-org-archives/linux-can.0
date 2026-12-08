@@ -1,91 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796737869;
-	b=s2oGbVKQ3veWojvGBptSf5tIu5+nf53UbtgOXNG9E9jUHgOotJdfQPm3sbKIG3V+0irC
-	 NGzGx+kWoSBhWL8e6JJUlCVR8hzaorIDjBSfzkPChzFs+3gnOXXf0hpZEnmgw5R6D+5ly
-	 C6lPl725kozP1l1MrczxSwI2617DR0NB1FDGJV3IUqZKEDv5rBOcTb/a4Miw+iHJnpZvP
-	 2sOwQzvdG0184Uww704s5FXdMEJ2m7NlDHa8xIRwzyCxGSBpDRgOC5aDvbLG4vkcXLFD5
-	 17YGEiTJX6dw37/DIGiR/cBRXx4wGvXBVfzZvUBIljCDSGvYIGiijF10NWnsnQPSksg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737869;
-	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=66s6ndpGcp7jaTXUOZ1EicaWFEZVpD3RkoVN7Xio++c=;
-	b=wuEaBmpN1hnxZUdZvhed2z2+dX+NC2YPHS4axyj9c3NW1ON7Y5mfMqu/AnXkPfA8uhd9
-	 eQ9HgQmwTmUtcu2MaSkJsHcrs8b7OXmzT0mq6IJBZkfnT79lGS+SFwk7vYeiG5jvBohwD
-	 uZWzSZ5YEb2c5ELG+NkabtZ7qcrU1U5sH0VGS5JM4qm26FqfzsCp8g1NiuQoFzqWE1dTX
-	 CFHxc097Of57I56zonW34ra/hhO7xYXUMh16y13e2x6MbyTjl+OtRoPexpZGSmiLNPNZN
-	 FRnkOFkkgYXOBU/YcjkeHft2lMo4bRU+XzPHr6fvaAo1A4zAQFu6Werb/MVxmgz2M1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hartkopp.net;
-	spf=fail smtp.mailfrom=hartkopp.net;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=RzcXkQBQ;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=7F7BdaNO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.171
-Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [81.169.146.171])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796738378;
+	b=NBk20zNGXsWQxl2qUmu6lFoxSBRK/CawgPs6x8Xyw8GESaHXICfLOq6Fiz8ab9W31bca
+	 mG0dygXvS8CJ6H2/CEgc1nmxeTvX6mph/dbFNfWXBMhBey4z8m94B72u9Zc+Y2IXMN2J5
+	 6F7vkk6mfc47gCKLOFjDxekVcel3pI6lb2V26vFXHU365zTPnx/Jld/OqfybJ7/pu8Ojm
+	 jR4eEoJz7m60Q3514nLtUCer2AvPLsfbhVhshjT1AmQb16SNpwmdgmGAlaUEqfL3sea/m
+	 JVUvUiZxLOe1PdRPmxIMYZI+r61nCXBHSpmAW1pHb9ovKBq++JH9ZTrLO7i5O/Uz8Lw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738378;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=imszpyZ6YCqtwsjn7t3LY92vUb3x94s7962aapldr08=;
+	b=kTKbpdixY3BR6lKeG1hWHEwQlcZB2mAb3l74aPrQ+KC2M3MGah1y/RAC3kMiiJSBkVtf
+	 J+NmgwSwRIB4FuYWFWoeRhhJJAe0TBOSJ8uxbgxMRDbV6cAympJpL2L2O+46BLp1jmI9e
+	 Ad+8Xz1EuGBfAye+2rVaauL21DZfsfGJ11C45PdKQKNyim3uiK6VT0EeyyMGv/iSlS4xV
+	 LbcyEc7bN2iKKdkNQmiuLBYL3ZH7d3AQmBrtqoiCYDpEEOknI3tWvF0CZS6tgMWEesI+K
+	 HyH91btFIcynwYRbHKd5kUoUyD7Ge7/Ym2zWh2D55nCT0J7mlbm4MfmRYEhgOcRJBLA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDdok5Kv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30811606A33A
-	for <linux-can@vger.kernel.org>; Tue,  8 Dec 2026 13:51:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30811606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09304606A31D
+	for <linux-can@vger.kernel.org>; Tue,  8 Dec 2026 13:59:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=RzcXkQBQ;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=7F7BdaNO
-ARC-Seal: i=1; a=rsa-sha256; t=1796737866; cv=none;
-    d=strato.com; s=strato-dkim-0002;
-    b=ZydaghA8CX4v3JAyeRBMcmQiryaKIy11RwrELSnGMXlwvjYzx/bgDYrAXG49pJ8Wfq
-    9xMW6iiYAB9nGskpu8APC033eXoBM4nnzuLNsL+/WKnlWzglcbbzds9tiO2haLE/jCjo
-    Zk0Wg4sr3jXM+TpsjN2CmxgWWvf6CanNP7hqdggeWRG/+eUeH+Wa9FbXZLmkFsUuaYF2
-    IWqI++Bc2toSgkLPQUalzZDK68KKlNExDwVH2NtIGkykz80I0OQtku/IKdzZQp9ELuk6
-    A3+RQnoCXiV5X/INoBPmEDV9ST0qPAiixhaJ5rb5i0uxdJEpvbZC+kZSqMWqumsjnQlh
-    CWOA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796737866;
-    s=strato-dkim-0002; d=strato.com;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=66s6ndpGcp7jaTXUOZ1EicaWFEZVpD3RkoVN7Xio++c=;
-    b=YUweK2FxSE/zkU1mxA7qkMcPMdJrkOxEBEhoO9XALbeyxxoqA8sU+PKBJhRR8u0B9d
-    cZhBxnh1uwlb/vFHLa3X6P7EEJVEuY+beVrbNGOXQ2Z6Q4VzDn4DjYvMJRYpg2/T0393
-    9RjcjxkdxS00Ltw6qgIaCBfSMQeSrlWKWhz5VzC+p8xy9ZAUIBf7P71i0OcLWHciW3aS
-    1l8fqWBCoZN06PYH+7kNe1ntewWzScOqSmJUZYFecoIBUmr+muzCeWH1Bp29YhWlK5lB
-    SrWY28AgmX7Scwl+COm8F3aLuhYZFE4g6UF0dpPjSiaC4OjzG2XscjdkJbkv21zTnq9Q
-    FRig==
-ARC-Authentication-Results: i=1; strato.com;
-    arc=none;
-    dkim=none
-X-RZG-CLASS-ID: mo02
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796737866;
-    s=strato-dkim-0002; d=hartkopp.net;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=66s6ndpGcp7jaTXUOZ1EicaWFEZVpD3RkoVN7Xio++c=;
-    b=RzcXkQBQc98ObZEQ1W/rnnGCSytRumOF38Lfc3iHqauTZOvLB2UwuLVXX/W514gcwE
-    9NUPNjLsJy+nnz7e6E16hsXJq77jAjhXIcQw/3J9HLyc7RM0+KihdTrX1iqFBDa6KOVk
-    EywILErpnKtT4vqPm3f/QTNXKuaEZaz5myeQwvJr/3y3b/oCQF6DGu4i1ArVQ3QCsskm
-    E9VD032CELqb0mMwaGCalW+/dpogDqmM3dJrsnZ6Bj1/HkCPBECq9LYKe7bD7khmKL5S
-    pYKtaGqb+3DjMX4VTv5dI3+WC5rydZlFU5byWuHXJiooGi1V0qJ2eU6i+KsxPo5RUy6Z
-    r9VA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796737866;
-    s=strato-dkim-0003; d=hartkopp.net;
-    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
-    From:Subject:Sender;
-    bh=66s6ndpGcp7jaTXUOZ1EicaWFEZVpD3RkoVN7Xio++c=;
-    b=7F7BdaNO9Pr+yAwVst4pREKR2KbI3NUROnD3h3O6bp0aFFmIpnDYjTTwmbSr5uJu2O
-    LSPwybUb1u4be817e4DA==
-X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
-Received: from [IPV6:2a00:6020:4a38:6810::989]
-    by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Kfdf2a2B8Dp6wkY
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
-	(Client did not present a certificate);
-    Tue, 8 Dec 2026 14:51:06 +0100 (CET)
-Message-ID: <0d378ca4-327c-4c7c-b9ec-8a1e09192578@hartkopp.net>
-Date: Tue, 8 Dec 2026 14:51:06 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDdok5Kv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69C6F1F0092B;
+	Tue,  8 Dec 2026 13:59:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796738377;
+	bh=imszpyZ6YCqtwsjn7t3LY92vUb3x94s7962aapldr08=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eDdok5Kv8s+YlE5EOAjYWquY9pbES4a3b/7/IziaV1dRHwLtYX9W4SrxLoDPMBUPC
+	 naWVfVjhqRXHDrZeCATBKUH6M2NKIx1PrB4LiTSGvCSaEqckYWgB8v9LoYZ7iuE//o
+	 ZkzyXgHa27eyqMxtWb/3cNKwo96oncoBlqmwzKuKM2ZNEXakts4odo+r8VEbzGx7/0
+	 u/MMCgbiWjXNxbkA+nZidnAa/uFc1UtOYDsFFiGAJOgw2tzQaRmR/G9QuYTrZHEVBq
+	 3D9WNLwUpgKXh8pNiRBoi+ZkGEvAYm5aHLnaMPuEg/4pkl5HbHy/Hy9bl8r4qIe8mH
+	 Zi4pMpUUbtOCg==
+Message-ID: <sashiko-outbox-256696@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH can-next v8 10/24] can: isotp: check the CAN FD tx_flags
+ in CAN_ISOTP_LL_OPTS
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Oliver Hartkopp" <socketcan@hartkopp.net>, linux-can@vger.kernel.org
+Cc: "Marc Kleine-Budde" <mkl@pengutronix.de>, "Vincent Mailhol" <mailhol@kernel.org>, "Oleksij
+ Rempel" <o.rempel@pengutronix.de>
+In-Reply-To: <20261208-getsockopt-memcg-isotp-v8-10-9048c0f3919d@hartkopp.net>
+References: <20261208-getsockopt-memcg-isotp-v8-0-9048c0f3919d@hartkopp.net>
+ <20261208-getsockopt-memcg-isotp-v8-10-9048c0f3919d@hartkopp.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -95,122 +62,62 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH can-next v7 19/24] can: isotp: introduce
- isotp_invalid_canid() to verify proper CAN-IDs
-To: linux-can@vger.kernel.org
-Cc: Marc Kleine-Budde <mkl@pengutronix.de>
-References: <20261207-getsockopt-memcg-isotp-v7-0-7f0eff3b5354@hartkopp.net>
- <20261207-getsockopt-memcg-isotp-v7-19-7f0eff3b5354@hartkopp.net>
-Content-Language: en-US
-From: Oliver Hartkopp <socketcan@hartkopp.net>
-In-Reply-To: <20261207-getsockopt-memcg-isotp-v7-19-7f0eff3b5354@hartkopp.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 13:59:37 +0000
 
- > This patch didn't introduce this, but since this code is being touched:
- > can the rx_id check here be skipped by a concurrent setsockopt()?
- >
- > isotp_register_rxid(so) reads so->opt.flags before so->conf_lock is
- > taken. The lock is only acquired a few lines further down in
- > isotp_bind():
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] can: isotp: isotp_setsockopt_locked() mutates tx_flags
+  breaking getsockopt()
+--
 
-[...]
+commit e006b5191e4cb9db4369a07f7e480d5f34cbe3d5
+Author: Oliver Hartkopp <socketcan@hartkopp.net>
 
- > Would it make sense to move the tx/rx CAN-ID validation into the
- > conf_lock section, after the so->bound check?
+can: isotp: check the CAN FD tx_flags in CAN_ISOTP_LL_OPTS
 
-Yes. The rx CAN-ID check depends on the broadcast flags, which a
-concurrent setsockopt() can change on the unbound socket until
-so->conf_lock is taken in isotp_bind().
+This commit rejects unsupported CAN FD tx_flags in CAN_ISOTP_LL_OPTS with
+-EINVAL, sets CANFD_FDF in so->ll.tx_flags for CAN FD sockets, and updates
+the uAPI header comments and documentation.
 
-v8 moves the rx CAN-ID check into the so->conf_lock section after the
-so->bound check and combines it with the check for different tx and rx
-CAN-IDs. The tx CAN-ID check does not depend on the socket options and
-stays in front of the lock.
-
-v8: 
-https://lore.kernel.org/linux-can/20261208-getsockopt-memcg-isotp-v8-0-9048c0f3919d@hartkopp.net/
-
-pw-bot: cr
-
-On 07.12.26 13:02, Oliver Hartkopp wrote:
-> Move duplicated code into a separate function as preparation for the
-> CAN XL support which will need this functionality too.
-> 
-> Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-> ---
->   net/can/isotp.c | 41 ++++++++++++++++++++++-------------------
->   1 file changed, 22 insertions(+), 19 deletions(-)
-> 
 > diff --git a/net/can/isotp.c b/net/can/isotp.c
-> index 2b269db5cb3a..3be0c478e797 100644
+> index 523f0412ce483..4352cf3e7e0b6 100644
 > --- a/net/can/isotp.c
 > +++ b/net/can/isotp.c
-> @@ -1607,10 +1607,27 @@ static int isotp_release(struct socket *sock)
->   	sock_put(sk);
->   
->   	return 0;
->   }
->   
-> +static bool isotp_invalid_canid(canid_t canid)
-> +{
-> +	canid_t sanitized_id = canid;
+> @@ -1820,8 +1820,17 @@ static int isotp_setsockopt_locked(struct socket *=
+sock, int optname,
+>  		    (ll->tx_dl > CAN_MAX_DLEN || ll->tx_flags !=3D 0))
+>  			return -EINVAL;
+> =20
+> +		/* allow only CANFD_FDF and CANFD_BRS for CAN FD frames */
+> +		if (ll->mtu =3D=3D CANFD_MTU &&
+> +		    (ll->tx_flags & ~(CANFD_BRS | CANFD_FDF)))
+> +			return -EINVAL;
 > +
-> +	/* sanitize CAN identifier */
-> +	if (sanitized_id & CAN_EFF_FLAG)
-> +		sanitized_id &= (CAN_EFF_FLAG | CAN_EFF_MASK);
-> +	else
-> +		sanitized_id &= CAN_SFF_MASK;
+>  		memcpy(&so->ll, ll, sizeof(*ll));
+> =20
+> +		/* compat: CAN FD frames are always marked with CANFD_FDF */
+> +		if (so->ll.mtu =3D=3D CANFD_MTU)
+> +			so->ll.tx_flags |=3D CANFD_FDF;
 > +
-> +	/* give feedback on wrong CAN-ID value */
-> +	if (sanitized_id != canid)
-> +		return true;
-> +
-> +	return false;
-> +}
-> +
->   static int isotp_bind(struct socket *sock, struct sockaddr_unsized *uaddr, int len)
->   {
->   	struct sockaddr_can *addr = (struct sockaddr_can *)uaddr;
->   	struct sock *sk = sock->sk;
->   	struct isotp_sock *so = isotp_sk(sk);
-> @@ -1625,31 +1642,17 @@ static int isotp_bind(struct socket *sock, struct sockaddr_unsized *uaddr, int l
->   		return -EINVAL;
->   
->   	if (addr->can_family != AF_CAN)
->   		return -EINVAL;
->   
-> -	/* sanitize tx CAN identifier */
-> -	if (tx_id & CAN_EFF_FLAG)
-> -		tx_id &= (CAN_EFF_FLAG | CAN_EFF_MASK);
-> -	else
-> -		tx_id &= CAN_SFF_MASK;
-> -
-> -	/* give feedback on wrong CAN-ID value */
-> -	if (tx_id != addr->can_addr.tp.tx_id)
-> +	/* check for correct tx CAN identifier */
-> +	if (isotp_invalid_canid(tx_id))
->   		return -EINVAL;
->   
-> -	/* sanitize rx CAN identifier (if needed) */
-> -	if (isotp_register_rxid(so)) {
-> -		if (rx_id & CAN_EFF_FLAG)
-> -			rx_id &= (CAN_EFF_FLAG | CAN_EFF_MASK);
-> -		else
-> -			rx_id &= CAN_SFF_MASK;
-> -
-> -		/* give feedback on wrong CAN-ID value */
-> -		if (rx_id != addr->can_addr.tp.rx_id)
-> -			return -EINVAL;
-> -	}
-> +	/* check for correct rx CAN identifier (if needed) */
-> +	if (isotp_register_rxid(so) && isotp_invalid_canid(rx_id))
-> +		return -EINVAL;
->   
->   	if (!addr->can_ifindex)
->   		return -ENODEV;
->   
->   	/* so->conf_lock serializes the binding with isotp_notify() */
-> 
+>  		/* set ll_dl for tx path to similar place as for rx */
+>  		so->tx.ll_dl =3D ll->tx_dl;
+>  		break;
 
+[Severity: Medium]
+Does mutating so->ll.tx_flags here break getsockopt() round-trip
+compatibility for existing CAN FD applications?
+
+isotp_getsockopt() returns so->ll directly, so sockets configured with
+tx_flags =3D 0 or CANFD_BRS now read back CANFD_FDF or CANFD_BRS | CANFD_FD=
+F.
+This breaks callers that compare the getsockopt() result against the
+configured options (for example via memcmp() or tx_flags =3D=3D CANFD_BRS).
+
+can_send() in net/can/af_can.c already sets CANFD_FDF unconditionally on
+every transmitted CAN FD frame, so mutating so->ll.tx_flags has no effect
+on the wire.  Leaving so->ll.tx_flags unmodified while keeping the -EINVAL
+check above avoids this uAPI regression with identical transmitted frames.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-getsockopt=
+-memcg-isotp-v8-0-9048c0f3919d@hartkopp.net?part=3D10
