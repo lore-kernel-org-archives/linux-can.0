@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796762030;
-	b=Po9WXVgBEZfheMAxysIbkEPKJxMdQlLjesXsnbZmFl6B2f2BcZE7/LFk9yiQngSlb4q8
-	 ktZcrMUaJVwRLUx4U98I668FTeL6tUBOwMr3ZYg54+XvsRc8HvXzMdHWBNXwTC7YU8Lh1
-	 52ANZCVfmoUcgJ01yCxWiEdaegVLsLxBB4z8ILubgdf/T6GAHSfNLy21d1WPJktukN7MR
-	 6kLpd74+n4Y3wO3/ZD6/5FvsYMtE1n4Dl0mkFdW6sSMQHu+ggXyhuh4LEm5PLvDuhWsrv
-	 IHHjSEP/7EitaJVm6cYoR63h4hy9vvdLauUr5mM3yXTNXYNtEjmZhKGDE07NokFt/tQ==
+	t=1796762039;
+	b=aLQEq3IUhfRUB9JahRZUY0jDzHf/aEfHMSDMHUrc2RpenqhXExHHxWsgv08oZ0luMrQA
+	 Rq9hNtZefzFiKypifkUDmKRnCCOa+63bRGx8gobkeRu5ssT02w85jJmc0Kpa1NktB3o/u
+	 mhealnBdzKwmgzi71/LzaQJeDmMeodWgxZn8tW+T3wH2ZbWDKmkEc/BL4Gu67WnUIFWzd
+	 IkJro+ZMNCeXaVMzhuTtKkByezeph3D+aQ3pHDQrzPp4B4cjBuJjKQLrzjf3/I+uAw0m5
+	 7rui6I5rbiujBbQ1T7llDpnaE8ureCouQ1ymyzVirNHCieYTyZNqqGv0K4tsYC45R8w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762039;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bmMfa6cUgGpSucNIbDjRK7Aedap6yQ7j/lUCzwP+Wqg=;
-	b=wgZKKRsOOBLWtI3kFRNJlm9iUsToE6Ia5EbNifSksEuMzB/1Xjquyw9Cx/S5gaSGTLHO
-	 udpGByk4HqBqhhb2GNOPV9sQTvxuc6JswlKsui5GaznEY7HLAI91Hu75buqvxd3JuPh0s
-	 4f4HhCNGJKLd+aUeNLioOQ9Z6UO9/WWTLtzrTYM9zCK8hV8hCQPAoknFEC5w2Hb7SPfH5
-	 Dk91jvbr+at/bfGTYtesu0AUNyggc5CQsFjnwHc8+vLOgsaV1Nao47hkSroryyoWS/JDM
-	 wMpEahuP44wfTUepkREMYO24sZeKa0AVhVcPQjDsUMKqkLRERU5XVWAOtGyRfEn7iNg==
+	bh=Mvei4pwc3szrZBBiBSWlUtrjSxE4ZJKNYbEIz0NhtP0=;
+	b=LuR4toZjQ6zwRn7QbueC2bp4AuDecAYQEEH57NcWwel57p7hLa+KzGEGSEhLaGDmia4f
+	 R2zI/zlutcKyUd4ezm7h4fcnoEykJlue8X6chQoya8GyZGLzP/P098T9Ct8OqT0Fib0ya
+	 NqLlp2aOLZpI0p4nc9XQXVS6Mpc+YElA58mBWIZlHBPgxiziv7Hc3MSHpCn1BKxSWpvTh
+	 OfehZBJDbZc9yYbviKk/CY5KhTVPwtUuxH/yZZfj3R7SRpNYrw4REKTvAmS5RiW/NcSOu
+	 dCPxrYtvQgO96O2NchpNLWDeymu+Wq8AkolE3oZvtLhDLGhj7Av8I7J0LZsXY1qZw3A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ULlSLmkO;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ONULZAWo;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B5E606A31D;
-	Tue,  8 Dec 2026 20:33:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01B5E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDCC606A31D;
+	Tue,  8 Dec 2026 20:33:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADDCC606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ULlSLmkO
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ONULZAWo
 Received: from pengutronix.de (p20030102af17cb00a0c5f6d9cd7f933d.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:a0c5:f6d9:cd7f:933d])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 1E2CA200207;
-	Tue, 08 Dec 2026 21:33:44 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C272F2021D6;
+	Tue, 08 Dec 2026 21:33:52 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796762024;
+	s=20260414; t=1796762032;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=bmMfa6cUgGpSucNIbDjRK7Aedap6yQ7j/lUCzwP+Wqg=;
-	b=ULlSLmkO1MY9UaxnFmoAatBZcEljC0pO78r09gK/6VPr5eSGpyLkjzLepvZNroQDVX+St/
-	BxS2IZV0ygBD7HMc8a+MsS3wLkSRUv4HsNLkv1Vl4U04Na3rl9dy3YYeybfDo4S2N2dQiC
-	bPM6ewoLLHnmnG8jVy5zgN8Zm26a/Xf2XaPeIUMYbjjaYIfv2hDTSEJz4jJG5K9Q+ncBUM
-	KZy2zASfyNpzsz8XPPqnT1soAtTVuSksz8c6AEW58qtyE5VUcEuq1dQCJRnI65Hszm3pN7
-	La11kNpxejcLCc7v47ez1sBh/xoltKIdsr+kQtPFDUqXISsBXzdCOSfjv0dmiQ==
+	bh=Mvei4pwc3szrZBBiBSWlUtrjSxE4ZJKNYbEIz0NhtP0=;
+	b=ONULZAWozqtgavxIsSuHMNoqvQpu6YSvyP7nPBqaC7KoRkLRG756Bb/DvlM+4bQ/oN50vj
+	JFbcKrxIMZH7F8IMVbo3NKv4xweth1nS5egsaj76vLJUTKNZ8t7tH7dql5Fwgc/1s0bCVn
+	t+9OIcNDZLGR7XilvJ1mYevcjahRRJ1I6LaLmCTwbfBE60lgB/yMWh2QewwzfsSwhW4WvB
+	4/n1C5xQ+XU3WCnilYIR7Oj9CDw7ukPmT+aF/1uLqfYk27EUsYXWg9RmJUkLbvVqHf8pZN
+	Oiek/hatCHSim7AIkWVNLHMxep+WJhbHlUCGEwJWgBn+R70kunBA8e+mfCy86A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796762024;
+	s=20260414; t=1796762032;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=bmMfa6cUgGpSucNIbDjRK7Aedap6yQ7j/lUCzwP+Wqg=;
-	b=bObfIInI7gN1hKgl0sGOSPxuQkGx0H9VM64shBrx+8+Koa0RFg5BGDikTti9oJ8mAQeLEh
-	epUvmTd8F4+Mz+iLoL/Szu9q3gugACYJw0ZVC+JwO5rNOeVtx/PoE9IwcePVYfbN40y+rY
-	JuR1qs9kcN7sZNQqy1K7n2Yjz2GNU9DF/qSpaS7lYijE8aM3ul7V5QYrgit1et1p+1MrBy
-	3U+Zc2RsznfYG1GnQqSKS0ZsfBab2U0TX6HU6rNLnlbz0Zj67I8sEfx8yAgzYQJAUCgld+
-	hy/xuL0z0f/lcsKvMOf08+zb7iFvuYXaayRkD4cw3hUhAt0EnpbAmMspE70MzQ==
+	bh=Mvei4pwc3szrZBBiBSWlUtrjSxE4ZJKNYbEIz0NhtP0=;
+	b=d+XZtew2ru0urd+3KgqtSg2jz7kNV5333KX7ODRGvg5VnSUKYf0yenbftbdrAgx5qgJs35
+	2YsO+gC6VqjtL70gl8ke1hcQNi1WWavenaRmOMWSoBIGlLAHiRegas2YMceSeedcBVlXQ0
+	vZwYibU50Ut0y7OCqgxJsPbXFIA3arDDhe/6G4zQVqojOXxLwxqT9/sliAwf2cv+bnCvaa
+	DBc9otr7QOyNYuRVFWVAZVMMA008ri4v91F2dEiq3vx/iQwfYA/hvl+8Azd9BNpoeHEk6i
+	c7aKuBypYmHMNsvhL9To0QxyBwIlLLG0V88UVmoSrBe8wwk2UKoAB2jy7BnIOQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796762024; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796762032; a=rsa-sha256;
 	cv=none;
-	b=To4fTvkD3OSZrCrw5jZ2McHEcRC+Z0QLRUxXEYZCxSXDzU2AKPaIzBGuUZUgcWIzPhjk3f
-	T1s7a2S5qMNUZeXT7l6lvNBnbOfc34YH8/oOlbVcsC9/bWT7oGODiqjgTd2iHFA1L7lMU/
-	w66bfCftLbTKAp+jjJuVI4iOjOECMQoW5brdmOQLdY3BBdegMums4xPQxCHMZxIyQ/0mLa
-	iWBoi/kRg2Bkr4bDedOwIAvIqRYia31HVoQYdAcFvVdTVyHfqwavDsm9hYvUoAWtmyS4Am
-	1LREUKE3RCquuhW36eq6ROrXUxslJvNraIsTOZHfKNFfw2v0L9ghNKtIIf1I7Q==
+	b=BnESA8RtM/omsjjyD2gCqBmEZlkjb5g99fxw5W4XKD6CUwUQl8x9qPeDOhsW0Vqvq2DL6J
+	sJvpk7zgEtUo1WAnyYLXNWnE8ojvps2YGjw6jRLOK0f/WVtpf062vKlAAVy00jIWWk9oM7
+	0rTCPpJnlm0JcsGTsaHwecVEZDNIhUusTpJRa3jH2D92ZsQtsmErKRb18b1iulJGv0qvPL
+	pmV6CbCezVLmI3jWhBnvho3Ba2zvaxdsiuNILp6RFTwJF/TvhijHSsWofBCP9R4wQI70pR
+	yh0Kw+tSU5vkp2ijCdzYtl+0tnkHuDWEtdv7hBUv/rniNzhq6WdCT1DAcn+YtQ==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -79,11 +79,10 @@ Cc: davem@davemloft.net,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 09/33] selftests: can: check SO_J1939_PROMISC receive effect
-Date: Tue,  8 Dec 2026 21:30:16 +0100
-Message-ID: <20261208203310.3507667-10-mkl@pengutronix.de>
+Subject: [PATCH net-next 11/33] can: isotp: read socket options under conf_lock in isotp_getsockopt()
+Date: Tue,  8 Dec 2026 21:30:18 +0100
+Message-ID: <20261208203310.3507667-12-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208203310.3507667-1-mkl@pengutronix.de>
 References: <20261208203310.3507667-1-mkl@pengutronix.de>
@@ -98,190 +97,122 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Oleksij Rempel <o.rempel@pengutronix.de>
+From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-Add a test that SO_J1939_PROMISC changes what the RX path delivers. The
-existing coverage only round-trips the flag through set/getsockopt, so a
-kernel that stores the flag but never acts on it still passes.
+isotp_getsockopt() copies the CAN_ISOTP socket options to user space
+directly from the socket without taking conf_lock, while
+isotp_setsockopt() updates them under conf_lock. For the options that
+consist of several values, i.e. CAN_ISOTP_OPTS, CAN_ISOTP_RECV_FC and
+CAN_ISOTP_LL_OPTS, a concurrent setsockopt() can lead to a mix of old
+and new values.
 
-The test uses one probe per filter. One probe goes to a different
-address from the bound one. The other has a different PGN. The test
-sends the probes three times: before the flag is set, while the flag is
-set, and after the flag is cleared. The probes must arrive only while
-the flag is set. After the flag is cleared, the test also sends a frame
-for the bound address and PGN. That frame must arrive.
+Read the option values under conf_lock into a local variable and copy
+them to user space after mutex_unlock(), like isotp_setsockopt() does
+it in the other direction. So no user space access happens while the
+mutex is held and a stalled copy can not block isotp_notify() under
+RTNL. The local variable is zeroed, so that no uninitialized padding
+bytes are copied to user space.
 
-Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Link: https://patch.msgid.link/20261130-j1939-selftests-v7-9-2491693ccb8d@pengutronix.de
-[mkl: switch to static_assert()]
+The socket options have been read without a lock before commit
+c781fc329528 ("can: isotp: use a private mutex instead of lock_sock()")
+as well, so this is no fix.
+
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-2-9048c0f3919d@hartkopp.net
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- .../selftests/net/can/test_j1939_opts.c       | 138 +++++++++++++++++-
- 1 file changed, 136 insertions(+), 2 deletions(-)
+ net/can/isotp.c | 37 ++++++++++++++++++++++++++++---------
+ 1 file changed, 28 insertions(+), 9 deletions(-)
 
-diff --git a/tools/testing/selftests/net/can/test_j1939_opts.c b/tools/testing/selftests/net/can/test_j1939_opts.c
-index bba057db9746..4493304f34c5 100644
---- a/tools/testing/selftests/net/can/test_j1939_opts.c
-+++ b/tools/testing/selftests/net/can/test_j1939_opts.c
-@@ -6,8 +6,9 @@
-  * and addressing: the SO_J1939_FILTER PGN whitelist, the SO_J1939_SEND_PRIO
-  * send priority seen in the CAN id (via a CAN_RAW peer, including the kernel's
-  * default), unconnected sendto(2), a wrong-family bind rejection,
-- * SO_J1939_ERRQUEUE TX-completion notifications, and set/getsockopt
-- * round-trips of SO_J1939_SEND_PRIO, SO_J1939_PROMISC and SO_J1939_ERRQUEUE.
-+ * SO_J1939_ERRQUEUE TX-completion notifications, the SO_J1939_PROMISC receive
-+ * effect, and set/getsockopt round-trips of SO_J1939_SEND_PRIO,
-+ * SO_J1939_PROMISC and SO_J1939_ERRQUEUE.
-  *
-  * Run by test_j1939_opts.sh, see j1939_tests.h.
-  */
-@@ -18,6 +19,10 @@
- /* arbitrary addresses */
- #define SA_TX			0x80
- #define SA_RX			0x90
-+#define SA_OTHER		0x50	/* neither SA_TX nor SA_RX */
-+static_assert(SA_OTHER != SA_TX && SA_OTHER != SA_RX &&
-+	      SA_OTHER <= J1939_MAX_UNICAST_ADDR,
-+	      "SA_OTHER must be a third unicast address");
- static_assert(SA_TX != SA_RX && SA_TX <= J1939_MAX_UNICAST_ADDR &&
- 	      SA_RX <= J1939_MAX_UNICAST_ADDR,
- 	      "SA_TX and SA_RX must be two different unicast addresses");
-@@ -167,6 +172,135 @@ TEST_F(j1939_opts, filter_pgn)
- 		TH_LOG("rx got another frame or an error after PGN_A");
- }
+diff --git a/net/can/isotp.c b/net/can/isotp.c
+index 642fec500af9..80ea1f168adb 100644
+--- a/net/can/isotp.c
++++ b/net/can/isotp.c
+@@ -182,7 +182,7 @@ struct isotp_sock {
+ 	struct list_head notifier;
+ 	wait_queue_head_t wait;
+ 	spinlock_t rx_lock; /* protect single thread state machine */
+-	struct mutex conf_lock; /* protects bind and setsockopt */
++	struct mutex conf_lock; /* protects bind and sockopts */
+ };
  
-+/*
-+ * rx binds to (PROMISC_BOUND_DA, PROMISC_BOUND_PGN). Without SO_J1939_PROMISC
-+ * it must not get the probes below. Each probe differs from the binding only
-+ * in the address or only in the PGN, so each filter is tested on its own.
-+ */
-+#define PROMISC_BOUND_DA	SA_RX
-+#define PROMISC_BOUND_PGN	PGN_A
-+#define PROMISC_OTHER_DA	SA_OTHER
-+#define PROMISC_OTHER_PGN	PGN_B
-+static_assert((PROMISC_OTHER_DA != PROMISC_BOUND_DA) &&
-+	      (PROMISC_OTHER_PGN != PROMISC_BOUND_PGN),
-+	      "each probe must differ from the binding");
-+static_assert(J1939_IS_PDU1(PROMISC_BOUND_PGN) &&
-+	      PROMISC_BOUND_DA <= J1939_MAX_UNICAST_ADDR,
-+	      "the binding must be a unicast address and a PDU1 PGN");
-+static_assert(J1939_IS_PDU1(PROMISC_OTHER_PGN) &&
-+	      PROMISC_OTHER_DA <= J1939_MAX_UNICAST_ADDR,
-+	      "the probes must use a unicast address and a PDU1 PGN");
-+
-+enum { PROBE_OTHER_PGN, PROBE_OTHER_DA, PROBE_NUM };
-+
-+static const struct {
-+	uint8_t da;
-+	pgn_t pgn;
-+} promisc_probes[] = {
-+	[PROBE_OTHER_PGN] = { PROMISC_BOUND_DA, PROMISC_OTHER_PGN },
-+	[PROBE_OTHER_DA] = { PROMISC_OTHER_DA, PROMISC_BOUND_PGN },
-+};
-+
-+static_assert(ARRAY_SIZE(promisc_probes) == PROBE_NUM,
-+	      "promisc_probes needs one row per probe");
-+
-+/*
-+ * Send every probe from tx and check that rx gets none of them. Keep
-+ * sending after a probe arrives, so each filter is checked on its own.
-+ * Return false if rx gets a probe or reports an error. Also return false
-+ * at once if a probe cannot be sent.
-+ */
-+static bool no_probe_received_ok(FIXTURE_DATA(j1939_opts) *self,
-+				 const uint8_t *buf, size_t len)
-+{
-+	bool ok = true;
-+	size_t i;
-+
-+	for (i = 0; i < ARRAY_SIZE(promisc_probes); i++) {
-+		if (!j1939_sendto_ok(self->tx, buf, len, self->ifindex,
-+				     J1939_NO_NAME, promisc_probes[i].da,
-+				     promisc_probes[i].pgn)) {
-+			fprintf(stderr, "# sendto probe %zu failed: %d\n", i,
-+				errno);
-+			return false;
-+		}
-+		if (!recv_none_ok(self->rx)) {
-+			fprintf(stderr, "# rx got probe %zu or an error\n", i);
-+			ok = false;
-+		}
-+	}
-+	return ok;
-+}
-+
-+/* SO_J1939_PROMISC delivers frames that do not match the bound (addr, pgn). */
-+TEST_F(j1939_opts, promisc_receive)
-+{
-+	const pgn_t bound_pgn = PROMISC_BOUND_PGN;
-+	struct sockaddr_can match_src = {};
-+	uint8_t match_buf[CAN_MAX_DLEN];
-+	uint8_t tx_buf[CAN_MAX_DLEN];
-+	size_t i;
-+
-+	fill_pattern(tx_buf, sizeof(tx_buf));
-+	memcpy(match_buf, tx_buf, sizeof(match_buf));
-+	match_buf[0] ^= UINT8_MAX;
-+
-+	self->rx = j1939_open(self->ifindex, PROMISC_BOUND_DA,
-+			      PROMISC_BOUND_PGN);
-+	ASSERT_GE(self->rx, 0);
-+	self->tx = j1939_open(self->ifindex, SA_TX, J1939_NO_PGN);
-+	ASSERT_GE(self->tx, 0);
-+
-+	EXPECT_TRUE(no_probe_received_ok(self, tx_buf, sizeof(tx_buf)))
-+		TH_LOG("probe check without promisc failed");
-+
-+	ASSERT_TRUE(j1939_set_flag_ok(self->rx, SO_J1939_PROMISC, 1))
-+		TH_LOG("setting SO_J1939_PROMISC failed: %d", errno);
-+
-+	for (i = 0; i < ARRAY_SIZE(promisc_probes); i++) {
-+		struct sockaddr_can src = {};
-+		bool got;
-+
-+		ASSERT_TRUE(j1939_sendto_ok(self->tx, tx_buf, sizeof(tx_buf),
-+					    self->ifindex, J1939_NO_NAME,
-+					    promisc_probes[i].da,
-+					    promisc_probes[i].pgn))
-+			TH_LOG("sendto probe %zu failed: %d", i, errno);
-+		got = recvfrom_verify_ok(self->rx, tx_buf, sizeof(tx_buf),
-+					 J1939_RECV_TIMEOUT_MS, &src);
-+		EXPECT_TRUE(got)
-+			TH_LOG("probe %zu not received despite promisc", i);
-+		if (!got)
-+			continue;
-+
-+		/* the probes carry the same payload, so check which one came */
-+		EXPECT_EQ(src.can_addr.j1939.pgn, promisc_probes[i].pgn)
-+			TH_LOG("probe %zu came with PGN 0x%05x", i,
-+			       src.can_addr.j1939.pgn);
-+	}
-+
-+	/* with promisc cleared, the bound (addr, pgn) filters again */
-+	ASSERT_TRUE(j1939_set_flag_ok(self->rx, SO_J1939_PROMISC, 0))
-+		TH_LOG("clearing SO_J1939_PROMISC failed: %d", errno);
-+	EXPECT_TRUE(no_probe_received_ok(self, tx_buf, sizeof(tx_buf)))
-+		TH_LOG("probe check after clearing promisc failed");
-+
-+	/*
-+	 * Send a frame for the bound address and PGN. It must still
-+	 * arrive. A socket that receives nothing would pass the probe
-+	 * check after clearing, too. The frame has its own payload, so a
-+	 * late probe cannot be mistaken for it.
-+	 */
-+	ASSERT_TRUE(j1939_sendto_ok(self->tx, match_buf, sizeof(match_buf),
-+				    self->ifindex, J1939_NO_NAME,
-+				    PROMISC_BOUND_DA, PROMISC_BOUND_PGN))
-+		TH_LOG("sendto of the matching frame failed: %d", errno);
-+	ASSERT_TRUE(recvfrom_verify_ok(self->rx, match_buf, sizeof(match_buf),
-+				       J1939_RECV_TIMEOUT_MS, &match_src))
-+		TH_LOG("no matching frame after promisc was cleared");
-+	EXPECT_EQ(match_src.can_addr.j1939.pgn, bound_pgn);
-+}
-+
- /* Without SO_J1939_SEND_PRIO the kernel's default priority is used. */
- TEST_F(j1939_opts, send_prio_default)
+ static LIST_HEAD(isotp_notifier_list);
+@@ -1862,8 +1862,14 @@ static int isotp_getsockopt(struct socket *sock, int level, int optname,
  {
+ 	struct sock *sk = sock->sk;
+ 	struct isotp_sock *so = isotp_sk(sk);
++	union {
++		struct can_isotp_options opt;
++		struct can_isotp_fc_options rxfc;
++		struct can_isotp_ll_options ll;
++		u32 stmin;
++	} val;
+ 	int len;
+-	void *val;
++	int err = 0;
+ 
+ 	if (level != SOL_CAN_ISOTP)
+ 		return -EINVAL;
+@@ -1872,39 +1878,52 @@ static int isotp_getsockopt(struct socket *sock, int level, int optname,
+ 	if (len < 0)
+ 		return -EINVAL;
+ 
++	/* no uninitialized padding bytes of the structures to user space */
++	memset(&val, 0, sizeof(val));
++
++	/* Read the option value under so->conf_lock and copy it to user
++	 * space after mutex_unlock(), see isotp_setsockopt().
++	 */
++	mutex_lock(&so->conf_lock);
++
+ 	switch (optname) {
+ 	case CAN_ISOTP_OPTS:
+ 		len = min_t(int, len, sizeof(struct can_isotp_options));
+-		val = &so->opt;
++		val.opt = so->opt;
+ 		break;
+ 
+ 	case CAN_ISOTP_RECV_FC:
+ 		len = min_t(int, len, sizeof(struct can_isotp_fc_options));
+-		val = &so->rxfc;
++		val.rxfc = so->rxfc;
+ 		break;
+ 
+ 	case CAN_ISOTP_TX_STMIN:
+ 		len = min_t(int, len, sizeof(u32));
+-		val = &so->force_tx_stmin;
++		val.stmin = so->force_tx_stmin;
+ 		break;
+ 
+ 	case CAN_ISOTP_RX_STMIN:
+ 		len = min_t(int, len, sizeof(u32));
+-		val = &so->force_rx_stmin;
++		val.stmin = so->force_rx_stmin;
+ 		break;
+ 
+ 	case CAN_ISOTP_LL_OPTS:
+ 		len = min_t(int, len, sizeof(struct can_isotp_ll_options));
+-		val = &so->ll;
++		val.ll = so->ll;
+ 		break;
+ 
+ 	default:
+-		return -ENOPROTOOPT;
++		err = -ENOPROTOOPT;
+ 	}
+ 
++	mutex_unlock(&so->conf_lock);
++
++	if (err)
++		return err;
++
+ 	if (put_user(len, optlen))
+ 		return -EFAULT;
+-	if (copy_to_user(optval, val, len))
++	if (copy_to_user(optval, &val, len))
+ 		return -EFAULT;
+ 	return 0;
+ }
 -- 
 2.53.0
 
