@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.169
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.171
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796737759;
-	b=ZbHPid5I/jw1eeozx/wjMXQ5+Ocnln0E99I6EH//gcPodmYq2DSUkg4HzZSw4OFp8SBU
-	 zCsZ/xfvDAOTy9o09QYYS3Pt5bZAec4gApWR+Fia4u8sUboScDCeLtYW2DmrGIe0CxJ0D
-	 Ssc59jFzj39Wv8rBt5qidgXb+w9Dqw08WYpibdVa/qrTPSvms3oMHHtjfF3s/WACKhwjB
-	 sHhF+5fqC8GsnrIpYnU6FtmgI9dTzI9bFU+jVHJvLHfo3GTtIcQ4f5xzl80nN6olavejc
-	 2R56EwyhKVvuvr1/bIk1KfsAdSGviPxIdBatkYfpDM0BDN2RwTjX+gBgI7wOi9JwosA==
+	t=1796737869;
+	b=s2oGbVKQ3veWojvGBptSf5tIu5+nf53UbtgOXNG9E9jUHgOotJdfQPm3sbKIG3V+0irC
+	 NGzGx+kWoSBhWL8e6JJUlCVR8hzaorIDjBSfzkPChzFs+3gnOXXf0hpZEnmgw5R6D+5ly
+	 C6lPl725kozP1l1MrczxSwI2617DR0NB1FDGJV3IUqZKEDv5rBOcTb/a4Miw+iHJnpZvP
+	 2sOwQzvdG0184Uww704s5FXdMEJ2m7NlDHa8xIRwzyCxGSBpDRgOC5aDvbLG4vkcXLFD5
+	 17YGEiTJX6dw37/DIGiR/cBRXx4wGvXBVfzZvUBIljCDSGvYIGiijF10NWnsnQPSksg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737869;
 	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=xzTAPORYsLiziWAV3iizClwi9Fs7mT/MijmJQFBIJOY=;
-	b=lVSfhjk9lpQRuGc2uxHvg0QMUehU8S7V/Aytfs8Eo4lTETyScXA2CCWVl9/LcVQ751rw
-	 LS+Nh8dXawzH3AqLfCDXfEpPx2wxJ5Yyv3iQ+Ba5xh9Ngob6nf8eKMfzTcDT4dwmioQn7
-	 V+F2nq558totnDvMXMYEJgdqWoGxVEmYf9coqA7CBTZC/lW0EZy0cLCnqD+vwejjIAxbw
-	 gMYF3lwRUz5uZtKfKyg+npiuf2/Vvd9BPzjUgWsCB/Z8WyYW845x2h619HD0m+8oHS5lz
-	 LNwBbwcR1KEagPKfOCJ83rLv4lEj3J+L6MvAKYyJCzmrGCzhsexKQsr/xmusr88h6JQ==
+	bh=66s6ndpGcp7jaTXUOZ1EicaWFEZVpD3RkoVN7Xio++c=;
+	b=wuEaBmpN1hnxZUdZvhed2z2+dX+NC2YPHS4axyj9c3NW1ON7Y5mfMqu/AnXkPfA8uhd9
+	 eQ9HgQmwTmUtcu2MaSkJsHcrs8b7OXmzT0mq6IJBZkfnT79lGS+SFwk7vYeiG5jvBohwD
+	 uZWzSZ5YEb2c5ELG+NkabtZ7qcrU1U5sH0VGS5JM4qm26FqfzsCp8g1NiuQoFzqWE1dTX
+	 CFHxc097Of57I56zonW34ra/hhO7xYXUMh16y13e2x6MbyTjl+OtRoPexpZGSmiLNPNZN
+	 FRnkOFkkgYXOBU/YcjkeHft2lMo4bRU+XzPHr6fvaAo1A4zAQFu6Werb/MVxmgz2M1Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hartkopp.net;
 	spf=fail smtp.mailfrom=hartkopp.net;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=CtUcYoGW;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=phcKywQh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.169
-Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [81.169.146.169])
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=RzcXkQBQ;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=7F7BdaNO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.171
+Received: from mo4-p02-ob.smtp.rzone.de (mo4-p02-ob.smtp.rzone.de [81.169.146.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA5F5606A31D
-	for <linux-can@vger.kernel.org>; Tue,  8 Dec 2026 13:49:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA5F5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30811606A33A
+	for <linux-can@vger.kernel.org>; Tue,  8 Dec 2026 13:51:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30811606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=CtUcYoGW;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=phcKywQh
-ARC-Seal: i=1; a=rsa-sha256; t=1796737747; cv=none;
+	dkim=pass (2048-bit key) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=RzcXkQBQ;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=7F7BdaNO
+ARC-Seal: i=1; a=rsa-sha256; t=1796737866; cv=none;
     d=strato.com; s=strato-dkim-0002;
-    b=JSfxy/vk8M985VR1nQoLii4ab/1ff8rt4G0orwFRz90Zzl8A8u2fdg7w+LFwzwrkxg
-    NeAaw7MdtT3mj7VtNODX7aPbi/yZzVE4J5c6QZ7NMf1gQ+uCNBrDhVAPgZSmrRjc736K
-    joxvXAZNVZ/VTZxoyz9Y1jeVtQXoQIy/RL+RP/STjD2yNR5kYRn9uQqSsj/ts3wl+j8w
-    Bfl332EB8hIECLFIqfwBbJubuhcVCdSxPGlUt2I2HRCH8wz/qFNSnYLwMZ3P6R5QJ1tl
-    9567+R7Z8UojsADi/cnQgOYEFvWr8y2594wYcNeZxeBWRt1OPkbIQZqEK/7hkbzApVvC
-    YdJQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796737747;
+    b=ZydaghA8CX4v3JAyeRBMcmQiryaKIy11RwrELSnGMXlwvjYzx/bgDYrAXG49pJ8Wfq
+    9xMW6iiYAB9nGskpu8APC033eXoBM4nnzuLNsL+/WKnlWzglcbbzds9tiO2haLE/jCjo
+    Zk0Wg4sr3jXM+TpsjN2CmxgWWvf6CanNP7hqdggeWRG/+eUeH+Wa9FbXZLmkFsUuaYF2
+    IWqI++Bc2toSgkLPQUalzZDK68KKlNExDwVH2NtIGkykz80I0OQtku/IKdzZQp9ELuk6
+    A3+RQnoCXiV5X/INoBPmEDV9ST0qPAiixhaJ5rb5i0uxdJEpvbZC+kZSqMWqumsjnQlh
+    CWOA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796737866;
     s=strato-dkim-0002; d=strato.com;
     h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
     From:Subject:Sender;
-    bh=xzTAPORYsLiziWAV3iizClwi9Fs7mT/MijmJQFBIJOY=;
-    b=UQS8SbCILDBc9y32yAtAmHPTlfyXyTg3ynSOih+3u4vNIrqSc+8vVMy0sQjadTTce9
-    Pb61RoLWarOr6J0kdCuCS9ZYpP0bl03/mi1i9xgtO2SlNTwdevTE9TmUw6b0GmoVzhfl
-    uue5Z4Z1NRIFMWFCDCQar3Gul/IpZshGI0Yfuync7nuWbDw7Xtm4M2VdwBuUB7MM5aC8
-    oxvlRQfA5tgPvmMlmo0LYEwI1xK4R9KymvX7F814eMim7aWuy4UjSEwdNtg2u9O3bBnt
-    9Eaq30LuNbe0hEODyMhQnZiK1/3sdByKvQxBK2Ggplpm6FQT6tPbK0uNafa4i7tUdX3q
-    gDrg==
+    bh=66s6ndpGcp7jaTXUOZ1EicaWFEZVpD3RkoVN7Xio++c=;
+    b=YUweK2FxSE/zkU1mxA7qkMcPMdJrkOxEBEhoO9XALbeyxxoqA8sU+PKBJhRR8u0B9d
+    cZhBxnh1uwlb/vFHLa3X6P7EEJVEuY+beVrbNGOXQ2Z6Q4VzDn4DjYvMJRYpg2/T0393
+    9RjcjxkdxS00Ltw6qgIaCBfSMQeSrlWKWhz5VzC+p8xy9ZAUIBf7P71i0OcLWHciW3aS
+    1l8fqWBCoZN06PYH+7kNe1ntewWzScOqSmJUZYFecoIBUmr+muzCeWH1Bp29YhWlK5lB
+    SrWY28AgmX7Scwl+COm8F3aLuhYZFE4g6UF0dpPjSiaC4OjzG2XscjdkJbkv21zTnq9Q
+    FRig==
 ARC-Authentication-Results: i=1; strato.com;
     arc=none;
     dkim=none
 X-RZG-CLASS-ID: mo02
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796737747;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796737866;
     s=strato-dkim-0002; d=hartkopp.net;
     h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
     From:Subject:Sender;
-    bh=xzTAPORYsLiziWAV3iizClwi9Fs7mT/MijmJQFBIJOY=;
-    b=CtUcYoGWWnKPoJOt8RmlfP6biNFxvzpfxZ/g0kz4bX0MxXEgmeTZi9GCkDy6yGuIta
-    Fd3XZHAAIpiwdyKl99oWYOpOfSfYclkBDcMpdbapmox6Lc1abJNXfHR66BImcLSO9yW3
-    BGqCf03FoC0qW4mH3vPbRu59keCNlKWkV4bnh1Saz8BDdgORsSRhIhofk8v6c8pznutI
-    Yu65cAXdohdH+sjAEH8zh0CBZ+t7leEnT2JK550bCc37wqTQbtkK2xM5HKbszg2HdiI8
-    FIR41P5xjFyGqCkoz+qftecNF/EF79uzfXjLYOgW5+otmnkGWUo85ildrLT/TGAsIZta
-    h0ig==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796737747;
+    bh=66s6ndpGcp7jaTXUOZ1EicaWFEZVpD3RkoVN7Xio++c=;
+    b=RzcXkQBQc98ObZEQ1W/rnnGCSytRumOF38Lfc3iHqauTZOvLB2UwuLVXX/W514gcwE
+    9NUPNjLsJy+nnz7e6E16hsXJq77jAjhXIcQw/3J9HLyc7RM0+KihdTrX1iqFBDa6KOVk
+    EywILErpnKtT4vqPm3f/QTNXKuaEZaz5myeQwvJr/3y3b/oCQF6DGu4i1ArVQ3QCsskm
+    E9VD032CELqb0mMwaGCalW+/dpogDqmM3dJrsnZ6Bj1/HkCPBECq9LYKe7bD7khmKL5S
+    pYKtaGqb+3DjMX4VTv5dI3+WC5rydZlFU5byWuHXJiooGi1V0qJ2eU6i+KsxPo5RUy6Z
+    r9VA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796737866;
     s=strato-dkim-0003; d=hartkopp.net;
     h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
     From:Subject:Sender;
-    bh=xzTAPORYsLiziWAV3iizClwi9Fs7mT/MijmJQFBIJOY=;
-    b=phcKywQh96PObzl59s4rwyTrKaMO1aHzWQm6QN0pby5G5tYGpSKnJYdXaUZrbEZmPI
-    WrMEnE4Cfqh5DAiz4DDw==
+    bh=66s6ndpGcp7jaTXUOZ1EicaWFEZVpD3RkoVN7Xio++c=;
+    b=7F7BdaNO9Pr+yAwVst4pREKR2KbI3NUROnD3h3O6bp0aFFmIpnDYjTTwmbSr5uJu2O
+    LSPwybUb1u4be817e4DA==
 X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
 Received: from [IPV6:2a00:6020:4a38:6810::989]
     by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Kfdf2a2B8Dn7wjh
+    with ESMTPSA id Kfdf2a2B8Dp6wkY
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
 	(Client did not present a certificate);
-    Tue, 8 Dec 2026 14:49:07 +0100 (CET)
-Message-ID: <ffe12e6d-dfd5-4467-857e-03edf50c85c9@hartkopp.net>
-Date: Tue, 8 Dec 2026 14:49:02 +0100
+    Tue, 8 Dec 2026 14:51:06 +0100 (CET)
+Message-ID: <0d378ca4-327c-4c7c-b9ec-8a1e09192578@hartkopp.net>
+Date: Tue, 8 Dec 2026 14:51:06 +0100
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -96,128 +96,121 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH can-next v7 08/24] can: isotp: add N_As timeout monitoring
- for SF/FF/CF
-To: sashiko-reviews@lists.linux.dev, linux-can@vger.kernel.org
-Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
- Vincent Mailhol <mailhol@kernel.org>,
- Oleksij Rempel <o.rempel@pengutronix.de>
+Subject: Re: [PATCH can-next v7 19/24] can: isotp: introduce
+ isotp_invalid_canid() to verify proper CAN-IDs
+To: linux-can@vger.kernel.org
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>
 References: <20261207-getsockopt-memcg-isotp-v7-0-7f0eff3b5354@hartkopp.net>
- <20261207-getsockopt-memcg-isotp-v7-8-7f0eff3b5354@hartkopp.net>
- <sashiko-outbox-254199@kernel.org>
+ <20261207-getsockopt-memcg-isotp-v7-19-7f0eff3b5354@hartkopp.net>
 Content-Language: en-US
 From: Oliver Hartkopp <socketcan@hartkopp.net>
-In-Reply-To: <sashiko-outbox-254199@kernel.org>
+In-Reply-To: <20261207-getsockopt-memcg-isotp-v7-19-7f0eff3b5354@hartkopp.net>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
+ > This patch didn't introduce this, but since this code is being touched:
+ > can the rx_id check here be skipped by a concurrent setsockopt()?
+ >
+ > isotp_register_rxid(so) reads so->opt.flags before so->conf_lock is
+ > taken. The lock is only acquired a few lines further down in
+ > isotp_bind():
 
+[...]
 
-On 07.12.26 15:05, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Low] can: isotp: duplicated cfecho set and timer cancel in
->    isotp_sendmsg()
-> - [Low] can: isotp: inaccurate FC echo uid-0 rationale in commit message
-> --
-> 
-> commit 8f445538a481d03c4a8e6e2a36df34e90ad38c79
-> Author: Oliver Hartkopp <socketcan@hartkopp.net>
-> 
-> can: isotp: add N_As timeout monitoring for SF/FF/CF
-> 
-> This commit adds 1-second N_As local echo timeout monitoring for SF, FF,
-> and CF transmissions, starts the N_Bs flow control timeout upon FF echo
-> confirmation, and unifies ISOTP_FC_TIMEOUT and ISOTP_ECHO_TIMEOUT into
-> ISOTP_TIMEOUT.
-> 
->> The SF/FF/CF echo tag so->cfecho is set to zero when no local echo is
->> pending. The local echo of the FF is now monitored and starts the FC
->> timeout (N_Bs). A FC echo with skb uid 0 would restart this FC timeout,
->> as it matches the zero tag ("no pending echo"). Set the skb uid for the
->> FC, so that its local echo is not mixed up with the SF/FF/CF echo
->> frames.
-> 
-> [Severity: Low]
-> Is the commit message rationale for setting the skb uid in
-> isotp_send_fc() accurate?
-> 
-> can_rcv(), canfd_rcv(), and canxl_rcv() in net/can/af_can.c all call
-> can_set_skb_uid(csx) before can_receive(), and can_set_skb_uid() loops
-> until csx->can_skb_uid is non-zero.  An FC echo therefore cannot reach
-> isotp_rcv_echo() with uid 0 or match so->cfecho == 0.
+ > Would it make sense to move the tx/rx CAN-ID validation into the
+ > conf_lock section, after the so->bound check?
 
-Correct. This paragraph and the move of can_set_skb_uid() for the FC
-from the N_Ar patch into this patch have been added in v7 to follow the
-Sashiko review of v6. That review claimed that a FC echo with uid 0
-would match the zero SF/FF/CF echo tag and restart the N_Bs timeout.
-This analysis was wrong, as af_can assigns a non-zero uid to every
-received frame including the local echo.
+Yes. The rx CAN-ID check depends on the broadcast flags, which a
+concurrent setsockopt() can change on the unbound socket until
+so->conf_lock is taken in isotp_bind().
 
-v8 moves the can_set_skb_uid() call for the FC back to the N_Ar patch,
-where it is needed for the FC echo tag, and removes the paragraph.
-
-> 
-> The follow-up commit "can: isotp: add N_Ar timeout monitoring for FC"
-> uses this uid for so->fcecho, so can_set_skb_uid(csx) could move there,
-> or this paragraph could be updated.
-> 
->> diff --git a/net/can/isotp.c b/net/can/isotp.c
->> index d327b56333a07..37fc3d9fddc44 100644
->> --- a/net/can/isotp.c
->> +++ b/net/can/isotp.c
-> 
-> [ ... ]
-> 
->> @@ -1308,12 +1325,8 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
->>   			/* standard flow control check */
->>   			new_state = ISOTP_WAIT_FIRST_FC;
->>   
->> -			/* start timeout for FC */
->> -			hrtimer_sec = ISOTP_FC_TIMEOUT;
->> -			tx_hrt = &so->txtimer;
->> -
->> -			/* no CF echo tag for isotp_rcv_echo() (FF-mode) */
->> -			WRITE_ONCE(so->cfecho, 0);
->> +			/* set FF echo tag to start the FC timeout (FF-mode) */
->> +			WRITE_ONCE(so->cfecho, csx->can_skb_uid);
->>   		}
->>   	}
-> 
-> [ ... ]
-> 
->> @@ -1356,8 +1369,13 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
->>   			return err;
->>   		}
->>   
->> -		/* no transmission -> no timeout monitoring */
->> -		hrtimer_cancel(tx_hrt);
->> +		/* no transmission -> no timeout monitoring. A FC that has
->> +		 * been received in the meantime may have armed the other
->> +		 * tx timers as well.
->> +		 */
->> +		hrtimer_cancel(&so->txfrtimer);
->> +		hrtimer_cancel(&so->txtimer);
->> +		hrtimer_cancel(&so->echotimer);
->>   		goto err_out_drop_locked;
->>   	}
-> 
-> [Severity: Low]
-> This isn't a bug, but two small cleanups in isotp_sendmsg() are now
-> possible:
-> 
-> Now that the standard FF branch also sets so->cfecho to csx->can_skb_uid,
-> all three frame-type branches perform the same WRITE_ONCE() and could be
-> collapsed into a single assignment after the if/else block (dropping the
-> stale CF echo tag comments on the SF and CF broadcast branches).
-> 
-> Similarly, the can_send() error path now matches err_event_drop verbatim
-> and could jump directly to err_event_drop after logging pr_notice_once().
-> 
-
-Both done in v8.
+v8 moves the rx CAN-ID check into the so->conf_lock section after the
+so->bound check and combines it with the check for different tx and rx
+CAN-IDs. The tx CAN-ID check does not depend on the socket options and
+stays in front of the lock.
 
 v8: 
 https://lore.kernel.org/linux-can/20261208-getsockopt-memcg-isotp-v8-0-9048c0f3919d@hartkopp.net/
 
 pw-bot: cr
+
+On 07.12.26 13:02, Oliver Hartkopp wrote:
+> Move duplicated code into a separate function as preparation for the
+> CAN XL support which will need this functionality too.
+> 
+> Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+> ---
+>   net/can/isotp.c | 41 ++++++++++++++++++++++-------------------
+>   1 file changed, 22 insertions(+), 19 deletions(-)
+> 
+> diff --git a/net/can/isotp.c b/net/can/isotp.c
+> index 2b269db5cb3a..3be0c478e797 100644
+> --- a/net/can/isotp.c
+> +++ b/net/can/isotp.c
+> @@ -1607,10 +1607,27 @@ static int isotp_release(struct socket *sock)
+>   	sock_put(sk);
+>   
+>   	return 0;
+>   }
+>   
+> +static bool isotp_invalid_canid(canid_t canid)
+> +{
+> +	canid_t sanitized_id = canid;
+> +
+> +	/* sanitize CAN identifier */
+> +	if (sanitized_id & CAN_EFF_FLAG)
+> +		sanitized_id &= (CAN_EFF_FLAG | CAN_EFF_MASK);
+> +	else
+> +		sanitized_id &= CAN_SFF_MASK;
+> +
+> +	/* give feedback on wrong CAN-ID value */
+> +	if (sanitized_id != canid)
+> +		return true;
+> +
+> +	return false;
+> +}
+> +
+>   static int isotp_bind(struct socket *sock, struct sockaddr_unsized *uaddr, int len)
+>   {
+>   	struct sockaddr_can *addr = (struct sockaddr_can *)uaddr;
+>   	struct sock *sk = sock->sk;
+>   	struct isotp_sock *so = isotp_sk(sk);
+> @@ -1625,31 +1642,17 @@ static int isotp_bind(struct socket *sock, struct sockaddr_unsized *uaddr, int l
+>   		return -EINVAL;
+>   
+>   	if (addr->can_family != AF_CAN)
+>   		return -EINVAL;
+>   
+> -	/* sanitize tx CAN identifier */
+> -	if (tx_id & CAN_EFF_FLAG)
+> -		tx_id &= (CAN_EFF_FLAG | CAN_EFF_MASK);
+> -	else
+> -		tx_id &= CAN_SFF_MASK;
+> -
+> -	/* give feedback on wrong CAN-ID value */
+> -	if (tx_id != addr->can_addr.tp.tx_id)
+> +	/* check for correct tx CAN identifier */
+> +	if (isotp_invalid_canid(tx_id))
+>   		return -EINVAL;
+>   
+> -	/* sanitize rx CAN identifier (if needed) */
+> -	if (isotp_register_rxid(so)) {
+> -		if (rx_id & CAN_EFF_FLAG)
+> -			rx_id &= (CAN_EFF_FLAG | CAN_EFF_MASK);
+> -		else
+> -			rx_id &= CAN_SFF_MASK;
+> -
+> -		/* give feedback on wrong CAN-ID value */
+> -		if (rx_id != addr->can_addr.tp.rx_id)
+> -			return -EINVAL;
+> -	}
+> +	/* check for correct rx CAN identifier (if needed) */
+> +	if (isotp_register_rxid(so) && isotp_invalid_canid(rx_id))
+> +		return -EINVAL;
+>   
+>   	if (!addr->can_ifindex)
+>   		return -ENODEV;
+>   
+>   	/* so->conf_lock serializes the binding with isotp_notify() */
+> 
+
