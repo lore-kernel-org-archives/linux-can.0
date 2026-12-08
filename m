@@ -1,84 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796723228;
-	b=E1dHLya71KTCWcTt72otEARVkYxxXti4n4vDoFahwc1POAtayqZlUVPzphS2AJ43zt6R
-	 U24srr1oFyTQzfUqfycTsONalFFcoHjKRyV+vlGBdIktd+5N/hGO7c5YNc1Nq/SYsCiY8
-	 q0GtzXY0SYkQEXoaYkgsNOutYiZOBA4ujMt6NeaoNOPxBqDhfOFdrJzIhpzeMvxSwTnB/
-	 k5DpuhTQzFd6/buN4S5OQlo19IabcIqAqbUuHzHwbaHCNIhI7QLF2kR5wdJ/oxNv/Bklg
-	 R6Fb4AK04M1SwzcPJ+Xkm/nNyXMjNhLa3S6zM6yStut0em65S9F2VGeUJiiq6SmrAjA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796723228;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=syr+eDI6UPeR8zsLzKtReTh50izhKk9j7d0071v7Wbk=;
-	b=dnpuCu3dFG2m0K3GPjIZkYh7FL8BYp6LGAhAJ0eez7knAzepTJ1KLYuvfN7nHYJjKHdI
-	 v2/R4nGJUqdS8QKA/yjbnxIgqq3TIP2/Rv1QtOt9TToRe1zQw4iN9+KPeNasieFoSaM0J
-	 Elny1+QRHZ9gH+mLE0GdJsEoVhgQLugR3fddv5r9z8yWzR0JdVtO0kW85oFAzGEEyLEbh
-	 Xn6hk/jK1231XpQyDKh4eNjsr7M0Vx2cmQl50pAChxKPh8X1DAL2g2S/zEZKFDJH9jpS2
-	 Ngwu60AvOxCVZQ90ywG29QJFd6GBnayRedRJckcjQUnD5AFyZcvtCb7Fw6Egems4EaQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GTdhuqAW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796735514;
+	b=eBTN/16BTRDsTVNWt2Cd23thlzHGbJmWkd1VmdZDv1njKu/P5vO07eSwkiMmVS0DcCgF
+	 WQVM6DYj8eYH2tIzASLXhjzNxlAcpiN92Oh+hJSJDhnC/19ALfrjurc23mtBHw1A3AKI1
+	 NaKZ1LYDRkVt6tb9n+Lvm0aGTxMcJ/QUZmVR6UPhBLu3a1X8FMOhsBXIMeq6h7kdhD7YJ
+	 ydoPCSit2Ao9hghDtRATfyZyv/s/PZxgnl/jL7eGM2FLusUu47beYOxRr7NAbY1O0QRL0
+	 rLa+aOjT8R/Q0dubk+HQ83fh+MhkIBTZnrhd/hsfewu5thQk8mxMrIe/HjIkcdCnlwA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796735514;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=vYsIH3xrP1KhnM11zPmW0/PN/OHxwDcyJeXPpsD1EcM=;
+	b=IwVqx/6PeweIjaQ2TrMribja490W8d4r2VT9c8GsXXOToJadFvPvT2XvwBumBl2Bhxj8
+	 nSAClUjiW+t3rl5MzGIPhJXyQ8trTIA/WtrJSfqH7r4Y0a7I4AnyQb+gIDU7XV0ZV73Ib
+	 jEnXaPKDlf8AQfLZDQ70WjtvwDJBb79hnPvMoijFTDvUieJ/wMeEsAi2xXaKPspCIAcbh
+	 xdKZI8+YOJVhoUgbQwi0Snpo2/nonCNJpFPFv4s8ym0uoHP6Tb0dCUnWjz7Bvz4I8vki8
+	 Yf9UQBWPehwT4chSdM1HSobb3qLaZtD3mnNnpUVTigCbV7P+gdGxNIrwQrxZcIR6W7g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWqLvHTw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F054D606A32F;
-	Tue,  8 Dec 2026 09:47:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F054D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9262E606A32F
+	for <linux-can@vger.kernel.org>; Tue,  8 Dec 2026 13:11:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=GTdhuqAW
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9272A205BD6;
-	Tue, 08 Dec 2026 10:47:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796723224;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=syr+eDI6UPeR8zsLzKtReTh50izhKk9j7d0071v7Wbk=;
-	b=GTdhuqAWnDsjkZFwXrMWHaDDeo47kKDouYmgd+zCQYGmRsp2kgp4bzAPvGtzpXqEeVPARW
-	/bd9SvtZDrtypemSkyA3Ithz655xzvMRcbMRL7K6wjdkX76/+8O5dy4wfHlqXVy7Fr+MUY
-	Y+lJLzxIiu5ofsjt3BaaZDldNmimrQSV3i9zk8T3qqQjHiy1BtuM+1fPbftSQGXQmeNpNJ
-	O3TBCRb0pkzvOm3F/XSqvk5Hns7MpXALQ7a/JoJosF0rRWEeCxbPCis4fb/jZtWRzI0fnJ
-	VN8yZ+IkzkgF7thQHCWDcXPOugUg0oZJOOH5Db/rKYmHBB1JBaw/z5/O0b9jVQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796723224;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=syr+eDI6UPeR8zsLzKtReTh50izhKk9j7d0071v7Wbk=;
-	b=f8axdeTLjJE1FDnPGz8KU0U4kS+0PjNJEAzmdbaPtiHojVDD5K0IbZtKY3lM8UFFZcpUxO
-	jmXRZC5cpajFs1vWaqFO2oCzJhvzqH0puebr3Y+ZbCklNepf0GQhq49IVHsgzJ4otM3qdP
-	fKmEyp5G5m6gCVxEXtV8snxXrMh2s0CCZSMxKpXUq6WSzzCJG0R/uMTGIqQxbXK03+/bQd
-	sNcwJ5yYbpBJiH76eY+Opb4TCQnolCQ3skLKNk+nhiaX0lXGZLp/yKk/RO0co6KUEykYW/
-	flhpWOLqKr1yBRhB9Ez8uER2+josIoCbxcwaAcKDIK0nd49TlqcJBRyuv0I2rg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796723224; a=rsa-sha256;
-	cv=none;
-	b=CgvWj3CWPgaVw7OwxS4/axmEBqrNrIDsAS7mc10CR6XPFBpdMYAdSfIGYhqy/JeAxZrsUa
-	2oCsRWnF9rJFw7S/pVLTXbl1xq5J6WkJWmPnopaXGouRgOIg4CZU9Umqkjs/Mhw6Vp9yWO
-	VscyprcT1GIEus+/viFRmWoHyFmeBFnOVWFUNYQlhK9noLxRPTUnclclB9PJngFNVKKezR
-	qJ0OC/Bk2trkSz8L0SLeJItYIAMf91QPM7TCgDTzf+wwbPwv1n5J/KfKoD29zU0MTq7Wa4
-	PpATOAUyZqywh1tUlRrxGdgbHuyFVT/rtgWX5aviCKE4oa9c18UTMleBGvNOfw==
-Date: Tue, 8 Dec 2026 10:47:04 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
-	linux-can@vger.kernel.org, mailhol@kernel.org, kernel@pengutronix.de, 
-	linux-kselftest@vger.kernel.org, fmaurer@redhat.com
-Subject: Re: [PATCH net-next 0/9] pull-request: can-next 2026-12-07
-Message-ID: <20261208-courageous-wandering-armadillo-e0cec1-mkl@pengutronix.de>
-References: <20261207190408.3269333-1-mkl@pengutronix.de>
- <31c314c2-2bf4-40be-961a-107a45475220@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWqLvHTw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6AE41F00A13;
+	Tue,  8 Dec 2026 13:11:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796735514;
+	bh=vYsIH3xrP1KhnM11zPmW0/PN/OHxwDcyJeXPpsD1EcM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=PWqLvHTwsmr+ur4ydB8Bf9GylDKp/i8Vn3tRdsDQOIvdQrvSKQ8g821dLqNwy5jHJ
+	 6l8yA8FlOcXngEixfA54SqOPcq5IKwQv1aiG1ifYkhRZzogltEWBoLJAc6dmNRoLX8
+	 6+MeFEMmfbBVEJ2HcXHYhBuKDbLrBJch9zotrpY6nIZWt17R4BcbXLlzZBoc2XC4EH
+	 tIB/q75aoLv4n2tX4NHDOIKijIenYzOkZ+25X7ZgpDzxbZ8SrU9wJCus+lqlCySro2
+	 u53oqHj1jQYDfWrrPPfcDdTcCYjFF+r8V7RfOG4Tat0EzjOIi1XbeTG0P2LHxEHAWr
+	 0jNgeZrkl+XHw==
+Subject: Re: [PATCH net] can: m_can: m_can_start_xmit(): change m_can_clean()
+ to SKB free
+From: netdev-bot+sashiko@kernel.org
+To: bilik@timothy.software
+Cc: msp@baylibre.com, mkl@pengutronix.de, mailhol@kernel.org,
+ linux-can@vger.kernel.org, tnizan@witekio.com, kuba@kernel.org
+Date: Tue, 08 Dec 2026 13:11:53 +0000
+Message-ID: <179673551337.3144.15508885809521682374@kernel.org>
+In-Reply-To: <20261207000424.88280-1-bilik@timothy.software>
+References: <20261207000424.88280-1-bilik@timothy.software>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -88,60 +62,140 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ljfsd2lv6rwc6pbe"
-Content-Disposition: inline
-In-Reply-To: <31c314c2-2bf4-40be-961a-107a45475220@redhat.com>
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
---ljfsd2lv6rwc6pbe
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH net-next 0/9] pull-request: can-next 2026-12-07
-MIME-Version: 1.0
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-On 08.12.2026 09:15:14, Paolo Abeni wrote:
-> On 12/7/26 20:02, Marc Kleine-Budde wrote:
-> > this is a pull request of 9 patches for net-next/main.
-> >
-> > This pull request consists of 9 patches by Oleksij Rempel that add
-> > self tests for the CAN J1939 protocol.
-> To be sure I'm not misreading this one - keeping up with the
-> incoming flow is hard.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Same here. :/
+- [High] The fix is incomplete.
 
-> This obsoletes can-next 2026-12-06 that in turn obsoletes
-> can-next 2026-12-03, am I correct?
+--
 
-yes - I've used the "pw-bot: cr" to mark them as obsolete.
+can: m_can: m_can_start_xmit(): change m_can_clean() to SKB free
 
-> Note that you don't need to
-> resolved any sashiko reported issue: when/where it makes sense
-> solution could be deferred to follow-up (especially for net-next)
+This patch removes the m_can_clean() call from the CAN_STATE_BUS_OFF
+branch of m_can_start_xmit(). That branch now increments tx_dropped and
+frees the skb. The goal is to fix a NULL pointer oops in
+m_can_tx_handler() seen from the mcan_wq workqueue, and an skb leak.
 
-Ok - however this one is broken, too. I'll send yet another PR after the
-24h period this evening.
+> diff --git a/drivers/net/can/m_can/m_can.c b/drivers/net/can/m_can/m_can.c
+> index 16f80607e150e..15be1004025a6 100644
+> --- a/drivers/net/can/m_can/m_can.c
+> +++ b/drivers/net/can/m_can/m_can.c
+> @@ -2036,7 +2036,8 @@ static netdev_tx_t m_can_start_xmit(struct sk_buff *skb,
+>  	frame_len = can_skb_get_frame_len(skb);
+>  
+>  	if (cdev->can.state == CAN_STATE_BUS_OFF) {
+> -		m_can_clean(cdev->net);
+> +		dev->stats.tx_dropped++;
+> +		kfree_skb(skb);
+>  		return NETDEV_TX_OK;
+>  	}
 
-regards,
-Marc
+[Severity: High]
+Is this fix complete? The same NULL skb oops and skb leak still look
+reachable through the two m_can_clean() callers that remain.
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+The commit message says:
 
---ljfsd2lv6rwc6pbe
-Content-Type: application/pgp-signature; name="signature.asc"
+    m_can_clean() is still called when restarting the controller through
+    m_can_set_mode(), so pending transmit state is cleaned up during
+    recovery.
 
------BEGIN PGP SIGNATURE-----
+m_can_clean() does not synchronize with cdev->tx_wq, though. It clears
+every pending op's skb without freeing it, and without cancelling or
+flushing the work:
 
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxfSFgAKCRDMOmT6rpmt
-0p66AP9sxGnF/R6+YICb2jTi41YvmJBK1G3bqR8GQ/1ko2j6fgEA6GqQx/AczuBE
-2yBCWMdqcINQ617yR0Dk2M2bhZaL5ws=
-=ZCgH
------END PGP SIGNATURE-----
+drivers/net/can/m_can/m_can.c:m_can_clean() {
+    ...
+	if (cdev->tx_ops) {
+		for (int i = 0; i != cdev->tx_fifo_size; ++i) {
+			if (!cdev->tx_ops[i].skb)
+				continue;
 
---ljfsd2lv6rwc6pbe--
+			net->stats.tx_errors++;
+			cdev->tx_ops[i].skb = NULL;
+		}
+	}
+    ...
+}
+
+A non-NULL tx_ops[i].skb means the queued work has not run yet. The
+worker then passes the pointer on without a NULL check:
+
+drivers/net/can/m_can/m_can.c:m_can_tx_work_queue() {
+    ...
+	struct sk_buff *skb = op->skb;
+
+	op->skb = NULL;
+	m_can_tx_handler(cdev, skb);
+    ...
+}
+
+m_can_tx_handler() dereferences skb->data first thing. That matches the
+quoted oops (m_can_tx_handler+0xc called from m_can_tx_work_queue).
+
+For the restart path, restart-ms or a manual restart goes through:
+
+can_restart()
+  priv->do_set_mode(dev, CAN_MODE_START)
+    m_can_set_mode()
+      m_can_clean(dev);
+      m_can_start(dev);
+      netif_wake_queue(dev);
+
+Neither this path nor m_can_handle_state_change() drains tx_wq. Also, the
+lockless cdev->can.state == CAN_STATE_BUS_OFF check in m_can_start_xmit()
+can race with the bus-off transition, so work can still be queued as
+bus-off begins.
+
+With slow SPI and up to tx_fifo_size ops queued, could a work item still
+be pending when m_can_set_mode() runs? It would then hit the same NULL
+dereference.
+
+The close path seems to have the same problem:
+
+drivers/net/can/m_can/m_can.c:m_can_close() {
+    ...
+	m_can_clean(dev);
+
+	if (cdev->is_peripheral) {
+		destroy_workqueue(cdev->tx_wq);
+    ...
+}
+
+destroy_workqueue() drains the pending works after m_can_clean() has set
+their skb pointers to NULL. Would "ip link set canX down" with a TX
+backlog oops in the same way, and leak the cleared skbs?
+
+There is also a related issue on restart. A work item may run with a
+valid skb after m_can_clean() has done these things:
+
+- freed the echo skbs
+- called netdev_reset_queue()
+- zeroed tx_fifo_in_flight
+
+In that case m_can_start() has also already re-read tx_fifo_putidx. The
+frame is then written and submitted without being counted.
+
+When it completes, m_can_finish_tx() could drive tx_fifo_in_flight
+negative. netdev_completed_queue() could also report bytes that BQL
+already dropped at reset.
+
+Could that trip this check in dql_completed()?
+
+    BUG_ON(count > num_queued - dql->num_completed);
+
+One option is to flush tx_wq, or cancel the per-op work, in m_can_clean()
+before clearing tx_ops, and to free any skb that was never consumed.
+Another is to make m_can_tx_work_queue() tolerate a NULL skb.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207000424.88280-1-bilik%40timothy.software
