@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796769578;
-	b=SkwxElSwR2P/W7N0TYuVIBl/WS8uFwvrjxqX98hbJYfJl6hheKp7gx2wy7iS7vn4JYU0
-	 qfT9b079SNnCzFvgAF4M3/LQQgA2Jd8L8GBsSRG7hYSaRNf7dQLSR1IYpjb6El/yDSfa8
-	 1qqBQLmqwC5GLNVCgDG2wWnYJnc3v27fozznsv0IT0wWOrLyOIM3HY+TcGfGdLGv4nTeO
-	 4BmjtGp6Qwi8uuns5Ec3msK+g4ZpbGZzh0JtXewMZjf0mmjmOepg79r07ROk3N5d8Ts4g
-	 AI5KIIA4v0f0JIDpNPgmzd3oxHjDuUQ95Shf9ZxpFo4JcRXNBVBvfZVufjBVu90ePdg==
+	t=1796771633;
+	b=hWe/84iTzotwozyaI0P/e9JQsBgLilv9J0d2kD5bichu7lShcA+RIkXNrY5qFOkXxAZf
+	 ORN25FhArFvRSI8w+/iE6ESceH3m8k9v58Q8jcq6LB7D6Pwm7KmS3Hpc6R2faVV1zkJAR
+	 S0faVx/C5f93Dj+HP+XNNsOKoNTN4O7ly0RsW+4xHZ36LELDWx4W7qTUWnTgrQdOgVBIn
+	 U6OkU1kPKMq1fBtN9B/tgmAqtAtDM5Of5BWyBAxLwaEqSfn14PzFmzGD2LurxCcCOBN1Y
+	 QvaojuoDq7tpJ4BVwV72hjQkvxhQFG3sRq5Fu2jZtjNZqjvFLqiWySx9NSS94x3qj/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796769578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796771633;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=xDp5/kS12agn63DyQ9P9MUVOIygTw8bX+gF3OSZTkNY=;
-	b=A6AvDhE/UnOhexedAPkK51SqSmAvRg7mu5SkxxUqRGTSPPIMQQcJsKsUvn6ltsmc/8Zh
-	 xd4k6F/mcwpz3fjTpISquzDzkLSFtsTxIGQVUCWvq9hOqzrWL+t4b0ezdcMfqcO/EA5Bm
-	 rtwKczPvbln+t1kMdDJV46SyMhSCKDl1s92JtP8lhQEvm7xA0quYw+G1c/1Im49Ks1GCM
-	 T8/ePZEIxh6IaJTBTu1QRKstLCogFrGrUWcFQTj/z5vuYl+Z5e87PHCjrG89R1L33xQu7
-	 S5NuWoVj7RVL9JBzgoS88ROUMnypebes1N3K+/JwQ30apW3C0BxBAAfwHnWFZnm1TCg==
+	bh=lxGe0/d72EtraBww+3xAhPFNhEsI1jk+bZj9LpBUBXM=;
+	b=FghrgN9zex7/rKQ1mE9ju9kIai8JTCc+YnEs031w0l13twqxOrgcauelpJWg43zpVOUy
+	 2nBrRW6xtBH4Ar9ALSW+hLK5nCFMMWVMcp0Ej8O/jiBxNMjqNokhn4L87vS5c6GewOVh9
+	 DpA6yXTaOO9cB4gVL+R6ucNcfHzuXtjQjTmErTF5PmMb/G3C4JlwGjZcANa2WdCIGZbN/
+	 m1ngrvvVWxde7ZyF2j3Yg4G6xDVFS1SNmCLhYNYUfTMi4zjMA+fR4je0IX1YmZh1QvQZv
+	 OncRSjzfFTKIjMKwgqowptP0LKfZwhV8FN8eiRGulBVqNwwKRmbCIJopk4TyEUGoH2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8d64kig;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+4GNQPm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99790606A31D
-	for <linux-can@vger.kernel.org>; Tue,  8 Dec 2026 22:39:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F6C5606A334
+	for <linux-can@vger.kernel.org>; Tue,  8 Dec 2026 23:13:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8d64kig
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 945CD1F0092B;
-	Tue,  8 Dec 2026 22:39:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H+4GNQPm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D013C1F00936;
+	Tue,  8 Dec 2026 23:13:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796769578;
-	bh=xDp5/kS12agn63DyQ9P9MUVOIygTw8bX+gF3OSZTkNY=;
+	s=k20260515; t=1796771633;
+	bh=lxGe0/d72EtraBww+3xAhPFNhEsI1jk+bZj9LpBUBXM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=K8d64kigejJ57X9b1lVvLiCOCCqhG5LtTY4qNPY+glsxiSZPrtok3JUetUSn9aTi6
-	 mwC1dmhJXGYzkTFHlpWG3JieXYBxc7ODXT+c0EK9yNrbLRgZVYEN3pWzqfYuU0jaTs
-	 YZ80lIjvn7m1LSgmiS/ebfE540eTVQLgRIK12AThbE/buInzwBMLtLMLiBtRvSUbLx
-	 iyEaRgxyLzPkdgY9v6xiH6XPA2YLB84vxoLhYRqkGxPpZ9z+JAWlOIhOjpv1WiumUc
-	 lzm3xuieZT1lnKHJ2FBd9LO5PubP6MDJxkHFjWp0XB3YPkc3xP4BdX6fOGyHKoHGD6
-	 Of9sVxbTKhsQg==
-Message-ID: <sashiko-outbox-257626@kernel.org>
+	b=H+4GNQPmiZH2g5aySm0qJzDfio5g5tjqSBlH5helhkiGRoz66kVPK5gwW5BBIPYzT
+	 e5e3lYjNFzux+cgxRtPjhbEwym1V8W4P4kak3lNi1UPYOtuHxjcaDvY6FeIAc7EZuo
+	 8iRv/mPAUs9IQzX5kac2PYBanx16qQV++uvEZHmpLkTtaNRTM3uHlM66FF8HSvsyv5
+	 q6DuW41s9YOv6NLOJj8cAEDuPOHjwzhd2a9le6aTdasTyEKTX5/sXjNjjfjgLKtur+
+	 2XrX8PC5dHM3c5khbB3zbyPzSYChUPWONXg7Blw8vnMVsAdZkQeQmYOzBSRLK/70cW
+	 rJprVCP1F3qBQ==
+Message-ID: <sashiko-outbox-257652@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH can-next v2 5/7] can: gs_usb: implement
- CAN_CTRLMODE_BERR_REPORTING for devices without native support
+Subject: Re: [PATCH can-next v2 7/7] can: gs_usb: implement CAN bus off
+ recovery
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Marc Kleine-Budde" <mkl@pengutronix.de>
 Cc: linux-can@vger.kernel.org, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
  Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261208-gs_usb-new-features-v2-5-11a4a1c62dc1@pengutronix.de>
+In-Reply-To: <20261208-gs_usb-new-features-v2-7-11a4a1c62dc1@pengutronix.de>
 References: <20261208-gs_usb-new-features-v2-0-11a4a1c62dc1@pengutronix.de>
- <20261208-gs_usb-new-features-v2-5-11a4a1c62dc1@pengutronix.de>
+ <20261208-gs_usb-new-features-v2-7-11a4a1c62dc1@pengutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
@@ -62,103 +62,239 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 22:39:36 +0000
+Date: Tue, 08 Dec 2026 23:13:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issues to consider:
-- [High] can: gs_usb: gs_update_state() strips CAN_ERR_RESTARTED and
-  skips restart
-- [Medium] can: gs_usb: gs_update_state() leaks bus errors when
-  berr-reporting is off
+- [High] can: gs_usb: missing TX state cleanup and queue wake in
+  gs_usb_set_mode()
+- [High] can: gs_usb: echo_skb UAF/double-free race during can_restart()
+- [High] can: gs_usb: restart_work races with teardown in gs_can_close()
+- [Medium] can: gs_usb: gs_usb_set_mode() leaves CAN_STATE_BUS_OFF
+  across CAN_MODE_START
+- [Medium] can: gs_usb: shared RX URB can arm restart_work after
+  close_candev()
+- [Low] can: gs_usb: gs_usb_should_handle_can_error() accepts
+  CAN_ERR_RESTARTED
+- [Low] can: gs_usb: unreachable return 0 statement in gs_usb_set_mode()
 --
 
-commit ab0b4c1ce5abce1008874d956cd05a7c3f5912fc
+commit d42f13448dfdbf3d3a3bfe5a2010a20a2c363258
 Author: Marc Kleine-Budde <mkl@pengutronix.de>
 
-can: gs_usb: implement CAN_CTRLMODE_BERR_REPORTING for devices without nati=
-ve support
+can: gs_usb: implement CAN bus off recovery
 
-This commit advertises CAN_CTRLMODE_BERR_REPORTING unconditionally in
-gs_make_candev(), requests hardware berr reporting in gs_can_open() only
-when the firmware supports it, and filters CAN bus error frames in
-gs_usb_should_handle_can_error() when berr reporting is disabled.
+This commit adds support for host-controlled CAN bus-off recovery using
+GS_CAN_FEATURE_BUS_OFF_RECOVERY and GS_USB_BREQ_BUS_OFF_RECOVERY.  When the
+device advertises this feature, gs_usb wires up do_set_mode to
+gs_usb_set_mode(), enables the feature flag in gs_can_open(), and invokes
+can_bus_off() in gs_update_state().
 
-Link: https://github.com/candle-usb/candleLight_fw/pull/303
+Link: https://github.com/candle-usb/candleLight_fw/pull/317
 
 > diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-> index 0abe0cc65118c..c230ea4421f51 100644
+> index de493ceac4143..eabfc097c36f9 100644
 > --- a/drivers/net/can/usb/gs_usb.c
 > +++ b/drivers/net/can/usb/gs_usb.c
-> @@ -854,7 +854,8 @@ gs_usb_should_handle_can_error(const struct gs_can *d=
-ev, const struct gs_host_fr
->  		return true;
+
+[ ... ]
+
+> @@ -569,8 +575,9 @@ static void gs_update_state(struct gs_can *dev, const=
+ struct gs_host_frame *hf,
+>  		return;
 > =20
->  	/* handle CAN bus errors */
-> -	if (hf->can_id & cpu_to_le32(CAN_ERR_LOSTARB | CAN_ERR_PROT | CAN_ERR_T=
-RX |
-> +	if (dev->can.ctrlmode & CAN_CTRLMODE_BERR_REPORTING &&
-> +	    hf->can_id & cpu_to_le32(CAN_ERR_LOSTARB | CAN_ERR_PROT | CAN_ERR_T=
-RX |
->  				     CAN_ERR_ACK | CAN_ERR_BUSERROR))
->  		return true;
+>  	/* some firmware does automatic CAN bus off recovery, account for this =
+*/
+> -	if (hf->can_id & cpu_to_le32(CAN_ERR_RESTARTED) ||
+> -	    (dev->can.state =3D=3D CAN_STATE_BUS_OFF && new_state < CAN_STATE_B=
+US_OFF)) {
+> +	if (!(dev->feature & GS_CAN_FEATURE_BUS_OFF_RECOVERY) &&
+> +	    (hf->can_id & cpu_to_le32(CAN_ERR_RESTARTED) ||
+> +	     (dev->can.state =3D=3D CAN_STATE_BUS_OFF && new_state < CAN_STATE_=
+BUS_OFF))) {
 
-[Severity: Medium]
-Can bus error flags and payload bytes still leak into the skb when
-CAN_CTRLMODE_BERR_REPORTING is disabled?
+[Severity: Low]
+Should gs_usb_should_handle_can_error() also gate its CAN_ERR_RESTARTED che=
+ck
+on !(dev->feature & GS_CAN_FEATURE_BUS_OFF_RECOVERY)?
 
-In gs_usb_should_handle_can_error(), the CAN_CTRLMODE_BERR_REPORTING check
-is skipped whenever an earlier branch, such as a CAN state change, already
-returned true.
+If a device supporting GS_CAN_FEATURE_BUS_OFF_RECOVERY sends a frame with
+CAN_ERR_RESTARTED and no state transition or other error bits,
+gs_usb_should_handle_can_error() still returns true.  gs_update_state() then
+strips CAN_ERR_RESTARTED and returns early, leaving gs_usb_receive_bulk_cal=
+lback()
+to deliver a bare CAN_ERR_FLAG frame with zeroed data to userspace.
 
-When a device without native GS_CAN_FEATURE_BERR_REPORTING reports a state
-transition and a bus error in the same gs_host_frame, gs_update_state()
-leaves CAN_ERR_LOSTARB, CAN_ERR_PROT, CAN_ERR_TRX, CAN_ERR_ACK,
-CAN_ERR_BUSERROR, and cf->data[0,2..4] intact in cf.
-
-Masking those bits and zeroing those payload bytes in gs_update_state()
-when CAN_CTRLMODE_BERR_REPORTING is unset would avoid leaking them.
+> @@ -579,6 +586,13 @@ static void gs_update_state(struct gs_can *dev, cons=
+t struct gs_host_frame *hf,
+>  	}
+> =20
+>  	can_change_state(dev->can.dev, cf, tx_state, rx_state);
+> +
+> +	/* If device supports explicit CAN bus off recovery by the host, use de=
+fault CAN bus off
+> +	 * handler. Otherwise the device will recover itself.
+> +	 */
+> +	if (new_state =3D=3D CAN_STATE_BUS_OFF &&
+> +	    dev->feature & GS_CAN_FEATURE_BUS_OFF_RECOVERY)
+> +		can_bus_off(dev->netdev);
+>  }
 
 [Severity: High]
-Does gs_update_state() drop controller restart handling for standalone
-CAN_ERR_RESTARTED frames?
+Can calling can_bus_off() here race with in-flight USB URBs and cause a
+use-after-free or double free on dev->can.echo_skb[]?
 
-In commit "can: gs_usb: gs_update_state(): convert CAN state handling to
-can_change_state()", gs_usb_state_get_by_hf() only parses state when
-CAN_ERR_CRTL or CAN_ERR_BUSOFF is set.  A standalone CAN_ERR_RESTARTED
-frame therefore leaves tx_state and rx_state equal to dev->can.state.
+When can_restart() runs (either from restart_work or IFLA_CAN_RESTART), it
+calls can_flush_echo_skb() without locking while gs_usb still has active RX
+and TX URBs:
 
-gs_usb_should_handle_can_error() still accepts CAN_ERR_RESTARTED, but
-gs_update_state() strips it and returns early:
+CPU0 (kworker)                    CPU1 (<softirq>)
+can_restart()                     gs_usb_receive_bulk_callback()
+  can_flush_echo_skb()              skb =3D dev->can.echo_skb[id]
+    kfree_skb(priv->echo_skb[id])
+    priv->echo_skb[id] =3D NULL
+                                    gs_usb_get_echo_skb(dev, skb, hf)
+                                      gs_usb_set_timestamp(...)
+                                        <-- use-after-free
 
-drivers/net/can/usb/gs_usb.c:gs_update_state() {
-	if (cf) {
-		canid_t can_id_mask =3D ~(CAN_ERR_BUSOFF | CAN_ERR_RESTARTED);
-		...
-		cf->can_id =3D le32_to_cpu(hf->can_id) & can_id_mask;
-		...
-	}
+With hardware timestamps enabled, gs_usb_set_timestamp() writes to the freed
+skb's hwtstamp, and __can_get_echo_skb() can queue and double free it if it
+reads the slot before NULL is stored.  An in-flight TX URB error in
+gs_usb_xmit_callback() -> can_free_echo_skb() can similarly race with
+can_flush_echo_skb() to double free the same skb.
 
-	if (new_state =3D=3D dev->can.state)
-		return;
+[Severity: High]
+Now that can_bus_off() schedules dev->can.restart_work, can restart_work ra=
+ce
+with teardown in gs_can_close()?
 
-	/* some firmware does automatic CAN bus off recovery, account for this */
-	if (hf->can_id & cpu_to_le32(CAN_ERR_RESTARTED) ||
-	    (dev->can.state =3D=3D CAN_STATE_BUS_OFF && new_state < CAN_STATE_BUS_=
-OFF)) {
-		dev->can.can_stats.restarts++;
-		...
-		if (cf)
-			cf->can_id |=3D CAN_ERR_RESTARTED;
-	}
+gs_can_close() only calls close_candev() (which runs
+cancel_delayed_work_sync(&priv->restart_work)) at the very end, after
+usb_kill_anchored_urbs(&dev->tx_submitted) and gs_cmd_reset(dev):
 
-	can_change_state(dev->can.dev, cf, tx_state, rx_state);
-}
+CPU0 (gs_can_close)               CPU1 (kworker)
+usb_kill_anchored_urbs(&tx_sub)
+  gs_usb_xmit_callback()          can_restart_work()
+    can_free_echo_skb(...)          can_flush_echo_skb()
+                                      <-- double free
+gs_cmd_reset(dev)
+                                    netif_carrier_on(dev)
+                                    gs_usb_set_mode(CAN_MODE_START)
+close_candev(netdev)
+  cancel_delayed_work_sync(...)
 
-Because new_state equals dev->can.state, gs_update_state() skips
-incrementing dev->can.can_stats.restarts, restoring CAN_ERR_RESTARTED on
-cf->can_id, and calling can_change_state().  dev->can.state stays stuck in
-CAN_STATE_BUS_OFF, and userspace gets a frame without CAN_ERR_RESTARTED.
+During interface down or USB disconnect while restart_work is armed, this c=
+an
+double free echo skbs or send GS_USB_BREQ_BUS_OFF_RECOVERY and re-enable the
+carrier on an already-reset channel.  Cancelling restart_work (once RX
+callbacks can no longer re-arm it) before killing TX URBs and resetting the
+device would avoid this.
+
+[Severity: Medium]
+On multi-channel devices, can a shared RX URB arm restart_work after
+close_candev() has already run?
+
+Because parent->rx_submitted stays active while another channel is open, an
+open failure on a second channel calls close_candev() while __LINK_STATE_ST=
+ART
+is still set (__dev_open() clears it only after ndo_open returns):
+
+CPU0                              CPU1 (<softirq>)
+__dev_open(can1)
+  set_bit(__LINK_STATE_START)
+  gs_can_open(can1) /* fails */
+    close_candev(can1)
+                                  gs_usb_receive_bulk_callback()
+                                    netif_running(can1) /* true */
+                                    gs_update_state()
+                                      can_bus_off(can1)
+                                        schedule_delayed_work(...)
+  clear_bit(__LINK_STATE_START)
+gs_usb_disconnect()
+  unregister_candev(can1) /* !IFF_UP, skips close_candev */
+  gs_destroy_candev(can1)
+    free_candev(can1)
+                                  can_restart_work()
+                                    <-- use-after-free
+
+Because IFF_UP was never set on can1, unregister_candev() does not call
+close_candev() again, leaving restart_work armed across free_candev().  A
+similar race exists in gs_can_close() when a channel uses a noqueue qdisc a=
+nd
+another channel remains open.
+
+[ ... ]
+
+> @@ -1456,6 +1473,27 @@ static int gs_usb_get_state(const struct net_devic=
+e *netdev,
+>  	return 0;
+>  }
+> =20
+> +static int gs_usb_set_mode(struct net_device *netdev, enum can_mode mode)
+> +{
+> +	struct gs_can *dev =3D netdev_priv(netdev);
+> +
+> +	switch (mode) {
+> +	case CAN_MODE_START: {
+> +		struct gs_device_bus_off_recovery bus_off_recovery =3D { 0 };
+> +
+> +		return usb_control_msg_send(dev->udev, 0, GS_USB_BREQ_BUS_OFF_RECOVERY,
+> +					    USB_DIR_OUT | USB_TYPE_VENDOR | USB_RECIP_INTERFACE,
+> +					    dev->channel, 0,
+> +					    &bus_off_recovery, sizeof(bus_off_recovery),
+> +					    USB_CTRL_SET_TIMEOUT, GFP_KERNEL);
+> +	}
+
+[Severity: High]
+Does CAN_MODE_START leak dev->tx_context[] slots and leave the TX queue
+permanently stopped after bus-off recovery?
+
+Bus-off occurs during active transmission, when up to GS_MAX_TX_URBS frames
+are in flight and gs_can_start_xmit() has stopped the queue via
+netif_stop_queue().  can_restart() flushes dev->can.echo_skb[] and calls
+netif_carrier_on(), which does not clear the driver-stopped queue state, wh=
+ile
+gs_usb_set_mode() neither unlinks dev->tx_submitted, resets dev->tx_context=
+[]
+and dev->active_tx_urbs, nor calls netif_wake_queue().
+
+If the device discards pending TX frames on bus-off so no TX echoes return,
+those tx_context[] slots and active_tx_urbs counts are permanently leaked a=
+nd
+TX remains wedged until the interface is closed and reopened.  Conversely, =
+if
+the device echoes pre-bus-off frames after recovery, gs_usb_receive_bulk_ca=
+llback()
+increments tx_packets with zero tx_bytes for frames already flushed and
+counted as tx_dropped and tx_aborted_errors.
+
+[Severity: Medium]
+Should gs_usb_set_mode() transition dev->can.state out of CAN_STATE_BUS_OFF
+on CAN_MODE_START?
+
+can_restart() turns carrier on before calling do_set_mode, but leaving
+dev->can.state at CAN_STATE_BUS_OFF lets a second manual IFLA_CAN_RESTART
+pass can_restart_now()'s priv->state !=3D CAN_STATE_BUS_OFF check while car=
+rier
+is already on, hitting the "carrier is OK?" error, emitting duplicate
+CAN_ERR_RESTARTED frames, and running can_flush_echo_skb() concurrently with
+live TX and RX.  Additionally, if the controller recovers and re-enters
+bus-off without delivering an intermediate non-bus-off error frame,
+gs_usb_should_handle_can_error() and gs_update_state() drop the new
+CAN_ERR_BUSOFF frame because dev->can.state is already CAN_STATE_BUS_OFF,
+breaking subsequent can_bus_off() and restart_ms recovery.
+
+> +	default:
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+> +	return 0;
+> +}
+
+[Severity: Low]
+Is this trailing return 0 unreachable since both switch branches return
+directly?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-gs_usb-new=
--features-v2-0-11a4a1c62dc1@pengutronix.de?part=3D5
+-features-v2-0-11a4a1c62dc1@pengutronix.de?part=3D7
