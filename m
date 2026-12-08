@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796712337;
-	b=qiSzo1i3aMfOWq7suITM5qDIvlff2q6YQDx8lwuQLvxGbDQOVWLwV1LFBjpMR/EDhEMN
-	 j5yQQyhrhHH1oa561SSBFBXTi4imaQdia9IA/n/4Qp8OSbWLreJVLHJqyJzrfnqLcjMlc
-	 wEKiekg2ebGIg6EroALD0QwR0bK8t2DeEtvU9AIkcUsJ3y79dmJAyh6nyqm+YYWHCi/oV
-	 kfU+4NDoQKHgHUSkaZiBxfsaFoleVba9sCYkCH7yFg8u+zAVNkYSzIYhZC+qMkhKkMD4x
-	 O7pirRWOHCf9DeeafQ+qBUVbDlnJ0M9OTbYmB8JcKr7Kr9L4Xz+ynJo3Whj6WqjmIlA==
+	t=1796712340;
+	b=lHhZmncub1YGKmF8WjyTNNuHUB4F/dGgEPWb39C4X2M+OXysATscjGd7/0TXJ56FDQct
+	 3tXaZ64Xs9MlPQCeGNG0BvujRJmXXLCxXfwnsU9HqqBem62UmrMGMyuI11GYh7lnIHyC/
+	 3SWrchrcbHNI6P1mxdffRQ1nNcT/i8GSQvKd8SFZNlmZcBOobwxQ38V6wTlF8ztkveZBI
+	 KXB5HLFDD54PtQS09TxwZD6kNSHad8NlQM8LCYlBvYIe1ufHQciilain2M7pRSHV8LvfP
+	 jZk3pq2M8K9P3l3/Q8Ijp/mHEtBZNGMyBV59uIIjC0I75w2/O7Tw0zTq5K/VvJotJRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796712337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796712340;
 	h=DMARC-Filter:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=GkWt0hOMP2SlSLetg6XpYgWPjxdNss59j69HpphjPpY=;
-	b=FgoobbikmAPdmREg3oD8tg2K3BYtR5ux/mTT9GipTBMmjsNj+ADJjq2uTvVYHQMoDfG4
-	 iLSfKgaQa2Bx/EJUeRf0fYDbWexPWVHkWoWuP18rONSwQHjoI4oMkYkYNSrjmRP/CkVCe
-	 MrHemqicvFSc1REnq+YqCrZ6rKarD/8cxlvCWgPbsm5i6cLD68TnX1xSoq6BjPrprPpnt
-	 odCoTv3xumJjxLWpOc0+xqPaCK+CstQJ8cwVgSTE0z7w2J/C6nrF2ninmNHafZlV2aAts
-	 XpJiBJbPvMnZGu5MIZBRI2UmgXjXEAzLNaY4GR+LKGwIch242msvgv3oAdLWkLPj7qQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
+	bh=um3AY/vz+omwxLnbe2cNexms+o9xUZamz2z3BfssP7U=;
+	b=zpgTgOWueb5q6fLaY1T9DhCD3Yv4lgTXQuntS6Z5NIkBxVoM+0A1oW72itI7ozpXVNz6
+	 l0CAv1oKVbWRCsA/8K9pQOHnvmiLOHjhfNfJ2xDusO1cEjWW+2CXK0no0nivxnlzQeNOZ
+	 05BSWGCOspY8Czr4KvBjIPG66yP8Aodw5uZXr/spY1AgtpVHfTH2cs/FJ8JXmifxXwxHT
+	 2mUmr1xvKnBigFzMkkZ+9Y140DjI8yRPkXwjyXLyrJ5nPiK/7bMw/yk4a9d1zEi1Iuprz
+	 VgJ/UCGpEnye2tBALvY7QzHvYVKag9Rjec/RPxy6HEpBS5g9fXJHCGINe7ppX11TAxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amlogic.com;
 	spf=pass smtp.mailfrom=amlogic.com;
@@ -24,15 +24,15 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from mailsc.amlogic.com (unknown [64.106.246.77])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 957A5606A31D;
-	Tue,  8 Dec 2026 06:45:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 957A5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC78D606A335;
+	Tue,  8 Dec 2026 06:45:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC78D606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Received: from rd03-sz.software.amlogic (10.28.11.121) by mailsc.amlogic.com
  (10.8.11.35) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 7 Dec
- 2026 22:45:27 -0800
+ 2026 22:45:36 -0800
 From: zelong dong <zelong.dong@amlogic.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman
 	<khilman@baylibre.com>, Rob Herring <robh@kernel.org>, Martin Blumenstingl
@@ -41,10 +41,12 @@ To: Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman
 CC: <linux-kernel@vger.kernel.org>, <linux-amlogic@lists.infradead.org>,
 	<linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>,
 	<linux-can@vger.kernel.org>, Zelong Dong <zelong.dong@amlogic.com>
-Subject: [PATCH v1 0/3] can: flexcan: add support for Amlogic A9 SoC
-Date: Tue, 8 Dec 2026 14:45:10 +0800
-Message-ID: <20261208064513.857997-1-zelong.dong@amlogic.com>
+Subject: [PATCH v1 1/3] dt-bindings: net: can: flexcan: add amlogic a9 support
+Date: Tue, 8 Dec 2026 14:45:11 +0800
+Message-ID: <20261208064513.857997-2-zelong.dong@amlogic.com>
 X-Mailer: git-send-email 2.47.1
+In-Reply-To: <20261208064513.857997-1-zelong.dong@amlogic.com>
+References: <20261208064513.857997-1-zelong.dong@amlogic.com>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -61,26 +63,109 @@ X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
 
 From: Zelong Dong <zelong.dong@amlogic.com>
 
-The Amlogic A9 SoC integrates a FlexCAN controller. Besides the standard
-FlexCAN register set it has a second register block holding the top-level
-controls (version, DMA configuration, timestamp and glitch filter), and it
-needs a dedicated "core" clock in addition to the "ipg" and "per" clocks.
+Document the amlogic,a9-flexcan compatible. Besides the regular
+controller registers, the Amlogic A9 controller has a second register
+region for the top-level registers, and it needs a dedicated "core"
+clock in addition to the "ipg" and "per" clocks.
 
-Changes in v1:
-- update FlexCAN driver rather than a new driver
+Signed-off-by: Zelong Dong <zelong.dong@amlogic.com>
+---
+ .../bindings/net/can/fsl,flexcan.yaml         | 55 +++++++++++++++++--
+ 1 file changed, 50 insertions(+), 5 deletions(-)
 
-Zelong Dong (3):
-  dt-bindings: net: can: flexcan: add amlogic a9 support
-  can: flexcan: add support for Amlogic A9 SoC
-  arm64: dts: amlogic: a9: add CAN controller
-
- .../bindings/net/can/fsl,flexcan.yaml         | 55 +++++++++++--
- .../dts/amlogic/amlogic-a9-a311y3-by401.dts   |  7 ++
- arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi   | 31 +++++++
- drivers/net/can/flexcan/flexcan-core.c        | 81 ++++++++++++++++++-
- drivers/net/can/flexcan/flexcan.h             |  2 +
- 5 files changed, 167 insertions(+), 9 deletions(-)
-
+diff --git a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
+index f81d56f7c12a..7149d6d1b2b6 100644
+--- a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
++++ b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
+@@ -14,6 +14,7 @@ properties:
+   compatible:
+     oneOf:
+       - enum:
++          - amlogic,a9-flexcan
+           - fsl,imx95-flexcan
+           - fsl,imx93-flexcan
+           - fsl,imx8qm-flexcan
+@@ -51,7 +52,8 @@ properties:
+           - const: fsl,imx95-flexcan
+ 
+   reg:
+-    maxItems: 1
++    minItems: 1
++    maxItems: 2
+ 
+   interrupts:
+     minItems: 1
+@@ -62,12 +64,12 @@ properties:
+     maxItems: 4
+ 
+   clocks:
+-    maxItems: 2
++    minItems: 2
++    maxItems: 3
+ 
+   clock-names:
+-    items:
+-      - const: ipg
+-      - const: per
++    minItems: 2
++    maxItems: 3
+ 
+   clock-frequency:
+     description: |
+@@ -152,6 +154,39 @@ required:
+ 
+ allOf:
+   - $ref: can-controller.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: amlogic,a9-flexcan
++    then:
++      properties:
++        reg:
++          items:
++            - description: FlexCAN controller registers
++            - description:
++                Amlogic top-level registers (version, timestamp, DMA and
++                glitch filter control)
++        clocks:
++          minItems: 3
++        clock-names:
++          items:
++            - const: core
++            - const: ipg
++            - const: per
++      required:
++        - clocks
++        - clock-names
++    else:
++      properties:
++        reg:
++          maxItems: 1
++        clocks:
++          maxItems: 2
++        clock-names:
++          items:
++            - const: ipg
++            - const: per
+   - if:
+       properties:
+         compatible:
+@@ -223,3 +258,13 @@ examples:
+         termination-gpios = <&gpio1 0 GPIO_ACTIVE_LOW>;
+         termination-ohms = <120>;
+     };
++  - |
++    can@3a8000 {
++        compatible = "amlogic,a9-flexcan";
++        reg = <0x3a8000 0x3200>,
++              <0x3ab800 0x3c>;
++        interrupts = <0 82 1>;
++        clocks = <&clkc_periphs 1>, <&clkc_periphs 2>, <&clkc_periphs 3>;
++        clock-names = "core", "ipg", "per";
++        fsl,clk-source = /bits/ 8 <0>;
++    };
 -- 
 2.47.1
 
