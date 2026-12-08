@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796762104;
-	b=LiXInBLsfAvP1m20ws30uoFMxROocwLtLK6Lwb553He4Zxrvdyf9hMxMm4WiGVjV9p0H
-	 5CCGBzSLsHuaLvsyUzFCa2kHHq5pH2XWMUyaJErBlpZkNWetHRP2av2KdtcIkUBros2P1
-	 ILI+vR3XFV5FPMXq7N1RYQj/hXnrdULugSSYgWpYDzNdHMvE0hdq0YZAeciQEQx58wloW
-	 +nfxmSzQu3J9utOt/16HLBZK8UD6lKjVNwYTgH55GPbOvOzg0lw7bk+DtZ5bqbZ3sQq+1
-	 0EhMzQ1c1MWgyeeSkP8JTH0PvhxpXBzf1lvK2jij8LlMiJ9q2SxdIn3SSGmOmItbYgw==
+	t=1796762113;
+	b=TgSjhGX+CBdZd2KlcaELKIJ8oxK+2FGSErWwtuiApKQSFpGi/AGF6Ymfx/NLsoIHyxxc
+	 XNTXcqXfNp1e8wwSpIysL8FPBonD6HgtvwMlieKpJyBAoFMP6P5fRqQe/poZuQDOpJrmz
+	 aw7VEL+VjbWTg7OULzVn+9SwY81Rd2o4swVDY2Qi1cEldt2BVSCiM/Tr2/PYhpIijO/i+
+	 YlAFJoLPXmDOCLq4uPzYGEp+PnjMT1OqMgvOZE+GIXYcJL5m59C+R7c1w2kPPOyeY2ZPg
+	 /xIs2zKaMOMK8CVyhxw76Kj4DMm+tA0itwocyvTlNc2Pj2CB0UKtI4d/1WNkoMoj7mg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796762113;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=C9Eg239EB6z8t6FdpiystC1EkWCeQqUIr58jykF0B4w=;
-	b=a6sPECxB9dcqF2UbJN2eNwSSFTqpMuoTfgTk+3JHurAkX3d/5ddazDoHrm2q2dAxrFRk
-	 W3RJij25v2YrkrRQAw3hLD/uWrUl0k1/gdWES6VnHQoj4pKk3bt4zpSSMfgxVso9ZqvYV
-	 XhBT8GI1vNKPRp7Sry49vVDq9/oh7S5XO17BW5qgT1VuliW2+N7YfD9YCvgZfvVEGO9w3
-	 b8UvS4zanXvgi1ntqK+3Mb+wCX9b+7WbEdYOPHSQe5Yyc1s3Klv25PnRPLEY0f5MroXdW
-	 HklBuzmS/72Z1wQ+HgPzlR1FzJC6R071MBXavj6atBj1CP76wS2MiCh3GjHubJeEqXQ==
+	bh=SJi6M3n58u99wOffKwEz4RVJK49vVPcCZtfZQ6hjOcg=;
+	b=qXvVprLKPu/1c9vdZX6nzNRHOtIfEU+EzMpHX0zYQt9yuHSbTm2yhj9shi4EQ368UKig
+	 PxApwk/v9kZzN9w5Q3G/McPI2XFm2x1uGso+kZGDKGj+lD+5Pzmyx2YlZGK8yc3i2TGVl
+	 9r+kucmAE2R6C8HYnU2wV8ImEoPkjbmDyMa3CR41HEnctVVWwlxzghbZHls/wNZxObmS6
+	 aGCVmFZ2pd3qTM9H2d3TNUkDuqwL5AnHJ8hO4lamZI/Vftt4AxhF1SgBXUSs7RtS2Cllq
+	 vtsK1BOoX7cFsvgcptHckqzNf9nly8S9AVP3xkod5hmverV2VNZRzn3sZe3T1HVWL8Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=RgwjwDFn;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dT9nGdeQ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29415606A330;
-	Tue,  8 Dec 2026 20:35:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29415606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B272A606A334;
+	Tue,  8 Dec 2026 20:35:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B272A606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=RgwjwDFn
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dT9nGdeQ
 Received: from pengutronix.de (p20030102af17cb00a0c5f6d9cd7f933d.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:a0c5:f6d9:cd7f:933d])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3B767200F45;
-	Tue, 08 Dec 2026 21:34:58 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id DE3E82021D5;
+	Tue, 08 Dec 2026 21:35:06 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796762098;
+	s=20260414; t=1796762107;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=C9Eg239EB6z8t6FdpiystC1EkWCeQqUIr58jykF0B4w=;
-	b=RgwjwDFn9j+fXNbDLf5eFpAAs0rkhmcDAyRt2fOEtUv7C7kiBmcInx36R5vWeq5D6sNRJp
-	3UFP1fWhxD0I2x0RdZPe4u7F2u2XuHtUzqGjyunvPhYbKGI+owHOd3ddOsXCCnKiiWPr8f
-	C8E/luJZvs35ChEmBxjp0BgesbF9GxPXANrI9ZbhAaOKecBhnXDxzNWYkMOsknAzg5qMvO
-	LWTz83joEQ1Y6bRzsySCGcy0ynV9FgXXtNYcckbKKb8FW0ivo7e7d2S73fQP8p5xZfn0t4
-	b4/YlgnoJndRW2570eVCPu93tBTqNeGUqmSylmBq/oxtjFxvFROiXESSsV5stQ==
+	bh=SJi6M3n58u99wOffKwEz4RVJK49vVPcCZtfZQ6hjOcg=;
+	b=dT9nGdeQxNRhFa9ounDxTNMRiBytJkjCLwsyi5zJs32F2CAlK8SY6L49PCI2dqx9jym3uM
+	hPYICmVMz983NmjfinuuZtYHBLlCyVaewygdvBBq57LtXlvgQL6uvsEluiDPvBdVmOi5M7
+	3Wc/VUlpZO8DeMvfoHAkQyqvyV8imPOCz0Z1tzPVY2Nx/5TGHi4O2n2I6NG0tt/s/WNpFc
+	sqNbsMJKDbMn6cpE/lTCr1Qd9St35Gj3Xnui7GI0M6V0Qdm2plx+HC5pwQqnHv4M+qZcGw
+	pqvRH1Kbrdx7GDupcgGi3p1je98c8sOo+jXLXhSUkb37KMYeXNNvyOcn4P47oQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796762098;
+	s=20260414; t=1796762107;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=C9Eg239EB6z8t6FdpiystC1EkWCeQqUIr58jykF0B4w=;
-	b=ew4MIVcxoLb7BGrRKmWM83C/KK5GN4Zfok87wjkkKuioT5qE5Qv1DnKjSfETYaPoQEcOC7
-	3CuM2VEmdyQVds689ScgM3McGfJuULX2jcOrF/7SiCNNIq58l+/pp4fyw3zKhDcRHkrXsS
-	OLwbRI6FZ6h52UAC8wENQps+0xiPFjGL+7hkxygRzYk72m4MezsfW5Wzae922RdSewrAz9
-	5BJfUmRMsxm1Sv5oRW/GABS/PEZgFtqRcELLGXCgFUAyXhVDXXosihfCoMInPB6fzuaYGI
-	OVVnblzbF5rWVnhBQulucqDf2mOFRocZSqePA9v1/fSZ/0dZ9Fje4d1uDN/TiA==
+	bh=SJi6M3n58u99wOffKwEz4RVJK49vVPcCZtfZQ6hjOcg=;
+	b=SK2YJLpJ/eOlNgdR0jitRARtLtBtDjG9K8ZD/c4Oy14Z3zakX/BD6i2lPXpWstLmu5dV+l
+	hiZGDWhOfoddMGh7zGOAaO1Y9Akqz5u/1WG5uztH/mS3WnV2VsIC66q5y24WqN/so7UhLV
+	xNuI9clV3o+LehAA/wCZ1zXlZJPz94kmOwzyPs/UraMLjACd1+IQL0RIySoobJ3MyQNnWX
+	ZLnMytMFArJw1rd2J+XLvYgat6/e4zaBvCyerbSjjyZTjBcuvp1Qkf6YbLBihgmPkHF8iZ
+	aqwUztvSYFRmrU97rwbckOND7Cv7LQm9PF9u277Au8MvbNJJ8vfmbBgPXTmDEw==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796762098; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796762107; a=rsa-sha256;
 	cv=none;
-	b=WluZu9wcabJisUbcHKgp39r3Dt0fiSS/7rtMo+xiB3qYPpLQ2VcqDDBkj130PEIPCPElp6
-	7Z2ughHkhCOBvNfFbF9wSbc3E/FnBjtDfAQ8Z3pKM9kGg/jDNeNQ7exo8YXmiIeRZqfzNR
-	pFmvlBP7nK0nfyfzlI/B5oSu/AYP/NfD6qT6jKN9OuOHLIfJwzbdcVZ8Gi2IiT1wr/BoQq
-	rkLX6ZxQVYl8uFWa0pa/aBHhRpLTqyn/p62ejUuLpKH/UyVUd0dFx8t6FPfUGBfOX/sX/X
-	yoHKQcmGGbXgLd9Ao651DwUHyyKRmNEwofh8Cj6k8tzvVLCpnDilTREwzTEV/A==
+	b=avuzPryfEYfVUSsuHqr6Hbbj19KdGA0nnto635VfZ7C+K0vGRodED+aCXKvlN4nJRlAoIv
+	aehImoPaJgfr8L8Gk8F1tJejtufR638n/Jvw2XFgqLxul/Wmf9hqDSA2pM5Ih1+Ljzb3Bd
+	omsoqXV+/zdFAOOuLPg8Up1aU/7JvytBUdRg9mL8vWdLblWNstg3icJoXnlFjYDZhGSGwO
+	9ZuFl1k14HJvBYYNlOHVvA5ujtgtsCVquEvyAI1xmBniqkNyh1Y/oQSXDwepYSsxJiBZ7N
+	ejqWXKRuNVnNfa0Vqq6ZpZfAbJ/f956E+cDsGeYnPp2Jg/DrnT1PAFcaQtj04Q==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -80,9 +80,9 @@ Cc: davem@davemloft.net,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 26/33] can: isotp: drop inline keyword, let the compiler decide
-Date: Tue,  8 Dec 2026 21:30:33 +0100
-Message-ID: <20261208203310.3507667-27-mkl@pengutronix.de>
+Subject: [PATCH net-next 28/33] can: isotp: introduce isotp_invalid_canid() to verify proper CAN-IDs
+Date: Tue,  8 Dec 2026 21:30:35 +0100
+Message-ID: <20261208203310.3507667-29-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261208203310.3507667-1-mkl@pengutronix.de>
 References: <20261208203310.3507667-1-mkl@pengutronix.de>
@@ -99,29 +99,105 @@ Content-Transfer-Encoding: 8bit
 
 From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-Modern kernel style avoids forcing inlining via the inline keyword on
-static functions - the compiler heuristics decide better on their own.
+Move duplicated code into a separate function as preparation for the
+CAN XL support which will need this functionality too.
+
+While at it, move the rx CAN-ID check into the so->conf_lock section.
+The check depends on the broadcast flags, which a concurrent
+setsockopt() can change on the unbound socket until the lock is taken.
 
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-17-9048c0f3919d@hartkopp.net
+Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-19-9048c0f3919d@hartkopp.net
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- net/can/isotp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/can/isotp.c | 58 +++++++++++++++++++++++++++++--------------------
+ 1 file changed, 34 insertions(+), 24 deletions(-)
 
 diff --git a/net/can/isotp.c b/net/can/isotp.c
-index 66331b65819a..e39793a7b853 100644
+index d625172612ff..e2badaffb6ce 100644
 --- a/net/can/isotp.c
 +++ b/net/can/isotp.c
-@@ -249,7 +249,7 @@ static bool isotp_tx_gen_done(struct isotp_sock *so, u32 gen)
- 	       READ_ONCE(so->tx_gen) != gen;
+@@ -1593,6 +1593,23 @@ static int isotp_release(struct socket *sock)
+ 	return 0;
  }
  
--static inline struct isotp_sock *isotp_sk(const struct sock *sk)
-+static struct isotp_sock *isotp_sk(const struct sock *sk)
++static bool isotp_invalid_canid(canid_t canid)
++{
++	canid_t sanitized_id = canid;
++
++	/* sanitize CAN identifier */
++	if (sanitized_id & CAN_EFF_FLAG)
++		sanitized_id &= (CAN_EFF_FLAG | CAN_EFF_MASK);
++	else
++		sanitized_id &= CAN_SFF_MASK;
++
++	/* give feedback on wrong CAN-ID value */
++	if (sanitized_id != canid)
++		return true;
++
++	return false;
++}
++
+ static int isotp_bind(struct socket *sock, struct sockaddr_unsized *uaddr, int len)
  {
- 	return (struct isotp_sock *)sk;
- }
+ 	struct sockaddr_can *addr = (struct sockaddr_can *)uaddr;
+@@ -1611,28 +1628,10 @@ static int isotp_bind(struct socket *sock, struct sockaddr_unsized *uaddr, int l
+ 	if (addr->can_family != AF_CAN)
+ 		return -EINVAL;
+ 
+-	/* sanitize tx CAN identifier */
+-	if (tx_id & CAN_EFF_FLAG)
+-		tx_id &= (CAN_EFF_FLAG | CAN_EFF_MASK);
+-	else
+-		tx_id &= CAN_SFF_MASK;
+-
+-	/* give feedback on wrong CAN-ID value */
+-	if (tx_id != addr->can_addr.tp.tx_id)
++	/* check for correct tx CAN identifier */
++	if (isotp_invalid_canid(tx_id))
+ 		return -EINVAL;
+ 
+-	/* sanitize rx CAN identifier (if needed) */
+-	if (isotp_register_rxid(so)) {
+-		if (rx_id & CAN_EFF_FLAG)
+-			rx_id &= (CAN_EFF_FLAG | CAN_EFF_MASK);
+-		else
+-			rx_id &= CAN_SFF_MASK;
+-
+-		/* give feedback on wrong CAN-ID value */
+-		if (rx_id != addr->can_addr.tp.rx_id)
+-			return -EINVAL;
+-	}
+-
+ 	if (!addr->can_ifindex)
+ 		return -ENODEV;
+ 
+@@ -1656,10 +1655,21 @@ static int isotp_bind(struct socket *sock, struct sockaddr_unsized *uaddr, int l
+ 		goto out;
+ 	}
+ 
+-	/* ensure different CAN IDs when the rx_id is to be registered */
+-	if (isotp_register_rxid(so) && rx_id == tx_id) {
+-		err = -EADDRNOTAVAIL;
+-		goto out;
++	/* check the rx CAN identifier when it is to be registered.
++	 * The flags are read under so->conf_lock as setsockopt() may
++	 * change them until the socket is bound.
++	 */
++	if (isotp_register_rxid(so)) {
++		if (isotp_invalid_canid(rx_id)) {
++			err = -EINVAL;
++			goto out;
++		}
++
++		/* ensure different CAN IDs */
++		if (rx_id == tx_id) {
++			err = -EADDRNOTAVAIL;
++			goto out;
++		}
+ 	}
+ 
+ 	/* Publish the device inside the RCU section of the lookup: When it
 -- 
 2.53.0
 
