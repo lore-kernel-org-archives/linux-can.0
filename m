@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849617;
-	b=Y2myJVR9iL2+Yal3/8e9SKsUT9Ql16X++Xz/mEuixOvrejM4eOoiXXjgkWcRMRLROqlD
-	 uvyDE0Q2LqN6eOWcP+Lb8WRMjx3nyDJOy2eZt7a7decIMOAG7AhiHiTs6pqQ9seEVUs3b
-	 wJ0uf9KRO36YBSO+5PyrA/PdUssaC5NCjfa+GDfItritwaQQJJvSiJI391y7wync4VJN1
-	 t53m67z0kA0cCh7Wwp22XxfbmfowAEqzQiZN2XFilTeFSf+bJ0X0/gRIaENL1hug0S2Zu
-	 1is5Zmqyw0QM1vAmi9O6UAeYxWSEieefOtm1nnyZV8cIShBKvWmPcSuPww31z6+GmRw==
+	t=1796849615;
+	b=V59BuDh1yMcfyunh266PLHzPCUACTQJ80Te0NRFW8qHBJPngwntfCfraJVmcJYZhP6xb
+	 /OBpywjUtXSl6Ro8saoFi01rfCWO3S2PB3fNagCPmwpUaNfU/AKBUkQt9foSCh2iKGEs0
+	 7KzdSOKUVEO3MA1fXuw27hRzAWEvY3rPG0oC0VZTjQCGLaqmUbVZfHnWAUDx9qCEu6yv8
+	 +rVsi8w9GsVYSMt/A+ZtWiPnfQJ8shYI0Gas3SjmGtd2GftXZY/TCpC35lFDKkpwKBBte
+	 UsVoVGNoXuSzTyue30q7PQQ36kL//HeuMDqyz/dLSKSOpn5ypG0CtQVPPuEC3yc12vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849615;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=c/WfhYJhzI6WCFZa8AaRjwovZU00iOIsPsJBjc1S5xI=;
-	b=DNltIhqnLxoUN6dSdIzgS0beQRPBbzX//A8fWmm373onRMPybKQ/XHdPJpEzmfnO/rzW
-	 B2QK5wsiMu0VUa+xeMQ8LLlprRaU01qPyz6TMLT8zzFNu+MXdUOfqUAyN9p0N45L5r4zj
-	 yoqONw1riaO+8Tg82r4EeTStqEzT7E1d07m+2fJoVZC22YBii8iEnWwS7Wmz98IWc94hE
-	 jbmJ4qjOzyUKIfpCjkETOC3Wt/da2mevPUYZe6vvZCUVgX2g4DvpkiVnmPTACbjgwCTgR
-	 5BnHwhhrnmpJBwESZ1erNljmibnEP6sJv6ma1HKJtQNIQN+7jqY3cEv5WzdFk2RjUSQ==
+	bh=xHQ644P+oSjGPyeb2qDXfthjCFmq8wJeNlk5wV1KGM4=;
+	b=STqS9tvx47xM/snoQPOqozJMSPmDGMU24fsX5R7KHybxyMDFSbXEV8LpuIvjUHspNMb0
+	 J6VZXDdUM5e0RDLonxdreFH8eaF55caIXY3CSBespu6JKaXAGcJtp4skQtVT2x3+Mwcu3
+	 iWKunTgNqY30cEJQKdcJxMkPxkW2MafLuAMVVbmBlGnMhBXAHBK9LrhnEG+c6Cbz1V8lX
+	 NuInLukVVM4KI+6mdlgUff+T+C9HhAyL2QuAbpTKfCT0Qf8m1fzGK3kWPYuEoeYCsqtNd
+	 HNy3iDgi1NMR/G/fyNmeV9vzBM3reFMOgZQ+5oCvBcTd+4AEhIRPTPs+UmBlrE2Iqpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWm+udpI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANIgdBNX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BFB3606A33C;
-	Wed,  9 Dec 2026 20:53:36 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWm+udpI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D55C01F00A07;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8E8606A68A;
 	Wed,  9 Dec 2026 20:53:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANIgdBNX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F1EF1F0092B;
+	Wed,  9 Dec 2026 20:53:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796849616;
-	bh=c/WfhYJhzI6WCFZa8AaRjwovZU00iOIsPsJBjc1S5xI=;
+	s=k20260515; t=1796849615;
+	bh=xHQ644P+oSjGPyeb2qDXfthjCFmq8wJeNlk5wV1KGM4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NWm+udpIar6kIMEnbVoWT1fJJSstkEstASD8Dro05+KDfHBYkgkvztnK0cG4yTD4r
-	 QlaqKq+Zf+f7puBFQhaVGBqtAZ2J+bvcOQlEV4fPEgNjLdmD1iegcjD7W8eaYWAGfm
-	 Ue5wO2WDmz0eB9Ru/eSiMWhoRGIb3VqLcE2KFxsXNpnkfoZjgtmcrPkGZcSS3EnGNT
-	 8496Evr5A/jdZs3S+CUZcHu5Uv7N/pgZn70uRw0CU8Lomkk5r0PujmbXoVtnWjwxXM
-	 Fcrf10dOUr/J6m7phzbSfqskIxsZ5B4yzQSmS9du0jYMDS7Pqh+Mg0AmZohq7OSqnt
-	 ZHPpqts3zE4fA==
-Subject: Re: [PATCH v1 3/3] arm64: dts: amlogic: a9: add CAN controller
+	b=ANIgdBNXxXLrfF+Zzg1tmBhKi0dQT/CWsvxT6C8dSxYsXwdzVAvN4c6neuFrNLUvY
+	 /e5E8WnsvQ/8tifLSYzHTKt5VBVjXK6VripMQvMJnko1QAZMKq9QUhmBrANcgcPwOv
+	 Ww3s30vebrlvcYevGyplTz9b0xQ7CEdpfUhPW4jI/4xRpNtlj49PFMManG2N2naG/o
+	 gLivFzMh3jH6auPLVlS7TsFyf/IJlePq50f6GO7EVcVEkRnJoxLLSyiDM6xsDACUGW
+	 8c7I2f/QVKOJnoKeXNGDRzIZIQq3r1aPT2sgH1ua8qYhmUv9lW1GYLN23nODY3eqq0
+	 YluWu4zXXDKZQ==
+Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
 From: netdev-bot+sashiko@kernel.org
 To: zelong.dong@amlogic.com
 Cc: neil.armstrong@linaro.org, khilman@baylibre.com, robh@kernel.org,
@@ -48,10 +48,10 @@ Cc: neil.armstrong@linaro.org, khilman@baylibre.com, robh@kernel.org,
  mailhol@kernel.org, linux-kernel@vger.kernel.org,
  linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
  devicetree@vger.kernel.org, linux-can@vger.kernel.org, kuba@kernel.org
-Date: Wed, 09 Dec 2026 20:53:35 +0000
-Message-ID: <179684961538.3144.4607521177408398382@kernel.org>
-In-Reply-To: <20261208064513.857997-4-zelong.dong@amlogic.com>
-References: <20261208064513.857997-4-zelong.dong@amlogic.com>
+Date: Wed, 09 Dec 2026 20:53:34 +0000
+Message-ID: <179684961400.3144.9255049231454537111@kernel.org>
+In-Reply-To: <20261208064513.857997-3-zelong.dong@amlogic.com>
+References: <20261208064513.857997-3-zelong.dong@amlogic.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -76,192 +76,195 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The new flexcan0 node in amlogic-a9.dtsi refers to labels and
-  macros that the dtsi neither defines nor includes, so the A9 BY401 DTB…
-- [Medium] The single FlexCAN SPI is declared as `<GIC_SPI 82
-  IRQ_TYPE_EDGE_RISING>`, but flexcan_irq() is written for a level-…
-- [Medium] arm64: dts: amlogic: a9: CAN0 power domain off drops top-level
-  register setup
-- [Low] In flexcan0, the clock named for the protocol engine is not the
-  one the driver uses for bit timing.
+- [Medium] In flexcan_probe() (drivers/net/can/flexcan/flexcan-core.c),
+  the new 'core' clock lookup throws away every error from…
+- [Medium] flexcan_probe() calls devm_platform_ioremap_resource(pdev, 1)
+  for every FlexCAN instance, whatever its devtype, and treats -EINVAL…
+- [Medium] The Amlogic top-level registers (TS: TS_EN | EXT_TICK_EN |
+  TICK_VAL=10; CTRL: GLITCH_FILTER_EN | GLITCH_FILTER_SEL=2) are written…
+- [Low] flexcan_probe() adds `if (PTR_ERR(transceiver) == -ENODEV)
+  transceiver = NULL;` after devm_phy_optional_get(), and the commit…
 
 --
 
-arm64: dts: amlogic: a9: add CAN controller
+can: flexcan: add support for Amlogic A9 SoC
 
-This adds a FlexCAN controller node to the Amlogic A9 SoC dtsi, adds
-pinctrl groups for the CAN0 pins, and enables the controller on the
-BY401 board.
+This adds a devtype for the FlexCAN controller on the Amlogic A9 SoC. It
+programs an extra top-level register block once during probe. It also adds
+an optional "core" clock and changes how -ENODEV from the PHY lookup is
+handled.
 
-> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi
-> index 91f4cf319b0d8..7f25f6c8c6a63 100644
-> --- a/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi
-> +++ b/arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi
+> diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/flexcan/flexcan-core.c
+> index e9b8226782135..ec910f75ed053 100644
+> --- a/drivers/net/can/flexcan/flexcan-core.c
+> +++ b/drivers/net/can/flexcan/flexcan-core.c
 
 [ ... ]
 
-> @@ -190,6 +204,23 @@ clk_msr: clock-measure@48000 {
->  				compatible = "amlogic,a9-clk-measure";
->  				reg = <0x0 0x48000 0x0 0x1c>;
->  			};
+> @@ -1354,6 +1392,22 @@ static void flexcan_set_bittiming(struct net_device *dev)
+>  		return flexcan_set_bittiming_ctrl(dev);
+>  }
+>  
+> +static void flexcan_top_level_init(struct flexcan_priv *priv)
+> +{
+> +	u32 reg;
+> +	struct flexcan_top_regs __iomem *top_regs = priv->top_regs;
 > +
-> +			flexcan0: can@3a8000 {
-> +				compatible = "amlogic,a9-flexcan";
-> +				reg = <0x0 0x3a8000 0x0 0x3200>,
-> +				      <0x0 0x3ab800 0x0 0x3c>;
-> +				interrupts = <GIC_SPI 82 IRQ_TYPE_EDGE_RISING>;
+> +	reg = FLEXCAN_TOP_TS_EN | FLEXCAN_TOP_TS_EXT_TICK_EN |
+> +	      FIELD_PREP(FLEXCAN_TOP_TS_TICK_VAL, 10);
+> +	priv->write(reg, &top_regs->ts);
+> +
+> +	reg = priv->read(&top_regs->ctrl);
+> +	reg &= ~FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 0x7);
+> +	reg |= FLEXCAN_TOP_CTRL_GLITCH_FILTER_EN |
+> +	       FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 2);
+> +	priv->write(reg, &top_regs->ctrl);
+> +}
 
 [Severity: Medium]
-Should this be IRQ_TYPE_LEVEL_HIGH? FlexCAN interrupt sources are sticky
-write-1-to-clear flags (the IFLAG mailbox bits and the ESR error, state
-and wake bits). amlogic_a9_devtype_data does not set
-FLEXCAN_QUIRK_NR_IRQ_3, so RX, TX echo and error events all share this
-one line.
+Are these TS and CTRL settings lost once the device runtime-suspends?
 
-flexcan_irq() loops only over the RX flags. It reads and acks the TX and
-ESR flags once per call:
+The only caller of flexcan_top_level_init() is register_flexcandev() during
+probe, and register_flexcandev() ends with pm_runtime_put(). None of the PM
+paths write the top-level block again:
 
-drivers/net/can/flexcan/flexcan-core.c:flexcan_irq() {
-    ...
-		while ((reg_iflag_rx = flexcan_read_reg_iflag_rx(priv))) {
-    ...
-	reg_iflag_tx = flexcan_read_reg_iflag_tx(priv);
+flexcan_runtime_resume()
+    return flexcan_clks_enable(priv);
 
-	/* transmission complete interrupt */
-	if (reg_iflag_tx & priv->tx_mask) {
-    ...
-		flexcan_write64(priv, priv->tx_mask, &regs->iflag1);
-    ...
-	reg_esr = priv->read(&regs->esr);
-    ...
-}
+flexcan_noirq_resume() -> pm_runtime_force_resume() uses the same callback.
+flexcan_resume() goes through flexcan_chip_start().
 
-Suppose the A9 wrapper passes the IP's level output to the GIC
-unchanged. A new RX frame can then arrive after the RX loop exits while
-the TX flag is still set. The line never drops, so the GIC latches no
-new rising edge.
+The A9 DTS in this series uses power-domains = <&pwrc PWRC_A9_CAN0_ID>.
+meson-secure-pwrc declares that domain as SEC_PD(A9_CAN0, 0), so it is not
+always-on, and genpd can power it off as soon as the device suspends after
+probe.
 
-After the TX ack, the pending RX flag keeps the line high and no further
-interrupt is taken. Would RX, TX echo and error handling then stall
-until the interface is restarted?
+If that resets the top block, the first flexcan_open() would run
+pm_runtime_resume_and_get() -> flexcan_runtime_resume() ->
+flexcan_chip_start() with the timestamp tick and glitch filter back at reset
+values. Is that expected? This devtype uses USE_RX_MAILBOX, and
+can_rx_offload relies on those timestamps to order received frames.
 
-The binding example in this series also uses interrupts = <0 82 1>, so
-the DT matches the vendor's choice. The other FlexCAN users in the
-binding examples use IRQ_TYPE_LEVEL_HIGH, though. Could the output type
-of the A9 CAN wrapper be confirmed?
+Could this be called from flexcan_chip_start() or from the runtime resume
+path instead?
 
-> +				clocks = <&clkc_periphs CLKID_SYS_CAN0>,
-> +					 <&clkc_periphs CLKID_CAN0_PE>,
-> +					 <&clkc_periphs CLKID_CAN0_FILTER>;
+[ ... ]
 
-[Severity: Medium]
-Does this build? The clocks and assigned-clocks properties reference
-&clkc_periphs, and power-domains below references &pwrc. Neither label
-is defined in amlogic-a9.dtsi or in amlogic-a9-a311y3-by401.dts.
-
-CLKID_SYS_CAN0, CLKID_CAN0_PE, CLKID_CAN0_FILTER and PWRC_A9_CAN0_ID are
-defined in include/dt-bindings/clock/amlogic,a9-peripherals-clkc.h and
-include/dt-bindings/power/amlogic,a9-pwrc.h. The dtsi includes only
-these headers:
-
-#include <dt-bindings/interrupt-controller/irq.h>
-#include <dt-bindings/interrupt-controller/arm-gic.h>
-#include <dt-bindings/gpio/gpio.h>
-#include <dt-bindings/pinctrl/amlogic,pinctrl.h>
-
-So cpp leaves those names unexpanded, and dtc would reject them along
-with the missing labels. The Makefile has this line:
-
-dtb-$(CONFIG_ARCH_MESON) += amlogic-a9-a311y3-by401.dtb
-
-With that, would make dtbs fail at this commit for any arm64 config with
-ARCH_MESON enabled, including defconfig?
-
-Adding the headers alone would not be enough, because the clock
-controller and power controller nodes are also missing. Is there a
-prerequisite series that adds those nodes, and should the commit message
-mention it? The other patches in this series (the dt-binding and the
-flexcan driver) do not seem to add them.
-
-> +				clock-names = "core", "ipg", "per";
-> +				assigned-clocks = <&clkc_periphs CLKID_CAN0_PE>,
-> +						  <&clkc_periphs CLKID_CAN0_FILTER>;
-> +				assigned-clock-rates = <80000000> , <80000000>;
-> +				fsl,clk-source = /bits/ 8 <0>;
+> @@ -2106,7 +2165,9 @@ static int flexcan_probe(struct platform_device *pdev)
+>  		return PTR_ERR(reg_xceiver);
+>  
+>  	transceiver = devm_phy_optional_get(&pdev->dev, NULL);
+> -	if (IS_ERR(transceiver))
+> +	if (PTR_ERR(transceiver) == -ENODEV)
+> +		transceiver = NULL;
+> +	else if (IS_ERR(transceiver))
+>  		return dev_err_probe(&pdev->dev, PTR_ERR(transceiver),
+>  				     "failed to get phy\n");
 
 [Severity: Low]
-Is "per" the right name for CAN0_FILTER? With this mapping CAN0_PE
-becomes "ipg" and CAN0_FILTER becomes "per". flexcan_probe() takes the
-bit-timing reference only from the "per" clock:
+Can this new -ENODEV branch ever be taken? devm_phy_optional_get() already
+turns -ENODEV into NULL:
 
-drivers/net/can/flexcan/flexcan-core.c:flexcan_probe() {
+drivers/phy/phy-core.c:devm_phy_optional_get() {
+	struct phy *phy = devm_phy_get(dev, string);
+
+	if (PTR_ERR(phy) == -ENODEV)
+		phy = NULL;
+
+	return phy;
+}
+
+Its kernel-doc also says -ENODEV will not be returned, and the
+!CONFIG_GENERIC_PHY stub returns NULL.
+
+The commit message says:
+
+  The transceiver PHY is optional on this SoC, so treat -ENODEV returned by
+  devm_phy_optional_get() as "no PHY" instead of failing the probe.
+
+If an A9 board did fail probe in the PHY lookup, the error was something
+other than -ENODEV. It would still fail through the unchanged IS_ERR()
+branch.
+
+Could this hunk be dropped and the commit message updated?
+
+> @@ -2124,6 +2185,10 @@ static int flexcan_probe(struct platform_device *pdev)
+>  	}
+>  
+>  	if (!clock_freq) {
+> +		clk_core = devm_clk_get(&pdev->dev, "core");
+> +		if (IS_ERR(clk_core))
+> +			clk_core = NULL;
+> +
+
+[Severity: Medium]
+Should every error from devm_clk_get() be discarded here? That includes
+-EPROBE_DEFER, -ENOMEM and a malformed clocks specifier.
+
+The commit message says "A "core" clock is required in addition to "ipg"
+and "per"". The binding in this series also lists core as a required clock
+for amlogic,a9-flexcan.
+
+When the lookup fails, probe continues with priv->clk_core == NULL and
+flexcan_clks_enable() skips the clock. register_flexcandev() ->
+flexcan_top_level_init() then accesses top_regs->ts and top_regs->ctrl,
+followed by regs->mcr and regs->ctrl, with the core clock possibly gated.
+
+A deferral is never retried in this case, so the device stays bound without
+the clock, including across every runtime resume.
+
+With the DTS in this series all three clocks come from the same clock
+controller, so an ipg deferral right after this would currently hide the
+problem. A different provider layout or a non-defer error would not.
+
+Would devm_clk_get_optional() with errors propagated work here? A required
+devm_clk_get() for the A9 devtype would be the other option.
+
+[ ... ]
+
+> @@ -2145,6 +2210,12 @@ static int flexcan_probe(struct platform_device *pdev)
+>  	regs = devm_platform_ioremap_resource(pdev, 0);
+>  	if (IS_ERR(regs))
+>  		return PTR_ERR(regs);
+> +	top_regs = devm_platform_ioremap_resource(pdev, 1);
+> +	if (IS_ERR(top_regs)) {
+> +		if (PTR_ERR(top_regs) != -EINVAL)
+> +			return PTR_ERR(top_regs);
+> +		top_regs = NULL;
+> +	}
+
+[Severity: Medium]
+Will this print an error on every existing FlexCAN platform? When resource 1
+is missing, __devm_ioremap_resource() logs it:
+
+lib/devres.c:__devm_ioremap_resource() {
     ...
-		clk_per = devm_clk_get(&pdev->dev, "per");
-    ...
-		clock_freq = clk_get_rate(clk_per);
+	if (!res || resource_type(res) != IORESOURCE_MEM) {
+		ret = dev_err_probe(dev, -EINVAL, "invalid resource %pR\n", res);
+		return IOMEM_ERR_PTR(ret);
+	}
     ...
 }
 
-The binding describes fsl,clk-source = 0 as the oscillator clock for the
-protocol engine. If CTRL1.CLKSRC=0 actually routes CAN0_PE to the PE,
-would the driver compute bit timing from CAN0_FILTER instead?
+dev_err_probe() logs -EINVAL at error level. The i.MX, Layerscape, VF610,
+LX2160, S32G and P1010 nodes each have one memory resource, and so does the
+mcf5441x platform device. The binding also limits non-A9 nodes to one reg
+entry. Each of these probes would now log something like "error -EINVAL:
+invalid resource (null)".
 
-In drivers/clk/meson/a9-peripherals.c the two are independent selectors
-with different parent sets:
+register_flexcandev() only checks priv->top_regs before calling
+flexcan_top_level_init(). Two related questions follow from that.
 
-static A9_COMP_SEL(can0_pe, CAN_CLK_CTRL, 9, 0x7, a9_can_pe_parents, a9_can_pe_parents_val_table);
-...
-static A9_COMP_SEL(can0_filter, CAN_CLK_CTRL1, 9, 0x7, a9_can_filter_parents, NULL);
+An A9 node that is missing its required second reg entry will probe with
+the timestamp tick and glitch filter left unconfigured. Should that be an
+error for the A9 devtype?
 
-The A9 top-level block also has FLEXCAN_TOP_CTRL_GLITCH_FILTER_*
-controls, which suggests CAN0_FILTER clocks the glitch filter rather
-than the PE.
+A non-Amlogic instance that does have a second memory resource will have it
+mapped. It will then get the Amlogic values written at offsets 0x04 and
+0x0c. Is that intended?
 
-Both assigned rates are 80 MHz today, which hides any mismatch. The
-rates could diverge if a board overrides one of them, or if one parent
-cannot reach 80 MHz exactly. In that case the programmed bitrate would
-silently differ from the requested one.
-
-Could someone confirm which A9 clock feeds the PE when CLKSRC=0? If it
-is CAN0_PE, it should be bound to "per"; otherwise, could the mapping be
-documented?
-
-> +				power-domains = <&pwrc PWRC_A9_CAN0_ID>;
-> +				status = "disabled";
-> +			};
->  		};
->  
->  		gic: interrupt-controller@ff800000 {
-
-[Severity: Medium]
-Can the top-level CAN registers survive a power-off of this domain?
-In meson-secure-pwrc.c, A9_CAN0 is declared as SEC_PD(A9_CAN0, 0)
-without GENPD_FLAG_ALWAYS_ON, so genpd can turn it off through
-meson_secure_pwrc_off() whenever flexcan0 is runtime suspended.
-
-The flexcan driver in this series programs the A9 top-level block (the
-second reg region at 0x3ab800) only once. flexcan_top_level_init() sets
-up top_regs->ts (timestamp enable, external tick enable, tick value)
-and top_regs->ctrl (glitch filter enable and select), and it is called
-only from register_flexcandev(). register_flexcandev() then calls
-pm_runtime_put(priv->dev), which drops the usage count taken in
-flexcan_probe() to zero and lets genpd power off PWRC_A9_CAN0_ID before
-the interface is ever opened.
-
-On the next flexcan_open(), pm_runtime_resume_and_get() ends up in
-flexcan_runtime_resume(), which only calls flexcan_clks_enable(), and
-flexcan_chip_start() does not call flexcan_top_level_init() either. The
-same applies after flexcan_close() and after system suspend/resume.
-
-If the register block at 0x3ab800 sits inside the CAN0 power domain and
-resets when it is powered off, wouldn't the timestamp and glitch filter
-configuration be lost on every boot with CONFIG_PM before the first
-frame is sent or received?
-
-Could you confirm which power domain the top-level registers belong to?
-If they are reset with CAN0, should flexcan_top_level_init() be called
-from flexcan_chip_start() or the runtime resume path instead of only at
-registration?
+Could the mapping and the flexcan_top_level_init() call be tied to an A9
+devtype quirk instead of the resource being present?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208064513.857997-1-zelong.dong%40amlogic.com
