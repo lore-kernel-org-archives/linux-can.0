@@ -1,60 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796849615;
-	b=V59BuDh1yMcfyunh266PLHzPCUACTQJ80Te0NRFW8qHBJPngwntfCfraJVmcJYZhP6xb
-	 /OBpywjUtXSl6Ro8saoFi01rfCWO3S2PB3fNagCPmwpUaNfU/AKBUkQt9foSCh2iKGEs0
-	 7KzdSOKUVEO3MA1fXuw27hRzAWEvY3rPG0oC0VZTjQCGLaqmUbVZfHnWAUDx9qCEu6yv8
-	 +rVsi8w9GsVYSMt/A+ZtWiPnfQJ8shYI0Gas3SjmGtd2GftXZY/TCpC35lFDKkpwKBBte
-	 UsVoVGNoXuSzTyue30q7PQQ36kL//HeuMDqyz/dLSKSOpn5ypG0CtQVPPuEC3yc12vg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796849615;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=xHQ644P+oSjGPyeb2qDXfthjCFmq8wJeNlk5wV1KGM4=;
-	b=STqS9tvx47xM/snoQPOqozJMSPmDGMU24fsX5R7KHybxyMDFSbXEV8LpuIvjUHspNMb0
-	 J6VZXDdUM5e0RDLonxdreFH8eaF55caIXY3CSBespu6JKaXAGcJtp4skQtVT2x3+Mwcu3
-	 iWKunTgNqY30cEJQKdcJxMkPxkW2MafLuAMVVbmBlGnMhBXAHBK9LrhnEG+c6Cbz1V8lX
-	 NuInLukVVM4KI+6mdlgUff+T+C9HhAyL2QuAbpTKfCT0Qf8m1fzGK3kWPYuEoeYCsqtNd
-	 HNy3iDgi1NMR/G/fyNmeV9vzBM3reFMOgZQ+5oCvBcTd+4AEhIRPTPs+UmBlrE2Iqpg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANIgdBNX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796850581;
+	b=saQVd1KwQ8hSOvdsBQoDcDZSIQDAbIbO84CZyHrLuo2S47k1ufxLwclMBXQzWtBEjtOV
+	 QC7iGs9pH6tyM+/0s5LR7NrYb4Rc+ISS7R3/eqXsH6JvLM7tT/bc405oe9z6A1CZSWKLu
+	 RzDW4BR2JBs4Wlb25iTvCKdrIIlpRsgcYNXsqEvz5hBzD1TzbTsKLMJYWhnBvo/NHC0LE
+	 RbQLNHrKSfV+G+xadlV7TAwy663RaGZnZcllgQa01O2VfB+jPOwL16mYnhiNRulj+tks3
+	 wiPxhDFsmJwff+C3AJOoSGS9uRCGEFZLjWVc+ZVgDpxtj16veZud3EOlaKmCyKGJW6Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850581;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HYdqdhlB3Pi5hYZ70R3iDS+XjINzvMnIeSUvtfjoDQU=;
+	b=3TxvZMN3Dx3seUL83iIF9Ob/0DzNoHYkU+ro4iuBljHwxEUHdIBg+pWSLQUSn+rPcKxG
+	 ai1zI+OVitZuoa/uDhN2rOOU0BAE6UqTMD+Q5KR37w8VbMUQdJqqdM7EMu1kZdTud2GvT
+	 aWe4eCHvQ/exNG+/MutSxm6gX6mSOn1GJHWSmRDSieUX1T/vtaLR0YUdZXxYimQw2UQ7k
+	 Vz0wwNPGhLkApaDENFkpNCPruliIz3nkRWmcSSLtlCm7wdvoXhv/AuK5933mlqh+HeJNT
+	 9ZzipDMEpMQv4TbL7Ih2uUAkLMVS2/0RfvIMhGtF4PcQ0BVohV5Xen/3EtW1MpIpZzg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hartkopp.net;
+	spf=fail smtp.mailfrom=hartkopp.net;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=ZmGBGmX5;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=VOMcEyw4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.50
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8E8606A68A;
-	Wed,  9 Dec 2026 20:53:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3B8606A31A;
+	Wed,  9 Dec 2026 21:09:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C3B8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANIgdBNX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F1EF1F0092B;
-	Wed,  9 Dec 2026 20:53:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796849615;
-	bh=xHQ644P+oSjGPyeb2qDXfthjCFmq8wJeNlk5wV1KGM4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ANIgdBNXxXLrfF+Zzg1tmBhKi0dQT/CWsvxT6C8dSxYsXwdzVAvN4c6neuFrNLUvY
-	 /e5E8WnsvQ/8tifLSYzHTKt5VBVjXK6VripMQvMJnko1QAZMKq9QUhmBrANcgcPwOv
-	 Ww3s30vebrlvcYevGyplTz9b0xQ7CEdpfUhPW4jI/4xRpNtlj49PFMManG2N2naG/o
-	 gLivFzMh3jH6auPLVlS7TsFyf/IJlePq50f6GO7EVcVEkRnJoxLLSyiDM6xsDACUGW
-	 8c7I2f/QVKOJnoKeXNGDRzIZIQq3r1aPT2sgH1ua8qYhmUv9lW1GYLN23nODY3eqq0
-	 YluWu4zXXDKZQ==
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-From: netdev-bot+sashiko@kernel.org
-To: zelong.dong@amlogic.com
-Cc: neil.armstrong@linaro.org, khilman@baylibre.com, robh@kernel.org,
- martin.blumenstingl@googlemail.com, jbrunet@baylibre.com, mkl@pengutronix.de,
- mailhol@kernel.org, linux-kernel@vger.kernel.org,
- linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org, linux-can@vger.kernel.org, kuba@kernel.org
-Date: Wed, 09 Dec 2026 20:53:34 +0000
-Message-ID: <179684961400.3144.9255049231454537111@kernel.org>
-In-Reply-To: <20261208064513.857997-3-zelong.dong@amlogic.com>
-References: <20261208064513.857997-3-zelong.dong@amlogic.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=ZmGBGmX5;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=VOMcEyw4
+ARC-Seal: i=1; a=rsa-sha256; t=1796850558; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=bQrEkd00N82uBOBUlMGe9reoQ9twZxby2VZYpoY26ywi1AD0k0atDENqgulT0rOSy2
+    UKgrEDdlJ3wx0ObLoF5dcBoMparpBoqCOS8SmX63rDGoeTJlJxCcoc9BgKBeY8zq+prv
+    NnAlznkNLmj0YojCX5U+o9RGN9gFDJ4CkDQnMj0foqjpcrjP4Nn11E6jpF5Vo69dZERe
+    IBqon2XFaZn983zFk/RCI27TS0shBtVr5WVFZDst1dM5wCB8mp+GOFrT9X+4oQ2GasHH
+    hR7yzt5VuxSBmqP4EtL1bGqHcKnbqcoUWmn6d4S5qUdkLJ5t/y+iFY6Qrq/WpYWx7q6Q
+    a3Cg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1796850558;
+    s=strato-dkim-0002; d=strato.com;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=HYdqdhlB3Pi5hYZ70R3iDS+XjINzvMnIeSUvtfjoDQU=;
+    b=r9llDBMrBkwPEf6K5ZbyiVYBB9NSFkAIwEnj/LEqQuVk127RAfZ3tp3CxTP4S9vWwh
+    KKzUZTf3j8WZPN7NBEvKEjCWTy7IX05pJWypvHSOpWboEVTgzGpYZlczHLTuicPqLTox
+    qZARQemLnvsulr2q3+hqISw58+31CxFpFBo9Fag8zXkvUcJLp4MjNaasHBZ2f8fC0NHH
+    3jXZh1XpNIL66DkfLE1ZmQa0/i6lPspmJvIvwQQEIKiSJHkyCj10i8boJHtve6uKCfvV
+    R1Bb7tj+6P4v5dZM2wNnj6XlNMfbZQPCkud2kKR3XQJsedPSVO/zT3b4cNBsqWV7BH3Q
+    dLzw==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796850558;
+    s=strato-dkim-0002; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=HYdqdhlB3Pi5hYZ70R3iDS+XjINzvMnIeSUvtfjoDQU=;
+    b=ZmGBGmX5mBl2BrgzcvFP1C1rfcgTDdxBn3TyssEesukWE1XnGs9YzSiaf7fndqGUsR
+    4tTHXX/RCxCuO+lsFmTWDE2esvE8yrao9/YUhsLzGViuWQwWqLUKC8PYyfeCAYnxMaMv
+    iTH/sCGyWia5y+OwF2D1lB+57oLoUGKw1aRDL7ozpYGX6Fr+FMISiLYnSlkC7g282VhE
+    JhZRKlpFzA5fngT0T8dUl+HHFoT4Ng+GanqQuWeHuVsyPZIsYCXl9k+vYDXOPQWSalUV
+    r36jPmVWxAs+J1QjeVLOsr22iisuFsb7ueY5I5mJwCyDDvNfeCKlRagYcSarvGHz0PP0
+    EOfA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796850558;
+    s=strato-dkim-0003; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=HYdqdhlB3Pi5hYZ70R3iDS+XjINzvMnIeSUvtfjoDQU=;
+    b=VOMcEyw49ya30i3f+Ybd1tg73kT+XG0uMCB6Ii6ZCVYU5Xj+zXWuJYAniIrPizLLTj
+    vJmavy8obzlwmq8hNUCQ==
+X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
+Received: from [IPV6:2a00:6020:4a38:6810::989]
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Kfdf2a2B9L9I797
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Wed, 9 Dec 2026 22:09:18 +0100 (CET)
+Message-ID: <d6fd5e9c-69b9-42b9-a792-14d335e8ffb0@hartkopp.net>
+Date: Wed, 9 Dec 2026 22:09:12 +0100
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -64,207 +95,169 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 0/33] pull-request: can-next 2026-12-08
+To: Marc Kleine-Budde <mkl@pengutronix.de>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, linux-can@vger.kernel.org,
+ mailhol@kernel.org, kernel@pengutronix.de
+References: <20261208203310.3507667-1-mkl@pengutronix.de>
+Content-Language: en-US
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+In-Reply-To: <20261208203310.3507667-1-mkl@pengutronix.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+Hi Marc,
 
-Critical: 0 · High: 0 · Medium: 3 · Low: 1
+On 08.12.26 21:30, Marc Kleine-Budde wrote:
+> Hello netdev-team,
+> 
+> this is a pull request of 33 patches for net-next/main.
+> 
+> The first 9 patches are by Oleksij Rempel and add self tests for the
+> CAN J1939 protocol.
+> 
+> The remaining 24 patches are by Oliver Hartkopp, target the CAN ISO_TP
+> protocol, and bring memcg accounting, fixes and cleanups.
+> 
+> regards,
+> Marc
+> 
+> The following changes since commit 32f501970f1d0449b2f30e037de77afc8adc0689:
+> 
+>    Merge branch 'net-ethernet-ti-am65-cpts-add-ptp_sys_offset_precise-support' (2026-12-08 15:18:11 +0100)
+> 
+> are available in the Git repository at:
+> 
+>    git://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can-next.git tags/linux-can-next-for-7.5-20261208
+> 
+> for you to fetch changes up to e5d157c90c0cf35c4414c4bfb689a28e6a4e2926:
+> 
+>    Merge patch series "can: memcg accounting, CAN_ISOTP fixes and cleanups" (2026-12-08 21:28:34 +0100)
+> 
+> ----------------------------------------------------------------
+> linux-can-next-for-7.5-20261208
+> 
+> ----------------------------------------------------------------
+> Marc Kleine-Budde (2):
+>        Merge patch series "selftests: can: add J1939 socket and transport tests"
+>        Merge patch series "can: memcg accounting, CAN_ISOTP fixes and cleanups"
+> 
+> Oleksij Rempel (9):
+>        selftests: can: install net/lib.sh with the CAN tests
+>        selftests: can: add J1939 test helper header and library
+>        selftests: can: add J1939 base functional tests
+>        selftests: can: add J1939 socket option and metadata tests
+>        selftests: can: add J1939 addressing and concurrency tests
+>        selftests: can: add J1939 wire-format tests against CAN_RAW
+>        selftests: can: add J1939 TP/ETP multi-frame tests against CAN_RAW
+>        selftests: can: cover J1939 transport abort and timeout paths
+>        selftests: can: check SO_J1939_PROMISC receive effect
+> 
+> Oliver Hartkopp (24):
+>        can: raw: read socket options under conf_lock in raw_getsockopt()
+>        can: isotp: read socket options under conf_lock in isotp_getsockopt()
+>        can: enable memcg accounting for user triggered allocations
+>        can: isotp: do not send FC.OVFLW in listen mode
+>        can: isotp: check the CAN_ISOTP_OPTS values before applying them
+>        can: isotp: add the frame transmission time to the CF broadcast gap
+>        can: isotp: limit the frame transmission time to the N_As/N_Ar timeout
+>        can: isotp: add N_As timeout monitoring for SF/FF/CF
+>        can: isotp: add N_Ar timeout monitoring for FC
+>        can: isotp: check the CAN FD tx_flags in CAN_ISOTP_LL_OPTS
+>        can: isotp: reject reserved STmin values in CAN_ISOTP_RECV_FC
+>        can: isotp: ignore CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING
+>        can: isotp: drop frames without N_PCI
+>        can: isotp: drop FF frames with invalid length extension
+>        can: isotp: check the minimum FF_DL
+>        can: isotp: check the data length of the last CF
+>        can: isotp: drop inline keyword, let the compiler decide
+>        can: isotp: rename rx_lock as it has become state machine lock
+>        can: isotp: introduce isotp_invalid_canid() to verify proper CAN-IDs
+>        can: isotp: rename variable for the required content length
+>        can: isotp: rename checkpad functions returning bool values
+>        can: isotp: change return type of functions to void
+>        can: isotp: rename pointer in isotp_rcv() prototype
+>        can: isotp: introduce CAN_ISOTP_MIN_TX_DL
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The CAN_ISOTP patches 14, 15, 21, 22, 24 and 25 of this pull request got
+Fixes tags after my Signed-off-by, which are not part of the v8 patches
+posted on linux-can:
 
-- [Medium] In flexcan_probe() (drivers/net/can/flexcan/flexcan-core.c),
-  the new 'core' clock lookup throws away every error from…
-- [Medium] flexcan_probe() calls devm_platform_ioremap_resource(pdev, 1)
-  for every FlexCAN instance, whatever its devtype, and treats -EINVAL…
-- [Medium] The Amlogic top-level registers (TS: TS_EN | EXT_TICK_EN |
-  TICK_VAL=10; CTRL: GLITCH_FILTER_EN | GLITCH_FILTER_SEL=2) are written…
-- [Low] flexcan_probe() adds `if (PTR_ERR(transceiver) == -ENODEV)
-  transceiver = NULL;` after devm_phy_optional_get(), and the commit…
+https://lore.kernel.org/linux-can/20261208-getsockopt-memcg-isotp-v8-0-9048c0f3919d@hartkopp.net/
 
---
+   14 can: isotp: check the CAN_ISOTP_OPTS values before applying them
+   15 can: isotp: add the frame transmission time to the CF broadcast gap
+   21 can: isotp: ignore CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING
+   22 can: isotp: drop frames without N_PCI
+   24 can: isotp: check the minimum FF_DL
+   25 can: isotp: check the data length of the last CF
 
-can: flexcan: add support for Amlogic A9 SoC
+These patches are cleanups and improvements towards ISO 15765-2
+compliance. They only change the handling of invalid flag combinations
+and of frames that do not comply with ISO 15765-2, or they add timing
+details. The behaviour of correctly configured CAN_ISOTP sockets, which
+has been working in real-world applications for years, is not affected.
 
-This adds a devtype for the FlexCAN controller on the Amlogic A9 SoC. It
-programs an extra top-level register block once during probe. It also adds
-an optional "core" clock and changes how -ENODEV from the PHY lookup is
-handled.
+So there is no need to backport these patches. As stable updates
+should not change the behaviour of working setups, the new option
+checks and timing details belong to the next release only.
 
-> diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/flexcan/flexcan-core.c
-> index e9b8226782135..ec910f75ed053 100644
-> --- a/drivers/net/can/flexcan/flexcan-core.c
-> +++ b/drivers/net/can/flexcan/flexcan-core.c
+The commit messages of the patches 14, 15, 21, 24 and 25 explicitly
+state this, so the Fixes tags contradict the text. This is exactly what
+the Sashiko review of this pull request now complains about:
 
-[ ... ]
+https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208203310.3507667-1-mkl%40pengutronix.de
 
-> @@ -1354,6 +1392,22 @@ static void flexcan_set_bittiming(struct net_device *dev)
->  		return flexcan_set_bittiming_ctrl(dev);
->  }
->  
-> +static void flexcan_top_level_init(struct flexcan_priv *priv)
-> +{
-> +	u32 reg;
-> +	struct flexcan_top_regs __iomem *top_regs = priv->top_regs;
-> +
-> +	reg = FLEXCAN_TOP_TS_EN | FLEXCAN_TOP_TS_EXT_TICK_EN |
-> +	      FIELD_PREP(FLEXCAN_TOP_TS_TICK_VAL, 10);
-> +	priv->write(reg, &top_regs->ts);
-> +
-> +	reg = priv->read(&top_regs->ctrl);
-> +	reg &= ~FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 0x7);
-> +	reg |= FLEXCAN_TOP_CTRL_GLITCH_FILTER_EN |
-> +	       FIELD_PREP(FLEXCAN_TOP_CTRL_GLITCH_FILTER_SEL, 2);
-> +	priv->write(reg, &top_regs->ctrl);
-> +}
+Can you please remove the Fixes tags from these six patches? Patch 13
+("can: isotp: do not send FC.OVFLW in listen mode") is the only one of
+the series with a Fixes tag.
 
-[Severity: Medium]
-Are these TS and CTRL settings lost once the device runtime-suspends?
+Many thanks,
+Oliver
 
-The only caller of flexcan_top_level_init() is register_flexcandev() during
-probe, and register_flexcandev() ends with pm_runtime_put(). None of the PM
-paths write the top-level block again:
+> 
+>   Documentation/networking/iso15765-2.rst            |  37 +-
+>   MAINTAINERS                                        |   1 +
+>   include/uapi/linux/can/isotp.h                     |  23 +-
+>   net/can/af_can.c                                   |  12 +-
+>   net/can/bcm.c                                      |  10 +-
+>   net/can/isotp.c                                    | 486 ++++++-----
+>   net/can/j1939/main.c                               |   2 +-
+>   net/can/j1939/socket.c                             |  12 +-
+>   net/can/raw.c                                      |  78 +-
+>   tools/testing/selftests/net/can/.gitignore         |   6 +
+>   tools/testing/selftests/net/can/Makefile           |  26 +-
+>   tools/testing/selftests/net/can/config             |   3 +
+>   tools/testing/selftests/net/can/j1939_gw.c         | 130 +++
+>   tools/testing/selftests/net/can/j1939_helpers.c    | 583 +++++++++++++
+>   tools/testing/selftests/net/can/j1939_helpers.h    | 327 +++++++
+>   tools/testing/selftests/net/can/j1939_lib.sh       | 171 ++++
+>   tools/testing/selftests/net/can/j1939_tests.h      |  99 +++
+>   tools/testing/selftests/net/can/test_j1939_addr.c  | 233 +++++
+>   tools/testing/selftests/net/can/test_j1939_addr.sh |   4 +
+>   tools/testing/selftests/net/can/test_j1939_base.c  | 241 ++++++
+>   tools/testing/selftests/net/can/test_j1939_base.sh |   7 +
+>   tools/testing/selftests/net/can/test_j1939_multi.c | 964 +++++++++++++++++++++
+>   .../testing/selftests/net/can/test_j1939_multi.sh  |   4 +
+>   tools/testing/selftests/net/can/test_j1939_opts.c  | 437 ++++++++++
+>   tools/testing/selftests/net/can/test_j1939_opts.sh |   4 +
+>   tools/testing/selftests/net/can/test_j1939_wire.c  | 202 +++++
+>   tools/testing/selftests/net/can/test_j1939_wire.sh |   4 +
+>   27 files changed, 3832 insertions(+), 274 deletions(-)
+>   create mode 100644 tools/testing/selftests/net/can/j1939_gw.c
+>   create mode 100644 tools/testing/selftests/net/can/j1939_helpers.c
+>   create mode 100644 tools/testing/selftests/net/can/j1939_helpers.h
+>   create mode 100644 tools/testing/selftests/net/can/j1939_lib.sh
+>   create mode 100644 tools/testing/selftests/net/can/j1939_tests.h
+>   create mode 100644 tools/testing/selftests/net/can/test_j1939_addr.c
+>   create mode 100755 tools/testing/selftests/net/can/test_j1939_addr.sh
+>   create mode 100644 tools/testing/selftests/net/can/test_j1939_base.c
+>   create mode 100755 tools/testing/selftests/net/can/test_j1939_base.sh
+>   create mode 100644 tools/testing/selftests/net/can/test_j1939_multi.c
+>   create mode 100755 tools/testing/selftests/net/can/test_j1939_multi.sh
+>   create mode 100644 tools/testing/selftests/net/can/test_j1939_opts.c
+>   create mode 100755 tools/testing/selftests/net/can/test_j1939_opts.sh
+>   create mode 100644 tools/testing/selftests/net/can/test_j1939_wire.c
+>   create mode 100755 tools/testing/selftests/net/can/test_j1939_wire.sh
 
-flexcan_runtime_resume()
-    return flexcan_clks_enable(priv);
-
-flexcan_noirq_resume() -> pm_runtime_force_resume() uses the same callback.
-flexcan_resume() goes through flexcan_chip_start().
-
-The A9 DTS in this series uses power-domains = <&pwrc PWRC_A9_CAN0_ID>.
-meson-secure-pwrc declares that domain as SEC_PD(A9_CAN0, 0), so it is not
-always-on, and genpd can power it off as soon as the device suspends after
-probe.
-
-If that resets the top block, the first flexcan_open() would run
-pm_runtime_resume_and_get() -> flexcan_runtime_resume() ->
-flexcan_chip_start() with the timestamp tick and glitch filter back at reset
-values. Is that expected? This devtype uses USE_RX_MAILBOX, and
-can_rx_offload relies on those timestamps to order received frames.
-
-Could this be called from flexcan_chip_start() or from the runtime resume
-path instead?
-
-[ ... ]
-
-> @@ -2106,7 +2165,9 @@ static int flexcan_probe(struct platform_device *pdev)
->  		return PTR_ERR(reg_xceiver);
->  
->  	transceiver = devm_phy_optional_get(&pdev->dev, NULL);
-> -	if (IS_ERR(transceiver))
-> +	if (PTR_ERR(transceiver) == -ENODEV)
-> +		transceiver = NULL;
-> +	else if (IS_ERR(transceiver))
->  		return dev_err_probe(&pdev->dev, PTR_ERR(transceiver),
->  				     "failed to get phy\n");
-
-[Severity: Low]
-Can this new -ENODEV branch ever be taken? devm_phy_optional_get() already
-turns -ENODEV into NULL:
-
-drivers/phy/phy-core.c:devm_phy_optional_get() {
-	struct phy *phy = devm_phy_get(dev, string);
-
-	if (PTR_ERR(phy) == -ENODEV)
-		phy = NULL;
-
-	return phy;
-}
-
-Its kernel-doc also says -ENODEV will not be returned, and the
-!CONFIG_GENERIC_PHY stub returns NULL.
-
-The commit message says:
-
-  The transceiver PHY is optional on this SoC, so treat -ENODEV returned by
-  devm_phy_optional_get() as "no PHY" instead of failing the probe.
-
-If an A9 board did fail probe in the PHY lookup, the error was something
-other than -ENODEV. It would still fail through the unchanged IS_ERR()
-branch.
-
-Could this hunk be dropped and the commit message updated?
-
-> @@ -2124,6 +2185,10 @@ static int flexcan_probe(struct platform_device *pdev)
->  	}
->  
->  	if (!clock_freq) {
-> +		clk_core = devm_clk_get(&pdev->dev, "core");
-> +		if (IS_ERR(clk_core))
-> +			clk_core = NULL;
-> +
-
-[Severity: Medium]
-Should every error from devm_clk_get() be discarded here? That includes
--EPROBE_DEFER, -ENOMEM and a malformed clocks specifier.
-
-The commit message says "A "core" clock is required in addition to "ipg"
-and "per"". The binding in this series also lists core as a required clock
-for amlogic,a9-flexcan.
-
-When the lookup fails, probe continues with priv->clk_core == NULL and
-flexcan_clks_enable() skips the clock. register_flexcandev() ->
-flexcan_top_level_init() then accesses top_regs->ts and top_regs->ctrl,
-followed by regs->mcr and regs->ctrl, with the core clock possibly gated.
-
-A deferral is never retried in this case, so the device stays bound without
-the clock, including across every runtime resume.
-
-With the DTS in this series all three clocks come from the same clock
-controller, so an ipg deferral right after this would currently hide the
-problem. A different provider layout or a non-defer error would not.
-
-Would devm_clk_get_optional() with errors propagated work here? A required
-devm_clk_get() for the A9 devtype would be the other option.
-
-[ ... ]
-
-> @@ -2145,6 +2210,12 @@ static int flexcan_probe(struct platform_device *pdev)
->  	regs = devm_platform_ioremap_resource(pdev, 0);
->  	if (IS_ERR(regs))
->  		return PTR_ERR(regs);
-> +	top_regs = devm_platform_ioremap_resource(pdev, 1);
-> +	if (IS_ERR(top_regs)) {
-> +		if (PTR_ERR(top_regs) != -EINVAL)
-> +			return PTR_ERR(top_regs);
-> +		top_regs = NULL;
-> +	}
-
-[Severity: Medium]
-Will this print an error on every existing FlexCAN platform? When resource 1
-is missing, __devm_ioremap_resource() logs it:
-
-lib/devres.c:__devm_ioremap_resource() {
-    ...
-	if (!res || resource_type(res) != IORESOURCE_MEM) {
-		ret = dev_err_probe(dev, -EINVAL, "invalid resource %pR\n", res);
-		return IOMEM_ERR_PTR(ret);
-	}
-    ...
-}
-
-dev_err_probe() logs -EINVAL at error level. The i.MX, Layerscape, VF610,
-LX2160, S32G and P1010 nodes each have one memory resource, and so does the
-mcf5441x platform device. The binding also limits non-A9 nodes to one reg
-entry. Each of these probes would now log something like "error -EINVAL:
-invalid resource (null)".
-
-register_flexcandev() only checks priv->top_regs before calling
-flexcan_top_level_init(). Two related questions follow from that.
-
-An A9 node that is missing its required second reg entry will probe with
-the timestamp tick and glitch filter left unconfigured. Should that be an
-error for the A9 devtype?
-
-A non-Amlogic instance that does have a second memory resource will have it
-mapped. It will then get the Amlogic values written at offsets 0x04 and
-0x0c. Is that intended?
-
-Could the mapping and the flexcan_top_level_init() call be tied to an A9
-devtype quirk instead of the resource being present?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208064513.857997-1-zelong.dong%40amlogic.com
