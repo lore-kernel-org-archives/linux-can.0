@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805641;
-	b=R7RRHd69gdMeniXgs+E0ume9avlL63ljwByJWFqJtM1BCNl4BKKKsKllH03VGoPEEiE4
-	 +iMXAsNh36mLciSmjms86tfBDDqJ070xCWj6YlEb0Lz6HRyXkU1dormGjwt8L+vCVVoWW
-	 Rh/ud0ZtanoHxr2gDv95l3a1f4ktycKMJAfm2VCj9kRbPuYMQWY63Gueq7GG62dDu4NME
-	 Kr9onmHvWy9VJdTn2APj6GTkA84Q4kgIiqLbV8vJbgSQorxqTvdFAKIVodwL23velTtJr
-	 xKUbSFF/+xZ872EFDOPmFvUywm3b0BVpfwAW50pV6WoBak0bYQjcyCnAaqHHY+BoouA==
+	t=1796805642;
+	b=amMcpZn3EFkTGEGHRIr20mVgVVOTk9Fh6UpeGcOySSBrjsyim4A7nHZCFJxH7+qicqD3
+	 rjoa8kDd6DZTl9Ulr+jk7tT3ecDdKDtKfkX8IkVYsoBEwMT+0n7pPsPJaZlT6kIia+cgg
+	 sMASjHTSLSsR6RioR1ESDlFnQOqK6SN59bXVaIp2Leoz+fmXxPusLrJp/QA/BnwVn8eZZ
+	 oYQER53A5ZxiC6R6xU3IQ05H66p6a9wiIFqt0IbvcgyqeVt033tXniclijnPlDrFmbTVl
+	 zgG0vxF4jjHQrjfozatD72j67rcZKfYgtPjZPrH6GUE0CnnweLqY+w0DjgXBJfVtUMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805641;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805642;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=j43L4iMwmPVrZD5FRCcMXr76QGjc5yALbo0mPXnV1do=;
-	b=TwP3kAzcCTb4yGb6KyKVZVvH26nZo5KvZFRIy5x/LHJWM+BOGnbY5uI8DxiSjyjVVqGK
-	 giCDVHiGaEfin973GQyQjedGiWXNoiqiihMy9tRWft2AQqUhCeXfLa0ucjfWy+1lJMoFl
-	 odAW3xPTEXKOQfGjIwyr/zX6Av+FnL+qYDIE1ATlfsLKsoejEazgVBytIsonoPHw3+9Yp
-	 nZgjCeVWE5CHuy3xuCu8JOPRqDlPJIq+DFQLB1iw4LSK4DR9+VPaThPiZrXiSurgOxy+7
-	 plHEINg7P6L1Xq0g6C/jbe7I2szQDrWE1p35oSy5S+2xu0egQArApyWumQfeRZwnfmg==
+	bh=KfNa6rjwJ59QLYbdYMnyICE797ZaLr7nBCwa/xHMc/I=;
+	b=I7dCT5UP3ZAZ0cQu6CS/OzeiK5kdlAG/x28riFuxR+uLJaP6bW9pgIgiieZRki/MBNEM
+	 N+HnPu/02IGqiaTxpKa21f5fIQPvI+eqkHPc7KG8EuIDdPbK8f/BM4ToHen/+/6hYV86k
+	 e28l7UCn7Ym5lp1idLUIs+7GF7bMG8DfeqHSgVP6AuuydhIxStqbIFjzQiEV4BLFwZC1g
+	 kn8nF41TDnlLG2P+G6dXxXGpEW3psUR/0oJE1RKL1mK13PnFVBUeEkrhhU7c1nJG/7QZp
+	 VCYMzhRgRTqCaYbacf0BKZ2Aq57Ytv53lFRGJYUiBDvY9inRV9NSAolU2DN2ezHyHTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJ0i48Lb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gi1L+3UE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5592E606A692;
-	Wed,  9 Dec 2026 08:40:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 667FF606A697;
+	Wed,  9 Dec 2026 08:40:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJ0i48Lb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CA371F00A1D;
-	Wed,  9 Dec 2026 08:40:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gi1L+3UE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996F01F00A13;
+	Wed,  9 Dec 2026 08:40:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796805641;
-	bh=j43L4iMwmPVrZD5FRCcMXr76QGjc5yALbo0mPXnV1do=;
+	s=k20260515; t=1796805642;
+	bh=KfNa6rjwJ59QLYbdYMnyICE797ZaLr7nBCwa/xHMc/I=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FJ0i48LbDvhvlQQITXhMzBvxxNQ/ls91fep78khuWm67dWfSMQxlVgjG6iNEk8dZI
-	 k4Aav1rKAVk3KH6LIEftPWjQXU65qiB7Ieau23onaDor3yOo1AfUl8s5PvXFBnDII5
-	 B8kLbDetWPuqSa0qaLWBfR9rpKCkCzh5XIUrceO3G8984z/ooYBxOzzsLIIHGDlAYb
-	 Km/Z5xnJ/+CPFm7iNMwStUC8y+CadGgUgWeXJDQspuWSBR9D0HTXlEV4Re4xDL3zlv
-	 8LGVrI9OoXeB5DDa62MGz436bzMxk5/hgDE1lEBi5JzjQwk1fWXm4rz/p9PgCFg3pq
-	 AUOwUCP4bfr3w==
-Subject: Re: [PATCH net-next 6/9] selftests: can: add J1939 wire-format tests
- against CAN_RAW
+	b=Gi1L+3UEKI0PpOBiBKdsIYBHYFQ9f+/DzIAz6TTSBLFw8DykjBlWZ3TOiclZwVL9d
+	 PuEQS1fi2PK9XX0f64jRn0UHogrmRDf3dtk6BE/KgNHMK38lvZ6TY4/gOpiYzQJa3W
+	 VMHjegHgu5hfNmQNGKmZEP/YI50DBI4b6fbM/5bqyKqu22IVLQqbwbm4/1CaoqtFHU
+	 BsjI6s+o2riN9uK5JHDQ8svpe5ZDxLG68lgfCEVn8nupICqPZ0P9gUnBMFq2nMRqOc
+	 WKWT9EECBk56BeEwJsaYNq3o1OOSBZdNUqcIdF5XosN0pXFgccG4B7MrH1Q8o9uU+Q
+	 0qrab3j3MbSlQ==
+Subject: Re: [PATCH net-next 7/9] selftests: can: add J1939 TP/ETP multi-frame
+ tests against CAN_RAW
 From: netdev-bot+sashiko@kernel.org
 To: mkl@pengutronix.de
 Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
  linux-can@vger.kernel.org, mailhol@kernel.org, kernel@pengutronix.de,
  linux-kselftest@vger.kernel.orgd, fmaurer@redhat.com, o.rempel@pengutronix.de
-Date: Wed, 09 Dec 2026 08:40:39 +0000
-Message-ID: <179680563990.3144.11280651700110898523@kernel.org>
-In-Reply-To: <20261207190025.3268261-7-mkl@pengutronix.de>
-References: <20261207190025.3268261-7-mkl@pengutronix.de>
+Date: Wed, 09 Dec 2026 08:40:41 +0000
+Message-ID: <179680564113.3144.4255906298017568770@kernel.org>
+In-Reply-To: <20261207190025.3268261-8-mkl@pengutronix.de>
+References: <20261207190025.3268261-8-mkl@pengutronix.de>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,64 +70,153 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] selftests/can: j1939_if_index() returns 0 on error, breaking
+- [Low] selftests: can: j1939_if_index() returns 0 on error, bypassing
   setup check
 
 --
 
-> diff --git a/tools/testing/selftests/net/can/test_j1939_wire.c b/tools/testing/selftests/net/can/test_j1939_wire.c
+> diff --git a/tools/testing/selftests/net/can/test_j1939_multi.c b/tools/testing/selftests/net/can/test_j1939_multi.c
 > --- /dev/null
-> +++ b/tools/testing/selftests/net/can/test_j1939_wire.c
-> @@ -0,0 +1,202 @@
+> +++ b/tools/testing/selftests/net/can/test_j1939_multi.c
+> @@ -0,0 +1,695 @@
 > +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
 > +/*
-> + * J1939 wire-format selftests: a J1939 socket against CAN_RAW.
+> + * J1939 multi-frame wire selftests: TP and ETP against CAN_RAW.
 > + *
-> + * Run by test_j1939_wire.sh, see j1939_tests.h.
+> + * A CAN_RAW socket plays the transport peer against the kernel J1939 stack,
+> + * in both directions. It takes the other side of the RTS/CTS/DT/EOMA
+> + * exchange, for TP with a short message and for ETP with a payload that
+> + * spans several CTS blocks (DPO windows).
+> + *
+> + * Known stack race: the stack updates a session from the loopback echo of
+> + * its own TP and ETP frames. A CAN_RAW peer on the same vcan can read
+> + * that echo first. If the peer replies quickly, the stack can cancel the
+> + * session. See j1939_lib.sh for where the peer runs. The fix belongs in
+> + * the stack; this file does not work around it.
+> + *
+> + * Run by test_j1939_multi.sh, see j1939_tests.h.
 > + */
 > +#include <errno.h>
 > +
 > +#include "j1939_tests.h"
 > +
-> +/* arbitrary addresses and PGNs, within the asserts below */
+> +/* arbitrary addresses */
 > +#define SA_LOCAL		0x90	/* the J1939 socket under test */
-> +#define SA_PEER			0x20	/* the CAN_RAW peer */
-> +/* a destination-specific and a broadcast PGN, both with DP set */
-> +#define PGN_PDU1		(J1939_PGN_DP | 0x0ab00)
-> +#define PGN_PDU2		(J1939_PGN_DP | 0x0feee)
-> +static_assert(J1939_IS_PDU1(PGN_PDU1) && !J1939_IS_PDU1(PGN_PDU2),
-> +	      "PGN_PDU1 must be PDU1 and PGN_PDU2 must be PDU2");
-> +static_assert((PGN_PDU1 & J1939_PGN_DP) && (PGN_PDU2 & J1939_PGN_DP),
-> +	      "both PGNs must have the DP bit set");
-> +static_assert((PGN_PDU1 & UINT8_MAX) == 0,
-> +	      "the kernel rejects a PDU1 PGN whose PS byte is not 0");
-> +static_assert(PGN_PDU1 <= J1939_PGN_MAX && PGN_PDU2 <= J1939_PGN_MAX,
-> +	      "PGN_PDU1 and PGN_PDU2 must be valid PGNs");
+> +#define SA_PEER			0x20	/* the CAN_RAW transport peer */
 > +static_assert((SA_LOCAL != SA_PEER) &&
 > +	      (SA_LOCAL <= J1939_MAX_UNICAST_ADDR) &&
 > +	      (SA_PEER <= J1939_MAX_UNICAST_ADDR),
 > +	      "SA_LOCAL and SA_PEER must be two different unicast addresses");
+> +/*
+> + * transported message PGN, an arbitrary PDU2 PGN with the DP bit set so a
+> + * PGN cut to 16 bits fails the check
+> + */
+> +#define PGN_DATA		(J1939_PGN_DP | 0x0feef)
+> +static_assert(PGN_DATA & J1939_PGN_DP, "PGN_DATA must have the DP bit set");
+> +static_assert(!J1939_IS_PDU1(PGN_DATA) && PGN_DATA <= J1939_PGN_MAX,
+> +	      "PGN_DATA must be a valid PDU2 PGN");
 > +
-> +#define PRIO			J1939_PRIO_DEFAULT
+> +/*
+> + * Priority for the TP and ETP frames this test injects as the CAN_RAW
+> + * peer. SAE J1939-21:2001 lists 7 as the TP.CM/TP.DT default and
+> + * ISO 11783-6:2004 Annex K gives 6 for ETP. The stack checks neither, so
+> + * one value serves both.
+> + */
+> +#define PRIO			7
 > +
-> +FIXTURE(j1939_wire)
+> +/*
+> + * PGNs, control bytes and field byte offsets (_OFF) of TP (SAE J1939-21:2001
+> + * sections 5.10.3 and 5.10.4) and ETP (ISO 11783-6:2004 K.2.2.1 and K.2.3).
+> + */
+> +
+> +/* PGNs */
+> +#define TP_CM			0x0ec00
+> +#define TP_DT			0x0eb00
+> +#define ETP_CM			0x0c800
+> +#define ETP_DT			0x0c700
+> +
+> +/* control bytes */
+> +#define TP_CMD_RTS		0x10
+> +#define TP_CMD_CTS		0x11
+> +#define TP_CMD_EOMA		0x13
+> +
+> +#define ETP_CMD_RTS		0x14
+> +#define ETP_CMD_CTS		0x15
+> +#define ETP_CMD_DPO		0x16
+> +#define ETP_CMD_EOMA		0x17
+> +
+> +/* field offsets */
+> +#define TP_RTS_SIZE_OFF		1	/* le16 */
+> +#define TP_RTS_PKTS_OFF		3
+> +#define TP_RTS_MAX_PKTS_OFF	4
+> +#define TP_CTS_PKTS_OFF		1
+> +#define TP_CTS_NEXT_OFF		2
+> +#define TP_EOMA_SIZE_OFF	1	/* le16 */
+> +#define TP_EOMA_PKTS_OFF	3
+> +
+> +/* TP.CM_RTS max packets per CTS: no limit (SAE J1939-21:2001 section 5.10.3) */
+> +#define TP_RTS_NO_LIMIT		0xff
+> +
+> +#define ETP_RTS_SIZE_OFF	1	/* le32 */
+> +#define ETP_CTS_PKTS_OFF	1
+> +#define ETP_CTS_NEXT_OFF	2	/* le24 */
+> +#define ETP_DPO_PKTS_OFF	1
+> +#define ETP_DPO_BASE_OFF	2	/* le24, packets before this block */
+> +#define ETP_EOMA_SIZE_OFF	1	/* le32 */
+> +
+> +/*
+> + * largest ETP.CTS packet count: the field is one byte. It is also the
+> + * kernel's ETP block (pkt.block, applied in j1939_session_tx_cts()).
+> + */
+> +#define ETP_CTS_MAX_PKTS	UINT8_MAX
+> +/* TP and ETP packet numbers start at 1 */
+> +#define TP_FIRST_PKT		1
+> +/* TP counts DT sequence numbers from the start of the message */
+> +#define TP_BASE_PKT		0
+> +
+> +/*
+> + * arbitrary message sizes, within the asserts below: TP of several
+> + * packets and above 255 bytes, ETP of several ETP.CTS blocks
+> + */
+> +#define TP_SIZE			300
+> +static_assert(TP_SIZE > J1939_SF_MAX_SIZE, "TP_SIZE must need TP");
+> +static_assert(TP_SIZE <= J1939_TP_MAX_SIZE, "TP_SIZE must fit TP");
+> +static_assert(TP_SIZE > UINT8_MAX,
+> +	      "TP_SIZE must use the high byte of the TP.CM size field");
+> +static_assert(TP_SIZE % J1939_DT_DATA_LEN != 0,
+> +	      "the last TP DT frame must be partial, so its fill is checked");
+> +
+> +#define ETP_SIZE		6000U
+> +static_assert(ETP_SIZE > J1939_TP_MAX_SIZE, "ETP_SIZE must need ETP");
+> +static_assert(J1939_NUM_PKTS(ETP_SIZE) > ETP_CTS_MAX_PKTS,
+> +	      "ETP_SIZE must span several ETP.CTS blocks");
+> +static_assert(ETP_SIZE % J1939_DT_DATA_LEN != 0,
+> +	      "the last ETP DT frame must be partial, so its fill is checked");
+> +static_assert(J1939_NUM_PKTS(ETP_SIZE) % ETP_CTS_MAX_PKTS != 0,
+> +	      "the last ETP block must be partial");
+> +
+> +/* an RTS per-CTS limit as large as the message: all packets in one CTS */
+> +#define TP_CTS_ALL		J1939_NUM_PKTS(TP_SIZE)
+> +static_assert(TP_CTS_ALL <= UINT8_MAX, "the TP.CM packet counts are one byte");
+> +
+> +FIXTURE(j1939_multi)
 > +{
 > +	int ifindex;
 > +	int j1939;
 > +	int raw;
 > +};
 > +
-> +FIXTURE_SETUP(j1939_wire)
+> +FIXTURE_SETUP(j1939_multi)
 > +{
 > +	self->j1939 = -1;
 > +	self->raw = -1;
 > +
 > +	J1939_SETUP_IFINDEX(self);
 > +
-> +	J1939_SETUP_RAW(self, J1939_RAW_RCVBUF_DEFAULT);
+> +	J1939_SETUP_RAW(self, J1939_RAW_BIG_RCVBUF);
 > +}
 > +
-> +FIXTURE_TEARDOWN(j1939_wire)
+> +FIXTURE_TEARDOWN(j1939_multi)
 > +{
 > +	if (self->j1939 >= 0)
 > +		close(self->j1939);
@@ -136,145 +225,549 @@ Low priority / nit picks for your consideration:
 > +}
 > +
 > +/*
-> + * Inject one CAN frame from the raw peer and check that the J1939 socket
-> + * receives the same CAN_MAX_DLEN-byte payload, from SA_PEER and with PGN pgn.
-> + * Opens the J1939 RX socket into self->j1939 (the fixture teardown closes it).
-> + * open_flags are the J1939_OPEN_* flags of the socket. pgn is the PGN of the
-> + * injected frame and the one the socket binds to; da is the frame's
-> + * destination.
+> + * Finish a TP/ETP control frame by embedding its data PGN and sending it on the
+> + * control PGN. dat must already hold the command and its command-specific
+> + * bytes.
 > + */
-> +static bool rx_single_frame_ok(FIXTURE_DATA(j1939_wire) *self, int open_flags,
-> +			       pgn_t pgn, uint8_t da,
-> +			       const uint8_t payload[CAN_MAX_DLEN])
+> +static bool send_cm_frame_ok(int raw, uint8_t prio, pgn_t cm_pgn, uint8_t da,
+> +			     uint8_t sa, uint8_t *dat, pgn_t data_pgn)
 > +{
-> +	struct sockaddr_can src = {};
+> +	put_pgn(dat, data_pgn);
+> +	return send_raw8_ok(raw, prio, cm_pgn, da, sa, dat);
+> +}
 > +
-> +	self->j1939 = j1939_open_flags(self->ifindex, J1939_NO_NAME, SA_LOCAL,
-> +				       pgn, open_flags);
-> +	if (self->j1939 < 0) {
-> +		fprintf(stderr, "# open failed: %d\n", errno);
+> +/* send_cm_frame_ok() from the peer to the kernel, for PGN_DATA. */
+> +static bool peer_send_cm_ok(int raw, pgn_t cm_pgn, uint8_t *dat)
+> +{
+> +	return send_cm_frame_ok(raw, PRIO, cm_pgn, SA_LOCAL, SA_PEER, dat,
+> +				PGN_DATA);
+> +}
+> +
+> +/*
+> + * Receive the next control frame on cm_pgn from the kernel to the peer and
+> + * check that it is a full frame with the control byte cmd and PGN_DATA.
+> + */
+> +static bool recv_kernel_cm_ok(int raw, pgn_t cm_pgn, uint8_t cmd,
+> +			      struct can_frame *frame, int timeout_ms)
+> +{
+> +	if (!recv_cm_cmd_ok(raw, J1939_PF(cm_pgn), SA_PEER, SA_LOCAL, frame,
+> +			    timeout_ms, cmd))
 > +		return false;
+> +
+> +	return frame->len == CAN_MAX_DLEN &&
+> +	       get_le24(&frame->data[J1939_CM_PGN_OFF]) == PGN_DATA;
+> +}
+> +
+> +/*
+> + * Build and send a TP.CM_RTS: message size, total packets and max packets/CTS.
+> + */
+> +static bool send_tp_rts_ok(int raw, uint8_t prio, pgn_t pgn, uint8_t da,
+> +			   uint8_t sa, uint16_t size, uint8_t total_pkts,
+> +			   uint8_t max_cts_pkts)
+> +{
+> +	uint8_t dat[CAN_MAX_DLEN];
+> +
+> +	cm_dat_init(dat, TP_CMD_RTS);
+> +	put_le16(&dat[TP_RTS_SIZE_OFF], size);
+> +	dat[TP_RTS_PKTS_OFF] = total_pkts;
+> +	dat[TP_RTS_MAX_PKTS_OFF] = max_cts_pkts;
+> +	return send_cm_frame_ok(raw, prio, TP_CM, da, sa, dat, pgn);
+> +}
+> +
+> +/*
+> + * Send a burst of count DT frames for the block starting at the 1-based packet
+> + * next, each carrying up to J1939_DT_DATA_LEN payload bytes from the matching
+> + * absolute offset. The first frame has sequence number first_seq: TP numbers
+> + * packets across the whole message (next), ETP starts again at TP_FIRST_PKT
+> + * in each DPO block.
+> + */
+> +static bool send_dt_burst_ok(int raw, uint8_t prio, pgn_t dt_pgn, uint8_t da,
+> +			     uint8_t sa, unsigned int next, unsigned int count,
+> +			     const uint8_t *payload, size_t size,
+> +			     unsigned int first_seq)
+> +{
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < count; i++) {
+> +		size_t abs_pkt;
+> +		uint8_t seq;
+> +
+> +		abs_pkt = next - 1 + i;
+> +		seq = first_seq + i;
+> +		if (!send_dt_ok(raw, prio, dt_pgn, da, sa, seq, payload,
+> +				abs_pkt * J1939_DT_DATA_LEN, size))
+> +			return false;
 > +	}
+> +	return true;
+> +}
 > +
-> +	if (!send_raw8_ok(self->raw, PRIO, pgn, da, SA_PEER, payload)) {
-> +		fprintf(stderr, "# raw send failed: %d\n", errno);
-> +		return false;
-> +	}
+> +/* send_dt_burst_ok() for TP, which numbers packets across the message */
+> +static bool send_tp_dt_burst_ok(int raw, uint8_t da, uint8_t sa,
+> +				unsigned int next, unsigned int count,
+> +				const uint8_t *payload, size_t size)
+> +{
+> +	return send_dt_burst_ok(raw, PRIO, TP_DT, da, sa, next, count, payload,
+> +				size, next);
+> +}
 > +
-> +	if (!recvfrom_verify_ok(self->j1939, payload, CAN_MAX_DLEN,
-> +				J1939_RECV_TIMEOUT_MS, &src)) {
-> +		fprintf(stderr, "# payload missing or not the one sent\n");
-> +		return false;
-> +	}
+> +/*
+> + * Check a CTS or ETP.CTS from the kernel that asks for cts_pkts packets from
+> + * the 1-based packet next. The peer has sent `sent` of num_pkts packets, so
+> + * the kernel must ask for packet sent + 1 and for
+> + * min(cts_limit, num_pkts - sent) packets, see j1939_session_tx_cts(). No
+> + * frame is lost here, so no resend is expected
+> + * (SAE J1939-21:2001 section 5.10.3.2 allows one for TP).
+> + */
+> +static bool cts_accept_ok(unsigned int cts_pkts, unsigned int next,
+> +			  unsigned int sent, unsigned int num_pkts,
+> +			  unsigned int cts_limit)
+> +{
+> +	unsigned int want;
 > +
-> +	if (src.can_addr.j1939.addr != SA_PEER ||
-> +	    src.can_addr.j1939.pgn != pgn) {
-> +		fprintf(stderr, "# SA/PGN 0x%02x/0x%05x, want 0x%02x/0x%05x\n",
-> +			src.can_addr.j1939.addr, src.can_addr.j1939.pgn,
-> +			SA_PEER, pgn);
-> +		return false;
+> +	want = num_pkts - sent;
+> +	if (want > cts_limit)
+> +		want = cts_limit;
+> +	if (cts_pkts == want && next == sent + 1)
+> +		return true;
+> +
+> +	fprintf(stderr, "# CTS for %u packets from %u, want %u from %u\n",
+> +		cts_pkts, next, want, sent + 1);
+> +	return false;
+> +}
+> +
+> +/*
+> + * Answer each CTS from the kernel with a DT burst from the peer, until
+> + * num_pkts are delivered. Each CTS must ask for cts_limit packets, or for the
+> + * rest, see cts_accept_ok().
+> + */
+> +static bool tp_serve_cts_ok(int raw, const uint8_t *payload, size_t size,
+> +			    unsigned int num_pkts, unsigned int cts_limit)
+> +{
+> +	struct can_frame frame;
+> +	unsigned int sent = 0;
+> +
+> +	while (sent < num_pkts) {
+> +		unsigned int cts_pkts, next;
+> +
+> +		if (!recv_kernel_cm_ok(raw, TP_CM, TP_CMD_CTS, &frame,
+> +				       J1939_RECV_TIMEOUT_MS)) {
+> +			fprintf(stderr, "# no well-formed TP CTS at %u/%u\n",
+> +				sent, num_pkts);
+> +			return false;
+> +		}
+> +
+> +		cts_pkts = frame.data[TP_CTS_PKTS_OFF];
+> +		next = frame.data[TP_CTS_NEXT_OFF];	/* 1-based */
+> +		if (!cts_accept_ok(cts_pkts, next, sent, num_pkts, cts_limit))
+> +			return false;
+> +
+> +		if (!send_tp_dt_burst_ok(raw, SA_LOCAL, SA_PEER, next, cts_pkts,
+> +					 payload, size))
+> +			return false;
+> +
+> +		sent += cts_pkts;
 > +	}
 > +	return true;
 > +}
 > +
 > +/*
-> + * Send one CAN_MAX_DLEN-byte payload from the J1939 socket to the raw peer and
-> + * return the CAN frame seen on the wire via *frame, so each caller can assert
-> + * the id fields it cares about. Opens the J1939 TX socket into self->j1939
-> + * (the fixture teardown closes it) and connects it to (da, pgn);
-> + * open_flags are its J1939_OPEN_* flags.
+> + * Answer each ETP.CTS from the kernel with a DPO and the block's DT frames,
+> + * until all size bytes of payload are delivered. Each ETP.CTS must ask
+> + * for a full block of ETP_CTS_MAX_PKTS packets, or for the rest.
 > + */
-> +static bool tx_to_raw_send_recv_ok(FIXTURE_DATA(j1939_wire) *self,
-> +				   int open_flags, pgn_t pgn, uint8_t da,
-> +				   const uint8_t payload[CAN_MAX_DLEN],
-> +				   struct can_frame *frame)
+> +static bool etp_rx_serve_cts_ok(int raw, const uint8_t *payload, size_t size)
 > +{
-> +	self->j1939 = j1939_open_flags(self->ifindex, J1939_NO_NAME, SA_LOCAL,
-> +				       J1939_NO_PGN, open_flags);
-> +	if (self->j1939 < 0) {
-> +		fprintf(stderr, "# open failed: %d\n", errno);
-> +		return false;
-> +	}
+> +	uint8_t dat[CAN_MAX_DLEN];
+> +	struct can_frame frame;
+> +	unsigned int num_pkts;
+> +	unsigned int sent = 0;
 > +
-> +	if (!j1939_connect_ok(self->j1939, self->ifindex, da, pgn)) {
-> +		fprintf(stderr, "# connect failed: %d\n", errno);
-> +		return false;
-> +	}
+> +	num_pkts = J1939_NUM_PKTS(size);
+> +	while (sent < num_pkts) {
+> +		unsigned int cts_pkts, next;
 > +
-> +	if (!send_all_ok(self->j1939, payload, CAN_MAX_DLEN)) {
-> +		fprintf(stderr, "# send failed: %d\n", errno);
-> +		return false;
-> +	}
+> +		if (!recv_kernel_cm_ok(raw, ETP_CM, ETP_CMD_CTS, &frame,
+> +				       J1939_RECV_TIMEOUT_MS)) {
+> +			fprintf(stderr, "# no well-formed ETP CTS at %u/%u\n",
+> +				sent, num_pkts);
+> +			return false;
+> +		}
 > +
-> +	if (!recv_frame_ok(self->raw, frame, J1939_RECV_TIMEOUT_MS)) {
-> +		fprintf(stderr, "# no frame on the raw socket\n");
-> +		return false;
+> +		cts_pkts = frame.data[ETP_CTS_PKTS_OFF];
+> +		next = get_le24(&frame.data[ETP_CTS_NEXT_OFF]);	/* 1-based */
+> +		if (!cts_accept_ok(cts_pkts, next, sent, num_pkts,
+> +				   ETP_CTS_MAX_PKTS))
+> +			return false;
+> +
+> +		cm_dat_init(dat, ETP_CMD_DPO);
+> +		dat[ETP_DPO_PKTS_OFF] = cts_pkts;
+> +		put_le24(&dat[ETP_DPO_BASE_OFF], next - 1);
+> +		if (!peer_send_cm_ok(raw, ETP_CM, dat))
+> +			return false;
+> +
+> +		if (!send_dt_burst_ok(raw, PRIO, ETP_DT, SA_LOCAL, SA_PEER,
+> +				      next, cts_pkts, payload, size,
+> +				      TP_FIRST_PKT))
+> +			return false;
+> +
+> +		sent += cts_pkts;
 > +	}
 > +	return true;
 > +}
 > +
-> +/* J1939 TX -> CAN_RAW: destination-specific (PDU1) single frame. */
-> +TEST_F(j1939_wire, tx_pdu1_to_raw)
+> +/* Message offset of a DT frame's payload; base_pkt as for unpack_dt_into() */
+> +static size_t dt_off(const struct can_frame *frame, unsigned int base_pkt)
 > +{
-> +	uint8_t payload[CAN_MAX_DLEN];
+> +	return (base_pkt + (frame->data[J1939_DT_SEQ_OFF] - 1)) *
+> +	       J1939_DT_DATA_LEN;
+> +}
+> +
+> +/*
+> + * Scatter a received DT frame's payload into buf, a message of size bytes,
+> + * at the offset implied by its sequence number. base_pkt is the number of
+> + * packets before this block (TP_BASE_PKT for TP, the DPO offset for ETP);
+> + * seq counts from 1 inside the block.
+> + */
+> +static void unpack_dt_into(uint8_t *buf, size_t size, unsigned int base_pkt,
+> +			   const struct can_frame *frame)
+> +{
+> +	size_t off;
+> +
+> +	off = dt_off(frame, base_pkt);
+> +	/* drop a frame with a bad sequence number instead of overrunning buf */
+> +	if (off >= size)
+> +		return;
+> +
+> +	memcpy(buf + off, &frame->data[J1939_DT_DATA_OFF],
+> +	       j1939_dt_chunk_len(size, off));
+> +}
+> +
+> +/* Are the bytes after the payload in a DT frame all J1939_FILL_BYTE? */
+> +static bool dt_fill_ok(const struct can_frame *frame, size_t size,
+> +		       unsigned int base_pkt)
+> +{
+> +	size_t off;
+> +	size_t i;
+> +
+> +	off = dt_off(frame, base_pkt);
+> +	if (off >= size)
+> +		return true;	/* a bad sequence number fails elsewhere */
+> +	for (i = J1939_DT_DATA_OFF + j1939_dt_chunk_len(size, off);
+> +	     i < CAN_MAX_DLEN; i++) {
+> +		if (frame->data[i] != J1939_FILL_BYTE)
+> +			return false;
+> +	}
+> +	return true;
+> +}
+> +
+> +/*
+> + * Receive count DT frames on dt_pgn from the kernel and scatter them into
+> + * buf, a message of size bytes; base_pkt as for unpack_dt_into(). Each frame
+> + * must have CAN_MAX_DLEN bytes (the kernel pads the last one with
+> + * J1939_FILL_BYTE, see j1939_tp_tx_dat(), and dt_fill_ok() checks it) and the
+> + * sequence number TP_FIRST_PKT + i. That holds for an ETP block and for a TP
+> + * CTS window that starts at the first packet.
+> + */
+> +static bool recv_dt_block_ok(int raw, pgn_t dt_pgn, uint8_t *buf, size_t size,
+> +			     unsigned int base_pkt, unsigned int count)
+> +{
+> +	struct can_frame frame;
+> +	unsigned int i;
+> +
+> +	for (i = 0; i < count; i++) {
+> +		if (!recv_for_peer_ok(raw, J1939_PF(dt_pgn), SA_PEER, SA_LOCAL,
+> +				      &frame, J1939_RECV_TIMEOUT_MS)) {
+> +			fprintf(stderr, "# missing DT %u of %u\n",
+> +				i + TP_FIRST_PKT, count);
+> +			return false;
+> +		}
+> +		if (frame.len != CAN_MAX_DLEN ||
+> +		    frame.data[J1939_DT_SEQ_OFF] != TP_FIRST_PKT + i) {
+> +			fprintf(stderr, "# DT %u of %u: len %u, seq %u\n",
+> +				i + TP_FIRST_PKT, count, frame.len,
+> +				frame.data[J1939_DT_SEQ_OFF]);
+> +			return false;
+> +		}
+> +		if (!dt_fill_ok(&frame, size, base_pkt)) {
+> +			fprintf(stderr, "# DT %u of %u: bad fill bytes\n",
+> +				i + TP_FIRST_PKT, count);
+> +			return false;
+> +		}
+> +		unpack_dt_into(buf, size, base_pkt, &frame);
+> +	}
+> +	return true;
+> +}
+> +
+> +/*
+> + * Open a TP RX j1939 socket and send the RTS for a TP_SIZE message that
+> + * starts a receive session.
+> + */
+> +static bool tp_rx_open_and_send_rts_ok(int *j1939, int raw, int ifindex,
+> +				       uint8_t cts_limit)
+> +{
+> +	*j1939 = j1939_open(ifindex, SA_LOCAL, PGN_DATA);
+> +	if (*j1939 < 0)
+> +		return false;
+> +
+> +	return send_tp_rts_ok(raw, PRIO, PGN_DATA, SA_LOCAL, SA_PEER, TP_SIZE,
+> +			      J1939_NUM_PKTS(TP_SIZE), cts_limit);
+> +}
+> +
+> +/*
+> + * TP-RX round-trip: open the j1939 socket, drive a full TP receive from the
+> + * raw peer advertising cts_limit packets per CTS, and verify the reassembled
+> + * payload against the sent pattern. Each CTS must ask for cts_limit packets,
+> + * or for the rest, see cts_accept_ok(). The kernel's EOMA frame is returned
+> + * via *eoma_out.
+> + */
+> +static bool tp_rx_roundtrip_ok(FIXTURE_DATA(j1939_multi) *self,
+> +			       uint8_t cts_limit, struct can_frame *eoma_out)
+> +{
+> +	uint8_t payload[TP_SIZE];
+> +
+> +	fill_pattern(payload, sizeof(payload));
+> +
+> +	if (!tp_rx_open_and_send_rts_ok(&self->j1939, self->raw, self->ifindex,
+> +					cts_limit))
+> +		return false;
+> +
+> +	if (!tp_serve_cts_ok(self->raw, payload, sizeof(payload),
+> +			     J1939_NUM_PKTS(TP_SIZE), cts_limit))
+> +		return false;
+> +
+> +	if (!recv_kernel_cm_ok(self->raw, TP_CM, TP_CMD_EOMA, eoma_out,
+> +			       J1939_RECV_TIMEOUT_MS))
+> +		return false;
+> +
+> +	return recv_verify_ok(self->j1939, payload, sizeof(payload),
+> +			      J1939_RECV_TIMEOUT_MS);
+> +}
+> +
+> +/*
+> + * TP RX: the CAN_RAW peer transmits a TP message to the J1939 socket.
+> + * raw sends RTS, then answers each CTS from the kernel with DT frames.
+> + */
+> +TEST_F(j1939_multi, tp_rx_from_raw)
+> +{
+> +	struct can_frame frame;
+> +
+> +	/* the RTS allows all packets in one CTS */
+> +	ASSERT_TRUE(tp_rx_roundtrip_ok(self, TP_CTS_ALL, &frame))
+> +		TH_LOG("TP RX round-trip against the raw peer failed");
+> +
+> +	/* frame is the kernel's EOMA */
+> +	EXPECT_EQ(get_le16(&frame.data[TP_EOMA_SIZE_OFF]), TP_SIZE);
+> +	EXPECT_EQ(frame.data[TP_EOMA_PKTS_OFF], J1939_NUM_PKTS(TP_SIZE));
+> +}
+> +
+> +/*
+> + * Start a TP/ETP transmit session from the J1939 socket: open a socket bound
+> + * to SA_LOCAL with no PGN, connect to the peer, send the size bytes of
+> + * payload and collect the kernel's RTS from the raw peer (cm_pgn/rts_cmd
+> + * select TP or ETP). *j1939 holds the fd before connect() or send() can
+> + * fail, so the fixture teardown closes it.
+> + */
+> +static bool tx_start_session_ok(int *j1939, int raw, int ifindex,
+> +				const void *payload, size_t size, pgn_t cm_pgn,
+> +				uint8_t rts_cmd, struct can_frame *rts)
+> +{
+> +	*j1939 = j1939_open(ifindex, SA_LOCAL, J1939_NO_PGN);
+> +	if (*j1939 < 0)
+> +		return false;
+> +
+> +	if (!j1939_connect_ok(*j1939, ifindex, SA_PEER, PGN_DATA))
+> +		return false;
+> +
+> +	if (!send_all_ok(*j1939, payload, size))
+> +		return false;
+> +
+> +	return recv_kernel_cm_ok(raw, cm_pgn, rts_cmd, rts,
+> +				 J1939_RECV_TIMEOUT_MS);
+> +}
+> +
+> +static bool tp_tx_start_session_ok(FIXTURE_DATA(j1939_multi) *self,
+> +				   const void *payload, size_t size,
+> +				   struct can_frame *rts)
+> +{
+> +	return tx_start_session_ok(&self->j1939, self->raw, self->ifindex,
+> +				   payload, size, TP_CM, TP_CMD_RTS, rts);
+> +}
+> +
+> +static bool etp_tx_start_session_ok(FIXTURE_DATA(j1939_multi) *self,
+> +				    const void *payload, size_t size,
+> +				    struct can_frame *rts)
+> +{
+> +	return tx_start_session_ok(&self->j1939, self->raw, self->ifindex,
+> +				   payload, size, ETP_CM, ETP_CMD_RTS, rts);
+> +}
+> +
+> +/*
+> + * TP TX: the J1939 socket transmits a TP message to the CAN_RAW peer.
+> + * raw answers the kernel's RTS with a CTS, collects the DT frames and
+> + * acknowledges with EOMA, which completes the session. The socket then
+> + * gets the TX-completion ACK.
+> + */
+> +TEST_F(j1939_multi, tp_tx_to_raw)
+> +{
+> +	unsigned int num_pkts = J1939_NUM_PKTS(TP_SIZE);
+> +	uint8_t dat[CAN_MAX_DLEN];
+> +	uint8_t payload[TP_SIZE];
+> +	uint8_t rx_buf[TP_SIZE];
 > +	struct can_frame frame;
 > +
 > +	fill_pattern(payload, sizeof(payload));
-> +	ASSERT_TRUE(tx_to_raw_send_recv_ok(self, J1939_OPEN_NONE, PGN_PDU1,
-> +					   SA_PEER, payload, &frame));
-> +	ASSERT_TRUE(j1939_is_data_frame(frame.can_id))
-> +		TH_LOG("CAN id 0x%08x is not a 29-bit data frame",
-> +		       frame.can_id);
+> +	memset(rx_buf, 0, sizeof(rx_buf));
 > +
-> +	EXPECT_EQ(j1939_id_prio(frame.can_id), PRIO);
-> +	EXPECT_EQ(j1939_id_sa(frame.can_id), SA_LOCAL);
-> +	EXPECT_EQ(j1939_id_ps(frame.can_id), SA_PEER);
-> +	/* PGN, with the PS (the destination) masked off */
-> +	EXPECT_EQ(j1939_id_pgn(frame.can_id) & J1939_PGN_PDU1_MAX, PGN_PDU1);
+> +	ASSERT_TRUE(tp_tx_start_session_ok(self, payload, sizeof(payload),
+> +					   &frame));
+> +	ASSERT_TRUE(errqueue_enable_ack_ok(self->j1939));
 > +
-> +	ASSERT_EQ(frame.can_dlc, sizeof(payload));
-> +	EXPECT_EQ(memcmp(frame.data, payload, sizeof(payload)), 0);
+> +	EXPECT_EQ(get_le16(&frame.data[TP_RTS_SIZE_OFF]), TP_SIZE);
+> +	EXPECT_EQ(frame.data[TP_RTS_PKTS_OFF], num_pkts);
+> +	EXPECT_TRUE(frame.data[TP_RTS_MAX_PKTS_OFF] == num_pkts ||
+> +		    frame.data[TP_RTS_MAX_PKTS_OFF] == TP_RTS_NO_LIMIT);
+> +
+> +	/* request all packets in one CTS, starting at the first */
+> +	cm_dat_init(dat, TP_CMD_CTS);
+> +	dat[TP_CTS_PKTS_OFF] = num_pkts;
+> +	dat[TP_CTS_NEXT_OFF] = TP_FIRST_PKT;
+> +	ASSERT_TRUE(peer_send_cm_ok(self->raw, TP_CM, dat));
+> +
+> +	ASSERT_TRUE(recv_dt_block_ok(self->raw, TP_DT, rx_buf, sizeof(rx_buf),
+> +				     TP_BASE_PKT, num_pkts));
+> +	EXPECT_TRUE(errqueue_empty_ok(self->j1939))
+> +		TH_LOG("error-queue entry or socket error before the EOMA");
+> +
+> +	cm_dat_init(dat, TP_CMD_EOMA);
+> +	put_le16(&dat[TP_EOMA_SIZE_OFF], TP_SIZE);
+> +	dat[TP_EOMA_PKTS_OFF] = num_pkts;
+> +	ASSERT_TRUE(peer_send_cm_ok(self->raw, TP_CM, dat));
+> +
+> +	EXPECT_EQ(memcmp(payload, rx_buf, sizeof(payload)), 0);
+> +	EXPECT_TRUE(errqueue_read_ack_ok(self->j1939))
+> +		TH_LOG("no TX-completion ACK after the EOMA");
 > +}
 > +
-> +/* CAN_RAW -> J1939 RX: destination-specific (PDU1) single frame. */
-> +TEST_F(j1939_wire, rx_pdu1_from_raw)
+> +/*
+> + * ETP RX: the CAN_RAW peer transmits an ETP message to the J1939 socket.
+> + * The kernel requests blocks with ETP.CTS; raw answers each with a DPO and
+> + * the block's DT frames. The payload spans several ETP.CTS blocks.
+> + */
+> +TEST_F(j1939_multi, etp_rx_from_raw)
 > +{
-> +	uint8_t payload[CAN_MAX_DLEN];
-> +
-> +	fill_pattern(payload, sizeof(payload));
-> +	ASSERT_TRUE(rx_single_frame_ok(self, J1939_OPEN_NONE, PGN_PDU1,
-> +				       SA_LOCAL, payload));
-> +}
-> +
-> +/* J1939 TX -> CAN_RAW: broadcast (PDU2) single frame. */
-> +TEST_F(j1939_wire, tx_pdu2_to_raw)
-> +{
-> +	uint8_t payload[CAN_MAX_DLEN];
+> +	static uint8_t payload[ETP_SIZE];
+> +	uint8_t dat[CAN_MAX_DLEN];
 > +	struct can_frame frame;
 > +
 > +	fill_pattern(payload, sizeof(payload));
-> +	ASSERT_TRUE(tx_to_raw_send_recv_ok(self, J1939_OPEN_BCAST, PGN_PDU2,
-> +					   J1939_NO_ADDR, payload, &frame));
-> +	ASSERT_TRUE(j1939_is_data_frame(frame.can_id))
-> +		TH_LOG("CAN id 0x%08x is not a 29-bit data frame",
-> +		       frame.can_id);
 > +
-> +	EXPECT_EQ(j1939_id_prio(frame.can_id), PRIO);
-> +	EXPECT_EQ(j1939_id_sa(frame.can_id), SA_LOCAL);
-> +	EXPECT_EQ(j1939_id_pgn(frame.can_id), PGN_PDU2);
+> +	self->j1939 = j1939_open(self->ifindex, SA_LOCAL, PGN_DATA);
+> +	ASSERT_GE(self->j1939, 0);
 > +
-> +	ASSERT_EQ(frame.can_dlc, sizeof(payload));
-> +	EXPECT_EQ(memcmp(frame.data, payload, sizeof(payload)), 0);
+> +	cm_dat_init(dat, ETP_CMD_RTS);
+> +	put_le32(&dat[ETP_RTS_SIZE_OFF], ETP_SIZE);
+> +	ASSERT_TRUE(peer_send_cm_ok(self->raw, ETP_CM, dat));
+> +
+> +	ASSERT_TRUE(etp_rx_serve_cts_ok(self->raw, payload, sizeof(payload)));
+> +
+> +	ASSERT_TRUE(recv_kernel_cm_ok(self->raw, ETP_CM, ETP_CMD_EOMA, &frame,
+> +				      J1939_RECV_TIMEOUT_MS))
+> +		TH_LOG("no well-formed ETP EOMA from kernel after last DT");
+> +	EXPECT_EQ(get_le32(&frame.data[ETP_EOMA_SIZE_OFF]), ETP_SIZE);
+> +
+> +	EXPECT_TRUE(recv_verify_ok(self->j1939, payload, sizeof(payload),
+> +				   J1939_RECV_TIMEOUT_MS))
+> +		TH_LOG("J1939 socket did not get the exact ETP message");
 > +}
 > +
-> +/* CAN_RAW -> J1939 RX: broadcast (PDU2) single frame. */
-> +TEST_F(j1939_wire, rx_pdu2_from_raw)
+> +/*
+> + * Ask the kernel for the next ETP block of cts_pkts packets, after got
+> + * packets are already received. Check its DPO and receive the block into
+> + * rx_buf, a message of size bytes.
+> + */
+> +static bool etp_tx_serve_block_ok(FIXTURE_DATA(j1939_multi) *self,
+> +				  uint8_t *rx_buf, size_t size,
+> +				  unsigned int got, unsigned int cts_pkts)
 > +{
-> +	uint8_t payload[CAN_MAX_DLEN];
+> +	unsigned int dpo_num, dpo_base_pkt;
+> +	uint8_t dat[CAN_MAX_DLEN];
+> +	struct can_frame frame;
+> +	unsigned int next;
+> +
+> +	next = got + 1;		/* 1-based */
+> +	cm_dat_init(dat, ETP_CMD_CTS);
+> +	dat[ETP_CTS_PKTS_OFF] = cts_pkts;
+> +	put_le24(&dat[ETP_CTS_NEXT_OFF], next);
+> +	if (!peer_send_cm_ok(self->raw, ETP_CM, dat))
+> +		return false;
+> +
+> +	if (!recv_kernel_cm_ok(self->raw, ETP_CM, ETP_CMD_DPO, &frame,
+> +			       J1939_RECV_TIMEOUT_MS)) {
+> +		fprintf(stderr, "# no well-formed DPO after %u packets\n", got);
+> +		return false;
+> +	}
+> +
+> +	dpo_num = frame.data[ETP_DPO_PKTS_OFF];
+> +	dpo_base_pkt = get_le24(&frame.data[ETP_DPO_BASE_OFF]);
+> +	if (dpo_num != cts_pkts || dpo_base_pkt != got) {
+> +		fprintf(stderr, "# DPO for %u after %u, want %u after %u\n",
+> +			dpo_num, dpo_base_pkt, cts_pkts, got);
+> +		return false;
+> +	}
+> +
+> +	return recv_dt_block_ok(self->raw, ETP_DT, rx_buf, size, dpo_base_pkt,
+> +				dpo_num);
+> +}
+> +
+> +/*
+> + * ETP TX: the J1939 socket transmits an ETP message to the CAN_RAW peer.
+> + * raw requests the data in blocks of up to ETP_CTS_MAX_PKTS packets
+> + * (ETP.CTS). For each block the kernel sends a DPO and the DT frames. The
+> + * EOMA from raw completes the session, and the socket then gets the
+> + * TX-completion ACK.
+> + */
+> +TEST_F(j1939_multi, etp_tx_to_raw)
+> +{
+> +	unsigned int num_pkts = J1939_NUM_PKTS(ETP_SIZE);
+> +	static uint8_t payload[ETP_SIZE];
+> +	static uint8_t rx_buf[ETP_SIZE];
+> +	uint8_t dat[CAN_MAX_DLEN];
+> +	struct can_frame frame;
+> +	unsigned int got = 0;
 > +
 > +	fill_pattern(payload, sizeof(payload));
-> +	ASSERT_TRUE(rx_single_frame_ok(self, J1939_OPEN_BCAST, PGN_PDU2,
-> +				       J1939_NO_ADDR, payload));
+> +	memset(rx_buf, 0, sizeof(rx_buf));
+> +
+> +	ASSERT_TRUE(etp_tx_start_session_ok(self, payload, sizeof(payload),
+> +					    &frame));
+> +	ASSERT_TRUE(errqueue_enable_ack_ok(self->j1939));
+> +
+> +	EXPECT_EQ(get_le32(&frame.data[ETP_RTS_SIZE_OFF]), ETP_SIZE);
+> +
+> +	while (got < num_pkts) {
+> +		unsigned int cts_pkts;
+> +
+> +		cts_pkts = num_pkts - got;
+> +		if (cts_pkts > ETP_CTS_MAX_PKTS)
+> +			cts_pkts = ETP_CTS_MAX_PKTS;
+> +
+> +		ASSERT_TRUE(etp_tx_serve_block_ok(self, rx_buf, sizeof(rx_buf),
+> +						  got, cts_pkts))
+> +			TH_LOG("ETP block after %u/%u packets failed", got,
+> +			       num_pkts);
+> +		got += cts_pkts;
+> +	}
+> +
+> +	EXPECT_TRUE(errqueue_empty_ok(self->j1939))
+> +		TH_LOG("error-queue entry or socket error before the EOMA");
+> +
+> +	cm_dat_init(dat, ETP_CMD_EOMA);
+> +	put_le32(&dat[ETP_EOMA_SIZE_OFF], ETP_SIZE);
+> +	ASSERT_TRUE(peer_send_cm_ok(self->raw, ETP_CM, dat));
+> +
+> +	EXPECT_EQ(memcmp(payload, rx_buf, sizeof(payload)), 0);
+> +	EXPECT_TRUE(errqueue_read_ack_ok(self->j1939))
+> +		TH_LOG("no TX-completion ACK after the EOMA");
 > +}
 > +
 > +int main(int argc, char **argv)
@@ -283,31 +776,25 @@ Low priority / nit picks for your consideration:
 > +}
 
 [Severity: Low]
-This fixture relies on J1939_SETUP_IFINDEX() to stop early when CANIF
-cannot be resolved, but I don't think the macro can catch that.
+The new fixture relies on J1939_SETUP_IFINDEX() to catch a missing
+CANIF, but that check can never fire. j1939_if_index() returns
+if_nametoindex(CANIF) directly. if_nametoindex() returns 0 on failure,
+not -1, so ASSERT_GE((self)->ifindex, 0) passes. Setup then continues
+with self->ifindex == 0.
 
-j1939_if_index() in j1939_helpers.c returns if_nametoindex(CANIF)
-unchanged. if_nametoindex() returns 0 on failure and never a negative
-value. J1939_SETUP_IFINDEX() then checks the result with
-ASSERT_GE((self)->ifindex, 0). Since 0 >= 0, a missing, empty or
-misspelled interface name passes the assert, and the TH_LOG diagnostic
-is never printed.
+The helpers header documents that ifindex helpers return -1 on
+failure. open_raw_rcvbuf() in the same file does handle this: it
+checks for 0 and returns -1.
 
-For this test the fixture then opens the CAN_RAW socket in
-J1939_SETUP_RAW() anyway. The failure only shows up later, when the
-J1939 bind() with ifindex 0 fails with ENODEV, and the message is less
-helpful.
+The test does not falsely pass. It fails later, when j1939_open() hits
+bind() with can_ifindex 0 and gets ENODEV. The cost is the clear
+"failed to resolve ifindex for '%s'" message, replaced by a less
+obvious failure further down.
 
-The other J1939 tests share the same macro, and there it can be worse.
-A test that expects bind() to fail for some other reason, such as
-bind_wrong_family in test_j1939_opts, can pass with no usable interface
-at all.
-
-j1939_helpers.h documents -1 as the failure return for the ifindex
-helpers, and open_raw_rcvbuf() already treats a 0 index as an error.
-Would you rather have j1939_if_index() map 0 to -1, or change the
-macro to ASSERT_GT()? Both come from an earlier patch in this series,
-so the fix probably belongs there rather than here.
+j1939_if_index() and J1939_SETUP_IFINDEX() come from an earlier patch
+in this series, so it is probably best fixed there. Either make
+j1939_if_index() return -1 when if_nametoindex() gives 0, or switch the
+macro to ASSERT_GT(). Which do you prefer?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207190025.3268261-1-mkl%40pengutronix.de
