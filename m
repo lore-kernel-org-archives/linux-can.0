@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796848550;
-	b=P4X1pqDStW9A/p1ZP3zvobpNccvdhv4D2VYr98eAZKrLx3d/10qarBo/LmwCntKhLHHq
-	 WGV5BhLHWWq5uekQp3bG1zsmlYDoEdbnzg9Vbrq2wq8iLP8XWI2dG7zgFeCT/wQtrzrxI
-	 Z97RbTtBImqVkjXCqTeEm2YNYJxLMc2NFRntZxcdGLZAkRqb/4mFIxxb+3Wo+1Tfy0Tv6
-	 AOpk9+EqNLbwfsT1jRIySWtClY6L07YQ62hXZkOt3Cy6s1tko7ZQZrOb78x/+ZpH9rN+j
-	 YAamOYjgm24FpjHErzodnZ4BXUacnNrYu43MuBIczbqkA7HcJWeNfWWIht/FEqLkxNA==
+	b=02m5RkYmcM9H+y+GVjhk9INnDfF/jsBrU4uFMHuh3ftdXLtf2tpMXUSjf+xXKvUrhdI7
+	 3EzBhHzBA9vjIVcnTlpXW6E2ZO5mIjE0nyh3znT13ni547/XSD46qvB3tbdH8EpuzrDq5
+	 FpF9k6bsz1Xubz8P3S1+xHpTVQZXLaXlyUD3zkgm0aiLMMorctc/obpt5xV/aXTg6/3G4
+	 6cVgbvyqutRAtEk5dMDUuv2cNusD2Kp1p0uCKscNzB3W3OUXKBLDuM5g9yMyS/tVHClZp
+	 12tM1n2Xe/QnVe7IzEo2ddEo4syH2HMvnFJzMF1UJkeHj1WuBJnqAfOA8EKedfj1tag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796848550;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Z6wDi1ZqHZ9+Xvg/hsvPpg65vdx7OM41YEGa0DHz+vI=;
-	b=gP5kRnvOP6J3vfYUSnlbHX/cX+dMC0UoWC1Bt8RLp7i/Cw9DBjaMOuz13zEgqkb+KyMK
-	 xOiY+3cX10Pbm2yGiySLPxAD+iUnH9A4GzynmFOghYzYohiMIHyGFAjiT+q8bxrc2MhLv
-	 bM7as86TsmrvBo/HwlQdOlTzo5yVgXXlDIRgBXLHomd3QsF01Zgaojf2hktyanhqc96k/
-	 z8fE6edXmT2zUAwpYjt9gi8Pyqqbr9tIArz/g9ZLMYri7rbw5d1G5QrYoKL0fGcOdTwLZ
-	 V6V9kcTgruE7UfxJ6S0rGp0YrpVbKzFLoPPMV0oKzC+EsV6wW+htW99lkItaafh2V/g==
+	bh=axX2dSAoP0L7G33p6KfIZ4TXoUWI36rqxK5A4/+mP1U=;
+	b=FAzNT/oEQ0ddXBEk7OPjLURjqzql6TiMRNWOi3UNuseTYhdjxpglhKu2XCZccaeTi/6m
+	 ljHKqCtbDiHAgUWMmlX1sP9VG1qBk2ZhNWfLIGfvoVa0tAOlYzhnr6AuAptbliwQgLroT
+	 FcgqdNZxku66LyXOFz0zGTC64X6DOb9OTrwChtU+nIRti5QRyUTuxXBfFWd8PoNhhbV5L
+	 Ln1z67alG8thQDadNkTYH9tD++d9tqu7qOUlJwjbToVPL1fVklvTgVKbTCxrYj+PXCfq+
+	 reMQ8L6E+m0Wg70lfe2F+zGn2V/8FHvGQDfjOhKPaFyYm3tOGnFsAYFhkjqpllILBVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfkS10lS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgFYAJwL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 188D7606A688
-	for <linux-can@vger.kernel.org>; Wed,  9 Dec 2026 20:35:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 878F3606A68F
+	for <linux-can@vger.kernel.org>; Wed,  9 Dec 2026 20:35:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OfkS10lS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F36C1F0092B;
-	Wed,  9 Dec 2026 20:35:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgFYAJwL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CCBE1F00936;
+	Wed,  9 Dec 2026 20:35:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796848549;
-	bh=Z6wDi1ZqHZ9+Xvg/hsvPpg65vdx7OM41YEGa0DHz+vI=;
+	s=k20260515; t=1796848550;
+	bh=axX2dSAoP0L7G33p6KfIZ4TXoUWI36rqxK5A4/+mP1U=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OfkS10lS+dfhRfJFAf1OHHue6AG/pTYQeJIZ+Qvf8GR4FQsvPPy749/yvWGfIigqX
-	 j+PuV6mM5D6aFQRI2SkwbQAdYIWDqHtouTae2umawqhJhyqfVh9R3K1f7QwYItGc55
-	 MtC9x+Aj/dhMyftXELbJgAIbS1RlcQz4swwtC0lLWibPgVfjOgF2EOPiOsOazMyXiu
-	 h+SDqhufQ/sSh5py1mkzFyds1ze838oXgiP5rsY12ZVvmxPY2K7N2yC4s0T+FjqoQz
-	 +6RcrbtqGe7+iE18EIv1S60uxnVg0eI5PNKF6SocpCD+e+MkU2sHGr1uHr2IDK12qI
-	 t/W9BAZ/QnVJQ==
-Message-ID: <sashiko-outbox-259618@kernel.org>
+	b=JgFYAJwLq974Tee/8k+WyczL2WeYCNl1FrNbWQcHFsMUbsyuE6YQNZgX6chvqaGM2
+	 RzCZceXUgWtR+22DWC629z/RqQCv+ro40dnwr1Xl18vsk2PIeW3Yaoikd6gNgL0g+E
+	 EZF4FDOiEG6icWUvZfEADrcWXhM8aThP74Ivev/cm8sHfwyOY11QSQNLCLiaxCbGaI
+	 NC8KRwj3fHYaMWaq/rSzM0kLxlSp7IEGu4qKIDCQ0MoGjgxpaRX5Nw5evbI0WmvAos
+	 gmjcZUJOLW/2PwlnbSGkyQA00lbClve4oFgPxv+j+7DuMOmywhnTqIii2r1H7L7C7C
+	 vxGnoVNT+HooA==
+Message-ID: <sashiko-outbox-259630@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 02/33] selftests: can: add J1939 test helper
- header and library
+Subject: Re: [PATCH net-next 14/33] can: isotp: check the CAN_ISOTP_OPTS
+ values before applying them
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Marc Kleine-Budde" <mkl@pengutronix.de>
 Cc: linux-can@vger.kernel.org, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
  Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261208203310.3507667-3-mkl@pengutronix.de>
+In-Reply-To: <20261208203310.3507667-15-mkl@pengutronix.de>
 References: <20261208203310.3507667-1-mkl@pengutronix.de>
- <20261208203310.3507667-3-mkl@pengutronix.de>
+ <20261208203310.3507667-15-mkl@pengutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
@@ -64,135 +64,58 @@ Precedence: list
 MIME-Version: 1.0
 Date: Wed, 09 Dec 2026 20:35:49 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Low] selftests: can: j1939_if_index() returns 0 instead of documented
-  -1 on failure
-- [Low] selftests: can: j1939_test_main() skips/fails without
-  ksft_exit_*() wrappers
-- [Low] selftests: can: unused linux/if.h with net/if.h breaks non-glibc
-  builds
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] can: isotp: commit message contradicts its own Fixes trailer
 --
 
-commit 8df2e092d445b74a972cb4799c0a7a422ab28781
-Author: Oleksij Rempel <o.rempel@pengutronix.de>
+commit e75ab1dbc3f675b59108caa894be38c94e171862
+Author: Oliver Hartkopp <socketcan@hartkopp.net>
 
-selftests: can: add J1939 test helper header and library
-
-This commit adds the shared C helpers, kselftest harness macros, CAN
-gateway setup tool, and shell library used by the J1939 selftests.
-
-Link: https://patch.msgid.link/20261130-j1939-selftests-v7-2-2491693ccb8d@p=
-engutronix.de
-
-> diff --git a/tools/testing/selftests/net/can/j1939_helpers.c b/tools/test=
-ing/selftests/net/can/j1939_helpers.c
-> new file mode 100644
-> index 0000000000000..5cbeb26d8404e
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/can/j1939_helpers.c
-
-[ ... ]
-
-> +int j1939_if_index(void)
-> +{
-> +	return if_nametoindex(CANIF);
-> +}
-
-[Severity: Low]
-Does j1939_if_index() violate the return-value contract documented in
-j1939_helpers.h?  The header states that helpers returning an ifindex
-return -1 on failure, but if_nametoindex() returns 0, so a caller
-checking for a negative return would miss a failed lookup.
-
-Either return -1 when if_nametoindex() yields 0, or change the return
-type to unsigned int and update the header comment.
-
-[ ... ]
-
-> diff --git a/tools/testing/selftests/net/can/j1939_helpers.h b/tools/test=
-ing/selftests/net/can/j1939_helpers.h
-> new file mode 100644
-> index 0000000000000..87961b5bbb15c
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/can/j1939_helpers.h
-
-[ ... ]
-
-> +#include <net/if.h>
-> +#include <sys/socket.h>
-> +
-> +#include <linux/build_bug.h>
-> +#include <linux/can.h>
-> +#include <linux/can/j1939.h>
-> +#include <linux/can/raw.h>
-> +#include <linux/if.h>
+> can: isotp: check the CAN_ISOTP_OPTS values before applying them
+>
+> isotp_setsockopt_locked() copies the CAN_ISOTP_OPTS values into so->opt
+> before it checks them. When CAN_ISOTP_SF_BROADCAST and
+> CAN_ISOTP_CF_BROADCAST are set together, CAN_ISOTP_CF_BROADCAST is
+> removed and the remaining options are applied, although -EINVAL is
+> returned to give user feedback on the wrong configuration.
+>
+> Since commit 43c973a0887d ("can: raw, isotp: copy socket options
+> outside of lock_sock()") the option values are copied from user space
+> into a local buffer before the lock is taken. Check the broadcast flags
+> in this copy and reject an invalid combination before so->opt is
+> changed. A rejected setsockopt() now leaves all socket options untouched
+> instead of applying a modified set of options or making prioritizations
+> of invalid flag combinations.
+>
+> Use hweight32() to check that only one of the broadcast flags is set, so
+> that further broadcast flags can be added to ISOTP_ALL_BC_FLAGS without
+> changing the check.
+>
+> As this only changes the handling of an invalid flag combination, there
+> is no Fixes tag.
+>
+> Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+> Fixes: 9f39d36530e5 ("can: isotp: add support for transmission without fl=
+ow control")
+> Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-5-9048c=
+0f3919d@hartkopp.net
+> Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 
 [Severity: Low]
-Can including both net/if.h and linux/if.h break non-glibc builds?  In
-include/uapi/linux/libc-compat.h, the _NET_IF_H guards that suppress
-duplicate struct ifreq/ifmap/ifconf definitions are gated on __GLIBC__,
-so musl builds fail with redefinition errors.
+Should the Fixes: 9f39d36530e5 ("can: isotp: add support for transmission
+without flow control") tag be dropped?
 
-Neither linux/if.h here nor sys/ioctl.h in j1939_helpers.c is used after
-switching to if_nametoindex(), so both includes can be removed.
+The last paragraph explicitly says there is no Fixes tag, yet a Fixes tag
+appears below Signed-off-by.  In netdev, a Fixes tag queues the commit for
+automated stable backporting, but this change relies on the pre-copied val
+buffer from 43c973a0887d ("can: raw, isotp: copy socket options outside of
+lock_sock()") and cannot be backported standalone to older stable trees.
 
-[ ... ]
-
-> diff --git a/tools/testing/selftests/net/can/j1939_tests.h b/tools/testin=
-g/selftests/net/can/j1939_tests.h
-> new file mode 100644
-> index 0000000000000..dcff7ec5bc6cd
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/can/j1939_tests.h
-
-[ ... ]
-
-> +static inline int j1939_test_main(int argc, char **argv, unsigned int fl=
-ags)
-> +{
-> +	const char *raw_ifname;
-> +	const char *no_peer;
-> +	const char *ifname;
-> +
-> +	ifname =3D getenv("CANIF");
-> +	if (!ifname) {
-> +		fprintf(stderr, "# CANIF must name the test interface\n");
-> +		return KSFT_SKIP;
-> +	}
-> +	strncpy(CANIF, ifname, sizeof(CANIF) - 1);
-> +
-> +	raw_ifname =3D getenv("CANIF_RAW");
-> +	if (!raw_ifname || !*raw_ifname)
-> +		raw_ifname =3D ifname;
-> +	strncpy(CANIF_RAW, raw_ifname, sizeof(CANIF_RAW) - 1);
-> +
-> +	j1939_needs_raw =3D flags & J1939_NEEDS_RAW;
-> +	no_peer =3D getenv("J1939_NO_PEER");
-> +	if (j1939_needs_raw && no_peer && !strcmp(no_peer, "1")) {
-> +		fprintf(stderr, "# J1939_NO_PEER=3D1, but CAN_RAW peer needed\n");
-> +		return KSFT_FAIL;
-> +	}
-> +
-> +	if (can_proto_missing(SOCK_DGRAM, CAN_J1939)) {
-> +		fprintf(stderr, "# kernel lacks CAN_J1939\n");
-> +		return KSFT_SKIP;
-> +	}
-> +	if (j1939_needs_raw && can_proto_missing(SOCK_RAW, CAN_RAW)) {
-> +		fprintf(stderr, "# kernel lacks CAN_RAW\n");
-> +		return KSFT_SKIP;
-> +	}
-
-[Severity: Low]
-Should these early-exit paths use ksft_exit_skip() and
-ksft_exit_fail_msg() instead of fprintf() and bare returns?  Printing to
-stderr and returning directly omits KTAP skip and bail-out lines when a
-test binary is run standalone or parsed by a KTAP runner.
-
-kselftest_harness.h already includes kselftest.h, so those wrappers can
-be used directly while preserving the exit codes expected by
-j1939_lib.sh.
+If the Fixes tag is intentional, the contradicting sentence should be remov=
+ed
+and the tag moved above Signed-off-by.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208203310.3507=
-667-1-mkl@pengutronix.de?part=3D2
+667-1-mkl@pengutronix.de?part=3D14
