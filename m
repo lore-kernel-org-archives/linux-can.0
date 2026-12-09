@@ -1,85 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796805799;
-	b=qAMREKeQ5CeVsAI1tHtnHmXz6iR7unqVTBr7vAEFnNfpo68I1rcTIM6Vf4sgcpnz3oqO
-	 7wdeQT0TqxGcOihZGMHZpABwtgWzYX0A3V5UWxQgMuW0eADRYgght38Vp5BNHoLZNPaho
-	 I7xaf3f1Fbuagze1zSG0ZhLXEy8VkyYEDLG2D/Mc3z82AEBJNg4EE8U8GgB6JKcrdbaue
-	 iUwfgKv3C3tEIu+kRLJQ294OL0bNEuoIfNt2f7qtPUWwU1FK4o6pDTN3CzhYJ+xuGkOd1
-	 nxOpaLFyBixyN4FBLVxaG+7ptkPeAd/RseAMHBOrJ3iJDiyFVsp6rkpUmjOH72MjuJw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805799;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=sjFH7g/lLbSNJs0YpCTyknZaiYfIHZjskgnTBGO50Vg=;
-	b=O/mPE+243LsV7f/I7M2AQ8Q2qez/GDErAbCUNwH9LQXgbxp2owLweJP/3ZQNO/MwGz9x
-	 0sMJTvk698pb9oS03gOgg51yPjW3pA8V+G65Gks7x+iYM2ipFoZd20c1XRjp8FjAUHBII
-	 88k1/BHGYXmFe6gaQc4+iR2YlF1b7Ds/WRKlH+rk6oQ0XzYmLTLfFIo4SvfcZiXJadEiG
-	 uuActV7vdEGH7wokZsRp1t8Q0PoUfWaa6ODbltmo6dTeMSC/6gn+G73JFeVrWt1otDLPU
-	 5pEQUsvSzVEoGX5O9KFKfHcGKKrZV0kCV7+f5H5F1PVo/egCv4Kxy6R0+GUvfliAhEA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=fP5hg87r;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796805636;
+	b=RUVGq7ODdejBZDEUZpAfRWa61iyBYxQm4NZgLJnoy1YX9VC3q0l5HotgOp+O1IdrHRq2
+	 HpIVs2cOulmlWbjByvgD2fD6RCSTvuUYngShr0ZLPnfF0jWV+i6CRZ34q2ru7zF3Z6k9r
+	 +DNC/06WCAHCcKHKqRRAv/5ccvY3PblomHrhTjPTOHYJSYexnRlOiqi3AxCNJBXQAT0mu
+	 mSUxjU/0mtzuy75akqBT1/wb69SG0G/mFjIoOlozQaFA84mqcNKsTpSP4c2BiMQ8XhjkY
+	 ojFjal2HQ9xfoXAsX6gr2yjzp7sZ1u67ydc7K14nKgwZFX+wMOi8bQu8fHf0VMzSPvw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796805636;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=4XV/3xIb9HrXLC4kRdiYFvu+R4L4MOYnDgHGBarUMAM=;
+	b=X6vmQxInBgx3XNf2hMWrmtJVkVEoX921fMZ44Cc5/SxgGx9dW1+C8ZNGIQ1MkWP2Kqm/
+	 R7YtzoTiiiqaNKhOEvg5SdTmnrfVyaDt4LfGAlHQYeNkQRB8r6MSCnlybHoJm1fPD7hr2
+	 QkebrbKobq9HFHDjcaSeBxBam0J0Bfm3lS32UXbPxDUGAX/nvfjlt2fx8z159ilirCI48
+	 ue/w4VrtwQklmKD64wcmQoMtAPkXhoCfc/qfEJKPKzN9HR2+1vNjL/udQashF/vuOXk7L
+	 JjljWexbYWHpd5eOU5FkyROndEnxfbd+VuxTn9lc7z0PqnLk63pwKj3Os/GM2rTTJnw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMYiJ+zN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A01D606A31D;
-	Wed,  9 Dec 2026 08:43:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A01D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8579F606A680;
+	Wed,  9 Dec 2026 08:40:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=fP5hg87r
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id AEE262021D5;
-	Wed, 09 Dec 2026 09:43:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796805795;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sjFH7g/lLbSNJs0YpCTyknZaiYfIHZjskgnTBGO50Vg=;
-	b=fP5hg87rKLoSQeWTmSIHyj35LL0euTnsDwnbkc+7sWVe69zxodAjY86OsD/PV/v3AiIB4K
-	IKaSjrpvX3awVi0D1rdgr6zjWAB155jiX5lTXZERUMqO+eZTH7fgb49UrhlxH/DWyAX5oC
-	28mmcZSlv//PsEyJwnSrnzndbjHtUlhxD2DkQ0NoBRQtgFH8F2p/Qnx3eJMRN69lJj/NkJ
-	08viWgxvWR1OlAeT1EwbV9oQRU1R5euD1pfmBqg7wiGHtuo57ZM9Ox+R/1cnAhxcncimyG
-	nDB+iJgki3DCN0v+klKYdlYyUxVrI88WndWkRY6mXC+Z1rAnWkVbJxbVksA+xw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796805795;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sjFH7g/lLbSNJs0YpCTyknZaiYfIHZjskgnTBGO50Vg=;
-	b=KiyBZpW8aTfEBGx4fl5P+KHbRXEG3a0C7C2BStRTY9tizY6sE2aJYrW1zngi5FYEQsQzNI
-	ppNLZK+XVy9xbCqcu9DErm81p3H/suD5uznXjI6tlHvNqw803S8aLgcuOhvJZyzkath+QV
-	mBKWRP6FUXN7Udi1k/+rPMs8eOrEmuxb2bITiv/XxN2O9oGBghyPHLFp5CexKOfTU7fF6E
-	R5Bdd8YtEIOJiPnNeLVayLjz3FOI06gIr0YMubw48uCAx6UYSyfLGQ+zXsZVvnOMOzKX4Y
-	utdZn+rRpMyIWDTK6Qmsr55hqyRBoZ0bU07LaJnLbbM2OOMQFonw6Ma4frDJMA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796805795; a=rsa-sha256;
-	cv=none;
-	b=gyRH3LBFfF2hSzJfxWI8DiKf7euoMK1IQtx+p2eHvCeYRL4sXIYleM7gJFJic+wpvlb0uT
-	umB558mnTTaLBKSIsSBhikKf3sO8gHA9VR0KEwDD433lktJLEd0S0kd4q+G6NtfgudNHAl
-	t+GQTYdWbSDb34oxMPFfKTXccmM9EfHZpM+BrKX4RwMxXMYF45H2g88NEWiz58FVBDpWTO
-	NoumcNjx05rVV+A0hYQxO45uemol3OdHP4tzkcYNDIH/7MnR/qtCKZmRDwQMO4e0UoTbt2
-	lzgdWotGxy5pq4CLkMBRyyY4HBbsiBndR2F7Klm94WpJE0Z3ly2L5TrtUVGaiQ==
-Date: Wed, 9 Dec 2026 09:43:15 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
-	linux-can@vger.kernel.org, mailhol@kernel.org, kernel@pengutronix.de, 
-	linux-kselftest@vger.kernel.orgd, fmaurer@redhat.com, o.rempel@pengutronix.de
-Subject: Re: [PATCH net-next 2/9] selftests: can: add J1939 test helper
- header and library
-Message-ID: <20261209-easygoing-pig-of-performance-7e1479-mkl@pengutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMYiJ+zN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 744CD1F0092B;
+	Wed,  9 Dec 2026 08:40:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796805636;
+	bh=4XV/3xIb9HrXLC4kRdiYFvu+R4L4MOYnDgHGBarUMAM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ZMYiJ+zNoSPsF+K0CqZSRmMxsD3tkcNGdVUyJMdrLlKs0noIAUjpTwc7aRWWzlVjG
+	 EErRWOb9DIVQ5YjpXaKYDovxDE5QDsh6YGrFUaEItNCvG3zrdYX1jV1b+eE5xGFF26
+	 GhK1TGe8qdYKr7h9Q0nvVnIVkostZTc3MZquZ5CzzEFAlXT3NnvCjTPwb+hqb8H19t
+	 Glu4jDEV8R3MoQpTd4BPzMrb/xzRJnYKcvQfsZlddz3JjU+x+b/90VV7NVC/GcnAJd
+	 J4MXKxmGeR5mtFCIwFyzh8jWLylfnnyh/pMrA5GiYW/F7hf8EUAGgRxaVwVcL4QZwJ
+	 SXhtUyhj+g7xg==
+Subject: Re: [PATCH net-next 2/9] selftests: can: add J1939 test helper header
+ and library
+From: netdev-bot+sashiko@kernel.org
+To: mkl@pengutronix.de
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ linux-can@vger.kernel.org, mailhol@kernel.org, kernel@pengutronix.de,
+ linux-kselftest@vger.kernel.orgd, fmaurer@redhat.com, o.rempel@pengutronix.de
+Date: Wed, 09 Dec 2026 08:40:34 +0000
+Message-ID: <179680563498.3144.3916092785660013665@kernel.org>
+In-Reply-To: <20261207190025.3268261-3-mkl@pengutronix.de>
 References: <20261207190025.3268261-3-mkl@pengutronix.de>
- <179680563498.3144.3916092785660013665@kernel.org>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -89,47 +63,95 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="semkhpks3ptkn6bl"
-Content-Disposition: inline
-In-Reply-To: <179680563498.3144.3916092785660013665@kernel.org>
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
---semkhpks3ptkn6bl
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH net-next 2/9] selftests: can: add J1939 test helper
- header and library
-MIME-Version: 1.0
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-On 09.12.2026 08:40:34, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Will fix.
+- [Medium] The fixup "[mkl: use if_nametoindex() instead of
+  ioctl(SIOCGIFINDEX)]" left the failure check and the documented…
 
-pw-bot: cr
+--
 
-Marc
+selftests: can: add J1939 test helper header and library
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+This commit adds code shared by the upcoming J1939 selftests: C helpers
+(j1939_helpers.c/h), the kselftest harness glue (j1939_tests.h), a vcan
+setup and runner library (j1939_lib.sh) and a small tool (j1939_gw) that
+sets up the CAN gateway rules. By default the CAN_RAW peer runs on its own
+vcan, and can-gw routes frames between that vcan and the J1939 one.
 
---semkhpks3ptkn6bl
-Content-Type: application/pgp-signature; name="signature.asc"
+Link: https://patch.msgid.link/20261130-j1939-selftests-v7-2-2491693ccb8d@pengutronix.de
 
------BEGIN PGP SIGNATURE-----
+> diff --git a/tools/testing/selftests/net/can/j1939_tests.h b/tools/testing/selftests/net/can/j1939_tests.h
+> new file mode 100644
+> index 0000000000000..df8604d65fa2b
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/can/j1939_tests.h
 
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxkUnwAKCRDMOmT6rpmt
-0qpVAQDMiloM+S8wWWvu6DQR1/GCaSRHta0gfE7g+3i+jtC4XgEAlBCaEtD6tj32
-fLfeJtBuOVNIhtORk6s8ojlKD4yN7Qk=
-=ON4E
------END PGP SIGNATURE-----
+[ ... ]
 
---semkhpks3ptkn6bl--
+> +/*
+> + * FIXTURE_SETUP helper: resolve CANIF's ifindex into self->ifindex and abort
+> + * the test if it cannot be found. Used as a statement:
+> + * J1939_SETUP_IFINDEX(self);
+> + */
+> +#define J1939_SETUP_IFINDEX(self)					       \
+> +	do {								       \
+> +		(self)->ifindex = j1939_if_index();			       \
+> +		ASSERT_GE((self)->ifindex, 0)				       \
+> +			TH_LOG("failed to resolve ifindex for '%s': %d",       \
+> +			       CANIF, errno);				       \
+> +	} while (0)
+
+[Severity: Medium]
+Can this assert ever fire? After the "[mkl: use if_nametoindex() instead
+of ioctl(SIOCGIFINDEX)]" change, j1939_if_index() in j1939_helpers.c is
+just:
+
+int j1939_if_index(void)
+{
+	return if_nametoindex(CANIF);
+}
+
+For an unknown name, if_nametoindex() returns 0 and sets errno to ENODEV.
+It never returns a negative value, so ASSERT_GE((self)->ifindex, 0)
+always passes.
+
+Suppose CANIF does not resolve. For example, the binary might be run
+directly with a wrong or empty CANIF, because j1939_test_main() only
+rejects a NULL getenv(). Setup then goes on with ifindex 0. The failure
+shows up later as an ENODEV from bind(), connect() or sendto() in an
+unrelated assert, and the TH_LOG() message here is never printed.
+
+The same patch already treats 0 as the failure value in other places,
+for example in open_raw_rcvbuf():
+
+	if_raw = if_nametoindex(CANIF_RAW);
+	if (!if_raw) {
+
+j1939_gw.c main() does the same with !if_a || !if_b.
+
+The top comment in j1939_helpers.h also still describes the old contract:
+
+ * errno set where a system call failed. Helpers that return a file
+ * descriptor or an ifindex return -1 on failure.
+
+Would ASSERT_GT((self)->ifindex, 0), or mapping 0 to -1 in
+j1939_if_index(), fix this, along with an update to that comment?
+
+The macro is still unchanged at the end of the series. It is used by
+test_j1939_addr.c, test_j1939_base.c, test_j1939_multi.c,
+test_j1939_opts.c and test_j1939_wire.c.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207190025.3268261-1-mkl%40pengutronix.de
