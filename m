@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850641;
-	b=2tRv85h++Bs/xyRQYX/zr+Sw1gzjKmiEooB3f3FCHIo2YVOQ6q0LrHcjbvdbegTaBZK6
-	 n7njCn87wPHDRp5v/5zu+Dp7+ZIQRXTC16MKegy9g02aDKpWIP+TJq3kYlGFLgDYejp9V
-	 XXMZQvVYvI9dobYJsAHRtyN+TLk5ZzRSk90OqfwIrC9PHiXWJ3Plg8OMgD3CRS6w9BJIi
-	 pUvRpd6GeJqKMeavge/4GnipQ2Gfkwd4qRfHGAvogFWX7Dg/BQOE8eOwQPyhj3URBKJ9H
-	 qdhaA11d61uAHWvV7D6iJ7fxmlIX0VnNh+XkyBsC8EcdNKPODY1kHluSmucbtN8p4RQ==
+	t=1796850643;
+	b=SUPnOdKdBZvxP7xIzhlI+cnuF2RTdozXZcHeOH4PqiIgP8wYZGImra+ktKxzRw5P93m8
+	 UQl5UmkaPL9UPQ0bND4u8MBtHC1xIFrkmeT3HLRZPpfbHxYYwa3P0dT/jDCnzSjo1rYqu
+	 vH/fBiArtVFWVW+mFEgcr6IRYqNaqOIzNawq1WY1FbPJiPg9vsQzGdaqMRTYHSkUiEbl0
+	 7banUQRtnYTDfqXepsShoirONIevfROJXhkuVcXxy+OUfuk5dndhuJ7pRwSyqWqTwJ4qn
+	 2MA5YRBh8EHH5IX3/LwwveW7IoeVWCjjNNERVyreonrDdRx/OxJk27JfON3pQxlQDSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850641;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850643;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=I6J5bfGE7qEYyWZ8aQsIdvDC7y90Xiqoj1TZiTq0xvk=;
-	b=s+0LXETXGyzSmK3uxk2Pnh3DvZ1TJtSudubbVlTJRQNO5riqPiZzQRTzfd1wjazpnhTV
-	 jeS3lLbKwUSTnQJivs+fqnLDopKHh1Min1ZUR7rLUqimgubg8GvMU5wymyyRn/jseSCnX
-	 7cuAc/rLnl7sP5V+yVw3CjbwqOurFnyiefd2OJswU0iSfmvFdYenQDHzV/g/uqERfKao4
-	 ygGjhRuH5J0fRox4Fcg1Q5ykR6PVrqWyYi1gIUZ5at2/p54yKPmbiZo58QDh2MO0I4BCC
-	 77HgB/98uPsNUWbltMrOhB2WUfdmL1LagB0V2qDMR4pHxgIj4Oz+j+DjNjcGIbbH7Rw==
+	bh=WGJ2aL9eISqOOsoHC9A9IrF8+pg2ZOdORtcWHQ3wPsQ=;
+	b=IOQjBBoH/cEbdifqsOY6yVOlRzkjhZ2+Ab3WiN+JTRjwNCx6vxORKmKaRQrYOqXCrkQd
+	 u/SSHvPUxnRo84nkb78S094FIrBuuZkr5uXEVook9PH3JNSul0f0p3K0WmrEleOfUoD2Y
+	 /Zw5b/GK/PB9+hYPjaLwSw38XCXcySZf1eQaAedwZwBcYoC1ITMf29OkuCoMjxThDBDII
+	 z7c/wbIelhKPzvtXqCRPjKrJgy37FZOCuP87W3Qk9YO1Vn2e8cXUduoMCmaip3WatMtqi
+	 XGrV53SI5iypBZI+P7UNCYRiIo6qhAfBQ7Gus7u16UqeuD9/NwdgxBszsivhjAU45Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C1KCNyUM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4x26s18;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE244606A31A;
-	Wed,  9 Dec 2026 21:10:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CDA9606A32E;
+	Wed,  9 Dec 2026 21:10:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C1KCNyUM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A15F1F00936;
-	Wed,  9 Dec 2026 21:10:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C4x26s18
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AE3A1F00936;
+	Wed,  9 Dec 2026 21:10:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796850641;
-	bh=I6J5bfGE7qEYyWZ8aQsIdvDC7y90Xiqoj1TZiTq0xvk=;
+	s=k20260515; t=1796850642;
+	bh=WGJ2aL9eISqOOsoHC9A9IrF8+pg2ZOdORtcWHQ3wPsQ=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=C1KCNyUM4K0i13We+pxxL1SvEdGFv1ZAIadACD8I/N/En6qdHn3JhnAk6S/MBbl3n
-	 o6Fno35Cybd/tmPidgTfhzcBooFvKE8MBsA0GPveUNDGP4ehs97GE2/g/ktHIRcjwx
-	 +uEQsgyEaDIMLSnVBpvY2LXwb0VojTpxlc+THWsFm13VzWIvZc/D4BJKaqjxN2RS17
-	 17sJZzlHYQabHeIDSatU0HzUU891PIJzS6z+P6ob4Lgb3YhthW4T30tg1LgRm0CGkO
-	 lFyl5uSzDnO9LncxAPIwuCWs2k8Ide43OVpUQZXuC90jx7UEchpXWzkamALm0Uqm+k
-	 7QcFIT3Vy25sQ==
-Subject: Re: [PATCH net-next 02/33] selftests: can: add J1939 test helper
- header and library
+	b=C4x26s18PqG4GB4FOV//7GOWDK4DfPAgAIJENL5NskuL39ECLVIWTDpx9R2SNHPF4
+	 Hkil6+YmHq97ouVvFfCvbakYb5SsSNdpK14RZgMvZtsq60WqCQpmgrH/8RpZqb+oAH
+	 +8h2BX8CkbwfWAWCMgGuQUDnOdu8tNYieYC8c3msWaPgQWIyr1fv19p5EDRQpnAGvw
+	 05ZQH9IF4Rj/P7huGBGnJ2Azac20efpYPAJC174YnV4VQymtduamLZagnNPCHmYqlJ
+	 zWKS2ew5Tu0Del/IWsG6bs9/8IetPOJNZGRLDlroKIStG3yfh6irFD+FU5qiqxwmJc
+	 FHXKeD2vrvrzg==
+Subject: Re: [PATCH net-next 04/33] selftests: can: add J1939 socket option
+ and metadata tests
 From: netdev-bot+sashiko@kernel.org
 To: mkl@pengutronix.de
 Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
  linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
  kernel@pengutronix.de
-Date: Wed, 09 Dec 2026 21:10:40 +0000
-Message-ID: <179685064066.3148.13823831981440729160@kernel.org>
-In-Reply-To: <20261208203310.3507667-3-mkl@pengutronix.de>
-References: <20261208203310.3507667-3-mkl@pengutronix.de>
+Date: Wed, 09 Dec 2026 21:10:41 +0000
+Message-ID: <179685064180.3148.16906443981724477028@kernel.org>
+In-Reply-To: <20261208203310.3507667-5-mkl@pengutronix.de>
+References: <20261208203310.3507667-5-mkl@pengutronix.de>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,88 +70,76 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] j1939_helpers.c still includes <sys/ioctl.h> (line 4), but no
-  ioctl is used after the maintainer replaced ioctl(SIOCGIFINDEX) with…
-- [Low] The comment at the top of j1939_helpers.h says that "Helpers that
-  return a file descriptor or an ifindex return -1 on failure." The only…
+- [Low] The new tests errqueue_tx_completion, getsockopt_promisc and
+  getsockopt_errqueue only pass on kernels that have commit f8308e0e3715…
 
 --
 
-selftests: can: add J1939 test helper header and library
+selftests: can: add J1939 socket option and metadata tests
 
-This adds the C helpers, the kselftest harness glue and the j1939_lib.sh
-runner that the upcoming J1939 selftests share. It also adds j1939_gw, a
-small tool that sets up CAN gateway rules so the CAN_RAW peer can run on
-its own vcan interface.
+This adds a J1939 selftest for socket options and send metadata. It checks
+the send priority on the wire via a CAN_RAW peer and reads option values
+back with getsockopt. It also covers SO_J1939_FILTER, unconnected sendto(),
+a wrong-family bind() and the SO_J1939_ERRQUEUE TX-completion ACK.
 
-Link: https://patch.msgid.link/20261130-j1939-selftests-v7-2-2491693ccb8d@pengutronix.de
+Link: https://patch.msgid.link/20261130-j1939-selftests-v7-4-2491693ccb8d@pengutronix.de
 
 > diff --git a/tools/testing/selftests/net/can/j1939_helpers.c b/tools/testing/selftests/net/can/j1939_helpers.c
-> new file mode 100644
-> index 0000000000000..5cbeb26d8404e
-> --- /dev/null
+> index 593456f86e5c7..43d3a72d2f612 100644
+> --- a/tools/testing/selftests/net/can/j1939_helpers.c
 > +++ b/tools/testing/selftests/net/can/j1939_helpers.c
-> @@ -0,0 +1,506 @@
-> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
-> +/* Code of the shared J1939 selftest helpers, see j1939_helpers.h. */
-> +#include <sched.h>
-> +#include <sys/ioctl.h>
+> @@ -493,6 +493,65 @@ bool recv_cm_cmd_ok(int raw, uint8_t want_pf, uint8_t want_da, uint8_t want_sa,
+>  	return frame->data[J1939_CM_CMD_OFF] == want_cmd;
+>  }
+>  
+> +bool j1939_set_flag_ok(int s, int optname, int val)
+> +{
+> +	return setsockopt(s, SOL_CAN_J1939, optname, &val, sizeof(val)) == 0;
+> +}
+> +
+> +bool errqueue_enable_ack_ok(int s)
+> +{
+> +	int tstamp_flags = SOF_TIMESTAMPING_TX_ACK;
+> +
+> +	if (!j1939_set_flag_ok(s, SO_J1939_ERRQUEUE, 1))
+> +		return false;
 
 [Severity: Low]
-This isn't a bug, but is <sys/ioctl.h> still needed here?
 
-The commit message notes:
+This isn't a bug in the code, but j1939_set_flag_ok() treats setsockopt()
+as successful only when it returns exactly 0. sockopt_roundtrip() in
+test_j1939_opts.c uses the same check:
 
-    [mkl: use if_nametoindex() instead of ioctl(SIOCGIFINDEX)]
+	set_ok = !setsockopt(s, SOL_CAN_J1939, optname, &val,
+			     sizeof(val));
+	if (!set_ok)
+		return -1;
 
-After that change, j1939_if_index() and open_raw_rcvbuf() both look up
-interfaces with if_nametoindex(). Nothing in j1939_helpers.c calls
-ioctl() or uses a SIOC* or FIO* macro, and that is still true at the end
-of the series.
+That check only holds on kernels that have commit f8308e0e3715 ("can:
+j1939: return 0 instead of user value in j1939_sk_setsockopt_flag()").
 
-Could the include be dropped?
+Before that fix, j1939_sk_setsockopt_flag() in net/can/j1939/socket.c
+returned the user value tmp. j1939_sk_setsockopt() passes that value back
+unchanged for both SO_J1939_PROMISC and SO_J1939_ERRQUEUE, so setting
+either flag to 1 makes setsockopt() return 1.
 
-[ ... ]
+On such a kernel, errqueue_tx_completion fails at its first
+ASSERT_TRUE(errqueue_enable_ack_ok(...)). getsockopt_promisc and
+getsockopt_errqueue also fail, because sockopt_roundtrip(..., 1) returns
+-1.
 
-> diff --git a/tools/testing/selftests/net/can/j1939_helpers.h b/tools/testing/selftests/net/can/j1939_helpers.h
-> new file mode 100644
-> index 0000000000000..87961b5bbb15c
-> --- /dev/null
-> +++ b/tools/testing/selftests/net/can/j1939_helpers.h
-> @@ -0,0 +1,283 @@
-> +/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause) */
-> +/*
-> + * Shared helpers for the J1939 selftests.
-> + *
-> + * The individual tests are standalone kselftest binaries. This header
-> + * declares the helpers they share, and j1939_helpers.c holds their code.
-> + * The parts that use the kselftest harness are in j1939_tests.h.
-> + *
-> + * Helpers named *_ok() return true on success and false on failure, with
-> + * errno set where a system call failed. Helpers that return a file
-> + * descriptor or an ifindex return -1 on failure.
+The commit message only says:
 
-[Severity: Low]
-Does this comment match what j1939_if_index() returns?
+    [mkl: j1939_set_flag_ok(): remove workaround for fixed j1939 stack bug]
 
-tools/testing/selftests/net/can/j1939_helpers.c:j1939_if_index() {
-	return if_nametoindex(CANIF);
-}
+Could this note name f8308e0e3715? Then anyone running this selftest on an
+older kernel, or backporting it, can tell that these three failures come
+from a missing kernel fix and not from a broken test.
 
-if_nametoindex() returns 0 on failure, never -1. The only caller,
-J1939_SETUP_IFINDEX() in j1939_tests.h, checks against the code rather
-than the comment:
-
-	(self)->ifindex = j1939_if_index();
-	ASSERT_GT((self)->ifindex, 0)
-
-Suppose a later test follows this comment and checks for -1. It would
-miss a failed lookup and go on with ifindex 0. For an AF_CAN bind(),
-ifindex 0 means any interface.
-
-The comment seems to predate the switch from ioctl(SIOCGIFINDEX) to
-if_nametoindex(). Should it say that the ifindex helper returns 0 on
-failure? Or should j1939_if_index() turn 0 into -1?
+> +
+> +	return !setsockopt(s, SOL_SOCKET, SO_TIMESTAMPING, &tstamp_flags,
+> +			   sizeof(tstamp_flags));
+> +}
 
 [ ... ]
 
