@@ -1,59 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850651;
-	b=HPsI6BeEaccRGhK1ixEpQ3onl1i8P0AiBJwRdlkaaVyYmk+GxGBWUFQ1IoW+zg+BwB0K
-	 QWKit5ohB+pD+KKUz8kMgDzfPdfiFjDjIo8IYoKViYKVPkka8eMXFj3AwU+Jd4Malr5kM
-	 kVFPL7gAtN+c5XcH2wtOSEiL7FgrQZ2ex7lvh/YR2pf+4JNFRCS9H3Nn8Pc5I+ku4fjRF
-	 q/0lIvkXHp3aEtyi+tRjJ0khcv/aXeIUrFotVIhxOObh554oQ6Idz05FKlEN1YeTMi16J
-	 H/gRPM1UZqQoQeaWVedDTSWlAdbjuy6MiU9D8l1iFAOwsc5gXmt657YT7vbLMOb7SkQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850651;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=y2f26eDZGXUP6su5plKGiZcYTmFrhGpOYM17cHObjok=;
-	b=mRqchor8LcNJzDU7wH/xU1GPbmxw3LLucoYiJVSGWZgIA++9aNqo7kA93jtxKc1CL2uN
-	 SO2sYCVdL9DBGO7P9ZZ8Agc1g47rv84BnlLixxFDpX02pQnBQ2EiuXROIuD34dHa6AFYt
-	 MPrelO9byyR7EoH72u3gS+mJSwsqTFGYkr5HwgdJILV9YwwSoDJI8ibaKwMrTf8zHL6Ps
-	 5gnokgX99y8Dp2cKPpF07eSrMqqBWF4idBB41cRGPq1x+vfyfD/YOE48w21Wp9iPHTldc
-	 u8+fZmacKSsWdxr6jzzJ57yB8bAaFczDK8tDAXPo3/0KW6N0Opq8dOGP31WxdRlnbYg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAmqj65m;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796857427;
+	b=r9/0ihbPTbve2z31kLzRzSefA8a9yTs4kUwvdbliASrsIpOsgKB9d3uZ73TK3JocYLAA
+	 eW53NBTYXx2iDTzKh/iTUP3pYhRY44DmR1bGFFM5vbVP9mfMgfxK3DAPZ7LK60iU126c/
+	 Kf0jYdaoEhle9smOTNDVLiKLrxt0BQixcsOT1hD8QtSzzqPUuP7dIUON4N5rVFwLlGeA8
+	 /MFK7/6MC3rqlrJagLjdZFw3p1+rNzbi3oZUafBPtQScQb9L8BbibjQLORudmhwoioq2e
+	 rdBsZ68Mg925ActFFzCgy+dDNNNyoYw6EhZYpEMoIRFab6SGjojk2h8Gewkot1vFQMw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796857427;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=HythaDnbYvPQCIQIYm+knR9wtEahUzpGDTKayeEGyyE=;
+	b=fDZ2KwNCfrQtS4WOptSXEm2C7QOSyW9HZgzKtJgO3gH6en9R3GKMF1YOHQw0aKkGHcqI
+	 2ymusxfg7Mlg2kW3dnlsDriBGpW/UdNWgs4Exo63AOTE5jzFYs6HT5nDFtNBnTtCATLav
+	 aBKwBQUFoVA3aw3uG48VFcXaI9XFHRf86dDVoHn2S4USoHXp0sSKs2DfFUJhz9YgHbZi8
+	 XGDE8wkwCGbl83YD+SPEkF5Pd0SBxN6C9C0XuGJF7J86bYWRx+SrrMxjPvP57npWvYb9K
+	 lCkVp6WppAfmubmImOpllubU9Cz/Ke6LeUO63Fmvro6muRVcN/i73khFNUpOtCzYZFw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Q7JxsWZ7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C3A8606A32D;
-	Wed,  9 Dec 2026 21:10:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB60606A31A;
+	Wed,  9 Dec 2026 23:03:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DB60606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAmqj65m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA52D1F00936;
-	Wed,  9 Dec 2026 21:10:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796850651;
-	bh=y2f26eDZGXUP6su5plKGiZcYTmFrhGpOYM17cHObjok=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=BAmqj65m65kHsXYfNGpZ059HucDWZATvETVno+TbaP7agznhOFZZIWHRKQ18HXuyS
-	 dSd5o46Pn/sz3JpGGaUmtwkpyrWKith9OM0yJfB0Wzn8cGrqU8nJIwpbpwZNJB8C4g
-	 q6MeBV1oeboRyTI399gbwYMEZB5v5Kiwz3VOtgGUwiQi7+XHbil8+9XYEtXmPe3U5v
-	 MMkH9zwhi7Tpxc43/XZMW8GPihzDS298S7qh7wbrhaq6RCiNJTZ/rklVmrrbw46ow3
-	 PHKTJICQcJu1n3JIh2OEOHXLVGoi3ZLx4YnqvIQyxicg+w3YBfEobMAvWNrI4MENZC
-	 Fe0vYtr+9RFag==
-Subject: Re: [PATCH net-next 28/33] can: isotp: introduce
- isotp_invalid_canid() to verify proper CAN-IDs
-From: netdev-bot+sashiko@kernel.org
-To: mkl@pengutronix.de
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
- kernel@pengutronix.de
-Date: Wed, 09 Dec 2026 21:10:50 +0000
-Message-ID: <179685065022.3148.17376712947265086740@kernel.org>
-In-Reply-To: <20261208203310.3507667-29-mkl@pengutronix.de>
-References: <20261208203310.3507667-29-mkl@pengutronix.de>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Q7JxsWZ7
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 0875E205C54;
+	Thu, 10 Dec 2026 00:03:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796857414;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HythaDnbYvPQCIQIYm+knR9wtEahUzpGDTKayeEGyyE=;
+	b=Q7JxsWZ7nI0A2gCWM6gxngGgWaT0DorEwWJaPoq6ATiRHEhRzoLXFfgUiNinxvBbCehKpK
+	cZ5UCCafA4xzV8emBMVD+aE0NmGYuo4jXPsejU5oMsb7Q4a5HGefq9o4mUAsUEF6IYfCC6
+	/mDRJfwm8dFeDSKv+0tqhHPRXUdJuFMg6jkcTgAxx3i1kbGhaUddb3so4aOU0FdO8qW1sl
+	h9TyaL9rLh+Cv/7X5uAufcCFVlN8jbnfMym1/R8+/616z++3gp3WWSfxo5F7GSEljeI9pE
+	YkQ5zBWCaU3oYh+HMyjg8NE69mDfLxb5XLaE04w0ZYmX90HFuvBYMVGItItNYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796857414;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HythaDnbYvPQCIQIYm+knR9wtEahUzpGDTKayeEGyyE=;
+	b=cDfdxLRrWjaHfsXQbikgkU5U7AMNhzlP6dOJVUzty3ZQYt3xk8QvHD0AkrDVWluNBP+cO3
+	oXTwKiAvla/C9NrCRXZnQxS2/gfWdC5wNmckvuWl7L+vHVeZ3CiY5prJOWt+Lc21JDkCnJ
+	n+9ggr9T9mdtFOi1ib9nuVLPmXg0vdxNSf7xI7g4G8JEkGnIDOEirVB8uEaSwQFEer3OI7
+	4PyEZoRbNjsL4gHXbsgY0A00lKYovZr4GhmwozvuUOtH4VuUKTd83VQK2bLtlY5N5dlvfw
+	l/OYyW91dWzO3ve6j55CXDicsCv3Z9gcn0JlMnGRMGUV7TJOr5/P37CaKwKbPw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796857414; a=rsa-sha256;
+	cv=none;
+	b=WbMRwSW0u+jfXxLUDWWEPesOMxIcGsHYDokGXVL5PQc/0JouQ1bEdWmnyyS/AiymCb4OGF
+	MeECNC8FwqYDb5NLEFeY6nxsXhZwFCzd3UJuzhLCugh57jz6BIgD/gb2G3gCNAW5k7eIRY
+	Vs3hFyvFVppQOE1lFiw0+FywUesz3SCc6XQlGTeoxhos6sbqMc6R/fLgIXQ2x4Sc/bcxcb
+	rDY+pbLWRjJzz+kE1F8kwQtGzUa5LftexGeApiFZE7jsn60pamD6yFkGrtmPdAzIJFSAPF
+	+Aj207U8NkbmiF1xTJ+FuLenwkx5MyFGY6V3NCJiKuT3oZko5UiwT1zObrScYA==
+Date: Thu, 10 Dec 2026 00:03:33 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Oliver Hartkopp <socketcan@hartkopp.net>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
+	linux-can@vger.kernel.org, mailhol@kernel.org, kernel@pengutronix.de
+Subject: Re: [PATCH net-next 0/33] pull-request: can-next 2026-12-08
+Message-ID: <20261209-wonderful-thistle-centipede-9f8b90-mkl@pengutronix.de>
+References: <20261208203310.3507667-1-mkl@pengutronix.de>
+ <d6fd5e9c-69b9-42b9-a792-14d335e8ffb0@hartkopp.net>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -63,110 +87,130 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="hpzxzplpfr2sbbwm"
+Content-Disposition: inline
+In-Reply-To: <d6fd5e9c-69b9-42b9-a792-14d335e8ffb0@hartkopp.net>
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
 
-Low priority / nit picks for your consideration:
+--hpzxzplpfr2sbbwm
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH net-next 0/33] pull-request: can-next 2026-12-08
+MIME-Version: 1.0
 
-- [Low] The commit is labelled a refactor ("Move duplicated code into a
-  separate function as preparation for the CAN XL support"), but it also…
+On 09.12.2026 22:09:12, Oliver Hartkopp wrote:
+> Hi Marc,
+>
+> On 08.12.26 21:30, Marc Kleine-Budde wrote:
+> > Hello netdev-team,
+> >
+> > this is a pull request of 33 patches for net-next/main.
+> >
+> > The first 9 patches are by Oleksij Rempel and add self tests for the
+> > CAN J1939 protocol.
+> >
+> > The remaining 24 patches are by Oliver Hartkopp, target the CAN ISO_TP
+> > protocol, and bring memcg accounting, fixes and cleanups.
+> >
+> > regards,
+> > Marc
+> >
+> > The following changes since commit 32f501970f1d0449b2f30e037de77afc8adc=
+0689:
+> >
+> >    Merge branch 'net-ethernet-ti-am65-cpts-add-ptp_sys_offset_precise-s=
+upport' (2026-12-08 15:18:11 +0100)
+> >
+> > are available in the Git repository at:
+> >
+> >    git://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can-next.git=
+ tags/linux-can-next-for-7.5-20261208
+> >
+> > for you to fetch changes up to e5d157c90c0cf35c4414c4bfb689a28e6a4e2926:
+> >
+> >    Merge patch series "can: memcg accounting, CAN_ISOTP fixes and clean=
+ups" (2026-12-08 21:28:34 +0100)
+> >
+> > ----------------------------------------------------------------
+> > linux-can-next-for-7.5-20261208
+> >
+> > ----------------------------------------------------------------
+> > Marc Kleine-Budde (2):
+> >        Merge patch series "selftests: can: add J1939 socket and transpo=
+rt tests"
+> >        Merge patch series "can: memcg accounting, CAN_ISOTP fixes and c=
+leanups"
+> >
+> > Oleksij Rempel (9):
+> >        selftests: can: install net/lib.sh with the CAN tests
+> >        selftests: can: add J1939 test helper header and library
+> >        selftests: can: add J1939 base functional tests
+> >        selftests: can: add J1939 socket option and metadata tests
+> >        selftests: can: add J1939 addressing and concurrency tests
+> >        selftests: can: add J1939 wire-format tests against CAN_RAW
+> >        selftests: can: add J1939 TP/ETP multi-frame tests against CAN_R=
+AW
+> >        selftests: can: cover J1939 transport abort and timeout paths
+> >        selftests: can: check SO_J1939_PROMISC receive effect
+> >
+> > Oliver Hartkopp (24):
+> >        can: raw: read socket options under conf_lock in raw_getsockopt()
+> >        can: isotp: read socket options under conf_lock in isotp_getsock=
+opt()
+> >        can: enable memcg accounting for user triggered allocations
+> >        can: isotp: do not send FC.OVFLW in listen mode
+> >        can: isotp: check the CAN_ISOTP_OPTS values before applying them
+> >        can: isotp: add the frame transmission time to the CF broadcast =
+gap
+> >        can: isotp: limit the frame transmission time to the N_As/N_Ar t=
+imeout
+> >        can: isotp: add N_As timeout monitoring for SF/FF/CF
+> >        can: isotp: add N_Ar timeout monitoring for FC
+> >        can: isotp: check the CAN FD tx_flags in CAN_ISOTP_LL_OPTS
+> >        can: isotp: reject reserved STmin values in CAN_ISOTP_RECV_FC
+> >        can: isotp: ignore CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_P=
+ADDING
+> >        can: isotp: drop frames without N_PCI
+> >        can: isotp: drop FF frames with invalid length extension
+> >        can: isotp: check the minimum FF_DL
+> >        can: isotp: check the data length of the last CF
+> >        can: isotp: drop inline keyword, let the compiler decide
+> >        can: isotp: rename rx_lock as it has become state machine lock
+> >        can: isotp: introduce isotp_invalid_canid() to verify proper CAN=
+-IDs
+> >        can: isotp: rename variable for the required content length
+> >        can: isotp: rename checkpad functions returning bool values
+> >        can: isotp: change return type of functions to void
+> >        can: isotp: rename pointer in isotp_rcv() prototype
+> >        can: isotp: introduce CAN_ISOTP_MIN_TX_DL
+>
+> The CAN_ISOTP patches 14, 15, 21, 22, 24 and 25 of this pull request got
+> Fixes tags after my Signed-off-by, which are not part of the v8 patches
+> posted on linux-can:
 
---
+Grmpf - I suspect b4 picked them up. Will send an updated PR on Thursday.
 
-can: isotp: introduce isotp_invalid_canid() to verify proper CAN-IDs
+pr-bot: cr
 
-This commit moves the duplicated CAN-ID sanitizing code in isotp_bind()
-into a new helper, isotp_invalid_canid(), to prepare for CAN XL support.
-It also moves the rx CAN-ID check into the so->conf_lock section. That
-check depends on the broadcast flags, and a concurrent setsockopt() can
-change them on an unbound socket.
+Marc
 
-Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-19-9048c0f3919d@hartkopp.net
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
-> diff --git a/net/can/isotp.c b/net/can/isotp.c
-> index d625172612ff4..e2badaffb6ced 100644
-> --- a/net/can/isotp.c
-> +++ b/net/can/isotp.c
+--hpzxzplpfr2sbbwm
+Content-Type: application/pgp-signature; name="signature.asc"
 
-[ ... ]
+-----BEGIN PGP SIGNATURE-----
 
-> @@ -1611,28 +1628,10 @@ static int isotp_bind(struct socket *sock, struct sockaddr_unsized *uaddr, int l
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxneQgAKCRDMOmT6rpmt
+0igRAQD82lXSJiF3K//0BwwbaX4LnBKG3eO537Knwa+OriN0YAD7BcO988CgWHtM
+5TZ1DlApVyBZ6KbQxFVeC9Aar0t1Awg=
+=hJgg
+-----END PGP SIGNATURE-----
 
-[ ... ]
-
-> -	/* sanitize rx CAN identifier (if needed) */
-> -	if (isotp_register_rxid(so)) {
-> -		if (rx_id & CAN_EFF_FLAG)
-> -			rx_id &= (CAN_EFF_FLAG | CAN_EFF_MASK);
-> -		else
-> -			rx_id &= CAN_SFF_MASK;
-> -
-> -		/* give feedback on wrong CAN-ID value */
-> -		if (rx_id != addr->can_addr.tp.rx_id)
-> -			return -EINVAL;
-> -	}
-> -
->  	if (!addr->can_ifindex)
->  		return -ENODEV;
->  
-> @@ -1656,10 +1655,21 @@ static int isotp_bind(struct socket *sock, struct sockaddr_unsized *uaddr, int l
->  		goto out;
->  	}
->  
-> -	/* ensure different CAN IDs when the rx_id is to be registered */
-> -	if (isotp_register_rxid(so) && rx_id == tx_id) {
-> -		err = -EADDRNOTAVAIL;
-> -		goto out;
-> +	/* check the rx CAN identifier when it is to be registered.
-> +	 * The flags are read under so->conf_lock as setsockopt() may
-> +	 * change them until the socket is bound.
-> +	 */
-> +	if (isotp_register_rxid(so)) {
-> +		if (isotp_invalid_canid(rx_id)) {
-> +			err = -EINVAL;
-> +			goto out;
-> +		}
-
-[Severity: Low]
-The code change here looks correct, but should the commit carry a Fixes:
-tag?
-
-The commit message presents this as preparation for CAN XL support, and
-the locking change is only mentioned under "While at it". It does fix a
-real race, though.
-
-Before this patch, isotp_bind() called isotp_register_rxid(so) before
-mutex_lock(&so->conf_lock), and that result decided whether rx_id was
-sanitized. The flags were then read again under conf_lock to decide
-whether to call:
-
-    err = can_rx_register(net, dev, rx_id, SINGLE_MASK(rx_id),
-                          isotp_rcv, sk, sock_i_ino(sk), sk);
-
-isotp_setsockopt_locked() only refuses option changes once the socket is
-bound:
-
-    if (so->bound)
-        return -EISCONN;
-
-That means a concurrent setsockopt(CAN_ISOTP_OPTS) could clear
-CAN_ISOTP_SF_BROADCAST or CAN_ISOTP_CF_BROADCAST between the two reads.
-An rx_id that was never sanitized would then be registered.
-
-One example is an SFF id above 0x7FF. Another is an id with CAN_ERR_FLAG
-set; CAN_ERR_FLAG equals CAN_INV_FILTER, so the subscription becomes an
-inverse filter and isotp_rcv() gets every frame except rx_id. The
-rx_id == tx_id check could also be bypassed with ids that differ only in
-bits that SINGLE_MASK() masks off.
-
-Since this is a behavioural fix, could the message add a Fixes: tag for
-the commit that put the rx_id sanitizing before the lock? Or could it say
-explicitly why no Fixes: tag is needed, as other patches in this series
-do (for example "As only ... there is no Fixes tag")?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208203310.3507667-2-mkl%40pengutronix.de
+--hpzxzplpfr2sbbwm--
