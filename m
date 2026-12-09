@@ -1,59 +1,154 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805645;
-	b=gsbw7jSong3FXVb+xEPZhXiuqBHQPLgdNJxxqXazspP/NcohgY8EEzBwU/FCbKze79AV
-	 bXaORy3Q4lFFiyhg/R94KkyBmD0088IZdxc7bjQC8fu0l1oLGlBj+D7YGPT62JfTZrTgN
-	 0cXoyYQY7UpTEtODne9YHpPpQwTxwZ/JL0AjgDUp60BwsZH3yLN4/sla38MNjhEJp5y82
-	 glCQWfl7q/KLFjvN9EOOkOroivk/S5OpHWJQA19wg6T0m3g7xHKnP5VFBekFX08AqQYgN
-	 jM8LceY96Jp6kYTn7UK4kaSuDRUOtIf9dJ3JBPqtQuE4CNANHZa6ti9O/c3D1qs10xA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805645;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=fLl/mfkalx9c6GQPVuwWBHu421q5ccST52/PlPeJZsM=;
-	b=CmJMA4RrfpyrSV3otk6o56AlJVS+b7VDpNWDTzXQSjvcYL46JD78n22pk1c3WR/WVwTm
-	 LmWb7OjTl1OEXMIhKHzYy1hKCcf4fOKKAq8+VsnAHAHtJC4SSs9UtjzFP/f4O4rg8PIyx
-	 dzcbitxYS4Ev0tspQF1cfwXLDo1uRloAgym/oKGWf6yiDjajyeMdpWRmMbeIr2U/ErGMa
-	 tqISwisE0Km9mNHYhmbbW4L59wndcPkJ6JoSEiFL3A0OySZ6+B+Iy9iD0SP/Fp1tMKRZg
-	 +LfJ51w7ebChvr0cFdOgP7yQ2EzsBt3Vgah/SRgU48qHY88LO7OksN3mviYf35XpgUw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWKe47BL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.105
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796812652;
+	b=NIwtS7XBIAhDxj9LlgBa3/SaA7k8AzBjkE8bBhfSmpN80ZNfc8QemhkhtCi5JgqGLkqt
+	 OpXLxVtd8EFIg39efUvZ1KjxZj8LR5sh8hO1S0/1HQMgV3BsgPzPp5dpm6iybUNCCb/cU
+	 v9mTbXKA4Z+BQ4ktltndjn4zoenAD1EIv5DAJ3GaxpemY2HGpmLGE/AdJb44lP1bzn4WP
+	 dHIt5fSclx2ns2G4uqMbgJBo/rRaaONXPpxwmrDVZe1yvVH2EUSEr83mTD7SBog7QMc6F
+	 7OZeWJEv1irYL4lzvllcDJcju2iw3x6tUvxHBoPuzovfdmIVRmEvMiAr7op6BrVbZaQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812652;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=m6b3/eGev4NuhRQ4IpCcBJ6u0Z1jkNGonOoun8llLbY=;
+	b=TFxxMlcP3mgLTDicAIN08Ckq6iAFGiuI79QE4urLszy0PmW1v4wS5Qfww5l0zYVAWbVW
+	 lPyeNztb9v++x44vp9jdwfQBL6W56y0Mx7IDb7qCuxZnwIlYN3F15T9FeuzDeDem2UFCi
+	 smr2hg0S6viDYcLcohTr6mw9lvaxiz4LOY04vcuXBNF7qvCqnx0tGrW/iFekWvmhfjMrM
+	 rE9AJ+jswDplZHQwo/3pf3TxMLjUcVyThP1b2hTNNARse0L2PtOtfdKNrzEE3H4zbffOh
+	 jGCM9vlW73pjcyf4n4zDBFArgjOi43xjJditRt1ppIONMsLNx8kTTNbTnPkvu7EfrIg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=tSHPv5h0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.105
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023105.outbound.protection.outlook.com [52.101.127.105])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31DD2606A686;
-	Wed,  9 Dec 2026 08:40:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C4F8606A335;
+	Wed,  9 Dec 2026 10:37:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C4F8606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aWKe47BL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21D811F0092B;
-	Wed,  9 Dec 2026 08:40:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796805644;
-	bh=fLl/mfkalx9c6GQPVuwWBHu421q5ccST52/PlPeJZsM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=aWKe47BLxOqJeg/k+GppIUC/oRZNitoeuNuuNMOIBeVcnq3d4/yxa6Jk3/HPNyUjQ
-	 sym9miepwf2smuVRqcidx9ta5rpzSX3YHBy++7IUaFAeuIBMAJEb5ZGrOtyEoU01K0
-	 INzmIcHCIdfsjwQzJrGzOPczq9SSJ3dr9HPuAv8kJQfudGlZIQmiRHJdGlcc0gfWfY
-	 SMwcVhLwC1MGvvxvewye2b5uscWOyvwIHdga1gdVY7SoPn9rJx6UCHYR5USBGRzNSx
-	 GHNM1eiKPqlCuWWYqGOkt1zn+oBDydzQAutVx3idqvdxSieBMFN6IEJGnTqKA1pdNK
-	 t+34K9AdUURew==
-Subject: Re: [PATCH net-next 9/9] selftests: can: check SO_J1939_PROMISC
- receive effect
-From: netdev-bot+sashiko@kernel.org
-To: mkl@pengutronix.de
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- linux-can@vger.kernel.org, mailhol@kernel.org, kernel@pengutronix.de,
- linux-kselftest@vger.kernel.orgd, fmaurer@redhat.com, o.rempel@pengutronix.de
-Date: Wed, 09 Dec 2026 08:40:43 +0000
-Message-ID: <179680564367.3144.18181365781170553902@kernel.org>
-In-Reply-To: <20261207190025.3268261-10-mkl@pengutronix.de>
-References: <20261207190025.3268261-10-mkl@pengutronix.de>
-X-sashiko-severity: Low
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=tSHPv5h0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Q0y6EMuxJP3M4FKc8Dx/3OYvX3LVyZRJ7Nl8tutXKGnyAm850u6JgXGL+t4OsU4/liC1MEbx0590wiPWhrWl9f7FWkSycGLNwQpM3F0ACn8i5v7wLLF5QBvQtFZ8InPH6/QdoEz3qp4JNqQjZlWzHyeum6ZYsoJzHc5TsHXPwtJcvFu9GzbwyZHghWOzqy1WVQ1tcjDkwZG4adtX1uy6FHJZThPIRs8uKwsYOKH/Rbqg84c5r9CMRXdfNc2MAYn2o4MuGNCKGHnACVkC17XWe6mJVe9J2McSDWmiwnwpYI9naGPdZfHlyOB7kq7BOFbRVl+ViJurgaPGB+geOtRZvA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=m6b3/eGev4NuhRQ4IpCcBJ6u0Z1jkNGonOoun8llLbY=;
+ b=IDkUfptCht/8kQBfD+aU23P/+zxRahQTJ05FMP7NYvkfxaqD1WGX+YmVLvkZ6qU0iqHYaQol/mN3U+8CaCNaHvbhNQoQkj5uR5sHlF/yWvTNMXVrEYuRs4en9yz81t7Fdsacuh9xQvB/5JUULxLoT/GIeV0ig2th3vzuO9X14flz9/i4ExjdcTd1o0/CoQdoO6KYYwHSe9pTfJsXVyUGmT6U2RAYeztUW8L2/ndgNEBKShum5mng7enDb914h9N/3DUnfPlgPsLOw6Lur9+UuRNlBYeMMQAt3Bjfh51v1s7ZfBMEBO9i3AtAKfCswcKSnoFVqb1LVYfLkykvukNW9A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=m6b3/eGev4NuhRQ4IpCcBJ6u0Z1jkNGonOoun8llLbY=;
+ b=tSHPv5h0540dfxrrZtDBDnc0mHQU6zqqaf2hpH7Rvtb35iy84fJYZ4FP7JgybROUcxe92xkkIJbVtOQ6TXSQhiFKLnlD58Hc2oBVwSow6K7kG6EZaoI9fLXQ/QFxcagvU/JvSnPziuXF1fSHGufRkEtmw2ecrIzP2JMBPfrGpjuXDSs8wFObzNbBBEvM4LZUqXtRhB5F4G+cf4XAda3kuhytNGloqeXL8XfggNinXTR31WBorcHuUoc4nnOewc3fsWLQxKCm5N0I8uQZTT9XzDZzGvYHUMDWqHcsUxyjEyZ7Uv4RNov45BcWHJy+1pWQd0cD9edqgVDpyTCd31BxDQ==
+Received: from KUXPR03MB9689.apcprd03.prod.outlook.com (2603:1096:d10:5b::12)
+ by KL1PR03MB8218.apcprd03.prod.outlook.com with HTTP via P2P; Wed, 9 Dec 2026
+ 10:37:25 +0000
+Received: from KUXPR03MB9689.apcprd03.prod.outlook.com
+ ([fe80::dd25:455d:8d52:bc12]) by KUXPR03MB9689.apcprd03.prod.outlook.com
+ ([fe80::dd25:455d:8d52:bc12%3]) with mapi id 15.21.0709.005; Wed, 9 Dec 2026
+ 10:37:24 +0000
+From: Zelong Dong <Zelong.Dong@amlogic.com>
+To: Marc Kleine-Budde <mkl@pengutronix.de>
+CC: Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman
+	<khilman@baylibre.com>, Rob Herring <robh@kernel.org>, Martin Blumenstingl
+	<martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>,
+	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "linux-amlogic@lists.infradead.org"
+	<linux-amlogic@lists.infradead.org>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "linux-can@vger.kernel.org"
+	<linux-can@vger.kernel.org>
+Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
+Thread-Topic: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
+Thread-Index: AQHdht/DG8QuAGUweEi60Qj00apqZLdTkCSAgAD0egA=
+Date: Wed, 9 Dec 2026 10:37:24 +0000
+Message-ID: <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
+References: <20261208064513.857997-1-zelong.dong@amlogic.com>
+ <20261208064513.857997-3-zelong.dong@amlogic.com>
+ <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
+In-Reply-To: <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic: KUXPR03MB9689:EE_|KL1PR03MB8218:EE_
+x-ms-publictraffictype: Email
+client-request-id: fbc00742-766a-4a2c-b557-f0ba91eb0ff9
+request-id: addca8f2-83fa-4328-c16d-08df55e069e9
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|7416014|366016|1800799024|376014|10067099003|261026121527099003|56012099006|261022105027099003|261102123227099003|261009223027099003|261028144727099003|261021123027099003|261021121427099003|261026140227099003|261022075727099003|18002099003|22082099003|11063799006|4143699003;
+x-microsoft-antispam-message-info:
+ g8EM8VzhopAmsHd+lRFIAYK93hApm/lgDnuKD0jFLz49RhnRD/dhEQCbON79e+O2qNubrnYpkKN/saAMCUb/kTRiXbOyr65K9tGIDfhOL+YFw3yKH/aSy7JpoJFLfEGJLKk2kG8tqb19cFLgwKsabznr7hYjQd0aURkDckZ5PY5670LIQhwVfmhAVUWJFae4ZS4IRgRKtBb3f+HzqbOy24yBzUPse4iRUDK4VRvVAuNymT+PHnifkHzul3imxljsQiBe873FJGvlV0PTU+Mpoz/T8yM3zhDspMYbSUAHyHB2aGKbsLWBG/tM8FnRBtU4GO6h0rRAWrea7mk1xjmPPyFWCA3DbUrHhCh2KJ6OYExbxbSvTQkSFzFIEQOTvK2AgNsxEXVncxZncAS6CziBpoj1vrpnQRQ+3UiU6FuCdeo21as+OuzqKb07csIca+u7BcoDhUw3/8VZ3v1TDeEYF6U4tDCz79e7HhzZE82JneG7EyKDaM2GMd0mAng/3NtN0msJvH8+YWBIUPoKaakhG3hfmnPwysffaYBsQqLIDoGKJrIYPk4VVZKYW1zal0oJcfl+16CYS37be1qMdlL1Tyubs4GmM+3mRoixgZkIwpc=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(366016)(1800799024)(376014)(10067099003)(261026121527099003)(56012099006)(261022105027099003)(261102123227099003)(261009223027099003)(261028144727099003)(261021123027099003)(261021121427099003)(261026140227099003)(261022075727099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?NnVOZy9XMEJsOS8ydUZVQXpRb0R5eHFweWFubW16ZXFaRjJQNmYwSWlqWjha?=
+ =?utf-8?B?VGYyTGd6cTBhbTFFSjNDTGk0bnNJSTBWMFY3aWlnTVVEQVFrWTB0ZHVQV2xV?=
+ =?utf-8?B?U01xRVNmU3ZURnVPVkhWYlJiUk0xTmFIMXhWMDFNczJFRHZsMWxvYVlzQ096?=
+ =?utf-8?B?cDVJandRWmpkSG8xZzVyQ1Y0KzRjTFo1QVpkVk9ST3BFSzJPdXBJZ1A4bFRO?=
+ =?utf-8?B?NXJGbjd6V1VYdnQ0MHZSVWtUMWREOXUvR3hmWVQ3M1ZMdEx1a3dRZFVSN0FT?=
+ =?utf-8?B?SldQT3hyZWJoQ0xDNXM4OUJIOGhLT3BaZTJRSStZTmRoQkZraU1jaGJHNDhw?=
+ =?utf-8?B?dVkyNGYwbHdPb2NvYm5WY1BKaERnV3JEZ01vcUlUSklMdHBTK0VvdlVLc0dR?=
+ =?utf-8?B?VGl5akFHWitJL3piNFVwNThHUnB0L1NQNGpiOHdpVko0MnMwNXZlemgvR2Ew?=
+ =?utf-8?B?WFZUTFgxaU1oKzhjWnppV1R5VFhQMDVuaEpPNFZmRUx2M3BBL09Wem1UdzdG?=
+ =?utf-8?B?VGJWQVVkU1dvNTQ5T0VtVHNOZXU2QitISzJVYytBWlNScW80VFpGck40VnI2?=
+ =?utf-8?B?Um9EWnBFdmlwdU1MSGkxM2JvQjZlc0JrQks2M0xmUEJDejlzMCtJK0RGMFlO?=
+ =?utf-8?B?bXVpdGNJcmtxQ2gwcnR5bHNYMENWY2pvZ2Q3WGcxbG4wV1lhUzNaVTljbkty?=
+ =?utf-8?B?NE55Z21MV0xEZFBNNGU0QVhGWGx2SXhCRzRtUFlIbjlVUkVyS3JpeUpLdEVp?=
+ =?utf-8?B?Y1BoZ2xWYVlvUTNYRVQzd1VqZForaW10d3JzMUFUS0hpWm5SU2IvQk1ET2g3?=
+ =?utf-8?B?enBvUUM1RVNLNFpwWDNBMEdqdWFleWY0VlFBTjVqNUUyNE9ab1pnSDNwMVpm?=
+ =?utf-8?B?WmVXa3N2bzduTkxFOHJzWndmU1pycVFaT054TUNlYmZFRHE0ZFRJRmdUMXZn?=
+ =?utf-8?B?ci9nVjFlcENCRituUGVNdnNLak9HMldoUGFRYUtIbitTUlcyNnY0bWhCRkpp?=
+ =?utf-8?B?OWZMTFMyakxDK1p1MktkbmkxVEpuYnpQUDcyYzVvTTVpanRWU0QzZERFSi96?=
+ =?utf-8?B?QSs4bDg2dlRaYm9OZVJldnY2QXRZOURpbXBSNFBBUkFmRHhSQTEwQmY5aURU?=
+ =?utf-8?B?dzVWaHZ5K1RCUCtLR3BNNXVFZE5VK2ZnYjBiWitkVWh4VStDeFdpeUR3TGpD?=
+ =?utf-8?B?d0dhUHZtRktXdHI0czdrVE52eHovWFdxcTBNNG5NOGh4K0x5cjdvTWgrM1Rp?=
+ =?utf-8?B?KzJjZlVvb2Fpd1NiYkRuL3k2dEdmRDVPelVGanBpSnNkUHNhbTNLUEZzMExq?=
+ =?utf-8?B?dHlVN2gzcWdwc0xWY3NYSDliU0Evb3pLM0d6NlpmWTZ2NEZsa0V0amxMUXli?=
+ =?utf-8?B?V0t0TEZESWova1doM0N1NlhaTXBqb3Ztc3NsL1N2SklrMy94NGNQSlFjMlhZ?=
+ =?utf-8?B?UXloM3VZZy9aZ0JHekdPc3MxS2FPT3NXSDZBR1hXR3VsWldZeXlDak9ZN3FG?=
+ =?utf-8?B?S3pZNDd5V2pNVmZGYVlwOHo1bDVUY0xjSTVrbDB1enVlc2t4WFBXRXNtLzhJ?=
+ =?utf-8?B?YVVUUHZZMUZFOFMxaEc5SWJnZnNoZVdKS0VjMWczZ2JLNzBPWU9TaFlDcjFO?=
+ =?utf-8?B?aHJLQ21nWXp2ZXFYZG1kT2IwRDQ2c3pXOU5uTlJaS2ZTTXREYzVQSTc2RGZF?=
+ =?utf-8?B?RWpNU1l5VUs2V3RocXBEd3dPWjhaUU9EWE1MdzhVVEJzQ2lNL1BDL01HQVla?=
+ =?utf-8?B?ZngxTUJ3NVJZWURnZmVGbVNRNnZZWm1JdURLMTdQWFRWS0YyQ1VUdUNKZjR2?=
+ =?utf-8?B?dTFWQVhMUEFmeXZ1UzQ0YXRVckJMVEs3R282SmZKK3B0b1BZUHJqZ3hFM1Fk?=
+ =?utf-8?B?NjhhUDAzTUl3c3VtL2t2bE9Pc0xwd0l6bzlYNk14VVl0aGJTN2gySjdrK293?=
+ =?utf-8?B?NTVpVlk0bHRnL3VSS3NGK1pJWGRqU1ErNWREUVlKTWFDUlB5c0gzY25ZMHEy?=
+ =?utf-8?B?ci8ydG5GYmxhMFdmMzEvOWNqQi9heDZ0Zm94eDZzUWtuY0o2M2Jtak1nQTBw?=
+ =?utf-8?B?RTV0LzFBNldTWkhXZnZlNGR4UWVTaFlvT3BXRHM0dTRCTjhWc2FCL2E2ZTdL?=
+ =?utf-8?B?eTFqV2hGaWtUMDRQZmFOMEgxdXhJbEhpR3o1NWhDNWQ2RU1jNFZ4SzduUHBC?=
+ =?utf-8?B?M2gyMHFHcVZLVUtvcFA1R0cyenZLSUNuNlJkdFplMGxZSEdUVHhMcWVwcmFT?=
+ =?utf-8?B?ZVJKVlBtdTZSd2dDN2RvQmJaZjVaeFhrYU44RGFLSU41Z0dPd2ZRMVNZMCtz?=
+ =?utf-8?B?cVVJVDVTcTZUUVpXTjZKOVZ1cW9KZkpTVVJ0c1p4c1huSm4rMHJndz09?=
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-ID: <5C5236984A21F243A67FD48F8BDF3380@apcprd03.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -63,176 +158,186 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: KUXPR03MB9689.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: addca8f2-83fa-4328-c16d-08df55e069e9
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Dec 2026 10:37:24.7300
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: GGgawD3jryIpAto6/0MbT9Vn5iMxPZszJY0ppP8OSYp4IbBxNJqjHdvZE+JBy908jqGYud9lqQg+s1R3bKvaZw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KL1PR03MB8218
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
-
-Low priority / nit picks for your consideration:
-
-- [Low] selftests: can: j1939_if_index() returns 0 instead of -1 on
-  lookup failure
-
---
-
-> diff --git a/tools/testing/selftests/net/can/test_j1939_opts.c b/tools/testing/selftests/net/can/test_j1939_opts.c
-> --- a/tools/testing/selftests/net/can/test_j1939_opts.c
-> +++ b/tools/testing/selftests/net/can/test_j1939_opts.c
-> @@ -167,6 +172,135 @@ TEST_F(j1939_opts, filter_pgn)
->  		TH_LOG("rx got another frame or an error after PGN_A");
->  }
->  
-> +/*
-> + * rx binds to (PROMISC_BOUND_DA, PROMISC_BOUND_PGN). Without SO_J1939_PROMISC
-> + * it must not get the probes below. Each probe differs from the binding only
-> + * in the address or only in the PGN, so each filter is tested on its own.
-> + */
-> +#define PROMISC_BOUND_DA	SA_RX
-> +#define PROMISC_BOUND_PGN	PGN_A
-> +#define PROMISC_OTHER_DA	SA_OTHER
-> +#define PROMISC_OTHER_PGN	PGN_B
-> +static_assert((PROMISC_OTHER_DA != PROMISC_BOUND_DA) &&
-> +	      (PROMISC_OTHER_PGN != PROMISC_BOUND_PGN),
-> +	      "each probe must differ from the binding");
-> +static_assert(J1939_IS_PDU1(PROMISC_BOUND_PGN) &&
-> +	      PROMISC_BOUND_DA <= J1939_MAX_UNICAST_ADDR,
-> +	      "the binding must be a unicast address and a PDU1 PGN");
-> +static_assert(J1939_IS_PDU1(PROMISC_OTHER_PGN) &&
-> +	      PROMISC_OTHER_DA <= J1939_MAX_UNICAST_ADDR,
-> +	      "the probes must use a unicast address and a PDU1 PGN");
-> +
-> +enum { PROBE_OTHER_PGN, PROBE_OTHER_DA, PROBE_NUM };
-> +
-> +static const struct {
-> +	uint8_t da;
-> +	pgn_t pgn;
-> +} promisc_probes[] = {
-> +	[PROBE_OTHER_PGN] = { PROMISC_BOUND_DA, PROMISC_OTHER_PGN },
-> +	[PROBE_OTHER_DA] = { PROMISC_OTHER_DA, PROMISC_BOUND_PGN },
-> +};
-> +
-> +static_assert(ARRAY_SIZE(promisc_probes) == PROBE_NUM,
-> +	      "promisc_probes needs one row per probe");
-> +
-> +/*
-> + * Send every probe from tx and check that rx gets none of them. Keep
-> + * sending after a probe arrives, so each filter is checked on its own.
-> + * Return false if rx gets a probe or reports an error. Also return false
-> + * at once if a probe cannot be sent.
-> + */
-> +static bool no_probe_received_ok(FIXTURE_DATA(j1939_opts) *self,
-> +				 const uint8_t *buf, size_t len)
-> +{
-> +	bool ok = true;
-> +	size_t i;
-> +
-> +	for (i = 0; i < ARRAY_SIZE(promisc_probes); i++) {
-> +		if (!j1939_sendto_ok(self->tx, buf, len, self->ifindex,
-> +				     J1939_NO_NAME, promisc_probes[i].da,
-> +				     promisc_probes[i].pgn)) {
-> +			fprintf(stderr, "# sendto probe %zu failed: %d\n", i,
-> +				errno);
-> +			return false;
-> +		}
-> +		if (!recv_none_ok(self->rx)) {
-> +			fprintf(stderr, "# rx got probe %zu or an error\n", i);
-> +			ok = false;
-> +		}
-> +	}
-> +	return ok;
-> +}
-> +
-> +/* SO_J1939_PROMISC delivers frames that do not match the bound (addr, pgn). */
-> +TEST_F(j1939_opts, promisc_receive)
-> +{
-> +	const pgn_t bound_pgn = PROMISC_BOUND_PGN;
-> +	struct sockaddr_can match_src = {};
-> +	uint8_t match_buf[CAN_MAX_DLEN];
-> +	uint8_t tx_buf[CAN_MAX_DLEN];
-> +	size_t i;
-> +
-> +	fill_pattern(tx_buf, sizeof(tx_buf));
-> +	memcpy(match_buf, tx_buf, sizeof(match_buf));
-> +	match_buf[0] ^= UINT8_MAX;
-> +
-> +	self->rx = j1939_open(self->ifindex, PROMISC_BOUND_DA,
-> +			      PROMISC_BOUND_PGN);
-> +	ASSERT_GE(self->rx, 0);
-> +	self->tx = j1939_open(self->ifindex, SA_TX, J1939_NO_PGN);
-> +	ASSERT_GE(self->tx, 0);
-> +
-> +	EXPECT_TRUE(no_probe_received_ok(self, tx_buf, sizeof(tx_buf)))
-> +		TH_LOG("probe check without promisc failed");
-> +
-> +	ASSERT_TRUE(j1939_set_flag_ok(self->rx, SO_J1939_PROMISC, 1))
-> +		TH_LOG("setting SO_J1939_PROMISC failed: %d", errno);
-> +
-> +	for (i = 0; i < ARRAY_SIZE(promisc_probes); i++) {
-> +		struct sockaddr_can src = {};
-> +		bool got;
-> +
-> +		ASSERT_TRUE(j1939_sendto_ok(self->tx, tx_buf, sizeof(tx_buf),
-> +					    self->ifindex, J1939_NO_NAME,
-> +					    promisc_probes[i].da,
-> +					    promisc_probes[i].pgn))
-> +			TH_LOG("sendto probe %zu failed: %d", i, errno);
-> +		got = recvfrom_verify_ok(self->rx, tx_buf, sizeof(tx_buf),
-> +					 J1939_RECV_TIMEOUT_MS, &src);
-> +		EXPECT_TRUE(got)
-> +			TH_LOG("probe %zu not received despite promisc", i);
-> +		if (!got)
-> +			continue;
-> +
-> +		/* the probes carry the same payload, so check which one came */
-> +		EXPECT_EQ(src.can_addr.j1939.pgn, promisc_probes[i].pgn)
-> +			TH_LOG("probe %zu came with PGN 0x%05x", i,
-> +			       src.can_addr.j1939.pgn);
-> +	}
-> +
-> +	/* with promisc cleared, the bound (addr, pgn) filters again */
-> +	ASSERT_TRUE(j1939_set_flag_ok(self->rx, SO_J1939_PROMISC, 0))
-> +		TH_LOG("clearing SO_J1939_PROMISC failed: %d", errno);
-> +	EXPECT_TRUE(no_probe_received_ok(self, tx_buf, sizeof(tx_buf)))
-> +		TH_LOG("probe check after clearing promisc failed");
-> +
-> +	/*
-> +	 * Send a frame for the bound address and PGN. It must still
-> +	 * arrive. A socket that receives nothing would pass the probe
-> +	 * check after clearing, too. The frame has its own payload, so a
-> +	 * late probe cannot be mistaken for it.
-> +	 */
-> +	ASSERT_TRUE(j1939_sendto_ok(self->tx, match_buf, sizeof(match_buf),
-> +				    self->ifindex, J1939_NO_NAME,
-> +				    PROMISC_BOUND_DA, PROMISC_BOUND_PGN))
-> +		TH_LOG("sendto of the matching frame failed: %d", errno);
-> +	ASSERT_TRUE(recvfrom_verify_ok(self->rx, match_buf, sizeof(match_buf),
-> +				       J1939_RECV_TIMEOUT_MS, &match_src))
-> +		TH_LOG("no matching frame after promisc was cleared");
-> +	EXPECT_EQ(match_src.can_addr.j1939.pgn, bound_pgn);
-> +}
-> +
->  /* Without SO_J1939_SEND_PRIO the kernel's default priority is used. */
->  TEST_F(j1939_opts, send_prio_default)
->  {
-
-[Severity: Low]
-This isn't introduced by this patch, but the new promisc_receive test
-depends on it. j1939_if_index() in j1939_helpers.c returns
-if_nametoindex(CANIF) directly. if_nametoindex() returns 0 on failure,
-not -1, even though j1939_helpers.h says helpers that return an
-ifindex return -1 on failure. open_raw_rcvbuf() in the same file
-already checks for 0 and returns -1.
-
-J1939_SETUP_IFINDEX() then checks ASSERT_GE((self)->ifindex, 0), and
-0 passes that check. So when CANIF is missing or misspelled, fixture
-setup does not stop with the "failed to resolve ifindex" message.
-This test then calls j1939_open() with ifindex 0 and fails later in
-bind() with a much less obvious error.
-
-Could j1939_if_index() map 0 to -1 the way open_raw_rcvbuf() does?
-Changing the macro to ASSERT_GT would also work. Which do you prefer?
-Normal runs through the wrapper script create the vcan interface
-first, so this only shows up when the binary is run by hand.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207190025.3268261-1-mkl%40pengutronix.de
+5ZyoIDIwMjYvMTIvOSA0OjAxLCBNYXJjIEtsZWluZS1CdWRkZSDlhpnpgZM6DQo+IE9uIDA4LjEy
+LjIwMjYgMTQ6NDU6MTIsIHplbG9uZyBkb25nIHdyb3RlOg0KPj4gRnJvbTogWmVsb25nIERvbmcg
+PHplbG9uZy5kb25nQGFtbG9naWMuY29tPg0KPj4NCj4+IEFkZCBhIGRldnR5cGUgZm9yIHRoZSBG
+bGV4Q0FOIGNvbnRyb2xsZXIgZm91bmQgb24gdGhlIEFtbG9naWMgQTkgU29DLg0KPj4gVGhlIGNv
+bnRyb2xsZXIgaGFzIGFuIGFkZGl0aW9uYWwgdG9wLWxldmVsIHJlZ2lzdGVyIGJsb2NrIHVzZWQg
+dG8NCj4+IGVuYWJsZSB0aGUgdGltZXN0YW1wIHdpdGggYW4gZXh0ZXJuYWwgdGljayBhbmQgdG8g
+Y29uZmlndXJlIHRoZSBnbGl0Y2gNCj4+IGZpbHRlcjsgcHJvZ3JhbSBpdCBvbmNlIGR1cmluZyBw
+cm9iZS4NCj4+DQo+PiBBICJjb3JlIiBjbG9jayBpcyByZXF1aXJlZCBpbiBhZGRpdGlvbiB0byAi
+aXBnIiBhbmQgInBlciIuIFRoZQ0KPj4gdHJhbnNjZWl2ZXIgUEhZIGlzIG9wdGlvbmFsIG9uIHRo
+aXMgU29DLCBzbyB0cmVhdCAtRU5PREVWIHJldHVybmVkIGJ5DQo+PiBkZXZtX3BoeV9vcHRpb25h
+bF9nZXQoKSBhcyAibm8gUEhZIiBpbnN0ZWFkIG9mIGZhaWxpbmcgdGhlIHByb2JlLg0KPiBJdCBk
+ZXZtX3BoeV9vcHRpb25hbF9nZXQoKSBkb2Vzbid0IHJldHVybiAtRU5PREVWLiBQbGVhc2UgcmVt
+b3ZlIHRoYXQNCj4gY2hhbmdlLg0KPg0KPj4gU2lnbmVkLW9mZi1ieTogWmVsb25nIERvbmcgPHpl
+bG9uZy5kb25nQGFtbG9naWMuY29tPg0KPj4gLS0tDQo+PiAgIGRyaXZlcnMvbmV0L2Nhbi9mbGV4
+Y2FuL2ZsZXhjYW4tY29yZS5jIHwgODEgKysrKysrKysrKysrKysrKysrKysrKysrLS0NCj4+ICAg
+ZHJpdmVycy9uZXQvY2FuL2ZsZXhjYW4vZmxleGNhbi5oICAgICAgfCAgMiArDQo+PiAgIDIgZmls
+ZXMgY2hhbmdlZCwgNzkgaW5zZXJ0aW9ucygrKSwgNCBkZWxldGlvbnMoLSkNCj4+DQo+PiBkaWZm
+IC0tZ2l0IGEvZHJpdmVycy9uZXQvY2FuL2ZsZXhjYW4vZmxleGNhbi1jb3JlLmMgYi9kcml2ZXJz
+L25ldC9jYW4vZmxleGNhbi9mbGV4Y2FuLWNvcmUuYw0KPj4gaW5kZXggZTliODIyNjc4MjEzLi5l
+YzkxMGY3NWVkMDUgMTAwNjQ0DQo+PiAtLS0gYS9kcml2ZXJzL25ldC9jYW4vZmxleGNhbi9mbGV4
+Y2FuLWNvcmUuYw0KPj4gKysrIGIvZHJpdmVycy9uZXQvY2FuL2ZsZXhjYW4vZmxleGNhbi1jb3Jl
+LmMNCj4+IEBAIC0yMDUsNiArMjA1LDEzIEBADQo+PiAgICNkZWZpbmUgRkxFWENBTl9NQl9DTlRf
+TEVOR1RIKHgpCSgoKHgpICYgMHhmKSA8PCAxNikNCj4+ICAgI2RlZmluZSBGTEVYQ0FOX01CX0NO
+VF9USU1FU1RBTVAoeCkJKCh4KSAmIDB4ZmZmZikNCj4+DQo+PiArI2RlZmluZSBGTEVYQ0FOX1RP
+UF9DVFJMX0dMSVRDSF9GSUxURVJfU0VMCUdFTk1BU0soMTksIDE3KQ0KPj4gKyNkZWZpbmUgRkxF
+WENBTl9UT1BfQ1RSTF9HTElUQ0hfRklMVEVSX0VOCUJJVCgxNikNCj4+ICsNCj4+ICsjZGVmaW5l
+IEZMRVhDQU5fVE9QX1RTX0VOCQlCSVQoMTgpDQo+PiArI2RlZmluZSBGTEVYQ0FOX1RPUF9UU19F
+WFRfVElDS19FTglCSVQoMTcpDQo+PiArI2RlZmluZSBGTEVYQ0FOX1RPUF9UU19USUNLX1ZBTAkJ
+R0VOTUFTSygxNiwgMCkNCj4+ICsNCj4+ICAgI2RlZmluZSBGTEVYQ0FOX1RJTUVPVVRfVVMJCSgy
+NTApDQo+Pg0KPj4gICAvKiBTdHJ1Y3R1cmUgb2YgdGhlIG1lc3NhZ2UgYnVmZmVyICovDQo+PiBA
+QCAtMjkxLDcgKzI5OCwxNiBAQCBzdHJ1Y3QgZmxleGNhbl9yZWdzIHsNCj4+ICAgCSk7DQo+PiAg
+IH07DQo+Pg0KPj4gKy8qIFN0cnVjdHVyZSBvZiB0b3AgbGV2ZWwgcmVnaXN0ZXJzICovDQo+PiAr
+c3RydWN0IGZsZXhjYW5fdG9wX3JlZ3Mgew0KPj4gKwl1MzIgdmVyOwkJLyogMHgwMCAqLw0KPj4g
+Kwl1MzIgY3RybDsJCS8qIDB4MDQgKi8NCj4+ICsJdTMyIGRtYTsJCS8qIDB4MDggKi8NCj4+ICsJ
+dTMyIHRzOwkJCS8qIDB4MGMgKi8NCj4+ICt9Ow0KPj4gKw0KPj4gICBzdGF0aWNfYXNzZXJ0KHNp
+emVvZihzdHJ1Y3QgZmxleGNhbl9yZWdzKSA9PSAgMHg0ICogMTggKyAweGZiOCk7DQo+PiArc3Rh
+dGljX2Fzc2VydChzaXplb2Yoc3RydWN0IGZsZXhjYW5fdG9wX3JlZ3MpID09ICAweDEwKTsNCj4+
+DQo+PiAgIHN0YXRpYyBjb25zdCBzdHJ1Y3QgZmxleGNhbl9kZXZ0eXBlX2RhdGEgZnNsX21jZjU0
+NDF4X2RldnR5cGVfZGF0YSA9IHsNCj4+ICAgCS5xdWlya3MgPSBGTEVYQ0FOX1FVSVJLX0JST0tF
+Tl9QRVJSX1NUQVRFIHwNCj4+IEBAIC0zOTcsNiArNDEzLDE1IEBAIHN0YXRpYyBjb25zdCBzdHJ1
+Y3QgZmxleGNhbl9kZXZ0eXBlX2RhdGEgbnhwX3MzMmcyX2RldnR5cGVfZGF0YSA9IHsNCj4+ICAg
+CQlGTEVYQ0FOX1FVSVJLX1NFQ09OREFSWV9NQl9JUlEsDQo+PiAgIH07DQo+Pg0KPj4gK3N0YXRp
+YyBjb25zdCBzdHJ1Y3QgZmxleGNhbl9kZXZ0eXBlX2RhdGEgYW1sb2dpY19hOV9kZXZ0eXBlX2Rh
+dGEgPSB7DQo+PiArCS5xdWlya3MgPSBGTEVYQ0FOX1FVSVJLX0RJU0FCTEVfUlhGRyB8IEZMRVhD
+QU5fUVVJUktfRU5BQkxFX0VBQ0VOX1JSUyB8DQo+PiArCQlGTEVYQ0FOX1FVSVJLX0RJU0FCTEVf
+TUVDUiB8IEZMRVhDQU5fUVVJUktfVVNFX1JYX01BSUxCT1ggfA0KPj4gKwkJRkxFWENBTl9RVUlS
+S19CUk9LRU5fUEVSUl9TVEFURSB8DQo+PiArCQlGTEVYQ0FOX1FVSVJLX1NVUFBPUlRfRkQgfCBG
+TEVYQ0FOX1FVSVJLX1NVUFBPUlRfRUNDIHwNCj4+ICsJCUZMRVhDQU5fUVVJUktfU1VQUE9SVF9S
+WF9NQUlMQk9YIHwNCj4+ICsJCUZMRVhDQU5fUVVJUktfU1VQUE9SVF9SWF9NQUlMQk9YX1JUUiwN
+Cj4+ICt9Ow0KPj4gKw0KPj4gICBzdGF0aWMgY29uc3Qgc3RydWN0IGNhbl9iaXR0aW1pbmdfY29u
+c3QgZmxleGNhbl9iaXR0aW1pbmdfY29uc3QgPSB7DQo+PiAgIAkubmFtZSA9IERSVl9OQU1FLA0K
+Pj4gICAJLnRzZWcxX21pbiA9IDQsDQo+PiBAQCAtNjIyLDE4ICs2NDcsMzAgQEAgc3RhdGljIGlu
+dCBmbGV4Y2FuX2Nsa3NfZW5hYmxlKGNvbnN0IHN0cnVjdCBmbGV4Y2FuX3ByaXYgKnByaXYpDQo+
+PiAgIHsNCj4+ICAgCWludCBlcnIgPSAwOw0KPj4NCj4+ICsJaWYgKHByaXYtPmNsa19jb3JlKSB7
+DQo+PiArCQllcnIgPSBjbGtfcHJlcGFyZV9lbmFibGUocHJpdi0+Y2xrX2NvcmUpOw0KPj4gKwkJ
+aWYgKGVycikNCj4+ICsJCQlyZXR1cm4gZXJyOw0KPj4gKwl9DQo+PiArDQo+PiAgIAlpZiAocHJp
+di0+Y2xrX2lwZykgew0KPj4gICAJCWVyciA9IGNsa19wcmVwYXJlX2VuYWJsZShwcml2LT5jbGtf
+aXBnKTsNCj4+ICAgCQlpZiAoZXJyKQ0KPj4gLQkJCXJldHVybiBlcnI7DQo+PiArCQkJZ290byBl
+cnJfZGlzYWJsZV9jb3JlOw0KPj4gICAJfQ0KPj4NCj4+ICAgCWlmIChwcml2LT5jbGtfcGVyKSB7
+DQo+PiAgIAkJZXJyID0gY2xrX3ByZXBhcmVfZW5hYmxlKHByaXYtPmNsa19wZXIpOw0KPj4gICAJ
+CWlmIChlcnIpDQo+PiAtCQkJY2xrX2Rpc2FibGVfdW5wcmVwYXJlKHByaXYtPmNsa19pcGcpOw0K
+Pj4gKwkJCWdvdG8gZXJyX2Rpc2FibGVfaXBnOw0KPj4gICAJfQ0KPj4NCj4+ICsJcmV0dXJuIDA7
+DQo+PiArDQo+PiArZXJyX2Rpc2FibGVfaXBnOg0KPj4gKwljbGtfZGlzYWJsZV91bnByZXBhcmUo
+cHJpdi0+Y2xrX2lwZyk7DQo+PiArZXJyX2Rpc2FibGVfY29yZToNCj4+ICsJY2xrX2Rpc2FibGVf
+dW5wcmVwYXJlKHByaXYtPmNsa19jb3JlKTsNCj4+ICAgCXJldHVybiBlcnI7DQo+PiAgIH0NCj4+
+DQo+PiBAQCAtNjQxLDYgKzY3OCw3IEBAIHN0YXRpYyB2b2lkIGZsZXhjYW5fY2xrc19kaXNhYmxl
+KGNvbnN0IHN0cnVjdCBmbGV4Y2FuX3ByaXYgKnByaXYpDQo+PiAgIHsNCj4+ICAgCWNsa19kaXNh
+YmxlX3VucHJlcGFyZShwcml2LT5jbGtfcGVyKTsNCj4+ICAgCWNsa19kaXNhYmxlX3VucHJlcGFy
+ZShwcml2LT5jbGtfaXBnKTsNCj4+ICsJY2xrX2Rpc2FibGVfdW5wcmVwYXJlKHByaXYtPmNsa19j
+b3JlKTsNCj4+ICAgfQ0KPj4NCj4+ICAgc3RhdGljIGlubGluZSBpbnQgZmxleGNhbl90cmFuc2Nl
+aXZlcl9lbmFibGUoY29uc3Qgc3RydWN0IGZsZXhjYW5fcHJpdiAqcHJpdikNCj4+IEBAIC0xMzU0
+LDYgKzEzOTIsMjIgQEAgc3RhdGljIHZvaWQgZmxleGNhbl9zZXRfYml0dGltaW5nKHN0cnVjdCBu
+ZXRfZGV2aWNlICpkZXYpDQo+PiAgIAkJcmV0dXJuIGZsZXhjYW5fc2V0X2JpdHRpbWluZ19jdHJs
+KGRldik7DQo+PiAgIH0NCj4+DQo+PiArc3RhdGljIHZvaWQgZmxleGNhbl90b3BfbGV2ZWxfaW5p
+dChzdHJ1Y3QgZmxleGNhbl9wcml2ICpwcml2KQ0KPj4gK3sNCj4+ICsJdTMyIHJlZzsNCj4+ICsJ
+c3RydWN0IGZsZXhjYW5fdG9wX3JlZ3MgX19pb21lbSAqdG9wX3JlZ3MgPSBwcml2LT50b3BfcmVn
+czsNCj4+ICsNCj4+ICsJcmVnID0gRkxFWENBTl9UT1BfVFNfRU4gfCBGTEVYQ0FOX1RPUF9UU19F
+WFRfVElDS19FTiB8DQo+PiArCSAgICAgIEZJRUxEX1BSRVAoRkxFWENBTl9UT1BfVFNfVElDS19W
+QUwsIDEwKTsNCj4+ICsJcHJpdi0+d3JpdGUocmVnLCAmdG9wX3JlZ3MtPnRzKTsNCj4+ICsNCj4+
+ICsJcmVnID0gcHJpdi0+cmVhZCgmdG9wX3JlZ3MtPmN0cmwpOw0KPj4gKwlyZWcgJj0gfkZJRUxE
+X1BSRVAoRkxFWENBTl9UT1BfQ1RSTF9HTElUQ0hfRklMVEVSX1NFTCwgMHg3KTsNCj4+ICsJcmVn
+IHw9IEZMRVhDQU5fVE9QX0NUUkxfR0xJVENIX0ZJTFRFUl9FTiB8DQo+PiArCSAgICAgICBGSUVM
+RF9QUkVQKEZMRVhDQU5fVE9QX0NUUkxfR0xJVENIX0ZJTFRFUl9TRUwsIDIpOw0KPiAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBe
+DQo+IFBsZWFzZSBkZWZpbmUgYSBjb25zdGFudCBmb3IgdGhlICIyIg0KDQpzb3JyeSwgdGhpcyBp
+cyBhIGJpdCBtaXNsZWFkaW5nLCBpdCBzaG91bGQgbWVhbiBhIGNvdW50IGZvciBnbGl0Y2gsIA0K
+d2hpY2ggaXMgYSBwdWxzZSB3aWR0aCB3aGljaCB3aWxsIGJlIGZpbHRlcmVkLg0KDQpzbyBJIHVw
+ZGF0ZSB0aGlzIG1hY3JvIG5hbWUgdG8gRkxFWENBTl9UT1BfQ1RSTF9HTElUQ0hfRklMVEVSX0NO
+VC4NCg0KPiBjYW4geW91IHVzZSBGSUVMRF9NT0RJRlkoKT8NClllcy4NCj4+ICsJcHJpdi0+d3Jp
+dGUocmVnLCAmdG9wX3JlZ3MtPmN0cmwpOw0KPj4gK30NCj4+ICsNCj4+ICAgc3RhdGljIHZvaWQg
+ZmxleGNhbl9yYW1faW5pdChzdHJ1Y3QgbmV0X2RldmljZSAqZGV2KQ0KPj4gICB7DQo+PiAgIAlz
+dHJ1Y3QgZmxleGNhbl9wcml2ICpwcml2ID0gbmV0ZGV2X3ByaXYoZGV2KTsNCj4+IEBAIC0xODc5
+LDYgKzE5MzMsOSBAQCBzdGF0aWMgaW50IHJlZ2lzdGVyX2ZsZXhjYW5kZXYoc3RydWN0IG5ldF9k
+ZXZpY2UgKmRldikNCj4+ICAgCWlmIChlcnIpDQo+PiAgIAkJcmV0dXJuIGVycjsNCj4+DQo+PiAr
+CWlmIChwcml2LT50b3BfcmVncykNCj4+ICsJCWZsZXhjYW5fdG9wX2xldmVsX2luaXQocHJpdik7
+DQo+PiArDQo+PiAgIAkvKiBzZWxlY3QgImJ1cyBjbG9jayIsIGNoaXAgbXVzdCBiZSBkaXNhYmxl
+ZCAqLw0KPj4gICAJZXJyID0gZmxleGNhbl9jaGlwX2Rpc2FibGUocHJpdik7DQo+PiAgIAlpZiAo
+ZXJyKQ0KPj4gQEAgLTIwNzAsNiArMjEyNyw3IEBAIHN0YXRpYyBjb25zdCBzdHJ1Y3Qgb2ZfZGV2
+aWNlX2lkIGZsZXhjYW5fb2ZfbWF0Y2hbXSA9IHsNCj4+ICAgCXsgLmNvbXBhdGlibGUgPSAiZnNs
+LGxzMTAyMWFyMi1mbGV4Y2FuIiwgLmRhdGEgPSAmZnNsX2xzMTAyMWFfcjJfZGV2dHlwZV9kYXRh
+LCB9LA0KPj4gICAJeyAuY29tcGF0aWJsZSA9ICJmc2wsbHgyMTYwYXIxLWZsZXhjYW4iLCAuZGF0
+YSA9ICZmc2xfbHgyMTYwYV9yMV9kZXZ0eXBlX2RhdGEsIH0sDQo+PiAgIAl7IC5jb21wYXRpYmxl
+ID0gIm54cCxzMzJnMi1mbGV4Y2FuIiwgLmRhdGEgPSAmbnhwX3MzMmcyX2RldnR5cGVfZGF0YSwg
+fSwNCj4+ICsJeyAuY29tcGF0aWJsZSA9ICJhbWxvZ2ljLGE5LWZsZXhjYW4iLCAuZGF0YSA9ICZh
+bWxvZ2ljX2E5X2RldnR5cGVfZGF0YSwgfSwNCj4gdHJ5IHRvIGtlZXAgdGhlIGxpc3Qgc29ydGVk
+LCBhZGQgYXQgdGhlIGJlZ2lubmluZy4NCj4NCj4+ICAgCXsgLyogc2VudGluZWwgKi8gfQ0KPj4g
+ICB9Ow0KPj4gICBNT0RVTEVfREVWSUNFX1RBQkxFKG9mLCBmbGV4Y2FuX29mX21hdGNoKTsNCj4+
+IEBAIC0yMDkwLDggKzIxNDgsOSBAQCBzdGF0aWMgaW50IGZsZXhjYW5fcHJvYmUoc3RydWN0IHBs
+YXRmb3JtX2RldmljZSAqcGRldikNCj4+ICAgCXN0cnVjdCBmbGV4Y2FuX3ByaXYgKnByaXY7DQo+
+PiAgIAlzdHJ1Y3QgcmVndWxhdG9yICpyZWdfeGNlaXZlcjsNCj4+ICAgCXN0cnVjdCBwaHkgKnRy
+YW5zY2VpdmVyOw0KPj4gLQlzdHJ1Y3QgY2xrICpjbGtfaXBnID0gTlVMTCwgKmNsa19wZXIgPSBO
+VUxMOw0KPj4gKwlzdHJ1Y3QgY2xrICpjbGtfaXBnID0gTlVMTCwgKmNsa19wZXIgPSBOVUxMLCAq
+Y2xrX2NvcmUgPSBOVUxMOw0KPj4gICAJc3RydWN0IGZsZXhjYW5fcmVncyBfX2lvbWVtICpyZWdz
+Ow0KPj4gKwlzdHJ1Y3QgZmxleGNhbl90b3BfcmVncyBfX2lvbWVtICp0b3BfcmVnczsNCj4+ICAg
+CXN0cnVjdCBmbGV4Y2FuX3BsYXRmb3JtX2RhdGEgKnBkYXRhOw0KPj4gICAJaW50IGVyciwgaXJx
+Ow0KPj4gICAJdTggY2xrX3NyYyA9IDE7DQo+PiBAQCAtMjEwNiw3ICsyMTY1LDkgQEAgc3RhdGlj
+IGludCBmbGV4Y2FuX3Byb2JlKHN0cnVjdCBwbGF0Zm9ybV9kZXZpY2UgKnBkZXYpDQo+PiAgIAkJ
+cmV0dXJuIFBUUl9FUlIocmVnX3hjZWl2ZXIpOw0KPj4NCj4+ICAgCXRyYW5zY2VpdmVyID0gZGV2
+bV9waHlfb3B0aW9uYWxfZ2V0KCZwZGV2LT5kZXYsIE5VTEwpOw0KPj4gLQlpZiAoSVNfRVJSKHRy
+YW5zY2VpdmVyKSkNCj4+ICsJaWYgKFBUUl9FUlIodHJhbnNjZWl2ZXIpID09IC1FTk9ERVYpDQo+
+PiArCQl0cmFuc2NlaXZlciA9IE5VTEw7DQo+PiArCWVsc2UgaWYgKElTX0VSUih0cmFuc2NlaXZl
+cikpDQo+IERvbid0IGRvIHRoaXMuDQo+DQo+PiAgIAkJcmV0dXJuIGRldl9lcnJfcHJvYmUoJnBk
+ZXYtPmRldiwgUFRSX0VSUih0cmFuc2NlaXZlciksDQo+PiAgIAkJCQkgICAgICJmYWlsZWQgdG8g
+Z2V0IHBoeVxuIik7DQo+Pg0KPj4gQEAgLTIxMjQsNiArMjE4NSwxMCBAQCBzdGF0aWMgaW50IGZs
+ZXhjYW5fcHJvYmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikNCj4+ICAgCX0NCj4+DQo+
+PiAgIAlpZiAoIWNsb2NrX2ZyZXEpIHsNCj4+ICsJCWNsa19jb3JlID0gZGV2bV9jbGtfZ2V0KCZw
+ZGV2LT5kZXYsICJjb3JlIik7DQo+PiArCQlpZiAoSVNfRVJSKGNsa19jb3JlKSkNCj4+ICsJCQlj
+bGtfY29yZSA9IE5VTEw7DQo+PiArDQo+IHVzZSBkZXZtX2Nsa19nZXRfb3B0aW9uYWwoKQ0KPg0K
+Pj4gICAJCWNsa19pcGcgPSBkZXZtX2Nsa19nZXQoJnBkZXYtPmRldiwgImlwZyIpOw0KPj4gICAJ
+CWlmIChJU19FUlIoY2xrX2lwZykpIHsNCj4+ICAgCQkJZGV2X2VycigmcGRldi0+ZGV2LCAibm8g
+aXBnIGNsb2NrIGRlZmluZWRcbiIpOw0KPj4gQEAgLTIxNDUsNiArMjIxMCwxMiBAQCBzdGF0aWMg
+aW50IGZsZXhjYW5fcHJvYmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikNCj4+ICAgCXJl
+Z3MgPSBkZXZtX3BsYXRmb3JtX2lvcmVtYXBfcmVzb3VyY2UocGRldiwgMCk7DQo+PiAgIAlpZiAo
+SVNfRVJSKHJlZ3MpKQ0KPj4gICAJCXJldHVybiBQVFJfRVJSKHJlZ3MpOw0KPj4gKwl0b3BfcmVn
+cyA9IGRldm1fcGxhdGZvcm1faW9yZW1hcF9yZXNvdXJjZShwZGV2LCAxKTsNCj4gQWRkIGEgcXVp
+cmsgdG8gaW5kaWNhdGUgdGhhdCB5b3UgbmVlZCB0aGUgdG9wIHJlZ2lzdGVycy4gVXNlDQo+IGRl
+dm1fcGxhdGZvcm1faW9yZW1hcF9yZXNvdXJjZV9ieW5hbWUoKSwgYWRqdXN0IHRoZSBiaW5kaW5n
+cyBkdHMsIHRvby4NCm9rLg0KPiBJcyB0aGVyZSBhIG1vcmUgZGVzY3JpcHRpdmUgbmFtZSB0aGFu
+IHRvcCBhdmFpbGFibGUgZnJvbSB0aGUgZGF0YSBzaGVldD8NCiJ0b3AtbGV2ZWwiIGlzIGZvcm0g
+PEZsZXhDQU4gQ29udHJvbGxlciBJbnRlZ3JhdGlvbiBHdWlkZT4uDQo+DQo+PiArCWlmIChJU19F
+UlIodG9wX3JlZ3MpKSB7DQo+PiArCQlpZiAoUFRSX0VSUih0b3BfcmVncykgIT0gLUVJTlZBTCkN
+Cj4+ICsJCQlyZXR1cm4gUFRSX0VSUih0b3BfcmVncyk7DQo+PiArCQl0b3BfcmVncyA9IE5VTEw7
+DQo+IHVzZSBkZXZfZXJyX3Byb2JlKCkNCj4NCj4+ICsJfQ0KPj4NCj4+ICAgCWRldnR5cGVfZGF0
+YSA9IGRldmljZV9nZXRfbWF0Y2hfZGF0YSgmcGRldi0+ZGV2KTsNCj4+ICAgCWlmICghZGV2dHlw
+ZV9kYXRhKQ0KPj4gQEAgLTIyMTIsOCArMjI4MywxMCBAQCBzdGF0aWMgaW50IGZsZXhjYW5fcHJv
+YmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikNCj4+ICAgCQlDQU5fQ1RSTE1PREVfTElT
+VEVOT05MWQl8IENBTl9DVFJMTU9ERV8zX1NBTVBMRVMgfA0KPj4gICAJCUNBTl9DVFJMTU9ERV9C
+RVJSX1JFUE9SVElORzsNCj4+ICAgCXByaXYtPnJlZ3MgPSByZWdzOw0KPj4gKwlwcml2LT50b3Bf
+cmVncyA9IHRvcF9yZWdzOw0KPj4gICAJcHJpdi0+Y2xrX2lwZyA9IGNsa19pcGc7DQo+PiAgIAlw
+cml2LT5jbGtfcGVyID0gY2xrX3BlcjsNCj4+ICsJcHJpdi0+Y2xrX2NvcmUgPSBjbGtfY29yZTsN
+Cj4+ICAgCXByaXYtPmNsa19zcmMgPSBjbGtfc3JjOw0KPj4gICAJcHJpdi0+cmVnX3hjZWl2ZXIg
+PSByZWdfeGNlaXZlcjsNCj4+ICAgCXByaXYtPnRyYW5zY2VpdmVyID0gdHJhbnNjZWl2ZXI7DQo+
+PiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9uZXQvY2FuL2ZsZXhjYW4vZmxleGNhbi5oIGIvZHJpdmVy
+cy9uZXQvY2FuL2ZsZXhjYW4vZmxleGNhbi5oDQo+PiBpbmRleCAxNjY5MmEyNTAyZWIuLmQ0OTY2
+MTE0M2M4ZSAxMDA2NDQNCj4+IC0tLSBhL2RyaXZlcnMvbmV0L2Nhbi9mbGV4Y2FuL2ZsZXhjYW4u
+aA0KPj4gKysrIGIvZHJpdmVycy9uZXQvY2FuL2ZsZXhjYW4vZmxleGNhbi5oDQo+PiBAQCAtOTEs
+NiArOTEsNyBAQCBzdHJ1Y3QgZmxleGNhbl9wcml2IHsNCj4+ICAgCXN0cnVjdCBkZXZpY2UgKmRl
+djsNCj4+DQo+PiAgIAlzdHJ1Y3QgZmxleGNhbl9yZWdzIF9faW9tZW0gKnJlZ3M7DQo+PiArCXN0
+cnVjdCBmbGV4Y2FuX3RvcF9yZWdzIF9faW9tZW0gKnRvcF9yZWdzOw0KPj4gICAJc3RydWN0IGZs
+ZXhjYW5fbWIgX19pb21lbSAqdHhfbWI7DQo+PiAgIAlzdHJ1Y3QgZmxleGNhbl9tYiBfX2lvbWVt
+ICp0eF9tYl9yZXNlcnZlZDsNCj4+ICAgCXU4IHR4X21iX2lkeDsNCj4+IEBAIC0xMDUsNiArMTA2
+LDcgQEAgc3RydWN0IGZsZXhjYW5fcHJpdiB7DQo+Pg0KPj4gICAJc3RydWN0IGNsayAqY2xrX2lw
+ZzsNCj4+ICAgCXN0cnVjdCBjbGsgKmNsa19wZXI7DQo+PiArCXN0cnVjdCBjbGsgKmNsa19jb3Jl
+Ow0KPj4gICAJc3RydWN0IGZsZXhjYW5fZGV2dHlwZV9kYXRhIGRldnR5cGVfZGF0YTsNCj4+ICAg
+CXN0cnVjdCByZWd1bGF0b3IgKnJlZ194Y2VpdmVyOw0KPj4gICAJc3RydWN0IHBoeSAqdHJhbnNj
+ZWl2ZXI7DQo+PiAtLQ0KPj4gMi40Ny4xDQo+Pg0KPj4NCj4gcmVnYXJkcywNCj4gTWFyYw0KPg0K
+PiAtLQ0KPiBQZW5ndXRyb25peCBlLksuICAgICAgICAgICAgICAgICB8IE1hcmMgS2xlaW5lLUJ1
+ZGRlICAgICAgICAgIHwNCj4gRW1iZWRkZWQgTGludXggICAgICAgICAgICAgICAgICAgfCBodHRw
+czovL3d3dy5wZW5ndXRyb25peC5kZSB8DQo+IFZlcnRyZXR1bmcgTsO8cm5iZXJnICAgICAgICAg
+ICAgICB8IFBob25lOiArNDktNTEyMS0yMDY5MTctMTI5IHwNCj4gQW10c2dlcmljaHQgSGlsZGVz
+aGVpbSwgSFJBIDI2ODYgfCBGYXg6ICAgKzQ5LTUxMjEtMjA2OTE3LTkgICB8DQoNCg0K
