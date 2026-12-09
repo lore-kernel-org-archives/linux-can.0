@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796848550;
-	b=02m5RkYmcM9H+y+GVjhk9INnDfF/jsBrU4uFMHuh3ftdXLtf2tpMXUSjf+xXKvUrhdI7
-	 3EzBhHzBA9vjIVcnTlpXW6E2ZO5mIjE0nyh3znT13ni547/XSD46qvB3tbdH8EpuzrDq5
-	 FpF9k6bsz1Xubz8P3S1+xHpTVQZXLaXlyUD3zkgm0aiLMMorctc/obpt5xV/aXTg6/3G4
-	 6cVgbvyqutRAtEk5dMDUuv2cNusD2Kp1p0uCKscNzB3W3OUXKBLDuM5g9yMyS/tVHClZp
-	 12tM1n2Xe/QnVe7IzEo2ddEo4syH2HMvnFJzMF1UJkeHj1WuBJnqAfOA8EKedfj1tag==
+	t=1796848551;
+	b=uowS5zPejtQwO/v3UfKtldJULakucMf9c/+lsHneBUCxjD+FJ2AUYJqitHQjuOLYeU+m
+	 fgeZYcZ/2QSx8ZzaoLPZWQstJTxnEY9+D1AqP2EIB7IC8wdmF6q5vtdQqJWxD9b8HYVxB
+	 Hj3VUHxHy5IXQGrcj0iokdNLV5TwUYK8SYadus2I4E6Hh2exn3rJqKM7my5ICetzY7XHE
+	 KBrdaa67ttRO5oLIl+CTBlHIGbPa+4q0UCPdwT1sm6pSi0Yo0DDwh4+izOsAfH1NFYujz
+	 p7c/IoZw2hkSdX4KM6CfMhykB5xOKc66I8eJdym+Ta1c3T0cWToNhVLwAhEvf9tygaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848551;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=axX2dSAoP0L7G33p6KfIZ4TXoUWI36rqxK5A4/+mP1U=;
-	b=FAzNT/oEQ0ddXBEk7OPjLURjqzql6TiMRNWOi3UNuseTYhdjxpglhKu2XCZccaeTi/6m
-	 ljHKqCtbDiHAgUWMmlX1sP9VG1qBk2ZhNWfLIGfvoVa0tAOlYzhnr6AuAptbliwQgLroT
-	 FcgqdNZxku66LyXOFz0zGTC64X6DOb9OTrwChtU+nIRti5QRyUTuxXBfFWd8PoNhhbV5L
-	 Ln1z67alG8thQDadNkTYH9tD++d9tqu7qOUlJwjbToVPL1fVklvTgVKbTCxrYj+PXCfq+
-	 reMQ8L6E+m0Wg70lfe2F+zGn2V/8FHvGQDfjOhKPaFyYm3tOGnFsAYFhkjqpllILBVg==
+	bh=P8C4h07iwBq8A8DxeKu/ORLVrCVkNf4GOqsDiOKb+dg=;
+	b=jl9HplUKsnbE/P1/348lHW3HdWYbz2++RWLZqP3EzV34N/dMX9Pf+NV3CyApiAslrwF1
+	 7UsmQnb3pwww+HBBqe8/NhXPNQksdTooN7P1zSzUDKdjasaZmJaEVGT7EsMt9I2FppLdO
+	 GiQSH1ogTRZXv+seGjUexZSK+uMmd0cgopyl88IDchqQwqhRmXuqLLdYSAvNXFM0E/QB7
+	 n+geTuW0o+HWWJIq+tEjhHQIVTlHZGtJ9s1eW0pcJU6ivbBCZB9AIWZsoQq4MKpy39swo
+	 DTvcz29NqdGNvkRgtwPCDG82EuCjS/ADpTAtQJWZb2gSyUpQP4KsPeWgPSKHbNnm0JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgFYAJwL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oadt1tQC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 878F3606A68F
-	for <linux-can@vger.kernel.org>; Wed,  9 Dec 2026 20:35:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B78D606A68D
+	for <linux-can@vger.kernel.org>; Wed,  9 Dec 2026 20:35:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgFYAJwL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CCBE1F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oadt1tQC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF5A41F0092B;
 	Wed,  9 Dec 2026 20:35:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796848550;
-	bh=axX2dSAoP0L7G33p6KfIZ4TXoUWI36rqxK5A4/+mP1U=;
+	s=k20260515; t=1796848551;
+	bh=P8C4h07iwBq8A8DxeKu/ORLVrCVkNf4GOqsDiOKb+dg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=JgFYAJwLq974Tee/8k+WyczL2WeYCNl1FrNbWQcHFsMUbsyuE6YQNZgX6chvqaGM2
-	 RzCZceXUgWtR+22DWC629z/RqQCv+ro40dnwr1Xl18vsk2PIeW3Yaoikd6gNgL0g+E
-	 EZF4FDOiEG6icWUvZfEADrcWXhM8aThP74Ivev/cm8sHfwyOY11QSQNLCLiaxCbGaI
-	 NC8KRwj3fHYaMWaq/rSzM0kLxlSp7IEGu4qKIDCQ0MoGjgxpaRX5Nw5evbI0WmvAos
-	 gmjcZUJOLW/2PwlnbSGkyQA00lbClve4oFgPxv+j+7DuMOmywhnTqIii2r1H7L7C7C
-	 vxGnoVNT+HooA==
-Message-ID: <sashiko-outbox-259630@kernel.org>
+	b=oadt1tQCkStQjImkrClAkfSUaiWAqaDU1J49ts4Mi8ZoGCvD/wnl6OOoYiRKjX0Ix
+	 O3NeLqvyGlA7y8fUdBuWQL5GiE/9TuOWkoOmyANR540TzJfKJUrOxgQPIU9nm1/NJy
+	 /ekMHwIX2Dl8KG9a5D/YfmFzkqk2CHhXLvBpAVDsRfRmEc+0M6UwqN8QJZ+dcotrRm
+	 nQ1j/rDNKoQXYdlmDSw4YBPa+vPyDBRmRnG0V5oB34iSczR4KtRiaetSV/aN0F8CmS
+	 thatj99c42Zuvemb1y3tvpESgHKn89KiR92ilmGxqK9eD0TXtj49++mimbIV0Hd7l/
+	 1cMSqO57Tnt0A==
+Message-ID: <sashiko-outbox-259631@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 14/33] can: isotp: check the CAN_ISOTP_OPTS
- values before applying them
+Subject: Re: [PATCH net-next 15/33] can: isotp: add the frame transmission
+ time to the CF broadcast gap
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Marc Kleine-Budde" <mkl@pengutronix.de>
 Cc: linux-can@vger.kernel.org, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
  Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261208203310.3507667-15-mkl@pengutronix.de>
+In-Reply-To: <20261208203310.3507667-16-mkl@pengutronix.de>
 References: <20261208203310.3507667-1-mkl@pengutronix.de>
- <20261208203310.3507667-15-mkl@pengutronix.de>
+ <20261208203310.3507667-16-mkl@pengutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
@@ -62,60 +62,58 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 20:35:49 +0000
+Date: Wed, 09 Dec 2026 20:35:50 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] can: isotp: commit message contradicts its own Fixes trailer
+- [Low] can: isotp: commit message prose contradicts Fixes trailers
 --
 
-commit e75ab1dbc3f675b59108caa894be38c94e171862
+commit 22be034de201aae235af028705e8f69c870da264
 Author: Oliver Hartkopp <socketcan@hartkopp.net>
 
-> can: isotp: check the CAN_ISOTP_OPTS values before applying them
+> can: isotp: add the frame transmission time to the CF broadcast gap
 >
-> isotp_setsockopt_locked() copies the CAN_ISOTP_OPTS values into so->opt
-> before it checks them. When CAN_ISOTP_SF_BROADCAST and
-> CAN_ISOTP_CF_BROADCAST are set together, CAN_ISOTP_CF_BROADCAST is
-> removed and the remaining options are applied, although -EINVAL is
-> returned to give user feedback on the wrong configuration.
+> With flow control the gap between the consecutive frames is the frame
+> transmission time (N_As) plus the minimum separation time (N_Cs). N_Cs is
+> the STmin value from the received FC or the value of the
+> CAN_ISOTP_TX_STMIN socket option when the CAN_ISOTP_FORCE_TXSTMIN flag is
+> set.
 >
-> Since commit 43c973a0887d ("can: raw, isotp: copy socket options
-> outside of lock_sock()") the option values are copied from user space
-> into a local buffer before the lock is taken. Check the broadcast flags
-> in this copy and reject an invalid combination before so->opt is
-> changed. A rejected setsockopt() now leaves all socket options untouched
-> instead of applying a modified set of options or making prioritizations
-> of invalid flag combinations.
+> In CAN_ISOTP_CF_BROADCAST mode there is no FC and the gap is set in
+> isotp_sendmsg(). With the CAN_ISOTP_FORCE_TXSTMIN flag only the value of
+> the CAN_ISOTP_TX_STMIN socket option is used and the frame transmission
+> time is missing.
 >
-> Use hweight32() to check that only one of the broadcast flags is set, so
-> that further broadcast flags can be added to ISOTP_ALL_BC_FLAGS without
-> changing the check.
+> Add the frame transmission time to the CF broadcast gap in both cases
+> like in the flow control mode and document the gap in iso15765-2.rst.
 >
-> As this only changes the handling of an invalid flag combination, there
-> is no Fixes tag.
+> This aligns the CF gap of the CAN_ISOTP_CF_BROADCAST mode with the
+> ISO 15765-2 behaviour and is no bug fix.
+>
+> Additionally fix the unit of the values of the CAN_ISOTP_TX_STMIN and
+> CAN_ISOTP_RX_STMIN socket options in iso15765-2.rst. Both values are
+> handled in nanoseconds by the implementation, as documented in isotp.h.
+> As the uAPI header isotp.h has always documented the stmin values in
+> nanoseconds, there is no Fixes tag for the documentation.
 >
 > Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
 > Fixes: 9f39d36530e5 ("can: isotp: add support for transmission without fl=
 ow control")
-> Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-5-9048c=
+> Fixes: 67711e04254c ("Documentation: networking: document ISO 15765-2")
+> Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-6-9048c=
 0f3919d@hartkopp.net
 > Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 
 [Severity: Low]
-Should the Fixes: 9f39d36530e5 ("can: isotp: add support for transmission
-without flow control") tag be dropped?
+Should the two Fixes tags be dropped, or should the commit message be
+updated?
 
-The last paragraph explicitly says there is no Fixes tag, yet a Fixes tag
-appears below Signed-off-by.  In netdev, a Fixes tag queues the commit for
-automated stable backporting, but this change relies on the pre-copied val
-buffer from 43c973a0887d ("can: raw, isotp: copy socket options outside of
-lock_sock()") and cannot be backported standalone to older stable trees.
-
-If the Fixes tag is intentional, the contradicting sentence should be remov=
-ed
-and the tag moved above Signed-off-by.
+The commit message says the CF broadcast gap change is not a bug fix and
+that there is no Fixes tag for the documentation, contradicting both Fixes
+trailers.  In networking, Fixes tags queue the commit for automated -stable
+backporting, which would pull this timing change into stable kernels.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208203310.3507=
-667-1-mkl@pengutronix.de?part=3D14
+667-1-mkl@pengutronix.de?part=3D15
