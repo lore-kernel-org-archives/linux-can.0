@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850649;
-	b=LUidTTTs7vv8dMvhEYrvEDHy/k76MWC4hzaf0B8jStQKJ9n15gvtZDhFNVsJqb5YGVI/
-	 lVn42EMbq+R7bt/r4oSrCuMIwz/2m+t+Sh6p6KZ7MIT+25s1qWBMxkD3ChY/ui+MAZPC7
-	 /TbTGeoZK/BFJPIxmcdFpwNqpAGjbeHb/fAEFiRefQoiyg4mOubsbvvA0/Bo7nI7D2dBK
-	 6irfEdZw5a93yloTlKYmlzMLfwtgtclKmh48KY5FGeWee176moEzYcXfIMf5ww4h42dFy
-	 e9E7BalKm8CsZGSHt0faZhQhfUhj7YeWSfWu2zV1gbdClhB1QPQhVIxRw4/wa3v15hQ==
+	t=1796850651;
+	b=HPsI6BeEaccRGhK1ixEpQ3onl1i8P0AiBJwRdlkaaVyYmk+GxGBWUFQ1IoW+zg+BwB0K
+	 QWKit5ohB+pD+KKUz8kMgDzfPdfiFjDjIo8IYoKViYKVPkka8eMXFj3AwU+Jd4Malr5kM
+	 kVFPL7gAtN+c5XcH2wtOSEiL7FgrQZ2ex7lvh/YR2pf+4JNFRCS9H3Nn8Pc5I+ku4fjRF
+	 q/0lIvkXHp3aEtyi+tRjJ0khcv/aXeIUrFotVIhxOObh554oQ6Idz05FKlEN1YeTMi16J
+	 H/gRPM1UZqQoQeaWVedDTSWlAdbjuy6MiU9D8l1iFAOwsc5gXmt657YT7vbLMOb7SkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796850651;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=E7IbROGOO/9M9+KS3cnUJJbn3rYB1+uWUSVjNVlN1lE=;
-	b=KQWgdnS3c40ChUjzjpc5e4QP2ncnqM+3louT7SGQKSHSi2CmKZmm+15wj+XX4txk2vaq
-	 pO7ARszbwIa2MX5RGCMXXxFKZHGAvJp4o2uh8VIDn54VOpAlftyGRS1Ilc8+2ZgWBuCKs
-	 AZwUmHUbPxtabICy4f0tiSxQjtFxOFHIhOGVoVcKsTJ1c80acDgxamY79V1jdv5Ia03WD
-	 fbpR514PZQhywyKEL4rWun7Dik//olY6zDyIA4+yHL5CbXRWtBAzLIhhIPolpfbPbPNBl
-	 4D8fLHlutFDUVYSoOSKg/ofeolwhHoHVM9RAwumd0drAmS99jZ2bQPwQ6BY8WnQ+lEg==
+	bh=y2f26eDZGXUP6su5plKGiZcYTmFrhGpOYM17cHObjok=;
+	b=mRqchor8LcNJzDU7wH/xU1GPbmxw3LLucoYiJVSGWZgIA++9aNqo7kA93jtxKc1CL2uN
+	 SO2sYCVdL9DBGO7P9ZZ8Agc1g47rv84BnlLixxFDpX02pQnBQ2EiuXROIuD34dHa6AFYt
+	 MPrelO9byyR7EoH72u3gS+mJSwsqTFGYkr5HwgdJILV9YwwSoDJI8ibaKwMrTf8zHL6Ps
+	 5gnokgX99y8Dp2cKPpF07eSrMqqBWF4idBB41cRGPq1x+vfyfD/YOE48w21Wp9iPHTldc
+	 u8+fZmacKSsWdxr6jzzJ57yB8bAaFczDK8tDAXPo3/0KW6N0Opq8dOGP31WxdRlnbYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6ztfp3z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAmqj65m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42160606A686;
-	Wed,  9 Dec 2026 21:10:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C3A8606A32D;
+	Wed,  9 Dec 2026 21:10:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6ztfp3z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F84D1F00936;
-	Wed,  9 Dec 2026 21:10:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAmqj65m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA52D1F00936;
+	Wed,  9 Dec 2026 21:10:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796850648;
-	bh=E7IbROGOO/9M9+KS3cnUJJbn3rYB1+uWUSVjNVlN1lE=;
+	s=k20260515; t=1796850651;
+	bh=y2f26eDZGXUP6su5plKGiZcYTmFrhGpOYM17cHObjok=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=J6ztfp3zV8E7bJEPBec5/rCINMS4qCAjTKeymUmc8TJRgqIowQ50YGkfzWoqVm8Uo
-	 uHeX71YINesUuQs9Tga92cORfjhtXT4Oo5aLhqPgVzHPmuTPeknBtFX8NhqVO88xwV
-	 NzhI81Pee611FIcCH2kb+nD3+s4EnuBwsFqmDmoZh4VaPav0CgK06aUy4ijCqNmgfT
-	 yOA21H5E2iPpF6hLdAlJ3wHst39ryrkOSzYuUVz0uZ/ICt8Stoffr+goLh4p7EPp+4
-	 CI7H2015/nVh8qAEX+ryiPzlz4IVSV432KfEVIV7BUVBOp97kkjljIAr0ZGQrnMqVS
-	 L1opO1oTnXBgA==
-Subject: Re: [PATCH net-next 24/33] can: isotp: check the minimum FF_DL
+	b=BAmqj65m65kHsXYfNGpZ059HucDWZATvETVno+TbaP7agznhOFZZIWHRKQ18HXuyS
+	 dSd5o46Pn/sz3JpGGaUmtwkpyrWKith9OM0yJfB0Wzn8cGrqU8nJIwpbpwZNJB8C4g
+	 q6MeBV1oeboRyTI399gbwYMEZB5v5Kiwz3VOtgGUwiQi7+XHbil8+9XYEtXmPe3U5v
+	 MMkH9zwhi7Tpxc43/XZMW8GPihzDS298S7qh7wbrhaq6RCiNJTZ/rklVmrrbw46ow3
+	 PHKTJICQcJu1n3JIh2OEOHXLVGoi3ZLx4YnqvIQyxicg+w3YBfEobMAvWNrI4MENZC
+	 Fe0vYtr+9RFag==
+Subject: Re: [PATCH net-next 28/33] can: isotp: introduce
+ isotp_invalid_canid() to verify proper CAN-IDs
 From: netdev-bot+sashiko@kernel.org
 To: mkl@pengutronix.de
 Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
  linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
  kernel@pengutronix.de
-Date: Wed, 09 Dec 2026 21:10:48 +0000
-Message-ID: <179685064810.3148.12610630176188257683@kernel.org>
-In-Reply-To: <20261208203310.3507667-25-mkl@pengutronix.de>
-References: <20261208203310.3507667-25-mkl@pengutronix.de>
+Date: Wed, 09 Dec 2026 21:10:50 +0000
+Message-ID: <179685065022.3148.17376712947265086740@kernel.org>
+In-Reply-To: <20261208203310.3507667-29-mkl@pengutronix.de>
+References: <20261208203310.3507667-29-mkl@pengutronix.de>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -69,46 +70,103 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message of "can: isotp: check the minimum FF_DL"
-  contradicts its own trailers.
+- [Low] The commit is labelled a refactor ("Move duplicated code into a
+  separate function as preparation for the CAN XL support"), but it also…
 
 --
 
-can: isotp: check the minimum FF_DL
+can: isotp: introduce isotp_invalid_canid() to verify proper CAN-IDs
 
-This commit tightens the FF_DL check in isotp_rcv_ff(). The check now
-compares against the maximum SF_DL for the sender LL_DL, the same way
-isotp_sendmsg() does on the tx path. First frames whose FF_DL would fit
-into a single frame, or into the first frame itself, are now ignored.
+This commit moves the duplicated CAN-ID sanitizing code in isotp_bind()
+into a new helper, isotp_invalid_canid(), to prepare for CAN XL support.
+It also moves the rx CAN-ID check into the so->conf_lock section. That
+check depends on the broadcast flags, and a concurrent setsockopt() can
+change them on an unbound socket.
 
-Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-15-9048c0f3919d@hartkopp.net
+Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-19-9048c0f3919d@hartkopp.net
 
-> As only FFs that do not comply with ISO 15765-2 are affected and the
-> copied FF data stays within the receive buffer, there is no Fixes tag.
->
-> Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-> Fixes: e057dd3fc20f ("can: add ISO 15765-2:2016 transport protocol")
+> diff --git a/net/can/isotp.c b/net/can/isotp.c
+> index d625172612ff4..e2badaffb6ced 100644
+> --- a/net/can/isotp.c
+> +++ b/net/can/isotp.c
+
+[ ... ]
+
+> @@ -1611,28 +1628,10 @@ static int isotp_bind(struct socket *sock, struct sockaddr_unsized *uaddr, int l
+
+[ ... ]
+
+> -	/* sanitize rx CAN identifier (if needed) */
+> -	if (isotp_register_rxid(so)) {
+> -		if (rx_id & CAN_EFF_FLAG)
+> -			rx_id &= (CAN_EFF_FLAG | CAN_EFF_MASK);
+> -		else
+> -			rx_id &= CAN_SFF_MASK;
+> -
+> -		/* give feedback on wrong CAN-ID value */
+> -		if (rx_id != addr->can_addr.tp.rx_id)
+> -			return -EINVAL;
+> -	}
+> -
+>  	if (!addr->can_ifindex)
+>  		return -ENODEV;
+>  
+> @@ -1656,10 +1655,21 @@ static int isotp_bind(struct socket *sock, struct sockaddr_unsized *uaddr, int l
+>  		goto out;
+>  	}
+>  
+> -	/* ensure different CAN IDs when the rx_id is to be registered */
+> -	if (isotp_register_rxid(so) && rx_id == tx_id) {
+> -		err = -EADDRNOTAVAIL;
+> -		goto out;
+> +	/* check the rx CAN identifier when it is to be registered.
+> +	 * The flags are read under so->conf_lock as setsockopt() may
+> +	 * change them until the socket is bound.
+> +	 */
+> +	if (isotp_register_rxid(so)) {
+> +		if (isotp_invalid_canid(rx_id)) {
+> +			err = -EINVAL;
+> +			goto out;
+> +		}
 
 [Severity: Low]
-The commit message body and the trailers disagree here. The body says
-"there is no Fixes tag", but the trailer block has a Fixes: tag for
-e057dd3fc20f, placed between the author's Signed-off-by and the Link:.
+The code change here looks correct, but should the commit carry a Fixes:
+tag?
 
-Stable tooling uses the Fixes: trailer, not the prose. So this patch
-will likely be backported to every stable tree that has isotp.
+The commit message presents this as preparation for CAN XL support, and
+the locking change is only mentioned under "While at it". It does fix a
+real race, though.
 
-The change also alters rx behaviour in isotp_rcv_ff(). With normal
-addressing, first frames that were accepted before are now silently
-ignored: FF_DL 6 and 7 for LL_DL 8, and FF_DL 61 and 62 for LL_DL 64.
+Before this patch, isotp_bind() called isotp_register_rxid(so) before
+mutex_lock(&so->conf_lock), and that result decided whether rx_id was
+sanitized. The flags were then read again under conf_lock to decide
+whether to call:
 
-hrtimer_cancel() and WRITE_ONCE(so->rx.state, ISOTP_IDLE) run before the
-new check. Such a frame therefore also aborts any reception already in
-progress.
+    err = can_rx_register(net, dev, rx_id, SINGLE_MASK(rx_id),
+                          isotp_rcv, sk, sock_i_ino(sk), sk);
 
-Which one is intended? If this should go to stable, the sentence about
-the missing Fixes tag should be dropped. If it should not, the Fixes:
-trailer should be dropped. The tag itself does point at the commit that
-introduced the original check.
+isotp_setsockopt_locked() only refuses option changes once the socket is
+bound:
+
+    if (so->bound)
+        return -EISCONN;
+
+That means a concurrent setsockopt(CAN_ISOTP_OPTS) could clear
+CAN_ISOTP_SF_BROADCAST or CAN_ISOTP_CF_BROADCAST between the two reads.
+An rx_id that was never sanitized would then be registered.
+
+One example is an SFF id above 0x7FF. Another is an id with CAN_ERR_FLAG
+set; CAN_ERR_FLAG equals CAN_INV_FILTER, so the subscription becomes an
+inverse filter and isotp_rcv() gets every frame except rx_id. The
+rx_id == tx_id check could also be bypassed with ids that differ only in
+bits that SINGLE_MASK() masks off.
+
+Since this is a behavioural fix, could the message add a Fixes: tag for
+the commit that put the rx_id sanitizing before the lock? Or could it say
+explicitly why no Fixes: tag is needed, as other patches in this series
+do (for example "As only ... there is no Fixes tag")?
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208203310.3507667-2-mkl%40pengutronix.de
