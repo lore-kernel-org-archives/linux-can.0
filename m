@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796848553;
-	b=bFhHrIk6uwybWyTCbZi72oBxYudaRdqwaIg7SUg8tdcwgdH7c6FfDqokbDjL2RJh/3t+
-	 JV1oPv3xm0SClV3M1tar4NnR0VGy3aCbYh8gEw4Dm7X5bGoUiFEapBkBLRzKV6Ovmixzv
-	 hWQqonmlqyBcv5rT8xtd1qguM2gcoil9b8O8r6mLCSbJ8jFwmP5WvmMfdrPb26MtYoLGW
-	 faCPqbpIJcR502BpbopWcp+I+lCAsRyJa037dUSmc5itVHkRrSvZCdB03FxoaNOCs+Gl/
-	 tIG8CqT/+E1utSmM/oNa7xFy4OG2lcVAAlAyjQjlzS7RCdl+aVrbnSwb9DFVKbTokmw==
+	t=1796849614;
+	b=0MD5LaGP9TsNMzpfCKSgQu6C8L9M+QzBrBSw77RzqUryC973Nx1yBWHklrAdsFUEnCL6
+	 fCU0ALdsHur7k0oyjGH16iDLRhcpm8bm9hm0wONGZXAOzXddZQUETQQlks0bKiEoCvb/Y
+	 nyW1U2iluAlIlpVt/l3iQ0PHPEs9ECftuErj9dib9KRCplWLNxR3WImftfDA3e4uwWtj7
+	 0YQG0qcRThdXi7ud1aaV2M9Mc36Ryl4aneCnH7IW+PbNgrVyJ3IDrrEfSaOzARQBDn7Hn
+	 mY7/4DclDF35AttWc4vz6WPIjgxK0/ipO4V180ALzDLItgW2EiGJqas7XCPDpfuC02w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848553;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Gdch/R03XCcB29nC70TDzQWIHNGBIdYfiBmvnSW4Fis=;
-	b=MXSPkUIB1yzcmF4N/fuJfoDdBa2ne8wbk7LldCeHqS7j1jqh632gJSecX80ILTVrVrn4
-	 Lb/WdHNraKz2bKYisSrwYql3kn3wxym0/dbjeZlMYe/Wp0wnXp+oPs5k3BztDyad6M0V7
-	 fzfNJHGF1DG124rwJgNiVm0zmf9xhnfWqjQtE8OwxttzxW3CloaGb0KKiuhyRuDDHBNXX
-	 wGoz2u+ughhB0CZhrusKyO8jCUx9rMz24Z/VLCtsvCw8ia6xtL6mHcJjFk5haRyUepo6r
-	 OD7UWni145yhJ8LmI8yW5IZGwAHMpwX5cEikHp+lrX9n1UDvatzSELRLGKo5GRVjFHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796849614;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oGqJDr9MyPfWjJt3iNwM+fprNMw9q9ikiG9aciCZhzk=;
+	b=TCiSBAIlXYb4AOhq4yNoswxLREh3fxTwMqUd131Mbifr3AL1LHtfup1goLKEFD2a7YaJ
+	 uL3X8kpwY3dmMhIeDow9seDaJP94C8qWTrBrlfavtC6plXxIP7cY4XF+UBFzy1mA6UjoE
+	 xMGKDA2jqTMHnUbem5emzFXBKa8PpTWHVq2Cx3b5Ye43vBU2t1FkCnuaQUdorrzl9sRHL
+	 Aw3QBwlPClpGb/f8QCf1mFRn2vHuU5Y6jLQABjMhVRBElBbv3jvqtELV26wG1ikqWQ9t7
+	 9N6sA19IYvoKOCSyxY7esI7QihSrVYRoGmIdRezhIrZQWaG0DXHhlvcTmpXu68kzDUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SRv/rHwF";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="M0Q4k/9P";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8232E606A689
-	for <linux-can@vger.kernel.org>; Wed,  9 Dec 2026 20:35:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47F93606A33E;
+	Wed,  9 Dec 2026 20:53:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SRv/rHwF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D912C1F0092B;
-	Wed,  9 Dec 2026 20:35:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0Q4k/9P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C7A21F00936;
+	Wed,  9 Dec 2026 20:53:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796848553;
-	bh=Gdch/R03XCcB29nC70TDzQWIHNGBIdYfiBmvnSW4Fis=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SRv/rHwF1csrY3AxxKLjw91Q6sbci0GfU7XUbxCFLZUTR9duYiBBtSWHEylzRmKXP
-	 m0MvxMVWIh7mcWWmidbuSaSMe3fzGbBrGRVyarVqlQhHwJnwIsfysdSf8PmxjnH5iT
-	 j69tL9UAehOI33pe31WfWSzujTjbq1p3YwqW30Z3nER3Ek2FRFs3dt17mapDJkk5py
-	 EOUB+oPWxz6Q2oi26mRx/rWuhvPB5Y84+dWJv5buoTg6X/NxlKD1956pvDld2EGCz8
-	 wnDQp+LHoofScVbvG8nCZSS73l4y4vFqiiqdj9XE7P3kgveI8S0jxcD1URg+bc4NPv
-	 Rip27Gop2sLVg==
-Message-ID: <sashiko-outbox-259641@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 25/33] can: isotp: check the data length of the
- last CF
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marc Kleine-Budde" <mkl@pengutronix.de>
-Cc: linux-can@vger.kernel.org, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
- Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261208203310.3507667-26-mkl@pengutronix.de>
-References: <20261208203310.3507667-1-mkl@pengutronix.de>
- <20261208203310.3507667-26-mkl@pengutronix.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796849613;
+	bh=oGqJDr9MyPfWjJt3iNwM+fprNMw9q9ikiG9aciCZhzk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=M0Q4k/9Pdtl67jjfkIXcFmEG5ucidDpruGg+UzFwLTqU/0T0GJb/EOIzdsvHcMQeH
+	 ZH8rI4IsRCl9jFq1xmcDBr3/jVMr7+yHH6GVHoA37qCLceTbhTqwGx0keynaawf1GK
+	 vjZvaQtmiR0qMhkxzcn7Nj9nEWGzJBDaLF1ld/MWuOwW93nBPiJ5CmLPBhAP0PT/RX
+	 6vh2fBjlSvZdsKSHIgr77sqsBzQAcynn4al2Ev12a5a7/jPic5S5/5zNYe+lqJ4G9l
+	 Y1TA+8H07LA+iQvNxhLjzp5sNpXXQ3u0zxdGeJa9GnVUUU4VaVvzw71oHyYOYNrWoT
+	 PtxuI2UN+3gBA==
+Subject:
+ Re: [PATCH v1 1/3] dt-bindings: net: can: flexcan: add amlogic a9 support
+From: netdev-bot+sashiko@kernel.org
+To: zelong.dong@amlogic.com
+Cc: neil.armstrong@linaro.org, khilman@baylibre.com, robh@kernel.org,
+ martin.blumenstingl@googlemail.com, jbrunet@baylibre.com, mkl@pengutronix.de,
+ mailhol@kernel.org, linux-kernel@vger.kernel.org,
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-can@vger.kernel.org, kuba@kernel.org
+Date: Wed, 09 Dec 2026 20:53:32 +0000
+Message-ID: <179684961255.3144.12169718382793411362@kernel.org>
+In-Reply-To: <20261208064513.857997-2-zelong.dong@amlogic.com>
+References: <20261208064513.857997-2-zelong.dong@amlogic.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -62,52 +65,118 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 20:35:52 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] can: isotp: commit message claims no Fixes tag despite Fixes
-  trailer
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] For amlogic,a9-flexcan the binding requires three clocks named
+  "core", "ipg" and "per", but describes none of them.
+- [Low] Concern (judged a false positive): the binding adds the
+  standalone compatible "amlogic,a9-flexcan" and, for it only, requires…
+
 --
 
-commit 9cacc009987882f98d76384839e9673d5f361e9d
-Author: Oliver Hartkopp <socketcan@hartkopp.net>
+dt-bindings: net: can: flexcan: add amlogic a9 support
 
-> can: isotp: check the data length of the last CF
+This commit adds the amlogic,a9-flexcan compatible to the flexcan binding.
+That compatible allows a second reg region for the Amlogic top-level
+registers and a third "core" clock. A new allOf if/then/else block limits
+reg, clocks and clock-names per compatible, and a new A9 example is added.
+
+> diff --git a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
+> index f81d56f7c12a5..7149d6d1b2b6a 100644
+> --- a/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
+> +++ b/Documentation/devicetree/bindings/net/can/fsl,flexcan.yaml
+
+[ ... ]
+
+> @@ -152,6 +154,39 @@ required:
 >
-> A CF shorter than LL_DL is only allowed as last CF and therefore has to
-> carry all missing bytes of the PDU. But the missing bytes were compared
-> with the payload of a full CF. So a short CF without all missing bytes
-> was accepted and the reception continued with further CFs.
->
-> Drop a short CF when the missing PDU bytes exceed its possible payload
-> (cf->len - ae - N_PCI_SZ). Padding is still possible as it only
-> increases cf->len. isotp_rcv() ensures cf->len >=3D ae + N_PCI_SZ, so
-> the payload size can not underflow.
->
-> As only CFs that do not comply with ISO 15765-2 are affected and the
-> copied CF data stays within the receive buffer, there is no Fixes tag.
->
-> Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-> Fixes: e057dd3fc20f ("can: add ISO 15765-2:2016 transport protocol")
-> Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-16-9048=
-c0f3919d@hartkopp.net
-> Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+>  allOf:
+>    - $ref: can-controller.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: amlogic,a9-flexcan
 
 [Severity: Low]
-Should this commit carry a Fixes tag?  The last paragraph says there is no
-Fixes tag, but a Fixes trailer is present right after the author's
-Signed-off-by line.
+At this commit, flexcan_of_match[] in drivers/net/can/flexcan/flexcan-core.c
+has no entry for amlogic,a9-flexcan. Also, flexcan_probe() only gets the
+"ipg" and "per" clocks and only maps reg[0]. Would a DT node written against
+this binding probe at this point in the series?
 
-With a Fixes tag, networking commits are queued for stable backporting.  If
-backported without commit "can: isotp: drop frames without N_PCI",
-cf->len - ae - N_PCI_SZ in isotp_rcv_cf() can go negative and wrap to a
-large unsigned value against so->rx.len - so->rx.idx, bypassing the check.
+The later patch "can: flexcan: add support for Amlogic A9 SoC" seems to
+close this gap:
 
-Either drop the Fixes trailer to match the stated rationale, or remove that
-paragraph and move Fixes before Signed-off-by if backporting together with
-commit "can: isotp: drop frames without N_PCI" is intended.
+- it adds the amlogic,a9-flexcan entry to flexcan_of_match[]
+- it gets the core clock with devm_clk_get(&pdev->dev, "core")
+- it maps reg[1] with devm_platform_ioremap_resource(pdev, 1)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208203310.3507=
-667-1-mkl@pengutronix.de?part=3D25
+So the binding and the driver agree by the end of the series, and this is
+probably fine as it stands. I'm only noting the ordering.
+
+> +    then:
+> +      properties:
+> +        reg:
+> +          items:
+> +            - description: FlexCAN controller registers
+> +            - description:
+> +                Amlogic top-level registers (version, timestamp, DMA and
+> +                glitch filter control)
+> +        clocks:
+> +          minItems: 3
+> +        clock-names:
+> +          items:
+> +            - const: core
+> +            - const: ipg
+> +            - const: per
+
+[Severity: Medium]
+The A9 branch requires three clocks named core, ipg and per, but none of
+them has a description. What does the new core clock drive? And which input
+feeds the CAN protocol engine for each fsl,clk-source value?
+
+The driver takes the bit timing reference only from the per clock:
+
+drivers/net/can/flexcan/flexcan-core.c:flexcan_probe() {
+    ...
+    clock_freq = clk_get_rate(clk_per);
+    ...
+}
+
+The A9 node added later in the series by "arm64: dts: amlogic: a9: add CAN
+controller" maps them like this:
+
+    clocks = <&clkc_periphs CLKID_SYS_CAN0>,
+             <&clkc_periphs CLKID_CAN0_PE>,
+             <&clkc_periphs CLKID_CAN0_FILTER>;
+    clock-names = "core", "ipg", "per";
+    assigned-clock-rates = <80000000> , <80000000>;
+
+That node also uses fsl,clk-source = 0, the same value as the example in
+this binding.
+
+In that node, the clock named as the PE clock is bound to ipg. The driver
+then computes bit timing from the filter clock, which is bound to per. The
+bitrates only come out right because both clocks are set to 80 MHz.
+
+Suppose a board DT sets different rates for these two clocks, or maps the
+A9 clocks differently from this undocumented layout. Wouldn't flexcan then
+compute the prescalers from the wrong frequency and program a wrong bitrate?
+
+I couldn't confirm from the tree which input CLKSRC=0 selects on A9. Could
+the binding describe each clock, so the mapping to the hardware is clear?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208064513.857997-1-zelong.dong%40amlogic.com
