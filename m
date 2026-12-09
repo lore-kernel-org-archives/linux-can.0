@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796787168;
-	b=kqIegFUpqAQv0oPekh23G5xi490rC74+85TnYyQoo3mbDaLolcnHS/usJDgRH05er2gs
-	 QjJXrdxpBTOvCGM76T+Noqd8tF6/uu+vNK2hSAKUWxUjC+aSqr1kEZFaMgybaZ50V7s/R
-	 No9wyKftoor4RY+iXEX2Z2WJ/koQk9CEsfBugpSXRh9z25RlKOfW4mIHOYQCqfaLL8U9T
-	 UoMmEOsnI09m4qKbsciWwP7lSNhftb99aSdYXBis5PoU60KmO3aisBPFWQFksVSDbbVDw
-	 KzuDm/Y/zQpe3+1Fo18JpkI7y3TTOjU8e5hBU9/oaNvkmlgjJ55cS8XurftbNcz3m6g==
+	b=bhBfC5B42Xl67slLjiIg/C4DpEPEEq7Yf5BYC+kSWUSoporyPlUDNd+O8YHFQQ4Che+q
+	 7BwX4v3qzKALkRGjLLbmEBM4yDaktGBkOjVcbhb3rg30cfK5eu6pCzuOsF/jUBTqQiN/I
+	 fFKfVmJjyMQ1Y+glYIKZ3IXcx7s4EfRdCVoM3iLaBQfgG/liMsR9YIDlVd1uRcztEVlA1
+	 nPBvJRbzRrzMXWqVtJC7PRpX97Wm2wskik/baX08eXxEqprMo1BuLbtfHvpxJDNqYzmL1
+	 LSPnO7KHiSMgkqcA5JNv7TuYPVIFGjMivxw3XssPIc7LfDKcczKDnCcqDhdkLrMPkQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796787168;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=aY4/92qGNJG9uSKb0dlPE4FOQtR/wEwUi62OuJ09XRM=;
-	b=PYBETsg5LF2Lm1GW7cYVp5O8Q1lHjk0gvIxSSBSeqMIyjQio/j/D/YEcRBCdBNqjk+bS
-	 SrmP4OIHXJcJ2ISLpxqfMsDoMn1gFQhGZq4oYrzqUuVTaQDZSNvIUdw9EjiqVlaVmJS8g
-	 72LBktWSyh3nzG6sxuv5Dq/ZAXkrQ/omMwgtpzOWyF7Ay3wQVT0hSLaE5Bs4E64Z4rk1x
-	 fJGvNXyak75F8M0GswlNTU4RaQ8nGawgaBTcjXqQGLk9bPbm1gFH5GgNHD1m/U9lD5BUT
-	 hsLK1kCOMtSZhQo3gQtkDB7bPU7Ki9Qm0i48HbD+vvuzo+SQt6MKPEbs0sGJLhsidvw==
+	bh=1OGvdzJ0JjM18B/2tDY7Zfq2tpKA4FlL7ddwluQoOaY=;
+	b=gDWZdFqU9bvTdRaGjueMw/dcRYzdRXT+uXvRt4xYB4UKh4LVljGWP6/I1/yD66uP6OqM
+	 i9dn6M1o/Jjj51fUFai2u95FovQ6ZA4YUL/as7Rj9Kb5DjqKJcXEaWRHTqjpfqSrjHclT
+	 nqR4PgZhmXP7961f1VczGXw1/rliKcFC/hmCtwOkkaflCbDygpcPEiyGoux1ukJHPmsH6
+	 ++y70dL5uPNCY71L9xFThJeU87v8U0FQCrqi7B+N0n44/z3P4TXPOxYhVs+DZdTLFikWU
+	 5cPP/MQiFRnnY2O3JKZiQvetnw5rKdAofr/tuL0aTVPXGzJ3pvPJjhLWFugdxIYxl6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H3QzOpXG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gHCWG/UK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2978606A31D
-	for <linux-can@vger.kernel.org>; Wed,  9 Dec 2026 03:32:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACF6606A31D
+	for <linux-can@vger.kernel.org>; Wed,  9 Dec 2026 03:32:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H3QzOpXG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AB571F0092B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gHCWG/UK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02F621F00936;
 	Wed,  9 Dec 2026 03:32:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796787167;
-	bh=aY4/92qGNJG9uSKb0dlPE4FOQtR/wEwUi62OuJ09XRM=;
+	s=k20260515; t=1796787168;
+	bh=1OGvdzJ0JjM18B/2tDY7Zfq2tpKA4FlL7ddwluQoOaY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=H3QzOpXGRCM5/2NR+GUnVtCwhFHV9Pu1BajducaixwjlyR0udsbR2H+Ciby6NlaOg
-	 xo6x3zEoMKN6bLqhXhyPByXADr711RSYTy1VSRWQffuiEifaYOx6C9tG+NpolLjqOv
-	 GIXr4j3GyPDLNroFUa6iuO0TMNvnHGTZgtNrpCSsA/45RwAvA/d7fOjyR4vcxGp1B2
-	 9CirFrFQI2CsxAAL5yOC1ObA0uPEEKKBuCWfbXqUT2R6gy3682Zzacf4ztYbOsIvkT
-	 ez3PuWmEJj5l3FAiL3PYPnl3JljobtYOahDQX26SA5ifAsljA0+pEcI/DnmmZac4CL
-	 mrVIZ1GGNcc+Q==
-Subject: Re: [PATCH can-next v7 13/24] can: isotp: drop frames without N_PCI
+	b=gHCWG/UKHXz7VTZtctRqMJe9P9iURwZ9Z3YE6wvsbsdUsV3ZlM+I7bfuTcxrpXoiN
+	 0H5edZ/gfAoBvluvtzJvXe2+ds8lkZ3AENrLJmF3ew6jMmFrtGog1rxLnwetYIJsED
+	 23K4bY79a8tKXG8jLF48eXkdTkl39u6ah2+eJ2wAmnkuOJtAxzMzrTqzLohWZtzekz
+	 HX46yo0z3Iu7ycC9SxCZ6CGKjhiHKlgP/gcyzkn2r9+4UHBDv8c2vLrvg3H3aZ+us4
+	 y4U7QMLhxt5GaosncJNEhBqE7bmqFOGQm2YgLBh0/vJB5EYwxcr11yqxErUmV+BRg3
+	 PcvDMHqOrYshA==
+Subject: Re: [PATCH can-next v7 18/24] can: isotp: rename rx_lock as it has
+ become state machine lock
 From: netdev-bot+sashiko@kernel.org
 To: socketcan@hartkopp.net
 Cc: linux-can@vger.kernel.org, mkl@pengutronix.de, kuba@kernel.org
-Date: Wed, 09 Dec 2026 03:32:46 +0000
-Message-ID: <179678716669.3144.959133260604598383@kernel.org>
-In-Reply-To: <20261207-getsockopt-memcg-isotp-v7-13-7f0eff3b5354@hartkopp.net>
-References: <20261207-getsockopt-memcg-isotp-v7-13-7f0eff3b5354@hartkopp.net>
+Date: Wed, 09 Dec 2026 03:32:47 +0000
+Message-ID: <179678716759.3144.6929263796911932901@kernel.org>
+In-Reply-To: <20261207-getsockopt-memcg-isotp-v7-18-7f0eff3b5354@hartkopp.net>
+References: <20261207-getsockopt-memcg-isotp-v7-18-7f0eff3b5354@hartkopp.net>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,86 +68,69 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit "can: isotp: drop frames without N_PCI" fixes a
-  receive-path bug that users can hit, but it has no Fixes: tag.
+- [Low] The commit message's reason why the hrtimer callbacks can run
+  without so->sm_lock leaves out what the callbacks actually do.
 
 --
 
-can: isotp: drop frames without N_PCI
+can: isotp: rename rx_lock as it has become state machine lock
 
-This patch makes isotp_rcv() drop CAN frames whose data length is shorter
-than the address extension plus the N_PCI byte. Before the patch, those
-bytes were read from beyond CAN_DL, and the frame could be handled as an
-SF, CF or FC.
+This patch renames so->rx_lock to so->sm_lock. The lock now also
+serializes the claim of a transfer in isotp_sendmsg(), the local echo
+handling in isotp_rcv_echo() and the tx shutdown in isotp_release(). The
+comment in isotp_rcv() is updated to match, and the commit message
+explains why the hrtimer callbacks can run without the lock.
 
-> diff --git a/net/can/isotp.c b/net/can/isotp.c
-> index 2b35e91fa9ff5..94b1aa56e490f 100644
-> --- a/net/can/isotp.c
-> +++ b/net/can/isotp.c
-> @@ -796,6 +796,10 @@ static void isotp_rcv(struct sk_buff *skb, void *data)
->  
->  	cf = (struct canfd_frame *)skb->data;
->  
-> +	/* frames without N_PCI (and AE) are no N_PDUs */
-> +	if (cf->len < ae + N_PCI_SZ)
-> +		return;
-> +
+> The timer callbacks run without sm_lock. The timeout handlers only
+> change the state to ISOTP_IDLE. The txfrtimer handler only sends the
+> next CF in ISOTP_SENDING, and the txfrtimer is cancelled under sm_lock
+> before a new transfer is claimed.
 
 [Severity: Low]
-This looks like it fixes a receive path bug that a remote node on the bus
-can trigger. The patch has no Fixes: tag, though, and the commit message
-does not say why it was left out. Should it carry this tag:
+This isn't a bug, but does this paragraph fully describe what the
+callbacks do without the lock?
 
-Fixes: e057dd3fc20f ("can: add ISO 15765-2:2016 transport protocol")
+isotp_txfr_timer_handler() in net/can/isotp.c re-arms echotimer every
+time it runs, whatever the value of tx.state. Only after that does it
+check for ISOTP_SENDING:
 
-If not, could the message say why there is no Fixes tag, as other isotp
-patches in this series do?
-
-Before this patch, CAN drivers built rx frames with alloc_can_skb(), and
-that function zeroes the payload:
-
-drivers/net/can/dev/skb.c:alloc_can_skb() {
+net/can/isotp.c:isotp_txfr_timer_handler() {
     ...
-	*cf = skb_put_zero(skb, sizeof(struct can_frame));
-    ...
-}
+	/* start echo timeout handling and cover below protocol error */
+	hrtimer_start(&so->echotimer, ktime_set(ISOTP_TIMEOUT, 0),
+		      HRTIMER_MODE_REL_SOFT);
 
-So a DLC=0 data frame on the bound rx CAN ID has an N_PCI byte of 0x00.
-With ae=1, the same is true of a 1 byte frame that carries only the AE
-byte. isotp_rcv() decodes either one as an SF with SF_DL=0 and calls
-isotp_rcv_sf(sk, cf, SF_PCI_SZ4 + ae, skb, 0).
-
-isotp_rcv_sf() resets the rx state machine before it checks the length:
-
-net/can/isotp.c:isotp_rcv_sf() {
-	hrtimer_cancel(&so->rxtimer);
-	WRITE_ONCE(so->rx.state, ISOTP_IDLE);
-
-	if (!len || len > cf->len - pcilen)
-		return 1;
+	/* cfecho should be consumed by isotp_rcv_echo() here */
+	if (READ_ONCE(so->tx.state) == ISOTP_SENDING && !READ_ONCE(so->cfecho))
+		isotp_send_cframe(so);
     ...
 }
 
-Doesn't this mean one empty frame from any node on the bus silently
-aborts a multi-frame reception in progress, with no error reported?
+Because of this lock-free re-arm, isotp_sendmsg() has to cancel
+txfrtimer before txtimer and echotimer:
 
-The commit message only says that such frames are "processed with the data
-bytes beyond CAN_DL". It presents the change as ISO 15765-2 compliance
-cleanup. Could it also mention the reception abort, so stable maintainers
-have something to go on?
+	/* txfrtimer's callback re-arms echotimer lock-free: drain it first */
+	hrtimer_cancel(&so->txfrtimer);
+	hrtimer_cancel(&so->txtimer);
+	hrtimer_cancel(&so->echotimer);
 
-The later patch "can: isotp: check the data length of the last CF" also
-depends on the check added here ("isotp_rcv() ensures cf->len >= ae +
-N_PCI_SZ"). That matters for the order of any backports.
+The timeout handlers also do more than change the state to ISOTP_IDLE.
+Without the lock, isotp_tx_timeout() also:
 
-One more note, about something this patch does not claim to fix. Without
-extended addressing, a 1 byte frame {0x00} still reaches isotp_rcv_sf()
-with SF_DL=0 after this change. It still resets an ongoing reception,
-because the state reset happens before the SF_DL check.
+- writes the tx_result slot through isotp_set_tx_result()
+- sets sk->sk_err = ECOMM
+- calls sk_error_report() and wake_up_interruptible()
 
->  	/* if enabled: check reception of my configured extended address */
->  	if (ae && cf->data[0] != so->opt.rx_ext_address)
->  		return;
+isotp_rx_timer_handler() sets sk->sk_err = ETIMEDOUT and calls
+sk_error_report() before it resets rx.state.
+
+The code itself looks fine. The cancel order in isotp_sendmsg() drains
+the echotimer re-arm, and an echotimer that fires in IDLE returns
+HRTIMER_NORESTART right away.
+
+Could the commit message mention the unconditional echotimer re-arm in
+the txfrtimer callback, and the other lock-free side effects of the
+timeout handlers?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-getsockopt-memcg-isotp-v7-0-7f0eff3b5354%40hartkopp.net
