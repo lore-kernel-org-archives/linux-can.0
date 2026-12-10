@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796895139;
-	b=aoj3oxSArFzlFAHkRoP5gqn1SX1q/dhrnFihxOjDsvSAxiWd69e9u61Z18Pz+NofNNlG
-	 tn0mTePuId6ybUf7CLSvYgyyr1aGOmyhhS24iAmYFZVV2y+sCVq2vW9KpJpOuWptRydEI
-	 Sxa6B5dTVJLrXc0sWr+nrYoj+3P4RG54SJGM401dG9mVOFcubZdbu3eh9AvIQIqoJY+fN
-	 cJgVDdpldk8NgEeUhvOtjuUuKrgkrFTFlJR48ZDgY0jLxr5az0vuaaH0bVyPwy31DleJJ
-	 WTVEtq9Gu1dhRd4GZw+IUEIPcagLIutmnfizJxlvznoBzhqZnciEalP/gFidrkotUkA==
+	b=g3i465krQn5eRs2oOsLerv9lVL2MYAIWVpXz90p0qImuQvSe9bHtFV0I4MEVIN4bblUp
+	 gh1cHHHpC/EqIjSz2Obl8RzXYJe4U0XcHsxrjCD7q7uygTzxgNbESaEU2wjClR8akRy0P
+	 GyTWNN0KvpJukkbfMtHQ+Ls0Zq1QstuH0hJ6P+INCkuDsyY2E71sIOcs5zy+ZwCLE8lda
+	 eoAshRs6+vtLAzeHYVgr2txerHwXxzPZQHO7plsMB5wJBnv1qdtTKEvA5bfcgBIsVuPcs
+	 YwMEkju4WAA3fKyPjMVjETNsePZmjo3iXgCugStxEC4Glluk/WIFAuR4F9D92o18I6g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796895139;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6Bie6noR3VGNp59Yo6m9K2a6elpLpZHRC4spmud23CM=;
-	b=FG9a7g3e6YXswyoctWXCsM96qWDB7Pbhds5IPuBzCHU1v1GSjcV+41o/Tb7OBqtjOs0o
-	 HCnT0+3Zf+3BARVAmpinQ24DLEL8s0wehWGbJPFF/lgvaBUQDZtBVkCYox52KGFSznp84
-	 YyFKycfOQKE9FRfvQgmrgUBuu9E0sBEDNG4rtZVmwP4TrwdiUUg2kYAHdiqc8Bru/AUJD
-	 yMQHuKTKwDyG0bPR+MSwqB35cxDJvAIi2e+EmE/S56X6C+N7bcwGEMp5f3n2JgbSWe3kq
-	 Z0KgsXvtcfmyFs7/hkS7G1wrEJsgE32Id/N7u4e78BdTf6TjJKkZm3J+a3MYMXbn5/A==
+	bh=DIqteJUUZxChQnaVpwwzK2His9jKHMxnNKYuqbEaGPs=;
+	b=A7d+9J6Ol7PJB0r8x2AgyBj86BtD5j2cOPAwKfDRLHBzXIIr27C8AP4bp0lDrrIl1/HZ
+	 Omm/araQajaJtk/QlgnFhK0wZG70IM6n4juvC92GCAS54+xtiEXM1lwiMpx0Q1STHe9wD
+	 /QtSydZ9JI911eilNI8gfLqSBRN92CJ+YQoooQKhXB0Zq1ZVZJf0mcQBBEmFtcyPBa3Q2
+	 nrhsCRLMc+Eza63fGTNrcA61cbgX8DXqN+wu2h8qLQvTHi6ccQH2vhCd0d7oNUCkvlnVS
+	 xdHprHLq610V+KDAPKdI8W6hiVA1hQ0sVg6xjvvXpeJWaj1FAko3LSRQo5/LaFHfDbQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Hofr4N7l;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FPVThgSv;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEAB9606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A64E9606A68D;
 	Thu, 10 Dec 2026 09:32:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEAB9606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A64E9606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Hofr4N7l
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FPVThgSv
 Received: from pengutronix.de (p20030102af17cb009256b99205af552d.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:9256:b992:5af:552d])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CE44A205C71;
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 6DFD9205C69;
 	Thu, 10 Dec 2026 10:32:15 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796895136;
+	s=20260414; t=1796895135;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=6Bie6noR3VGNp59Yo6m9K2a6elpLpZHRC4spmud23CM=;
-	b=Hofr4N7lfcxmDFcR/XogvN+0Ma7zGCtIAxvJODR90V4gXKnneAtg7XA0bHb1BVzITwcLJo
-	AkHk7+MRX/YsfGV7b4hicv+d0mfbRJumwwQCOYhrzOv5pCEn1F8qHFYDo/KkG/mspjgRk8
-	j3cCgu7gL/RQNFFXYZSpROEAKFiXH60cn9bbZOEimh3Kf5zmrofdNpBf1nZP/7Ezs+uJ4m
-	PY4sbySXoU1GwbqlkcKut9v9HiIdLQo1MPytu8VQCl/f5XB6uR0MIOupUvPCoAdCUg64xO
-	o9Oq1hRlwv53OubRHGYAhbcWP//sbrPPyBYLB+wZs+fgCZaN6l6p7QKpOtSE5g==
+	bh=DIqteJUUZxChQnaVpwwzK2His9jKHMxnNKYuqbEaGPs=;
+	b=FPVThgSvS+gkW5PU1ZV7cMVxZJoXbX1Ogt20A274Cq+L5voJAxc7big7qTbPWXslKaSY5e
+	1+87SK+WOJKgU1HqJhJnpJtywEyLtT6G/+HENxTrOGnflEhjbp45c7HUqWb/L76F49QiKz
+	L4lg10BtJNTs7R8XU6OwwBCIn+LNlHAwxdveGKMc2UnQLWxZbm4fHFS2I9tbuBE/MAVHrf
+	XUH1ecSVw2UhTRy50nvfqr+uovdznccmG+yaL8vLlKfEngmwO6NSdnP5yjCpl4xOyW9b2c
+	SwG0cNh+rpFBOB2olC7IIwPD84IgFRJBydgQYT1eZ2D2n7KdST7ySZ3f0uuRQA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796895136;
+	s=20260414; t=1796895135;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=6Bie6noR3VGNp59Yo6m9K2a6elpLpZHRC4spmud23CM=;
-	b=UQfuW3yF7DG8ZpDPnVilitNxgkX8utv0uIpjzS3gOsF36RK5z47vQco7J9zXegugR/oW80
-	pNvWK4491M7pAe/q9o2PuLq2iXjg0ZWLB1GfGvqEZ1oNZotuTbjTvw1PBDNNcRMgvUaIaE
-	9FyxEpI1vJUeBynLgEZZAyxPAQg3CLjVcwuUp7hshK55Fo2Je3j1BatoRxQMSSuus7WJCQ
-	AwITAyocEeO2tYJjbp0vYTsm7PGEu20bdDxGCm2Dj6+HYevOMNciCXSOpdLwvkMmxbgyTh
-	ICTUpIPATwL6iuqt/SRCD+YjKN22/TTI2fAiQI7Zq+c6w/rlkBObEBZQqEihOw==
+	bh=DIqteJUUZxChQnaVpwwzK2His9jKHMxnNKYuqbEaGPs=;
+	b=MJHUG0V+ZJBarP1e/lhcy+I4pFxUfC2NCn7V/1Msh25VZrQXAJKak02b3k8moBc+lWiAQ9
+	FAm1BM99v2hHp3AcCgR84UQ2DkQ4CArNeLqFXL07hNjKHBDoIGBwzR+nM116FbnyYFUcai
+	+es4I5PEo7Ze5AC083OWWztAsTs2QXB4ufzVRU7RClGTdxE32dw/y9/wpnNlitH4o85sds
+	Tfzt9OpBzQCRbkJL2MGXEgrpcTYw9KTOcesZWy0dfC86Ar55+CQs/t+aspGm6jpHQoK3MM
+	7rLS+ZYCTCuWIpsiTZ8VnLBIV8944dGrk1F6RGNqzHUNbOZ3nwvolVQOM1zFHg==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796895136; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796895135; a=rsa-sha256;
 	cv=none;
-	b=Z2qgVyxDGC2TYudkr1qB5x6kARXjqQhFhDmh9x+ZDRTqPIW4kIT3OgaTJPJftEHp94F8AZ
-	J707b4Myus1J1wsB+xBGYMjIJ+LNlQniNOZOFgZxwDirNjZcLYM98tkc0nRRqfFgl2ThMu
-	lBIh0BWWO67aSuCzzyJBDvDrjHtPfLwKqyOePKJOLNgifnlwyFYHcL27UJuj+kZ8y4GhwA
-	CKeykKGn7LF/URx/fgU/zmxLaPjopbNxgqhWfTGM04bg2Z2bx10pG+OZ1Jjoht53nMcC31
-	Zz3nJY+z4Z+yF+qGk9x9pnXyNGVh+KlzqijB8vYwR06LdGDudapHtgdRzqVdDw==
+	b=WABYcNoox7vx/wEpXE0cjcRQCVJhr+zWA5EW8pxuWULV5NmDvdDrt/FqzCCJ/bN99iEhMQ
+	yXhfYCe2B+qGogG4QCDbEwk4Y2NYDT3bIg82VGhhnUqhWiHaZkMbZ6oDdY9XcvONOIUYRf
+	GgQqx6MbI0Tu94O1EOJCRbyKR35cZYPTCAEGldnePrRIai9eJaVe4glhOWeHtY+zdFHXNx
+	IZl3UhRqcwu1OHWbn0hR3C/MLfRcoxIsgzdZoVkZbwpduHoXR9fHIbBuq34KbseUPuxDsB
+	f0wLVALb4bIt6sW7BxHZZBdHbqp9pFGzfMqhiTwsCl5q9nK8GrCMwIL417JC9Q==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -79,13 +79,10 @@ Cc: davem@davemloft.net,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
-	Sashiko <sashiko-bot@kernel.org>,
-	Zihan Xi <zihanx@nebusec.ai>,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 12/33] can: enable memcg accounting for user triggered allocations
-Date: Thu, 10 Dec 2026 10:27:44 +0100
-Message-ID: <20261210093211.3771009-13-mkl@pengutronix.de>
+Subject: [PATCH net-next 10/33] can: raw: read socket options under conf_lock in raw_getsockopt()
+Date: Thu, 10 Dec 2026 10:27:42 +0100
+Message-ID: <20261210093211.3771009-11-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261210093211.3771009-1-mkl@pengutronix.de>
 References: <20261210093211.3771009-1-mkl@pengutronix.de>
@@ -102,276 +99,173 @@ Content-Transfer-Encoding: 8bit
 
 From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-Unprivileged users can create CAN sockets and trigger allocations that
-stay in the kernel for the lifetime of the socket or of the related
-objects. E.g. each CAN_BCM RX_SETUP for a new CAN ID creates a bcm_op
-with optional frame arrays of up to 257 CAN FD frames and a CAN
-receiver, without requiring a CAN device (ifindex 0) and without a
-limit for the number of ops per socket.
+raw_getsockopt() only takes conf_lock for CAN_RAW_FILTER. All other
+CAN_RAW socket options are read without the mutex, while
+raw_setsockopt() updates them under conf_lock. CAN_RAW_XL_VCID_OPTS is
+even copied to user space directly from the socket, so a concurrent
+setsockopt() can lead to a mix of old and new values.
 
-None of these allocations are accounted to the memory cgroup of the
-process that triggers them. So a process can bypass the memory limit
-of its cgroup, e.g. of a container or a systemd service, and exhaust
-the memory of the whole system. The OOM killer can not attribute this
-kernel memory to the responsible process either, which has nearly no
-RSS, and terminates unrelated processes instead.
+Read the option values under conf_lock into a local variable and copy
+them to user space after mutex_unlock(), like raw_setsockopt() does it
+in the other direction. So no user space access happens while the
+mutex is held and a stalled copy can not block raw_notify() under RTNL.
 
-Enable memcg accounting for these allocations, as it has been done for
-other objects that can be created by unprivileged users. This does not
-introduce any new CAN specific limit and does not make assumptions
-about the number of sockets, filters or BCM operations an application
-needs. The CAN related kernel memory is just charged to the cgroup of
-the allocating process, so that the memory limits which are already
-configured for this cgroup apply to it as well. Without a configured
-limit the behaviour is unchanged.
+CAN_RAW_FILTER is handled in front of the switch statement, as it takes
+the mutex on its own for the duplication of the filters. Its code is
+not changed.
 
-A per socket limit for the number or the memory of the BCM operations,
-as suggested in the reports, does not bound the memory consumption, as
-a process can open many sockets and fork. Hard-coded limits can also
-break existing applications, e.g. one that monitors all 2048 SFF CAN
-IDs with individual RX operations, without a possibility to adjust
-them.
+The socket options have been read without a lock before commit
+f7c5b6e19684 ("can: raw: use a private mutex instead of lock_sock()")
+as well, so this is no fix. As the only visible change, a failing copy
+to user space for CAN_RAW_XL_VCID_OPTS now returns the clamped option
+length together with -EFAULT, like the other socket options.
 
-The following allocations are accounted:
-
-- af_can: the CAN socket structures (e.g. struct isotp_sock contains
-  two DEFAULT_MAX_PDU_SIZE buffers), the CAN receivers of all CAN
-  protocols and the per-netns receive lists and statistics
-- bcm: the bcm_op structures and their frames/last_frames arrays
-- raw: the per-cpu uniq data and the CAN_RAW_FILTER filters
-- isotp: the TX buffer for PDUs > DEFAULT_MAX_PDU_SIZE
-- j1939: the SO_J1939_FILTER filters and the per device j1939_priv,
-  which is created by the first bind() to a CAN device
-
-memdup_sockptr() does not support memcg accounting, so the filters are
-allocated with the GFP_USER | __GFP_NOWARN flags of memdup_sockptr()
-plus __GFP_ACCOUNT and copied explicitly.
-
-The isotp RX buffer for PDUs > DEFAULT_MAX_PDU_SIZE is allocated in
-softirq context and is not accounted. It could be charged to the memory
-cgroup of the socket with set_active_memcg(), but a charge in atomic
-context can not reclaim memory. With GFP_ATOMIC the charge is forced,
-which allows a cgroup to exceed its limit by up to max_pdu_size per
-socket. Without __GFP_HIGH the allocation fails at the limit, so the
-reception of the PDU fails, and it loses the access to the atomic
-reserves on systems without a memory limit as well. This buffer is only
-used when the administrator has increased the max_pdu_size module
-parameter. The j1939 RX sessions are allocated in softirq context and
-can not be attributed to a single process, as their data is delivered
-to all matching sockets.
-
-The j1939 TX sessions only exist for the duration of a transfer and the
-can-gw jobs require CAP_NET_ADMIN in the initial user namespace, so
-they are not changed. The local j1939 ECUs created by bind() are
-allocated with BH disabled and their number is limited by the number of
-bound j1939 sockets, which are accounted. Temporary buffers that are
-freed before the syscall returns are not accounted either.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20260707-bcm_fixes-v5-0-c3c74f8d8ff7@hartkopp.net
-Reported-by: Zihan Xi <zihanx@nebusec.ai>
-Closes: https://lore.kernel.org/linux-can/cover.1793089479.git.zihanx@nebusec.ai/
-Link: https://lore.kernel.org/linux-can/350df96b-5f69-490e-b39e-ed6e9bca4754@hartkopp.net/
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-3-9048c0f3919d@hartkopp.net
+Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-1-9048c0f3919d@hartkopp.net
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- net/can/af_can.c       | 12 +++++++-----
- net/can/bcm.c          | 10 +++++-----
- net/can/isotp.c        |  9 +++++++--
- net/can/j1939/main.c   |  2 +-
- net/can/j1939/socket.c | 12 +++++++++---
- net/can/raw.c          | 14 ++++++++++----
- 6 files changed, 39 insertions(+), 20 deletions(-)
+ net/can/raw.c | 64 ++++++++++++++++++++++++++-------------------------
+ 1 file changed, 33 insertions(+), 31 deletions(-)
 
-diff --git a/net/can/af_can.c b/net/can/af_can.c
-index 0f3051a61aab..6f958c2bb49d 100644
---- a/net/can/af_can.c
-+++ b/net/can/af_can.c
-@@ -155,7 +155,7 @@ static int can_create(struct net *net, struct socket *sock, int protocol,
- 
- 	sock->ops = cp->ops;
- 
--	sk = sk_alloc(net, PF_CAN, GFP_KERNEL, cp->prot, kern);
-+	sk = sk_alloc(net, PF_CAN, GFP_KERNEL_ACCOUNT, cp->prot, kern);
- 	if (!sk) {
- 		err = -ENOMEM;
- 		goto errout;
-@@ -830,14 +830,16 @@ EXPORT_SYMBOL(can_proto_unregister);
- static int can_pernet_init(struct net *net)
- {
- 	spin_lock_init(&net->can.rcvlists_lock);
--	net->can.rx_alldev_list = kzalloc_obj(*net->can.rx_alldev_list);
-+	net->can.rx_alldev_list = kzalloc_obj(*net->can.rx_alldev_list,
-+					      GFP_KERNEL_ACCOUNT);
- 	if (!net->can.rx_alldev_list)
- 		goto out;
- 	spin_lock_init(&net->can.rx_alldev_list->lock);
--	net->can.pkg_stats = kzalloc_obj(*net->can.pkg_stats);
-+	net->can.pkg_stats = kzalloc_obj(*net->can.pkg_stats, GFP_KERNEL_ACCOUNT);
- 	if (!net->can.pkg_stats)
- 		goto out_free_rx_alldev_list;
--	net->can.rcv_lists_stats = kzalloc_obj(*net->can.rcv_lists_stats);
-+	net->can.rcv_lists_stats = kzalloc_obj(*net->can.rcv_lists_stats,
-+					       GFP_KERNEL_ACCOUNT);
- 	if (!net->can.rcv_lists_stats)
- 		goto out_free_pkg_stats;
- 
-@@ -919,7 +921,7 @@ static __init int can_init(void)
- 	pr_info("can: controller area network core\n");
- 
- 	rcv_cache = kmem_cache_create("can_receiver", sizeof(struct receiver),
--				      0, 0, NULL);
-+				      0, SLAB_ACCOUNT, NULL);
- 	if (!rcv_cache)
- 		return -ENOMEM;
- 
-diff --git a/net/can/bcm.c b/net/can/bcm.c
-index dc9e2890490a..f3d93a203071 100644
---- a/net/can/bcm.c
-+++ b/net/can/bcm.c
-@@ -1161,7 +1161,7 @@ static int bcm_tx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
- 	} else {
- 		/* insert new BCM operation for the given can_id */
- 
--		op = kzalloc(OPSIZ, GFP_KERNEL);
-+		op = kzalloc(OPSIZ, GFP_KERNEL_ACCOUNT);
- 		if (!op)
- 			return -ENOMEM;
- 
-@@ -1178,7 +1178,7 @@ static int bcm_tx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
- 		if (msg_head->nframes > 1) {
- 			op->frames = kmalloc_array(msg_head->nframes,
- 						   op->cfsiz,
--						   GFP_KERNEL);
-+						   GFP_KERNEL_ACCOUNT);
- 			if (!op->frames) {
- 				kfree(op);
- 				return -ENOMEM;
-@@ -1409,7 +1409,7 @@ static int bcm_rx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
- 
- 	} else {
- 		/* insert new BCM operation for the given can_id */
--		op = kzalloc(OPSIZ, GFP_KERNEL);
-+		op = kzalloc(OPSIZ, GFP_KERNEL_ACCOUNT);
- 		if (!op)
- 			return -ENOMEM;
- 
-@@ -1424,7 +1424,7 @@ static int bcm_rx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
- 			/* create array for CAN frames and copy the data */
- 			op->frames = kmalloc_array(msg_head->nframes,
- 						   op->cfsiz,
--						   GFP_KERNEL);
-+						   GFP_KERNEL_ACCOUNT);
- 			if (!op->frames) {
- 				kfree(op);
- 				return -ENOMEM;
-@@ -1433,7 +1433,7 @@ static int bcm_rx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
- 			/* create and init array for received CAN frames */
- 			op->last_frames = kcalloc(msg_head->nframes,
- 						  op->cfsiz,
--						  GFP_KERNEL);
-+						  GFP_KERNEL_ACCOUNT);
- 			if (!op->last_frames) {
- 				kfree(op->frames);
- 				kfree(op);
-diff --git a/net/can/isotp.c b/net/can/isotp.c
-index 80ea1f168adb..f8bf62ca1eb1 100644
---- a/net/can/isotp.c
-+++ b/net/can/isotp.c
-@@ -609,7 +609,12 @@ static int isotp_rcv_ff(struct sock *sk, struct canfd_frame *cf, int ae)
- 	if (so->rx.len + ae + off + ff_pci_sz < so->rx.ll_dl)
- 		return 1;
- 
--	/* PDU size > default => try max_pdu_size */
-+	/* PDU size > default => try max_pdu_size
-+	 *
-+	 * This buffer is not accounted to a memory cgroup: In softirq
-+	 * context the charge would either have to be forced beyond the
-+	 * limit of the cgroup or the reception would fail at the limit.
-+	 */
- 	if (so->rx.len > so->rx.buflen && so->rx.buflen < max_pdu_size) {
- 		u8 *newbuf = kmalloc(max_pdu_size, GFP_ATOMIC);
- 
-@@ -1194,7 +1199,7 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
- 
- 	/* PDU size > default => try max_pdu_size */
- 	if (size > so->tx.buflen && so->tx.buflen < max_pdu_size) {
--		u8 *newbuf = kmalloc(max_pdu_size, GFP_KERNEL);
-+		u8 *newbuf = kmalloc(max_pdu_size, GFP_KERNEL_ACCOUNT);
- 
- 		if (newbuf) {
- 			so->tx.buf = newbuf;
-diff --git a/net/can/j1939/main.c b/net/can/j1939/main.c
-index d9384cf0e356..77adb817b36c 100644
---- a/net/can/j1939/main.c
-+++ b/net/can/j1939/main.c
-@@ -128,7 +128,7 @@ static struct j1939_priv *j1939_priv_create(struct net_device *ndev)
- {
- 	struct j1939_priv *priv;
- 
--	priv = kzalloc_obj(*priv);
-+	priv = kzalloc_obj(*priv, GFP_KERNEL_ACCOUNT);
- 	if (!priv)
- 		return NULL;
- 
-diff --git a/net/can/j1939/socket.c b/net/can/j1939/socket.c
-index 1d4af472de4a..e20f5ae41bd3 100644
---- a/net/can/j1939/socket.c
-+++ b/net/can/j1939/socket.c
-@@ -716,9 +716,15 @@ static int j1939_sk_setsockopt(struct socket *sock, int level, int optname,
- 				return -EINVAL;
- 
- 			count = optlen / sizeof(*filters);
--			filters = memdup_sockptr(optval, optlen);
--			if (IS_ERR(filters))
--				return PTR_ERR(filters);
-+			filters = kmalloc(optlen, GFP_USER | __GFP_NOWARN |
-+					  __GFP_ACCOUNT);
-+			if (!filters)
-+				return -ENOMEM;
-+
-+			if (copy_from_sockptr(filters, optval, optlen)) {
-+				kfree(filters);
-+				return -EFAULT;
-+			}
- 
- 			for (f = filters, c = count; c; f++, c--) {
- 				f->name &= f->name_mask;
 diff --git a/net/can/raw.c b/net/can/raw.c
-index a89565317c6c..31bb02d8347e 100644
+index 079df62fe7ce..a89565317c6c 100644
 --- a/net/can/raw.c
 +++ b/net/can/raw.c
-@@ -418,7 +418,7 @@ static int raw_init(struct sock *sk)
- 	ro->join_filters     = 0;
+@@ -103,7 +103,7 @@ struct raw_sock {
+ 	struct can_filter dfilter; /* default/single filter */
+ 	struct can_filter *filter; /* pointer to filter(s) */
+ 	struct uniqframe __percpu *uniq;
+-	struct mutex conf_lock; /* protects bind, filters and setsockopt */
++	struct mutex conf_lock; /* protects bind, filters and sockopts */
+ };
  
- 	/* alloc_percpu provides zero'ed memory */
--	ro->uniq = alloc_percpu(struct uniqframe);
-+	ro->uniq = alloc_percpu_gfp(struct uniqframe, GFP_KERNEL_ACCOUNT);
- 	if (unlikely(!ro->uniq))
- 		return -ENOMEM;
+ static LIST_HEAD(raw_notifier_list);
+@@ -818,9 +818,13 @@ static int raw_getsockopt(struct socket *sock, int level, int optname,
+ {
+ 	struct sock *sk = sock->sk;
+ 	struct raw_sock *ro = raw_sk(sk);
+-	int flag;
++	union {
++		can_err_mask_t err_mask;
++		int flag;
++		struct can_raw_vcid_options vcid_opts;
++	} val;
+ 	int len;
+-	void *val;
++	int err = 0;
  
-@@ -762,9 +762,15 @@ static int raw_setsockopt(struct socket *sock, int level, int optname,
+ 	if (level != SOL_CAN_RAW)
+ 		return -EINVAL;
+@@ -828,10 +832,8 @@ static int raw_getsockopt(struct socket *sock, int level, int optname,
+ 	if (len < 0)
+ 		return -EINVAL;
  
- 		if (count > 1) {
- 			/* filter does not fit into dfilter => alloc space */
--			filter = memdup_sockptr(optval, optlen);
--			if (IS_ERR(filter))
--				return PTR_ERR(filter);
-+			filter = kmalloc(optlen, GFP_USER | __GFP_NOWARN |
-+					 __GFP_ACCOUNT);
-+			if (!filter)
-+				return -ENOMEM;
+-	switch (optname) {
+-	case CAN_RAW_FILTER: {
++	if (optname == CAN_RAW_FILTER) {
+ 		struct can_filter *filter = NULL;
+-		int err = 0;
+ 
+ 		mutex_lock(&ro->conf_lock);
+ 		if (ro->count > 0) {
+@@ -865,72 +867,72 @@ static int raw_getsockopt(struct socket *sock, int level, int optname,
+ 			opt->optlen = len;
+ 		return err;
+ 	}
 +
-+			if (copy_from_sockptr(filter, optval, optlen)) {
-+				kfree(filter);
-+				return -EFAULT;
-+			}
- 		} else if (count == 1) {
- 			if (copy_from_sockptr(&sfilter, optval, sizeof(sfilter)))
- 				return -EFAULT;
++	/* Read the option value under ro->conf_lock and copy it to user
++	 * space after mutex_unlock(), see raw_setsockopt().
++	 */
++	mutex_lock(&ro->conf_lock);
++
++	switch (optname) {
+ 	case CAN_RAW_ERR_FILTER:
+ 		if (len > sizeof(can_err_mask_t))
+ 			len = sizeof(can_err_mask_t);
+-		val = &ro->err_mask;
++		val.err_mask = ro->err_mask;
+ 		break;
+ 
+ 	case CAN_RAW_LOOPBACK:
+ 		if (len > sizeof(int))
+ 			len = sizeof(int);
+-		flag = ro->loopback;
+-		val = &flag;
++		val.flag = ro->loopback;
+ 		break;
+ 
+ 	case CAN_RAW_RECV_OWN_MSGS:
+ 		if (len > sizeof(int))
+ 			len = sizeof(int);
+-		flag = ro->recv_own_msgs;
+-		val = &flag;
++		val.flag = ro->recv_own_msgs;
+ 		break;
+ 
+ 	case CAN_RAW_FD_FRAMES:
+ 		if (len > sizeof(int))
+ 			len = sizeof(int);
+-		flag = ro->fd_frames;
+-		val = &flag;
++		val.flag = ro->fd_frames;
+ 		break;
+ 
+ 	case CAN_RAW_XL_FRAMES:
+ 		if (len > sizeof(int))
+ 			len = sizeof(int);
+-		flag = ro->xl_frames;
+-		val = &flag;
++		val.flag = ro->xl_frames;
+ 		break;
+ 
+-	case CAN_RAW_XL_VCID_OPTS: {
+-		int err = 0;
+-
++	case CAN_RAW_XL_VCID_OPTS:
+ 		/* user space buffer to small for VCID opts? */
+ 		if (len < sizeof(ro->raw_vcid_opts)) {
+ 			/* return -ERANGE and needed space in optlen */
+ 			err = -ERANGE;
+ 			opt->optlen = sizeof(ro->raw_vcid_opts);
+ 		} else {
+-			if (len > sizeof(ro->raw_vcid_opts))
+-				len = sizeof(ro->raw_vcid_opts);
+-			if (copy_to_iter(&ro->raw_vcid_opts, len,
+-					 &opt->iter_out) != len)
+-				err = -EFAULT;
++			len = sizeof(ro->raw_vcid_opts);
++			val.vcid_opts = ro->raw_vcid_opts;
+ 		}
+-		if (!err)
+-			opt->optlen = len;
+-		return err;
+-	}
++		break;
++
+ 	case CAN_RAW_JOIN_FILTERS:
+ 		if (len > sizeof(int))
+ 			len = sizeof(int);
+-		flag = ro->join_filters;
+-		val = &flag;
++		val.flag = ro->join_filters;
+ 		break;
+ 
+ 	default:
+-		return -ENOPROTOOPT;
++		err = -ENOPROTOOPT;
+ 	}
+ 
++	mutex_unlock(&ro->conf_lock);
++
++	if (err)
++		return err;
++
+ 	opt->optlen = len;
+-	if (copy_to_iter(val, len, &opt->iter_out) != len)
++	if (copy_to_iter(&val, len, &opt->iter_out) != len)
+ 		return -EFAULT;
+ 	return 0;
+ }
 -- 
 2.53.0
 
