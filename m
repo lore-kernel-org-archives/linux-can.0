@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796895144;
-	b=HIvoThwBVfA+JP2g0ty8p8cWCoudXw8l1b8NIZBUfa/idGkYNukopfYsIWROdcCui+rZ
-	 zylh+s2fzlFpD5vkgXzY+Wsa8jBxAAPldhjvV5pAfzS4antleUkTgIOzgnzuC3uWdXOvo
-	 Y1qu+a0JFXVPhQke5TFSZsQ+GRZua3MYgJFpFOHvDRd0GoVGzxNN4eudEcJ3Puzxz2q++
-	 i7o1LBa9Uh2xZOBxQtcLd5RSPMa8s9qesqiufl+9wDabsX6n1B7MhiWjSvQxRI4QZpKxb
-	 QhRYaynnL5TWEjclWOKc8rfgESEDt+5ptyo1soahpUVDzJdVjEQGd8SMO8xyJ/cVChQ==
+	t=1796895136;
+	b=YCSXMV8REqx2O5Ad5i77N8K0aUw94vnaQHIb09V6MwwBEH8EFvwllGd0dIqnFyzS+DNU
+	 iSdbQe92Y4IwCG0/dUa00dzC2bZi6bbHDebvdg/Xb6pyy5w8r7oU8yA0wfp15t7OC+RBS
+	 plcQSqWq7+JR6veo2Nc8aNMrqNfqbdCWP0hcoDvJB9AUe3YvIOj6jpEbY3yy2mrEAjOCn
+	 h2JpNT45t92cla2HszKOJHSyiaQvckFqEwKirY4A7R4Vk7+OeC1sCSFjF2yKKwDDfntjZ
+	 wj5xOdcD+DLtMnysThEreRGKzH2ar51n/gLl2KyRhR+zLelH86s6SMKvw4HAsCo4HKg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796895144;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796895136;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+kms24XYJRhdu3cXtoHt1fAQ4tn3XSV3Zwgxo6CLE7Q=;
-	b=DJteHEsZYTWPvZ+3kuzNQK0SFDGt+00WbZxN0P+Kbfz2dO04Q/uOc/yYYayUbSlLZDNR
-	 lJVn+kDcKtgvRpW1ETnbjFiB07QsM7Lfirs1AzC96yU6ulmCDW9reLmBTtksxmyU6gQyJ
-	 LJ40EiBCdgjhuHFaRE+ntqiWhDMZDIeiqXaOJq/CdFHr7+8LXI+r4sh73v7Q0z/8q3Bsv
-	 4dZxVUPLpYhSHBa1q3w3jwbLACZoOoKEymCSNpqMrpBUf2LS67dcf5DlqVqmP39F6iNbT
-	 OS4RRu7dRiguTxqnfe3+t97l5e0FvKDAr0HIIRc5hXGoPiEGEQaJS0fKBetc/wpGi0w==
+	bh=sI93GmlAJom1VfXdz+UgsRsC6Dk6NjekZQUkoReCGM4=;
+	b=kKw+/kJv/m7Mwrg5oUu05Vsk516K2CkzhU3Tm/yUA13J8GidggdUEZVVdWXWe/ehW6oQ
+	 8Z3rv1GU6MI9Od36q9CQ8NLitfYDR8D9fkig0TfpCHb3iK1HyqzYxVGTpvOUsZDEP2mL3
+	 vJYQ7Vbj6j0FcY0a49z5+zFoR8msr8uD9FrMYC8I8O46Ud3qxVBDOkcxuxblbzrvKW18c
+	 7rJVn1j1vMQpEPlj+HrEIn2+lZkjIvnHEZ5BUdSJ33BWgAJE8tFCfmePHcI3m3YHewuKX
+	 M0ohH4E3LNG4hlXEmEUt0NVX43JZ0BbVWqxeeVRizQBLXhQ4A3i8e7198nZAzr5upUw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=OB5z9MK8;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="H/c9+YIL";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3084E606A69B;
-	Thu, 10 Dec 2026 09:32:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3084E606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D160D606A32E;
+	Thu, 10 Dec 2026 09:32:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D160D606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=OB5z9MK8
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=H/c9+YIL
 Received: from pengutronix.de (p20030102af17cb009256b99205af552d.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:9256:b992:5af:552d])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 2B42B205C9B;
-	Thu, 10 Dec 2026 10:32:20 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 72BE1200F45;
+	Thu, 10 Dec 2026 10:32:13 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796895140;
+	s=20260414; t=1796895133;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=+kms24XYJRhdu3cXtoHt1fAQ4tn3XSV3Zwgxo6CLE7Q=;
-	b=OB5z9MK8iSnebJcRu2HYyNTymhKdpHLV2EYIE6Uyl4dv094XsHHzQF38rYY5LfqADblxHr
-	QT4/Jj+Hu5pAtZLICU3Zj/8LZ96nqaPOundL3HQIoANfro40iRi3miDn7nTVhWvy9jhwZi
-	L3pUuhDMgg4pmm1kNR6+zxnFuQNChUYKohyV6Q4OXrFAYnSBHkTj1A3X/HyZzRcDeX3ars
-	a/bbWiCCVBJSr6rACpydD9IPYf/elq8DFbLl2TVeQdFKNbA8naMLa0b11ad24ddsNZ5RoN
-	+N7PEJ5QUlqKOFPGUdaWVuBHd0piHyAsY0iBpRg9MsYSNhvGkeS2poXLIpvy5w==
+	bh=sI93GmlAJom1VfXdz+UgsRsC6Dk6NjekZQUkoReCGM4=;
+	b=H/c9+YILU/InB81gQrjs4NfQW+iaIEuXIoAq5DcQS3NW29RNt1wIK1l/QGJWQANhav5+Kd
+	GiYFCFyLdPNPpzbeOB82QN/ooqbfiG5YvFx83507yr0jwmRqDfXpLdsxFFR96kdKMO2bRP
+	yk8o+KrxvkAgQyzRvnS2KOP9Dn+p7zWzUvzsTMmY8VPrzNrc8u2YhJzL+Uu8UY314HNwWk
+	7VVS38964+hG+7q7vdgg8FccpkYxDzOPT0v5OPlPAUK5fLEvr0pk8kbtsKph5bQAXHy+yF
+	czrZZepNSiBJ7VntNhBtvU84Mosge+DPzTx+kCn0wvh++d2fO0nA98hD/zikLQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796895140;
+	s=20260414; t=1796895133;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=+kms24XYJRhdu3cXtoHt1fAQ4tn3XSV3Zwgxo6CLE7Q=;
-	b=B5AfRVGniXLCy0kFGdtat0kxYtZ3xV6L2I734NfxfLYUDASREN44D4zPMnwDMuPwWJHxYn
-	Q9++jvJnmFGe7SCRs7a2oBXNbnbOef7Or5vO36dOmvK+unyPQQT7YL7lEyJZNeCUiTYxpz
-	pCvqksgo3ZtWHP0S91uYNSH6jzQ3MeZg1UJPh8gkNDAKLiYfseVc2h5LldORxXlHtYAIt6
-	f7LWC7KzgL24KK1DWOXRo7yF5l+ox+FTqp/vzFS5dILRybGaTdJ85Cd9yFw6QkPoGqU6W2
-	aEYe6Sf+8RYnjCmwbIs8+XtVek1MbYEpWoRQj00hnfj2uzzffPMhvuZ5xZ3xRQ==
+	bh=sI93GmlAJom1VfXdz+UgsRsC6Dk6NjekZQUkoReCGM4=;
+	b=ZvCFWHvLv6pWtJLEzreK/TMjp2nLPrqQtX5ZlGEGQ4OOSR0QJMmzH9K4h6i8KlMoWp2O0U
+	lC9v/R3mwh8yXiMARJW3wi9kfF+uVZJ+Fawn+2gH1+ZZHqC8hukdoJeDDGfSTKreEZvnuo
+	kr92vPMLoZHSAS3GXPYpzHEcta0JwDKnnX8O8KAONtdCNMo1Nuik3FJx80+wNJMkdP+YCv
+	uQ7fs1SsfMhGp46C/x2PxJfp86f8dRE3xDGhBkYfIuaaaaGCkxGhEBwRCx44SQKgvScfDR
+	OluYjeg/GVWb2DyZ4sbnjeB8+ds7S+w3b58Z26sEpBhtMuFghAStxEbMY3O9rg==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796895140; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796895133; a=rsa-sha256;
 	cv=none;
-	b=XQ0ZqpfE4zAxtCPGx4m7b7HEiRCs/Dd/pQ1xGCtGONkIrsWSi1Ta4QCZMR7GcP2EV1W2C4
-	EiVCmajW/m5LKZvTmYFn01XBAMVJw9s5ZGkih7PmvVAmRTct8JPtxh3DprbAJToZKv3fxQ
-	3lq4HPoi0STv8dN55Ioduj0kZz1ZZeSUb+y+0Y7lo4BJBJECTpxs4MiZWAgCyKP8JJwX60
-	bc8O3PTIS8UUG4QuMNulDta5zz+XP1l+SKe2yk6Gt0rncxUGrhsHcV/XrPJZhgaIHMIqEn
-	sg9dLDkKYURUaifWl/1hs2TpCvdw0o3RDDC9H5S+rx7AnTKlD4tVrq4eNaaM/w==
+	b=ZvguO/jW+bNVoZuHGSkduAUu537iVdCw3oXFNyXQP9nucB0WaDNTeXCpB0KwBon7rfEesn
+	7yY69bL4g3ctf+jCLfGkP1vzoEuKfYmQefiuGYbxtFW3oteqgLkkKLidOiMU1M7DASKWS6
+	2UDBX1hWMPBYKnQMlNNb5t2fnkcd7Q7AfcBS6JKXTRMEWF0Vi9eIcTW7MOLWAUOzlGBb70
+	DE4mGCStlQYNVafz4pUGwENo8E+X4TErLsPdmgdKvW7g6+JLxzi0DtlqGqaI+1ZogeUh/7
+	8TwdUrhGYmjC4KFlVCnkBBZ/J9eNa3TeHFusrX1lQUOUIgI2g4ZrmIFbYpeN1g==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -79,10 +79,11 @@ Cc: davem@davemloft.net,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 33/33] can: isotp: introduce CAN_ISOTP_MIN_TX_DL
-Date: Thu, 10 Dec 2026 10:28:05 +0100
-Message-ID: <20261210093211.3771009-34-mkl@pengutronix.de>
+Subject: [PATCH net-next 01/33] selftests: can: install net/lib.sh with the CAN tests
+Date: Thu, 10 Dec 2026 10:27:33 +0100
+Message-ID: <20261210093211.3771009-2-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261210093211.3771009-1-mkl@pengutronix.de>
 References: <20261210093211.3771009-1-mkl@pengutronix.de>
@@ -97,67 +98,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Oliver Hartkopp <socketcan@hartkopp.net>
+From: Oleksij Rempel <o.rempel@pengutronix.de>
 
-The minimum TX_DL value is 8 and the CAN_MAX_DLEN is also 8.
-To not mix the intention and context of the defines introduce a separate
-CAN_ISOTP_MIN_TX_DL definition to perform TX_DL related checks.
+Add ../lib.sh and ../lib/sh/*.sh to TEST_INCLUDES. net/lib.sh sources
+lib/sh/defer.sh. The install needs lib.sh and the lib/sh scripts.
 
-Use CAN_ISOTP_MIN_TX_DL where a TX_DL or LL_DL value is checked and keep
-CAN_MAX_DLEN for the checks of the CAN_DL of a CAN frame.
+test_raw_filter.sh sources ../lib.sh, but the Makefile does not install
+lib.sh. A full selftest install works, because the net tests install
+lib.sh. An install of only net/can does not work. The installed
+test_raw_filter.sh cannot find lib.sh.
 
-Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-24-9048c0f3919d@hartkopp.net
+Found by installing the tests with "make TARGETS=net/can install". With
+this change the installed test_raw_filter.sh runs.
+
+Fixes: 77442ffa83e8 ("selftests: can: Import tst-filter from can-tests")
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Link: https://patch.msgid.link/20261130-j1939-selftests-v7-1-2491693ccb8d@pengutronix.de
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- include/uapi/linux/can/isotp.h | 6 +++++-
- net/can/isotp.c                | 6 +++---
- 2 files changed, 8 insertions(+), 4 deletions(-)
+ tools/testing/selftests/net/can/Makefile | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/include/uapi/linux/can/isotp.h b/include/uapi/linux/can/isotp.h
-index 8b1cf7cc68ca..a4a325f0053e 100644
---- a/include/uapi/linux/can/isotp.h
-+++ b/include/uapi/linux/can/isotp.h
-@@ -159,10 +159,14 @@ struct can_isotp_ll_options {
-  * rejected with -EINVAL.
-  */
+diff --git a/tools/testing/selftests/net/can/Makefile b/tools/testing/selftests/net/can/Makefile
+index 5b82e60a03e7..3adaa13dcbfa 100644
+--- a/tools/testing/selftests/net/can/Makefile
++++ b/tools/testing/selftests/net/can/Makefile
+@@ -6,6 +6,8 @@ CFLAGS += -Wall -Wl,--no-as-needed -O2 -g -I$(top_srcdir)/usr/include $(KHDR_INC
  
-+/* minimum TX_DL value (link layer data length of a Classical CAN frame) */
+ TEST_PROGS := test_raw_filter.sh
+ 
++TEST_INCLUDES := ../lib.sh $(wildcard ../lib/sh/*.sh)
 +
-+#define CAN_ISOTP_MIN_TX_DL		CAN_MAX_DLEN
-+
- /* link layer default values => make use of Classical CAN frames */
+ TEST_GEN_FILES := test_raw_filter
  
- #define CAN_ISOTP_DEFAULT_LL_MTU	CAN_MTU
--#define CAN_ISOTP_DEFAULT_LL_TX_DL	CAN_MAX_DLEN
-+#define CAN_ISOTP_DEFAULT_LL_TX_DL	CAN_ISOTP_MIN_TX_DL
- #define CAN_ISOTP_DEFAULT_LL_TX_FLAGS	0
- 
- /*
-diff --git a/net/can/isotp.c b/net/can/isotp.c
-index 0dddc39f3ac2..4032f83bf36a 100644
---- a/net/can/isotp.c
-+++ b/net/can/isotp.c
-@@ -631,8 +631,8 @@ static void isotp_rcv_ff(struct sock *sk, struct canfd_frame *cf, int ae)
- 	}
- 
- 	/* the PDU must not fit into a SF (FF_DLmin) */
--	if (so->rx.ll_dl == CAN_MAX_DLEN)
--		sf_max = CAN_MAX_DLEN - SF_PCI_SZ4 - ae;
-+	if (so->rx.ll_dl == CAN_ISOTP_MIN_TX_DL)
-+		sf_max = CAN_ISOTP_MIN_TX_DL - SF_PCI_SZ4 - ae;
- 	else
- 		sf_max = so->rx.ll_dl - SF_PCI_SZ8 - ae;
- 
-@@ -1261,7 +1261,7 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
- 	}
- 
- 	/* take care of a potential SF_DL ESC offset for TX_DL > 8 */
--	off = (so->tx.ll_dl > CAN_MAX_DLEN) ? 1 : 0;
-+	off = (so->tx.ll_dl > CAN_ISOTP_MIN_TX_DL) ? 1 : 0;
- 
- 	/* does the given data fit into a single frame for SF_BROADCAST? */
- 	if ((isotp_bc_flags(so) == CAN_ISOTP_SF_BROADCAST) &&
+ include ../../lib.mk
+
+base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
 -- 
 2.53.0
 
