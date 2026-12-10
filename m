@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796895139;
-	b=NZ9fJHrMqkL13cjfZQaw+VU7MGYwy0SL6LjBBNY8mJpR0Blqlr2NkTipIM5FhfKxxowJ
-	 P4AW/+NzR8v0fsvQp90IbfjXMFzNiUDSeyVv2Zs9WJnQkrJAjYdpYBS0jUJvI9a3qyS8D
-	 px4E3BD/bfkdDgdq71CMRf7dE4zRTXsQl9v20bxE9xFa0nXi0gkp23uPmIzZYJTkG2kNi
-	 sYfC0ffgHUYxoRrDdFzdo9aAkL16X5GlHm8TFWn2GTDwMO5mmSgEoNnCnY3mj9xqapaEo
-	 ieWViZx3eEvyl0yhgzkC5f0CWO/xs2MaZ8IGbDzs8tqD2+v27XAEEN7WGtYYmB1dHiw==
+	b=aoj3oxSArFzlFAHkRoP5gqn1SX1q/dhrnFihxOjDsvSAxiWd69e9u61Z18Pz+NofNNlG
+	 tn0mTePuId6ybUf7CLSvYgyyr1aGOmyhhS24iAmYFZVV2y+sCVq2vW9KpJpOuWptRydEI
+	 Sxa6B5dTVJLrXc0sWr+nrYoj+3P4RG54SJGM401dG9mVOFcubZdbu3eh9AvIQIqoJY+fN
+	 cJgVDdpldk8NgEeUhvOtjuUuKrgkrFTFlJR48ZDgY0jLxr5az0vuaaH0bVyPwy31DleJJ
+	 WTVEtq9Gu1dhRd4GZw+IUEIPcagLIutmnfizJxlvznoBzhqZnciEalP/gFidrkotUkA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796895139;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=2Hs3QYKlHKFblazfHdEO/nv8a/2notdj9pcEYmCal+8=;
-	b=4kxHnxcNCP8zWfswILzJjYlNHbDV2pfHKBKDoqNGyFonGO06169D1GSfSKmfbY4EZbYD
-	 F0u7hI4Q31ow6CC/VvkzliDH4HfY1iqXGfh56y4hfmEzgcvc1pkVvn4g+EbN7VlIFcfaV
-	 iXYQz3UgJt5a+ISb3zyWwVhx6p8YpTlEoOXY4IixfNI+DTdMhXkqaVeMYjhjpxEC3Yw9I
-	 xk8iShl3zi1ZglaWBRNzr0MVPEIN+oPIudRdjxwtCyVCCsjXFl3pbkJO6m3agH25CPKDn
-	 u8l4NNHYMFZKC6+2sdcTsvEG6v/AtpFSJHwTMYKpxwwX7KWVe7vJ0KD2eN3TWDNPi4g==
+	bh=6Bie6noR3VGNp59Yo6m9K2a6elpLpZHRC4spmud23CM=;
+	b=FG9a7g3e6YXswyoctWXCsM96qWDB7Pbhds5IPuBzCHU1v1GSjcV+41o/Tb7OBqtjOs0o
+	 HCnT0+3Zf+3BARVAmpinQ24DLEL8s0wehWGbJPFF/lgvaBUQDZtBVkCYox52KGFSznp84
+	 YyFKycfOQKE9FRfvQgmrgUBuu9E0sBEDNG4rtZVmwP4TrwdiUUg2kYAHdiqc8Bru/AUJD
+	 yMQHuKTKwDyG0bPR+MSwqB35cxDJvAIi2e+EmE/S56X6C+N7bcwGEMp5f3n2JgbSWe3kq
+	 Z0KgsXvtcfmyFs7/hkS7G1wrEJsgE32Id/N7u4e78BdTf6TjJKkZm3J+a3MYMXbn5/A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=DuaQGOF+;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Hofr4N7l;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96A9B606A68B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEAB9606A31A;
 	Thu, 10 Dec 2026 09:32:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96A9B606A68B
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEAB9606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=DuaQGOF+
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Hofr4N7l
 Received: from pengutronix.de (p20030102af17cb009256b99205af552d.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:9256:b992:5af:552d])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8EC56205C63;
-	Thu, 10 Dec 2026 10:32:14 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CE44A205C71;
+	Thu, 10 Dec 2026 10:32:15 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796895134;
+	s=20260414; t=1796895136;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=2Hs3QYKlHKFblazfHdEO/nv8a/2notdj9pcEYmCal+8=;
-	b=DuaQGOF+3bIGnS5vOC2kWr4gqDeYcov583y2KkmbiFvMUUSnxSpTWUWda9n9C7M0PuLhFg
-	fJlPwkixheEIyFLLsMtXZThB9JrHPR0A1JNJ0It7uyvfZNpZPPqCobCB0YDnhqWoHuWSyv
-	PvZ/ETFEZZ7C4tRS1srhhOFzwbuelKsrS/tSDHQbh5B6QMJ7SLFA6hOOJEPm3o430Uyenv
-	85YAU/3CsI2q2HLwS8ujAg138Ex4lTOk3qYSRLh5P/2y+3ZnrOivUr5RKnmDqd67Bccqnb
-	cJVTMSs9RCdHr/F/ChPdfn4NROUNQj+w+XPzMFs4GmcwkMGQsS54ShIEUBEX4Q==
+	bh=6Bie6noR3VGNp59Yo6m9K2a6elpLpZHRC4spmud23CM=;
+	b=Hofr4N7lfcxmDFcR/XogvN+0Ma7zGCtIAxvJODR90V4gXKnneAtg7XA0bHb1BVzITwcLJo
+	AkHk7+MRX/YsfGV7b4hicv+d0mfbRJumwwQCOYhrzOv5pCEn1F8qHFYDo/KkG/mspjgRk8
+	j3cCgu7gL/RQNFFXYZSpROEAKFiXH60cn9bbZOEimh3Kf5zmrofdNpBf1nZP/7Ezs+uJ4m
+	PY4sbySXoU1GwbqlkcKut9v9HiIdLQo1MPytu8VQCl/f5XB6uR0MIOupUvPCoAdCUg64xO
+	o9Oq1hRlwv53OubRHGYAhbcWP//sbrPPyBYLB+wZs+fgCZaN6l6p7QKpOtSE5g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796895134;
+	s=20260414; t=1796895136;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=2Hs3QYKlHKFblazfHdEO/nv8a/2notdj9pcEYmCal+8=;
-	b=OpG02dGIm3fmzLWnfHW1ryv6y9MLpMhc3BqGalsceAteGhTnW828fAFe7EghFA2y8K5Wst
-	N5qfajNj/7iJyEGdceCIGTYIdHm5+Sd+B1FAf4ucaL9WCm2BNypkSShP7aHN7FHOTr/l7P
-	e6tLKIlBPd68dWFNjkaGqsC1MpsKb2RgrZYGNxG+DOXUAAJ2i3XDmqBzwPTTllibN5JGI+
-	uuO6dNyXBdg5G9f1/JirQ73JAhFKOoSNIlV78PtdA9ZyfNC5D2Xztui8vZFsSBZqes4qbq
-	GmsgU75Qi3VfBb1NRT/MDCUPZSXKSxHZDNZGY0wJvaAyG1G4NdLOzXl4dwVPqg==
+	bh=6Bie6noR3VGNp59Yo6m9K2a6elpLpZHRC4spmud23CM=;
+	b=UQfuW3yF7DG8ZpDPnVilitNxgkX8utv0uIpjzS3gOsF36RK5z47vQco7J9zXegugR/oW80
+	pNvWK4491M7pAe/q9o2PuLq2iXjg0ZWLB1GfGvqEZ1oNZotuTbjTvw1PBDNNcRMgvUaIaE
+	9FyxEpI1vJUeBynLgEZZAyxPAQg3CLjVcwuUp7hshK55Fo2Je3j1BatoRxQMSSuus7WJCQ
+	AwITAyocEeO2tYJjbp0vYTsm7PGEu20bdDxGCm2Dj6+HYevOMNciCXSOpdLwvkMmxbgyTh
+	ICTUpIPATwL6iuqt/SRCD+YjKN22/TTI2fAiQI7Zq+c6w/rlkBObEBZQqEihOw==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796895134; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796895136; a=rsa-sha256;
 	cv=none;
-	b=Ewwh8xkA+X9peqCKI6jd8DaGug2F//X0KgiSrmjkoi21OG2NHEarmt5e16W6qONvBKQp2I
-	qXqhRLMWUjfdxts6t2W1CScqtYTxhX19ODr/bqTzohnlpJmDRxp5Y8hJyrr6+gSuUMBk7P
-	MNwlY+85dPIbPzUu7WPF2ycHo03PQnZMB+FqB28yvoqJdwC7eP/LYS5/fDCTcsg2Ri2Oc8
-	XtjlMlDlOnXPZntdnFWUfhKwILM0Rh6Qt+cej+Fryvu4uJkprghGCBi/DT9y8jp4Yg/tqY
-	/V40d8L1HmWg6sdbVRtoEkQdxf5+iDgoWLPDoV6ow935s0NItwrubxorPhclAg==
+	b=Z2qgVyxDGC2TYudkr1qB5x6kARXjqQhFhDmh9x+ZDRTqPIW4kIT3OgaTJPJftEHp94F8AZ
+	J707b4Myus1J1wsB+xBGYMjIJ+LNlQniNOZOFgZxwDirNjZcLYM98tkc0nRRqfFgl2ThMu
+	lBIh0BWWO67aSuCzzyJBDvDrjHtPfLwKqyOePKJOLNgifnlwyFYHcL27UJuj+kZ8y4GhwA
+	CKeykKGn7LF/URx/fgU/zmxLaPjopbNxgqhWfTGM04bg2Z2bx10pG+OZ1Jjoht53nMcC31
+	Zz3nJY+z4Z+yF+qGk9x9pnXyNGVh+KlzqijB8vYwR06LdGDudapHtgdRzqVdDw==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -79,11 +79,13 @@ Cc: davem@davemloft.net,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
+	Sashiko <sashiko-bot@kernel.org>,
+	Zihan Xi <zihanx@nebusec.ai>,
 	Oleksij Rempel <o.rempel@pengutronix.de>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 06/33] selftests: can: add J1939 wire-format tests against CAN_RAW
-Date: Thu, 10 Dec 2026 10:27:38 +0100
-Message-ID: <20261210093211.3771009-7-mkl@pengutronix.de>
+Subject: [PATCH net-next 12/33] can: enable memcg accounting for user triggered allocations
+Date: Thu, 10 Dec 2026 10:27:44 +0100
+Message-ID: <20261210093211.3771009-13-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261210093211.3771009-1-mkl@pengutronix.de>
 References: <20261210093211.3771009-1-mkl@pengutronix.de>
@@ -98,270 +100,278 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Oleksij Rempel <o.rempel@pengutronix.de>
+From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-Check J1939 single frames against a CAN_RAW socket in both directions,
-for PDU1 and PDU2, both with the DP bit set: the CAN id and payload of a
-J1939 send, and the payload, source address and PGN that the J1939
-socket gets for an injected frame.
+Unprivileged users can create CAN sockets and trigger allocations that
+stay in the kernel for the lifetime of the socket or of the related
+objects. E.g. each CAN_BCM RX_SETUP for a new CAN ID creates a bcm_op
+with optional frame arrays of up to 257 CAN FD frames and a CAN
+receiver, without requiring a CAN device (ifindex 0) and without a
+limit for the number of ops per socket.
 
-The base test sends between two J1939 sockets, so a CAN id encoding bug
-and a matching decoding bug in the kernel cancel out there. CAN_RAW does
-not use the J1939 code, so it checks each direction on its own.
+None of these allocations are accounted to the memory cgroup of the
+process that triggers them. So a process can bypass the memory limit
+of its cgroup, e.g. of a container or a systemd service, and exhaust
+the memory of the whole system. The OOM killer can not attribute this
+kernel memory to the responsible process either, which has nearly no
+RSS, and terminates unrelated processes instead.
 
-Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Link: https://patch.msgid.link/20261130-j1939-selftests-v7-6-2491693ccb8d@pengutronix.de
-[mkl: switch to static_assert()]
+Enable memcg accounting for these allocations, as it has been done for
+other objects that can be created by unprivileged users. This does not
+introduce any new CAN specific limit and does not make assumptions
+about the number of sockets, filters or BCM operations an application
+needs. The CAN related kernel memory is just charged to the cgroup of
+the allocating process, so that the memory limits which are already
+configured for this cgroup apply to it as well. Without a configured
+limit the behaviour is unchanged.
+
+A per socket limit for the number or the memory of the BCM operations,
+as suggested in the reports, does not bound the memory consumption, as
+a process can open many sockets and fork. Hard-coded limits can also
+break existing applications, e.g. one that monitors all 2048 SFF CAN
+IDs with individual RX operations, without a possibility to adjust
+them.
+
+The following allocations are accounted:
+
+- af_can: the CAN socket structures (e.g. struct isotp_sock contains
+  two DEFAULT_MAX_PDU_SIZE buffers), the CAN receivers of all CAN
+  protocols and the per-netns receive lists and statistics
+- bcm: the bcm_op structures and their frames/last_frames arrays
+- raw: the per-cpu uniq data and the CAN_RAW_FILTER filters
+- isotp: the TX buffer for PDUs > DEFAULT_MAX_PDU_SIZE
+- j1939: the SO_J1939_FILTER filters and the per device j1939_priv,
+  which is created by the first bind() to a CAN device
+
+memdup_sockptr() does not support memcg accounting, so the filters are
+allocated with the GFP_USER | __GFP_NOWARN flags of memdup_sockptr()
+plus __GFP_ACCOUNT and copied explicitly.
+
+The isotp RX buffer for PDUs > DEFAULT_MAX_PDU_SIZE is allocated in
+softirq context and is not accounted. It could be charged to the memory
+cgroup of the socket with set_active_memcg(), but a charge in atomic
+context can not reclaim memory. With GFP_ATOMIC the charge is forced,
+which allows a cgroup to exceed its limit by up to max_pdu_size per
+socket. Without __GFP_HIGH the allocation fails at the limit, so the
+reception of the PDU fails, and it loses the access to the atomic
+reserves on systems without a memory limit as well. This buffer is only
+used when the administrator has increased the max_pdu_size module
+parameter. The j1939 RX sessions are allocated in softirq context and
+can not be attributed to a single process, as their data is delivered
+to all matching sockets.
+
+The j1939 TX sessions only exist for the duration of a transfer and the
+can-gw jobs require CAP_NET_ADMIN in the initial user namespace, so
+they are not changed. The local j1939 ECUs created by bind() are
+allocated with BH disabled and their number is limited by the number of
+bound j1939 sockets, which are accounted. Temporary buffers that are
+freed before the syscall returns are not accounted either.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260707-bcm_fixes-v5-0-c3c74f8d8ff7@hartkopp.net
+Reported-by: Zihan Xi <zihanx@nebusec.ai>
+Closes: https://lore.kernel.org/linux-can/cover.1793089479.git.zihanx@nebusec.ai/
+Link: https://lore.kernel.org/linux-can/350df96b-5f69-490e-b39e-ed6e9bca4754@hartkopp.net/
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Link: https://patch.msgid.link/20261208-getsockopt-memcg-isotp-v8-3-9048c0f3919d@hartkopp.net
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- tools/testing/selftests/net/can/.gitignore    |   1 +
- tools/testing/selftests/net/can/Makefile      |   1 +
- .../selftests/net/can/test_j1939_wire.c       | 202 ++++++++++++++++++
- .../selftests/net/can/test_j1939_wire.sh      |   4 +
- 4 files changed, 208 insertions(+)
- create mode 100644 tools/testing/selftests/net/can/test_j1939_wire.c
- create mode 100755 tools/testing/selftests/net/can/test_j1939_wire.sh
+ net/can/af_can.c       | 12 +++++++-----
+ net/can/bcm.c          | 10 +++++-----
+ net/can/isotp.c        |  9 +++++++--
+ net/can/j1939/main.c   |  2 +-
+ net/can/j1939/socket.c | 12 +++++++++---
+ net/can/raw.c          | 14 ++++++++++----
+ 6 files changed, 39 insertions(+), 20 deletions(-)
 
-diff --git a/tools/testing/selftests/net/can/.gitignore b/tools/testing/selftests/net/can/.gitignore
-index 1a6e89cdceb4..6c6b18a9deda 100644
---- a/tools/testing/selftests/net/can/.gitignore
-+++ b/tools/testing/selftests/net/can/.gitignore
-@@ -3,4 +3,5 @@ j1939_gw
- test_j1939_addr
- test_j1939_base
- test_j1939_opts
-+test_j1939_wire
- test_raw_filter
-diff --git a/tools/testing/selftests/net/can/Makefile b/tools/testing/selftests/net/can/Makefile
-index 604394a69818..3001b4777c04 100644
---- a/tools/testing/selftests/net/can/Makefile
-+++ b/tools/testing/selftests/net/can/Makefile
-@@ -10,6 +10,7 @@ TEST_PROGS := \
- 	test_j1939_addr.sh \
- 	test_j1939_base.sh \
- 	test_j1939_opts.sh \
-+	test_j1939_wire.sh \
- 	test_raw_filter.sh \
- # end of TEST_PROGS
+diff --git a/net/can/af_can.c b/net/can/af_can.c
+index 0f3051a61aab..6f958c2bb49d 100644
+--- a/net/can/af_can.c
++++ b/net/can/af_can.c
+@@ -155,7 +155,7 @@ static int can_create(struct net *net, struct socket *sock, int protocol,
  
-diff --git a/tools/testing/selftests/net/can/test_j1939_wire.c b/tools/testing/selftests/net/can/test_j1939_wire.c
-new file mode 100644
-index 000000000000..334975425ca8
---- /dev/null
-+++ b/tools/testing/selftests/net/can/test_j1939_wire.c
-@@ -0,0 +1,202 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
-+/*
-+ * J1939 wire-format selftests: a J1939 socket against CAN_RAW.
-+ *
-+ * Run by test_j1939_wire.sh, see j1939_tests.h.
-+ */
-+#include <errno.h>
+ 	sock->ops = cp->ops;
+ 
+-	sk = sk_alloc(net, PF_CAN, GFP_KERNEL, cp->prot, kern);
++	sk = sk_alloc(net, PF_CAN, GFP_KERNEL_ACCOUNT, cp->prot, kern);
+ 	if (!sk) {
+ 		err = -ENOMEM;
+ 		goto errout;
+@@ -830,14 +830,16 @@ EXPORT_SYMBOL(can_proto_unregister);
+ static int can_pernet_init(struct net *net)
+ {
+ 	spin_lock_init(&net->can.rcvlists_lock);
+-	net->can.rx_alldev_list = kzalloc_obj(*net->can.rx_alldev_list);
++	net->can.rx_alldev_list = kzalloc_obj(*net->can.rx_alldev_list,
++					      GFP_KERNEL_ACCOUNT);
+ 	if (!net->can.rx_alldev_list)
+ 		goto out;
+ 	spin_lock_init(&net->can.rx_alldev_list->lock);
+-	net->can.pkg_stats = kzalloc_obj(*net->can.pkg_stats);
++	net->can.pkg_stats = kzalloc_obj(*net->can.pkg_stats, GFP_KERNEL_ACCOUNT);
+ 	if (!net->can.pkg_stats)
+ 		goto out_free_rx_alldev_list;
+-	net->can.rcv_lists_stats = kzalloc_obj(*net->can.rcv_lists_stats);
++	net->can.rcv_lists_stats = kzalloc_obj(*net->can.rcv_lists_stats,
++					       GFP_KERNEL_ACCOUNT);
+ 	if (!net->can.rcv_lists_stats)
+ 		goto out_free_pkg_stats;
+ 
+@@ -919,7 +921,7 @@ static __init int can_init(void)
+ 	pr_info("can: controller area network core\n");
+ 
+ 	rcv_cache = kmem_cache_create("can_receiver", sizeof(struct receiver),
+-				      0, 0, NULL);
++				      0, SLAB_ACCOUNT, NULL);
+ 	if (!rcv_cache)
+ 		return -ENOMEM;
+ 
+diff --git a/net/can/bcm.c b/net/can/bcm.c
+index dc9e2890490a..f3d93a203071 100644
+--- a/net/can/bcm.c
++++ b/net/can/bcm.c
+@@ -1161,7 +1161,7 @@ static int bcm_tx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
+ 	} else {
+ 		/* insert new BCM operation for the given can_id */
+ 
+-		op = kzalloc(OPSIZ, GFP_KERNEL);
++		op = kzalloc(OPSIZ, GFP_KERNEL_ACCOUNT);
+ 		if (!op)
+ 			return -ENOMEM;
+ 
+@@ -1178,7 +1178,7 @@ static int bcm_tx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
+ 		if (msg_head->nframes > 1) {
+ 			op->frames = kmalloc_array(msg_head->nframes,
+ 						   op->cfsiz,
+-						   GFP_KERNEL);
++						   GFP_KERNEL_ACCOUNT);
+ 			if (!op->frames) {
+ 				kfree(op);
+ 				return -ENOMEM;
+@@ -1409,7 +1409,7 @@ static int bcm_rx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
+ 
+ 	} else {
+ 		/* insert new BCM operation for the given can_id */
+-		op = kzalloc(OPSIZ, GFP_KERNEL);
++		op = kzalloc(OPSIZ, GFP_KERNEL_ACCOUNT);
+ 		if (!op)
+ 			return -ENOMEM;
+ 
+@@ -1424,7 +1424,7 @@ static int bcm_rx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
+ 			/* create array for CAN frames and copy the data */
+ 			op->frames = kmalloc_array(msg_head->nframes,
+ 						   op->cfsiz,
+-						   GFP_KERNEL);
++						   GFP_KERNEL_ACCOUNT);
+ 			if (!op->frames) {
+ 				kfree(op);
+ 				return -ENOMEM;
+@@ -1433,7 +1433,7 @@ static int bcm_rx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
+ 			/* create and init array for received CAN frames */
+ 			op->last_frames = kcalloc(msg_head->nframes,
+ 						  op->cfsiz,
+-						  GFP_KERNEL);
++						  GFP_KERNEL_ACCOUNT);
+ 			if (!op->last_frames) {
+ 				kfree(op->frames);
+ 				kfree(op);
+diff --git a/net/can/isotp.c b/net/can/isotp.c
+index 80ea1f168adb..f8bf62ca1eb1 100644
+--- a/net/can/isotp.c
++++ b/net/can/isotp.c
+@@ -609,7 +609,12 @@ static int isotp_rcv_ff(struct sock *sk, struct canfd_frame *cf, int ae)
+ 	if (so->rx.len + ae + off + ff_pci_sz < so->rx.ll_dl)
+ 		return 1;
+ 
+-	/* PDU size > default => try max_pdu_size */
++	/* PDU size > default => try max_pdu_size
++	 *
++	 * This buffer is not accounted to a memory cgroup: In softirq
++	 * context the charge would either have to be forced beyond the
++	 * limit of the cgroup or the reception would fail at the limit.
++	 */
+ 	if (so->rx.len > so->rx.buflen && so->rx.buflen < max_pdu_size) {
+ 		u8 *newbuf = kmalloc(max_pdu_size, GFP_ATOMIC);
+ 
+@@ -1194,7 +1199,7 @@ static int isotp_sendmsg(struct socket *sock, struct msghdr *msg, size_t size)
+ 
+ 	/* PDU size > default => try max_pdu_size */
+ 	if (size > so->tx.buflen && so->tx.buflen < max_pdu_size) {
+-		u8 *newbuf = kmalloc(max_pdu_size, GFP_KERNEL);
++		u8 *newbuf = kmalloc(max_pdu_size, GFP_KERNEL_ACCOUNT);
+ 
+ 		if (newbuf) {
+ 			so->tx.buf = newbuf;
+diff --git a/net/can/j1939/main.c b/net/can/j1939/main.c
+index d9384cf0e356..77adb817b36c 100644
+--- a/net/can/j1939/main.c
++++ b/net/can/j1939/main.c
+@@ -128,7 +128,7 @@ static struct j1939_priv *j1939_priv_create(struct net_device *ndev)
+ {
+ 	struct j1939_priv *priv;
+ 
+-	priv = kzalloc_obj(*priv);
++	priv = kzalloc_obj(*priv, GFP_KERNEL_ACCOUNT);
+ 	if (!priv)
+ 		return NULL;
+ 
+diff --git a/net/can/j1939/socket.c b/net/can/j1939/socket.c
+index 1d4af472de4a..e20f5ae41bd3 100644
+--- a/net/can/j1939/socket.c
++++ b/net/can/j1939/socket.c
+@@ -716,9 +716,15 @@ static int j1939_sk_setsockopt(struct socket *sock, int level, int optname,
+ 				return -EINVAL;
+ 
+ 			count = optlen / sizeof(*filters);
+-			filters = memdup_sockptr(optval, optlen);
+-			if (IS_ERR(filters))
+-				return PTR_ERR(filters);
++			filters = kmalloc(optlen, GFP_USER | __GFP_NOWARN |
++					  __GFP_ACCOUNT);
++			if (!filters)
++				return -ENOMEM;
 +
-+#include "j1939_tests.h"
++			if (copy_from_sockptr(filters, optval, optlen)) {
++				kfree(filters);
++				return -EFAULT;
++			}
+ 
+ 			for (f = filters, c = count; c; f++, c--) {
+ 				f->name &= f->name_mask;
+diff --git a/net/can/raw.c b/net/can/raw.c
+index a89565317c6c..31bb02d8347e 100644
+--- a/net/can/raw.c
++++ b/net/can/raw.c
+@@ -418,7 +418,7 @@ static int raw_init(struct sock *sk)
+ 	ro->join_filters     = 0;
+ 
+ 	/* alloc_percpu provides zero'ed memory */
+-	ro->uniq = alloc_percpu(struct uniqframe);
++	ro->uniq = alloc_percpu_gfp(struct uniqframe, GFP_KERNEL_ACCOUNT);
+ 	if (unlikely(!ro->uniq))
+ 		return -ENOMEM;
+ 
+@@ -762,9 +762,15 @@ static int raw_setsockopt(struct socket *sock, int level, int optname,
+ 
+ 		if (count > 1) {
+ 			/* filter does not fit into dfilter => alloc space */
+-			filter = memdup_sockptr(optval, optlen);
+-			if (IS_ERR(filter))
+-				return PTR_ERR(filter);
++			filter = kmalloc(optlen, GFP_USER | __GFP_NOWARN |
++					 __GFP_ACCOUNT);
++			if (!filter)
++				return -ENOMEM;
 +
-+/* arbitrary addresses and PGNs, within the asserts below */
-+#define SA_LOCAL		0x90	/* the J1939 socket under test */
-+#define SA_PEER			0x20	/* the CAN_RAW peer */
-+/* a destination-specific and a broadcast PGN, both with DP set */
-+#define PGN_PDU1		(J1939_PGN_DP | 0x0ab00)
-+#define PGN_PDU2		(J1939_PGN_DP | 0x0feee)
-+static_assert(J1939_IS_PDU1(PGN_PDU1) && !J1939_IS_PDU1(PGN_PDU2),
-+	      "PGN_PDU1 must be PDU1 and PGN_PDU2 must be PDU2");
-+static_assert((PGN_PDU1 & J1939_PGN_DP) && (PGN_PDU2 & J1939_PGN_DP),
-+	      "both PGNs must have the DP bit set");
-+static_assert((PGN_PDU1 & UINT8_MAX) == 0,
-+	      "the kernel rejects a PDU1 PGN whose PS byte is not 0");
-+static_assert(PGN_PDU1 <= J1939_PGN_MAX && PGN_PDU2 <= J1939_PGN_MAX,
-+	      "PGN_PDU1 and PGN_PDU2 must be valid PGNs");
-+static_assert((SA_LOCAL != SA_PEER) &&
-+	      (SA_LOCAL <= J1939_MAX_UNICAST_ADDR) &&
-+	      (SA_PEER <= J1939_MAX_UNICAST_ADDR),
-+	      "SA_LOCAL and SA_PEER must be two different unicast addresses");
-+
-+#define PRIO			J1939_PRIO_DEFAULT
-+
-+FIXTURE(j1939_wire)
-+{
-+	int ifindex;
-+	int j1939;
-+	int raw;
-+};
-+
-+FIXTURE_SETUP(j1939_wire)
-+{
-+	self->j1939 = -1;
-+	self->raw = -1;
-+
-+	J1939_SETUP_IFINDEX(self);
-+
-+	J1939_SETUP_RAW(self, J1939_RAW_RCVBUF_DEFAULT);
-+}
-+
-+FIXTURE_TEARDOWN(j1939_wire)
-+{
-+	if (self->j1939 >= 0)
-+		close(self->j1939);
-+	if (self->raw >= 0)
-+		close(self->raw);
-+}
-+
-+/*
-+ * Inject one CAN frame from the raw peer and check that the J1939 socket
-+ * receives the same CAN_MAX_DLEN-byte payload, from SA_PEER and with PGN pgn.
-+ * Opens the J1939 RX socket into self->j1939 (the fixture teardown closes it).
-+ * open_flags are the J1939_OPEN_* flags of the socket. pgn is the PGN of the
-+ * injected frame and the one the socket binds to; da is the frame's
-+ * destination.
-+ */
-+static bool rx_single_frame_ok(FIXTURE_DATA(j1939_wire) *self, int open_flags,
-+			       pgn_t pgn, uint8_t da,
-+			       const uint8_t payload[CAN_MAX_DLEN])
-+{
-+	struct sockaddr_can src = {};
-+
-+	self->j1939 = j1939_open_flags(self->ifindex, J1939_NO_NAME, SA_LOCAL,
-+				       pgn, open_flags);
-+	if (self->j1939 < 0) {
-+		fprintf(stderr, "# open failed: %d\n", errno);
-+		return false;
-+	}
-+
-+	if (!send_raw8_ok(self->raw, PRIO, pgn, da, SA_PEER, payload)) {
-+		fprintf(stderr, "# raw send failed: %d\n", errno);
-+		return false;
-+	}
-+
-+	if (!recvfrom_verify_ok(self->j1939, payload, CAN_MAX_DLEN,
-+				J1939_RECV_TIMEOUT_MS, &src)) {
-+		fprintf(stderr, "# payload missing or not the one sent\n");
-+		return false;
-+	}
-+
-+	if (src.can_addr.j1939.addr != SA_PEER ||
-+	    src.can_addr.j1939.pgn != pgn) {
-+		fprintf(stderr, "# SA/PGN 0x%02x/0x%05x, want 0x%02x/0x%05x\n",
-+			src.can_addr.j1939.addr, src.can_addr.j1939.pgn,
-+			SA_PEER, pgn);
-+		return false;
-+	}
-+	return true;
-+}
-+
-+/*
-+ * Send one CAN_MAX_DLEN-byte payload from the J1939 socket to the raw peer and
-+ * return the CAN frame seen on the wire via *frame, so each caller can assert
-+ * the id fields it cares about. Opens the J1939 TX socket into self->j1939
-+ * (the fixture teardown closes it) and connects it to (da, pgn);
-+ * open_flags are its J1939_OPEN_* flags.
-+ */
-+static bool tx_to_raw_send_recv_ok(FIXTURE_DATA(j1939_wire) *self,
-+				   int open_flags, pgn_t pgn, uint8_t da,
-+				   const uint8_t payload[CAN_MAX_DLEN],
-+				   struct can_frame *frame)
-+{
-+	self->j1939 = j1939_open_flags(self->ifindex, J1939_NO_NAME, SA_LOCAL,
-+				       J1939_NO_PGN, open_flags);
-+	if (self->j1939 < 0) {
-+		fprintf(stderr, "# open failed: %d\n", errno);
-+		return false;
-+	}
-+
-+	if (!j1939_connect_ok(self->j1939, self->ifindex, da, pgn)) {
-+		fprintf(stderr, "# connect failed: %d\n", errno);
-+		return false;
-+	}
-+
-+	if (!send_all_ok(self->j1939, payload, CAN_MAX_DLEN)) {
-+		fprintf(stderr, "# send failed: %d\n", errno);
-+		return false;
-+	}
-+
-+	if (!recv_frame_ok(self->raw, frame, J1939_RECV_TIMEOUT_MS)) {
-+		fprintf(stderr, "# no frame on the raw socket\n");
-+		return false;
-+	}
-+	return true;
-+}
-+
-+/* J1939 TX -> CAN_RAW: destination-specific (PDU1) single frame. */
-+TEST_F(j1939_wire, tx_pdu1_to_raw)
-+{
-+	uint8_t payload[CAN_MAX_DLEN];
-+	struct can_frame frame;
-+
-+	fill_pattern(payload, sizeof(payload));
-+	ASSERT_TRUE(tx_to_raw_send_recv_ok(self, J1939_OPEN_NONE, PGN_PDU1,
-+					   SA_PEER, payload, &frame));
-+	ASSERT_TRUE(j1939_is_data_frame(frame.can_id))
-+		TH_LOG("CAN id 0x%08x is not a 29-bit data frame",
-+		       frame.can_id);
-+
-+	EXPECT_EQ(j1939_id_prio(frame.can_id), PRIO);
-+	EXPECT_EQ(j1939_id_sa(frame.can_id), SA_LOCAL);
-+	EXPECT_EQ(j1939_id_ps(frame.can_id), SA_PEER);
-+	/* PGN, with the PS (the destination) masked off */
-+	EXPECT_EQ(j1939_id_pgn(frame.can_id) & J1939_PGN_PDU1_MAX, PGN_PDU1);
-+
-+	ASSERT_EQ(frame.can_dlc, sizeof(payload));
-+	EXPECT_EQ(memcmp(frame.data, payload, sizeof(payload)), 0);
-+}
-+
-+/* CAN_RAW -> J1939 RX: destination-specific (PDU1) single frame. */
-+TEST_F(j1939_wire, rx_pdu1_from_raw)
-+{
-+	uint8_t payload[CAN_MAX_DLEN];
-+
-+	fill_pattern(payload, sizeof(payload));
-+	ASSERT_TRUE(rx_single_frame_ok(self, J1939_OPEN_NONE, PGN_PDU1,
-+				       SA_LOCAL, payload));
-+}
-+
-+/* J1939 TX -> CAN_RAW: broadcast (PDU2) single frame. */
-+TEST_F(j1939_wire, tx_pdu2_to_raw)
-+{
-+	uint8_t payload[CAN_MAX_DLEN];
-+	struct can_frame frame;
-+
-+	fill_pattern(payload, sizeof(payload));
-+	ASSERT_TRUE(tx_to_raw_send_recv_ok(self, J1939_OPEN_BCAST, PGN_PDU2,
-+					   J1939_NO_ADDR, payload, &frame));
-+	ASSERT_TRUE(j1939_is_data_frame(frame.can_id))
-+		TH_LOG("CAN id 0x%08x is not a 29-bit data frame",
-+		       frame.can_id);
-+
-+	EXPECT_EQ(j1939_id_prio(frame.can_id), PRIO);
-+	EXPECT_EQ(j1939_id_sa(frame.can_id), SA_LOCAL);
-+	EXPECT_EQ(j1939_id_pgn(frame.can_id), PGN_PDU2);
-+
-+	ASSERT_EQ(frame.can_dlc, sizeof(payload));
-+	EXPECT_EQ(memcmp(frame.data, payload, sizeof(payload)), 0);
-+}
-+
-+/* CAN_RAW -> J1939 RX: broadcast (PDU2) single frame. */
-+TEST_F(j1939_wire, rx_pdu2_from_raw)
-+{
-+	uint8_t payload[CAN_MAX_DLEN];
-+
-+	fill_pattern(payload, sizeof(payload));
-+	ASSERT_TRUE(rx_single_frame_ok(self, J1939_OPEN_BCAST, PGN_PDU2,
-+				       J1939_NO_ADDR, payload));
-+}
-+
-+int main(int argc, char **argv)
-+{
-+	return j1939_test_main(argc, argv, J1939_NEEDS_RAW);
-+}
-diff --git a/tools/testing/selftests/net/can/test_j1939_wire.sh b/tools/testing/selftests/net/can/test_j1939_wire.sh
-new file mode 100755
-index 000000000000..61f65365ec56
---- /dev/null
-+++ b/tools/testing/selftests/net/can/test_j1939_wire.sh
-@@ -0,0 +1,4 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+
-+source "$(dirname "$0")/j1939_lib.sh"
++			if (copy_from_sockptr(filter, optval, optlen)) {
++				kfree(filter);
++				return -EFAULT;
++			}
+ 		} else if (count == 1) {
+ 			if (copy_from_sockptr(&sfilter, optval, sizeof(sfilter)))
+ 				return -EFAULT;
 -- 
 2.53.0
 
