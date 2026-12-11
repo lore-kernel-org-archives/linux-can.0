@@ -1,80 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796997965;
-	b=uVLuPLlg51IfPtz7h1RNnTwii9MADtXAu/RrNQsBp6K5S4sHFL8iEzDVpCHWfDdjuQJM
-	 pZ8M/UZENdufh/0mXJ9/9XcmPHAKbCdZDzXEfYcqmfM0VPQXl9eIn6F4WpTLvqyoyDVSw
-	 H0HheGCi2w+uiMBPizPuiQdmwW8Cc60xOm/MIbuRQ4XNva2lIBddEyow52Z9kY1ixk02K
-	 KfE38MUefMVAzm8AYxaNNf7NyKC/fPHZQgNwdGi49cT2baUwph2EBkqX8fCtlb7IU/aic
-	 H2N0Ip0A7KtqKoXOxAyx1/ET1MIKsNZ4s/+k+K6HIG0R/M3aWPiZdLz+vy0+TDIfYhA==
+	t=1796997971;
+	b=CxM+OiHFvN1zoZr7GVIEXo4y9veWyu2dvrpkNCX/yOklWdEGScZ6lHYSF+it/FdfEHfS
+	 TYehL0wIS4AZGlCPaGLU/4luRE4agPyANf46AqxiXsCf6BVnokHwJNmZf0MqA4k7WQX9M
+	 Pn/tRT5lsAni6nX1xuSgz+qS9neA26fBmXwlvXSF4hIaKaHymGzNWtTFW9h5rsji1zsTA
+	 NYxs3extJRBEysj/rc/SWaHqVSgb5/UiRGpChIcEjJnX7CC1NRS7gQR5I1Z/dgaWiEiDn
+	 vnf3n0ZmX5088Be8k0lMtrlCM/umUtdUw/lmGlodEt0jMQlu6Ap50hpN+bw98YUcQEA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997971;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ttSxlF7m0SHIXscuV4zBWgNJeNix3NMy2rpXzS17+gA=;
-	b=VDNczS/rOTQIXrnhnRev9KrQ5LhFkdUebGUjMZ3I2A1uhexutBWHPqi332VEWr4AeFY0
-	 IG+udgenoLqULri8APdgdesXR/PRelSoNCz/pRYXv5Tvek7gYEcyny7quHd0iV56D5rhP
-	 Xl3u+1mH2KwMWSLix2DqtLjH0v64Ui6WQTszQI/AgMrOHl0/zwxzeHsSliJfr3GaU9Cp1
-	 Xkx3JMNG7syTlfsssvwkKaO74+PYodW3+dJlYaKKSKyhSjhAoIeYvVk3WsG5EUHjVR65A
-	 3o6UQIbRnV7drrhGHsFUQciUDFLlHESfCOwA+wsKrG2JwTQaKqfGUEsb98ykZwi0DUQ==
+	bh=gfgVhbz4R23EJd3YBYCRHS2RInU3RMJOeDms5nHQRok=;
+	b=rRPBY/ii9SEShUdAr4i1tpTkOy23+OIN3PkjLOPFSZLbGxynqpqYjjmz9cugKXQCvljd
+	 /G7uDUo2rF3ZGRzG6MGbZtAb3yhLIcthPv9imBO3rFqAdrRzARNdj20sfQuXDVRk5l6he
+	 +kUVwlDyoQ7X7MRUH0ifLg/LfKC2eDn4KvXAP+CJmHvCHC0AMaAtI+idiNhn5HPuZOvxg
+	 b+kvr3QDHqim3a0pqfJb4CSSXZ25WGt3OJGihZmRAYAYL8rNer443EFMbC/KOkubZw/YF
+	 AF4Nke+dxVieNQJqSBLh1qzoC57w993aDE9DCJrYrS7D3qxamcJZwfy90uyNV15ZH6Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="DdG3YP/T";
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LO5Xy4Z1;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 304AF606A69C;
-	Fri, 11 Dec 2026 14:06:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 304AF606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE435606A68A;
+	Fri, 11 Dec 2026 14:06:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE435606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=DdG3YP/T
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LO5Xy4Z1
 Received: from pengutronix.de (p20030102af17cb000705791b5e148598.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:705:791b:5e14:8598])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 7F692202B21;
-	Fri, 11 Dec 2026 15:06:01 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 08A4F2019BD;
+	Fri, 11 Dec 2026 15:06:02 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796997961;
+	s=20260414; t=1796997962;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ttSxlF7m0SHIXscuV4zBWgNJeNix3NMy2rpXzS17+gA=;
-	b=DdG3YP/TlYmUIKPMRzWkBmFpAL/ZvxHabR/XqOjI8HaMq3boGT13Kt3SaB/aiLnLu9Q0jr
-	TxZ2YgqcFNgT+N/iKtOM5PalTVJ6uR7cIFbUMoXNRymR2mCCRZDddWEiD0D6d4obS5+KkF
-	t5/PCMz+bVfh+co8BUPo6ijIY80Z8Y6pXOv8bIgRTwkaYn4TyZiydlFuc+Zxkch8lRZyTS
-	Xhfnh0u9svvH7C/AH1CephH7Mw2nYBeRz79DfafA1zUdpvFdpZSmvxRNpcNA3tXYhjq+S7
-	h+GTAREn1dlfYg2zht/dgL+BlShnfC+gBqdUWA+0GFVVl/tLSqpr6OS+LWlhvQ==
+	bh=gfgVhbz4R23EJd3YBYCRHS2RInU3RMJOeDms5nHQRok=;
+	b=LO5Xy4Z1CQBPcW6pNzwL7MBidZFHAQursrpZ8IFyszhaTzDuY2rjQtm2+Ibi8Bkjg1RCIQ
+	2q9RUaulX46ViITmcP3myfL+b5rl3PEa4CJt2YTQW1TxrCwexb0b5Yu/Qc5cyNixPgb24o
+	xxgue5ccXpPw7AsB5jGWeG0C2TflO+I8UCz0DNtVulVAvVNErG5C1nhGY281UxbuVgJgwJ
+	Y/HjsSWiSCz6AMc+LeZ0XnXEL530WLtV9IB7sCoaCNJukDbI0i7bBCo15e+gMCkm1Nn/ax
+	PhbaaX4EAVOfi7vRvy+wdrdnbom4oryA1m64X39u7+eMBR0uZHtsjgQ0BLg/+g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796997961;
+	s=20260414; t=1796997962;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ttSxlF7m0SHIXscuV4zBWgNJeNix3NMy2rpXzS17+gA=;
-	b=Xlht3gFMlPxDnBSOiOUDNi8xzrr6UqOAeTqqJGQWrBqHUsQ7NlIh2Z9JnivQRV0mFHD192
-	S+4uim/uDZ3R6zVC2TI6Tdi0mQbbqD1msEXJq7l01vDjn77OFhg9JE8aWhvFDxhUHp0W2M
-	W1VZVjO9nohybGRU88VhoxSEy1FgI84qH7bi/lyhG8mmuRrUAt1nSQMltFWfrCDvvLK9zU
-	w2EEWKg8wwhKnwS23XIUu2C4fSGvkMsnTW6PsdjnQ9iReVbjgO6EXPlTbbuk2OGoISvjSh
-	KaTs74z9lqsVtp3A0W8MPcFwMiLi7dAvqt9d2pCUtRQ0wXlKTSxO1r9JcPg2eQ==
+	bh=gfgVhbz4R23EJd3YBYCRHS2RInU3RMJOeDms5nHQRok=;
+	b=cbeG4U3qemQa81GxBXuJvyzxgTb6pcQwLi55nLYGvdxsaKQR5uVM3fqGO1dZHFCPWV434d
+	T6e7c+XlzfqOKQF5QiLlFInGOKr7d0f3kztoswwhgH+1YMeaWwiJax/atkaf+L00OdjFCn
+	ZRP67f16BjUkG6QoP/7ywFA+rHDW/hiT+qjx6MBq6Jbe+eFaeJTNb9Vrgmo6l5+gzpY2gg
+	TbXWNjeYeQbMJud3aT7QQzxEFfXc/r9Zi1leZqeeJn/mVrcmj4q9gU418u0tIeGXAEEQNi
+	IZixKhqIPA95NLf3oeEMsYRexrsnlQjlwx1bCLTyNznpNyow8P8wtNUDkNKQGQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796997961; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796997962; a=rsa-sha256;
 	cv=none;
-	b=CpPQbQtRiiKow4gonwfYMbq0gzfdYiYa9+PZsP9LsHntkDdK33hYqvW/UGMAUGDCnnrecz
-	OkivGtJmCcaqDaq9EBWVK0ii/qvVTSrt6AtSRnH0IuUFGN+ABCPdo/KfOliPnLTm4auba3
-	fB636309UkXpnQsvs5zmiem3EddYezPffR8OAAkHWUzPZk8VwfcxE7K9vyq2bsbsZCubss
-	+VrkzagoPR/OM5mH1tpKAGPj5CEhfWn76tUHv/kob2MZcvcD8SELxGJp5rKtCvpcuVLQHY
-	BsqLVZ0XJcx9gpoWj+W+BkmfZUbgtoz3Zm+beqgxFQfH2ZvV25Ps0E4P8gSRWA==
+	b=SFa5fvoPaktmv6LmRj4H7nAU8l2UXjUsD1rXwt8LkOPU7m7Ue5dG/ePLMYdpn8M8K7twXO
+	JsC0LbSFaioJ15ZVq+Bp/T0QIc8/pVyHB5BvAzwdpn6EtrYKUtbimx+H1Kf6xmCfiJalA1
+	b920lG9UW5LhI6Ni7/W8xiYbAH7EqSyuQ2Hwl6BMwC2ku4Koj99MP6VRYbov/L0VqGq7vF
+	MW3bp5MencltN2SQbLopBP6q43iep4reVZMeFxyJW9tLxwDFhciaQHCQruqGpspJfvNvmX
+	hb+ds7z6895lOqscA1jt7RtEVPlBGgVioloXf7lPo5e0cJwuVOC3YtM9or42MA==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
-Date: Fri, 11 Dec 2026 15:05:49 +0100
-Subject: [PATCH can-next v3 3/8] can: gs_usb: gs_update_state(): convert
- CAN state handling to can_change_state()
+Date: Fri, 11 Dec 2026 15:05:51 +0100
+Subject: [PATCH can-next v3 5/8] can: gs_usb: gs_usb_state_get_by_hf():
+ optionally print recived CAN error frames
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -86,235 +86,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-gs_usb-new-features-v3-3-7aa56a3ee16f@pengutronix.de>
+Message-Id: <20261211-gs_usb-new-features-v3-5-7aa56a3ee16f@pengutronix.de>
 References: <20261211-gs_usb-new-features-v3-0-7aa56a3ee16f@pengutronix.de>
 In-Reply-To: <20261211-gs_usb-new-features-v3-0-7aa56a3ee16f@pengutronix.de>
 To: Vincent Mailhol <mailhol@kernel.org>
 Cc: linux-can@vger.kernel.org, linux-kernel@vger.kernel.org, 
  kernel@pengutronix.de, Marc Kleine-Budde <mkl@pengutronix.de>
 X-Mailer: b4 0.17-dev-f0275
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7682; i=mkl@pengutronix.de;
- h=from:subject:message-id; bh=RME4iXBS4l843BBDSdvB/dJYTcUZl/QeB0Hf1VzubDI=;
- b=owGbwMvMwCV2xirl17qZay8xnlZLYsiWYXY85SH/1X1x7Wz7WTJ/P006tyiUY2l1yueutZ8mv
- l+R/yX0ZkcpC4MYF4OsmCLL0h8nFAUCHUp7XyZMgpnDygQyhIGLUwAmcv4gw//AswmP5eMUpuha
- 7Noc7HFnb0SbT1PLOeXEyEjGdUFt9+oZGX6eV1z76eXtroOlVzvt8let23SaydFb/N6sN6zez5K
- WuHACAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1687; i=mkl@pengutronix.de;
+ h=from:subject:message-id; bh=3wmBKDHnK5nhpnNW90/2/dcFFmwAtutD4SmUy6r6M+E=;
+ b=owGbwMvMwCV2xirl17qZay8xnlZLYsiWYXZ+YNJx6/2cn6vPpe0vuRq2KPLrahYOAVYmFvWbB
+ 8LWLtJ/0FHKwiDGxSArpsiy9McJRYFAh9LelwmTYOawMoEMYeDiFICJKN9i+Gc0sfDTvlez5pzL
+ jFRg2Rczt1BBS0d02cbXip5J4uFJcxkZGbZ2bRUNr05yTP5sYau/9mrUJYsHT9c8jFphfojzdc7
+ JExwA
 X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
  fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
-The gs_usb compatible firmware signals CAN state changes via CAN error
-frames to the host. As the kernel tracks the state of the CAN device, the
-driver has to parse the CAN state from these CAN error frames.
+The previous commit introduced gs_usb_state_get_by_hf() to parse the
+current CAN error state from the received CAN error frame.
 
-Since the driver has been written, the can_change_state() helper was
-introduced to the kernel, in order to send more uniform CAN state error
-frames to the user space. Convert the driver to make use of the
-can_change_state() helper.
-
-Implement gs_usb_state_get_by_hf() to figure TX and RX state by parsing the
-received struct gs_host_frame.
-
-If the CAN error counters are not 0, some firmware repeatedly send CAN
-state error frames, even if the CAN state does not change. Implement
-gs_usb_should_handle_can_error() to drop these, but keep other CAN error
-frames.
-
-Update gs_update_state() to make use of can_change_state(), clear all CAN
-state information from the CAN frame (which will be send to user space) and
-let can_change_state() populate it consistently from the previously parsed
-CAN TX and RX state information.
-
-Some firmware does automatically CAN bus off recovery, without signaling
-this via CAN_ERR_RESTARTED. If the CAN state changes from Bus Off to Error
-Active, Warning or Passive, treat this also as a restart of the CAN
-controller.
+As there are several gs_usb compatible implementations which slightly
+differ in their CAN state and CAN error frame handling. Add a netdev_dbg()
+that prints the received CAN error frame for easier debugging.
 
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/usb/gs_usb.c | 150 ++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 126 insertions(+), 24 deletions(-)
+ drivers/net/can/usb/gs_usb.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-index a5de7f804fe0..922149f6df03 100644
+index 5099aec01ab5..1a932658f845 100644
 --- a/drivers/net/can/usb/gs_usb.c
 +++ b/drivers/net/can/usb/gs_usb.c
-@@ -508,29 +508,47 @@ static void gs_usb_timestamp_stop(struct gs_usb *parent)
- 	cancel_delayed_work_sync(&parent->timestamp);
- }
- 
--static void gs_update_state(struct gs_can *dev, const struct gs_host_frame *hf)
-+static void gs_update_state(struct gs_can *dev, const struct gs_host_frame *hf,
-+			    struct can_frame *cf, const enum can_state tx_state,
-+			    const enum can_state rx_state)
- {
--	struct can_device_stats *can_stats = &dev->can.can_stats;
-+	const enum can_state new_state = max(rx_state, tx_state);
- 
--	if (hf->can_id & cpu_to_le32(CAN_ERR_RESTARTED)) {
--		dev->can.state = CAN_STATE_ERROR_ACTIVE;
--		can_stats->restarts++;
--	} else if (hf->can_id & cpu_to_le32(CAN_ERR_BUSOFF)) {
--		dev->can.state = CAN_STATE_BUS_OFF;
--		can_stats->bus_off++;
--	} else if (hf->can_id & cpu_to_le32(CAN_ERR_CRTL)) {
--		if ((hf->classic_can->data[1] & CAN_ERR_CRTL_TX_WARNING) ||
--		    (hf->classic_can->data[1] & CAN_ERR_CRTL_RX_WARNING)) {
--			dev->can.state = CAN_STATE_ERROR_WARNING;
--			can_stats->error_warning++;
--		} else if ((hf->classic_can->data[1] & CAN_ERR_CRTL_TX_PASSIVE) ||
--			   (hf->classic_can->data[1] & CAN_ERR_CRTL_RX_PASSIVE)) {
--			dev->can.state = CAN_STATE_ERROR_PASSIVE;
--			can_stats->error_passive++;
--		} else {
--			dev->can.state = CAN_STATE_ERROR_ACTIVE;
--		}
-+	if (cf) {
-+		canid_t can_id_mask = ~(CAN_ERR_BUSOFF | CAN_ERR_RESTARTED);
-+
-+		/* keep CAN_ERR_CRTL for RX/TX overflows */
-+		if (!(hf->classic_can->data[1] &
-+		      (CAN_ERR_CRTL_RX_OVERFLOW | CAN_ERR_CRTL_TX_OVERFLOW)))
-+			can_id_mask &= ~CAN_ERR_CRTL;
-+
-+		cf->can_id = le32_to_cpu(hf->can_id) & can_id_mask;
-+
-+		/* clear CAN state information, will be set consistently by
-+		 * can_change_state() below
-+		 */
-+		const u8 data_mask = ~(CAN_ERR_CRTL_RX_WARNING | CAN_ERR_CRTL_TX_WARNING |
-+				       CAN_ERR_CRTL_RX_PASSIVE | CAN_ERR_CRTL_TX_PASSIVE |
-+				       CAN_ERR_CRTL_ACTIVE);
-+
-+		memcpy(cf->data, hf->classic_can->data, CAN_ERR_DLC);
-+		cf->data[1] &= data_mask;
+@@ -812,6 +812,20 @@ gs_usb_state_get_by_hf(const struct gs_can *dev, const struct gs_host_frame *hf,
+ 			tx_state = CAN_STATE_ERROR_ACTIVE;
  	}
+ 
++	const u8 tx_err = hf->classic_can->data[6];
++	const u8 rx_err = hf->classic_can->data[7];
 +
-+	if (new_state == dev->can.state)
-+		return;
++	netdev_dbg(dev->netdev, "host_frame: TX-state='%s/%u' RX-state='%s/%u' %s%s%s%s%s%s%s",
++		   can_get_state_str(tx_state), tx_err,
++		   can_get_state_str(rx_state), rx_err,
++		   hf->can_id & cpu_to_le32(CAN_ERR_BUSOFF) ? "bus-off " : "",
++		   hf->can_id & cpu_to_le32(CAN_ERR_RESTARTED) ? "restarted-after-bus-off " : "",
++		   err_crtl & CAN_ERR_CRTL_RX_PASSIVE ? "rx-error-passive " : "",
++		   err_crtl & CAN_ERR_CRTL_RX_WARNING ? "rx-error-warning " : "",
++		   err_crtl & CAN_ERR_CRTL_TX_PASSIVE ? "tx-error-passive " : "",
++		   err_crtl & CAN_ERR_CRTL_TX_WARNING ? "tx-error-warning " : "",
++		   err_crtl & CAN_ERR_CRTL_ACTIVE ? "back-to-error-active " : "");
 +
-+	/* some firmware does automatic CAN bus off recovery, account for this */
-+	if (hf->can_id & cpu_to_le32(CAN_ERR_RESTARTED) ||
-+	    (dev->can.state == CAN_STATE_BUS_OFF && new_state < CAN_STATE_BUS_OFF)) {
-+		dev->can.can_stats.restarts++;
-+
-+		/* some firmware doesn't set CAN_ERR_RESTARTED, fixup */
-+		if (cf)
-+			cf->can_id |= CAN_ERR_RESTARTED;
-+	}
-+
-+	can_change_state(dev->can.dev, cf, tx_state, rx_state);
+ 	*tx_state_p = tx_state;
+ 	*rx_state_p = rx_state;
  }
- 
- static u32 gs_usb_set_timestamp(struct gs_can *dev, struct sk_buff *skb,
-@@ -752,6 +770,82 @@ gs_usb_get_gs_can(const struct gs_usb *parent,
- 	return dev;
- }
- 
-+static void
-+gs_usb_state_get_by_hf(const struct gs_can *dev, const struct gs_host_frame *hf,
-+		       enum can_state *tx_state_p, enum can_state *rx_state_p)
-+{
-+	enum can_state tx_state, rx_state;
-+
-+	/* extract CAN state from frame */
-+	if (!(hf->can_id & cpu_to_le32(CAN_ERR_CRTL | CAN_ERR_BUSOFF | CAN_ERR_RESTARTED))) {
-+		*tx_state_p = dev->can.state;
-+		*rx_state_p = dev->can.state;
-+
-+		return;
-+	}
-+
-+	const u8 err_crtl = hf->classic_can->data[1];
-+
-+	if (hf->can_id & cpu_to_le32(CAN_ERR_RESTARTED)) {
-+		tx_state = CAN_STATE_ERROR_ACTIVE;
-+		rx_state = CAN_STATE_ERROR_ACTIVE;
-+	} else if (hf->can_id & cpu_to_le32(CAN_ERR_BUSOFF)) {
-+		tx_state = CAN_STATE_BUS_OFF;
-+		rx_state = CAN_STATE_BUS_OFF;
-+	} else {
-+		if (err_crtl & CAN_ERR_CRTL_RX_PASSIVE)
-+			rx_state = CAN_STATE_ERROR_PASSIVE;
-+		else if (err_crtl & CAN_ERR_CRTL_RX_WARNING)
-+			rx_state = CAN_STATE_ERROR_WARNING;
-+		else
-+			rx_state = CAN_STATE_ERROR_ACTIVE;
-+
-+		if (err_crtl & CAN_ERR_CRTL_TX_PASSIVE)
-+			tx_state = CAN_STATE_ERROR_PASSIVE;
-+		else if (err_crtl & CAN_ERR_CRTL_TX_WARNING)
-+			tx_state = CAN_STATE_ERROR_WARNING;
-+		else
-+			tx_state = CAN_STATE_ERROR_ACTIVE;
-+	}
-+
-+	*tx_state_p = tx_state;
-+	*rx_state_p = rx_state;
-+}
-+
-+static bool
-+gs_usb_should_handle_can_error(const struct gs_can *dev, const struct gs_host_frame *hf,
-+			       enum can_state *tx_state_p, enum can_state *rx_state_p)
-+{
-+	gs_usb_state_get_by_hf(dev, hf, tx_state_p, rx_state_p);
-+
-+	/* If the CAN error counters do not show a value of 0, some firmware versions repeatedly
-+	 * send CAN status error frames, even if the CAN status does not change. Handle changes in
-+	 * CAN status only.
-+	 */
-+	const enum can_state new_state = max(*tx_state_p, *rx_state_p);
-+
-+	if (new_state != dev->can.state)
-+		return true;
-+
-+	/* handle RX and TX overflow */
-+	const u8 err_crtl = hf->classic_can->data[1];
-+
-+	if ((hf->can_id & cpu_to_le32(CAN_ERR_CRTL)) &&
-+	    err_crtl & (CAN_ERR_CRTL_RX_OVERFLOW | CAN_ERR_CRTL_TX_OVERFLOW))
-+		return true;
-+
-+	/* handle TX timeout */
-+	if (hf->can_id & cpu_to_le32(CAN_ERR_TX_TIMEOUT))
-+		return true;
-+
-+	/* handle CAN bus errors */
-+	if (hf->can_id & cpu_to_le32(CAN_ERR_LOSTARB | CAN_ERR_PROT | CAN_ERR_TRX |
-+				     CAN_ERR_ACK | CAN_ERR_BUSERROR))
-+		return true;
-+
-+	return false;
-+}
-+
- static void gs_usb_receive_bulk_callback(struct urb *urb)
- {
- 	struct gs_usb *parent = urb->context;
-@@ -810,13 +904,21 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
- 				cfd->flags |= CANFD_ESI;
- 
- 			memcpy(cfd->data, hf->canfd->data, data_length);
-+		} else if (hf->can_id & cpu_to_le32(CAN_ERR_FLAG)) {
-+			enum can_state tx_state, rx_state;
-+			struct can_frame *cf = NULL;
-+
-+			if (!gs_usb_should_handle_can_error(dev, hf, &tx_state, &rx_state))
-+				goto check_overflow;
-+
-+			skb = alloc_can_err_skb(netdev, &cf);
-+			gs_update_state(dev, hf, cf, tx_state, rx_state);
-+
-+			if (!skb)
-+				goto check_overflow;
- 		} else {
- 			struct can_frame *cf;
- 
--			/* ERROR frames tell us information about the controller */
--			if (hf->can_id & cpu_to_le32(CAN_ERR_FLAG))
--				gs_update_state(dev, hf);
--
- 			skb = alloc_can_skb(netdev, &cf);
- 			if (!skb) {
- 				stats->rx_dropped++;
 
 -- 
 2.53.0
