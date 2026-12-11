@@ -1,46 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.181.97.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002505;
-	b=YT2PKFFXg0LfvknjztFviIblKy1vAhIBJSM7/+IPhw011VrHQyfYD7UGq/XTprxLtmOb
-	 /32KRw4klItUypKlcPdh6vGZKVVnEPhCkvi37qSgehuJ6hRnQ4z/w7oDRr7ABfxrGomyY
-	 eHFdf++4Fy1N0ENtdQMjcReXjVlwsa5pSm619CvyXCpwo7aa356cAusRfcnm3SB314v7+
-	 kE70u3TfC5QbFh79ek9G3R7mBThS9aJe62jYH8Gd/SfiZjl7HbzR40/+MIQPCjFh54cjs
-	 mw5wy/3kKOtezxatKMz7m3mPIWOhdV+6RBR/4+dV0C06eP+UrOT/sXih/Jq5p6iZuow==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002505;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Content-Language:To:From:Subject:Content-Type:
-	 Content-Transfer-Encoding:X-Virus-Status:X-Anti-Virus-Server;
-	bh=amll4sHLC5fb94GHrK4L6zhT3WTa5aRPGkd3o6JjjOg=;
-	b=TQUZfWdgmiI1ENB5JpNT+lNlQHzDUhd0h9OxndaJ5uRw4SxjQYZBJOpwkZSwZlWj+ioE
-	 ETMjhHd+aHXnz5fsFI7jK8qX+IT+C58ucUuEA+ahTAwG8ROYkFpS3tE9TdlRwQpcEwS/7
-	 tYWKBh16MAaSZXrrMadpMuev6c/Dkd8o+TmCRcCdNIt3FgpJ6/h+0FmfPj/wvFch8nr7L
-	 INYd2PpluIlVKuF186yv8/2SHEiICnNUDGG9+y76Mt6F9vHPLX0GgqQB89tGDjTQH4bg+
-	 YF9rO3YkM8UFyi4Saq/r+OrG5JcBlBGNF2LgL18qtpeSsGTeOWX44tll2ffzV/FENVA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=I-love.SAKURA.ne.jp;
-	spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp;
-	arc=none smtp.remote-ip=202.181.97.72
-Received: from www262.sakura.ne.jp (www262.sakura.ne.jp [202.181.97.72])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797003075;
+	b=ff6uMtR+C4Gbk6s+noOOWtOOxfBPb+Dty9l/+Nq18RQMFVfrDkyJKzk/XK+4fa+HvWuw
+	 9pfcJAVQTqF2jpJOhjNda6TKSKE4NE5J9AW51mPfG/NPogHcm7eyadFEyMOybXYZdcw2S
+	 Ov1r0nic7WuXKTTR5nNcCxRmEiGu9FOThWCNWL5UJEbiC6rPlON4spnVK+YcB1yopYX9P
+	 7PaNB0kVfaALpdpKWPb3ihrq1pSnwAYkAD+ettiFrHrMFES24YBNyHOh/dXS7CIF/Gq4F
+	 dJB83QXeX4ZmHTAAPuEYy4htLW81R/k6wJyCuRBUTps/v/KO8R4s/2Fw2aoOKGYj9Ug==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003075;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=Zh60QhA/t8Gv6WqZLAqVfYs0bWj/Efl6hwZued5sMR4=;
+	b=tk9lWy/3of1PxQSgSrjgq/o7V0eVHWjTn1IdqKroAfrdrak34PwDd7aaQFnWEVo532fC
+	 IIoC6ZJo//C0EkoNpEyznpyGykB4chDdmyqHVgS5B6cCsTlBQTvNwASxwgmqGF75IamIc
+	 a33cNagfX4fHJl6pjxQ4lzMaHjFbUvPL90Gb4FqbRH2q6a8eGX+9yCXHGx0JnQfn263eu
+	 x3Cwj1swz6asbShu7hQioaQhZCZPWt9WsCRgct+QPQnl5a+l5gZiBdaZ5+C4EMgoDM5Am
+	 M7bC526E5Pj4pONXGuAXKQmgVtKNzIqKXH+TNbxsfq9CqN+G/K32tKD9tObx8i1vq3A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VW3J4Cqc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B158606A31A
-	for <linux-can@vger.kernel.org>; Fri, 11 Dec 2026 15:21:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B158606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=I-love.SAKURA.ne.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp
-Received: from www262.sakura.ne.jp (localhost [127.0.0.1])
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6BBFLbli035164
-	for <linux-can@vger.kernel.org>; Sat, 12 Dec 2026 00:21:37 +0900 (JST)
-	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
-Received: from [192.168.1.6] (M106072072000.v4.enabler.ne.jp [106.72.72.0])
-	(authenticated bits=0)
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6BBFLajH035158
-	(version=TLSv1.2 cipher=AES256-GCM-SHA384 bits=256 verify=NO)
-	for <linux-can@vger.kernel.org>; Sat, 12 Dec 2026 00:21:37 +0900 (JST)
-	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
-Message-ID: <33126ba5-1463-459d-85c8-215a4b93a3f3@I-love.SAKURA.ne.jp>
-Date: Sat, 12 Dec 2026 00:21:34 +0900
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C75C7606A31D;
+	Fri, 11 Dec 2026 15:31:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VW3J4Cqc
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797003075;
+	b=Zr2eh4lVdNgfCIzhT45VPIFseEKRD7VhBgj33OFzGnKMRbm4ZbH0Ec0iHM4rI07pSYQn
+	 GKTFH04iH66tbvAYf6hEgmFVsO8qmXkmFNLTftsO6hKbTf2C8iXPO6rN5YT0i+STnhA/r
+	 ySQLNDQz8WyUC5uFeGxlLyQPEEwU12u5K+kIWo3lP2Qfyf24rngnint3VKXgvIEps+ziT
+	 9hBxMiEO1Rg5+luyqy/H6J7OjbFpes0mZvrClkbZh0EvCIWOjDQFFO+3sne3nB+KugCeh
+	 oDwI8tGCKzAik0oPxM0R/WO94dXCxoRZTzuasglK93oiwBXrV/Pu7deMeLnTkSw86rA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797003075;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Zh60QhA/t8Gv6WqZLAqVfYs0bWj/Efl6hwZued5sMR4=;
+	b=EFGmnzZSOn2EB3QFOe8ssIEvnoVzF3CChNQbaReKtvyz/UTNfW1ZBBqz/sHLfj0Lj6XL
+	 jVuhKJCTxKC46F8GiA/X4EJyI5/m1QJwuqj8nTPWuD1gYnP2jncc4nYBd+hAVsdoAuSqL
+	 jA4KlgFle/G2L0zXJFyjk9NDiTaQyrV6VQPapA3h1tbwm/J1K/3VvJcF24iGe/47nc/oo
+	 a+bp8O6YZusD+Va7hxakGk9hpT2BkYkPa13J3Jpb9znKO4apOFL78pF4XHi61mA8qgzRI
+	 Ddlet928Y2SFSCQ8sRC9MWuS4tSaEYrWGSaFGWAygrzIR3WWktzsErQuqOv9fd92WwQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D74891F01565;
+	Fri, 11 Dec 2026 15:31:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797003075;
+	bh=Zh60QhA/t8Gv6WqZLAqVfYs0bWj/Efl6hwZued5sMR4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=VW3J4CqcRLqAhi/mjFoOLyZVLf2ng6XpxDi2+ruCLKwkxqt+njLNQx0YvXWUKgrx9
+	 Bjmp53xfyK4L7Y8NQUSiMDCsk023NMac5/pK4RYgOjUdCDu3C7x/PTQcXA4ElOaC/E
+	 kswbz/0D6hovTiqp83+EQLkZ2UqhW7Wi2L9OtWjufpST5fQ58POViY/FAp5iSxBK3h
+	 1B5FDepN6IfYQzl/pwsj6L7QWDZ7wtRFcqmcsNz4cLlabAwUoqeCYnvuAVfk7f3kd6
+	 GdlNCCE+7bvUgCblST1J19x2cghmH+xtyINkSCzs947o24g7yT+TXD0fcloQ3WWNvm
+	 3TvuOsPgHFlFQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 62E454D871;
+	Fri, 11 Dec 2026 15:31:14 +0000 (UTC)
+From: =?utf-8?q?St=C3=A9phane_Grosjean_via_B4_Relay?= <devnull+s.grosjean.peak-system.fr@kernel.org>
+Date: Fri, 11 Dec 2026 16:30:42 +0100
+Subject: [PATCH v10 01/15] can: peak_usb: fix use-after-free on PCAN-USB
+ disconnect
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -50,242 +83,87 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: linux-can@vger.kernel.org
-From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
-Subject: [PATCH v2] can: j1939: fix possibility of list corruption in
- __j1939_ecu_release()
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Virus-Status: clean
-X-Anti-Virus-Server: fsav413.rs.sakura.ne.jp
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261211-canfd_check_channel_idx-v10-1-dae38e6429e4@peak-system.fr>
+References: <20261211-canfd_check_channel_idx-v10-0-dae38e6429e4@peak-system.fr>
+In-Reply-To: <20261211-canfd_check_channel_idx-v10-0-dae38e6429e4@peak-system.fr>
+To: Marc Kleine-Budde <mkl@pengutronix.de>, 
+ Vincent Mailhol <mailhol@kernel.org>, 
+ Wolfgang Grandegger <wg@grandegger.com>, 
+ =?utf-8?q?St=C3=A9phane_Grosjean?= <s.grosjean@peak-system.fr>, 
+ Dan Carpenter <error27@gmail.com>, Lukas Magel <lukas.magel@posteo.net>
+Cc: linux-can@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Tristan Madani <tristmd@gmail.com>, 
+ Tristan Madani <tristan@talencesecurity.com>, 
+ =?utf-8?q?Stefan_G=C3=BCnther?= <stefangun@pm.me>, 
+ Joas Antonio dos Santos <joasantonio108@gmail.com>, stable@vger.kernel.org
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797003072; l=2009;
+ i=s.grosjean@peak-system.fr; s=20261020; h=from:subject:message-id;
+ bh=WJc45xAjjRgoOFTZsJgsqtJ9RLysgRyeQezcXLmkRz0=;
+ b=rLeqp14svAPu7gRXXjtXjM90n6WiENxtFC8N2MVW9SltWMA2PADkC9u3LTlcPRLKC/t5m6eqo
+ wThSfAqZb90AdLz3ns9tMShwQLqufkcA9N/NjfsfWHe4h0uoaTD951g
+X-Developer-Key: i=s.grosjean@peak-system.fr; a=ed25519;
+ pk=bP7QV2zvvAKAfConZlUOGKGEcXL64SNUpVUm++Ai+/c=
+X-Endpoint-Received: by B4 Relay for s.grosjean@peak-system.fr/20261020
+ with auth_id=1250
+X-Original-From: =?utf-8?q?St=C3=A9phane_Grosjean?= <s.grosjean@peak-system.fr>
+Reply-To: s.grosjean@peak-system.fr
 
-Since j1939_ac_recv() and j1939_ac_fixup() are calling j1939_ecu_put()
-without priv->lock held for write, list corruption might happen at
-list_del() (or UAF read, or kref_get() with ->kref == 0, or dereferencing
-LIST_POISON pointers might happen at other locations) if the last user
-called j1939_ecu_put() without priv->lock held for write.
+From: Tristan Madani <tristan@talencesecurity.com>
 
-Fix this problem in j1939_ac_recv() by introducing a helper function
-that replaces read lock => find and get ref => read unlock => conditional
-assign and unsafe drop ref sequence with read lock => find => conditional
-assign => read unlock sequence.
+The PCAN-USB adapter uses a restart_timer for bus error recovery
+but does not define a dev_free callback.  When the device is
+unplugged, peak_usb_disconnect() frees the candev without cancelling
+the timer.  If the restart URB completion handler
+pcan_usb_restart_pending() has armed the timer and USB disconnect
+races with the timer callback, the timer fires on freed memory.
 
-Fix this problem in j1939_ac_fixup() by introducing a helper function
-that replaces read lock => find and get ref => read unlock =>
-conditional unmap with write lock and unsafe drop ref sequence with
-write lock => find => conditional unmap => write unlock sequence.
+Add a pcan_usb_free() callback that calls timer_shutdown_sync() on
+the restart_timer and register it as the adapter dev_free handler so
+that peak_usb_disconnect() drains the timer before freeing the
+device.
 
-As a clean up, mark j1939_ecu_find_by_addr_locked() a static function
-and remove no longer used j1939_ecu_{unmap,get_by_addr,get_by_name}().
+Found by code review.
 
-Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Fixes: 46be265d3388 ("can: usb: PEAK-System Technik PCAN-USB specific part")
 Cc: stable@vger.kernel.org
-Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+Reviewed-by: Stéphane Grosjean <s.grosjean@peak-system.fr>
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+Signed-off-by: Stéphane Grosjean <s.grosjean@peak-system.fr>
 ---
-This is a theoretical bug which we have no report and no reproducer.
+ drivers/net/can/usb/peak_usb/pcan_usb.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Changes in v2:
-- Address review comments on v1 from sashiko, except adding
-  lockdep_assert_held_write(&ecu->priv->lock) to j1939_ecu_put(), as
-  I want to avoid unnecessary runtime overhead during syzbot testing, and
-  missing locks can be caught by AI reviews like sashiko. I also verified
-  with CONTEXT_ANALYSIS := y in Makefile that no caller currently lacks
-  write_lock(&ecu->priv->lock), but omitted the context annotations from
-  this patch to avoid adding extra function arguments solely to satisfy
-  static analysis.
-
- net/can/j1939/address-claim.c | 27 ++++------------
- net/can/j1939/bus.c           | 61 +++++++++++++++++------------------
- net/can/j1939/j1939-priv.h    |  7 ++--
- 3 files changed, 38 insertions(+), 57 deletions(-)
-
-diff --git a/net/can/j1939/address-claim.c b/net/can/j1939/address-claim.c
-index ca4ad6cdd5cb..404bcdbaf906 100644
---- a/net/can/j1939/address-claim.c
-+++ b/net/can/j1939/address-claim.c
-@@ -84,20 +84,14 @@ int j1939_ac_fixup(struct j1939_priv *priv, struct sk_buff *skb)
- 
- 	/* network mgmt: address claiming msgs */
- 	if (skcb->addr.pgn == J1939_PGN_ADDRESS_CLAIMED) {
--		struct j1939_ecu *ecu;
--
- 		ret = j1939_ac_verify_outgoing(priv, skb);
- 		/* return both when failure & when successful */
- 		if (ret < 0)
- 			return ret;
--		ecu = j1939_ecu_get_by_name(priv, skcb->addr.src_name);
--		if (!ecu)
--			return -ENODEV;
--
--		if (ecu->addr != skcb->addr.sa)
--			/* hold further traffic for ecu, remove from parent */
--			j1939_ecu_unmap(ecu);
--		j1939_ecu_put(ecu);
-+		/* hold further traffic for ecu, remove from parent */
-+		ret = j1939_ecu_unmap_by_name(priv, skcb->addr.src_name, skcb->addr.sa);
-+		if (ret < 0)
-+			return ret;
- 	} else if (skcb->addr.src_name) {
- 		/* assign source address */
- 		addr = j1939_name_to_addr(priv, skcb->addr.src_name);
-@@ -247,24 +241,15 @@ static void j1939_ac_process(struct j1939_priv *priv, struct sk_buff *skb)
- void j1939_ac_recv(struct j1939_priv *priv, struct sk_buff *skb)
- {
- 	struct j1939_sk_buff_cb *skcb = j1939_skb_to_cb(skb);
--	struct j1939_ecu *ecu;
- 
- 	/* network mgmt */
- 	if (skcb->addr.pgn == J1939_PGN_ADDRESS_CLAIMED) {
- 		j1939_ac_process(priv, skb);
- 	} else if (j1939_address_is_unicast(skcb->addr.sa)) {
- 		/* assign source name */
--		ecu = j1939_ecu_get_by_addr(priv, skcb->addr.sa);
--		if (ecu) {
--			skcb->addr.src_name = ecu->name;
--			j1939_ecu_put(ecu);
--		}
-+		j1939_ecu_assign_name(priv, skcb->addr.sa, &skcb->addr.src_name);
- 	}
- 
- 	/* assign destination name */
--	ecu = j1939_ecu_get_by_addr(priv, skcb->addr.da);
--	if (ecu) {
--		skcb->addr.dst_name = ecu->name;
--		j1939_ecu_put(ecu);
--	}
-+	j1939_ecu_assign_name(priv, skcb->addr.da, &skcb->addr.dst_name);
- }
-diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
-index eb9a3fd847f4..9995a0264076 100644
---- a/net/can/j1939/bus.c
-+++ b/net/can/j1939/bus.c
-@@ -44,6 +44,9 @@ static void j1939_ecu_get(struct j1939_ecu *ecu)
- 	kref_get(&ecu->kref);
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb.c b/drivers/net/can/usb/peak_usb/pcan_usb.c
+index 8fd058c32856..0926e9affa95 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb.c
++++ b/drivers/net/can/usb/peak_usb/pcan_usb.c
+@@ -882,6 +882,13 @@ static int pcan_usb_start(struct peak_usb_device *dev)
+ 	return pcan_usb_set_ext_vcc(dev, 0);
  }
  
-+static struct j1939_ecu *j1939_ecu_find_by_addr_locked(struct j1939_priv *priv,
-+						       u8 addr);
-+
- static bool j1939_ecu_is_mapped_locked(struct j1939_ecu *ecu)
- {
- 	struct j1939_priv *priv = ecu->priv;
-@@ -98,13 +101,6 @@ void j1939_ecu_unmap_locked(struct j1939_ecu *ecu)
- 	j1939_ecu_put(ecu);
- }
- 
--void j1939_ecu_unmap(struct j1939_ecu *ecu)
--{
--	write_lock_bh(&ecu->priv->lock);
--	j1939_ecu_unmap_locked(ecu);
--	write_unlock_bh(&ecu->priv->lock);
--}
--
- void j1939_ecu_unmap_all(struct j1939_priv *priv)
- {
- 	int i;
-@@ -201,8 +197,8 @@ struct j1939_ecu *j1939_ecu_create_locked(struct j1939_priv *priv, name_t name)
- 	return ecu;
- }
- 
--struct j1939_ecu *j1939_ecu_find_by_addr_locked(struct j1939_priv *priv,
--						u8 addr)
-+static struct j1939_ecu *j1939_ecu_find_by_addr_locked(struct j1939_priv *priv,
-+						       u8 addr)
- {
- 	lockdep_assert_held(&priv->lock);
- 
-@@ -225,17 +221,6 @@ struct j1939_ecu *j1939_ecu_get_by_addr_locked(struct j1939_priv *priv, u8 addr)
- 	return ecu;
- }
- 
--struct j1939_ecu *j1939_ecu_get_by_addr(struct j1939_priv *priv, u8 addr)
--{
--	struct j1939_ecu *ecu;
--
--	read_lock_bh(&priv->lock);
--	ecu = j1939_ecu_get_by_addr_locked(priv, addr);
--	read_unlock_bh(&priv->lock);
--
--	return ecu;
--}
--
- /* get pointer to ecu without increasing ref counter */
- static struct j1939_ecu *j1939_ecu_find_by_name_locked(struct j1939_priv *priv,
- 						       name_t name)
-@@ -269,17 +254,6 @@ struct j1939_ecu *j1939_ecu_get_by_name_locked(struct j1939_priv *priv,
- 	return ecu;
- }
- 
--struct j1939_ecu *j1939_ecu_get_by_name(struct j1939_priv *priv, name_t name)
--{
--	struct j1939_ecu *ecu;
--
--	read_lock_bh(&priv->lock);
--	ecu = j1939_ecu_get_by_name_locked(priv, name);
--	read_unlock_bh(&priv->lock);
--
--	return ecu;
--}
--
- u8 j1939_name_to_addr(struct j1939_priv *priv, name_t name)
- {
- 	struct j1939_ecu *ecu;
-@@ -299,6 +273,31 @@ u8 j1939_name_to_addr(struct j1939_priv *priv, name_t name)
- 	return addr;
- }
- 
-+void j1939_ecu_assign_name(struct j1939_priv *priv, u8 addr, name_t *name)
++static void pcan_usb_free(struct peak_usb_device *dev)
 +{
-+	struct j1939_ecu *ecu;
++	struct pcan_usb *pdev = container_of(dev, struct pcan_usb, dev);
 +
-+	if (!j1939_address_is_unicast(addr))
-+		return;
-+	read_lock_bh(&priv->lock);
-+	ecu = j1939_ecu_find_by_addr_locked(priv, addr);
-+	if (ecu)
-+		*name = ecu->name;
-+	read_unlock_bh(&priv->lock);
++	timer_shutdown_sync(&pdev->restart_timer);
 +}
 +
-+int j1939_ecu_unmap_by_name(struct j1939_priv *priv, name_t name, u8 addr)
-+{
-+	struct j1939_ecu *ecu;
-+
-+	write_lock_bh(&priv->lock);
-+	ecu = name ? j1939_ecu_find_by_name_locked(priv, name) : NULL;
-+	if (ecu && ecu->addr != addr)
-+		j1939_ecu_unmap_locked(ecu);
-+	write_unlock_bh(&priv->lock);
-+	return ecu ? 0 : -ENODEV;
-+}
-+
- /* TX addr/name accounting
-  * Transport protocol needs to know if a SA is local or not
-  * These functions originate from userspace manipulating sockets,
-diff --git a/net/can/j1939/j1939-priv.h b/net/can/j1939/j1939-priv.h
-index 5ed4f4b592e3..6ddc9b3710d5 100644
---- a/net/can/j1939/j1939-priv.h
-+++ b/net/can/j1939/j1939-priv.h
-@@ -125,15 +125,12 @@ static inline bool j1939_pgn_is_pdu1(pgn_t pgn)
- 
- /* utility to correctly unmap an ECU */
- void j1939_ecu_unmap_locked(struct j1939_ecu *ecu);
--void j1939_ecu_unmap(struct j1939_ecu *ecu);
- 
- u8 j1939_name_to_addr(struct j1939_priv *priv, name_t name);
--struct j1939_ecu *j1939_ecu_find_by_addr_locked(struct j1939_priv *priv,
--						u8 addr);
--struct j1939_ecu *j1939_ecu_get_by_addr(struct j1939_priv *priv, u8 addr);
-+void j1939_ecu_assign_name(struct j1939_priv *priv, u8 addr, name_t *name);
-+int j1939_ecu_unmap_by_name(struct j1939_priv *priv, name_t name, u8 addr);
- struct j1939_ecu *j1939_ecu_get_by_addr_locked(struct j1939_priv *priv,
- 					       u8 addr);
--struct j1939_ecu *j1939_ecu_get_by_name(struct j1939_priv *priv, name_t name);
- struct j1939_ecu *j1939_ecu_get_by_name_locked(struct j1939_priv *priv,
- 					       name_t name);
- 
+ static int pcan_usb_init(struct peak_usb_device *dev)
+ {
+ 	struct pcan_usb *pdev = container_of(dev, struct pcan_usb, dev);
+@@ -1051,6 +1058,7 @@ const struct peak_usb_adapter pcan_usb = {
+ 	.dev_decode_buf = pcan_usb_decode_buf,
+ 	.dev_encode_msg = pcan_usb_encode_msg,
+ 	.dev_start = pcan_usb_start,
++	.dev_free = pcan_usb_free,
+ 	.dev_restart_async = pcan_usb_restart_async,
+ 	.do_get_berr_counter = pcan_usb_get_berr_counter,
+ };
+
 -- 
-2.56.1
+2.53.0
+
 
