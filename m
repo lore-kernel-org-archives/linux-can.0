@@ -1,57 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986583;
-	b=LLMGFSSZsF7Rh+pqIiKhh1K4JjcMAyyA23r+MXQVyVHIOMeyMMRzpFdx7n6HxLS5ITsP
-	 JHqK1vuPHm/XwnLSRKq0oZ6xEMw3lw2iKACq/HFi69JDhjHTJoU92T1rJW7vT8GQAjVxg
-	 CT5KZQlbSm5BrAIl9jZl/Sttpr9rBXUboanrcfIekIBZnZt6T5mVCQ4eqX6I6nLYqM8+n
-	 ekb4oeo35OfENPFnBylkHWSJpFCLN5tIt6ISRJevD1vr3GGTnfbztwatSXEukbcnMQzP/
-	 9P0eBeBro+tSWCKHSgb7w1IRng6MaV9FObkPTdLGZ3+6wruboBwqzhbWCmzMUkM3tbA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986583;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=5RdXQHqEVzT8fW1aVYZdNqsvL3ojnTk6hDTrNb++9Oc=;
-	b=145Z1eIMxqkgBsoDHcuXKF63q55cbRHblCqDO/X4EiBHyiwlrLgEVOhHx4o/3scUpHui
-	 Jn/g177wE3SSdq1MCckKQPmSl/dbpKaSyG2UM4/RCWlBqhQ6PhaNi1g01Lj7lM7RpMeCp
-	 PLevYtRXIhQ+4M+bUUibAsKlECHiSunjU9nrlXr27T+fpYb3UN2M4iHRH20ePMJ1+mvNh
-	 ppZtUiz+kkgjfBHJ7w8clOQah325SzmmRuz7QadkHLTPfBbVyd0O50UyffWODJMzmwJzN
-	 4fek91IsUHtlHXKzGzhASg1DPi5NJIKEKZr26hzoMI0Z/ztopPuvycPlsQgdh5+S0ZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhLvGaZB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796991207;
+	b=MaLqMAGyslLG/prVZP6+lmYAQkMlqwupBJ62zel3buzEN2NxjwVx6uhKRRKB0d3vnaJZ
+	 axGvVugOkUq2D9fGngB5gv5Vlj+bw7YDa5Lzvct9WPFGQGlDgu5UnKtycBFvZZbjGA4ar
+	 KgBsOTmBaLpRL9tR0Cd4PDHSmBUgE2MOf7skabIJ1RD5VA8xlJF+/omek0e8Ect0dNONp
+	 UQRKbVZh73DNBSJwADmUqFFTA3O6XWt+PXkRIloAPk/tgsQYqpS1lRSztALx6MGtRuNQi
+	 O/pcOaMkCVeTkadAmAwLwcDyQkxqVLXw0iKoe09ovsVmeMpshXHNEuqso21OLo3xu1Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991207;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=CE9o2GxsUNDvPGDoyuvdPWI6lSkJ2KCjgicQFiTNfBw=;
+	b=fuFquTtED+iLGv/fGi2cnDTbrdw5wJMJVo3C6MPdbxvgg0DmuSotpCOqt5c+H7ShYe2d
+	 FJvos3q8MlF2qiCQNjmaoLI2mItZ8dv92pAcS7GMr1ylPrC28ps5wbe+3B4rFI397N2Tz
+	 6c+itoHAJvBbi4tiBodbk61X9RVmcLhh4CW46OdVldTH9PT3fpN/YMhboLU4Q5g6TBO/6
+	 NqhPPECZwc/JYIb5XBM1QARXQz5fDRLXTCxbAj/ADkW0jP+Q7zAlgKmYB15xm1d7AHxMF
+	 TJHTMTnBRc+ps+2MhxGKGnj4BvFZ8lKAV3Dk4sFxRkVszgbhukYAx3tf5zKcG5pzJJA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=RKK3aWex;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 808FD606A31D
-	for <linux-can@vger.kernel.org>; Fri, 11 Dec 2026 10:56:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF50606A330;
+	Fri, 11 Dec 2026 12:13:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AF50606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhLvGaZB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CADB41F0092B;
-	Fri, 11 Dec 2026 10:56:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796986583;
-	bh=5RdXQHqEVzT8fW1aVYZdNqsvL3ojnTk6hDTrNb++9Oc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mhLvGaZBz2KbNpkZz0MC/kTT6OGejPPElpBkBLu3ICSXjoa5GpEj/Ru1JCN9kC9va
-	 EYtDRjqN/d8WRVhU6E+ZFJrlRXMCjVMJYiqjPdp7IHhjXIUNOF/0CcG3mJtUr1LH2R
-	 XxOn5IGIeToTJDHV5OQO35LNRQhPmURjiO09rLJci8H/qlojuvEe/yqB4l7DLeJFOv
-	 Wz+xk10iWJM7DSLMiAwv19dSug3Y3UK+NeVTMLewQ4tpi8+w1UqLRVR0LHc/RWHCrA
-	 JneayINQ2oZC8ANNQoaFkOVLSPgraDyvnDYBZjijS9piP9BxBjjCIzeGzWcITbGuwC
-	 OQMSHk/GoLu2g==
-Message-ID: <sashiko-outbox-263181@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] can: j1939: fix possibility of list corruption in
- __j1939_ecu_release()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tetsuo Handa" <penguin-kernel@I-love.SAKURA.ne.jp>, linux-can@vger.kernel.org
-Cc: "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
- Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <8aa223d1-6feb-4e5f-8d60-d5959815f443@I-love.SAKURA.ne.jp>
-References: <8aa223d1-6feb-4e5f-8d60-d5959815f443@I-love.SAKURA.ne.jp>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=RKK3aWex
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 09E79200060;
+	Fri, 11 Dec 2026 13:13:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796991204;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CE9o2GxsUNDvPGDoyuvdPWI6lSkJ2KCjgicQFiTNfBw=;
+	b=RKK3aWexMVHzxie9nr3Q9qArhxx+eWGc7MXSslE6z+VYEjju3fRs1OGhEcKg8PaRE2cSj7
+	gsRDJbomCv/kTxcEUI6XabJ2AYGVx7CsIfzCtLcwnCYm9v/zs4+Om9HqLWzo3UklVFgyk1
+	XqmI8ABxdgiS/NpTj/ifcDsKps7a/iJXjvnxc9KN8dBXCY/PteJny6+uMI17++b3lrWaiF
+	KgZFfvNedVPBXd1ZNLQYUP9GTG9KaeId6gZk1JJMQ3FJkHyicviA2va71D6ZM44eiT5ARe
+	piXFnIeELcf/9J2y8Wj/pnYjscX/jpQen1idTHOznYipXv7daDt86YAGhOJD5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796991204;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=CE9o2GxsUNDvPGDoyuvdPWI6lSkJ2KCjgicQFiTNfBw=;
+	b=V7CiagDvS+RIZMiICFv537qEsMkL262XPMAPxxteOrWmWOH0YFRV8PduMQ/wXwNu28D0WO
+	8jeioI7ZqLvZJd7aRbG9odZ97TzzPGz5n81VWpGrj19lIXFyoKObE2x8d4fWlLyf90aEz+
+	hL7dEXCgfVJUlLUrXAHsNyaLPgBnUE3QqL4GH0DTegLSs2gkrXt/PnUS9mOKElXtKDQAFq
+	BKSRra3G4gjqbumeBqXbzc9pHDWCmrPNNMYYkIYP3tqAcjCOCH0zqEE4OIP+w88bJ8wN0q
+	Wh5z+yrtc6YNpeJrwEs+KIUiarWB7jntLRWE+t+aXyHOzPK7rv78RnZ5iJxwow==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796991204; a=rsa-sha256;
+	cv=none;
+	b=EaHlzVA3SJkyybbkfFHuW1st15WlS8sqbcmuBGqtXRkRrTbtKquYq4Fi6bLjSyAoXx2aAb
+	qN87C4ZhaueQiRUNkadpgDnvOnlBgMkXSSljs4LQ8lx1dZKSx/2wUzVe3WLlppyG0VYNND
+	uxPC9GR1SVmDBR9OGuMtSj/dGa9XZoNJ6g2MHoNR9lHFnPV/ILC3Sf1T4w6TXrv0Uxb2BD
+	CmHNyqh8bO+5k2KSUyjpv6I3/ycN1a0qPFka614g8PkxIS903LFyJl9l/u6VDZX2c/YaDE
+	djen8WDqJ1/h08EzIicI65FpA0o833XJ0PSE++1eO6tnRKVhLBLub5d0BlqHBA==
+Date: Fri, 11 Dec 2026 13:13:23 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev-bot+sinfo@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
+	linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net, 
+	kernel@pengutronix.de, Oleksij Rempel <o.rempel@pengutronix.de>
+Subject: Re: [PATCH net-next 01/33] selftests: can: install net/lib.sh with
+ the CAN tests
+Message-ID: <20261211-wealthy-axiomatic-chimpanzee-0dad97-mkl@pengutronix.de>
+References: <20261210093211.3771009-1-mkl@pengutronix.de>
+ <20261210093211.3771009-2-mkl@pengutronix.de>
+ <179689551278.3307.15844000800617188314@kernel.org>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -61,86 +90,65 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 10:56:22 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="fdoz25nqsyzhsf3x"
+Content-Disposition: inline
+In-Reply-To: <179689551278.3307.15844000800617188314@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] can: j1939: unused ECU helpers and missing lockdep check on
-  j1939_ecu_put()
---
 
-commit aeec629ad7664eac2b0e1ff45af8c00191c5d1c6
-Author: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+--fdoz25nqsyzhsf3x
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH net-next 01/33] selftests: can: install net/lib.sh with
+ the CAN tests
+MIME-Version: 1.0
 
-can: j1939: fix possibility of list corruption in __j1939_ecu_release()
+On 10.12.2026 09:38:32, netdev-bot+sinfo@kernel.org wrote:
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
 
-This commit wraps j1939_ecu_put() in j1939_ac_fixup() with priv->lock
-held for write and adds j1939_ecu_assign_name() so j1939_ac_recv() can
-copy ecu names under a read lock without taking a reference.
+Patches 1...9 add CAN J1939 self tests, that are no fixes.
 
-> diff --git a/net/can/j1939/address-claim.c b/net/can/j1939/address-claim.c
-> index ca4ad6cdd5cbf..3a4fa93c0f0aa 100644
-> --- a/net/can/j1939/address-claim.c
-> +++ b/net/can/j1939/address-claim.c
-> @@ -94,10 +94,12 @@ int j1939_ac_fixup(struct j1939_priv *priv, struct sk=
-_buff *skb)
->  		if (!ecu)
->  			return -ENODEV;
-> =20
-> +		write_lock_bh(&priv->lock);
->  		if (ecu->addr !=3D skcb->addr.sa)
->  			/* hold further traffic for ecu, remove from parent */
-> -			j1939_ecu_unmap(ecu);
-> +			j1939_ecu_unmap_locked(ecu);
->  		j1939_ecu_put(ecu);
-> +		write_unlock_bh(&priv->lock);
->  	} else if (skcb->addr.src_name) {
->  		/* assign source address */
->  		addr =3D j1939_name_to_addr(priv, skcb->addr.src_name);
-> @@ -247,24 +249,15 @@ static void j1939_ac_process(struct j1939_priv *pri=
-v, struct sk_buff *skb)
->  void j1939_ac_recv(struct j1939_priv *priv, struct sk_buff *skb)
->  {
->  	struct j1939_sk_buff_cb *skcb =3D j1939_skb_to_cb(skb);
-> -	struct j1939_ecu *ecu;
-> =20
->  	/* network mgmt */
->  	if (skcb->addr.pgn =3D=3D J1939_PGN_ADDRESS_CLAIMED) {
->  		j1939_ac_process(priv, skb);
->  	} else if (j1939_address_is_unicast(skcb->addr.sa)) {
->  		/* assign source name */
-> -		ecu =3D j1939_ecu_get_by_addr(priv, skcb->addr.sa);
-> -		if (ecu) {
-> -			skcb->addr.src_name =3D ecu->name;
-> -			j1939_ecu_put(ecu);
-> -		}
-> +		j1939_ecu_assign_name(priv, skcb->addr.sa, &skcb->addr.src_name);
->  	}
-> =20
->  	/* assign destination name */
-> -	ecu =3D j1939_ecu_get_by_addr(priv, skcb->addr.da);
-> -	if (ecu) {
-> -		skcb->addr.dst_name =3D ecu->name;
-> -		j1939_ecu_put(ecu);
-> -	}
-> +	j1939_ecu_assign_name(priv, skcb->addr.da, &skcb->addr.dst_name);
->  }
+Patch 13 is a fix, problem has not been reported by a user, but found by
+LLM.
 
-[Severity: Low]
-Can j1939_ecu_unmap() and j1939_ecu_get_by_addr() be removed now that
-their last callers are gone?  Both contradict the write-lock contract:
-j1939_ecu_get_by_addr() returns a refcounted ecu without priv->lock, and
-j1939_ecu_unmap() unlocks ecu->priv->lock after j1939_ecu_put(ecu).
+Patches 10...12, 14...33 improve the CAN protocols, refer to their patch
+description for details.
 
-In j1939_ac_fixup(), j1939_ecu_get_by_name() takes and drops
-read_lock_bh(&priv->lock) right before write_lock_bh(&priv->lock).
-Using j1939_ecu_find_by_name_locked() under write_lock_bh(&priv->lock)
-avoids double locking and removes the last j1939_ecu_get_by_name() user.
-
-Also, j1939_ecu_put() lacks lockdep_assert_held_write(&ecu->priv->lock)
-(and a _locked suffix), so lockdep will not catch future callers that
-drop a reference without holding priv->lock for write.
+regards,
+Marc
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/8aa223d1-6feb-4e5f-=
-8d60-d5959815f443@I-love.SAKURA.ne.jp?part=3D1
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--fdoz25nqsyzhsf3x
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxvo4QAKCRDMOmT6rpmt
+0o4WAQCRvS+QsW7GVlb8rcUihPm6Rw1iW6/KfoGdyoiv0NvrIAD+N0pdgzQBb2oc
+4N0JWLe+PTdiz6lNgHCI4dp/TK41yQo=
+=oQ/C
+-----END PGP SIGNATURE-----
+
+--fdoz25nqsyzhsf3x--
