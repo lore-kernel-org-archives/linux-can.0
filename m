@@ -1,46 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.181.97.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984344;
-	b=2E3BBr6eHpl8b1w+s5j6izkSrMtChfedrOwQLtanSredRp6NaKHG7bTwCX5dMKJ/AFH2
-	 DP7wh6HZ5nX4n1JXQqHNewATh/fPr4edNrEssASimIQmS2Psbh/q741REjSoMhNvGZtiw
-	 eDNNYTfFSjUy6AXmLRn/RKoq9gNgG48q9XWPSEFt3i3FQyoKc8W5v4RONRYiaYxRPhW1T
-	 cVecZ8+75bfU+cwtqyWp6AGmCyXbUwb1zD2nzyQb69tSie9V3z8Qn7ehDr4tO5rI9dn5h
-	 OdntqeJGaRwYQw4HbpMbnsLpZJEd2A41ByrPSJF6/1dmoVULdwOz1nwQ0JHjksy1IpQ==
+	t=1796986583;
+	b=LLMGFSSZsF7Rh+pqIiKhh1K4JjcMAyyA23r+MXQVyVHIOMeyMMRzpFdx7n6HxLS5ITsP
+	 JHqK1vuPHm/XwnLSRKq0oZ6xEMw3lw2iKACq/HFi69JDhjHTJoU92T1rJW7vT8GQAjVxg
+	 CT5KZQlbSm5BrAIl9jZl/Sttpr9rBXUboanrcfIekIBZnZt6T5mVCQ4eqX6I6nLYqM8+n
+	 ekb4oeo35OfENPFnBylkHWSJpFCLN5tIt6ISRJevD1vr3GGTnfbztwatSXEukbcnMQzP/
+	 9P0eBeBro+tSWCKHSgb7w1IRng6MaV9FObkPTdLGZ3+6wruboBwqzhbWCmzMUkM3tbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984344;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Content-Language:To:From:Subject:Content-Type:
-	 Content-Transfer-Encoding:X-Anti-Virus-Server:X-Virus-Status;
-	bh=yyQbIt5fvRTA4ivHg3Gid0tP8K/fmNUDJ3JA8v91s9M=;
-	b=nKqhDTrU/1OMMq+Ro92VNBvblTjxMK5ZmKR81GBBQunqX56btiLc/PRo70MdHBHi5CJP
-	 WrnJhze7ytAuPq5YpzDLVwYlwTMfyzW7awKxB3qc/0LYeWzsOpL42M81Tqwn6oHTlQKg7
-	 azQER/pEWMMN239sSwmSuWp6PH6A5ziegTFrb0rYQMfZ1W28HESPAEvvAVukLaW5nfTyR
-	 DxxA3av5LIy4F2ws8dN8UsZoVTNCehKLy83asnQZKOYW7M2rZCe+A3OECGfxbu+863Ui/
-	 QM35GAnxYb4t/fU0Zt17uzZAxLJ0kE9qYaWyB0RAcFbWGRCijbH9gLGKrcQi0xWaMOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796986583;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=5RdXQHqEVzT8fW1aVYZdNqsvL3ojnTk6hDTrNb++9Oc=;
+	b=145Z1eIMxqkgBsoDHcuXKF63q55cbRHblCqDO/X4EiBHyiwlrLgEVOhHx4o/3scUpHui
+	 Jn/g177wE3SSdq1MCckKQPmSl/dbpKaSyG2UM4/RCWlBqhQ6PhaNi1g01Lj7lM7RpMeCp
+	 PLevYtRXIhQ+4M+bUUibAsKlECHiSunjU9nrlXr27T+fpYb3UN2M4iHRH20ePMJ1+mvNh
+	 ppZtUiz+kkgjfBHJ7w8clOQah325SzmmRuz7QadkHLTPfBbVyd0O50UyffWODJMzmwJzN
+	 4fek91IsUHtlHXKzGzhASg1DPi5NJIKEKZr26hzoMI0Z/ztopPuvycPlsQgdh5+S0ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=I-love.SAKURA.ne.jp;
-	spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp;
-	arc=none smtp.remote-ip=202.181.97.72
-Received: from www262.sakura.ne.jp (www262.sakura.ne.jp [202.181.97.72])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhLvGaZB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B14A4606A31A
-	for <linux-can@vger.kernel.org>; Fri, 11 Dec 2026 10:19:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B14A4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=I-love.SAKURA.ne.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp
-Received: from www262.sakura.ne.jp (localhost [127.0.0.1])
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6BBAJ1im058858
-	for <linux-can@vger.kernel.org>; Fri, 11 Dec 2026 19:19:01 +0900 (JST)
-	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
-Received: from [192.168.1.6] (M106072072000.v4.enabler.ne.jp [106.72.72.0])
-	(authenticated bits=0)
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6BBAJ1Eg058855
-	(version=TLSv1.2 cipher=AES256-GCM-SHA384 bits=256 verify=NO)
-	for <linux-can@vger.kernel.org>; Fri, 11 Dec 2026 19:19:01 +0900 (JST)
-	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
-Message-ID: <8aa223d1-6feb-4e5f-8d60-d5959815f443@I-love.SAKURA.ne.jp>
-Date: Fri, 11 Dec 2026 19:19:00 +0900
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 808FD606A31D
+	for <linux-can@vger.kernel.org>; Fri, 11 Dec 2026 10:56:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mhLvGaZB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CADB41F0092B;
+	Fri, 11 Dec 2026 10:56:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796986583;
+	bh=5RdXQHqEVzT8fW1aVYZdNqsvL3ojnTk6hDTrNb++9Oc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mhLvGaZBz2KbNpkZz0MC/kTT6OGejPPElpBkBLu3ICSXjoa5GpEj/Ru1JCN9kC9va
+	 EYtDRjqN/d8WRVhU6E+ZFJrlRXMCjVMJYiqjPdp7IHhjXIUNOF/0CcG3mJtUr1LH2R
+	 XxOn5IGIeToTJDHV5OQO35LNRQhPmURjiO09rLJci8H/qlojuvEe/yqB4l7DLeJFOv
+	 Wz+xk10iWJM7DSLMiAwv19dSug3Y3UK+NeVTMLewQ4tpi8+w1UqLRVR0LHc/RWHCrA
+	 JneayINQ2oZC8ANNQoaFkOVLSPgraDyvnDYBZjijS9piP9BxBjjCIzeGzWcITbGuwC
+	 OQMSHk/GoLu2g==
+Message-ID: <sashiko-outbox-263181@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] can: j1939: fix possibility of list corruption in
+ __j1939_ecu_release()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tetsuo Handa" <penguin-kernel@I-love.SAKURA.ne.jp>, linux-can@vger.kernel.org
+Cc: "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
+ Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
+In-Reply-To: <8aa223d1-6feb-4e5f-8d60-d5959815f443@I-love.SAKURA.ne.jp>
+References: <8aa223d1-6feb-4e5f-8d60-d5959815f443@I-love.SAKURA.ne.jp>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -50,116 +61,86 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: linux-can@vger.kernel.org
-From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
-Subject: [PATCH] can: j1939: fix possibility of list corruption in
- __j1939_ecu_release()
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Anti-Virus-Server: fsav111.rs.sakura.ne.jp
-X-Virus-Status: clean
+Date: Fri, 11 Dec 2026 10:56:22 +0000
 
-Since j1939_ac_recv() and j1939_ac_fixup() are calling j1939_ecu_put()
-without priv->lock held for write, list corruption might happen at
-list_del() (or UAF read, or kref_get() with ->kref == 0, or dereferencing
-LIST_POISON pointers might happen at other locations) if the last user
-called j1939_ecu_put() without priv->lock held for write.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] can: j1939: unused ECU helpers and missing lockdep check on
+  j1939_ecu_put()
+--
 
-Fix this problem by guarding j1939_ecu_put() in j1939_ac_fixup() with
-priv->lock and introducing a helper function in order to avoid calling
-j1939_ecu_put() in j1939_ac_recv().
+commit aeec629ad7664eac2b0e1ff45af8c00191c5d1c6
+Author: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 
-Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
----
- net/can/j1939/address-claim.c | 17 +++++------------
- net/can/j1939/bus.c           | 13 +++++++++++++
- net/can/j1939/j1939-priv.h    |  1 +
- 3 files changed, 19 insertions(+), 12 deletions(-)
+can: j1939: fix possibility of list corruption in __j1939_ecu_release()
 
-diff --git a/net/can/j1939/address-claim.c b/net/can/j1939/address-claim.c
-index ca4ad6cdd5cb..3a4fa93c0f0a 100644
---- a/net/can/j1939/address-claim.c
-+++ b/net/can/j1939/address-claim.c
-@@ -94,10 +94,12 @@ int j1939_ac_fixup(struct j1939_priv *priv, struct sk_buff *skb)
- 		if (!ecu)
- 			return -ENODEV;
- 
-+		write_lock_bh(&priv->lock);
- 		if (ecu->addr != skcb->addr.sa)
- 			/* hold further traffic for ecu, remove from parent */
--			j1939_ecu_unmap(ecu);
-+			j1939_ecu_unmap_locked(ecu);
- 		j1939_ecu_put(ecu);
-+		write_unlock_bh(&priv->lock);
- 	} else if (skcb->addr.src_name) {
- 		/* assign source address */
- 		addr = j1939_name_to_addr(priv, skcb->addr.src_name);
-@@ -247,24 +249,15 @@ static void j1939_ac_process(struct j1939_priv *priv, struct sk_buff *skb)
- void j1939_ac_recv(struct j1939_priv *priv, struct sk_buff *skb)
- {
- 	struct j1939_sk_buff_cb *skcb = j1939_skb_to_cb(skb);
--	struct j1939_ecu *ecu;
- 
- 	/* network mgmt */
- 	if (skcb->addr.pgn == J1939_PGN_ADDRESS_CLAIMED) {
- 		j1939_ac_process(priv, skb);
- 	} else if (j1939_address_is_unicast(skcb->addr.sa)) {
- 		/* assign source name */
--		ecu = j1939_ecu_get_by_addr(priv, skcb->addr.sa);
--		if (ecu) {
--			skcb->addr.src_name = ecu->name;
--			j1939_ecu_put(ecu);
--		}
-+		j1939_ecu_assign_name(priv, skcb->addr.sa, &skcb->addr.src_name);
- 	}
- 
- 	/* assign destination name */
--	ecu = j1939_ecu_get_by_addr(priv, skcb->addr.da);
--	if (ecu) {
--		skcb->addr.dst_name = ecu->name;
--		j1939_ecu_put(ecu);
--	}
-+	j1939_ecu_assign_name(priv, skcb->addr.da, &skcb->addr.dst_name);
- }
-diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
-index eb9a3fd847f4..136968f9591e 100644
---- a/net/can/j1939/bus.c
-+++ b/net/can/j1939/bus.c
-@@ -299,6 +299,19 @@ u8 j1939_name_to_addr(struct j1939_priv *priv, name_t name)
- 	return addr;
- }
- 
-+void j1939_ecu_assign_name(struct j1939_priv *priv, u8 addr, name_t *name)
-+{
-+	struct j1939_ecu *ecu;
-+
-+	if (!j1939_address_is_unicast(addr))
-+		return;
-+	read_lock_bh(&priv->lock);
-+	ecu = j1939_ecu_find_by_addr_locked(priv, addr);
-+	if (ecu)
-+		*name = ecu->name;
-+	read_unlock_bh(&priv->lock);
-+}
-+
- /* TX addr/name accounting
-  * Transport protocol needs to know if a SA is local or not
-  * These functions originate from userspace manipulating sockets,
-diff --git a/net/can/j1939/j1939-priv.h b/net/can/j1939/j1939-priv.h
-index 5ed4f4b592e3..fdf09dfecd4e 100644
---- a/net/can/j1939/j1939-priv.h
-+++ b/net/can/j1939/j1939-priv.h
-@@ -128,6 +128,7 @@ void j1939_ecu_unmap_locked(struct j1939_ecu *ecu);
- void j1939_ecu_unmap(struct j1939_ecu *ecu);
- 
- u8 j1939_name_to_addr(struct j1939_priv *priv, name_t name);
-+void j1939_ecu_assign_name(struct j1939_priv *priv, u8 addr, name_t *name);
- struct j1939_ecu *j1939_ecu_find_by_addr_locked(struct j1939_priv *priv,
- 						u8 addr);
- struct j1939_ecu *j1939_ecu_get_by_addr(struct j1939_priv *priv, u8 addr);
--- 
-2.56.1
+This commit wraps j1939_ecu_put() in j1939_ac_fixup() with priv->lock
+held for write and adds j1939_ecu_assign_name() so j1939_ac_recv() can
+copy ecu names under a read lock without taking a reference.
+
+> diff --git a/net/can/j1939/address-claim.c b/net/can/j1939/address-claim.c
+> index ca4ad6cdd5cbf..3a4fa93c0f0aa 100644
+> --- a/net/can/j1939/address-claim.c
+> +++ b/net/can/j1939/address-claim.c
+> @@ -94,10 +94,12 @@ int j1939_ac_fixup(struct j1939_priv *priv, struct sk=
+_buff *skb)
+>  		if (!ecu)
+>  			return -ENODEV;
+> =20
+> +		write_lock_bh(&priv->lock);
+>  		if (ecu->addr !=3D skcb->addr.sa)
+>  			/* hold further traffic for ecu, remove from parent */
+> -			j1939_ecu_unmap(ecu);
+> +			j1939_ecu_unmap_locked(ecu);
+>  		j1939_ecu_put(ecu);
+> +		write_unlock_bh(&priv->lock);
+>  	} else if (skcb->addr.src_name) {
+>  		/* assign source address */
+>  		addr =3D j1939_name_to_addr(priv, skcb->addr.src_name);
+> @@ -247,24 +249,15 @@ static void j1939_ac_process(struct j1939_priv *pri=
+v, struct sk_buff *skb)
+>  void j1939_ac_recv(struct j1939_priv *priv, struct sk_buff *skb)
+>  {
+>  	struct j1939_sk_buff_cb *skcb =3D j1939_skb_to_cb(skb);
+> -	struct j1939_ecu *ecu;
+> =20
+>  	/* network mgmt */
+>  	if (skcb->addr.pgn =3D=3D J1939_PGN_ADDRESS_CLAIMED) {
+>  		j1939_ac_process(priv, skb);
+>  	} else if (j1939_address_is_unicast(skcb->addr.sa)) {
+>  		/* assign source name */
+> -		ecu =3D j1939_ecu_get_by_addr(priv, skcb->addr.sa);
+> -		if (ecu) {
+> -			skcb->addr.src_name =3D ecu->name;
+> -			j1939_ecu_put(ecu);
+> -		}
+> +		j1939_ecu_assign_name(priv, skcb->addr.sa, &skcb->addr.src_name);
+>  	}
+> =20
+>  	/* assign destination name */
+> -	ecu =3D j1939_ecu_get_by_addr(priv, skcb->addr.da);
+> -	if (ecu) {
+> -		skcb->addr.dst_name =3D ecu->name;
+> -		j1939_ecu_put(ecu);
+> -	}
+> +	j1939_ecu_assign_name(priv, skcb->addr.da, &skcb->addr.dst_name);
+>  }
+
+[Severity: Low]
+Can j1939_ecu_unmap() and j1939_ecu_get_by_addr() be removed now that
+their last callers are gone?  Both contradict the write-lock contract:
+j1939_ecu_get_by_addr() returns a refcounted ecu without priv->lock, and
+j1939_ecu_unmap() unlocks ecu->priv->lock after j1939_ecu_put(ecu).
+
+In j1939_ac_fixup(), j1939_ecu_get_by_name() takes and drops
+read_lock_bh(&priv->lock) right before write_lock_bh(&priv->lock).
+Using j1939_ecu_find_by_name_locked() under write_lock_bh(&priv->lock)
+avoids double locking and removes the last j1939_ecu_get_by_name() user.
+
+Also, j1939_ecu_put() lacks lockdep_assert_held_write(&ecu->priv->lock)
+(and a _locked suffix), so lockdep will not catch future callers that
+drop a reference without holding priv->lock for write.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/8aa223d1-6feb-4e5f-=
+8d60-d5959815f443@I-love.SAKURA.ne.jp?part=3D1
