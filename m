@@ -1,68 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003421;
-	b=5gb8Ax1fM7jEOHDbj7zqTVyTWotZQhe1buaBkF8IdpWEhdL3z1PwP4NglJBCroZ2nNxA
-	 Cr5AlB4bqmVVhKlQePsfYZFODjieDE+vXj6niQ1c/2VLeGWGJUKLu/XPkYneTbPz+zjmA
-	 XbPgXIZxxjTgHSLwEEVzJ29iJ0xUSPRAR88ZDWOJBla4Z38h+sAr1op6JBOVUgTyDLFAa
-	 hnHtcVu25LQlPdEB+OTX9/b6qR7qTt5BkWLBnw2zF0csWxGqdEyd27vRZV1kdFFG5HIod
-	 z8pJnm39LLzSdR1AQxC7LL5kybI1SyPbzMCuIqmGXQhCr5YR1dcm668S//xpOQqtJ5g==
+	t=1797004774;
+	b=3Fo7dADfDy6hNfZEMFbiGXvVNjHUJ/Pw7I9OSVTcif7PyW9pAVr4o6db0wFS0fmt/z1G
+	 BLELb0XX5lBss2g+sWIV7Z2tBNeFOokpmkhOXSHb0uvwZGMUl9EBubsLretqgHXHLPS4y
+	 bXQPscxJmVa8JQEYkNXsYQmGlKrgHc1rcnK6h8ZJYV7BVaLycRJfRIKTyhi2yGGsV827Q
+	 BMsE2y7ipF7dkbkSchngvqJkaaWurZymwgdy8c96Rn+fsS3p2z5zPv8yBa7DwFa58MW9E
+	 M4WEu65dOVdYcdVUMAD4AYTk7wYAe0bflorD+N0qOapHYNBopZ2MfFvIll0XXZL/T5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003421;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GYkwP0CHcONykVpKRMAA096pP6Dv3+CLND9ajK5R0SQ=;
-	b=y0rX76jq1FlTZI4DSqMIjoNpHO8fRTJ3pgUAfb49T8nsi446yj8zR5oaELqh/nYZyI9S
-	 8QBle98tzJGdXWOuzifdG7XLDCb+ObaAHQf74D2FJ+o15kcfp48zKxcpecwOCo4oX8RZF
-	 gdvWHvX+teGXapYs1oML+q9fPUA1LBxnuzlDDbeCGGa9/HkQkYjJVlKQQOBGwGAXqGQQD
-	 weg06/I8YbbA6msAWIdlUhaQCbq73tpTsDo7jukcdgOJ4P2XI8Y/3g61X6pALBJYA6g7d
-	 2/y70Vq3pHBw27q98zIm9tkEePrUm6mObo0GtoR9Ufdo9ohF5A8KB7wfrmbfHZbFU1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004774;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=QQv3ycIl6hgoRuNU/WIk4wI/tAw9LOjTL7SEt90AGD8=;
+	b=zQBwy1UyIDFqiwA+s0GQr/9eNh8pM1A+1N6Vc4+mhi6PegAERP5n+t9tO194W+Ey6QPT
+	 u/bVOJd+FeKCuzzlXj9yHz2NrFwRZ9IoWLgguVK2vG3yJV04pI1EXno/Ud/vjPJjeV05B
+	 rZlgDpBDQhoUxak8Zbp1Hq0lNw8VHj/o1cShznoTDz6C/Y2hn2wmv1O+54JOo9+c06w1x
+	 CDZNvAVQIBLwUYkXCexHk4+vzRzBKTr1RAGfG9APs71fPkjuPitGS3tGbQuQ/kPzGlxbt
+	 u6WBOPq7j0NXAB9PCB5cK2/dgKQnHfESBzeZ7o+SR/YigoxoZTdpyWwTOjXPR+7ysJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=free.fr;
-	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=Xiw6f53s;
-	arc=none smtp.remote-ip=212.27.42.4
-Received: from smtp4-g21.free.fr (smtp4-g21.free.fr [212.27.42.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kI7fwvvd;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB6C606A31A;
-	Fri, 11 Dec 2026 15:37:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AB6C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E18606A327;
+	Fri, 11 Dec 2026 15:59:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60E18606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=Xiw6f53s
-Received: from stf-laptop.peak-system.com (unknown [IPv6:2a02:8424:8fef:6e01:5381:8308:68f8:4012])
-	(Authenticated sender: stephane.grosjean@free.fr)
-	by smtp4-g21.free.fr (Postfix) with ESMTPSA id 25D0D19F5B2;
-	Fri, 11 Dec 2026 16:36:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1797003419;
-	bh=GYkwP0CHcONykVpKRMAA096pP6Dv3+CLND9ajK5R0SQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Xiw6f53s1piFjCPwH1iv5quYhcOuwVQtpv2zm2gGeMYK7vUp7N0BkCav62ummaJ8j
-	 vWSb1OJktTNVhqTpEUoX5tq0Wzm37kpKfS8ekyviFc8SqifNJ6XZPYmDOM05DLhpzf
-	 MfitV7hw6EX7bNXpaAvopeKxMlxvyZVsgnGvkOT2fX38FgOdRdsEMyogy9IsBDWxb9
-	 Kg1YD7w6AtTfPoX1pIFLcJP5rHO/15MHb1ih/benbLwJ733blvvesvmlkiVAcyRtFs
-	 QaN7kkUKtUyiqjPmeoD0JZ8HyttgCme/txEOnTFvJSUqmjBmlteEuSk5aXeRJgvQar
-	 r40QHL5HtIQ5Q==
-From: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <stephane.grosjean@free.fr>
-To: netdev-bot+sashiko@kernel.org
-Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
-	netdev@vger.kernel.org,
-	davem@davemloft.net,
-	kuba@kernel.org,
-	linux-can@vger.kernel.org,
-	kernel@pengutronix.de,
-	o.rempel@pengutronix.de,
-	s.grosjean@peak-system.fr
-Subject: Re: [PATCH net-next 21/24] can: peak_usb: don't return an uninitialized PCAN-USB CAN channel ID
-Date: Fri, 11 Dec 2026 16:36:12 +0100
-Message-ID: <20261211153614.102422-4-stephane.grosjean@free.fr>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179666533616.3148.10996511563907821892@kernel.org>
-References: <20261206173931.2992820-22-mkl@pengutronix.de> <179666533616.3148.10996511563907821892@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kI7fwvvd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797004773; x=1828540773;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=QQv3ycIl6hgoRuNU/WIk4wI/tAw9LOjTL7SEt90AGD8=;
+  b=kI7fwvvd0TvcpizclcQrxGUHn4HeE7U1T+vd6Hhib7v4PY6F/V0vdH0J
+   lB1C3WlJXjC6apf9aqBStd5BOasq2acaYKBqXT/6IhcU1AN3zCEQ3hZAm
+   JHA4s6KLDfYnkqisrUn6oU+1e1uYUqoGFReoQFe4oB9TDeFnYRJUSSOUU
+   9PKC7bddgKeCyHRKJoeNgx5LP2Qg5cosxQvQSEhX5KZzXM6WridLRJJLn
+   6Eew/M3hHfVGYUbzTykxl9fNVOw83iZX1lrSh3xObxmVHgE9HqVhnKI40
+   xr3o5T61SUX4i6j0ZUdiqwCvYTsupvZKkFEPFS2e5Lps2La5YXaCwteMd
+   Q==;
+X-CSE-ConnectionGUID: prvRbqxDTfyE/uEyLLhLLQ==
+X-CSE-MsgGUID: jo3kE3qnSCWG6hxg3Ub+gw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6102413"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="6102413"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:59:33 -0800
+X-CSE-ConnectionGUID: RMzVM155RsywT2+tNqSkfg==
+X-CSE-MsgGUID: /gbD7OytTiitkJDkKrK3Lw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="15788040"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:59:31 -0800
+Date: Fri, 11 Dec 2026 17:59:28 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Max Staudt <max@enpas.org>
+Cc: Lee Jones <lee@kernel.org>, Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	"N. van Kempen" <waltje@uwalt.nl.mugnet.org>,
+	linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 02/10] can: can327: Validate DLC and skip payload copy on
+ RTR frames
+Message-ID: <axwd4HgdEOmnbM7u@ashevche-desk.local>
+References: <20261211134857.3855305-1-lee@kernel.org>
+ <20261211134857.3855305-3-lee@kernel.org>
+ <axwNBH5cO91KjnaU@ashevche-desk.local>
+ <b51ec0cf-e56d-4e26-9f95-4cc558ccb2b1@enpas.org>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -72,27 +88,66 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b51ec0cf-e56d-4e26-9f95-4cc558ccb2b1@enpas.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 07/12/2026 18:42, netdev-bot+sashiko@kernel.org wrote:
-[...]
-> Would it make sense to return -ENODEV in this case instead, the way
-> peak_usb_ndo_open() already does?
+On Sat, Dec 12, 2026 at 12:32:34AM +0900, Max Staudt wrote:
+> On 12/11/26 11:47 PM, Andy Shevchenko wrote:
+> > On Fri, Dec 11, 2026 at 01:47:45PM +0000, Lee Jones wrote:
 
-Same remark as on the previous pull request, answered there:
+...
 
-https://lore.kernel.org/r/20261204092058.21192-4-stephane.grosjean@free.fr
+> > > -	for (i = 0; i < frame->len; i++) {
+> > > -		frame->data[i] =
+> > > -			(hex_to_bin(elm->rxbuf[datastart + 3 * i]) << 4) |
+> > > -			(hex_to_bin(elm->rxbuf[datastart + 3 * i + 1]));
+> > > +	if (!(frame->can_id & CAN_RTR_FLAG)) {
+> > > +		for (i = 0; i < frame->len; i++) {
+> > > +			frame->data[i] =
+> > > +				(hex_to_bin(elm->rxbuf[datastart + 3 * i]) << 4) |
+> > > +				(hex_to_bin(elm->rxbuf[datastart + 3 * i + 1]));
+> > > +		}
+> > >   	}
+> > 
+> > We have hex2bin() for this
+> > 
+> > 			... hex2bin(&frame->data[i], &elm->rxbuf[datastart + 3 * i], 1);
+> > 
+> > which also checks for the input correctness.
+> 
+> Okay, okay, you should go fill a lottery ticket, because after all these
+> years, you've made me concede to hex2bin. You're far from the first to raise
+> this, but maybe you can be the last :)
+> 
+> 
+> For the record, here's my previous explanation why I refused to use
+> hex2bin(), for readability:
+> 
+>   https://lore.kernel.org/linux-can/20220317211822.7d74b49c.max@enpas.org/
+> 
+> I still think that calling hex2bin( , , 1) for every single byte of payload
+> is unnecessary overhead, and it breaks with the code pattern of showing
+> exactly how many ASCII bytes it looks at, because the "1" actually means
+> that hex2bin parses 2 bytes. But if there was a clear comment saying that
+> this parses *two* ASCII bytes, then I think that's okay.
 
-All the command helpers of the driver return 0 once the device is gone,
-and changing that for all the adapters is not a fix for stable. This
-patch only stops returning uninitialized stack bytes. Returning -ENODEV
-could be part of a later linux-can-next cleanup of these helpers.
+Thanks for sharing that link. Indeed, I noticed the delimiter issue with
+hex2bin(). I can dare to suggest to have some kind of hex2bin() with delimiter.
+In that case we also can reduce mac_pton() and similar cases. In radical cases
+we even can require the delimiter to be validated.
 
-This patch is unchanged in v10 (patch 12):
+> Lee: Feel free to include this change in a v2 of your patch, and I'll review
+> it. Please don't forget to add a comment that states clearly that hex2bin( ,
+> , 1) will consume two ASCII bytes received from the ELM327.
+> 
+> If you do this, then please don't touch any other uses of hex_to_bin(), only
+> the payload parsing that Andy highlighted.
 
-https://lore.kernel.org/r/20261211-canfd_check_channel_idx-v10-0-dae38e6429e4@peak-system.fr
+-- 
+With Best Regards,
+Andy Shevchenko
 
-Thanks!
 
-Stéphane
