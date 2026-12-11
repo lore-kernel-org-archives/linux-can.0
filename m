@@ -1,49 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004814;
-	b=LVHAYN7D78IYgOf49gZddImBfAAYmgsKRNuHE5O/AqlO9Dpg1GNDzxSBY3GJRTVlzaqz
-	 mqVH+/q2owFfaSckKL9d2fCnsmBQEUjeKI410lzIqznK4K9I+56EwIfyecNdlrb/dGG/K
-	 Zf7JHG01jXF/SlDC3HxguUu50o48lbf8nM6vkeF8HjBN1DnsUbkvf7x13gPa+izuQpQ5T
-	 IpJ6y9sCYZa8m3NIeo6zYLz65QFZFfQnCOPKc7ApwRqw6I1+36hFVVYTTGAL+RU0TN5fk
-	 tBIqTyLps/7W+OQ2KKctHP55MarHW08dJ2BpgUtKPxO1EeSEai1PxxQBH6FXIOKVGsA==
+	t=1797004891;
+	b=NwNOurgmOGb1gWFJHk9VMK+hANlNO6QtnQUp2ie0MKoghPGx68Yw0Cs+w1OQbydzUWYJ
+	 3en+k9HYQKEP5XomRkFg2aNiGvBZQxck2JlVrMY4b7xbST4A/DTnww8LJ692m+uoEhY3A
+	 bywfuhYqJWsz2/pRV0tv72ZKQZGNlhBha1b9ao8rj1rQi2fi3HXHX7BK4u1G2tJK8vqjb
+	 QePod4+fdiuXOlmHx1HR0paA77oCKpU8j95y9OvcA25QtnhzYs5TJ0mIVJkPse9+0ZjU3
+	 fYjFQJea+51WUEwO+3jOFcAcEqwNYjtYAXlvXu64T0ldVIWM4T70IImPSLPDkoAG8/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004814;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=2FqkkHN1TxKYwlCoL77zyMJCKMTvCK06kNzVilP4fx4=;
-	b=RRm9ny9vDMJ2+JOVnwPNSTm1smcZ6fnE+st5dCofOJ4vxmAtezUJTIM0ivgMurpBpEX6
-	 1pvxM8JnnZfleD/Kvuo9P6sP2tZ3MfZun29EhmSnhcehq8Cwtj7Tr4eHzPVcMYh9iNEzI
-	 o+lrvfPaip30y/ADFo83gZVbADIuKu/vQUlcYe59Uexjg6buMh51hjksM4Voz7DXz4q0k
-	 yishzvmUG+6REtFz2CjnwI+th2amiab5PymSHa1akKCcHZv2pkBoL2MF6hnOu3WUnjuv4
-	 5qY/3N4iBGKJBJKcHMAx5p8xVVPMuvy8RoX/LNgn6M7GI/DxuuhH3eRmWTueh7zcWhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797004891;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=DGd8m33hwY2M5IVZIRDxQLAZipNzEO2heUOd0YT6KWM=;
+	b=3Goy5tnr0fFjkO7B/AFCbT10RnD9idCdPsqsVxAKe/2i+SQIGMmh7TP/iQCbI7NmqTEO
+	 fq/ZytxzBFpv2Ux4QmSAYKSDkJiNnVa+qXBmOwNEAgMGkcuCE2duMIP2N7oEsThzV98YM
+	 shmFCdmrSATQ6aIjzCwXj86a4Im/GgW8a/woYZN+gemixPLl78F4AUXlxL9roPa/cZEF1
+	 C+v2bc0wOOOpgdsfoqJc0h/W7b4qC1jAv/gurjhPDSSDzfqh0X7zgS05ylWX+/csNO5tU
+	 UU01qE5yLGpT+w2T7jOrpNeEOiZZdhiL9rgYg5ILst+oPqidDCvUXN/YH022BmZKAjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PljfNdWn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nfLvXwEM;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6FDF606A329;
-	Fri, 11 Dec 2026 16:00:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 059AB606A33A;
+	Fri, 11 Dec 2026 16:01:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 059AB606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PljfNdWn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9F011F01563;
-	Fri, 11 Dec 2026 16:00:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797004814;
-	bh=2FqkkHN1TxKYwlCoL77zyMJCKMTvCK06kNzVilP4fx4=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=PljfNdWna5v/JPeVDVRVx3X5Mg9HM40ineNb/LxkC798urpPmOC+pvd2csikCBOOE
-	 3oGmQqR0JaoLkCNT/fwTDDL5OwOleGE1ExZK9lwDeFVuf9tfEIueguYZJEgx2KTMSv
-	 v+MqDyW2BWl9aup7g4sdFM6bq8UfQQmtXJCihr9u/solnmERZvzjAsUawqkG2YFUnj
-	 G5dAFH3CfbHZjBWPT8ocCQrHTtez/84i/ovZ20fGwb6mBRpuoO4Xx04InVrFvKpnzW
-	 xNV2+ujPgdRZiy5HU/TiZU/aG2zmKhNk1grMnCwglEpDIsJRvmbTnvBmVaNNa2u9Bq
-	 TZ+AzpTJt0jQw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B2B391B04D;
-	Fri, 11 Dec 2026 16:00:14 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nfLvXwEM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797004891; x=1828540891;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Rh5aizm7zm6Q8LtCZk7jtI7sg/F6BRV5Ufy1kA+1j1c=;
+  b=nfLvXwEMKHA1/xNV8bZybSvaxARbf+v2gY0ge3fVXiywjDPu/laKPhfT
+   bjXY0ELYNoF77xzUfT8VpChz2TxniBiB96qjnX9vP1qZFuS25X2qyXDEA
+   gvUis086XIUuikyeLvXHT5nR0XawufybG+kWOxyhxXGbf8PdmQMSma9Qt
+   L7mNUUOpVYcOsMiyc4KOU8yT/Je51xVdZCwAzUAGUE2BWL41G5Ys3hq98
+   JLOBcWsAcjAZFvVkyzHHoMOPdUnvbJCKzAGNWHgS0cAGPaUKwQ3QBC5Lq
+   uROGcLNVio/S6Z+/jCdxmRx3skWQzmoqLyzw/YdfSFI/FjdnMegK54K+z
+   A==;
+X-CSE-ConnectionGUID: jVnloov0RH2rF3D3crIB0Q==
+X-CSE-MsgGUID: P61s5Zr1Syy7Fp6Q0BV1YQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="786102"
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="786102"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:01:29 -0800
+X-CSE-ConnectionGUID: ZuMikYS/SpusqhhFPQMVuQ==
+X-CSE-MsgGUID: V/wIo6gOTSqtM8CtU+6bVA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="16015622"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 08:01:27 -0800
+Date: Fri, 11 Dec 2026 18:01:24 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Max Staudt <max@enpas.org>
+Cc: Lee Jones <lee@kernel.org>, Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	"N. van Kempen" <waltje@uwalt.nl.mugnet.org>,
+	linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 02/10] can: can327: Validate DLC and skip payload copy on
+ RTR frames
+Message-ID: <axweVDdlgBjBd6hA@ashevche-desk.local>
+References: <20261211134857.3855305-1-lee@kernel.org>
+ <20261211134857.3855305-3-lee@kernel.org>
+ <axwNBH5cO91KjnaU@ashevche-desk.local>
+ <b51ec0cf-e56d-4e26-9f95-4cc558ccb2b1@enpas.org>
+ <axwd4HgdEOmnbM7u@ashevche-desk.local>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -53,110 +89,70 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next 01/33] selftests: can: install net/lib.sh with
- the
- CAN tests
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179700481315.736481.3048428797196831463.git-patchwork-notify@kernel.org>
-Date: Fri, 11 Dec 2026 16:00:13 +0000
-References: <20261210093211.3771009-2-mkl@pengutronix.de>
-In-Reply-To: <20261210093211.3771009-2-mkl@pengutronix.de>
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
- kernel@pengutronix.de, o.rempel@pengutronix.de
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axwd4HgdEOmnbM7u@ashevche-desk.local>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hello:
+On Fri, Dec 11, 2026 at 05:59:32PM +0200, Andy Shevchenko wrote:
+> On Sat, Dec 12, 2026 at 12:32:34AM +0900, Max Staudt wrote:
+> > On 12/11/26 11:47 PM, Andy Shevchenko wrote:
+> > > On Fri, Dec 11, 2026 at 01:47:45PM +0000, Lee Jones wrote:
 
-This series was applied to netdev/net-next.git (main)
-by Marc Kleine-Budde <mkl@pengutronix.de>:
+...
 
-On Thu, 10 Dec 2026 10:27:33 +0100 you wrote:
-> From: Oleksij Rempel <o.rempel@pengutronix.de>
+> > > > -	for (i = 0; i < frame->len; i++) {
+> > > > -		frame->data[i] =
+> > > > -			(hex_to_bin(elm->rxbuf[datastart + 3 * i]) << 4) |
+> > > > -			(hex_to_bin(elm->rxbuf[datastart + 3 * i + 1]));
+> > > > +	if (!(frame->can_id & CAN_RTR_FLAG)) {
+> > > > +		for (i = 0; i < frame->len; i++) {
+> > > > +			frame->data[i] =
+> > > > +				(hex_to_bin(elm->rxbuf[datastart + 3 * i]) << 4) |
+> > > > +				(hex_to_bin(elm->rxbuf[datastart + 3 * i + 1]));
+> > > > +		}
+> > > >   	}
+> > > 
+> > > We have hex2bin() for this
+> > > 
+> > > 			... hex2bin(&frame->data[i], &elm->rxbuf[datastart + 3 * i], 1);
+> > > 
+> > > which also checks for the input correctness.
+> > 
+> > Okay, okay, you should go fill a lottery ticket, because after all these
+> > years, you've made me concede to hex2bin. You're far from the first to raise
+> > this, but maybe you can be the last :)
+> > 
+> > 
+> > For the record, here's my previous explanation why I refused to use
+> > hex2bin(), for readability:
+> > 
+> >   https://lore.kernel.org/linux-can/20220317211822.7d74b49c.max@enpas.org/
+> > 
+> > I still think that calling hex2bin( , , 1) for every single byte of payload
+> > is unnecessary overhead, and it breaks with the code pattern of showing
+> > exactly how many ASCII bytes it looks at, because the "1" actually means
+> > that hex2bin parses 2 bytes. But if there was a clear comment saying that
+> > this parses *two* ASCII bytes, then I think that's okay.
 > 
-> Add ../lib.sh and ../lib/sh/*.sh to TEST_INCLUDES. net/lib.sh sources
-> lib/sh/defer.sh. The install needs lib.sh and the lib/sh scripts.
-> 
-> test_raw_filter.sh sources ../lib.sh, but the Makefile does not install
-> lib.sh. A full selftest install works, because the net tests install
-> lib.sh. An install of only net/can does not work. The installed
-> test_raw_filter.sh cannot find lib.sh.
-> 
-> [...]
+> Thanks for sharing that link. Indeed, I noticed the delimiter issue with
+> hex2bin(). I can dare to suggest to have some kind of hex2bin() with delimiter.
+> In that case we also can reduce mac_pton() and similar cases. In radical cases
+> we even can require the delimiter to be validated.
 
-Here is the summary with links:
-  - [net-next,01/33] selftests: can: install net/lib.sh with the CAN tests
-    https://git.kernel.org/netdev/net-next/c/357134feba5b
-  - [net-next,02/33] selftests: can: add J1939 test helper header and library
-    https://git.kernel.org/netdev/net-next/c/025290f16050
-  - [net-next,03/33] selftests: can: add J1939 base functional tests
-    https://git.kernel.org/netdev/net-next/c/f0c2b08b4756
-  - [net-next,04/33] selftests: can: add J1939 socket option and metadata tests
-    https://git.kernel.org/netdev/net-next/c/adc5dd840eb5
-  - [net-next,05/33] selftests: can: add J1939 addressing and concurrency tests
-    https://git.kernel.org/netdev/net-next/c/e0055f2a93f2
-  - [net-next,06/33] selftests: can: add J1939 wire-format tests against CAN_RAW
-    https://git.kernel.org/netdev/net-next/c/02ee8491c5ab
-  - [net-next,07/33] selftests: can: add J1939 TP/ETP multi-frame tests against CAN_RAW
-    https://git.kernel.org/netdev/net-next/c/c7fd78532454
-  - [net-next,08/33] selftests: can: cover J1939 transport abort and timeout paths
-    https://git.kernel.org/netdev/net-next/c/984ef8a61bf6
-  - [net-next,09/33] selftests: can: check SO_J1939_PROMISC receive effect
-    https://git.kernel.org/netdev/net-next/c/e692efa03f54
-  - [net-next,10/33] can: raw: read socket options under conf_lock in raw_getsockopt()
-    https://git.kernel.org/netdev/net-next/c/fbf39d654157
-  - [net-next,11/33] can: isotp: read socket options under conf_lock in isotp_getsockopt()
-    https://git.kernel.org/netdev/net-next/c/c3eca74945a1
-  - [net-next,12/33] can: enable memcg accounting for user triggered allocations
-    https://git.kernel.org/netdev/net-next/c/c98bf7495e0e
-  - [net-next,13/33] can: isotp: do not send FC.OVFLW in listen mode
-    https://git.kernel.org/netdev/net-next/c/9094076c3261
-  - [net-next,14/33] can: isotp: check the CAN_ISOTP_OPTS values before applying them
-    https://git.kernel.org/netdev/net-next/c/8bc98d001fb4
-  - [net-next,15/33] can: isotp: add the frame transmission time to the CF broadcast gap
-    https://git.kernel.org/netdev/net-next/c/11c11ea15b3e
-  - [net-next,16/33] can: isotp: limit the frame transmission time to the N_As/N_Ar timeout
-    https://git.kernel.org/netdev/net-next/c/79a57d4e7687
-  - [net-next,17/33] can: isotp: add N_As timeout monitoring for SF/FF/CF
-    https://git.kernel.org/netdev/net-next/c/7f8784bd67dd
-  - [net-next,18/33] can: isotp: add N_Ar timeout monitoring for FC
-    https://git.kernel.org/netdev/net-next/c/86abac06637d
-  - [net-next,19/33] can: isotp: check the CAN FD tx_flags in CAN_ISOTP_LL_OPTS
-    https://git.kernel.org/netdev/net-next/c/1b85e7f3a2c1
-  - [net-next,20/33] can: isotp: reject reserved STmin values in CAN_ISOTP_RECV_FC
-    https://git.kernel.org/netdev/net-next/c/d38ea9149a6e
-  - [net-next,21/33] can: isotp: ignore CAN_ISOTP_CHK_PAD_DATA without CAN_ISOTP_RX_PADDING
-    https://git.kernel.org/netdev/net-next/c/ca32cb921825
-  - [net-next,22/33] can: isotp: drop frames without N_PCI
-    https://git.kernel.org/netdev/net-next/c/8d0fa8de6ef0
-  - [net-next,23/33] can: isotp: drop FF frames with invalid length extension
-    https://git.kernel.org/netdev/net-next/c/aa2ec3285355
-  - [net-next,24/33] can: isotp: check the minimum FF_DL
-    https://git.kernel.org/netdev/net-next/c/998d3a67dc9f
-  - [net-next,25/33] can: isotp: check the data length of the last CF
-    https://git.kernel.org/netdev/net-next/c/de93c423dc32
-  - [net-next,26/33] can: isotp: drop inline keyword, let the compiler decide
-    https://git.kernel.org/netdev/net-next/c/d9c0021f11f3
-  - [net-next,27/33] can: isotp: rename rx_lock as it has become state machine lock
-    https://git.kernel.org/netdev/net-next/c/11af339b75d2
-  - [net-next,28/33] can: isotp: introduce isotp_invalid_canid() to verify proper CAN-IDs
-    https://git.kernel.org/netdev/net-next/c/71ff9a96a824
-  - [net-next,29/33] can: isotp: rename variable for the required content length
-    https://git.kernel.org/netdev/net-next/c/251c21ea4daf
-  - [net-next,30/33] can: isotp: rename checkpad functions returning bool values
-    https://git.kernel.org/netdev/net-next/c/06d8f61bbedf
-  - [net-next,31/33] can: isotp: change return type of functions to void
-    https://git.kernel.org/netdev/net-next/c/5f3323e86fc9
-  - [net-next,32/33] can: isotp: rename pointer in isotp_rcv() prototype
-    https://git.kernel.org/netdev/net-next/c/02b783c68dd4
-  - [net-next,33/33] can: isotp: introduce CAN_ISOTP_MIN_TX_DL
-    https://git.kernel.org/netdev/net-next/c/85209a5f42b9
+FWIW, also have a look at
+https://lore.kernel.org/linux-usb/20261201024415.3340593-1-liuc63@xiaopeng.com/
 
-You are awesome, thank you!
+> > Lee: Feel free to include this change in a v2 of your patch, and I'll review
+> > it. Please don't forget to add a comment that states clearly that hex2bin( ,
+> > , 1) will consume two ASCII bytes received from the ELM327.
+> > 
+> > If you do this, then please don't touch any other uses of hex_to_bin(), only
+> > the payload parsing that Andy highlighted.
+
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+With Best Regards,
+Andy Shevchenko
 
 
