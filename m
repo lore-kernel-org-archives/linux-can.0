@@ -1,73 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797013938;
-	b=nF+a5g+ONvidSfoCJM/uqf2fGLUc66BN0jZ3DlVOeHRuWDORZskXM5D2XuA7qGVehQEi
-	 TZd4tv47/sgfP/rp2jJNXYGD3jb5pyyqSMA9GxgtIfft+iPIS3kFWHb1IFSdMY4yOcmim
-	 bHEvbR+hVFhDBoSwx2x16JXNSivOfotRMez7OAJjB3wOTVy/8XhwAS9sxX2pa9S+/t9Xa
-	 YzrGfmcQm7v3Ei4re2zhMcVX5NYKvqlM7iY42rYaiCDUSWoFfYvC8BonZDFDQ2/26B6Rh
-	 NkvF97CEGukl4jUXSGI7qQr8yXe6E/kPNmWJ9pyJA6nzUw/aCxdKL0Tob7xl7xL45kA==
+	t=1797013942;
+	b=M1V8XnqhNd/O9VCoLpygTlCkEhifxPWweVswmFJkDa4loMTVYdOOVY0s4uo1OAVVzI1A
+	 L1IW3k4BuC/jMgKQ25B/qb4jHrF19zWUOIJjCngScsY5NMLEx52AWZrXS0atem8GJm+vF
+	 ZzGWT7q9T3Z7CyC+BX8BszeeunxHvomCZJdHF11vBo/MwccU1TFJyiFM2EpaM21lepTXY
+	 7QWF1qm5KybKMf40fe6tLdxpcca6kaaAukVOhIgJ5cVOLI6KT09+svERe8yyfUOixo6hD
+	 5BzVShbt9DYIMC9uVCtaMw/r2Y1GbFJ3LsJ4mjjDpSDEH0kRFTS7x2rfSekCMnVfkIg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013942;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=po/OlI9W+fOaCL7oCLawEPjRFSsE4/5Pufl+og0ebr0=;
-	b=iHTXwcPQPKadDkwkq9GhybN3bvyenCutGxKzjoxeRQ2X6Xk1T1k2Qk5JALEEMEV8R9wC
-	 cR7+5nTb95Xm0tgS8ms1jmP7NUT8RdjCv6bA8M3G47yIsPou5L+08nV7pzEeU/JCyh65f
-	 gLqjuFYgzoRkhzOLVxBDTH3U3W6f3Ub8By/AKOadzM8eNflU3bPb407tLAA2doKxNyFDl
-	 MRSQebnLX8t/IOimRUgTxrwjfJxNjQ+jBteYIRp+gZq05i4d6TMEIA3uzC+fAa/UMMN5K
-	 Kcbm7RyalRkxM56Fh4wy/82iTSwuIr+bkaUi8o5POfE8OKvW7ykyCLViWKCiyIpGzAg==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=s4SOPaYpV4cCCpHI1G/j8J9Dwgw7uD9zc4+Hmtr+7z8=;
+	b=hJ8N6bOlN6oYRA904jBoaaGwUOcZlUltBKmHBeAOjMIo2HCYgq+2y/mrmu/8GlBRDrbE
+	 AdXVEuolSD3x5IhdL4VoCMDtKYkXiVBv0xoyZpENJPkfr06YPR6Ge/WRSNKk06KLWCXAl
+	 NzfiRGfMup7T3nCsbq3na+ZPM6SpQGwdGktSxsSO0W/3hOnvy0SQKrPokrM9wd00I01JE
+	 IiX2QVCOAjfUsyRRbWEuH/4NOBV5C5Lz1uzjS8bunAm1CB573+iwksyJiytkxEVpZ3z9c
+	 5wvKsoTfs87YxiApPFTksPDBZcv9MMji8cI4WgofU6CMSlez6zLOVGNUSrkJ+ispI5w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LkrFxvfw;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=DNTIeLpZ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A13606A31A;
-	Fri, 11 Dec 2026 18:32:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57A13606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF20606A31D;
+	Fri, 11 Dec 2026 18:32:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AF20606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LkrFxvfw
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=DNTIeLpZ
 Received: from pengutronix.de (p20030102af17cb000705791b5e148598.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:705:791b:5e14:8598])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 68A1020065B;
-	Fri, 11 Dec 2026 19:32:11 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id B28C22007E0;
+	Fri, 11 Dec 2026 19:32:15 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797013931;
+	s=20260414; t=1797013935;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=po/OlI9W+fOaCL7oCLawEPjRFSsE4/5Pufl+og0ebr0=;
-	b=LkrFxvfw/ZtwxnhzZNzvv9AFL8mdELrf+5kR/bw84Wu9B6VwDAK0kfAVGPwiqjxbEffoma
-	Zn+wWJlIG9o+3f8iWy1V5OQj2oeHyOJu6Pf2a879+4x7SN5Mqw0bIX15VSSitObWYl2L98
-	zUTHelDZ6o3KDjU/7L8uChbXSv6cqhcV1B10G44zNd5nFDhLrpIK5WDnBUZh/2eswprxXV
-	/UFmgY+RaWue4lM/y+blFXGVcz7hWhT28QKr8Uwq7kgHZUNn8S9Zb0fgBAwHinF3gNRG0r
-	mgD6Hll2G3gkSOaYZurfxKwsCd9mEK4SBL7uelHp4ejejp0DhTO1Ngf50CLWag==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=s4SOPaYpV4cCCpHI1G/j8J9Dwgw7uD9zc4+Hmtr+7z8=;
+	b=DNTIeLpZCnHElKgPS661FsAtPgZB2Z3odYhn3AxU9GbfDtB6spYvpS9ww+FQgwn4v8vxvb
+	sfiTV97kdyKLWbkIue//rkbrV2JlM2TG2pu4z6DXWkOxYDv9sTeN2KGk9Uimbl0S/QVdPw
+	5B+XiyLbNbQrcdWDevZkL61bXJwkTjqpsEcfU/8dnxtmkcuWuejva3E+qNFUZJxd94jYKY
+	qBCfv65n04s9v92dhUG8e3jFsGxnjgRDJqOIxhbss0g9zWGFls5pAvLcq2o7PvEfR3ttbz
+	xx/+Hp+1sua9dldeTZMPqGIQq/mmx8S3rXGSIa7gi3BxF9XxdYYrdKTVfL2QgA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797013931;
+	s=20260414; t=1797013935;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=po/OlI9W+fOaCL7oCLawEPjRFSsE4/5Pufl+og0ebr0=;
-	b=ZNDMeawBNS1oTNVTf2UWRWNlYFAvBgCHK5LEEUoOaMHuk4/p9nZryOFsgfdKyuETmUjfo7
-	BoCkjWSda8tvon097EHSncwzRGZMM21Pd3rLQYlO0vSjBe/4hgcUFlgU0LXwu7KIBPooNc
-	b7F8ogI6jk0/PhA4xVB7m2/EbrxVi+S3o8/2DCsHnyhumNKi1Jv7+1oeZm8LwsEP+hFX0F
-	rWMMd5s/h8oRB0bpILKLTaDKPtTDKHjX016JfF1VSh7wPTpbMiNsXuFCP3nBy4V1dQwc9i
-	rAZ5UaCnk10AmPSfUcYCO5A/JqZGuNFenbp8wbw7W5t5c0W9dtpkV+dmAp54vg==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=s4SOPaYpV4cCCpHI1G/j8J9Dwgw7uD9zc4+Hmtr+7z8=;
+	b=AyampX5pBRNBl54wBAtmjLCBoTZ3P/i6NRfCGBsdmOZT5KDLzOADjzKP8RAK7RKUX5vPm/
+	MJqibc/Tj9x7y+mZLYisSASo6s07l1hyQVfMUMLPlU+akVYgUOdAnjnL9e4LsOjc7VPmZY
+	1ecRfXr2aSeLo6VVvOvkxzTp8lsF+46H4Hdb7gQ7+GxywzUaDu+tF9vHyfnSUCrst33GAe
+	zEBLz2s0wKDOXf32RA5j0Pv/zEex2DPMEWOXatM1bzlrApTOZbnmb4Wc3Ien+f/r2mXz6m
+	CvF9uUfpMaxoYqkWJjDjXK7YBBDh8zIk2C25MFg1n1ZkkMipy4MOai3aj9aoDA==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797013931; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797013935; a=rsa-sha256;
 	cv=none;
-	b=J6KSqkSZN4cFIi2KUBi144AFuIq7GEaUhtq7BMyQnirgbtLkGyfz/3brMff1pjhRAzq/N0
-	8QNscFq0f7/o+rcCn5jfsI34s5BB8sGrj4bqsXNMcnES4Tw0zPuVL4QWf0sH+u9Mmnc/jt
-	CkCD42DYG7DcMHHTkdYIns+UIgtaCq5/1CpJP5O29LudjjzKkJYhHxqurLKYDdmtWRy0TN
-	wg6b13RRr0CZy8osoiZ2CpkJsAMauDGEQXTOuGvqQF7d2zT9vkDbIFsMz3LJGOZmleAgHl
-	90feF3gDw+UgR9ibhXFpb0EuDWgL5Nvp9il2RcaBZ5d6OIkY82FldI+NW7OCRw==
+	b=UpK2rAQbgLF23VHzYy7av6HUpPGaYmb0WnnBXpa3WDMQ1JssmgkVn3C3HWmuh6wZgVKeE+
+	HqmIWD6rcm0/VM2vj4gPrw9uHNih1ek54cjILeQBeFwdcpO9urdgexT0GJaWbi9xruWQSf
+	ap9YRAVDYwCLfHJQ3atBY/t9FFp9AJic7TcLAtx2NthEDenS2WtichiwzxfqlGK7AGzbUQ
+	TGyJ1LepOqfeSKB4biK+hsuUyUuDDlwDs4KJPSwxG8OqpR8eHiABgQffSgXxX7sIM0fsDE
+	fBFhrS5xA9uQhHjtckJrdAY1OF9wZe80w+s1ltX7ejTZRbiCd4meYcaD5e3v6Q==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -75,11 +78,16 @@ Cc: davem@davemloft.net,
 	linux-can@vger.kernel.org,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
-	kernel@pengutronix.de
-Subject: [PATCH net 0/2] pull-request: can 2026-12-11
-Date: Fri, 11 Dec 2026 19:28:33 +0100
-Message-ID: <20261211183209.55813-1-mkl@pengutronix.de>
+	kernel@pengutronix.de,
+	Hungyu Lin <dennylin0707@gmail.com>,
+	stable@vger.kernel.org,
+	Marc Kleine-Budde <mkl@pengutronix.de>
+Subject: [PATCH net 1/2] can: gw: reject frame format changes in UID updates
+Date: Fri, 11 Dec 2026 19:28:34 +0100
+Message-ID: <20261211183209.55813-2-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261211183209.55813-1-mkl@pengutronix.de>
+References: <20261211183209.55813-1-mkl@pengutronix.de>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -91,41 +99,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello netdev-team,
+From: Hungyu Lin <dennylin0707@gmail.com>
 
-this is a pull request of 2 patches for net/main.
+UID updates replace only the modification rules of an existing gateway
+job. The job keeps its original flags and hop limit, while cgw_parse_attr()
+selects modification functions using the flags supplied with the update.
+A request that changes CGW_FLAGS_CAN_FD can therefore install CAN FD data
+operations on a Classical CAN job.
 
-The first patch is by Hungyu Lin, targets the CAN Gateway protocol
-(CAN_GW) and fixes the check if an existing job is updated.
+As in cgw_remove_job(), require both the flags and the hop limit to match
+when updating a job by UID. Changes to either setting are ineffective
+because the job keeps its original settings.
 
-The last patch is by Tetsuo Handa and fixes a refcount leak in the CAN
-J1939 protocol
+Fixes: 456a8a646b25 ("can: gw: add support for CAN FD frames")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+Acked-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Link: https://patch.msgid.link/20261205094741.38176-1-dennylin0707@gmail.com
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+---
+ net/can/gw.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-regards,
-Marc
+diff --git a/net/can/gw.c b/net/can/gw.c
+index 8a5327d8a00e..a46f781aa67f 100644
+--- a/net/can/gw.c
++++ b/net/can/gw.c
+@@ -1123,7 +1123,9 @@ static int cgw_create_job(struct sk_buff *skb,  struct nlmsghdr *nlh,
+ 				continue;
+ 
+ 			/* interfaces & filters must be identical */
+-			if (memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
++			if (gwj->flags != r->flags ||
++			    gwj->limit_hops != limhops ||
++			    memcmp(&gwj->ccgw, &ccgw, sizeof(ccgw))) {
+ 				err = -EINVAL;
+ 				goto out_free_cf;
+ 			}
 
-The following changes since commit e5868cdc60f78420eca34ee2e3529de776d26250:
+base-commit: e5868cdc60f78420eca34ee2e3529de776d26250
+-- 
+2.53.0
 
-  MAINTAINERS: Stepping down from ieee802154 core and drivers (2026-12-11 16:55:51 +0100)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can.git tags/linux-can-fixes-for-7.4-20261211
-
-for you to fetch changes up to 9b66149381ebe95f37deb294b55002d0ed241321:
-
-  can: j1939: fix "struct j1939_ecu" refcount leak (2026-12-11 17:34:51 +0100)
-
-----------------------------------------------------------------
-linux-can-fixes-for-7.4-20261211
-
-----------------------------------------------------------------
-Hungyu Lin (1):
-      can: gw: reject frame format changes in UID updates
-
-Tetsuo Handa (1):
-      can: j1939: fix "struct j1939_ecu" refcount leak
-
- net/can/gw.c        | 4 +++-
- net/can/j1939/bus.c | 4 ++++
- 2 files changed, 7 insertions(+), 1 deletion(-)
