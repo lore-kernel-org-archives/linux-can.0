@@ -1,53 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.232.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.181.97.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002489;
-	b=yh+tZwR2GVEqihhi/MoBLk28SUx1M1LWVo8lXXGfLv7YFMu+GBPohW37Zw+1IsNOmeni
-	 VQg3lsOgBL1JTbkzssyS669GLJowI70XezcDuaBdJbb5qxEHJfHhFjEaEDDWIsWTQL4nL
-	 C2nq+UK3IT5JAHX0pQkIFNzKkjcgf0+D0KPFsGAgN7VbOnOVAhM0tbVZ1T8TtozQZq6su
-	 7L02mf/7gFehJNFS/a7QqtVWNuvGR6YO2kQwQCrVDlilu1u6FzYKnRwe0Yehz0CtQG99g
-	 BI/tzYUFrlPvelC+tty+OZXHZs4mDKKFN/Rxs1xXt1+iMFz0go7affVsIrvu4/Zap4A==
+	t=1797002505;
+	b=YT2PKFFXg0LfvknjztFviIblKy1vAhIBJSM7/+IPhw011VrHQyfYD7UGq/XTprxLtmOb
+	 /32KRw4klItUypKlcPdh6vGZKVVnEPhCkvi37qSgehuJ6hRnQ4z/w7oDRr7ABfxrGomyY
+	 eHFdf++4Fy1N0ENtdQMjcReXjVlwsa5pSm619CvyXCpwo7aa356cAusRfcnm3SB314v7+
+	 kE70u3TfC5QbFh79ek9G3R7mBThS9aJe62jYH8Gd/SfiZjl7HbzR40/+MIQPCjFh54cjs
+	 mw5wy/3kKOtezxatKMz7m3mPIWOhdV+6RBR/4+dV0C06eP+UrOT/sXih/Jq5p6iZuow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002489;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:
-	 X-Enigmail-Draft-Status:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=dQ5RIlykUePreJAdwQNYGaDCanddNlIEh0Ko7SFGB1Q=;
-	b=Sz6SVS8AT7RoOn6sjW+Lph3W+c+hMPbXBRkD9CvRSCe38TOP3MgKp94xFFziK+w7k/bT
-	 +/MxOpK4+7lzX59opeFp82g34z0uQ/DTxHSsU8EyVelovTl/rs2XrnuPJLKHvDFHOG+vd
-	 HVg2ZqzkztttKcq8L1q6cyS0/5vMHQb7MpqOWnv17lTj0Q0++kgL+noyJlaYzpWSfrNQw
-	 wG5Ob34zmyhdmL99UXvvmWpgDF22qaqoBAveWIabrGkq0vwi7RMo5cqp/bMPvh31W+MdC
-	 MbNNDvPQKXMSEUm1b1yN85UjqEJS8RmoWAoOdblOTrzyLSO4gi6MEjUEml9VVoswB6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002505;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Content-Language:To:From:Subject:Content-Type:
+	 Content-Transfer-Encoding:X-Virus-Status:X-Anti-Virus-Server;
+	bh=amll4sHLC5fb94GHrK4L6zhT3WTa5aRPGkd3o6JjjOg=;
+	b=TQUZfWdgmiI1ENB5JpNT+lNlQHzDUhd0h9OxndaJ5uRw4SxjQYZBJOpwkZSwZlWj+ioE
+	 ETMjhHd+aHXnz5fsFI7jK8qX+IT+C58ucUuEA+ahTAwG8ROYkFpS3tE9TdlRwQpcEwS/7
+	 tYWKBh16MAaSZXrrMadpMuev6c/Dkd8o+TmCRcCdNIt3FgpJ6/h+0FmfPj/wvFch8nr7L
+	 INYd2PpluIlVKuF186yv8/2SHEiICnNUDGG9+y76Mt6F9vHPLX0GgqQB89tGDjTQH4bg+
+	 YF9rO3YkM8UFyi4Saq/r+OrG5JcBlBGNF2LgL18qtpeSsGTeOWX44tll2ffzV/FENVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=enpas.org;
-	spf=pass smtp.mailfrom=enpas.org;
-	dkim=pass header.d=enpas.org header.i=@enpas.org header.a=rsa-sha256 header.s=mail header.b=V1YCqRQz;
-	arc=none smtp.remote-ip=46.38.232.102
-Received: from mail.enpas.org (lighthouse.enpas.org [46.38.232.102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=I-love.SAKURA.ne.jp;
+	spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp;
+	arc=none smtp.remote-ip=202.181.97.72
+Received: from www262.sakura.ne.jp (www262.sakura.ne.jp [202.181.97.72])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22C8F606A31A;
-	Fri, 11 Dec 2026 15:21:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22C8F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=enpas.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=enpas.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=enpas.org header.i=@enpas.org header.a=rsa-sha256 header.s=mail header.b=V1YCqRQz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=enpas.org; s=mail;
-	t=1797002479; bh=dQ5RIlykUePreJAdwQNYGaDCanddNlIEh0Ko7SFGB1Q=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=V1YCqRQzFk9nn/ko7HfZjjILO8xGMjCCiH7oxUyHr3ZUWmdv4EIVS206TRSHupGKM
-	 Hd8WYnRqGGI99KnUfRhUQljgmje2fwJFCaC7lNQ9t6+DLlnOgwCUZkzTvT4lbc7pC5
-	 dc64BSbnWFdv48aHeIzSZEC1/fj8iYohv/+MRQYT21ZnvpYy88XxcuQg4wKXHhrprC
-	 s4eLmzdVxrtsLwQlgErA9+zHSu8HQPilgg6ql4wvx4Tljyl7xpJVAH8bdl19krIvVJ
-	 w4evC8r5wskQRmsY5MnINv0AFdUCvg66nsXi+j4dJnMOxV2y8ogHPXR/Z0DNa9+CQO
-	 x+3RvCLB9sJ4A==
-Received: from [127.0.0.1] (localhost [127.0.0.1])
-	by mail.enpas.org (Postfix) with ESMTPSA id 6E9F61052FC;
-	Fri, 11 Dec 2026 15:21:16 +0000 (UTC)
-Message-ID: <90ce383a-1d59-4423-8f23-7d7b0ca1773c@enpas.org>
-Date: Sat, 12 Dec 2026 00:21:13 +0900
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B158606A31A
+	for <linux-can@vger.kernel.org>; Fri, 11 Dec 2026 15:21:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B158606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=I-love.SAKURA.ne.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp
+Received: from www262.sakura.ne.jp (localhost [127.0.0.1])
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6BBFLbli035164
+	for <linux-can@vger.kernel.org>; Sat, 12 Dec 2026 00:21:37 +0900 (JST)
+	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
+Received: from [192.168.1.6] (M106072072000.v4.enabler.ne.jp [106.72.72.0])
+	(authenticated bits=0)
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6BBFLajH035158
+	(version=TLSv1.2 cipher=AES256-GCM-SHA384 bits=256 verify=NO)
+	for <linux-can@vger.kernel.org>; Sat, 12 Dec 2026 00:21:37 +0900 (JST)
+	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
+Message-ID: <33126ba5-1463-459d-85c8-215a4b93a3f3@I-love.SAKURA.ne.jp>
+Date: Sat, 12 Dec 2026 00:21:34 +0900
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -58,108 +51,241 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 02/10] can: can327: Validate DLC and skip payload copy on
- RTR frames
 Content-Language: en-US
-To: Lee Jones <lee@kernel.org>, Marc Kleine-Budde <mkl@pengutronix.de>,
- Vincent Mailhol <mailhol@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
- Andy Shevchenko <andriy.shevchenko@intel.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Oliver Hartkopp <socketcan@hartkopp.net>,
- "N. van Kempen" <waltje@uwalt.nl.mugnet.org>, linux-can@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261211134857.3855305-1-lee@kernel.org>
- <20261211134857.3855305-3-lee@kernel.org>
-From: Max Staudt <max@enpas.org>
-X-Enigmail-Draft-Status: N11222
-Autocrypt: addr=max@enpas.org; keydata=
- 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
- 1Nk4wgjdif6n69chAwuDQyOfWdz/dQ==
-In-Reply-To: <20261211134857.3855305-3-lee@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+To: linux-can@vger.kernel.org
+From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+Subject: [PATCH v2] can: j1939: fix possibility of list corruption in
+ __j1939_ecu_release()
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Virus-Status: clean
+X-Anti-Virus-Server: fsav413.rs.sakura.ne.jp
 
-Thank you for this great find and fix, and for teaching me about 
-can_cc_dlc2len(). Well done on correctly skipping the payload read on 
-RTR frames, which is a protocol quirk that's not well documented in the 
-code's comments (I should add more comments already).
+Since j1939_ac_recv() and j1939_ac_fixup() are calling j1939_ecu_put()
+without priv->lock held for write, list corruption might happen at
+list_del() (or UAF read, or kref_get() with ->kref == 0, or dereferencing
+LIST_POISON pointers might happen at other locations) if the last user
+called j1939_ecu_put() without priv->lock held for write.
 
+Fix this problem in j1939_ac_recv() by introducing a helper function
+that replaces read lock => find and get ref => read unlock => conditional
+assign and unsafe drop ref sequence with read lock => find => conditional
+assign => read unlock sequence.
 
-Reviewed, but not compiled or tested.
+Fix this problem in j1939_ac_fixup() by introducing a helper function
+that replaces read lock => find and get ref => read unlock =>
+conditional unmap with write lock and unsafe drop ref sequence with
+write lock => find => conditional unmap => write unlock sequence.
 
-Reviewed-by: Max Staudt <max@enpas.org>
+As a clean up, mark j1939_ecu_find_by_addr_locked() a static function
+and remove no longer used j1939_ecu_{unmap,get_by_addr,get_by_name}().
 
+Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+---
+This is a theoretical bug which we have no report and no reproducer.
 
+Changes in v2:
+- Address review comments on v1 from sashiko, except adding
+  lockdep_assert_held_write(&ecu->priv->lock) to j1939_ecu_put(), as
+  I want to avoid unnecessary runtime overhead during syzbot testing, and
+  missing locks can be caught by AI reviews like sashiko. I also verified
+  with CONTEXT_ANALYSIS := y in Makefile that no caller currently lacks
+  write_lock(&ecu->priv->lock), but omitted the context annotations from
+  this patch to avoid adding extra function arguments solely to satisfy
+  static analysis.
 
-PS: I've dropped this recipient, since it's NXDOMAIN:
+ net/can/j1939/address-claim.c | 27 ++++------------
+ net/can/j1939/bus.c           | 61 +++++++++++++++++------------------
+ net/can/j1939/j1939-priv.h    |  7 ++--
+ 3 files changed, 38 insertions(+), 57 deletions(-)
 
-   Laurence Culhane <loz@holmes.demon.co.uk>
+diff --git a/net/can/j1939/address-claim.c b/net/can/j1939/address-claim.c
+index ca4ad6cdd5cb..404bcdbaf906 100644
+--- a/net/can/j1939/address-claim.c
++++ b/net/can/j1939/address-claim.c
+@@ -84,20 +84,14 @@ int j1939_ac_fixup(struct j1939_priv *priv, struct sk_buff *skb)
+ 
+ 	/* network mgmt: address claiming msgs */
+ 	if (skcb->addr.pgn == J1939_PGN_ADDRESS_CLAIMED) {
+-		struct j1939_ecu *ecu;
+-
+ 		ret = j1939_ac_verify_outgoing(priv, skb);
+ 		/* return both when failure & when successful */
+ 		if (ret < 0)
+ 			return ret;
+-		ecu = j1939_ecu_get_by_name(priv, skcb->addr.src_name);
+-		if (!ecu)
+-			return -ENODEV;
+-
+-		if (ecu->addr != skcb->addr.sa)
+-			/* hold further traffic for ecu, remove from parent */
+-			j1939_ecu_unmap(ecu);
+-		j1939_ecu_put(ecu);
++		/* hold further traffic for ecu, remove from parent */
++		ret = j1939_ecu_unmap_by_name(priv, skcb->addr.src_name, skcb->addr.sa);
++		if (ret < 0)
++			return ret;
+ 	} else if (skcb->addr.src_name) {
+ 		/* assign source address */
+ 		addr = j1939_name_to_addr(priv, skcb->addr.src_name);
+@@ -247,24 +241,15 @@ static void j1939_ac_process(struct j1939_priv *priv, struct sk_buff *skb)
+ void j1939_ac_recv(struct j1939_priv *priv, struct sk_buff *skb)
+ {
+ 	struct j1939_sk_buff_cb *skcb = j1939_skb_to_cb(skb);
+-	struct j1939_ecu *ecu;
+ 
+ 	/* network mgmt */
+ 	if (skcb->addr.pgn == J1939_PGN_ADDRESS_CLAIMED) {
+ 		j1939_ac_process(priv, skb);
+ 	} else if (j1939_address_is_unicast(skcb->addr.sa)) {
+ 		/* assign source name */
+-		ecu = j1939_ecu_get_by_addr(priv, skcb->addr.sa);
+-		if (ecu) {
+-			skcb->addr.src_name = ecu->name;
+-			j1939_ecu_put(ecu);
+-		}
++		j1939_ecu_assign_name(priv, skcb->addr.sa, &skcb->addr.src_name);
+ 	}
+ 
+ 	/* assign destination name */
+-	ecu = j1939_ecu_get_by_addr(priv, skcb->addr.da);
+-	if (ecu) {
+-		skcb->addr.dst_name = ecu->name;
+-		j1939_ecu_put(ecu);
+-	}
++	j1939_ecu_assign_name(priv, skcb->addr.da, &skcb->addr.dst_name);
+ }
+diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
+index eb9a3fd847f4..9995a0264076 100644
+--- a/net/can/j1939/bus.c
++++ b/net/can/j1939/bus.c
+@@ -44,6 +44,9 @@ static void j1939_ecu_get(struct j1939_ecu *ecu)
+ 	kref_get(&ecu->kref);
+ }
+ 
++static struct j1939_ecu *j1939_ecu_find_by_addr_locked(struct j1939_priv *priv,
++						       u8 addr);
++
+ static bool j1939_ecu_is_mapped_locked(struct j1939_ecu *ecu)
+ {
+ 	struct j1939_priv *priv = ecu->priv;
+@@ -98,13 +101,6 @@ void j1939_ecu_unmap_locked(struct j1939_ecu *ecu)
+ 	j1939_ecu_put(ecu);
+ }
+ 
+-void j1939_ecu_unmap(struct j1939_ecu *ecu)
+-{
+-	write_lock_bh(&ecu->priv->lock);
+-	j1939_ecu_unmap_locked(ecu);
+-	write_unlock_bh(&ecu->priv->lock);
+-}
+-
+ void j1939_ecu_unmap_all(struct j1939_priv *priv)
+ {
+ 	int i;
+@@ -201,8 +197,8 @@ struct j1939_ecu *j1939_ecu_create_locked(struct j1939_priv *priv, name_t name)
+ 	return ecu;
+ }
+ 
+-struct j1939_ecu *j1939_ecu_find_by_addr_locked(struct j1939_priv *priv,
+-						u8 addr)
++static struct j1939_ecu *j1939_ecu_find_by_addr_locked(struct j1939_priv *priv,
++						       u8 addr)
+ {
+ 	lockdep_assert_held(&priv->lock);
+ 
+@@ -225,17 +221,6 @@ struct j1939_ecu *j1939_ecu_get_by_addr_locked(struct j1939_priv *priv, u8 addr)
+ 	return ecu;
+ }
+ 
+-struct j1939_ecu *j1939_ecu_get_by_addr(struct j1939_priv *priv, u8 addr)
+-{
+-	struct j1939_ecu *ecu;
+-
+-	read_lock_bh(&priv->lock);
+-	ecu = j1939_ecu_get_by_addr_locked(priv, addr);
+-	read_unlock_bh(&priv->lock);
+-
+-	return ecu;
+-}
+-
+ /* get pointer to ecu without increasing ref counter */
+ static struct j1939_ecu *j1939_ecu_find_by_name_locked(struct j1939_priv *priv,
+ 						       name_t name)
+@@ -269,17 +254,6 @@ struct j1939_ecu *j1939_ecu_get_by_name_locked(struct j1939_priv *priv,
+ 	return ecu;
+ }
+ 
+-struct j1939_ecu *j1939_ecu_get_by_name(struct j1939_priv *priv, name_t name)
+-{
+-	struct j1939_ecu *ecu;
+-
+-	read_lock_bh(&priv->lock);
+-	ecu = j1939_ecu_get_by_name_locked(priv, name);
+-	read_unlock_bh(&priv->lock);
+-
+-	return ecu;
+-}
+-
+ u8 j1939_name_to_addr(struct j1939_priv *priv, name_t name)
+ {
+ 	struct j1939_ecu *ecu;
+@@ -299,6 +273,31 @@ u8 j1939_name_to_addr(struct j1939_priv *priv, name_t name)
+ 	return addr;
+ }
+ 
++void j1939_ecu_assign_name(struct j1939_priv *priv, u8 addr, name_t *name)
++{
++	struct j1939_ecu *ecu;
++
++	if (!j1939_address_is_unicast(addr))
++		return;
++	read_lock_bh(&priv->lock);
++	ecu = j1939_ecu_find_by_addr_locked(priv, addr);
++	if (ecu)
++		*name = ecu->name;
++	read_unlock_bh(&priv->lock);
++}
++
++int j1939_ecu_unmap_by_name(struct j1939_priv *priv, name_t name, u8 addr)
++{
++	struct j1939_ecu *ecu;
++
++	write_lock_bh(&priv->lock);
++	ecu = name ? j1939_ecu_find_by_name_locked(priv, name) : NULL;
++	if (ecu && ecu->addr != addr)
++		j1939_ecu_unmap_locked(ecu);
++	write_unlock_bh(&priv->lock);
++	return ecu ? 0 : -ENODEV;
++}
++
+ /* TX addr/name accounting
+  * Transport protocol needs to know if a SA is local or not
+  * These functions originate from userspace manipulating sockets,
+diff --git a/net/can/j1939/j1939-priv.h b/net/can/j1939/j1939-priv.h
+index 5ed4f4b592e3..6ddc9b3710d5 100644
+--- a/net/can/j1939/j1939-priv.h
++++ b/net/can/j1939/j1939-priv.h
+@@ -125,15 +125,12 @@ static inline bool j1939_pgn_is_pdu1(pgn_t pgn)
+ 
+ /* utility to correctly unmap an ECU */
+ void j1939_ecu_unmap_locked(struct j1939_ecu *ecu);
+-void j1939_ecu_unmap(struct j1939_ecu *ecu);
+ 
+ u8 j1939_name_to_addr(struct j1939_priv *priv, name_t name);
+-struct j1939_ecu *j1939_ecu_find_by_addr_locked(struct j1939_priv *priv,
+-						u8 addr);
+-struct j1939_ecu *j1939_ecu_get_by_addr(struct j1939_priv *priv, u8 addr);
++void j1939_ecu_assign_name(struct j1939_priv *priv, u8 addr, name_t *name);
++int j1939_ecu_unmap_by_name(struct j1939_priv *priv, name_t name, u8 addr);
+ struct j1939_ecu *j1939_ecu_get_by_addr_locked(struct j1939_priv *priv,
+ 					       u8 addr);
+-struct j1939_ecu *j1939_ecu_get_by_name(struct j1939_priv *priv, name_t name);
+ struct j1939_ecu *j1939_ecu_get_by_name_locked(struct j1939_priv *priv,
+ 					       name_t name);
+ 
+-- 
+2.56.1
 
