@@ -1,59 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797093807;
-	b=GRyZAdibZBB5UJZ7+gXJgGh3WW8yhlfWkC2GTZnGKV200D9oR7bysg6POIByse/4wd+X
-	 wGo8rSP9J6wjKlbV8kpPP9jjuqv6XJWzNObbnERqjjblm/6QTVVVXUH7nWuh0NhNY5z+f
-	 rR5hwaJoiL2GxAOLJ7puhHrcp5eXjTJE6iqaNSCHDRv3QGjNHWRE8jf6IpafoZhPjTL4w
-	 3tL4PGqZVXRqTCjt0Aw4jsHS/2UfAcIRQChONYCFNltG4RfPiYCmxV83JNdHBrcvbY1i2
-	 WAOLlNuoGLoyoSc6NhwEG8SOkM4EZ6GoVyCsImid3CB74leu2Psfx9kA22UpphpYMIw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797093807;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=ySuyBVWNtn6Ryis9P3Q4DrfoNQKP7CzsXvzmLEa471E=;
-	b=vIwNQ10x05K1+/5O+rLsIaz7WbasWd5uZqmfNjoeA/miWKs66irRlP8qBmpvKfYSC3jp
-	 jrUjorQxy3xcUJV/tC0KIfRJP4L2xkiK6mqbc4kJ5SEGndcfj3eOOr3XHYb5z5iFGi0JU
-	 s6+LUIosQJBDD11b82GdRagoX9UltTTuOHPw8q/sAaZz8b063YwQMVE4sj2UDCXOUp1pu
-	 cbydoBuQUWKuHOHN1/BhZuMbPumMdEsHjGWf597VYdRyJs3iC4wLvRCFwIblL4UziYr5x
-	 A16lMVFyDMDV1H0C3OLq+QCqirrrx0G8D8vZH1jzRDi/kbm1pUC3RNw8A6GpnJwizug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pf1dG1Ec;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.221
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797094612;
+	b=OMZf4K4OBXm5WSieTI4bjOGvkKJdF7YCHr1aX0apxDgiWp6J+0kJ9v2/OENZMGf6VUwX
+	 KmkvtZgP7tAPiEoCizVFjj0jXoqSrH0ECuvh5odCbViIciXQrue4veEi3cE1Ao9abAPBa
+	 CA60u9OmqQabm0QtwjMmxbRmRx5x47NhdXQzPBB+9pIxK/3u/t0zS9LcDvtEvKGEOM+tp
+	 yY0ayDWuapXI8OONt/7nFEw123fxLV/DjEp5O5YV20Iv1YtDYFaiId+Jpxg/TrSoPtTMW
+	 AR2YtSsQ/f44q3CUrAYCYmyUMeVYv0OrS7k7tWhU+SOz8FFaneQzAQm7H/8Qh/o4EaQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797094612;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=hlNFE0VnV/rF215tl6CeFfMKW5lsuOGT9xJHSVH+6XQ=;
+	b=SLkfVxNiUa1WmW+Aal/jrnNdVPM02wwbU3W8bVhYAZ2qMPAb4GFk60fpr9Dgwp0TT4/0
+	 KIbIvnAdGeCbTtzHFMksoHXPVxeBFkR494calT0KTfFoJS0P0pjwCxun0M9cgHwyH2nbF
+	 3sGEWlOcn/Z5MUGvUxPLS3gpvXCXdRUaW0aqjn6B+Ea7UV9h812w94C8aCTEbmwHZmilb
+	 fFZ5vMIgPLLjZi7CI4Vxg7qBEbiCf2sMHqRw+GXuAAZinVSc4jN7rdjCl4OvEvYb1DjrP
+	 lJ+Y7hv+O4rFGmvPvZv/noXmWq+aMpgt8glvBiX3BllPy5+QXEFBPjlbUWn+79ufrjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hartkopp.net;
+	spf=fail smtp.mailfrom=hartkopp.net;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=AFRKzwn+;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="TQTA/hjt";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.221
+Received: from mo4-p00-ob.smtp.rzone.de (mo4-p00-ob.smtp.rzone.de [81.169.146.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10252606A31A;
-	Sat, 12 Dec 2026 16:43:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D903606A31A
+	for <linux-can@vger.kernel.org>; Sat, 12 Dec 2026 16:56:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D903606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pf1dG1Ec
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30D771F00936;
-	Sat, 12 Dec 2026 16:43:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797093806;
-	bh=ySuyBVWNtn6Ryis9P3Q4DrfoNQKP7CzsXvzmLEa471E=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Pf1dG1EcV53GS0qxULx8TRt6mqmN3C72pf94THHGabXJvj8NNdJeECwJYMo7Coyl5
-	 vcfkXj/8jYfJY0XpFtYokaD6vUWdDY4tTWpd1he+1H4RvaQa0ZOlVNTdg5uMDf3HoB
-	 c6e50GwVYo4DKCV20UWFKboP28VX57iFy5p60U0u3IASBew8QLhHyL6GPnO+DfwPXy
-	 dE7o15nIRUQhCO6eqD513PBvIriPqtOoAb/GBv7B17H4I3Yc7MHnoTGsZ3xAQ18lS4
-	 ajpr8aI2G58LlPY1pvhMtULvWGk6Kruotao6qEskH5/GiXxx9Kxrb/kejlr+baSEPp
-	 lG8A4XtIgzOFg==
-Subject: Re: [PATCH net-next 07/15] can: gs_usb:
- gs_usb_host_frame_header_valid(): drop invalid CAN error frames
-From: netdev-bot+sashiko@kernel.org
-To: mkl@pengutronix.de
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
- kernel@pengutronix.de
-Date: Sat, 12 Dec 2026 16:43:25 +0000
-Message-ID: <179709380574.3148.15025937306719011413@kernel.org>
-In-Reply-To: <20261211164003.4117333-8-mkl@pengutronix.de>
-References: <20261211164003.4117333-8-mkl@pengutronix.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=AFRKzwn+;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=TQTA/hjt
+ARC-Seal: i=1; a=rsa-sha256; t=1797094603; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=QiNw0e0cGm+jb4iwA8Vb39wG9NVoQ3etwTLoJde1SIgU/k/kUsyhDuXkdjW/p7WZ9h
+    tujOuDJACMT+e8R1OcIUsdmoQXG6CJpLgzFu6BfSqDpXAfqWFel02C+FanEYGbuCtCW1
+    VveyxewFLrBCi9Qc5a6+g1KByWxjSWvNVHsDRxDns0hyusor2Ja/vZtuHeECLTIFmIjb
+    zEjItRtRCBkl6BoqI6D9wC2sS9qIDO2dqedxJe1RiwuETrpVyQ4NtHJMtlgAeO0UdN8h
+    ZcJAG1u0ImMlC48mWDMMQig8P/sS9M2VdRKYz1N8GJItwSETLdCdMDpSQSqiFmaqoyhn
+    v/cA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797094603;
+    s=strato-dkim-0002; d=strato.com;
+    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
+    bh=hlNFE0VnV/rF215tl6CeFfMKW5lsuOGT9xJHSVH+6XQ=;
+    b=sHO+1h7BInFpviXyyLJWmu24DlbECyo7DKOd/N9dZB9c6avN0LaXb3mEpe0Bagy/ci
+    8xSHg3XzKckUK3/r4d4indD8+bC/r2D4f2b2RJmVwt/Azbci53CjwPpvK16qhamOwKW4
+    0bqpl7tbeFJWJZfdr7AQUOY+7M3bjOpNYsiU3+dd4pqd5XlafFZRN8PF40SK80Wp5dT9
+    pVmYqdbTyDmnAznlnIzHWHGTBfYJWei3AbExj9y5eYab8+0e0rytALdHgilW2y9nPEXS
+    sAFAyeuxCBsvkYNYwYNFJwoE4DUIrF7wzAEfZ3qlejfp0tOz8Rz6LECBp+s6/bZWn+Bh
+    vs8Q==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo00
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797094603;
+    s=strato-dkim-0002; d=hartkopp.net;
+    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
+    bh=hlNFE0VnV/rF215tl6CeFfMKW5lsuOGT9xJHSVH+6XQ=;
+    b=AFRKzwn+Si3SuKHkFnG7ua70ttDN/RQOuVvFJOq/r5hr3otD7+U++SVRgU/MHQJiG5
+    LR6QRFTdwe6AWFw7StOjYLVFIhpbg/BDs7rljBPnDkKHi0eVVU/lsZJRbXAgtpyUKOea
+    hW7qDJbbkDlEuXDpXsLxJOAkR0ZqcgZAl5tjDd7D/6+f3err9JyLAr75S4liM07BJFWp
+    x2fS31ikp1xTGKvkzi44NP9MyGFC3DSsggxn0i3nIsKepXt9NiJS3DEZlh/jxToi3+xX
+    PTkhLuVZTmXNsAruywbtIuBC+6DxOIrWhegm74/YESMw5Xw/nZERmOoSr9KgPjZ5V9HN
+    DA5Q==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797094603;
+    s=strato-dkim-0003; d=hartkopp.net;
+    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
+    bh=hlNFE0VnV/rF215tl6CeFfMKW5lsuOGT9xJHSVH+6XQ=;
+    b=TQTA/hjtq1+lfzv5WPPgHxuv5UT/ewmkSh6ggyOBq+vOScEkY7A2hqf+d29y4epXZO
+    onZFpizFOFsu/a/KaYDg==
+X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
+Received: from vivo.lan
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Kfdf2a2BCGugO7b
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Sat, 12 Dec 2026 17:56:42 +0100 (CET)
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+To: linux-can@vger.kernel.org
+Cc: Oliver Hartkopp <socketcan@hartkopp.net>
+Subject: [can-next v2] can: bcm: add TX_TIMER_FORWARD for phase stable cyclic transmissions
+Date: Sat, 12 Dec 2026 17:56:33 +0100
+Message-ID: <20261212165633.74382-1-socketcan@hartkopp.net>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -63,136 +96,236 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+bcm_tx_timeout_handler() sets the next expiry of the transmission timer
+to the current time plus the interval (bcm_tx_set_expiry()), i.e. after
+the frame has been sent. The latency of the soft hrtimer callback and the
+time needed for the transmission add up in every period: on an
+STM32MP157 (Cortex-A7, 650 MHz) a 2 ms interval results in a mean period
+of 2042 us (min. 2016 us, max. 2162 us) measured with the hardware
+timestamps of a CAN adapter.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Add the flag TX_TIMER_FORWARD for TX_SETUP: the expiry is advanced with
+hrtimer_forward_now() from the previous expiry. The mean period equals
+the interval then (1999.997 us in the same setup), the callback latency
+remains as jitter only. hrtimer_forward_now() always returns an expiry in
+the future and uses at least the timer resolution as interval: when the
+callback is delayed by more than one interval (or for very short
+intervals) the missed points in time are skipped instead of being sent as
+a burst. One frame is sent per timer expiry as before, the sequence of a
+multiple frame transmission is not affected.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The behaviour without the flag is unchanged, as some applications may
+depend on the minimum distance of one interval between two frames. The
+start of the timer (TX_SETUP with STARTTIMER) uses the current time plus
+the interval in both cases. Operations with TX_TIMER_FORWARD are marked
+with "fwd" in /proc/net/can-bcm/.
 
-- [Medium] In drivers/net/can/usb/gs_usb.c,
-  gs_usb_host_frame_header_valid() now rejects every RX error frame…
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+---
+ Documentation/networking/can.rst | 14 ++++++++
+ include/uapi/linux/can/bcm.h     |  1 +
+ net/can/bcm.c                    | 62 ++++++++++++++++++++++----------
+ 3 files changed, 59 insertions(+), 18 deletions(-)
 
---
-
-can: gs_usb: gs_usb_host_frame_header_valid(): drop invalid CAN error frames
-
-This commit makes gs_usb_host_frame_header_valid() reject RX CAN error
-frames that have a DLC other than CAN_ERR_DLC, that have the RTR flag set,
-or that have the CAN-FD flag set. When that happens, the URB is
-resubmitted. Because this check now exists, the data_length guard in
-gs_update_state() is removed.
-
-Link: https://patch.msgid.link/20261208-b4-gs_usb-fixes-part2-v2-7-8ea2abd349a5@pengutronix.de
-
-> diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-> index 54130a0b5f5ab..4b14c6fcb5d69 100644
-> --- a/drivers/net/can/usb/gs_usb.c
-> +++ b/drivers/net/can/usb/gs_usb.c
-
-[ ... ]
-
-> @@ -677,7 +678,44 @@ static bool gs_usb_host_frame_header_valid(const struct gs_can *dev,
->  		return false;
->  	}
->  
-> -	return true;
-> +	if (!(header->echo_id == GS_HOST_FRAME_ECHO_ID_RX))
-> +		return true;
-> +
-> +	/* checks for RX'ed (non-echo) CAN frames */
-> +
-> +	if (header->can_id & cpu_to_le32(CAN_ERR_FLAG)) {
-> +		if (header->can_id & cpu_to_le32(CAN_RTR_FLAG)) {
-> +			if (net_ratelimit())
-> +				netdev_err(netdev,
-> +					   "invalid RTR flag in CAN error frame\n");
-> +
-> +			valid = false;
-> +		}
-> +
-> +		if (header->can_dlc != CAN_ERR_DLC) {
-> +			stats->rx_length_errors++;
-> +
-> +			if (net_ratelimit())
-> +				netdev_err(netdev,
-> +					   "invalid DLC in CAN error frame (can_dlc=%u, expected_can_dlc=%u)\n",
-> +					   header->can_dlc, CAN_ERR_DLC);
-> +
-> +			valid = false;
-> +		}
-> +
-> +		if (header->flags & GS_CAN_FLAG_FD) {
-> +			if (net_ratelimit())
-> +				netdev_err(netdev,
-> +					   "invalid CAN-FD flag in CAN error frame\n");
-> +
-> +			valid = false;
-> +		}
-> +	}
-
-[Severity: Medium]
-When this returns false, gs_usb_receive_bulk_callback() jumps straight to
-resubmit_urb:
-
-    if (!gs_usb_host_frame_header_valid(dev, &hf->header))
-        goto resubmit_urb;
-
-Does this also throw away state information that never depended on the
-payload?
-
-In gs_update_state(), the CAN_ERR_RESTARTED and CAN_ERR_BUSOFF transitions
-are decided from can_id alone:
-
-    if (hf->can_id & cpu_to_le32(CAN_ERR_RESTARTED)) {
-        dev->can.state = CAN_STATE_ERROR_ACTIVE;
-        can_stats->restarts++;
-    } else if (hf->can_id & cpu_to_le32(CAN_ERR_BUSOFF)) {
-        dev->can.state = CAN_STATE_BUS_OFF;
-        can_stats->bus_off++;
-
-Before this patch, these branches ran for any DLC. The old data_length > 1
-guard only protected the CAN_ERR_CRTL branch, which reads
-classic_can->data[1].
-
-With the early reject, take a bus-off or restart error frame that has
-can_dlc != 8 or has RTR set. It no longer updates dev->can.state or the
-bus_off and restarts counters, and it is not delivered to userspace.
-
-The check_overflow block in gs_usb_receive_bulk_callback() is skipped as
-well. A GS_CAN_FLAG_OVERFLOW indication in such a frame's header does not
-increment rx_over_errors and does not generate a CAN_ERR_CRTL_RX_OVERFLOW
-error frame.
-
-The commit message names candleLight, CANtact Pro, cannectivity and the
-original Geschwister Schneider firmware as conforming. gs_usb_table also
-binds CES CANext FD, ABE CANdebugger FD and Xylanta SAINT3. Has the
-firmware on those devices been checked too?
-
-If any of them sends a bus-off error frame with a different DLC, the
-kernel's view of the controller state would no longer match the device.
-
-Could gs_update_state() still be called for the transitions that depend
-only on can_id? Alternatively, could the commit message mention that state
-tracking and overflow reporting are lost for these frames?
-
-The follow-up commit "can: gs_usb: gs_usb_host_frame_header_valid(): drop
-CAN frames with invalid DLC" keeps the same early reject path, so the
-behaviour is the same at the end of the series.
-
-> +
-> +	if (!valid)
-> +		stats->rx_errors++;
-> +
-> +	return valid;
->  }
-
-[ ... ]
-
+diff --git a/Documentation/networking/can.rst b/Documentation/networking/can.rst
+index 51bc70748f75..82a70ffeb5ae 100644
+--- a/Documentation/networking/can.rst
++++ b/Documentation/networking/can.rst
+@@ -880,20 +880,34 @@ RX_RTR_FRAME:
+ 	Send reply for RTR-request (placed in op->frames[0]).
+ 
+ CAN_FD_FRAME:
+ 	The CAN frames following the bcm_msg_head are struct canfd_frame's
+ 
++TX_TIMER_FORWARD:
++	Phase stable cyclic transmission: the next expiry of the transmission
++	timer is calculated from the previous expiry instead of the current
++	time (see Broadcast Manager Transmission Timers).
++
+ Broadcast Manager Transmission Timers
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 
+ Periodic transmission configurations may use up to two interval timers.
+ In this case the BCM sends a number of messages ('count') at an interval
+ 'ival1', then continuing to send at another given interval 'ival2'. When
+ only one timer is needed 'count' is set to zero and only 'ival2' is used.
+ When SET_TIMER and START_TIMER flag were set the timers are activated.
+ The timer values can be altered at runtime when only SET_TIMER is set.
+ 
++By default the next expiry of the timer is the current time plus the
++interval, calculated after the CAN frame has been sent. The latency of the
++timer and the time for the transmission add up in every period, so the
++mean period is longer than the interval. With the TX_TIMER_FORWARD flag the
++next expiry is calculated from the previous expiry: the mean period equals
++the interval and the latency only causes jitter. When the timer is delayed
++by more than one interval, the missed points in time are skipped: one CAN
++frame is sent per timer expiry, the frames are not sent as a burst.
++
+ 
+ Broadcast Manager message sequence transmission
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 
+ Up to 256 CAN frames can be transmitted in a sequence in the case of a cyclic
+diff --git a/include/uapi/linux/can/bcm.h b/include/uapi/linux/can/bcm.h
+index f1e45f533a72..60ddd50ea092 100644
+--- a/include/uapi/linux/can/bcm.h
++++ b/include/uapi/linux/can/bcm.h
+@@ -99,7 +99,8 @@ enum {
+ #define RX_NO_AUTOTIMER     0x0080
+ #define RX_ANNOUNCE_RESUME  0x0100
+ #define TX_RESET_MULTI_IDX  0x0200
+ #define RX_RTR_FRAME        0x0400
+ #define CAN_FD_FRAME        0x0800
++#define TX_TIMER_FORWARD    0x1000
+ 
+ #endif /* !_UAPI_CAN_BCM_H */
+diff --git a/net/can/bcm.c b/net/can/bcm.c
+index dc9e2890490a..c88f965e710a 100644
+--- a/net/can/bcm.c
++++ b/net/can/bcm.c
+@@ -271,15 +271,17 @@ static int bcm_proc_show(struct seq_file *m, void *v)
+ 		seq_printf(m, "%s%ld%%\n",
+ 			   (reduction == 100) ? "near " : "", reduction);
+ 	}
+ 
+ 	list_for_each_entry_rcu(op, &bo->tx_ops, list) {
++		/* op->flags may be updated concurrently by bcm_tx_setup() */
++		u32 flags = READ_ONCE(op->flags);
+ 
+ 		seq_printf(m, "tx_op: %03X %s ", op->can_id,
+ 			   bcm_proc_getifname(net, ifname, op->ifindex));
+ 
+-		if (op->flags & CAN_FD_FRAME)
++		if (flags & CAN_FD_FRAME)
+ 			seq_printf(m, "(%u) ", op->nframes);
+ 		else
+ 			seq_printf(m, "[%u] ", op->nframes);
+ 
+ 		if (op->kt_ival1)
+@@ -288,10 +290,13 @@ static int bcm_proc_show(struct seq_file *m, void *v)
+ 
+ 		if (op->kt_ival2)
+ 			seq_printf(m, "t2=%lld ",
+ 				   (long long)ktime_to_us(op->kt_ival2));
+ 
++		if (flags & TX_TIMER_FORWARD)
++			seq_puts(m, "fwd ");
++
+ 		seq_printf(m, "# sent %ld\n",
+ 			   atomic_long_read(&op->frames_abs));
+ 	}
+ 	seq_putc(m, '\n');
+ 
+@@ -473,43 +478,52 @@ static void bcm_send_to_user(struct bcm_op *op, struct bcm_msg_head *head,
+ 		/* don't care about overflows in this statistic */
+ 		bo->dropped_usr_msgs++;
+ 	}
+ }
+ 
+-static bool bcm_tx_set_expiry(struct bcm_op *op, struct hrtimer *hrt)
++/* bcm_tx_get_ival - get the current interval (ival1 while count > 0) and
++ * the TX_TIMER_FORWARD setting under the same lock
++ */
++static bool bcm_tx_get_ival(struct bcm_op *op, ktime_t *ival, bool *forward)
+ {
+-	ktime_t ival;
++	bool ret = true;
+ 
+ 	spin_lock_bh(&op->bcm_tx_lock);
+ 
+ 	if (op->kt_ival1 && op->count)
+-		ival = op->kt_ival1;
+-	else if (op->kt_ival2) {
+-		ival = op->kt_ival2;
+-	} else {
+-		spin_unlock_bh(&op->bcm_tx_lock);
+-		return false;
+-	}
++		*ival = op->kt_ival1;
++	else if (op->kt_ival2)
++		*ival = op->kt_ival2;
++	else
++		ret = false;
++
++	*forward = op->flags & TX_TIMER_FORWARD;
+ 
+ 	spin_unlock_bh(&op->bcm_tx_lock);
+ 
+-	hrtimer_set_expires(hrt, ktime_add(ktime_get(), ival));
+-	return true;
++	return ret;
+ }
+ 
+ static void bcm_tx_start_timer(struct bcm_op *op)
+ {
+-	if (bcm_tx_set_expiry(op, &op->timer))
+-		hrtimer_start_expires(&op->timer, HRTIMER_MODE_ABS_SOFT);
++	ktime_t ival;
++	bool forward;
++
++	if (!bcm_tx_get_ival(op, &ival, &forward))
++		return;
++
++	hrtimer_set_expires(&op->timer, ktime_add(ktime_get(), ival));
++	hrtimer_start_expires(&op->timer, HRTIMER_MODE_ABS_SOFT);
+ }
+ 
+ /* bcm_tx_timeout_handler - performs cyclic CAN frame transmissions */
+ static enum hrtimer_restart bcm_tx_timeout_handler(struct hrtimer *hrtimer)
+ {
+ 	struct bcm_op *op = container_of(hrtimer, struct bcm_op, timer);
+ 	struct bcm_msg_head msg_head;
+-	bool tx_ival1, tx_ival2;
++	bool tx_ival1, tx_ival2, forward;
++	ktime_t ival;
+ 
+ 	/* snapshot kt_ival1/kt_ival2/count under lock to avoid torn
+ 	 * ktime_t reads racing with concurrent bcm_tx_setup() updates
+ 	 */
+ 	spin_lock_bh(&op->bcm_tx_lock);
+@@ -549,12 +563,23 @@ static enum hrtimer_restart bcm_tx_timeout_handler(struct hrtimer *hrtimer)
+ 
+ 	} else if (tx_ival2) {
+ 		bcm_can_tx(op, NULL);
+ 	}
+ 
+-	return bcm_tx_set_expiry(op, &op->timer) ?
+-		HRTIMER_RESTART : HRTIMER_NORESTART;
++	if (!bcm_tx_get_ival(op, &ival, &forward))
++		return HRTIMER_NORESTART;
++
++	/* TX_TIMER_FORWARD: next expiry from the previous expiry (no drift by
++	 * callback latency), missed periods are skipped, not sent as a burst.
++	 * Default: next expiry relative to the current time.
++	 */
++	if (forward)
++		hrtimer_forward_now(hrtimer, ival);
++	else
++		hrtimer_set_expires(hrtimer, ktime_add(ktime_get(), ival));
++
++	return HRTIMER_RESTART;
+ }
+ 
+ /*
+  * bcm_rx_changed - create a RX_CHANGED notification due to changed content
+  */
+@@ -1139,11 +1164,12 @@ static int bcm_tx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
+ 		spin_lock_bh(&op->bcm_tx_lock);
+ 
+ 		/* update CAN frames content */
+ 		memcpy(op->frames, new_frames, msg_head->nframes * op->cfsiz);
+ 
+-		op->flags = msg_head->flags;
++		/* lockless reader in bcm_proc_show() */
++		WRITE_ONCE(op->flags, msg_head->flags);
+ 
+ 		if (op->nframes != msg_head->nframes ||
+ 		    op->flags & TX_RESET_MULTI_IDX) {
+ 			/* potentially update changed nframes */
+ 			op->nframes = msg_head->nframes;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211164003.4117333-2-mkl%40pengutronix.de
+2.53.0
+
