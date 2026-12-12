@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797093807;
-	b=dpB7aabdh37XFCQU7RG0n8vU0P36RR/hjOPW3WPoh0d9yK8ITxi5i/McgabCBWDS2+CB
-	 od0fjoDIZs4WIf5WB3mhjmqLxZDXJw/STihS598UxSx1aqdm3xi2oZu4HSd7rt4qFDWwR
-	 Yc8isffB3nFIuTQnglAea1rdyj+EKg7p5gEpNOg9pPHx+WtTjbovtKYFu1ldlbXoruMJG
-	 YRbsvshuphIG7RVV8lKM5pyL4HCdcVmb31Q0D4UFCSm1GrqbSMgh9xwWpoFOYnGB7h2v7
-	 iee/517s3A0K575/rdstDswjwZWiLKKXAMXua3ae8hSNFebjGwfuJiWMoHxrWgmdw4w==
+	b=GRyZAdibZBB5UJZ7+gXJgGh3WW8yhlfWkC2GTZnGKV200D9oR7bysg6POIByse/4wd+X
+	 wGo8rSP9J6wjKlbV8kpPP9jjuqv6XJWzNObbnERqjjblm/6QTVVVXUH7nWuh0NhNY5z+f
+	 rR5hwaJoiL2GxAOLJ7puhHrcp5eXjTJE6iqaNSCHDRv3QGjNHWRE8jf6IpafoZhPjTL4w
+	 3tL4PGqZVXRqTCjt0Aw4jsHS/2UfAcIRQChONYCFNltG4RfPiYCmxV83JNdHBrcvbY1i2
+	 WAOLlNuoGLoyoSc6NhwEG8SOkM4EZ6GoVyCsImid3CB74leu2Psfx9kA22UpphpYMIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797093807;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=XDWO0VY96+2u2X6+3IrIKFrOtxkBuAMc26f0reBGgnw=;
-	b=VeGDBIhRfjqw+LaC+C+1c2zn8V5/huyx+z+JZZKfy59Jwr873ctN3YRPHu6o+nCMOpS8
-	 fhrvM/Orh6NmpbyLTBouX3Rp3SoRQA72lEt7QHN5LlKsAxjIHzPBQLU6h9Mx1tXzsHuZ+
-	 mC3y9oFrJJek637GVjWuBwIZRd60oZE+NQvvCq+e3BT7J3pMFaGR6Q5NzSUZDYfwcaCg+
-	 9M3TELNmNsKhXDvisdK8hryQHUz6Z/b1XbxK+w5ZMpRawPASe+ll56g75JH/wvIVbIn71
-	 WZgLufVukd8CKoUCCdKPyc3BHYvTHjDXJmBxedXHO+SlOEb97bs2MJ7v8POt3ZBs5wg==
+	bh=ySuyBVWNtn6Ryis9P3Q4DrfoNQKP7CzsXvzmLEa471E=;
+	b=vIwNQ10x05K1+/5O+rLsIaz7WbasWd5uZqmfNjoeA/miWKs66irRlP8qBmpvKfYSC3jp
+	 jrUjorQxy3xcUJV/tC0KIfRJP4L2xkiK6mqbc4kJ5SEGndcfj3eOOr3XHYb5z5iFGi0JU
+	 s6+LUIosQJBDD11b82GdRagoX9UltTTuOHPw8q/sAaZz8b063YwQMVE4sj2UDCXOUp1pu
+	 cbydoBuQUWKuHOHN1/BhZuMbPumMdEsHjGWf597VYdRyJs3iC4wLvRCFwIblL4UziYr5x
+	 A16lMVFyDMDV1H0C3OLq+QCqirrrx0G8D8vZH1jzRDi/kbm1pUC3RNw8A6GpnJwizug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAHvYlu0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pf1dG1Ec;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D03A3606A32D;
-	Sat, 12 Dec 2026 16:43:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10252606A31A;
+	Sat, 12 Dec 2026 16:43:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iAHvYlu0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4023A1F00936;
-	Sat, 12 Dec 2026 16:43:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pf1dG1Ec
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30D771F00936;
+	Sat, 12 Dec 2026 16:43:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797093807;
-	bh=XDWO0VY96+2u2X6+3IrIKFrOtxkBuAMc26f0reBGgnw=;
+	s=k20260515; t=1797093806;
+	bh=ySuyBVWNtn6Ryis9P3Q4DrfoNQKP7CzsXvzmLEa471E=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=iAHvYlu0P7cOh2jP5VY+M3SCk9FxrzD1CmJRT3iI33yWviwnR55WcwATDMRJoWkNL
-	 d5fxh/uuh1dVe1XkvkRXjmxinpnBGuYePOvOm+HvxSoS+Pwn7I+6rNgHWhgLwl4eBk
-	 19K05HTPhS5c048ykD7qYTq9UMydyiLYFi8IWN10c9GexlRAObgiaTx8fz7xJ7F2EQ
-	 4B1EKyWDYyKlXaMXMoa+Gi0cNyYf5I4RYlxndAe12ZcD4EXvbNOKq394RNo+4tctdH
-	 cZKOb9fYH1LAbaJEWwUohmLis/Z+z4+m87VeDtJCd6r6F3c3APNHywpyasv+D4EJ5s
-	 vUGjO0fxwKr3A==
-Subject: Re: [PATCH net-next 08/15] can: gs_usb:
- gs_usb_host_frame_header_valid(): drop CAN frames with invalid DLC
+	b=Pf1dG1EcV53GS0qxULx8TRt6mqmN3C72pf94THHGabXJvj8NNdJeECwJYMo7Coyl5
+	 vcfkXj/8jYfJY0XpFtYokaD6vUWdDY4tTWpd1he+1H4RvaQa0ZOlVNTdg5uMDf3HoB
+	 c6e50GwVYo4DKCV20UWFKboP28VX57iFy5p60U0u3IASBew8QLhHyL6GPnO+DfwPXy
+	 dE7o15nIRUQhCO6eqD513PBvIriPqtOoAb/GBv7B17H4I3Yc7MHnoTGsZ3xAQ18lS4
+	 ajpr8aI2G58LlPY1pvhMtULvWGk6Kruotao6qEskH5/GiXxx9Kxrb/kejlr+baSEPp
+	 lG8A4XtIgzOFg==
+Subject: Re: [PATCH net-next 07/15] can: gs_usb:
+ gs_usb_host_frame_header_valid(): drop invalid CAN error frames
 From: netdev-bot+sashiko@kernel.org
 To: mkl@pengutronix.de
 Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
  linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
  kernel@pengutronix.de
-Date: Sat, 12 Dec 2026 16:43:26 +0000
-Message-ID: <179709380679.3148.18321126190767604455@kernel.org>
-In-Reply-To: <20261211164003.4117333-9-mkl@pengutronix.de>
-References: <20261211164003.4117333-9-mkl@pengutronix.de>
-X-sashiko-severity: Low
+Date: Sat, 12 Dec 2026 16:43:25 +0000
+Message-ID: <179709380574.3148.15025937306719011413@kernel.org>
+In-Reply-To: <20261211164003.4117333-8-mkl@pengutronix.de>
+References: <20261211164003.4117333-8-mkl@pengutronix.de>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
@@ -64,73 +64,135 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] This commit fixes a real, user-visible RX bug but has no Fixes:
-  tag, so stable maintainers will not pick it up automatically.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In drivers/net/can/usb/gs_usb.c,
+  gs_usb_host_frame_header_valid() now rejects every RX error frame…
 
 --
 
-can: gs_usb: gs_usb_host_frame_header_valid(): drop CAN frames with invalid DLC
+can: gs_usb: gs_usb_host_frame_header_valid(): drop invalid CAN error frames
 
-This commit adds a check to gs_usb_host_frame_header_valid() that drops
-received non-error CAN frames with a DLC above 0xf. Dropped frames
-increment rx_length_errors and produce a ratelimited error message. One
-check covers both CAN-CC and CAN-FD, because CAN_MAX_RAW_DLC and
-CANFD_MAX_DLC are both 0xf.
+This commit makes gs_usb_host_frame_header_valid() reject RX CAN error
+frames that have a DLC other than CAN_ERR_DLC, that have the RTR flag set,
+or that have the CAN-FD flag set. When that happens, the URB is
+resubmitted. Because this check now exists, the data_length guard in
+gs_update_state() is removed.
 
-Link: https://patch.msgid.link/20261208-b4-gs_usb-fixes-part2-v2-8-8ea2abd349a5@pengutronix.de
+Link: https://patch.msgid.link/20261208-b4-gs_usb-fixes-part2-v2-7-8ea2abd349a5@pengutronix.de
 
-> Drop CAN frames with DLC > 0xf, print a error message and resubmit the URB.
->
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261004-gs_usb-cleanups-and-fixes-v1-0-7b4b06244a77@pengutronix.de
-> Link: https://patch.msgid.link/20261208-b4-gs_usb-fixes-part2-v2-8-8ea2abd349a5@pengutronix.de
-> Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+> diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
+> index 54130a0b5f5ab..4b14c6fcb5d69 100644
+> --- a/drivers/net/can/usb/gs_usb.c
+> +++ b/drivers/net/can/usb/gs_usb.c
 
-[Severity: Low]
-This fixes an RX bug that users can see. Should it carry a Fixes: tag so
-that stable picks it up?
+[ ... ]
 
-Before this patch, gs_usb_receive_bulk_callback() passed the DLC from the
-device straight to the helper:
+> @@ -677,7 +678,44 @@ static bool gs_usb_host_frame_header_valid(const struct gs_can *dev,
+>  		return false;
+>  	}
+>  
+> -	return true;
+> +	if (!(header->echo_id == GS_HOST_FRAME_ECHO_ID_RX))
+> +		return true;
+> +
+> +	/* checks for RX'ed (non-echo) CAN frames */
+> +
+> +	if (header->can_id & cpu_to_le32(CAN_ERR_FLAG)) {
+> +		if (header->can_id & cpu_to_le32(CAN_RTR_FLAG)) {
+> +			if (net_ratelimit())
+> +				netdev_err(netdev,
+> +					   "invalid RTR flag in CAN error frame\n");
+> +
+> +			valid = false;
+> +		}
+> +
+> +		if (header->can_dlc != CAN_ERR_DLC) {
+> +			stats->rx_length_errors++;
+> +
+> +			if (net_ratelimit())
+> +				netdev_err(netdev,
+> +					   "invalid DLC in CAN error frame (can_dlc=%u, expected_can_dlc=%u)\n",
+> +					   header->can_dlc, CAN_ERR_DLC);
+> +
+> +			valid = false;
+> +		}
+> +
+> +		if (header->flags & GS_CAN_FLAG_FD) {
+> +			if (net_ratelimit())
+> +				netdev_err(netdev,
+> +					   "invalid CAN-FD flag in CAN error frame\n");
+> +
+> +			valid = false;
+> +		}
+> +	}
 
-    can_frame_set_cc_len(cf, hf->can_dlc, dev->can.ctrlmode);
+[Severity: Medium]
+When this returns false, gs_usb_receive_bulk_callback() jumps straight to
+resubmit_urb:
 
-can_frame_set_cc_len() leaves the range check to the caller:
+    if (!gs_usb_host_frame_header_valid(dev, &hf->header))
+        goto resubmit_urb;
 
-include/linux/can/length.h:can_frame_set_cc_len() {
-	/* the caller already ensured that dlc is a value from 0 .. 15 */
-	if (ctrlmode & CAN_CTRLMODE_CC_LEN8_DLC && dlc > CAN_MAX_DLEN)
-		cf->len8_dlc = dlc;
-    ...
-}
+Does this also throw away state information that never depended on the
+payload?
 
-With CAN_CTRLMODE_CC_LEN8_DLC enabled, a buggy or malicious gs_usb device
-can send a DLC of 16..255. The kernel then delivers a struct can_frame to
-userspace with len8_dlc outside the 9..15 range defined in
-include/uapi/linux/can.h. This doesn't corrupt memory, because
-can_cc_dlc2len() still limits cf->len to 8.
+In gs_update_state(), the CAN_ERR_RESTARTED and CAN_ERR_BUSOFF transitions
+are decided from can_id alone:
 
-For CAN-FD frames, can_fd_dlc2len() masks the DLC with 0x0F. A corrupt
-DLC such as 0x1f was therefore silently accepted as a 64-byte frame.
+    if (hf->can_id & cpu_to_le32(CAN_ERR_RESTARTED)) {
+        dev->can.state = CAN_STATE_ERROR_ACTIVE;
+        can_stats->restarts++;
+    } else if (hf->can_id & cpu_to_le32(CAN_ERR_BUSOFF)) {
+        dev->can.state = CAN_STATE_BUS_OFF;
+        can_stats->bus_off++;
 
-The unchecked can_frame_set_cc_len() call and the CAN_CTRLMODE_CC_LEN8_DLC
-support in gs_usb were added by:
+Before this patch, these branches ran for any DLC. The old data_length > 1
+guard only protected the CAN_ERR_CRTL branch, which reads
+classic_can->data[1].
 
-Fixes: 4c01fc87675e ("can: drivers: add len8_dlc support for various CAN adapters")
+With the early reject, take a bus-off or restart error frame that has
+can_dlc != 8 or has RTR set. It no longer updates dev->can.state or the
+bus_off and restarts counters, and it is not delivered to userspace.
 
-Could this tag be added? The gs_make_candev() return value fix in the
-same series already carries a Fixes: tag. Later patches in the series
-can't change this commit message, so the tag would still be missing
-after the whole series is applied.
+The check_overflow block in gs_usb_receive_bulk_callback() is skipped as
+well. A GS_CAN_FLAG_OVERFLOW indication in such a frame's header does not
+increment rx_over_errors and does not generate a CAN_ERR_CRTL_RX_OVERFLOW
+error frame.
 
-Could the commit message also describe the effect on userspace? That is,
-len8_dlc values out of range, and CAN-FD DLCs being silently masked.
+The commit message names candleLight, CANtact Pro, cannectivity and the
+original Geschwister Schneider firmware as conforming. gs_usb_table also
+binds CES CANext FD, ABE CANdebugger FD and Xylanta SAINT3. Has the
+firmware on those devices been checked too?
+
+If any of them sends a bus-off error frame with a different DLC, the
+kernel's view of the controller state would no longer match the device.
+
+Could gs_update_state() still be called for the transitions that depend
+only on can_id? Alternatively, could the commit message mention that state
+tracking and overflow reporting are lost for these frames?
+
+The follow-up commit "can: gs_usb: gs_usb_host_frame_header_valid(): drop
+CAN frames with invalid DLC" keeps the same early reject path, so the
+behaviour is the same at the end of the series.
+
+> +
+> +	if (!valid)
+> +		stats->rx_errors++;
+> +
+> +	return valid;
+>  }
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211164003.4117333-2-mkl%40pengutronix.de
