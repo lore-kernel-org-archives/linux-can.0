@@ -1,92 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.221
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797094612;
-	b=OMZf4K4OBXm5WSieTI4bjOGvkKJdF7YCHr1aX0apxDgiWp6J+0kJ9v2/OENZMGf6VUwX
-	 KmkvtZgP7tAPiEoCizVFjj0jXoqSrH0ECuvh5odCbViIciXQrue4veEi3cE1Ao9abAPBa
-	 CA60u9OmqQabm0QtwjMmxbRmRx5x47NhdXQzPBB+9pIxK/3u/t0zS9LcDvtEvKGEOM+tp
-	 yY0ayDWuapXI8OONt/7nFEw123fxLV/DjEp5O5YV20Iv1YtDYFaiId+Jpxg/TrSoPtTMW
-	 AR2YtSsQ/f44q3CUrAYCYmyUMeVYv0OrS7k7tWhU+SOz8FFaneQzAQm7H/8Qh/o4EaQ==
+	t=1797094921;
+	b=FZI3oNH1WgrNGQQGd9AFCsoiTeR5JrHTr2O1y3+6fN0WkzYTCrtF5X4j+2wEfN5Dyy4w
+	 RwziBpcM692h4CJsTwK5q9SnVQsV5Q4zlwFemTNSOpMUbnCrdhzaGfGxxr4LzX9Aa8FcP
+	 55vAi416EKjlWxDkOuiKnrOm5VDdwK22ZElS+aK+nNoYBntV2NFXVHKBVjNbKxt+KexGO
+	 kYgGYxDUxknn4fJ57v1iGD9skdNqMa++8lKx6W8XIEwyQ+VSTBCxwqOnmQ/knV5CLKEmX
+	 YHHnW5NqxAuG2fuO3gUnCcUdHdkq53tHuLZ1U/Dwabbj3oJPzZ4OQ0QD0tRgKab6N4A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797094612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797094921;
 	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=hlNFE0VnV/rF215tl6CeFfMKW5lsuOGT9xJHSVH+6XQ=;
-	b=SLkfVxNiUa1WmW+Aal/jrnNdVPM02wwbU3W8bVhYAZ2qMPAb4GFk60fpr9Dgwp0TT4/0
-	 KIbIvnAdGeCbTtzHFMksoHXPVxeBFkR494calT0KTfFoJS0P0pjwCxun0M9cgHwyH2nbF
-	 3sGEWlOcn/Z5MUGvUxPLS3gpvXCXdRUaW0aqjn6B+Ea7UV9h812w94C8aCTEbmwHZmilb
-	 fFZ5vMIgPLLjZi7CI4Vxg7qBEbiCf2sMHqRw+GXuAAZinVSc4jN7rdjCl4OvEvYb1DjrP
-	 lJ+Y7hv+O4rFGmvPvZv/noXmWq+aMpgt8glvBiX3BllPy5+QXEFBPjlbUWn+79ufrjg==
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=M3bjJFXcKVYSEapSN99Vl3RX2LtBSUA/jGQ6VYNvY4I=;
+	b=Nsygg33Vpo1ij9kVJhXLtFpuStd7Js3SGtkn9UC+BRIfU4YeJFfEIsmZHHbTBzw2vvUG
+	 ueZ7liNClQUz7BjSoknAinZxv9rtdCn8RfjQPKGR1fT2HyGy0/N7yzf3EGBjd7yBOI1En
+	 PVs3cRiKnbej7BVj3cJ23GRoH2AEQrY9Nqb8cKY4jMM+kFXcw1GW332BmuyjG70OZrTsr
+	 dz5J3e9As28lIhNGdV6Q/cR+xqC5lB805FW+BsiCZOeiwB3/owVtkVdVYQXXBnZulJ/Gl
+	 oqEkylgVz0E1tbZoF4+Oz+DZxSsrBRItgf2IcIqL1w7OYK6rS0Oaz1pf1WFhffvjiKw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=hartkopp.net;
 	spf=fail smtp.mailfrom=hartkopp.net;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=AFRKzwn+;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="TQTA/hjt";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.221
-Received: from mo4-p00-ob.smtp.rzone.de (mo4-p00-ob.smtp.rzone.de [81.169.146.221])
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=BZtoDQyG;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="2scls/p3";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=85.215.255.50
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [85.215.255.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D903606A31A
-	for <linux-can@vger.kernel.org>; Sat, 12 Dec 2026 16:56:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D903606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16082606A31A
+	for <linux-can@vger.kernel.org>; Sat, 12 Dec 2026 17:01:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16082606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=AFRKzwn+;
-	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=TQTA/hjt
-ARC-Seal: i=1; a=rsa-sha256; t=1797094603; cv=none;
+	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=BZtoDQyG;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=2scls/p3
+ARC-Seal: i=1; a=rsa-sha256; t=1797094900; cv=none;
     d=strato.com; s=strato-dkim-0002;
-    b=QiNw0e0cGm+jb4iwA8Vb39wG9NVoQ3etwTLoJde1SIgU/k/kUsyhDuXkdjW/p7WZ9h
-    tujOuDJACMT+e8R1OcIUsdmoQXG6CJpLgzFu6BfSqDpXAfqWFel02C+FanEYGbuCtCW1
-    VveyxewFLrBCi9Qc5a6+g1KByWxjSWvNVHsDRxDns0hyusor2Ja/vZtuHeECLTIFmIjb
-    zEjItRtRCBkl6BoqI6D9wC2sS9qIDO2dqedxJe1RiwuETrpVyQ4NtHJMtlgAeO0UdN8h
-    ZcJAG1u0ImMlC48mWDMMQig8P/sS9M2VdRKYz1N8GJItwSETLdCdMDpSQSqiFmaqoyhn
-    v/cA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797094603;
+    b=m7j6M8u3zkAt2yEuDgUj05A5tw1AwJhyGnlsLTuN65KfQkc3g7JlU/5doR7O5ywYG4
+    3P9ABrC2hK/wBdBkm8MGv8RvqnU57g6Ffi7aQIp0+pQ4zZUGT2qvhQULdtTtxOc0o8Dh
+    XcQYJGhYebXm9wDlnhGkj75kQ/11FH0k2N/8Q4pBQahRD6WiE8ufzdgSAewh1p9zkBfm
+    X/BVCj3tTrT1fbjAe+6ngdmOeRBGbsUrwlzEAhJcSDr06p7JWSFXelIGYsqyukhSDJEs
+    9LjrZtv69kKHnmvdpjoU3hQ9VU6ZVtfyEdTnsfjM+sbvpN0Wmvpcw2U3XDPlfmjvClvj
+    bdNg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797094900;
     s=strato-dkim-0002; d=strato.com;
-    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
-    bh=hlNFE0VnV/rF215tl6CeFfMKW5lsuOGT9xJHSVH+6XQ=;
-    b=sHO+1h7BInFpviXyyLJWmu24DlbECyo7DKOd/N9dZB9c6avN0LaXb3mEpe0Bagy/ci
-    8xSHg3XzKckUK3/r4d4indD8+bC/r2D4f2b2RJmVwt/Azbci53CjwPpvK16qhamOwKW4
-    0bqpl7tbeFJWJZfdr7AQUOY+7M3bjOpNYsiU3+dd4pqd5XlafFZRN8PF40SK80Wp5dT9
-    pVmYqdbTyDmnAznlnIzHWHGTBfYJWei3AbExj9y5eYab8+0e0rytALdHgilW2y9nPEXS
-    sAFAyeuxCBsvkYNYwYNFJwoE4DUIrF7wzAEfZ3qlejfp0tOz8Rz6LECBp+s6/bZWn+Bh
-    vs8Q==
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=M3bjJFXcKVYSEapSN99Vl3RX2LtBSUA/jGQ6VYNvY4I=;
+    b=erVCFEffbX7W0eUIfSV/OUzXDiBfHlTdVuJKPkCJhGyTRtuO2Q5po+NQK2wbBHhoYu
+    3nnGcRlw94JN45mvuqrnj7UHKDx9L+whVPenDYHpXaYh2To8OdiopRIXQ5sPAUDtt260
+    +uYx15cN81iZby/LH7U+m54YZc6YoxnWz8HAzPknxVi0sg+Zh9OQnJDUKmdBn50C9Tju
+    C46cUCduEd+Wf4vA/7OPDEepEN/a8YLPEPiGesC7i9JIR5Nr4+pv2UQlHSdlNnOd+LGs
+    hTz+A9nlyDlhAffhcWeEdTZ6VESEsEhtV4ukDB8KZptP/HfXY9TxUIpYRxaOK4q+Vnjo
+    PmZg==
 ARC-Authentication-Results: i=1; strato.com;
     arc=none;
     dkim=none
-X-RZG-CLASS-ID: mo00
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797094603;
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797094900;
     s=strato-dkim-0002; d=hartkopp.net;
-    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
-    bh=hlNFE0VnV/rF215tl6CeFfMKW5lsuOGT9xJHSVH+6XQ=;
-    b=AFRKzwn+Si3SuKHkFnG7ua70ttDN/RQOuVvFJOq/r5hr3otD7+U++SVRgU/MHQJiG5
-    LR6QRFTdwe6AWFw7StOjYLVFIhpbg/BDs7rljBPnDkKHi0eVVU/lsZJRbXAgtpyUKOea
-    hW7qDJbbkDlEuXDpXsLxJOAkR0ZqcgZAl5tjDd7D/6+f3err9JyLAr75S4liM07BJFWp
-    x2fS31ikp1xTGKvkzi44NP9MyGFC3DSsggxn0i3nIsKepXt9NiJS3DEZlh/jxToi3+xX
-    PTkhLuVZTmXNsAruywbtIuBC+6DxOIrWhegm74/YESMw5Xw/nZERmOoSr9KgPjZ5V9HN
-    DA5Q==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797094603;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=M3bjJFXcKVYSEapSN99Vl3RX2LtBSUA/jGQ6VYNvY4I=;
+    b=BZtoDQyGlGV3R8Wi1yVIrOZA13bhkwe5sadGe61ze/ib5dirRgyQxtGh48SGcowWGb
+    rFAPMKDfQzxnRFwd5RyjpfFtdLMcurBi+tp7TYQIEDDEnM4ppsOjLDwm8Vs6gNadagyy
+    7qbCzxD69YHaBTsmzF4dzXINyRX+1nPCI4U97fiXUtrniQjROD8VGCOOjievrk8CqrT4
+    WUNwXWI8UMfXiSoIHSg2lycyJDiLKYeyezbZxKLgIGRRi6QdI4/hsCZt8RRVVYzjYtG+
+    EnUz1QenRAy35OndQ/qePvdyQEJ2qx8k3J5YPC3Lm14JtgebEAwLruBP+tnGqNIS9yYf
+    BJDQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797094900;
     s=strato-dkim-0003; d=hartkopp.net;
-    h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
-    bh=hlNFE0VnV/rF215tl6CeFfMKW5lsuOGT9xJHSVH+6XQ=;
-    b=TQTA/hjtq1+lfzv5WPPgHxuv5UT/ewmkSh6ggyOBq+vOScEkY7A2hqf+d29y4epXZO
-    onZFpizFOFsu/a/KaYDg==
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=M3bjJFXcKVYSEapSN99Vl3RX2LtBSUA/jGQ6VYNvY4I=;
+    b=2scls/p341QaMZRfsBuieO/Lqbm8vbhjam7S+SBz35nlqnCWMEpwh0Cg8cXq/XSmJS
+    rEvfDDp6Nt7Rvs1dq5DQ==
 X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
-Received: from vivo.lan
+Received: from [IPV6:2a00:6020:4a38:6810::989]
     by smtp.strato.de (RZmta 55.6.3 AUTH)
-    with ESMTPSA id Kfdf2a2BCGugO7b
+    with ESMTPSA id Kfdf2a2BCH1dO84
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
 	(Client did not present a certificate);
-    Sat, 12 Dec 2026 17:56:42 +0100 (CET)
-From: Oliver Hartkopp <socketcan@hartkopp.net>
-To: linux-can@vger.kernel.org
-Cc: Oliver Hartkopp <socketcan@hartkopp.net>
-Subject: [can-next v2] can: bcm: add TX_TIMER_FORWARD for phase stable cyclic transmissions
-Date: Sat, 12 Dec 2026 17:56:33 +0100
-Message-ID: <20261212165633.74382-1-socketcan@hartkopp.net>
-X-Mailer: git-send-email 2.53.0
+    Sat, 12 Dec 2026 18:01:39 +0100 (CET)
+Message-ID: <a0c50ecf-0b0d-49f8-9e0d-715f32f72a67@hartkopp.net>
+Date: Sat, 12 Dec 2026 18:01:33 +0100
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -96,236 +95,148 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="us-ascii"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [can-next] can: bcm: add TX_TIMER_FORWARD for phase stable cyclic
+ transmissions
+To: sashiko-reviews@lists.linux.dev, linux-can@vger.kernel.org
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
+ Vincent Mailhol <mailhol@kernel.org>,
+ Oleksij Rempel <o.rempel@pengutronix.de>
+References: <20261212162836.115647-1-socketcan@hartkopp.net>
+ <sashiko-outbox-265787@kernel.org>
+Content-Language: en-US
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+In-Reply-To: <sashiko-outbox-265787@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-bcm_tx_timeout_handler() sets the next expiry of the transmission timer
-to the current time plus the interval (bcm_tx_set_expiry()), i.e. after
-the frame has been sent. The latency of the soft hrtimer callback and the
-time needed for the transmission add up in every period: on an
-STM32MP157 (Cortex-A7, 650 MHz) a 2 ms interval results in a mean period
-of 2042 us (min. 2016 us, max. 2162 us) measured with the hardware
-timestamps of a CAN adapter.
 
-Add the flag TX_TIMER_FORWARD for TX_SETUP: the expiry is advanced with
-hrtimer_forward_now() from the previous expiry. The mean period equals
-the interval then (1999.997 us in the same setup), the callback latency
-remains as jitter only. hrtimer_forward_now() always returns an expiry in
-the future and uses at least the timer resolution as interval: when the
-callback is delayed by more than one interval (or for very short
-intervals) the missed points in time are skipped instead of being sent as
-a burst. One frame is sent per timer expiry as before, the sequence of a
-multiple frame transmission is not affected.
 
-The behaviour without the flag is unchanged, as some applications may
-depend on the minimum distance of one interval between two frames. The
-start of the timer (TX_SETUP with STARTTIMER) uses the current time plus
-the interval in both cases. Operations with TX_TIMER_FORWARD are marked
-with "fwd" in /proc/net/can-bcm/.
+On 12.12.26 17:38, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Low] can: bcm: split-lock TOCTOU on TX_TIMER_FORWARD in
+>    bcm_tx_timeout_handler()
+> - [Low] can: bcm: unlocked plain read of op->flags in bcm_proc_show()
+> --
+> 
+> commit 0a85ae9ae92f638920ffd4dd9619da9ad6e70caf
+> Author: Oliver Hartkopp <socketcan@hartkopp.net>
+> 
+> can: bcm: add TX_TIMER_FORWARD for phase stable cyclic transmissions
+> 
+> This commit adds the TX_TIMER_FORWARD flag for BCM TX_SETUP to advance
+> the cyclic transmission timer with hrtimer_forward_now() from the
+> previous expiry instead of the current time, and marks such operations
+> with "fwd" in /proc/net/can-bcm/.
+> 
+>> diff --git a/net/can/bcm.c b/net/can/bcm.c
+>> index f3d93a203071d..b0a9ad891961d 100644
+>> --- a/net/can/bcm.c
+>> +++ b/net/can/bcm.c
+>> @@ -290,6 +290,9 @@ static int bcm_proc_show(struct seq_file *m, void *v)
+>>   			seq_printf(m, "t2=%lld ",
+>>   				   (long long)ktime_to_us(op->kt_ival2));
+>>   
+>> +		if (op->flags & TX_TIMER_FORWARD)
+>> +			seq_puts(m, "fwd ");
+>> +
+>>   		seq_printf(m, "# sent %ld\n",
+>>   			   atomic_long_read(&op->frames_abs));
+>>   	}
+> 
+> [Severity: Low]
+> Is this unlocked plain read of op->flags a data race with bcm_tx_setup()?
+> 
+> bcm_proc_show() walks bo->tx_ops under rcu_read_lock() without holding
+> bo->conf_lock or op->bcm_tx_lock, while a concurrent runtime TX_SETUP
+> writes op->flags directly in bcm_tx_setup().  Because TX_TIMER_FORWARD can
+> be toggled on an active tx_op, a concurrent procfs read triggers a KCSAN
+> data race warning.  Using READ_ONCE()/WRITE_ONCE() on op->flags would
+> prevent it.
+> 
 
-Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
----
- Documentation/networking/can.rst | 14 ++++++++
- include/uapi/linux/can/bcm.h     |  1 +
- net/can/bcm.c                    | 62 ++++++++++++++++++++++----------
- 3 files changed, 59 insertions(+), 18 deletions(-)
+Correct. Added READ_ONCE()/WRITE_ONCE() on op->flags in v2.
 
-diff --git a/Documentation/networking/can.rst b/Documentation/networking/can.rst
-index 51bc70748f75..82a70ffeb5ae 100644
---- a/Documentation/networking/can.rst
-+++ b/Documentation/networking/can.rst
-@@ -880,20 +880,34 @@ RX_RTR_FRAME:
- 	Send reply for RTR-request (placed in op->frames[0]).
- 
- CAN_FD_FRAME:
- 	The CAN frames following the bcm_msg_head are struct canfd_frame's
- 
-+TX_TIMER_FORWARD:
-+	Phase stable cyclic transmission: the next expiry of the transmission
-+	timer is calculated from the previous expiry instead of the current
-+	time (see Broadcast Manager Transmission Timers).
-+
- Broadcast Manager Transmission Timers
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 
- Periodic transmission configurations may use up to two interval timers.
- In this case the BCM sends a number of messages ('count') at an interval
- 'ival1', then continuing to send at another given interval 'ival2'. When
- only one timer is needed 'count' is set to zero and only 'ival2' is used.
- When SET_TIMER and START_TIMER flag were set the timers are activated.
- The timer values can be altered at runtime when only SET_TIMER is set.
- 
-+By default the next expiry of the timer is the current time plus the
-+interval, calculated after the CAN frame has been sent. The latency of the
-+timer and the time for the transmission add up in every period, so the
-+mean period is longer than the interval. With the TX_TIMER_FORWARD flag the
-+next expiry is calculated from the previous expiry: the mean period equals
-+the interval and the latency only causes jitter. When the timer is delayed
-+by more than one interval, the missed points in time are skipped: one CAN
-+frame is sent per timer expiry, the frames are not sent as a burst.
-+
- 
- Broadcast Manager message sequence transmission
- ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- 
- Up to 256 CAN frames can be transmitted in a sequence in the case of a cyclic
-diff --git a/include/uapi/linux/can/bcm.h b/include/uapi/linux/can/bcm.h
-index f1e45f533a72..60ddd50ea092 100644
---- a/include/uapi/linux/can/bcm.h
-+++ b/include/uapi/linux/can/bcm.h
-@@ -99,7 +99,8 @@ enum {
- #define RX_NO_AUTOTIMER     0x0080
- #define RX_ANNOUNCE_RESUME  0x0100
- #define TX_RESET_MULTI_IDX  0x0200
- #define RX_RTR_FRAME        0x0400
- #define CAN_FD_FRAME        0x0800
-+#define TX_TIMER_FORWARD    0x1000
- 
- #endif /* !_UAPI_CAN_BCM_H */
-diff --git a/net/can/bcm.c b/net/can/bcm.c
-index dc9e2890490a..c88f965e710a 100644
---- a/net/can/bcm.c
-+++ b/net/can/bcm.c
-@@ -271,15 +271,17 @@ static int bcm_proc_show(struct seq_file *m, void *v)
- 		seq_printf(m, "%s%ld%%\n",
- 			   (reduction == 100) ? "near " : "", reduction);
- 	}
- 
- 	list_for_each_entry_rcu(op, &bo->tx_ops, list) {
-+		/* op->flags may be updated concurrently by bcm_tx_setup() */
-+		u32 flags = READ_ONCE(op->flags);
- 
- 		seq_printf(m, "tx_op: %03X %s ", op->can_id,
- 			   bcm_proc_getifname(net, ifname, op->ifindex));
- 
--		if (op->flags & CAN_FD_FRAME)
-+		if (flags & CAN_FD_FRAME)
- 			seq_printf(m, "(%u) ", op->nframes);
- 		else
- 			seq_printf(m, "[%u] ", op->nframes);
- 
- 		if (op->kt_ival1)
-@@ -288,10 +290,13 @@ static int bcm_proc_show(struct seq_file *m, void *v)
- 
- 		if (op->kt_ival2)
- 			seq_printf(m, "t2=%lld ",
- 				   (long long)ktime_to_us(op->kt_ival2));
- 
-+		if (flags & TX_TIMER_FORWARD)
-+			seq_puts(m, "fwd ");
-+
- 		seq_printf(m, "# sent %ld\n",
- 			   atomic_long_read(&op->frames_abs));
- 	}
- 	seq_putc(m, '\n');
- 
-@@ -473,43 +478,52 @@ static void bcm_send_to_user(struct bcm_op *op, struct bcm_msg_head *head,
- 		/* don't care about overflows in this statistic */
- 		bo->dropped_usr_msgs++;
- 	}
- }
- 
--static bool bcm_tx_set_expiry(struct bcm_op *op, struct hrtimer *hrt)
-+/* bcm_tx_get_ival - get the current interval (ival1 while count > 0) and
-+ * the TX_TIMER_FORWARD setting under the same lock
-+ */
-+static bool bcm_tx_get_ival(struct bcm_op *op, ktime_t *ival, bool *forward)
- {
--	ktime_t ival;
-+	bool ret = true;
- 
- 	spin_lock_bh(&op->bcm_tx_lock);
- 
- 	if (op->kt_ival1 && op->count)
--		ival = op->kt_ival1;
--	else if (op->kt_ival2) {
--		ival = op->kt_ival2;
--	} else {
--		spin_unlock_bh(&op->bcm_tx_lock);
--		return false;
--	}
-+		*ival = op->kt_ival1;
-+	else if (op->kt_ival2)
-+		*ival = op->kt_ival2;
-+	else
-+		ret = false;
-+
-+	*forward = op->flags & TX_TIMER_FORWARD;
- 
- 	spin_unlock_bh(&op->bcm_tx_lock);
- 
--	hrtimer_set_expires(hrt, ktime_add(ktime_get(), ival));
--	return true;
-+	return ret;
- }
- 
- static void bcm_tx_start_timer(struct bcm_op *op)
- {
--	if (bcm_tx_set_expiry(op, &op->timer))
--		hrtimer_start_expires(&op->timer, HRTIMER_MODE_ABS_SOFT);
-+	ktime_t ival;
-+	bool forward;
-+
-+	if (!bcm_tx_get_ival(op, &ival, &forward))
-+		return;
-+
-+	hrtimer_set_expires(&op->timer, ktime_add(ktime_get(), ival));
-+	hrtimer_start_expires(&op->timer, HRTIMER_MODE_ABS_SOFT);
- }
- 
- /* bcm_tx_timeout_handler - performs cyclic CAN frame transmissions */
- static enum hrtimer_restart bcm_tx_timeout_handler(struct hrtimer *hrtimer)
- {
- 	struct bcm_op *op = container_of(hrtimer, struct bcm_op, timer);
- 	struct bcm_msg_head msg_head;
--	bool tx_ival1, tx_ival2;
-+	bool tx_ival1, tx_ival2, forward;
-+	ktime_t ival;
- 
- 	/* snapshot kt_ival1/kt_ival2/count under lock to avoid torn
- 	 * ktime_t reads racing with concurrent bcm_tx_setup() updates
- 	 */
- 	spin_lock_bh(&op->bcm_tx_lock);
-@@ -549,12 +563,23 @@ static enum hrtimer_restart bcm_tx_timeout_handler(struct hrtimer *hrtimer)
- 
- 	} else if (tx_ival2) {
- 		bcm_can_tx(op, NULL);
- 	}
- 
--	return bcm_tx_set_expiry(op, &op->timer) ?
--		HRTIMER_RESTART : HRTIMER_NORESTART;
-+	if (!bcm_tx_get_ival(op, &ival, &forward))
-+		return HRTIMER_NORESTART;
-+
-+	/* TX_TIMER_FORWARD: next expiry from the previous expiry (no drift by
-+	 * callback latency), missed periods are skipped, not sent as a burst.
-+	 * Default: next expiry relative to the current time.
-+	 */
-+	if (forward)
-+		hrtimer_forward_now(hrtimer, ival);
-+	else
-+		hrtimer_set_expires(hrtimer, ktime_add(ktime_get(), ival));
-+
-+	return HRTIMER_RESTART;
- }
- 
- /*
-  * bcm_rx_changed - create a RX_CHANGED notification due to changed content
-  */
-@@ -1139,11 +1164,12 @@ static int bcm_tx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
- 		spin_lock_bh(&op->bcm_tx_lock);
- 
- 		/* update CAN frames content */
- 		memcpy(op->frames, new_frames, msg_head->nframes * op->cfsiz);
- 
--		op->flags = msg_head->flags;
-+		/* lockless reader in bcm_proc_show() */
-+		WRITE_ONCE(op->flags, msg_head->flags);
- 
- 		if (op->nframes != msg_head->nframes ||
- 		    op->flags & TX_RESET_MULTI_IDX) {
- 			/* potentially update changed nframes */
- 			op->nframes = msg_head->nframes;
--- 
-2.53.0
+> [ ... ]
+> 
+>> @@ -507,7 +513,8 @@ static enum hrtimer_restart bcm_tx_timeout_handler(struct hrtimer *hrtimer)
+>>   {
+>>   	struct bcm_op *op = container_of(hrtimer, struct bcm_op, timer);
+>>   	struct bcm_msg_head msg_head;
+>> -	bool tx_ival1, tx_ival2;
+>> +	bool tx_ival1, tx_ival2, forward;
+>> +	ktime_t ival;
+>>   
+>>   	/* snapshot kt_ival1/kt_ival2/count under lock to avoid torn
+>>   	 * ktime_t reads racing with concurrent bcm_tx_setup() updates
+>> @@ -515,6 +522,7 @@ static enum hrtimer_restart bcm_tx_timeout_handler(struct hrtimer *hrtimer)
+>>   	spin_lock_bh(&op->bcm_tx_lock);
+>>   	tx_ival1 = op->kt_ival1 && (op->count > 0);
+>>   	tx_ival2 = !!op->kt_ival2;
+>> +	forward = op->flags & TX_TIMER_FORWARD;
+>>   	spin_unlock_bh(&op->bcm_tx_lock);
+>>   
+>>   	if (tx_ival1) {
+>> @@ -551,8 +559,19 @@ static enum hrtimer_restart bcm_tx_timeout_handler(struct hrtimer *hrtimer)
+>>   		bcm_can_tx(op, NULL);
+>>   	}
+>>   
+>> -	return bcm_tx_set_expiry(op, &op->timer) ?
+>> -		HRTIMER_RESTART : HRTIMER_NORESTART;
+>> +	if (!bcm_tx_get_ival(op, &ival))
+>> +		return HRTIMER_NORESTART;
+>> +
+>> +	/* TX_TIMER_FORWARD: next expiry from the previous expiry (no drift by
+>> +	 * callback latency), missed periods are skipped, not sent as a burst.
+>> +	 * Default: next expiry relative to the current time.
+>> +	 */
+>> +	if (forward)
+>> +		hrtimer_forward_now(hrtimer, ival);
+>> +	else
+>> +		hrtimer_set_expires(hrtimer, ktime_add(ktime_get(), ival));
+>> +
+>> +	return HRTIMER_RESTART;
+>>   }
+> 
+> [Severity: Low]
+> Can forward go stale between the first lock acquisition and
+> bcm_tx_get_ival()?
+> 
+> A runtime TX_SETUP with SETTIMER and a non-zero interval (without
+> STARTTIMER) updates op->flags and the intervals without cancelling
+> op->timer, so it can interleave while bcm_can_tx() runs:
+> 
+> CPU0 (<softirq>)                    CPU1
+> bcm_tx_timeout_handler()
+>    spin_lock_bh(&op->bcm_tx_lock)
+>    forward = op->flags & ...
+>    spin_unlock_bh(&op->bcm_tx_lock)
+>    bcm_can_tx(op, NULL)
+>                                      bcm_tx_setup()
+>                                        spin_lock_bh(&op->bcm_tx_lock)
+>                                        op->flags = msg_head->flags
+>                                        spin_unlock_bh(&op->bcm_tx_lock)
+>                                        ...
+>                                        spin_lock_bh(&op->bcm_tx_lock)
+>                                        op->kt_ival2 = ...
+>                                        spin_unlock_bh(&op->bcm_tx_lock)
+>    bcm_tx_get_ival(op, &ival)
+>    if (forward)                      <-- uses stale TX_TIMER_FORWARD
+> 
+> This pairs the new interval with the old TX_TIMER_FORWARD setting for one
+> period, either violating the default one-interval gap after transmission
+> when clearing the flag or introducing a one-time phase shift when enabling
+> it.  Reading forward under the same op->bcm_tx_lock acquisition in
+> bcm_tx_get_ival() would avoid the mismatch.
+> 
+
+Right. v2 follows exactly this suggestion.
+
+https://lore.kernel.org/linux-can/20261212165633.74382-1-socketcan@hartkopp.net/
+
+pw-bot: cr
+
+Best regards,
+Oliver
 
