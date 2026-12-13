@@ -1,86 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797150795;
-	b=q76xqGPoybsgRerz9nsqkq/Dg9+n1JMfC0giWXiRVMPgfUQSp2xnxLQwVMEjF8kpocdG
-	 yypaQ+QG0nUWGqbGm8nKMsjZrrkibSsWyShxa0mWuuZsdZd8sdtb0hHj0atAwbiiWxijZ
-	 b3xrFq7NDuGef/ZO+rNAFLkOHoHzgMAdNQ1NM2FtVI3rbPARP7ldxI/9lQ2KOXJifIDIK
-	 KK2/t+lJhKZ+YrQwsM3hXe6SCXgKpEvJryShpt1zXX4hFqI8bnC0tlwkAytxA7/m2qgmX
-	 bGGa6hx0/NFS2cKxjDqk+HLYTPXNBvPxpBNFlLUeQtN5DiJYizmfr43B7jWM9GMvWPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797150795;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=oyPZ3kTA3/SYRRn1VcROpigFsoE7Y0uF49gXtqGUD0Q=;
-	b=bn8JkYhabxEaVgEARntiRa4dNagVUAGV1mk8hiRlg301GU8FYqmO616tBqMdfMWxxQIw
-	 hJzQZ36T+pyCXgnv61kUVLx9CtCcZ5oI8V3hgGyoTiR6ENtY7Vk9Rtr6YCjmxncJzVlmx
-	 CEZlrig1EN7E2C16AEr3Fch67CS2mjhnXxlvXH+3XltebvwWi8dH9Xm3Ke3V9hF3oVxsV
-	 oMuDGx8XRmq7mEZnt94+gI7fytTozSJ0LzUQCEE8h0VayDdMHGRMMZwlVx1uQYD4pw4Pb
-	 aj0cSlWL1iM1i+q/DxW3Kc4cJglhmINLS9zbULHJ/gksc5CGll6yjyPtWkHDimu9uCw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UfpHsy0n;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797182559;
+	b=TqJUayM/Hrico+bIPsTio0kxArWdxl8qE877osV4wS6/AY67U/1kXEUvH3ntOjL1r1Gi
+	 5VZ3mC1e50oDtRhYlBLWZEYqwSnTpN9mhjHcqiB9H8DYk6CnpIjEoj7Zep74BiHWZ3PeB
+	 HMux5CKLPDhBdZq9bI6axhBpKMgOP1uVg/WAa6fNmbomR87lIHnlk1tf0BEoen1SUnnBT
+	 dlLGXyiL8/H8LR7j6B9NWKW+U0NXigD4Ntco/BcfDYhOjQ30ZRarTL+Wau5T5DBoVB9Ni
+	 iqoUfPmbMqPNufX7LBmHVptQluTkbjSMwc3zPQY7lHXpnifIB5JMNdccop6Qa4oxJ0Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182559;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ViGp4iDR8o6M/heMi+CuonUqT/TWueiemSoXW4h1Z9U=;
+	b=Z5DRfviWg3BhQC/C8ok6hbHhiaTWvZT8F2aTyvDDiWzoylossVNJBXUv61S4rVcvL3U2
+	 5p2bmARhMnOwDGWMZ2jc3SunX5zT5Sq2aS0ved9e6d79C5Qklm4awaFw5bYD4LYv+VkoA
+	 oIUScWgDwnc7k1QbKtTJs8LmAZqADGS1bocQLXHxHA38dtdnFcBM2W+M0eLPqaWHsn4DC
+	 S/rQeUTJtusjvmoJwB+nLbHVTW+jishF1Nc1iG+OKAeAxkpZHZ1dHBmi0QgIATNanVxEW
+	 LerLa+nHw+knPIKLbdoDl1+619fvCPQJ9KG22+tssmAGQb+zssiMDyGhe3+Xae0Xwrg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KI8JzCZ7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D42606A336
-	for <linux-can@vger.kernel.org>; Sun, 13 Dec 2026 08:33:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0D42606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FF19606A33F;
+	Sun, 13 Dec 2026 17:22:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UfpHsy0n
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 260952021D3;
-	Sun, 13 Dec 2026 09:33:12 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797150792;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oyPZ3kTA3/SYRRn1VcROpigFsoE7Y0uF49gXtqGUD0Q=;
-	b=UfpHsy0nDrT84fwGa6HpVOeZHWBmPAtIsl62SRfhWBIfo570U3OAeqXtYHmkQCcOS1HES4
-	AejjAlxJ7xLAjY4paUPfwib8RLJzvTJX4NgIPUDPB5LjsC/GkrY+0p0ONGlccy+6KjhaA9
-	OQD0sld09ubC4yiruHIey9imfeSqcZtLu1sESEglT1kwqlbcBrk2vAhVa7bh6/bTjiEw6Q
-	DM7IH8LnFXv1oEC+h/n8UODyl2U0+FyHpzpGcfFAuL0dLALTGm8bvOSY+0xpYHR5jRuOGX
-	HKzYOhj8bu0fpFdWNjmGZNjEJVQULQVR69ksnKOn4lXcKAg15Vi+6yJqGwNCow==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797150792;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oyPZ3kTA3/SYRRn1VcROpigFsoE7Y0uF49gXtqGUD0Q=;
-	b=aIutR6Yi+Sgs6jHjZ3ZIbnsjZ2N+UhglRk7c8oDStf7TxZddH+XYUcomAOLE40qlxSN2wN
-	5sOmCzgLLSe4FXYUvvJSpZCIc8rS6hciBoIJ+y+z8wzS3Eeyok6Nq3Qse0GiqMAz0y5d72
-	Ei5dFh/8jSElg1qpvgw0qk0xE8R7FXrBIP3zdB70810y+UPkgouFgsz9hidmZMLdqMo0kS
-	If0kBWDPPOZhOPm9yYBTVo1wuWU9UqYPE1eMWl6QTZ7/C4S6hd8nYpvEYUmW+hBigKhzxs
-	aY6hBLGecNV7l+p52mX81ROABGCds6bsm+gl9YI5//KI76qWcWOe4W8pq+MNQA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797150792; a=rsa-sha256;
-	cv=none;
-	b=K6kWDaAhUfLtutf/DjvrokzPZgTiADvILWDWWTyVWTxpgB7JzxE8xLSyOwwYr2EV869fQa
-	azo0ml0jYwsLpz8M2QnrZLVlmeVlE0vqFuKqOptCVPBUgzVwPlhsETmUbusARtqgpkKlcP
-	XRFgTnhIv9lBT5kesd7qg9/FTG6UT8/qKm/IFPqo8xEFI6ojIPM2nzCKJTFRI4kq90Vbua
-	O/YKzGLaYlV5gwMOElUOO6cxqDCLTkBuBpMdE0M+UHQa0EbSIRgJTb5aoDLq+NYQF7QRwT
-	MlViqZjAdiCm358ditmYI7xS0t5Ht8k9lTMZujHj8i6pVE7ZEi4o/X4jJjAM2w==
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id 083DA1BF719; Sun, 13 Dec 2026 09:33:12 +0100 (CET)
-Date: Sun, 13 Dec 2026 09:33:11 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
-Cc: linux-can@vger.kernel.org, Marc Kleine-Budde <mkl@pengutronix.de>,
-	Robin van der Gracht <robin@protonic.nl>, kernel@pengutronix.de,
-	Oliver Hartkopp <socketcan@hartkopp.net>
-Subject: Re: [PATCH v2] can: j1939: fix possibility of list corruption in
- __j1939_ecu_release()
-Message-ID: <ax5YR2k2YVDpodXG@pengutronix.de>
-References: <33126ba5-1463-459d-85c8-215a4b93a3f3@I-love.SAKURA.ne.jp>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KI8JzCZ7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6A2C1F00936;
+	Sun, 13 Dec 2026 17:22:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797182558;
+	bh=ViGp4iDR8o6M/heMi+CuonUqT/TWueiemSoXW4h1Z9U=;
+	h=From:To:Cc:Subject:Date;
+	b=KI8JzCZ7lY98OU7e9QDAMi9G95VxdM8qUVwT0SM8YWE1sRyZw0Ak08o0X1HHzbkV+
+	 iKgqmm1za0HmLaelLmnRYhdvbewd0NJae4BfiarhT7GPdL8vncj70syX/GSyEPQ7s4
+	 IezVZslJwOS878rF7wMl4XT4I0jGD2EyMpSYBbDw53yAK08k2vtBjvaStezpxSjsqR
+	 C6RGcKIMz7KBqvZDWvrFJXdJYTgr1K5Rz+slL/A4KFl0qGPKsfIh35xJhOJx4iFovG
+	 zJfLAYIc7EzTs+v+k6Be2dxgd2tzcpDwyzvFq7P3Rgn987MD8M+rWjVdfcfd6XpY/8
+	 3TJW+kTOiRlVQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	"Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>,
+	"N. van Kempen" <waltje@uwalt.nl.mugnet.org>,
+	Akshay Bhat <akshay.bhat@timesys.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Casey Fitzpatrick <casey.fitzpatrick@timesys.com>,
+	Christer Beskow <chbe@kvaser.com>,
+	Cunhao Lu <1579567540@qq.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Henning Colliander <henning.colliander@evidente.se>,
+	Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>,
+	Jimmy Assarsson <extja@kvaser.com>,
+	Johan Hovold <johan@kernel.org>,
+	kernel@pengutronix.de,
+	Kvaser AB <support@kvaser.com>,
+	linux-can@vger.kernel.org,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Martin Elshuber <martin.elshuber@theobroma-systems.com>,
+	Max Staudt <max@enpas.org>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Pavel Skripkin <paskripkin@gmail.com>,
+	Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Philipp Tomsich <philipp.tomsich@theobroma-systems.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Sebastian Haas <haas@ems-wuensche.com>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Wolfgang Grandegger <wg@grandegger.com>
+Subject: [PATCH v2 00/10] can: Fix locking, lifetime, DMA bounds, and URB teardown bugs
+Date: Sun, 13 Dec 2026 17:21:17 +0000
+Message-ID: <20261213172231.3533738-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -90,35 +86,90 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <33126ba5-1463-459d-85c8-215a4b93a3f3@I-love.SAKURA.ne.jp>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 12:21:34AM +0900, Tetsuo Handa wrote:
-> Since j1939_ac_recv() and j1939_ac_fixup() are calling j1939_ecu_put()
-> without priv->lock held for write, list corruption might happen at
-> list_del() (or UAF read, or kref_get() with ->kref == 0, or dereferencing
-> LIST_POISON pointers might happen at other locations) if the last user
-> called j1939_ecu_put() without priv->lock held for write.
->
-> Fix this problem in j1939_ac_recv() by introducing a helper function
-> that replaces read lock => find and get ref => read unlock => conditional
-> assign and unsafe drop ref sequence with read lock => find => conditional
-> assign => read unlock sequence.
->
-> Fix this problem in j1939_ac_fixup() by introducing a helper function
-> that replaces read lock => find and get ref => read unlock =>
-> conditional unmap with write lock and unsafe drop ref sequence with
-> write lock => find => conditional unmap => write unlock sequence.
->
-> As a clean up, mark j1939_ecu_find_by_addr_locked() a static function
-> and remove no longer used j1939_ecu_{unmap,get_by_addr,get_by_name}().
->
-> Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+These issues were reported by Sashiko.
 
-LGTM, thx!
+This series addresses ten Critical and High severity reports across CAN
+drivers, rebased onto linux-next.  The fixes cover timestamp work
+initialisation in rockchip_canfd, DLC/RTR validation in can327,
+CAN_MODE_START locking and close_candev() ordering in hi311x, TX URB
+anchoring and open/close URB and work teardown in f81604, DMA word
+bounds in kvaser_pciefd, error/RTR frame validation in ucan, and RX DMA
+buffer cleanup and close ordering in ems_usb.
 
-Tested-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
+v1 => v2:
+ - Rebase onto latest linux-next
+ - can327 (patch 2): fold Reviewed-by from Max Staudt
+ - hi311x (patch 3): expand commit message to document both
+   close_candev() reorderings in hi3110_open() and hi3110_stop()
+ - f81604 (patches 5-6): pass a register_urbs flag to f81604_start() so
+   URBs are registered only on open (not bus-off recovery) after
+   controller reset, guard f81604_start_xmit() and f81604_set_mode()
+   with netif_running(), and order f81604_close() as netif_tx_disable()
+   -> f81604_unregister_urbs() -> close_candev() -> cancel_work_sync()
+   -> netif_tx_disable() -> f81604_set_reset_mode()
+ - kvaser_pciefd (patch 7): use can_cc_dlc2len() for Classical CAN
+   frames (when KVASER_PCIEFD_RPACKET_FDF is clear)
+
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: "Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>
+Cc: "N. van Kempen" <waltje@uwalt.nl.mugnet.org>
+Cc: Akshay Bhat <akshay.bhat@timesys.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Casey Fitzpatrick <casey.fitzpatrick@timesys.com>
+Cc: Christer Beskow <chbe@kvaser.com>
+Cc: Cunhao Lu <1579567540@qq.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Heiko Stuebner <heiko@sntech.de>
+Cc: Henning Colliander <henning.colliander@evidente.se>
+Cc: Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>
+Cc: Jimmy Assarsson <extja@kvaser.com>
+Cc: Johan Hovold <johan@kernel.org>
+Cc: kernel@pengutronix.de
+Cc: Kvaser AB <support@kvaser.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-can@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: Martin Elshuber <martin.elshuber@theobroma-systems.com>
+Cc: Max Staudt <max@enpas.org>
+Cc: Oliver Hartkopp <socketcan@hartkopp.net>
+Cc: Pavel Skripkin <paskripkin@gmail.com>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Cc: Philipp Tomsich <philipp.tomsich@theobroma-systems.com>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Sebastian Haas <haas@ems-wuensche.com>
+Cc: Vincent Mailhol <mailhol@kernel.org>
+Cc: Wolfgang Grandegger <wg@grandegger.com>
+
+Lee Jones (10):
+  can: rockchip_canfd: Initialise timestamp delayed work once in probe
+  can: can327: Validate DLC and skip payload copy on RTR frames
+  can: hi311x: Hold hi3110_lock across CAN_MODE_START in
+    hi3110_do_set_mode()
+  can: f81604: Anchor TX URBs to urbs_anchor
+  can: f81604: Register URBs only on open and cancel work on start error
+  can: f81604: Unregister URBs before close_candev() and cancelling work
+  can: kvaser_pciefd: Bound DMA word index against DMA buffer size
+  can: ucan: Validate error and RTR frame lengths in ucan_rx_can_msg()
+  can: ems_usb: Prevent double-free of RX DMA buffers in
+    unlink_all_urbs()
+  can: ems_usb: Call close_candev() before ems_usb_write_mode() on close
+
+ drivers/net/can/can327.c                      | 17 +++++---
+ .../can/kvaser_pciefd/kvaser_pciefd_core.c    | 25 ++++++++---
+ .../net/can/rockchip/rockchip_canfd-core.c    |  2 +
+ .../can/rockchip/rockchip_canfd-timestamp.c   |  8 +++-
+ drivers/net/can/rockchip/rockchip_canfd.h     |  1 +
+ drivers/net/can/spi/hi311x.c                  |  7 ++--
+ drivers/net/can/usb/ems_usb.c                 | 14 ++++---
+ drivers/net/can/usb/f81604.c                  | 42 ++++++++++++-------
+ drivers/net/can/usb/ucan.c                    | 24 ++++++++++-
+ 9 files changed, 105 insertions(+), 35 deletions(-)
+
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
