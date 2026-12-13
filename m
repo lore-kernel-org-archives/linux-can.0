@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182613;
-	b=iXPyscU4LcpT9N5pahmRLna7AZHLdXW2Z7RS/Bg1m5s8PdO3so8+fMExEJos0BCxflMb
-	 WYLfkDqE1HKbhxle86o4dg9sVPbxJwlkPy4c7VplZGw2qANoS75TthA7c4FShdx1lNuV/
-	 nI6b+H+KU757OFhIN+2hlAeOH6luPXqaju48S4vcwuOfFr4B2aRmElymA7aSWPXMd2zA+
-	 fHev1tFsULW7+wsx3cePzhiDliRL4hslzo78crXqa38KkeWADwtxEOR8zgIjp3BiuYMyK
-	 0yTrPNhLBBVWyDm5RnAh/lAfaSGr26LAJJqjPWrmmpBGS4PMTaW75Sv3J9N9rOzYpYA==
+	t=1797182628;
+	b=r0AtpNf5FckA55OPms1oNtaASzUVdpwV7MsEWIdvtTX/zfxBUUVboLUFbEQMLQic9Xr1
+	 /Gi8Gaec8CRI6jqAzNk2niTYtnHTOyO2x1TpSIfmR6ZhgT90dZzt2lejsMYfYQNhPiQsO
+	 KxGLIO9eYF4TqWlq+dhSPj3UTFejvsvRJdeE1LoSD/qR3wtFPgj2rhKPeMsLqaQFoTE7i
+	 pqoIH/Mzu9Z87AXM2yNQZNP8R61e7emsish3tlRvdxgFTa81HBTUrUXLCxzlT3DalHlAl
+	 SlB5AikD9f0fN7t24XytvbaaW240uRZ1n+kzWhnvWAbmQFzhThqFPK7XuOVZ8BOHcxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182628;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=e31EON87bDanmsnvpa9ZYZj1arHDRzxNXsY5InHPlhk=;
-	b=XO59DU6TnnvLcyD0x91b/vSXLJOxnxPE1GpkuvtJPWlVugW70UBz3LafUAYD04CUriF3
-	 yJgZtW0lKKpXxJvLcUL658SG/QGEUSOi2wP0Ca5/fsrOFu1AtTysXToHd/A9M3O0jTljh
-	 SZGeoQwP45Fg2yfCMAwgldzm/vOpbs9wKqg03x8oGbaxunQBAZPEgXh3t4Zqe4f8NhLuj
-	 NtSJFB4prDPOzFIiA5AVUNYF9AwXSQ/Ku/75g3m1nS0UrdNfx+9rrq7xSqE0oeiA6D65V
-	 lh4VvIaU0iqa+ssLgLoMQJuZYUX5u4PrharVjZGXp5UzfWTjMve1uZYrvL7YgaASIkQ==
+	bh=b/eoLJvQ44HbmRMy05MoSkzWA4Dr58ekS56wTM1Tr+8=;
+	b=td/w3kRHluYSzmfwP6YkPROAXBWzqiNrJWZjxBrZ63mbvhDjWbpNID9Tb8taZ9OvMYPq
+	 8OD4c+j1vmKsX3I4QQjRJcR5nrakpY/YJq1SNSCsu/gNEVc+YOYOuEsMs6nSknYGf1BOK
+	 a2pbEGKznba3qx2IfFcr5lSYpnGIywaY9Ya9NOzYIxKKdPdOlfrPjVFlzklENbbXNGeR/
+	 pAEJtqnJh4J6BsgTQwjudjJK08ELwRavFgyBRXH8tXBUg+joKb2CSvNLL6Vo6eYXz/M2j
+	 k32ubTei5RI8yPqtYzr0IZe10WTqadwJ7/5rOsF6flBQl8cm0mgXTVp/DD4HZ3PN5Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkLSWfD+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lnp+yt5B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A76E4606A32F;
-	Sun, 13 Dec 2026 17:23:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FD51606A32F;
+	Sun, 13 Dec 2026 17:23:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkLSWfD+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA4031F01562;
-	Sun, 13 Dec 2026 17:23:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lnp+yt5B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0181F00936;
+	Sun, 13 Dec 2026 17:23:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182613;
-	bh=e31EON87bDanmsnvpa9ZYZj1arHDRzxNXsY5InHPlhk=;
+	s=k20260515; t=1797182628;
+	bh=b/eoLJvQ44HbmRMy05MoSkzWA4Dr58ekS56wTM1Tr+8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HkLSWfD+SoKTNxSG1iAF6zgH3HiZX/q438TCWasfmHK00+P1vwtTUKWxiHouRBux3
-	 64ZuyScSxcxjfclI/t46ZaB0iZYnCjJnDVNFofv6tLYy8LaqD5TwAYLVlo+QawUO28
-	 zJqG03zQrPgHpU01ZQOXLeSoQ+4jR5jt6jzYa5EsNOMGSFK3qD3CxDjeCUhHlCUE3u
-	 iJNaCfjWe5WKhwHsHnnK2q+yz6dYjaJUjyo+JpCKTeBRE2jw47CSXgaoBliGixwibu
-	 x5bAYnEOIzI0TbM4b4sRi2j1+VcVvI/CvcVHzBZBuRtfLtD9cBDXD+YQ7+/JAUW2pH
-	 opt/Mzr2S1pog==
+	b=Lnp+yt5B8e8hZPnEl/q4YyxNkaYQHu2STsfhynz+8dZYmpphprGklyI9BMxnJJr1L
+	 7+X4HzuGLOXBRg9ziczE5cTp+4vIUxbupwXxhPO8nK/KFKqV7BevaTxK7IDzhx7he6
+	 CKPFpw2GqxVjMp6JumlRTRYuQ/ynVWFOc+5BYwasGDKJzh0TUB1gjJMUteWxGLZ4K/
+	 02VxhThtr/06It2hT4e2TpA2h+hpTsqLqFbvQ4Voqm0zcZq5bmLge9tq8jt8PJVJfc
+	 eSnBv3ql2bufyUF9BBT22cEjC7ZD0vOT1CrGEo4zzaASsVqkDPm7QHgyP5bqxuGlVq
+	 vxfKymvQKv8Ug==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	"Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>,
 	Marc Kleine-Budde <mkl@pengutronix.de>,
 	Vincent Mailhol <mailhol@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Johan Hovold <johan@kernel.org>,
+	Martin Elshuber <martin.elshuber@theobroma-systems.com>,
+	Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>,
+	Wolfgang Grandegger <wg@grandegger.com>,
+	Philipp Tomsich <philipp.tomsich@theobroma-systems.com>,
 	linux-can@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 06/10] can: f81604: Unregister URBs before close_candev() and cancelling work
-Date: Sun, 13 Dec 2026 17:21:23 +0000
-Message-ID: <20261213172231.3533738-7-lee@kernel.org>
+Subject: [PATCH v2 08/10] can: ucan: Validate error and RTR frame lengths in ucan_rx_can_msg()
+Date: Sun, 13 Dec 2026 17:21:25 +0000
+Message-ID: <20261213172231.3533738-9-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213172231.3533738-1-lee@kernel.org>
 References: <20261213172231.3533738-1-lee@kernel.org>
@@ -65,89 +68,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-f81604_close() enters reset mode (setting priv->can.state to
-CAN_STATE_STOPPED), cancels priv->clear_reg_work, and calls
-close_candev() before calling f81604_unregister_urbs().  An interrupt
-URB completing before f81604_unregister_urbs() can re-schedule
-priv->clear_reg_work, re-arm priv->can.restart_work via can_bus_off(),
-or access echo skbs concurrently with can_flush_echo_skb() (even when
-the port was in CAN_STATE_BUS_OFF).  In addition, a late
-netif_wake_queue() from a completing URB or racing can_restart_work()
-could allow a bypassed direct transmit (__dev_direct_xmit()) to re-enter
-f81604_start_xmit() while the interface is closing.
+ucan_rx_can_msg() only verifies that the received USB message covers
+the header and CAN ID before inspecting error payload bytes in
+ucan_handle_error_frame() or reading the DLC byte for RTR frames in
+ucan_can_cc_dlc2len().  A short error or RTR frame can cause
+out-of-bounds reads from the USB receive buffer and copy out-of-bounds
+bytes into cf->data.
 
-Order f81604_close() to disable TX first, unregister URBs, call
-close_candev(), cancel priv->clear_reg_work, disable TX again once all
-queue-waking callbacks and workers have stopped, and finally place the
-controller in reset mode.  Guard f81604_start_xmit() and
-f81604_set_mode() with netif_running(netdev) so no late transmit or
-bus-off restart can submit URBs, re-enable the controller, or wake the
-TX queue after __LINK_STATE_START is cleared and the initial
-netif_tx_disable() completes.
+Check that error frames carry at least CAN_ERR_DLC payload bytes and
+set cf->len to CAN_ERR_DLC for them, and check that RTR frames carry
+the dlc byte before reading it.
 
-Fixes: 88da17436973 ("can: usb: f81604: add Fintek F81604 support")
-Closes: https://sashiko.dev/#/bug/linux-43317392-772f-4843-b4cf-d8287de05750
+Fixes: 9f2d3eae88d2 ("can: ucan: add driver for Theobroma Systems UCAN devices")
+Closes: https://sashiko.dev/#/bug/linux-70d98dfa-6f2f-4ace-9d79-e06e3a14c8b1
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Guard f81604_start_xmit() and f81604_set_mode() with netif_running()
-   so late queue wakes cannot submit URBs or touch echo_skb during close
- - Disable TX, unregister URBs before close_candev(), cancel
-   clear_reg_work, disable TX again, and enter reset mode last
+ - Rebase onto latest linux-next (no functional change)
 
- drivers/net/can/usb/f81604.c | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ drivers/net/can/usb/ucan.c | 24 ++++++++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/can/usb/f81604.c b/drivers/net/can/usb/f81604.c
-index 14f39c582ca8..4e8f6517fc27 100644
---- a/drivers/net/can/usb/f81604.c
-+++ b/drivers/net/can/usb/f81604.c
-@@ -877,8 +877,10 @@ static int f81604_set_mode(struct net_device *netdev, enum can_mode mode)
- 
- 	switch (mode) {
- 	case CAN_MODE_START:
-+		if (!netif_running(netdev))
-+			return -ENETDOWN;
- 		ret = f81604_start(netdev, false);
--		if (!ret && netif_queue_stopped(netdev))
-+		if (!ret && netif_running(netdev) && netif_queue_stopped(netdev))
- 			netif_wake_queue(netdev);
- 		break;
- 
-@@ -950,6 +952,12 @@ static netdev_tx_t f81604_start_xmit(struct sk_buff *skb,
- 	struct urb *write_urb;
- 	int ret;
- 
-+	if (!netif_running(netdev)) {
-+		kfree_skb(skb);
-+		stats->tx_dropped++;
-+		return NETDEV_TX_OK;
-+	}
+diff --git a/drivers/net/can/usb/ucan.c b/drivers/net/can/usb/ucan.c
+index 744d5ee5ec40..2f07c2c38648 100644
+--- a/drivers/net/can/usb/ucan.c
++++ b/drivers/net/can/usb/ucan.c
+@@ -583,7 +583,16 @@ static void ucan_rx_can_msg(struct ucan_priv *up, struct ucan_message_in *m)
+ 	/* handle error frames */
+ 	canid = le32_to_cpu(m->msg.can_msg.id);
+ 	if (canid & CAN_ERR_FLAG) {
+-		bool busstate_changed = ucan_handle_error_frame(up, m, canid);
++		bool busstate_changed;
 +
- 	if (can_dev_dropped_skb(netdev, skb))
- 		return NETDEV_TX_OK;
++		if (len < UCAN_IN_HDR_SIZE + sizeof(m->msg.can_msg.id) +
++		    CAN_ERR_DLC) {
++			netdev_warn(up->netdev,
++				    "invalid error frame len: %d\n", len);
++			return;
++		}
++
++		busstate_changed = ucan_handle_error_frame(up, m, canid);
  
-@@ -1079,13 +1087,12 @@ static int f81604_close(struct net_device *netdev)
- {
- 	struct f81604_port_priv *priv = netdev_priv(netdev);
+ 		/* if berr-reporting is off only state changes get through */
+ 		if (!(up->can.ctrlmode & CAN_CTRLMODE_BERR_REPORTING) &&
+@@ -604,6 +613,14 @@ static void ucan_rx_can_msg(struct ucan_priv *up, struct ucan_message_in *m)
+ 				    canid, canid_mask);
  
--	f81604_set_reset_mode(priv);
--
--	netif_stop_queue(netdev);
--	cancel_work_sync(&priv->clear_reg_work);
-+	netif_tx_disable(netdev);
-+	f81604_unregister_urbs(priv);
- 	close_candev(netdev);
--
--	f81604_unregister_urbs(priv);
-+	cancel_work_sync(&priv->clear_reg_work);
-+	netif_tx_disable(netdev);
-+	f81604_set_reset_mode(priv);
+ 		canid &= canid_mask;
++
++		if ((canid & CAN_RTR_FLAG) &&
++		    len < UCAN_IN_HDR_SIZE + sizeof(m->msg.can_msg.id) +
++		    sizeof(m->msg.can_msg.dlc)) {
++			netdev_warn(up->netdev,
++				    "invalid RTR frame len: %d\n", len);
++			return;
++		}
+ 	}
  
- 	return 0;
- }
+ 	/* allocate skb */
+@@ -615,7 +632,10 @@ static void ucan_rx_can_msg(struct ucan_priv *up, struct ucan_message_in *m)
+ 	cf->can_id = canid;
+ 
+ 	/* compute DLC taking RTR_FLAG into account */
+-	cf->len = ucan_can_cc_dlc2len(&m->msg.can_msg, len);
++	if (cf->can_id & CAN_ERR_FLAG)
++		cf->len = CAN_ERR_DLC;
++	else
++		cf->len = ucan_can_cc_dlc2len(&m->msg.can_msg, len);
+ 
+ 	/* copy the payload of non RTR frames */
+ 	if (!(cf->can_id & CAN_RTR_FLAG) || (cf->can_id & CAN_ERR_FLAG))
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
