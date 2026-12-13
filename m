@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182584;
-	b=ZEbZCGBgGrZaOSY0VHurn8ROJj5XG7V77j7asDMEJp4x51nJ3ji8vJQg1ITdr9NT8Q+8
-	 Eck+Ad7oNiByT0pPHETA/iUcOH54D4bXAkgpJf+YCYfjvgPFg/2Vm9z82TTCVAvVAPfUE
-	 3cBApNg6yA3XXNTG85GTOn7K37ehavpEM7wBbDSf5VXzYVovjVwu1oqvCHwAtT62oD+Yj
-	 +IdosjA2kSyWke4ze2aDiYxgHYXi/Urp1Xa9+w1hzDWOnuqokSJflPDlAB31YSCZcXgmA
-	 N8AL6F512JSuI4+2ZiHODQaV8J0KImwX++PTinFdw8HMV9pGt9b/JwZWjctMbu2ABxQ==
+	t=1797182592;
+	b=wVIVkDeN8eWP8r4CmqTvNQoCFhmed4D5sqv0hMXaDmFUZGq9Ck/W8U+UCz2/vYH/z9qu
+	 YdqepShQAVbE7aC5wfoQUd7rUZGDDFMS76yIcZQn+UAZxC65CmtC3hkqM0u7glsroy7NU
+	 t/ZKX7f9Y37uGM3cWfX2uqWjj/h88GUfTf4yVeLSBVAc+qb2NDbR3dVbbQ9Fv5f+7YJxL
+	 UPh9/cPKCvrH4avZKXE586aSuABaWa26Lb5TROR+mAu8YizZJnQXM9hSXFWPy481JZFyN
+	 cWSg/IZaSzKPK8i2evwJqukkuQRm/Yu7UvWS+/9pbg8zwwTJ6HBlkkLT9H7vZ/ZohJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182592;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MamiKxAXSyzdXFwSudX7jGhE/jmqpzZ2glH1U5Cc5EQ=;
-	b=EXUzGoShOVAXvFV4R1HJcnmDG+NTox3Fdh3I9LQiMvd3PSvRjnFuv/OKaD3Pt8qtfwt4
-	 nTs78IadTPBPXlLFaJ4RM2IP7LVtFgcFqb65c0TleGZSkWBcnk5hDwcD/0zEzotXbY2tL
-	 Gd+QKlwLnQwnKEZJ45fP/rjieD5olo7NIUBFjyv5F2t0SbFUC4yIyCb4uM6QLdHS5Rv2E
-	 Ohayah/lY+ewo+qZh4VlQ+23o1UzbhHLeFf0dMQqXjywX7/P+5buUNJR/uwiTEUjfTjTc
-	 o4bNTjz0KkO5m6gOXonO4ralYccwqUtf/VQDpebktBGPO76OAnXjG92xoyYre04Kq/w==
+	bh=7KIJutAyAlWfUcecjCTJkB9MCiIhoCdVL7hCdAzVEtI=;
+	b=aPLn2n7CKwfCFrdUHdY+ZrBn84gnvl/W/A+SVuUM8gmoxrsI3fade0wIslla4WxI9tD5
+	 iPP+0NdACiiE+JT1o9X5YTDgWw8evh5vdVY6okADMXio4iolKo2PENl1TSeNANK7BLWtH
+	 f2aCfWinXP8kxN2S4mcZNZdcvP8eu1J+ImV1stogsnZZd4nbt7T2zr0syL8sHwau/ACpM
+	 6GDbtxSDWqA2TtZ4MEVy6h+xRqR+StsVVvBgStbE8Oh3iRiHEQaduV7aEKgmpOzfMLa4d
+	 27Ek8+hJe6Ynx8f5RXA4bEil3Q8lgziZvusukiLzPXGgACkHCH8EktxHiSFeGZLfoAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ot53AuqM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oz5M/beE";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 949D0606A32D;
-	Sun, 13 Dec 2026 17:23:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1791E606A31D;
+	Sun, 13 Dec 2026 17:23:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ot53AuqM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CB831F01562;
-	Sun, 13 Dec 2026 17:23:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oz5M/beE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 304D01F00936;
+	Sun, 13 Dec 2026 17:23:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182584;
-	bh=MamiKxAXSyzdXFwSudX7jGhE/jmqpzZ2glH1U5Cc5EQ=;
+	s=k20260515; t=1797182591;
+	bh=7KIJutAyAlWfUcecjCTJkB9MCiIhoCdVL7hCdAzVEtI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ot53AuqMXkIbU7ygGA/xWi2FNQX41Ld18vy6V4wOugzTf3r3rovthIF/N7iExICcA
-	 GmJQhUwTIgEd9lQg1EAMks3GWrMhhuwzKajTURjxKV/b6BNEYgxfl7VuRQpiRxQbRC
-	 mAuU07KG+1CT5B2Xqvuim/oKxuqxkNmbgCerRwbpHnCs6cim4n+CeKJkUyH1zeDJe/
-	 T7kzlFKxzM2cYsPljKIl92ph7ZHa6FppbuFfyV8n5yEpRjOtd+NVbVj8uZNTiVRuVd
-	 MIYbA9NSuJudIQ73P9wGbSn41yL6B0kyaFGATBs6vpwz966NxH9IkuypDp9+bdJ/y7
-	 fGW57gXGOF+5g==
+	b=oz5M/beElhMXqyLAJL2V3J0ym5CwPlkDYt5v1Ch4yOmiKZrkqVLOAFa6Y9TBHJc/m
+	 ZJE3MccFy4BOadMx+V70YaGWuWLkiuEaI6FAry+AvEtZtv4FITAYNVsytz9Bu9b6zP
+	 zo9eRbTqGhSthQhcQgX13j2CqwoZg9FKOddQjlJLu4X6RmMKmCnM0bqViogTQ2vPof
+	 SWhoVUPo5ufk68eIEqT3yVoP/ELEpMQ/YJtXsaM9y1MHafpUUhy0nih57su8KKsenn
+	 Q6TKCjYOICsr3etolYJJSt45uJfVOGgB1k40dFzMP6BtVR3JR+sxSn+kNHL+DJJg7l
+	 aGM4legk0aNyQ==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	Max Staudt <max@enpas.org>,
 	Marc Kleine-Budde <mkl@pengutronix.de>,
 	Vincent Mailhol <mailhol@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Oliver Hartkopp <socketcan@hartkopp.net>,
-	Laurence Culhane <loz@holmes.demon.co.uk>,
-	"N. van Kempen" <waltje@uwalt.nl.mugnet.org>,
+	Akshay Bhat <akshay.bhat@timesys.com>,
+	Casey Fitzpatrick <casey.fitzpatrick@timesys.com>,
+	Wolfgang Grandegger <wg@grandegger.com>,
 	linux-can@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 02/10] can: can327: Validate DLC and skip payload copy on RTR frames
-Date: Sun, 13 Dec 2026 17:21:19 +0000
-Message-ID: <20261213172231.3533738-3-lee@kernel.org>
+Subject: [PATCH v2 03/10] can: hi311x: Hold hi3110_lock across CAN_MODE_START in hi3110_do_set_mode()
+Date: Sun, 13 Dec 2026 17:21:20 +0000
+Message-ID: <20261213172231.3533738-4-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 In-Reply-To: <20261213172231.3533738-1-lee@kernel.org>
 References: <20261213172231.3533738-1-lee@kernel.org>
@@ -70,65 +66,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In can327_parse_frame(), elm->rxbuf[datastart - 2] may be a space
-character (causing hex_to_bin() to return -1, which wraps to 255 in
-u8 frame->len) or a hex digit above 8.  Because RTR frames bypass the
-subsequent line-length check, the payload loop then writes up to 255
-bytes into the 8-byte frame->data array, overflowing the skb.
+hi3110_do_set_mode() calls hi3110_clean() and updates driver state
+without holding priv->hi3110_lock.  This races with
+hi3110_tx_work_handler(), which holds priv->hi3110_lock and can
+concurrently touch or free priv->tx_skb, leading to a double-free.
 
-Reject negative hex_to_bin() results, clamp the DLC using
-can_cc_dlc2len(), and skip parsing payload bytes when CAN_RTR_FLAG is
-set.
+Hold priv->hi3110_lock around hi3110_clean() and the restart state
+updates in hi3110_do_set_mode().
 
-Fixes: 43da2f07622f ("can: can327: CAN/ldisc driver for ELM327 based OBD-II adapters")
-Closes: https://sashiko.dev/#/bug/linux-004d8a99-1cc3-4f80-ad57-254fe43ae341
+Because close_candev() synchronously cancels restart_work (which can
+invoke hi3110_do_set_mode() and acquire priv->hi3110_lock), move
+close_candev() after mutex_unlock(&priv->hi3110_lock) in hi3110_open()'s
+error path to avoid an AB-BA lock inversion, and move close_candev()
+after free_irq() in hi3110_stop() so the threaded IRQ handler cannot
+re-arm restart_work or race with echo skb flushing.
+
+Fixes: 57e83fb9b746 ("can: hi311x: Add Holt HI-311x CAN driver")
+Closes: https://sashiko.dev/#/bug/linux-5c2b4914-3107-4f02-ac3f-e3a852de8e89
 Cc: stable@vger.kernel.org
-Reviewed-by: Max Staudt <max@enpas.org>
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v1 => v2:
- - Fold Reviewed-by from Max Staudt
- - Rebase onto latest linux-next
+ - Document both close_candev() reorderings in hi3110_open() and
+   hi3110_stop() in the commit message
 
- drivers/net/can/can327.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ drivers/net/can/spi/hi311x.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/can/can327.c b/drivers/net/can/can327.c
-index 90f5e35f3c8f..74910ca2391d 100644
---- a/drivers/net/can/can327.c
-+++ b/drivers/net/can/can327.c
-@@ -460,7 +460,12 @@ static int can327_parse_frame(struct can327 *elm, size_t len)
- 	 */
+diff --git a/drivers/net/can/spi/hi311x.c b/drivers/net/can/spi/hi311x.c
+index 076a3efa1bff..9a0e5caabaad 100644
+--- a/drivers/net/can/spi/hi311x.c
++++ b/drivers/net/can/spi/hi311x.c
+@@ -388,12 +388,14 @@ static int hi3110_do_set_mode(struct net_device *net, enum can_mode mode)
  
- 	/* Read CAN data length */
--	frame->len = (hex_to_bin(elm->rxbuf[datastart - 2]) << 0);
-+	i = hex_to_bin(elm->rxbuf[datastart - 2]);
-+	if (i < 0) {
-+		kfree_skb(skb);
-+		return -ENODATA;
-+	}
-+	frame->len = can_cc_dlc2len(i);
+ 	switch (mode) {
+ 	case CAN_MODE_START:
++		mutex_lock(&priv->hi3110_lock);
+ 		hi3110_clean(net);
+ 		/* We have to delay work since SPI I/O may sleep */
+ 		priv->can.state = CAN_STATE_ERROR_ACTIVE;
+ 		priv->restart_tx = 1;
+ 		if (priv->can.restart_ms == 0)
+ 			priv->after_suspend = HI3110_AFTER_SUSPEND_RESTART;
++		mutex_unlock(&priv->hi3110_lock);
+ 		queue_work(priv->wq, &priv->restart_work);
+ 		break;
+ 	default:
+@@ -540,10 +542,9 @@ static int hi3110_stop(struct net_device *net)
+ 	struct hi3110_priv *priv = netdev_priv(net);
+ 	struct spi_device *spi = priv->spi;
  
- 	/* Read CAN ID */
- 	if (frame->can_id & CAN_EFF_FLAG) {
-@@ -507,10 +512,12 @@ static int can327_parse_frame(struct can327 *elm, size_t len)
- 	}
+-	close_candev(net);
+-
+ 	priv->force_quit = 1;
+ 	free_irq(spi->irq, priv);
++	close_candev(net);
  
- 	/* Parse the data nibbles. */
--	for (i = 0; i < frame->len; i++) {
--		frame->data[i] =
--			(hex_to_bin(elm->rxbuf[datastart + 3 * i]) << 4) |
--			(hex_to_bin(elm->rxbuf[datastart + 3 * i + 1]));
-+	if (!(frame->can_id & CAN_RTR_FLAG)) {
-+		for (i = 0; i < frame->len; i++) {
-+			frame->data[i] =
-+				(hex_to_bin(elm->rxbuf[datastart + 3 * i]) << 4) |
-+				(hex_to_bin(elm->rxbuf[datastart + 3 * i + 1]));
-+		}
- 	}
+ 	mutex_lock(&priv->hi3110_lock);
  
- 	/* Feed the frame to the network layer. */
+@@ -792,8 +793,8 @@ static int hi3110_open(struct net_device *net)
+  out_close:
+ 	hi3110_power_enable(priv->transceiver, 0);
+  out_close_candev:
+-	close_candev(net);
+ 	mutex_unlock(&priv->hi3110_lock);
++	close_candev(net);
+ 	return ret;
+ }
+ 
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
