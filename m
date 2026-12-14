@@ -1,80 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797286030;
-	b=1Ba6Ky60ecdSWr56xMpmMB5y1pSGLbjiE0O+6XPKGhJdO3KBSysJMxRsUqCiv8WtVJx1
-	 uDmAbamxjUEJWjcJfD93PuTElLQzm57D4C2iqVu3oFagpTM68iE3AVzfMJ8I/mvExaAsV
-	 6wgQ+Wd208UGAjBJ9ogP+2+lKmIaW08OOlKUmw0SAm47WezX9y0jLFBZh7EYGq2z9mDFp
-	 kMbjrUoGAG6C5Px4eCq8A+YFeb2w8V3ES95LRJ05bLPItmUQCeP4A1NAede2E/EKR++Ti
-	 vv96XUB2EoyuzOY56wABL65OhS/60Tnk/zN6UNbDNWD3kUiYiObsGZt94DPqovopY6A==
+	t=1797286034;
+	b=ofWPG1QLyHhapPJ19ojlV8ApFfZqjDSNluT4Hb+Fi4GYvKWnsuiFzKbmhyLPbX97ortj
+	 M5IUBQd1y1rY+ihskGrHWudFSX+qerfhW05F5H0IF2lzyXozJjBrLEh7pGTkNM4FoIdDe
+	 3u8aTuY48bvYR8JjSdb6vjo47Q3iqQ14SfrNwlxw0xNO062o8o7EOcqT/zrcmvdSX5r0Y
+	 d+tuTsQFDPHkFArr+Olvunog1hMyh1zISNn4XVsnQJxB9oRk8EV/pOmNSrUPCmxI13ZzM
+	 4WFP1CoxM8bB53gjPN64th0WJQWJ4CFOAaANihy6tBmNzAYPQL3RdJe+6jN8a7jEBVA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797286030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797286034;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=e2Dec63ln0nspojVFFkrDgG68Bo05VvDTw+r+yiV3W4=;
-	b=cX/+BvGICq1dBUHlVKoXG7okc7xVFRUyhC+S6onxBKMYb5WhogLlM1FbSC6i9TREoJzq
-	 3P8OsYTYbnvFNEE5Y7m3f0x1xlmH9/15mgTI3QhFeS3Y2s0PoKLIjlZqpcForM03+DoiL
-	 1OxdxJcn/ZOe4VHFybOAFoElVrrO/cVl5fgoCV2s/yH1jKDDqSvzJD1GcBS6cuydFPS+q
-	 IB33lY5tj8r9vzpOZ7GRwajvpKQQsOxlkMwJeYTI9sF1Fu1ovUQJz9unJvS05MSm8gVYd
-	 wH9oFs8vn0PHudblRPcxGvqVoMjxUlA4qUxh3m5YOY8CNPsvOA4T4jvltTBwoyMi/0A==
+	bh=yiO2/7+fFFndW80DAD8EcZEBcq2a6WYSGGnprM+fx1o=;
+	b=yn6Mz5k81vvUhxqpSv8gLsFN3kOcKNMGhn9RdkJoS1RjTmcJFC0VMmrfhpRuon/Dgq0A
+	 XjoMOAUj9UKluv/2pnAmW8xU5IuyVmFJVb2YE9R5ngvW7tCuizM21NtdFj/JAH9ShsT5g
+	 JukI0Hv+DAa+HJAPeGFESFsQSw7VEiDH8+0NQHbwsbjItQOa30CdJxmt+Gs9ZTgtl/Ry/
+	 5ZZV8XohHwyiwMBIzjqCYqc7Qqo8dLokmiRjMxLNpYtgrfr1TwSzpyGRUBdNAYcG4RFwG
+	 3m/wiNW8aJRCkhBNGVd6J6Lujb4zThuvPfhLmxahEc2aqBa7MXUusxjR5MjtOFfsedQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QKH4wVDn;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LkYwcCa0;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8861F606A31D
-	for <linux-can@vger.kernel.org>; Mon, 14 Dec 2026 22:07:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8861F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCE06606A31D
+	for <linux-can@vger.kernel.org>; Mon, 14 Dec 2026 22:07:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCE06606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QKH4wVDn
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=LkYwcCa0
 Received: from pengutronix.de (p20030102af17cb009ed108b7efa8616a.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:9ed1:8b7:efa8:616a])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C0A0E200591;
-	Mon, 14 Dec 2026 23:07:03 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 15E88202B03;
+	Mon, 14 Dec 2026 23:07:08 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797286023;
+	s=20260414; t=1797286028;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=e2Dec63ln0nspojVFFkrDgG68Bo05VvDTw+r+yiV3W4=;
-	b=QKH4wVDntxawQG6ySGx/H7kOyRpvQhWVjgSbBOBB5o2HNCuI3bMOxro+nE08P8koY1tcAP
-	Bejy78ZTcCXMhPVTsXmlm1z2MLAJwh9IS7J9157PwprG9HjB/GMP8FslG0TrhhDE8dTnMo
-	0qfM0xxGj6k8gJONfPAHAg8Jf5vAebpa2Sjy5yGEGH8GmqFVxu8QJikkSYKFpLXyCvmYq/
-	waImerHXkFnqngIgJHpNjkcBAYCk+oXzxmY/Gs9AhPTVIPELtkUvSU/MD6nJjE588oLXYg
-	EUZA9VtxPzJdTMDny1H2T39dubPW050Q1cv78fogngNq7/DVW46ZT74qZHxPRg==
+	bh=yiO2/7+fFFndW80DAD8EcZEBcq2a6WYSGGnprM+fx1o=;
+	b=LkYwcCa0NKXNwB3CijcvGFVIsjHL0P4MHyF3fcWw6koDkKtpzAAPyEK51NVIob5Eqzi8yy
+	ShERrNSP0Dzqj7+mwjcN679Jv+hSXbauiB4zc/O7lZwj2AdL486D8GcHIrjPJSzXGhLBSU
+	iTkUoEof8l0410i07QcUCVEuTN8FYvjVeR4QZ8ej4zP+x2GuHp/If+K6+UJgtPo+gRWi91
+	Z0rE2LxZQf92wuq3maF25ntJmUC3px7mE+Q8xS6fKdnv6CUEeNie05MEKFrMm/0iSQqt6I
+	6PYBN1fbgR25k7eY9xHZA81usidQZuD8Q5b1pw1gU9wM4prCI4lbwPjp/4b12A==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797286023;
+	s=20260414; t=1797286028;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=e2Dec63ln0nspojVFFkrDgG68Bo05VvDTw+r+yiV3W4=;
-	b=WCARNH3CQC+smU3cPf9xBqc1t6ZSFCCAcYqRRQQcrpFXu/knAIx4Af9TuM1y/TvUfKKUaa
-	Bzi9ta5WPMY4OXoqntKbDiyjPFue1zVPi0HqDNs472zC/ugJywjvQpBc3SHfXlAzWz2siE
-	0ba9lG8KeBh304FgODjhJWstImvAYMDyr/5pl9mbl1DJjqpgVvKvhSyKb9earPaQTOA44a
-	YfD12aAlgYxttpEfXuHFvGQ3eJpS1JF9gpu1WFXf8UPAnXvnTVv9H8hT7sblJAxZ5upiMj
-	V6nyNpvLHeTxZbewYUMfGhf00LgyNBB8LUun86AqKyNKl/BZMueVMGUUuT2d3w==
+	bh=yiO2/7+fFFndW80DAD8EcZEBcq2a6WYSGGnprM+fx1o=;
+	b=f4sQ/NyXU8xmUDWRzQaKg1eplb5nZKQOa84VkcPOGZYWbllMrK/YXqGNa1+EKrkwZaaj4f
+	IYM/RnPLu6B69vA0jHJdI/SUziohRH3F/5bW7/lRht3H0eU2SbieBWe2HzRw7UqSuovrK0
+	cfuC8YV1lr9fYanKAApqJfhrQL30GORmeqcvC6YfswXFvdeSNZ2L1g45MAhIULb6OnVBj+
+	8NScedpr9uUWXJaeGjy8QHz5VnsqTZn3MYhxZd8VJ/lWBnHFUwYtjgHbqv2dQeG6RSPniz
+	C3Hc1UEWKQLaOP36c0q1QSCJIXdM71rtnY9/GN+uU0F5oMk9PLfLoxAWm/FANQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797286023; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797286028; a=rsa-sha256;
 	cv=none;
-	b=OW8Dd+uOJ4U+4pwnXURuWrOHQCOpuX4BEwsmy/3eI9q2nNUClTKYljEYOF21pn8JCM0hoG
-	+Tz5wHhfvWSmJ/wRuWdD9zrbVDZ2lQztdm0/bzMu7F0ErbRY/vHz7+HCCfRNEgyxWAD7Mm
-	EgCivPSY+CReHuYB8HT8Q3Yr2DUAWjZRa2bKfidid/Huf3ZjU4SC1hUE0Ije18fLQXVF+n
-	5OBx6ZjbkmJWN2RecgPY1zoPFowbrr7P4ZK5q752HuHX4kJR4kbE7r56EAQJbaWzQd/6sY
-	mO/qYdyiKIgjm+pLnDTrYD/GNZFwut25y4a0PbRwLjoKA89dXzH6WLWa44XMcg==
+	b=aQCXHdeQuXOq9eduFbZNz3ECmfZs3NqxP2MqH3zfIsy66f1ou9/8hiPY3bt4xv77YvTdMI
+	1IVYqArWpsb0mRwSF04FzReuDE8evQY6NiFIupKboz/cKrcXo6EupA3PKoOfDjaijxEVNP
+	8zEmdFgCJYfgUvXd6wTJqLlZUAS0UbXiKBAFw+30tzLDOJHcRWTB5KbpR6JUbC9+aho5VD
+	wwrwstOxbbygmN93Ux5gEDx0+69WLmDyWMa/gzPDQEqESM+Mr3CbhGfENNzW14BycoxI3V
+	yy054SNZR48RnxM7KGGAtssnxpo9WmV/Ru7KNin0s7KB8rmj2Z7u0fKO3jRCAA==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
-Date: Mon, 14 Dec 2026 23:06:27 +0100
-Subject: [PATCH can-next v4 6/8] can: gs_usb: gs_usb_get_gs_can():
- consolidate validation of struct gs_can
+Date: Mon, 14 Dec 2026 23:06:28 +0100
+Subject: [PATCH can-next v4 7/8] can: gs_usb: gs_usb_get_rx_data_length():
+ new function decode the RX'ed data length
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -86,7 +86,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-b4-gs_usb-fixes-part2-v4-6-df155ed6db9b@pengutronix.de>
+Message-Id: <20261214-b4-gs_usb-fixes-part2-v4-7-df155ed6db9b@pengutronix.de>
 References: <20261214-b4-gs_usb-fixes-part2-v4-0-df155ed6db9b@pengutronix.de>
 In-Reply-To: <20261214-b4-gs_usb-fixes-part2-v4-0-df155ed6db9b@pengutronix.de>
 To: Vincent Mailhol <mailhol@kernel.org>, 
@@ -95,113 +95,115 @@ To: Vincent Mailhol <mailhol@kernel.org>,
 Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
  Marc Kleine-Budde <mkl@pengutronix.de>
 X-Mailer: b4 0.17-dev-f0275
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3069; i=mkl@pengutronix.de;
- h=from:subject:message-id; bh=b8vIagmb/FWibVmDdj1pR/knc/r9XwiJteeoM4J5Vtw=;
- b=owGbwMvMwCV2xirl17qZay8xnlZLYshWyMj8ZRuk9anltEaq+6UJ0/u12ybw/+edv/qSBt8Ex
- yTGqZ+iOkpZGMS4GGTFFFmW/jihKBDoUNr7MmESzBxWJpAhDFycAjCRZiOGf0YuJ1JZJq7ZUNAf
- eD2BT75l0cG0JTLPVWXF2JWYV09V8WD4wzXlvE9A4ZSe6peawfF1l9fvPp169XFeaMaa6hnz5ef
- 2MwEA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3467; i=mkl@pengutronix.de;
+ h=from:subject:message-id; bh=Jo7b/3VyeN5Tn0PTpLT2aF0aymXWnF0kEHfd3kDoM2A=;
+ b=owGbwMvMwCV2xirl17qZay8xnlZLYshWyMhaKbWFackvp5V2uXNDJs6L3lf3yuPuhozDh/8k/
+ 5n4wj/oXEcpC4MYF4OsmCLL0h8nFAUCHUp7XyZMgpnDygQyhIGLUwAmouvCyDD1ofOjxzGffjU3
+ 5Gjsaiv5cs53wytR+9SDFSu45ez//ddgZDgxq1XIeZVzZyvHRU+jrimZa04+i9+lV/Ft65/LdcX
+ ZWhwA
 X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
  fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
-To improve code readability and structure consolidate the decoding and
-validation of the struct gs_can from the host frame into a the new
-function gs_usb_get_gs_can().
+Add a new function: gs_usb_get_rx_data_length() to decode and check length
+of the data in the struct gs_host_frame of the received URB.
 
-Let gs_usb_get_gs_can() only work on the actual header of the host frame,
-return a struct gs_can pointer on success, or NULL on error. If the network
-interface is not present or not running, also increase the rx_dropped
-statistics. In case of an error re-submit the URB.
+Return the length of data in the host frame on success, or a negative errno
+on error. If an error occurs, re-submit the URB.
+
+The variable "data_length" is converted from type unsigned int to type int
+in order to account for negative values in case of an error. There is no
+risk of overflow, since data_length has a maximum value of CANFD_MAX_DLEN
+which is 64 bytes.
 
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/usb/gs_usb.c | 61 +++++++++++++++++++++++++++-----------------
- 1 file changed, 37 insertions(+), 24 deletions(-)
+ drivers/net/can/usb/gs_usb.c | 45 ++++++++++++++++++++++++++++++--------------
+ 1 file changed, 31 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-index fede2baca85a..dc25d7b73e54 100644
+index dc25d7b73e54..8ae5e110bfdb 100644
 --- a/drivers/net/can/usb/gs_usb.c
 +++ b/drivers/net/can/usb/gs_usb.c
-@@ -679,6 +679,41 @@ static bool gs_usb_host_frame_header_valid(const struct gs_can *dev,
- 	return valid;
+@@ -608,9 +608,10 @@ gs_usb_get_echo_skb(struct gs_can *dev, struct sk_buff *skb,
+ 
+ static unsigned int
+ gs_usb_get_minimum_rx_length(const struct gs_can *dev, const struct gs_host_frame *hf,
+-			     unsigned int *data_length_p)
++			     int *data_length_p)
+ {
+-	unsigned int minimum_length, data_length = 0;
++	unsigned int minimum_length;
++	int data_length = 0;
+ 
+ 	if (hf->flags & GS_CAN_FLAG_FD) {
+ 		if (hf->echo_id == GS_HOST_FRAME_ECHO_ID_RX)
+@@ -637,6 +638,31 @@ gs_usb_get_minimum_rx_length(const struct gs_can *dev, const struct gs_host_fram
+ 	return minimum_length;
  }
  
-+static struct gs_can *
-+gs_usb_get_gs_can(const struct gs_usb *parent,
-+		  const struct gs_host_frame_header *header, u32 actual_length)
++static int gs_usb_get_rx_data_length(const struct gs_can *dev,
++				     const struct gs_host_frame *hf,
++				     const u32 actual_length)
 +{
-+	const u32 minimum_length = sizeof(*header);
-+
-+	if (actual_length < minimum_length) {
-+		dev_err_ratelimited(&parent->udev->dev,
-+				    "short read (actual_length=%u, minimum_length=%u)\n",
-+				    actual_length, minimum_length);
-+
-+		return NULL;
-+	}
-+
-+	/* device reports out of range channel id */
-+	if (header->channel >= parent->channel_cnt) {
-+		dev_err_ratelimited(&parent->udev->dev,
-+				    "channel number out of range (channel=%u, channel_cnt=%u)\n",
-+				    header->channel, parent->channel_cnt);
-+
-+		return NULL;
-+	}
-+
-+	struct gs_can *dev = parent->canch[header->channel];
 +	struct net_device *netdev = dev->netdev;
++	struct net_device_stats *stats = &netdev->stats;
++	unsigned int minimum_length;
++	int data_length;
 +
-+	if (!netif_device_present(netdev) || !netif_running(netdev)) {
-+		netdev->stats.rx_dropped++;
++	minimum_length = gs_usb_get_minimum_rx_length(dev, hf, &data_length);
++	if (actual_length < minimum_length) {
++		stats->rx_errors++;
++		stats->rx_length_errors++;
 +
-+		return NULL;
++		if (net_ratelimit())
++			netdev_err(netdev,
++				   "short read (actual_length=%u, minimum_length=%u)\n",
++				   actual_length, minimum_length);
++
++		return -EINVAL;
 +	}
 +
-+	return dev;
++	return data_length;
 +}
 +
- static void gs_usb_receive_bulk_callback(struct urb *urb)
+ static bool gs_usb_host_frame_header_valid(const struct gs_can *dev,
+ 					   const struct gs_host_frame_header *header)
  {
- 	struct gs_usb *parent = urb->context;
-@@ -706,35 +741,13 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
- 		return;
- 	}
+@@ -721,12 +747,12 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
+ 	int rc;
+ 	struct net_device_stats *stats;
+ 	struct gs_host_frame *hf = urb->transfer_buffer;
+-	unsigned int minimum_length, data_length;
+ 	struct net_device *netdev;
+ 	struct gs_tx_context *txc;
+ 	struct can_frame *cf;
+ 	struct canfd_frame *cfd;
+ 	struct sk_buff *skb;
++	int data_length;
  
--	minimum_length = sizeof(hf->header);
--	if (urb->actual_length < minimum_length) {
--		dev_err_ratelimited(&parent->udev->dev,
--				    "short read (actual_length=%u, minimum_length=%u)\n",
--				    urb->actual_length, minimum_length);
--
-+	dev = gs_usb_get_gs_can(parent, &hf->header, urb->actual_length);
-+	if (!dev)
- 		goto resubmit_urb;
--	}
--
--	/* device reports out of range channel id */
--	if (hf->channel >= parent->channel_cnt) {
--		dev_err_ratelimited(&parent->udev->dev,
--				    "channel number out of range (channel=%u, channel_cnt=%u)\n",
--				    hf->channel, parent->channel_cnt);
--
--		goto resubmit_urb;
--	}
--
--	dev = parent->canch[hf->channel];
+ 	BUG_ON(!parent);
  
- 	netdev = dev->netdev;
- 	stats = &netdev->stats;
- 
--	if (!netif_device_present(netdev))
--		goto resubmit_urb;
--
--	if (!netif_running(netdev))
--		goto resubmit_urb;
--
+@@ -751,18 +777,9 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
  	if (!gs_usb_host_frame_header_valid(dev, &hf->header))
  		goto resubmit_urb;
  
+-	minimum_length = gs_usb_get_minimum_rx_length(dev, hf, &data_length);
+-	if (urb->actual_length < minimum_length) {
+-		stats->rx_errors++;
+-		stats->rx_length_errors++;
+-
+-		if (net_ratelimit())
+-			netdev_err(netdev,
+-				   "short read (actual_length=%u, minimum_length=%u)\n",
+-				   urb->actual_length, minimum_length);
+-
++	data_length = gs_usb_get_rx_data_length(dev, hf, urb->actual_length);
++	if (data_length < 0)
+ 		goto resubmit_urb;
+-	}
+ 
+ 	if (hf->echo_id == GS_HOST_FRAME_ECHO_ID_RX) { /* normal rx */
+ 		if (hf->flags & GS_CAN_FLAG_FD) {
 
 -- 
 2.53.0
