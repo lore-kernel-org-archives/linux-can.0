@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797286463;
-	b=VcMgzyut5jgUFfUJg2pZ7YopxReq1OX7EHcXzvuZ+Vjr5iAOINngrYpYoDvPKQLLSXf9
-	 G2a1zexIy84j9pfdvKfLItv5/pCYZ11XZvSoSzSozN0F+Y1EU698nODQ/tjAbU0v2OsQT
-	 DILt5k+Tck9T5RjrsrLZ3i24YGCxWHbs0jIaKk5AdlbxqYnq1AeCEZyfbDCyk+3/h06nl
-	 6yWeHRmiiDn3CXQJrM8pj4Z9IPMjvCKGh7169YEQ3M8G6GlpNz4kLI14GjyA/zbcnzLqj
-	 CP75dvfrPawKHkKidDijElcEEUyRKqFTU2M+fOJglP+BYRQ90l4Nn3R6c9Aq+GWEtCQ==
+	t=1797288534;
+	b=R//ZbSFOhhIDjsUClSr91OHirwVkr2GkQBIBS+xAUPx4gIRCY6sp3Ze8kyWLHEbXyYzI
+	 aiEdjWgw/LnUHcrDkmmmRVEuCpb3G/63vVN+vsZnhrLg14P+sz/V6vww8oYU1WtjcWJ0z
+	 dYjis95HHPbdxqmXRnjio8H5wrqExUc9ijhUmnkHQfFaXquKNUMaGC91xlkCwQc6KAOTg
+	 ZJmQeuuKk2g+7P5esQdLJwzdDO+/HFq2QOVioKvO7vgUlmkUKGiqElWGSt2+gW94G/1nc
+	 DiWvRj+0awh/f3qnI7YWuaVc35yfS4riQlwOWcwz3+apyxvyBUPHGBETuMLATm8zo/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797286463;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+hYj92VwyTWGp+14AqlSeOkzhLMfTFVREgpxXLGk/sg=;
-	b=FBK3W5jQw2HNloeLZkvp9kY5AxZQeRbLGk3vGErxBQvWjswXqXaojktYcnS9Jw8Bn3s3
-	 X0zTaKeLWub1r3TSyDnCrV2LQXUUo80cXSEUKvTo35PavCAPJsGMbztu49wyyW1q1Cqs1
-	 q/x8fmzlipR+cwf8SDzjGYOjkKmi3gsI1MSNQ7ZN4pFOgWkpCWbN42olrDdPmaNyE3n5m
-	 YBLQYYa7urkBKdPiIMKF32xvzaMXrwR65UR56h3XQ/7ULXv+UpzpB2oZ/M/vIw54PPR0M
-	 wQy+sqOukQvfnzDH8s3/uadC9ZA5TwuJA0U7plI9r2OsPLS/OtgfPkXqL/TNw+qjJIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797288534;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=twp+AGFOb6zCCDqcHj2xT4IbV28GBNc33PQlRo2JS3Q=;
+	b=XskJJwMi6BF2DK+JWWlY7jDjYZZ5tw0fsjHuPHhCJe4i04AZWs6kvmFhzDlkSltwU+v6
+	 aakofIvMK0sg3v5BmdHyOaGCB0ZsDmXTRndEriTSvxY23UbDVIRR+ajzxvNz3uoAG+MHB
+	 od2lZfoe9mHp1tjIogui3bcJAUetZW0TgJTVmcOGVVsEbp3tGds3kc7p2ewxEWh8uxscU
+	 c2jKqSdxZy6o8uP2ZgNEr+3pAF/zvVhJwqHGPiKdQ9rzy5KhSx7S3kd3dU+KakGDXII+7
+	 YcTDMBH26josFm8Bi6xfCsj9oYU6/m0/JqfecCVUENLn+m03lNAFxpjhHGFHaWpYwQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n5mwFCfo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BfBybQGM;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE30606A31D
-	for <linux-can@vger.kernel.org>; Mon, 14 Dec 2026 22:14:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 851A9606A321
+	for <linux-can@vger.kernel.org>; Mon, 14 Dec 2026 22:48:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 851A9606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n5mwFCfo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E06751F01564;
-	Mon, 14 Dec 2026 22:14:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797286463;
-	bh=+hYj92VwyTWGp+14AqlSeOkzhLMfTFVREgpxXLGk/sg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n5mwFCfox7py/DdaKGXtQc32fbWkj+CArm2GqgozJTqY5gxqwFOKwNkt7Frxo0OHJ
-	 B1J6RC2vT+83o0foMNZbJ+vyOcB9AWx9SzPQvnT5cltyLDMaOX9kXHkuyA/mpu/LeQ
-	 TOg2S3JQVDaftnNRqvk+WSSL4tvo/VmrhrR00POhrtss/S/Q0A3jjgf5BPWZ5ssSKZ
-	 OmvXQD7dRqM5Nb+c96Zw+cxTkFfifohKf0hB65z9rRH37clAiSt7ujdz24EP/960AC
-	 73Vt+rF/k13Nb2M3nt2j5f8rHK2PuZQBeAdwbPaJhv//FkhCql7Cq5KWrlc0YpO4wn
-	 D7J1/8IYtTivQ==
-Message-ID: <sashiko-outbox-269531@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH can-next v4 6/8] can: gs_usb: gs_usb_get_gs_can():
- consolidate validation of struct gs_can
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marc Kleine-Budde" <mkl@pengutronix.de>
-Cc: linux-can@vger.kernel.org, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
- Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261214-b4-gs_usb-fixes-part2-v4-6-df155ed6db9b@pengutronix.de>
-References: <20261214-b4-gs_usb-fixes-part2-v4-0-df155ed6db9b@pengutronix.de>
- <20261214-b4-gs_usb-fixes-part2-v4-6-df155ed6db9b@pengutronix.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BfBybQGM
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4ea2c058e67so172784b6e.1
+        for <linux-can@vger.kernel.org>; Mon, 14 Dec 2026 14:48:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797288532; x=1797893332; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=twp+AGFOb6zCCDqcHj2xT4IbV28GBNc33PQlRo2JS3Q=;
+        b=BfBybQGMk1O+tBcdRzcRcbhITNNdHCvTGTRQvJ+ZCHT4qjHw8otJqK4NnRZcHfW9Tb
+         8epgPvywJFkPlHDnvURjvFBG4ePCyAOrG9x0GJxBy6SDerW10q9fslNRJk4vyiKCB5Fm
+         Ad0u8KV3jr5SXLoXtT6ey3gHZV0+0NDI1W+XdnS2dGiRVivbXmiLq5scQm2KlFsDv8yY
+         BHoTEVg3+9YjjW8SMbQAFY/w6IKZQZBUlCMU+mRhQE6QAo7nRbs5Lk3QYRew0Ts/W2++
+         bYvFdT6g57bjwm0oZQGE5CkDizvIavnsQCbYkOnrNXANROuhXXQ8lQS1lPqP0fcUn0uM
+         l3MA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797288532; x=1797893332;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=twp+AGFOb6zCCDqcHj2xT4IbV28GBNc33PQlRo2JS3Q=;
+        b=EXmE21ZQ0Rfwsn0upi04ZaeEE6uMAc00d1lgNXplPSR69Pvyb4S+JAEI1yC771ajdg
+         XuDYQk0eVB6DPNRfYIBfwTdgcUQVTk/RdZePMNePavM6+n8tUcjd80tJQ6HZ8xhgMcKW
+         yMKq9S+O2pG+IQQmhDB2wvrwJ/Q1HNmPoC7CtULL4qMa3ydD+y+k3yQCkM/iTfqlpsIB
+         WfG+4AjfxvqmxlW8jMByuDQLEkLmNj08StUKOyzIWU92tXPFQcnKKrHy1tHod6VIkzT0
+         ktvNXZrE6ujaJMc60z/A7AL78mjyuD504APDfV0LBMmErgfMdpoKnPOOzikpjqt84Tqk
+         Fsnw==
+X-Forwarded-Encrypted: i=1; AL+hErEYnyRZqOkcTwGJ3eiJYZwJPQZc3qNexwRYHn5q1FBp9KhK9H54fOXDf1Yi/iQOEyqZ7M7J4qDm51Y=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+2q0Cp6HFcOi/XCoebsXS0tFxtaEcx18G6CCl+02srh/QzzlSm
+	QPX9L6T5lLGIzLGesueNtpWKdzR8ctHQs5Xz45DnobUVXpi9FKsVoUNOO2GitcQysuXFTRKY+55
+	gkQ==
+X-Received: from oihw11.prod.google.com ([2002:a05:6808:90b:b0:534:8e05:a76e])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:2227:b0:4e9:7d56:846f
+ with SMTP id 5614622812f47-57fedd406f8mr9238584b6e.41.1797288532246; Mon, 14
+ Dec 2026 14:48:52 -0800 (PST)
+Date: Mon, 14 Dec 2026 22:48:01 +0000
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -61,63 +75,72 @@ List-Subscribe: <mailto:linux-can+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 22:14:22 +0000
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261214224801.2508494-1-elkin@google.com>
+Subject: [PATCH] can: virtio: clear vqs[] on error in virtio_can_find_vqs()
+From: Elkin Cruz <elkin@google.com>
+To: Harald Mommer <harald.mommer@oss.qualcomm.com>, 
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>, Marc Kleine-Budde <mkl@pengutronix.de>, 
+	Vincent Mailhol <mailhol@kernel.org>
+Cc: virtualization@lists.linux.dev, linux-can@vger.kernel.org, 
+	"Michael S. Tsirkin" <mst@redhat.com>, llvm@lists.linux.dev, irogers@google.com, 
+	linux-kernel@vger.kernel.org, Elkin Cruz <elkin@google.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] can: gs_usb: gs_usb_get_gs_can() miscounts TX echoes as
-  rx_dropped
---
+virtio_find_vqs() makes no guarantees about the contents of the vqs[]
+array when it fails: transports such as virtio_pci can leave an
+ERR_PTR() or freed virtqueue pointer in priv->vqs[] on partial setup
+failure.
 
-commit 5a2512c4ef27297ccfa58eaf4ef665b4d459839e
-Author: Marc Kleine-Budde <mkl@pengutronix.de>
+If virtio_can_find_vqs() fails during virtio_can_restore(), the device
+remains bound while priv->vqs[VIRTIO_CAN_QUEUE_TX] is non-NULL. A
+subsequent virtio_can_remove() or virtio_can_freeze() calls
+virtio_can_del_vq(), bypasses its `if (!vq)` guard, and passes the
+ERR_PTR() or dangling virtqueue pointer to virtqueue_detach_unused_buf().
 
-can: gs_usb: gs_usb_get_gs_can(): consolidate validation of struct gs_can
+Clear priv->vqs[] when virtio_find_vqs() fails, matching the cleanup in
+virtio_can_del_vq().
 
-This commit moves the header length, channel range, and netdev state
-checks out of gs_usb_receive_bulk_callback() into a new
-gs_usb_get_gs_can() helper, and increments rx_dropped when the interface
-is not present or not running.
+Fixes: 083082a4e6d8 ("can: virtio: Add virtio CAN driver")
+Cc: stable@vger.kernel.org
+Suggested-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Elkin Cruz <elkin@google.com>
+---
 
-> diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-> index fede2baca85af..dc25d7b73e546 100644
-> --- a/drivers/net/can/usb/gs_usb.c
-> +++ b/drivers/net/can/usb/gs_usb.c
-> @@ -679,6 +679,41 @@ static bool gs_usb_host_frame_header_valid(const str=
-uct gs_can *dev,
->  	return valid;
->  }
-> =20
-> +static struct gs_can *
-> +gs_usb_get_gs_can(const struct gs_usb *parent,
-> +		  const struct gs_host_frame_header *header, u32 actual_length)
-> +{
+I am trying out new Clang static analysis checks for kernel bug
+classes, and they flagged this code as possibly buggy. The findings
+were triaged/fixed and commit descriptions were drafted with help of AI,
+then checked against linux-next (not runtime-tested on hardware).
 
-[ ... ]
+Thanks,
+Elkin
 
-> +	struct gs_can *dev =3D parent->canch[header->channel];
-> +	struct net_device *netdev =3D dev->netdev;
-> +
-> +	if (!netif_device_present(netdev) || !netif_running(netdev)) {
-> +		netdev->stats.rx_dropped++;
-> +
-> +		return NULL;
-> +	}
+ drivers/net/can/virtio_can.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-[Severity: Medium]
-Can this miscount TX echo completions as rx_dropped?
+diff --git a/drivers/net/can/virtio_can.c b/drivers/net/can/virtio_can.c
+index f67d0bf09681..bcfa53ef0c02 100644
+--- a/drivers/net/can/virtio_can.c
++++ b/drivers/net/can/virtio_can.c
+@@ -778,10 +778,15 @@ static int virtio_can_find_vqs(struct virtio_can_priv *priv)
+ 		{ "can-rx", virtio_can_rx_intr },
+ 		{ "can-state-ctrl", virtio_can_control_intr },
+ 	};
++	int err;
+ 
+ 	/* Find the queues. */
+-	return virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
+-			       vqs_info, NULL);
++	err = virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
++			      vqs_info, NULL);
++	if (err)
++		memset(priv->vqs, 0, sizeof(priv->vqs));
++
++	return err;
+ }
+ 
+ /* Function must not be called before virtio_can_find_vqs() has been run */
+-- 
+2.56.1.987.g2ec0ab4260-goog
 
-gs_usb_receive_bulk_callback() handles both RX frames and TX echoes on the
-same bulk-IN pipe.  When a channel closes with TX frames in flight,
-__dev_close_many() clears __LINK_STATE_START before gs_can_close() runs, so
-arriving TX echoes hit !netif_running(netdev) and bump rx_dropped.
-
-gs_can_close() -> close_candev() -> can_flush_echo_skb() then also bumps
-tx_dropped for those uncompleted echo skbs, double-counting them.  Only
-incrementing rx_dropped when header->echo_id =3D=3D GS_HOST_FRAME_ECHO_ID_RX
-would avoid miscounting TX echoes and invalid-echo-ID frames as RX drops.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-b4-gs_usb-=
-fixes-part2-v4-0-df155ed6db9b@pengutronix.de?part=3D6
