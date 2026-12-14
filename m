@@ -1,92 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797211098;
-	b=Hs5vb/GFC4ETwfk0uUbHq2gyZ/PuZT/EqDZ7WWuj0TQu+qRiv5Y2LsKx7SGEpYxnMw+k
-	 SjZqYF335iYZgwLwZTzO1OkYSr9Fmd5iRadrWZqbN4YlTFd9ouS/5l3cBGCwPi6OoxzC+
-	 PtpPRimCxMZGRPDyPjCH2lF8HJkALC0qTDieGg+yVQpQdzFpguFj5t9VEPdYAqoE8WU0G
-	 KIuQ3R4IbZd8CtmXDc3ObDhRirrhfc1g9lee9ArCfQ99pB1oC6gzgAzNKbH2tCQ/3M/se
-	 +2xY+TFWLWKo4QX66GqHB3+5zT3LAfs8+/X4DYvuV9ILIW0mtAAAY92UL+2a/AJYNcw==
+	t=1797236556;
+	b=F6fPCd1rrH0RnvBA5tj89CqL6aLEtcz7PBEd32hwnQ5mjxSpNwwqLxzk6C9rVYGXWyxr
+	 2pz+dwHKPoLQQPCU1ZSjI9gVxRAoWa8fAAWwbu+m5TS8bG/pUGM/IpPaxbuGDd//rAku2
+	 jka2Q61Ryo+aZrRGRnBKwVntUeL+EsThCDAE06zdAvSs9rjGqhKCRJYOvLJiZYTvQy828
+	 T8TK0RJV6bXkxA8l+3CVe9tJ/caZhp/egOmzu9dt6vq7qjLQxEUP5KX8zLqa/knd+6UB/
+	 240tdJAYQjOTKAjAxtpVge/M7TUfOxC5nt/trltlKKth3FE75isLXzd65dM8WcbMa9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797211098;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=5ZgN+IB9ZjUqCyGpL7fHujTV7iYkYHMRF09/Ih1FOS8=;
-	b=j+k+3DQazwypKtocz0vs+RglVJ8of2eI5WuR1Ih2+vMU7Mjx7ZBqd5DGWlwv27SWWvBt
-	 1xOtqDV2hKdusGOHDfBUERwkBSQfwWN7fHZRxtwsa95tiIwKMChrK0gq16Y5EmeK34RDl
-	 lYH3LtHH8L3g8iJkMc3RLQHGP+aCq5T4qAGjOBqHk5TefMAPGE4aU4G+qtb5OC3RXIGK/
-	 oO+ajyNmYOkAX7tYbzXsHO5v6yqACD3pJf8EGONv4sdep/eh5sFK92JzPq9bBEoS9xvwg
-	 nAkEHVPKawpSOo1qFydsAcQH1OBcUkXYzQNs/NRNANqHBEwtOLJpIrK9BAgsJxmpjCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236556;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9BfUzRlD50N7tV16WjKyx0GGTepMi4eBpemo56+mfoA=;
+	b=nX3Z+mr1D7WYeNL40smzHxKeiI3rez0bGbv4zAglUgmOZQMisyB+ieea+UuhwMDOkzYD
+	 vHdP1V/rmLK+ynmBkeQgY3G2CST8o5yS/NTE4xUpO37KwaHR6XH7g9C3V5+p72f3a0Pdg
+	 70XIKE1ntPVDXtPeZ16fWRi9Qm7ZczPBOehPVgh+04VM6C0iTxQpBIRh6TTz3IW5ofC+y
+	 wKhhBwiv2p06liuovDpIfoXWTNyh9GwWrfHtMxHwsgxEAI0Cwh4R0apF+bLham+wIsph9
+	 NDoXtVohJfDXsUZzu/NUmg62n0YqhR43QxV55WqHt6w4x14xXHg+7xPrKBXjjoOPwsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V0+Y52v+;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=ZIMTrdAS;
+	arc=none smtp.remote-ip=115.124.28.218
+Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4499C606A338
-	for <linux-can@vger.kernel.org>; Mon, 14 Dec 2026 01:18:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4499C606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C1A4606A339;
+	Mon, 14 Dec 2026 08:22:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C1A4606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V0+Y52v+
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cd69954c755so2068296a12.3
-        for <linux-can@vger.kernel.org>; Sun, 13 Dec 2026 17:18:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797211096; x=1797815896; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5ZgN+IB9ZjUqCyGpL7fHujTV7iYkYHMRF09/Ih1FOS8=;
-        b=V0+Y52v+5TxQdPwv4kMYB2W3tDrwhoF/89WwB+edzA//ZXffyeopu1yoNtJVXQoeaB
-         5DNrwnVvbEv5nibHPDZTvntUNqg2rPL9AlKZ87dWZ3ZDDxdIqEV6oVkhPrW7sj9ZcvPp
-         crWBeTgLPSlqvGN8NV2owZCNHwk5PZ3byNJiJqxPOtvX2+f81ns/8cqw6ZvKXkFAwjBq
-         LTqJbnERZBkNsQ23TdtCNx8t8zXyKG7w9Y4+oryb+pHj4Cm6f749VNLht7q8uT5+s926
-         4jQ3yG2ZXgrEqbBnLn4wYlJ19TJo1sybf1693pxXXNeRqKS+IkyiWJK/1uOvyQnZSnoL
-         yIkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797211096; x=1797815896;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5ZgN+IB9ZjUqCyGpL7fHujTV7iYkYHMRF09/Ih1FOS8=;
-        b=fjF9oFDhIO1QZhe9Wfcq1xJHriZSrtJKTBQ1ngWfSLM44Kj/N+HVdHJp3SVLditB1a
-         oKa2YhlpR43Pe6ikrHtG6YWEYGYOCT+6PSNK8vNsq22egYVnr2eC82OW3cw306zxJfEe
-         IHjsqeUlBrDt3tRDX2eyuAsM1Jc3U04VNEoCniPMz+NYWhAKstKjqbP4kmHg08BNyQRp
-         rD5AGbm399bXvwGrSeZv22dK9qqpLNm/GMP7lmY1azq0jcDJFco4HoYammXvidbWV0SI
-         je0lbBYTreUEXxCk2kHGWkIYSA3TM0vwGh2/y/2bUejif/Hzyj55x1ZdfddFZiyPm31G
-         nQxA==
-X-Gm-Message-State: APuU4Z+bgRRbRQmqBHdMab9RNBAc2okmPSQ1mrwATbu+qsnE0QS5lFMi
-	mP4MyqrqQBEppzYTsrvKSf9WbJDAnQSD/TOs28fZqm5sKn/VXzblfuiV
-X-Gm-Gg: AZFdTZebONEqNiLakZ/R/i9v9NtIfp21UM67/XPJ2s4PNCl7mZOsAQ4fPCDqIJSfECo
-	jNy0B4GTb9+mGgIAQU0CC7qvzZurG15uEzSy2aMmcF35tNZDyDVT7rpbbbdgdozCZ1Ze/kpEVEu
-	68EI89B7/7aSjMVvNWKfPPA9UWyrxFWC8A59RA1Gi89HUm189kC4BxuzH5L7y/yRREM36ooplz+
-	yNEAC6GgQ4VqTpBVWuJsNEPGpIfPKcJuvk4GMnr2DM0uz9pA+NRrvdk5dC8ZDp5bZqAIW6zbdhe
-	s8GZX7yFfsg3lSSLqX1L1m2xrenjg7fAvALu8P5So89HWToEoMwMeMYrXjJ9hWI+UememhrqTqV
-	vGzv2xhMnnsxi7HynDP03htCrdGkElQi5ZX70oNx6QY+Jqu1hqi392DOngXmJUDzJkQasttXXi4
-	lfBevK8rZDAD08L6mxbzf4wfRd6oeRa9FU9arckG+EsxWQkM1T+qxxEsrylItSrfS6ASkUzTxZr
-	JWxJdYG/2v0/Dap/N/7Zo6lkrfVvHdNhXW7mKCdHFvnhtN4gTxfq8wvM6ulrHN15L0tzejnHYDt
-	Uw1f35WOP43k+4voC4p57SgHIwH7uMOj6PVa/YVuJQ==
-X-Received: by 2002:a05:6a21:4ea1:b0:41e:8ab5:9ae8 with SMTP id adf61e73a8af0-42341e11e42mr3924286637.57.1797211096225;
-        Sun, 13 Dec 2026 17:18:16 -0800 (PST)
-Received: from iris.. ([115.204.250.13])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbf116bsm1851034a12.23.2026.12.13.17.18.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 17:18:15 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol.vincent@wanadoo.fr>
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=ZIMTrdAS
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797236552; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=9BfUzRlD50N7tV16WjKyx0GGTepMi4eBpemo56+mfoA=;
+	b=ZIMTrdASEj11UuoR5uRv98ED/OF9BfFVkvV5YpoIY2xPYjtG2YH2n0f0OoMKUGl8OTIson7qyE3Sw51UGmZ3Zf2sXiDSZSTUkJ0UILG1Ue+JOJbbdY02vU5Cz1Lp+XjNfK1jpA9V2YPGSec1/92qSYdwA4r2QvYGAnF8Uovleqk=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0274135-0.00799266-0.964594;FP=792491851407573172|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kNOAFjL_1797236551;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kNOAFjL_1797236551 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Mon, 14 Dec 2026 16:22:32 +0800
+From: Guanglei Zhu <zhugl3@xiaopeng.com>
+To: Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>
 Cc: linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH can] can: slcan: use spin_lock_bh() in slcan_transmit_cmd()
-Date: Mon, 14 Dec 2026 09:18:07 +0800
-Message-Id: <20261214011807.1295292-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] can: kvaser_usb: reject TX acknowledges for idle contexts
+Date: Mon, 14 Dec 2026 16:22:31 +0800
+Message-ID: <20261214082231.52693-1-zhugl3@xiaopeng.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211090612.1807248-1-zhugl3@xiaopeng.com>
+References: <20261211090612.1807248-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -98,65 +64,177 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-slcan_netdev_xmit() takes sl->lock in NET_TX_SOFTIRQ context, so
-process-context callers (slcan_transmit() and slcan_close()) use
-spin_lock_bh(&sl->lock).
+Both acknowledge handlers pick their context from an id the device puts in
+the message:
 
-slcan_transmit_cmd() is called in process context from slcan_netdev_open()
-and slcan_netdev_close(), before netif_stop_queue(), but uses plain
-spin_lock(&sl->lock). If NET_TX_SOFTIRQ interrupts slcan_transmit_cmd() on
-the same CPU and runs slcan_netdev_xmit(), it deadlocks on sl->lock:
+        context = &priv->tx_contexts[tid % dev->max_tx_urbs];
 
-  WARNING: possible irq lock inversion dependency detected
-  ksoftirqd/0/14 just changed the state of lock:
-  (_xmit_NONE#2){+.-.}-{3:3}, at: sch_direct_xmit+0x11a/0x2d0
-  but this lock took another, SOFTIRQ-unsafe lock in the past:
-   (&sl->lock){+.+.}-{3:3}
+and then read priv->can.echo_skb[context->echo_index] before anything
+checks that the context is in flight.  An idle context keeps
+echo_index == dev->max_tx_urbs, which is one past the last echo_skb slot
+allocated by alloc_candev(), so an acknowledge carrying an id that was
+never submitted reads a pointer past the end of the device private area,
+and writes the hardware timestamp through it when it is not NULL.
 
-  Possible interrupt unsafe locking scenario:
-        CPU0                    CPU1
-        ----                    ----
-   lock(&sl->lock);
-                                local_irq_disable();
-                                lock(_xmit_NONE#2);
-                                lock(&sl->lock);
-   <Interrupt>
-     lock(_xmit_NONE#2);
-   *** DEADLOCK ***
+can_get_echo_skb() does reject the out of range index, but the direct
+dereference happens first.  Drop such acknowledges instead of using them.
 
-  -> (&sl->lock){+.+.}-{3:3} {
-     SOFTIRQ-ON-W at:
-       _raw_spin_lock+0x2b/0x40
-       slcan_transmit_cmd+0x2e/0x1c0
-       slcan_netdev_open+0xa2/0x1d0
+The check comes before anything else the handlers do for an acknowledge:
+on hydra the one shot failure handling, which injects a CAN error frame
+and counts a TX error, and on leaf the bus-off restart handling, which
+reports a restart and returns the interface to the error active state.
+Neither belongs to an acknowledge for a frame that was never sent.
 
-Use spin_lock_bh()/spin_unlock_bh() in slcan_transmit_cmd() to match the
-other process-context callers.
-
-Fixes: 52f9ac85b876 ("can: slcan: allow to send commands to the adapter")
+Fixes: 8a52e5a0361f ("can: kvaser_usb: leaf: Add hardware timestamp support to leaf based devices")
+Fixes: d920dd289ee5 ("can: kvaser_usb: hydra: Set hardware timestamp on transmitted packets")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 ---
---- a/drivers/net/can/slcan/slcan-core.c
-+++ b/drivers/net/can/slcan/slcan-core.c
-@@ -641,9 +641,9 @@
- {
- 	int ret, actual, n;
+ .../net/can/usb/kvaser_usb/kvaser_usb_hydra.c | 36 +++++++++-----
+ .../net/can/usb/kvaser_usb/kvaser_usb_leaf.c  | 49 +++++++++++--------
+ 2 files changed, 52 insertions(+), 33 deletions(-)
+
+Check the context before the one shot failure handling (hydra) and before
+the bus-off restart handling (leaf) instead of after them.  In v1 a
+spurious acknowledge no longer indexed the echo queue, but it still
+injected an error frame, counted a TX error and recovered the interface
+from bus-off.
+
+Compiled in an x86-64 allmodconfig build (zero warnings).  The order of the side effects was checked with a userspace model of both handlers; the USB device itself was not exercised at runtime.
+
+diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c b/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
+index 687911d76..a62a9aae5 100644
+--- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
++++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
+@@ -1195,24 +1195,20 @@ static void kvaser_usb_hydra_tx_acknowledge(const struct kvaser_usb *dev,
+ 	if (!netif_device_present(priv->netdev))
+ 		return;
  
--	spin_lock(&sl->lock);
-+	spin_lock_bh(&sl->lock);
- 	if (!sl->tty) {
--		spin_unlock(&sl->lock);
-+		spin_unlock_bh(&sl->lock);
- 		return -ENODEV;
- 	}
+-	if (cmd->header.cmd_no == CMD_EXTENDED) {
+-		struct kvaser_cmd_ext *cmd_ext = (struct kvaser_cmd_ext *)cmd;
+-		u32 flags = le32_to_cpu(cmd_ext->tx_ack.flags);
+-
+-		if (flags & (KVASER_USB_HYDRA_CF_FLAG_OSM_NACK |
+-			     KVASER_USB_HYDRA_CF_FLAG_ABL)) {
+-			kvaser_usb_hydra_one_shot_fail(priv, cmd_ext);
+-			one_shot_fail = true;
+-		}
+-
+-		is_err_frame = flags & KVASER_USB_HYDRA_CF_FLAG_TX_ACK &&
+-			       flags & KVASER_USB_HYDRA_CF_FLAG_ERROR_FRAME;
+-	}
  
-@@ -653,7 +653,7 @@
- 	sl->xleft = n - actual;
- 	sl->xhead = sl->xbuff + actual;
- 	set_bit(SLF_XCMD, &sl->flags);
--	spin_unlock(&sl->lock);
-+	spin_unlock_bh(&sl->lock);
- 	ret = wait_event_interruptible_timeout(sl->xcmd_wait,
- 					       !test_bit(SLF_XCMD, &sl->flags),
- 					       HZ);
+ 	context = &priv->tx_contexts[transid % dev->max_tx_urbs];
+ 
+ 	spin_lock_irqsave(&priv->tx_contexts_lock, irq_flags);
+ 
++	/* An idle context acknowledges nothing that was sent */
++	if (context->echo_index == dev->max_tx_urbs) {
++		spin_unlock_irqrestore(&priv->tx_contexts_lock, irq_flags);
++		dev_err_ratelimited(&dev->intf->dev,
++				    "Spurious TX acknowledge (transid %u)\n",
++				    transid);
++		return;
++	}
++
+ 	skb = priv->can.echo_skb[context->echo_index];
+ 	if (skb)
+ 		skb_hwtstamps(skb)->hwtstamp = kvaser_usb_hydra_ktime_from_cmd(dev->cfg, cmd);
+@@ -1223,6 +1219,20 @@ static void kvaser_usb_hydra_tx_acknowledge(const struct kvaser_usb *dev,
+ 
+ 	spin_unlock_irqrestore(&priv->tx_contexts_lock, irq_flags);
+ 
++	if (cmd->header.cmd_no == CMD_EXTENDED) {
++		struct kvaser_cmd_ext *cmd_ext = (struct kvaser_cmd_ext *)cmd;
++		u32 flags = le32_to_cpu(cmd_ext->tx_ack.flags);
++
++		if (flags & (KVASER_USB_HYDRA_CF_FLAG_OSM_NACK |
++			     KVASER_USB_HYDRA_CF_FLAG_ABL)) {
++			kvaser_usb_hydra_one_shot_fail(priv, cmd_ext);
++			one_shot_fail = true;
++		}
++
++		is_err_frame = flags & KVASER_USB_HYDRA_CF_FLAG_TX_ACK &&
++			       flags & KVASER_USB_HYDRA_CF_FLAG_ERROR_FRAME;
++	}
++
+ 	if (!one_shot_fail && !is_err_frame) {
+ 		struct net_device_stats *stats = &priv->netdev->stats;
+ 
+diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c b/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
+index 909d0e919..4b96e3601 100644
+--- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
++++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
+@@ -1038,26 +1038,6 @@ static void kvaser_usb_leaf_tx_acknowledge(const struct kvaser_usb *dev,
+ 
+ 	context = &priv->tx_contexts[tid % dev->max_tx_urbs];
+ 
+-	/* Sometimes the state change doesn't come after a bus-off event */
+-	if (priv->can.restart_ms && priv->can.state == CAN_STATE_BUS_OFF) {
+-		struct sk_buff *err_skb;
+-		struct can_frame *cf;
+-
+-		err_skb = alloc_can_err_skb(priv->netdev, &cf);
+-		if (err_skb) {
+-			cf->can_id |= CAN_ERR_RESTARTED;
+-
+-			netif_rx(err_skb);
+-		} else {
+-			netdev_err(priv->netdev,
+-				   "No memory left for err_skb\n");
+-		}
+-
+-		priv->can.can_stats.restarts++;
+-		netif_carrier_on(priv->netdev);
+-
+-		priv->can.state = CAN_STATE_ERROR_ACTIVE;
+-	}
+ 	switch (dev->driver_info->family) {
+ 	case KVASER_LEAF:
+ 		hwtstamp = kvaser_usb_timestamp48_to_ktime(dev->cfg, cmd->u.leaf.tx_ack.time);
+@@ -1069,6 +1049,14 @@ static void kvaser_usb_leaf_tx_acknowledge(const struct kvaser_usb *dev,
+ 
+ 	spin_lock_irqsave(&priv->tx_contexts_lock, flags);
+ 
++	/* An idle context acknowledges nothing that was sent */
++	if (context->echo_index == dev->max_tx_urbs) {
++		spin_unlock_irqrestore(&priv->tx_contexts_lock, flags);
++		dev_err_ratelimited(&dev->intf->dev,
++				    "Spurious TX acknowledge (tid %u)\n", tid);
++		return;
++	}
++
+ 	skb = priv->can.echo_skb[context->echo_index];
+ 	if (skb)
+ 		skb_hwtstamps(skb)->hwtstamp = hwtstamp;
+@@ -1080,6 +1068,27 @@ static void kvaser_usb_leaf_tx_acknowledge(const struct kvaser_usb *dev,
+ 	netif_wake_queue(priv->netdev);
+ 
+ 	spin_unlock_irqrestore(&priv->tx_contexts_lock, flags);
++
++	/* Sometimes the state change doesn't come after a bus-off event */
++	if (priv->can.restart_ms && priv->can.state == CAN_STATE_BUS_OFF) {
++		struct sk_buff *err_skb;
++		struct can_frame *cf;
++
++		err_skb = alloc_can_err_skb(priv->netdev, &cf);
++		if (err_skb) {
++			cf->can_id |= CAN_ERR_RESTARTED;
++
++			netif_rx(err_skb);
++		} else {
++			netdev_err(priv->netdev,
++				   "No memory left for err_skb\n");
++		}
++
++		priv->can.can_stats.restarts++;
++		netif_carrier_on(priv->netdev);
++
++		priv->can.state = CAN_STATE_ERROR_ACTIVE;
++	}
+ }
+ 
+ static int kvaser_usb_leaf_simple_cmd_async(struct kvaser_usb_net_priv *priv,
+-- 
+2.43.0
+
