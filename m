@@ -1,80 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797284149;
-	b=QPu5UnM4kVTZ7f0pHHTRMUunqR0qSJsd7Tp2LMGelulVoF6hc7h0sOfM6IKZhAP1xtmI
-	 /N87El9eQdLdXNo6yCyzLeBamrePD0Ad7N1VbSmDH1AYLhB2byMCrETgP1K47hOtn+kxv
-	 SO7mXNldZ+8nFSWRkKtmLUlMbW98Z25rSDnnoqOf1PL4L21IH2MfaLVW/cbS4vROHCHqR
-	 PdR4vfGxnREZrEp2vxLTC4RgYUBSrDmdU5FwrvEw/mUN0HMBWSp0e2RZNASlN3IxLR9cN
-	 YrQYQgTOSt9o0u1VizIVXW7CdF0uUxHv243/aVHZuW4/niOWD89zhCUgQla89Tv7cRg==
+	t=1797284152;
+	b=E4JwscQKJkqvU/y095RItTPr084N+gVvGFLgc0rty1CfBgBQIcFekV9Q9SloxdHBqKs/
+	 tm0Br8w1SvF8AgBhdwhW/CTEK4hXGPCHpvftsrEJI58FCIYNnQWyDTQybHbAyvfNIyplf
+	 OYkLpfXhg9l4x3qrmZJV24a6LDZD7xHjKHoCqgaZ/Jv5nPfSTHgutKchthqX8di0n8PjQ
+	 WotSmwHBkHhW6rEptlbAiMiPc65oFfyfCOH2mVFCl47rwkqG3RLntLtgmK8P6GIWGTRbb
+	 Q8cM1YRSH5tR6Mz5CPw6CUKURFz31l8rkUogzHCP/4peXwdYHZcGHjYJ/VT/HQHRz2A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797284149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284152;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ylVIwVRXJ55JjetuAWZffNsq1W87nnqY7CDMHhO9HSA=;
-	b=wSlOdtp/9HNXoh6OKF2n8R8gj4odw2LXhWhGPzYe7F/G9YqejurOksL6S/ALK2XMV3Ps
-	 A/6I/HHOOG5cKcLZZ1lnvnu2s4GKXQQmsMbH+w65gnVTIjLITrX+3FduL0Z830QwLFwhN
-	 6FSre6Z7UWMLUSdEfiL4BJpJNrX/hvTyqbJJxOEokmk8GneTlxCUqQv91Q4ALCWLmBkFg
-	 yDogOKVqXapsS55jhb/c4YYISVLwSv6AodfqWFIlS50saX/l8Ii4F1xCpeXsfjEt7Xpyn
-	 BhF1UtvEigqFSyZUeSXgZ1XBAzoZ9pSaXQY2xYo8SR+9IE87IpUtiAPAzzPyvaV+xEQ==
+	bh=F6P7FSUiHbxBqF00wz70mr7STgxmsLdWeqo1HGbzfgI=;
+	b=etVg3oe5RtoCOEWHHClhKr/QczJGyxLVANy1QU4gVm7ZMIxo65pvs2ltlKxFLg4AbxHu
+	 z255IZCJvMD7lE9F4c6kaG3vHN9etLHjr0Orwq4p2+02PUz0odXUCx9tVC5ytdOArEQWA
+	 8pRRVb9bCuRP1R7N9aKKNDJWBS1uOqfomCfewfXYdHYUdfMY1gwjFBtXGbYW3s3UT1tLA
+	 hoJuDZ4BQRsYXYszJiar3wRZTQrb9rcHKw/0TIH31aW8eqlCJYTjS4R2rfdmcpmM4cJpj
+	 wwcBSwsu77p5WfXly9m6ojFp6d45FY4qQiKrhD8B2Bo/UNk2D1OXKM8pcjd8pZY1USw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=C4JmUWcZ;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=f4IS6blu;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C68D9606A6B0;
-	Mon, 14 Dec 2026 21:35:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C68D9606A6B0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73D4D606A324
+	for <linux-can@vger.kernel.org>; Mon, 14 Dec 2026 21:35:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73D4D606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=C4JmUWcZ
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=f4IS6blu
 Received: from pengutronix.de (p20030102af17cb009ed108b7efa8616a.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:9ed1:8b7:efa8:616a])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id E7159201ACE;
-	Mon, 14 Dec 2026 22:35:42 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 88BB22001F6;
+	Mon, 14 Dec 2026 22:35:38 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797284143;
+	s=20260414; t=1797284138;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ylVIwVRXJ55JjetuAWZffNsq1W87nnqY7CDMHhO9HSA=;
-	b=C4JmUWcZZ5/DhSi2bmwYU0b/zuAwQYa6feOlhB6jEAn8mPgXLW+00yZepASVv6rI2Lr9dU
-	ff4pwdXeQ5jie6C8DGJKiSHGXFDWMEGZFll9Vww+SlmdZ5K/nwNMJEwRd9QO9KilWOmFls
-	f0S9wT/XS90MUyi89LUmKh3z39utEVVxuQ+VMnYOu4uYFIugohf9XQlOMvWLGzoNrxb46W
-	V38vyeEgUcgLmLbWxlue61mx8ObMCtPoPBHYmRlE5pRZgoW/dGmhiJfqvdcXVrQj9kkta8
-	j5rqBkvPlSwImgL4EBu67kM88RbY78HgeSDQp1SWDNLmUM7i0KsO9kBy/F8juQ==
+	bh=F6P7FSUiHbxBqF00wz70mr7STgxmsLdWeqo1HGbzfgI=;
+	b=f4IS6blu96lDxA3L13mIsCbDqPsHbs5Z9xIiRY4EQ02CTArj/xrBm+A8gUH/w9t5HJbysC
+	3SE2dABMXGjpWhXxjCTMRuZTTdYGYrnrLeVth4sMj70q83fXy2Rx4yxNmZgrCwHOJnZlIU
+	kS4Zd84mAYkXSgwjiHfc+aQyHUozOhJ7YWPGUjQV6tyXXROPmu6pWfqOaQwhBdjZz3Y873
+	QzVe2L7SDiDQ/ckOYu2jd3isxapEqGesAiVMvBOFPVNNATtAZuLkT30aHGwhTgPefgzaZy
+	o2IvxjRkTWiiLVuU6KycprvNSbWw1LFs+WapNe+1AaGEaEi6BPk18Exu2PpXzA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797284143;
+	s=20260414; t=1797284138;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ylVIwVRXJ55JjetuAWZffNsq1W87nnqY7CDMHhO9HSA=;
-	b=CEkCwWFSnMOqU7EmJsSJayvLJsqwAakcf6GpLmhhtuVA0S6+CnqAKNd6oGx84l8cmx/TLZ
-	oDrqCp4n3aguq0SZNNjD8xBqon4G5A3XPj8gMOElZ4cFhJdXcNPPCUVIxyvkb1+Y61awVR
-	O7pnpW676bA36crl8nYQhy4WKPubuoxrsxlfEteGR8xbn5SlGuSRCazheL2hCcGFAKSvpE
-	dclX1O00Qg//NKxv3RWyBxDTMLiiXP0E2qA9tUQNepxmeppnWSdwOYpF2vZGDLhYk8BnCU
-	onUufN67dnWBSZMcKO2X5GmUa74i3rOMFNpD4dadmqKK/+UB7/ed0I9Ya+VVpg==
+	bh=F6P7FSUiHbxBqF00wz70mr7STgxmsLdWeqo1HGbzfgI=;
+	b=JE5x/yWqKA6XiJRKCMBqMc1xCRqi36Zcn96QdClRhSJTBjjoYxZj8SUspaed2hvRbndJFF
+	yDfPgvFsoC7dNyzaLL3SfxTb8aSzwhMaqXGFHMMtBEljfdjrw6foThskshY1MoB4zabuo9
+	qBMunKTaJej4vgCDL9pKxAwDKLg6xNglHhAPKbk/8xtjVDfIS7f5kEUHMyozMvDreLoPW7
+	7fxF5nVOoaeJu1Ww/vXcydGf4xrcRgiu0Rrba9QdLPtWA6qn/J9tPsthIKwtE90HNpZDQi
+	hGFosKwHOEatrTBvLfUfiotMIUujRDSnrDIoLfZfEbJu4NKjrK5mROBMZs/Yeg==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797284143; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797284138; a=rsa-sha256;
 	cv=none;
-	b=Wh3UpccUypKvBSpx2weo0gWwlDjPvk7CNlx97uXRq9SHcYbPppzEDtqK3MhflMjd3pmHSP
-	VIsZShPbzAsgTZnVMyQde+NLKrX6bxa15MRRw4CkSugS+IROspox3Q5//d3t6OckYvtB73
-	3khbdXP3mmNpHFLxZFW7a0vt4qjAnBWl5Zf8NCTuC+zLfVtJxa0K2Q2U6YKu4ORuTkzFfQ
-	a/zDo+QNCbY5+YHgMnaXjtre+equoWL5xRVLe23rLW4QZPB4fQbqXr53pILMc4//hubCgb
-	vPOoYpuQnwo2LKc+Q//bYF/rJ9aual+RmRj4Xuf41oTSMw9KMYgtV9yKMCR9AA==
+	b=Y1HKLC3FImYfonQXotAzwCGLLYWWyArG2SWG0+T74P+oXDwiixEx9J5bV3x5+h3Hlm2mgq
+	6BUrF7R+0zt13RMN6nyu3sg+Zg77VToNXrSacbb74gRIvHZlX6jucyT5qNOKn0Ih3YvDy8
+	lhl6IZoZk7IvvAVoyKMymRyQ7HtMx7C2Jna23TrptS3sRqFXadS3vCKhTNaPlU12+BGLNE
+	zgFgcABzPQGIMbGuXMUgTmC6nrp2CPoeEQMdA3bqFevqcF16d5ac9LBt20yUrJBlGOfGoA
+	ztklhbGN7Re8+OMuNS8Z6kQVTa+tCsgiXNaB7VFWZyS4Ih/9JKx+/VrV2O3DTQ==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
-Date: Mon, 14 Dec 2026 22:35:13 +0100
-Subject: [PATCH can-next v3 2/8] can: gs_usb:
- gs_usb_host_frame_header_valid(): drop CAN frames with invalid DLC
+Date: Mon, 14 Dec 2026 22:35:12 +0100
+Subject: [PATCH can-next v3 1/8] can: gs_usb: gs_usb_probe(): fix return
+ value check of gs_make_candev()
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -86,107 +86,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-b4-gs_usb-fixes-part2-v3-2-1844aebdb3da@pengutronix.de>
+Message-Id: <20261214-b4-gs_usb-fixes-part2-v3-1-1844aebdb3da@pengutronix.de>
 References: <20261214-b4-gs_usb-fixes-part2-v3-0-1844aebdb3da@pengutronix.de>
 In-Reply-To: <20261214-b4-gs_usb-fixes-part2-v3-0-1844aebdb3da@pengutronix.de>
 To: Vincent Mailhol <mailhol@kernel.org>, 
  Maximilian Schneider <max@schneidersoft.net>, 
  Wolfgang Grandegger <wg@grandegger.com>
 Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
- Marc Kleine-Budde <mkl@pengutronix.de>, Sashiko <sashiko-bot@kernel.org>, 
- stable@vger.kernel.org
+ Marc Kleine-Budde <mkl@pengutronix.de>, kernel test robot <lkp@intel.com>, 
+ Dan Carpenter <error27@gmail.com>
 X-Mailer: b4 0.17-dev-f0275
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2824; i=mkl@pengutronix.de;
- h=from:subject:message-id; bh=FWTIUIom8ogWtB1uHgz9civMSYF64ylo5EmbYhl5HmU=;
- b=owGbwMvMwCV2xirl17qZay8xnlZLYshWSJTpPjq3xyfE8MJn6Su31qZ/WWcd2fZA7PndN49+q
- dbzvM9/31HKwiDGxSArpsiy9McJRYFAh9LelwmTYOawMoEMYeDiFICJCFYzMhz5tqL/CYeDAbdV
- 6ycvkQruNts57ub3b6oHam76fYZHSJXhf+qG1PVL9WQXqBQXbo8tE1rzdIm+3MS920vaS+79UGi
- I5gcA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1098; i=mkl@pengutronix.de;
+ h=from:subject:message-id; bh=1MPm/yHXImb+A41iYV2rCQk7/DBCYtFL7IiZQ9RJeaI=;
+ b=owGbwMvMwCV2xirl17qZay8xnlZLYshWSJS2WT75/LUFtacz8nav/Zf5+qlF802f1XNKrz1vj
+ Apoj9a43VHKwiDGxSArpsiy9McJRYFAh9LelwmTYOawMoEMYeDiFICJvLvD8Fd86a3rFb17KiMm
+ +a7S+G/SMeF05eazWts9um7MOKH/4bwjI8P6OkZWs70N35f/+lr9zUsolJ1BrV9Zj2+bkNMkwf4
+ 9/7gB
 X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
  fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
-According to the respective CAN standards, the maximum DLC length for
-CAN-CC and CAN-FD frames is 0xf. The later used can_frame_set_cc_len()
-assumes that this limit has been verified.
+As gs_make_candev() never returns a NULL pointer, don't use
+IS_ERR_OR_NULL(), but IS_ERR() to check it's return value.
 
-Add a new function gs_usb_host_frame_header_valid() to validate the header
-of the struct gs_host_frame of the received URB.
-
-Drop CAN frames with DLC > 0xf, print an error message, instead of
-resending the URB directly; first check if the host_frame has the RX
-overflow flag set.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261004-gs_usb-cleanups-and-fixes-v1-0-7b4b06244a77@pengutronix.de
+Reported-by: kernel test robot <lkp@intel.com>
+Reported-by: Dan Carpenter <error27@gmail.com>
+Closes: https://lore.kernel.org/r/20261130164854.GxDvgW5x-lkp@intel.com/
 Fixes: d08e973a77d1 ("can: gs_usb: Added support for the GS_USB CAN devices")
-Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261201-b4-gs-usb_fix-return-value-check-v1-1-693511dd12b0@pengutronix.de
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/usb/gs_usb.c | 37 ++++++++++++++++++++++++++++++++++++-
- 1 file changed, 36 insertions(+), 1 deletion(-)
+ drivers/net/can/usb/gs_usb.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-index 56325a38875c..7bfe043337ef 100644
+index a09cef3491bc..56325a38875c 100644
 --- a/drivers/net/can/usb/gs_usb.c
 +++ b/drivers/net/can/usb/gs_usb.c
-@@ -267,7 +267,7 @@ struct canfd_quirk {
- #define GS_HOST_FRAME_ECHO_ID_RX 0xffffffff
+@@ -1625,7 +1625,7 @@ static int gs_usb_probe(struct usb_interface *intf,
+ 		struct gs_can *dev;
  
- struct gs_host_frame {
--	struct_group(header,
-+	struct_group_tagged(gs_host_frame_header, header,
- 		u32 echo_id;
- 		__le32 can_id;
+ 		dev = gs_make_candev(i, intf, &dconf);
+-		if (IS_ERR_OR_NULL(dev)) {
++		if (IS_ERR(dev)) {
+ 			/* save error code to return later */
+ 			rc = PTR_ERR(dev);
  
-@@ -629,6 +629,38 @@ gs_usb_get_minimum_rx_length(const struct gs_can *dev, const struct gs_host_fram
- 	return minimum_length;
- }
- 
-+static bool gs_usb_host_frame_header_valid(const struct gs_can *dev,
-+					   const struct gs_host_frame_header *header)
-+{
-+	struct net_device *netdev = dev->netdev;
-+	struct net_device_stats *stats = &netdev->stats;
-+	bool valid = true;
-+
-+	if (!(header->echo_id == GS_HOST_FRAME_ECHO_ID_RX))
-+		return true;
-+
-+	/* check for RX'ed (non-echo) CAN frames */
-+
-+	if (header->can_dlc > CAN_MAX_RAW_DLC) {
-+		/* check for max CAN-CC and CAN-FD DLC at the same time, they are both 0xf */
-+		BUILD_BUG_ON(CAN_MAX_RAW_DLC != CANFD_MAX_DLC);
-+
-+		stats->rx_length_errors++;
-+
-+		if (net_ratelimit())
-+			netdev_err(netdev,
-+				   "out of range DLC (can_dlc=%u, max_can_dlc=%u)\n",
-+				   header->can_dlc, CAN_MAX_RAW_DLC);
-+
-+		valid = false;
-+	}
-+
-+	if (!valid)
-+		stats->rx_errors++;
-+
-+	return valid;
-+}
-+
- static void gs_usb_receive_bulk_callback(struct urb *urb)
- {
- 	struct gs_usb *parent = urb->context;
-@@ -685,6 +717,9 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
- 	if (!netif_running(netdev))
- 		goto resubmit_urb;
- 
-+	if (!gs_usb_host_frame_header_valid(dev, &hf->header))
-+		goto check_overflow;
-+
- 	minimum_length = gs_usb_get_minimum_rx_length(dev, hf, &data_length);
- 	if (urb->actual_length < minimum_length) {
- 		stats->rx_errors++;
 
 -- 
 2.53.0
