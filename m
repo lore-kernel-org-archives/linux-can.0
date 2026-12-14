@@ -1,58 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797285073;
-	b=28hn6WTxFMOpmMlWeskeI4s+jqF5fhReYPk1lIiUbi3UbLK8EYZESmkbc9MU16uBx/6H
-	 vgtYt6pDOqYWzvXER2wPWol3xNLvtYppJUFW8AQ+OL2dqjtd/TVyCe9WfQ0pevadWmY0H
-	 Mxf9+vKHuekWrdsz/RUuSO5hZ/kJsJnwuaQFmBkfVp3VeE1zDq2uv71lcKiqBBNNQC8JX
-	 z7g2m0vQLEyNRNQ6k5hEIi9awG6r3yXyHUFyGcEOLt4gJ5iFET/9wN+U4O20LVXUHCkqS
-	 DU4pPcmpQVFLJ/tcAVnWbvEOGrP7jmXUczqN1dKMta8/mFgP9/MJM8pXdxkECT5y60Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797285073;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=YfHcfT4yIrxT8o+dW3A4BouhJI0j7M9vBzr+oXyoEn0=;
-	b=v+C8VSpIozfwf2hYtVmqea5/DIBiOznc2WhKDAGqd8TiaRQ+95FmXUusYNjOup1fuWaR
-	 HdU81ZMbLEPPYzbRTq1ExNJFM1jpKUZMnXgM3i+llVskweF5gy1NxyfoNZbGosFDz1RON
-	 Qw8bxlUXVP6P1jb0L3WWF7il5Ub51rgMm10ttFVFXGRNlSnd7ENuDBxj8LEp1v1QeytLi
-	 uryC1cvDRRa0ZWOvMEABSpziUOaXq6mS6rnsIfqiMvX8P1FwnYHeSqnAcwwkRFIQ3OYU4
-	 1F49Xeo/eg2BIAz72rDiXYh7vsyvFI5YXXbjJSZwTo7pPVbELWqWR5Pa+j66GnLvnfg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dk8SF4Ux;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797285363;
+	b=QJq5+6wS4aGKmN06HDvssGZybOd5c9QfbWa1sle7J11XDtTQFd6LdIHAKQ7DZ1QO3pAy
+	 I5cq5z4AuwotzNicMUre6rsLMG7CE2Jz+xhIpaaluHRFr7eS2MiqRAjYFMwjOxoSjhbMv
+	 m7t2ZOWq1VbbYk3r2goUyPIswTGwY0cbZNqz2YLkObNl8ZRco8Zos0WD6K+nebOA+GamD
+	 NdYc4T1YYN5WaOJxrISXy0hpBOaI/FPsiqlsDPmAm7xrdO84RSm6B3sEdkPrO65qm0ePI
+	 Rv89Ot21WxDwCBaSsqehSWep8lm1IhoWxLIzy3N+sXbFons+BcYDYEhsOykkS9sCzBw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797285363;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=nIhLijbQXtqI/zTbTkDw2W/MJNRVfnJZFZzikSCEy28=;
+	b=z69c5+28gCSAVQg3OZujcC5gVUHQ6IJjaGxHqZbpWS5IT2vQraHCsGeUbTQQ1xLlEeEs
+	 AkBcNb4zH86XsOw2WPUSw1fLQ6TpjywWHqh2y6opvsSucmnePBdGFXLTKQCoYpToPoB4p
+	 lupPfmxV5BQuV01TRD0x4YiQJaUsr6BMr9y5KU/c5l1IcIBa7I3tix7jFxhQ65Alh9+jV
+	 AQipuTI6AleJSZaRB7e92Wrpv+JGGPheRQNMaS5I4UCuS0hxuF6gt80BFCpzZ9j/u0pYY
+	 UIekXohbXXqp2jW4y8msDhl8BNvnI6UmBkpqwQaxf0cSqkTDaj37o/gOp7QOh8BX5Rg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=emoM7isb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C74D1606A31D
-	for <linux-can@vger.kernel.org>; Mon, 14 Dec 2026 21:51:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F86606A31D
+	for <linux-can@vger.kernel.org>; Mon, 14 Dec 2026 21:56:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77F86606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dk8SF4Ux
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CA311F01564;
-	Mon, 14 Dec 2026 21:51:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797285073;
-	bh=YfHcfT4yIrxT8o+dW3A4BouhJI0j7M9vBzr+oXyoEn0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Dk8SF4UxzisgjSDIjkggwSsP8PDT0uIliUhPuYcInZyXvSYI0sYcDaYtC2vIAmUPb
-	 JyQw3zibDCbm9MoyiaS7pxREZbWazgi/vnL4XEEc16SrAVau7etD/dcC3m/PLh0pGV
-	 uVwHLgRDsyF3BpTqA7rHVlBKDbIORDTW33isEVSV4TU7+zVklo/Vs6g6Y6TkzdVuAD
-	 0YFZMOkEaBlmh5fZkH0BCa0+kufYQJfpNAEwQPsgUHO/7Lu8UBHQJhl4CWOxpahlYd
-	 fMegE06AGfWyk42QuWRGFx5A4tAQkZFbjiKLazYZhxiX3NIKYLEMQMBwYs9xvAFx5T
-	 mC9RpkVlvR67w==
-Message-ID: <sashiko-outbox-269513@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH can-next v3 8/8] can: gs_usb:
- gs_usb_host_frame_header_valid(): drop invalid CAN error frames
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marc Kleine-Budde" <mkl@pengutronix.de>
-Cc: linux-can@vger.kernel.org, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
- Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261214-b4-gs_usb-fixes-part2-v3-8-1844aebdb3da@pengutronix.de>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=emoM7isb
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id A1041201EB5;
+	Mon, 14 Dec 2026 22:55:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797285355;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nIhLijbQXtqI/zTbTkDw2W/MJNRVfnJZFZzikSCEy28=;
+	b=emoM7isbwjDBjEDM7t15bUS0OENIqt4PYjzBEq7Euoksrr7PX/oKsB5bJKlyWSbfLAGO04
+	sqQ0xC2hQkl+8CSBF+J/VVyguFDFi3Y6rbegndhz5xRvPk3fl3IsJTTju5LocQbJOglY3F
+	p+dPM1S1adPWohzTKIWOsenEhZjCSzWFPEIUE3fztUOUQaEjFSFdlpbVFaqUcRvvz6d7gu
+	+CBcnPxKA18PLvmEa2Gy+NZzdBCADO+Dkq9EW1SaNZ6z076VqvLo3Msq4H7DSobeJTWumv
+	xqtFI9IX5U2P71/zH8DlomOci2NkgIrxPVEsIVx9ddtpZuXv5drq9o54sHVb9Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797285355;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nIhLijbQXtqI/zTbTkDw2W/MJNRVfnJZFZzikSCEy28=;
+	b=Je7WjXhahxZxCtow0t4lAiuDL04vjRuK/ooPGCPiH33wmDK6ieheCurZ++7NRNfZqwLvp+
+	lhPDBql2n8cfPwGPeucP8j89n2ypjiu0pUN7EjWEnQ3fWfER/h3q0ijvBksZSc6f/r+OkC
+	643mf7S8UKRkH3sxGmssUNZaKZX5+eNWRFHErnfT48DMljDWy2dgpZHDhgwF8DRbyjvDic
+	1pwGm6SittewldRfGNYRlNAO+5zyZ81kfRfW6YpJxK4v54fDbQU8rVSev9hXLKvB6Q6c1h
+	UYhuYgN91bKMY0FCmKDQBKHhHE9d49pcsTT/e8bt19BJXlT8EeFVNW3ig4Z3dA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797285355; a=rsa-sha256;
+	cv=none;
+	b=X4KjAp/4z+nI3b/4EpeBWI1IM5Bm9n6mX6x9XgTGBZcSBKuMh43TdzIUQq5Gsqe4vM8BhX
+	+T6FaIl3IhSERRwN1QE+nimV8/cRa8NLJXCoybgrKbPSZBUkDkk6xz72Mgl5wrJOIzbJ2Y
+	EJ9lMiNeCedLS1BbRX/D1on2zPG7HS1LLBODwyHM9J6uB3QxwFbmxLgF7Ea7ElYGCRRSaJ
+	GveQvPb92mNdOhClD2AJfyJrzvdlJPN1LWHdGL4ib8UqdYLptfcEtP5lWZmOxIby/TghW6
+	AHyJawb3V09gnlkw51lnNxW8j61B8xGouFc73+1R1QfGAjRP+Qs+R/B1uz1AxA==
+Date: Mon, 14 Dec 2026 22:55:55 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: sashiko-bot@kernel.org
+Cc: linux-can@vger.kernel.org, Oliver Hartkopp <socketcan@hartkopp.net>, 
+	Vincent Mailhol <mailhol@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>
+Subject: Re: [PATCH can-next v3 2/8] can: gs_usb:
+ gs_usb_host_frame_header_valid(): drop CAN frames with invalid DLC
+Message-ID: <20261214-cunning-auspicious-taipan-967d51-mkl@pengutronix.de>
 References: <20261214-b4-gs_usb-fixes-part2-v3-0-1844aebdb3da@pengutronix.de>
- <20261214-b4-gs_usb-fixes-part2-v3-8-1844aebdb3da@pengutronix.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ <20261214-b4-gs_usb-fixes-part2-v3-2-1844aebdb3da@pengutronix.de>
+ <sashiko-outbox-269504@kernel.org>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -62,124 +89,46 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 21:51:12 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="hh6yryicr5veynqq"
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-269504@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] can: gs_usb: OOB and uninitialized read in
-  gs_usb_set_timestamp() on overflow
-- [High] can: gs_usb: missing return NULL in gs_usb_get_gs_can() causes
-  close UAF race
---
 
-commit 61f420f13efa6bef61585d618315d7689b0358cf
-Author: Marc Kleine-Budde <mkl@pengutronix.de>
+--hh6yryicr5veynqq
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH can-next v3 2/8] can: gs_usb:
+ gs_usb_host_frame_header_valid(): drop CAN frames with invalid DLC
+MIME-Version: 1.0
 
-can: gs_usb: gs_usb_host_frame_header_valid(): drop invalid CAN error frames
+On 14.12.2026 21:43:02, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] can: gs_usb: OOB read in gs_usb_receive_bulk_callback() on
+>   invalid DLC
 
-This commit rejects RX CAN error frames that have CAN_RTR_FLAG or
-GS_CAN_FLAG_FD set in gs_usb_host_frame_header_valid(), logging a
-ratelimited error and jumping to the overflow check in
-gs_usb_receive_bulk_callback().
+pw-bot: cr
 
-> diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-> index 6d50abfec9c88..eddc3b90a8cdb 100644
-> --- a/drivers/net/can/usb/gs_usb.c
-> +++ b/drivers/net/can/usb/gs_usb.c
-> @@ -697,6 +697,22 @@ static bool gs_usb_host_frame_header_valid(const str=
-uct gs_can *dev,
->  				   header->can_dlc, CAN_MAX_RAW_DLC);
-> =20
->  		valid =3D false;
-> +	} else if (header->can_id & cpu_to_le32(CAN_ERR_FLAG)) {
-> +		if (header->can_id & cpu_to_le32(CAN_RTR_FLAG)) {
-> +			if (net_ratelimit())
-> +				netdev_err(netdev,
-> +					   "invalid RTR flag in CAN error frame\n");
-> +
-> +			valid =3D false;
-> +		}
-> +
-> +		if (header->flags & GS_CAN_FLAG_FD) {
-> +			if (net_ratelimit())
-> +				netdev_err(netdev,
-> +					   "invalid CAN-FD flag in CAN error frame\n");
-> +
-> +			valid =3D false;
-> +		}
->  	}
-> =20
->  	if (!valid)
-
-[Severity: High]
-Can returning false here cause an out-of-bounds read in
-gs_usb_set_timestamp() when GS_CAN_FLAG_OVERFLOW is also set?
-
-In gs_usb_receive_bulk_callback(), a false return from
-gs_usb_host_frame_header_valid() jumps straight to check_overflow before
-gs_usb_get_rx_data_length() verifies urb->actual_length.  When
-GS_CAN_FLAG_OVERFLOW is set and GS_CAN_FEATURE_HW_TIMESTAMP is enabled,
-check_overflow calls gs_usb_rx_offload() -> gs_usb_set_timestamp():
-
-drivers/net/can/usb/gs_usb.c:gs_usb_set_timestamp() {
-	...
-	if (hf->flags & GS_CAN_FLAG_FD)
-		timestamp =3D le32_to_cpu(hf->canfd_ts->timestamp_us);
-	else
-		timestamp =3D le32_to_cpu(hf->classic_can_ts->timestamp_us);
-	...
-}
-
-On a Classic-CAN-only device with hardware timestamps, parent->hf_size_rx
-is only 24 bytes (struct_size(hf, classic_can_ts, 1)).  An invalid error
-frame with GS_CAN_FLAG_FD | GS_CAN_FLAG_OVERFLOW therefore reads
-hf->canfd_ts->timestamp_us at offsets 76..79, 52 bytes past the RX URB
-buffer.
-
-Even when parent->hf_size_rx is large enough, a short bulk IN URB (as
-small as 12 bytes) rejected by gs_usb_host_frame_header_valid() or
-gs_usb_get_rx_data_length() reads uninitialized or stale kmalloc memory
-past urb->actual_length into the hardware timestamp.  Should invalid or
-short frames skip hardware timestamping or jump to resubmit_urb instead?
-
-[Severity: High]
-Is a return NULL missing in gs_usb_get_gs_can() (from commit "can: gs_usb:
-gs_usb_get_gs_can(): consolidate validation of struct gs_can") when the
-netdev is not present or not running?
-
-drivers/net/can/usb/gs_usb.c:gs_usb_get_gs_can() {
-	...
-	if (!netif_device_present(netdev) || !netif_running(netdev))
-		netdev->stats.rx_dropped++;
-
-	return dev;
-}
-
-Because this falls through and returns dev, gs_usb_receive_bulk_callback()
-keeps processing frames for a stopped or closing channel on a multi-channel
-device while another channel keeps parent->rx_submitted active:
-
-CPU0 (URB callback)               CPU1 (ifdown)
-gs_usb_receive_bulk_callback()    gs_can_close()
-  gs_usb_get_gs_can()
-    !netif_running(netdev)
-    returns dev
-  gs_get_tx_context()
-  skb =3D dev->can.echo_skb[id]
-                                    atomic_set(&dev->active_tx_urbs, 0)
-                                    reset dev->tx_context[]
-                                    can_rx_offload_disable()
-                                    close_candev()
-                                      can_flush_echo_skb() (frees skb)
-  gs_usb_get_echo_skb(dev, skb, ...)
-    gs_usb_set_timestamp()  <-- use-after-free
-  atomic_dec(&dev->active_tx_urbs)  <-- underflows below 0
-  netif_wake_queue(netdev)
-
-This races with close_candev() for a use-after-free or double free of
-echo_skb, underflows active_tx_urbs, and can also queue RX SKBs onto a
-disabled can_rx_offload instance or overwrite CAN_STATE_STOPPED.
+Will fix,
+Marc
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-b4-gs_usb-=
-fixes-part2-v3-0-1844aebdb3da@pengutronix.de?part=3D8
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--hh6yryicr5veynqq
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayBl6QAKCRDMOmT6rpmt
+0m3LAP44pYDy0gviaKfghWIUFtnBoppHXWbp0WjV5yku+3vyUgD/ah/qfsHbPHNY
+GB8U/znq7SiCLtt1L3gpf7eiMBbJ0QY=
+=xmYB
+-----END PGP SIGNATURE-----
+
+--hh6yryicr5veynqq--
