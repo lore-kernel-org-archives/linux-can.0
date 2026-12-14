@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236556;
-	b=F6fPCd1rrH0RnvBA5tj89CqL6aLEtcz7PBEd32hwnQ5mjxSpNwwqLxzk6C9rVYGXWyxr
-	 2pz+dwHKPoLQQPCU1ZSjI9gVxRAoWa8fAAWwbu+m5TS8bG/pUGM/IpPaxbuGDd//rAku2
-	 jka2Q61Ryo+aZrRGRnBKwVntUeL+EsThCDAE06zdAvSs9rjGqhKCRJYOvLJiZYTvQy828
-	 T8TK0RJV6bXkxA8l+3CVe9tJ/caZhp/egOmzu9dt6vq7qjLQxEUP5KX8zLqa/knd+6UB/
-	 240tdJAYQjOTKAjAxtpVge/M7TUfOxC5nt/trltlKKth3FE75isLXzd65dM8WcbMa9Q==
+	t=1797237815;
+	b=QQsYPUGLIOwY5vDeJ/YD+QxW/IoCB24visaFo86d9QrXNRHnLSHKagRNlS00d2CZOxv5
+	 0BeV9loWu7b9I9FM6C0stFn8F1xHsb8IvVkcGLSYXwsxH3d1z2LKU6cZ8meSqXdd3xEoo
+	 Z8W6RkrrghqVhd1lSEiK+by4W3Wlgs96J3MJQ3XmO+dr2vyR3SZYAqV5NWZo+GtxbvdIn
+	 tyV2gPFEn2w0//8RkiCEhxlze3sER+sMZbF9JmqZDUtwwBBNy34mrunfi64kU3YEo3nnx
+	 lTfagXHCQ2j3b8AgEYdoG4G00h6cKkMXTxduvP6aM8z48odAP98ad9iZzeNDPhRseLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236556;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9BfUzRlD50N7tV16WjKyx0GGTepMi4eBpemo56+mfoA=;
-	b=nX3Z+mr1D7WYeNL40smzHxKeiI3rez0bGbv4zAglUgmOZQMisyB+ieea+UuhwMDOkzYD
-	 vHdP1V/rmLK+ynmBkeQgY3G2CST8o5yS/NTE4xUpO37KwaHR6XH7g9C3V5+p72f3a0Pdg
-	 70XIKE1ntPVDXtPeZ16fWRi9Qm7ZczPBOehPVgh+04VM6C0iTxQpBIRh6TTz3IW5ofC+y
-	 wKhhBwiv2p06liuovDpIfoXWTNyh9GwWrfHtMxHwsgxEAI0Cwh4R0apF+bLham+wIsph9
-	 NDoXtVohJfDXsUZzu/NUmg62n0YqhR43QxV55WqHt6w4x14xXHg+7xPrKBXjjoOPwsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237815;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=OkwzMXddxu1kyxcxg0XjWmitD2DHLdJX6dBF4Ik4mvQ=;
+	b=dO8FV7VwetR9X1Rx5Bww9QeLKkFCpxt/AQ3YTpCeNLISoRtUlHd/jpMMfUARX0k1J22F
+	 GBYYjK+tSocNjlfCUhVCsPjwPVjCRCspPYn/pqyjjBCEvQgKqwyHf7nk2g3MsszPgJxVl
+	 RZqDKGN54afd1ddgk+4g7UgM9HUNTAcN+/OsZE9fA4MiOeuz9QmtXKxJAeBnsxHZIccYN
+	 lTncK2a2yKhz/IEcA0YLEx28GGs3D71LhRB++4r5G4TGprSRwbZxCxpOcpdnGz/TKacPh
+	 5zdz+z05+VzLzarxI04yooBnvivm9zCHKqs2H2q/NreRhNFCUKuDJM3EuQ2CQRLhggQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=ZIMTrdAS;
-	arc=none smtp.remote-ip=115.124.28.218
-Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TAfXokDH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C1A4606A339;
-	Mon, 14 Dec 2026 08:22:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C1A4606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB44606A68E
+	for <linux-can@vger.kernel.org>; Mon, 14 Dec 2026 08:43:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=ZIMTrdAS
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797236552; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=9BfUzRlD50N7tV16WjKyx0GGTepMi4eBpemo56+mfoA=;
-	b=ZIMTrdASEj11UuoR5uRv98ED/OF9BfFVkvV5YpoIY2xPYjtG2YH2n0f0OoMKUGl8OTIson7qyE3Sw51UGmZ3Zf2sXiDSZSTUkJ0UILG1Ue+JOJbbdY02vU5Cz1Lp+XjNfK1jpA9V2YPGSec1/92qSYdwA4r2QvYGAnF8Uovleqk=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0274135-0.00799266-0.964594;FP=792491851407573172|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kNOAFjL_1797236551;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kNOAFjL_1797236551 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 16:22:32 +0800
-From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>
-Cc: linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] can: kvaser_usb: reject TX acknowledges for idle contexts
-Date: Mon, 14 Dec 2026 16:22:31 +0800
-Message-ID: <20261214082231.52693-1-zhugl3@xiaopeng.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211090612.1807248-1-zhugl3@xiaopeng.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TAfXokDH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C0FA1F01563;
+	Mon, 14 Dec 2026 08:43:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797237814;
+	bh=OkwzMXddxu1kyxcxg0XjWmitD2DHLdJX6dBF4Ik4mvQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TAfXokDHdnKyLJimWzSGWqYp2dqeATfQIHp/T7n/sSg9IRhX2BzFWUu5Ho9IPO+Lo
+	 WiHv1bTMwVrlRs2TI7hBaKv63F23Of+1QVF6cndQkkU4FEqc0/HBM3sGkbWxxItpxq
+	 lIbsuivFEMPehQWTalbG6xBEiAwJhVRE6NHT54qlbphe3T8Od7xlA7OpHXQETrGEO0
+	 j7PEMVQrd6w0bOJVlxyZOy6xNV0uHIrbzG+e1wQ3s2ZtpahEnmYxmsI1FJeYpGa4tu
+	 ozfI555qhqqnMGL0QbYvo3ymZ5+Bb8WjavW86SYSBEoV5k8ddRSf4BPbgt4rYbXcGO
+	 HR35uwuCuLQng==
+Message-ID: <sashiko-outbox-268143@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] can: kvaser_usb: reject TX acknowledges for idle
+ contexts
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Guanglei Zhu" <zhugl3@xiaopeng.com>
+Cc: linux-can@vger.kernel.org, "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver
+ Hartkopp" <socketcan@hartkopp.net>, "Vincent Mailhol" <mailhol@kernel.org>, "Oleksij
+ Rempel" <o.rempel@pengutronix.de>
+In-Reply-To: <20261214082231.52693-1-zhugl3@xiaopeng.com>
 References: <20261211090612.1807248-1-zhugl3@xiaopeng.com>
+ <20261214082231.52693-1-zhugl3@xiaopeng.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -62,179 +63,177 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 14 Dec 2026 08:43:34 +0000
 
-Both acknowledge handlers pick their context from an id the device puts in
-the message:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] can: kvaser_usb: inverted bus-off recovery order in leaf TX
+  acknowledge
+- [Low] can: kvaser_usb: inverted one-shot order in
+  kvaser_usb_hydra_tx_acknowledge()
+--
 
-        context = &priv->tx_contexts[tid % dev->max_tx_urbs];
+commit 2bcca6889b68e9ffe8ba194f8a6602ef0551e2ab
+Author: Guanglei Zhu <zhugl3@xiaopeng.com>
 
-and then read priv->can.echo_skb[context->echo_index] before anything
-checks that the context is in flight.  An idle context keeps
-echo_index == dev->max_tx_urbs, which is one past the last echo_skb slot
-allocated by alloc_candev(), so an acknowledge carrying an id that was
-never submitted reads a pointer past the end of the device private area,
-and writes the hardware timestamp through it when it is not NULL.
+can: kvaser_usb: reject TX acknowledges for idle contexts
 
-can_get_echo_skb() does reject the out of range index, but the direct
-dereference happens first.  Drop such acknowledges instead of using them.
+This commit drops TX acknowledges for idle contexts in the hydra and leaf
+kvaser_usb handlers before indexing priv->can.echo_skb[], and moves
+one-shot failure handling and bus-off restart handling after the lock.
 
-The check comes before anything else the handlers do for an acknowledge:
-on hydra the one shot failure handling, which injects a CAN error frame
-and counts a TX error, and on leaf the bus-off restart handling, which
-reports a restart and returns the interface to the error active state.
-Neither belongs to an acknowledge for a frame that was never sent.
+> diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c b/drivers/=
+net/can/usb/kvaser_usb/kvaser_usb_hydra.c
+> index 687911d764ded..a62a9aae5c801 100644
+> --- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
+> +++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
+> @@ -1195,24 +1195,20 @@ static void kvaser_usb_hydra_tx_acknowledge(const=
+ struct kvaser_usb *dev,
+>  	if (!netif_device_present(priv->netdev))
+>  		return;
+> =20
+> -	if (cmd->header.cmd_no =3D=3D CMD_EXTENDED) {
+> -		struct kvaser_cmd_ext *cmd_ext =3D (struct kvaser_cmd_ext *)cmd;
+> -		u32 flags =3D le32_to_cpu(cmd_ext->tx_ack.flags);
+> -
+> -		if (flags & (KVASER_USB_HYDRA_CF_FLAG_OSM_NACK |
+> -			     KVASER_USB_HYDRA_CF_FLAG_ABL)) {
+> -			kvaser_usb_hydra_one_shot_fail(priv, cmd_ext);
+> -			one_shot_fail =3D true;
+> -		}
+> -
+> -		is_err_frame =3D flags & KVASER_USB_HYDRA_CF_FLAG_TX_ACK &&
+> -			       flags & KVASER_USB_HYDRA_CF_FLAG_ERROR_FRAME;
+> -	}
+> =20
+>  	context =3D &priv->tx_contexts[transid % dev->max_tx_urbs];
+> =20
+>  	spin_lock_irqsave(&priv->tx_contexts_lock, irq_flags);
+> =20
+> +	/* An idle context acknowledges nothing that was sent */
+> +	if (context->echo_index =3D=3D dev->max_tx_urbs) {
+> +		spin_unlock_irqrestore(&priv->tx_contexts_lock, irq_flags);
+> +		dev_err_ratelimited(&dev->intf->dev,
+> +				    "Spurious TX acknowledge (transid %u)\n",
+> +				    transid);
+> +		return;
+> +	}
+> +
+>  	skb =3D priv->can.echo_skb[context->echo_index];
+>  	if (skb)
+>  		skb_hwtstamps(skb)->hwtstamp =3D kvaser_usb_hydra_ktime_from_cmd(dev->=
+cfg, cmd);
+> @@ -1223,6 +1219,20 @@ static void kvaser_usb_hydra_tx_acknowledge(const =
+struct kvaser_usb *dev,
+> =20
+>  	spin_unlock_irqrestore(&priv->tx_contexts_lock, irq_flags);
+> =20
+> +	if (cmd->header.cmd_no =3D=3D CMD_EXTENDED) {
+> +		struct kvaser_cmd_ext *cmd_ext =3D (struct kvaser_cmd_ext *)cmd;
+> +		u32 flags =3D le32_to_cpu(cmd_ext->tx_ack.flags);
+> +
+> +		if (flags & (KVASER_USB_HYDRA_CF_FLAG_OSM_NACK |
+> +			     KVASER_USB_HYDRA_CF_FLAG_ABL)) {
+> +			kvaser_usb_hydra_one_shot_fail(priv, cmd_ext);
+> +			one_shot_fail =3D true;
+> +		}
+> +
+> +		is_err_frame =3D flags & KVASER_USB_HYDRA_CF_FLAG_TX_ACK &&
+> +			       flags & KVASER_USB_HYDRA_CF_FLAG_ERROR_FRAME;
+> +	}
 
-Fixes: 8a52e5a0361f ("can: kvaser_usb: leaf: Add hardware timestamp support to leaf based devices")
-Fixes: d920dd289ee5 ("can: kvaser_usb: hydra: Set hardware timestamp on transmitted packets")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
----
- .../net/can/usb/kvaser_usb/kvaser_usb_hydra.c | 36 +++++++++-----
- .../net/can/usb/kvaser_usb/kvaser_usb_leaf.c  | 49 +++++++++++--------
- 2 files changed, 52 insertions(+), 33 deletions(-)
+[Severity: Low]
+Does moving kvaser_usb_hydra_one_shot_fail() after spin_unlock_irqrestore()
+invert the event order on failed one-shot transmissions?
 
-Check the context before the one shot failure handling (hydra) and before
-the bus-off restart handling (leaf) instead of after them.  In v1 a
-spurious acknowledge no longer indexed the echo queue, but it still
-injected an error frame, counted a TX error and recovered the interface
-from bus-off.
+Previously, kvaser_usb_hydra_one_shot_fail() delivered the CAN_ERR_BUSERROR
+frame and updated stats->tx_errors and arbitration_lost before
+can_get_echo_skb() echoed the transmitted frame via netif_rx() and
+netif_wake_queue() woke the TX queue.  With this change, SocketCAN
+listeners receive the echoed frame before the error frame, and the TX queue
+wakes before the error counters are updated.
 
-Compiled in an x86-64 allmodconfig build (zero warnings).  The order of the side effects was checked with a userspace model of both handlers; the USB device itself was not exercised at runtime.
+Popping the echoed skb with __can_get_echo_skb() under tx_contexts_lock and
+delivering it after one-shot failure handling would preserve the original
+order while still rejecting idle contexts first.
 
-diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c b/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
-index 687911d76..a62a9aae5 100644
---- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
-+++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
-@@ -1195,24 +1195,20 @@ static void kvaser_usb_hydra_tx_acknowledge(const struct kvaser_usb *dev,
- 	if (!netif_device_present(priv->netdev))
- 		return;
- 
--	if (cmd->header.cmd_no == CMD_EXTENDED) {
--		struct kvaser_cmd_ext *cmd_ext = (struct kvaser_cmd_ext *)cmd;
--		u32 flags = le32_to_cpu(cmd_ext->tx_ack.flags);
--
--		if (flags & (KVASER_USB_HYDRA_CF_FLAG_OSM_NACK |
--			     KVASER_USB_HYDRA_CF_FLAG_ABL)) {
--			kvaser_usb_hydra_one_shot_fail(priv, cmd_ext);
--			one_shot_fail = true;
--		}
--
--		is_err_frame = flags & KVASER_USB_HYDRA_CF_FLAG_TX_ACK &&
--			       flags & KVASER_USB_HYDRA_CF_FLAG_ERROR_FRAME;
--	}
- 
- 	context = &priv->tx_contexts[transid % dev->max_tx_urbs];
- 
- 	spin_lock_irqsave(&priv->tx_contexts_lock, irq_flags);
- 
-+	/* An idle context acknowledges nothing that was sent */
-+	if (context->echo_index == dev->max_tx_urbs) {
-+		spin_unlock_irqrestore(&priv->tx_contexts_lock, irq_flags);
-+		dev_err_ratelimited(&dev->intf->dev,
-+				    "Spurious TX acknowledge (transid %u)\n",
-+				    transid);
-+		return;
-+	}
-+
- 	skb = priv->can.echo_skb[context->echo_index];
- 	if (skb)
- 		skb_hwtstamps(skb)->hwtstamp = kvaser_usb_hydra_ktime_from_cmd(dev->cfg, cmd);
-@@ -1223,6 +1219,20 @@ static void kvaser_usb_hydra_tx_acknowledge(const struct kvaser_usb *dev,
- 
- 	spin_unlock_irqrestore(&priv->tx_contexts_lock, irq_flags);
- 
-+	if (cmd->header.cmd_no == CMD_EXTENDED) {
-+		struct kvaser_cmd_ext *cmd_ext = (struct kvaser_cmd_ext *)cmd;
-+		u32 flags = le32_to_cpu(cmd_ext->tx_ack.flags);
-+
-+		if (flags & (KVASER_USB_HYDRA_CF_FLAG_OSM_NACK |
-+			     KVASER_USB_HYDRA_CF_FLAG_ABL)) {
-+			kvaser_usb_hydra_one_shot_fail(priv, cmd_ext);
-+			one_shot_fail = true;
-+		}
-+
-+		is_err_frame = flags & KVASER_USB_HYDRA_CF_FLAG_TX_ACK &&
-+			       flags & KVASER_USB_HYDRA_CF_FLAG_ERROR_FRAME;
-+	}
-+
- 	if (!one_shot_fail && !is_err_frame) {
- 		struct net_device_stats *stats = &priv->netdev->stats;
- 
-diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c b/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
-index 909d0e919..4b96e3601 100644
---- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
-+++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
-@@ -1038,26 +1038,6 @@ static void kvaser_usb_leaf_tx_acknowledge(const struct kvaser_usb *dev,
- 
- 	context = &priv->tx_contexts[tid % dev->max_tx_urbs];
- 
--	/* Sometimes the state change doesn't come after a bus-off event */
--	if (priv->can.restart_ms && priv->can.state == CAN_STATE_BUS_OFF) {
--		struct sk_buff *err_skb;
--		struct can_frame *cf;
--
--		err_skb = alloc_can_err_skb(priv->netdev, &cf);
--		if (err_skb) {
--			cf->can_id |= CAN_ERR_RESTARTED;
--
--			netif_rx(err_skb);
--		} else {
--			netdev_err(priv->netdev,
--				   "No memory left for err_skb\n");
--		}
--
--		priv->can.can_stats.restarts++;
--		netif_carrier_on(priv->netdev);
--
--		priv->can.state = CAN_STATE_ERROR_ACTIVE;
--	}
- 	switch (dev->driver_info->family) {
- 	case KVASER_LEAF:
- 		hwtstamp = kvaser_usb_timestamp48_to_ktime(dev->cfg, cmd->u.leaf.tx_ack.time);
-@@ -1069,6 +1049,14 @@ static void kvaser_usb_leaf_tx_acknowledge(const struct kvaser_usb *dev,
- 
- 	spin_lock_irqsave(&priv->tx_contexts_lock, flags);
- 
-+	/* An idle context acknowledges nothing that was sent */
-+	if (context->echo_index == dev->max_tx_urbs) {
-+		spin_unlock_irqrestore(&priv->tx_contexts_lock, flags);
-+		dev_err_ratelimited(&dev->intf->dev,
-+				    "Spurious TX acknowledge (tid %u)\n", tid);
-+		return;
-+	}
-+
- 	skb = priv->can.echo_skb[context->echo_index];
- 	if (skb)
- 		skb_hwtstamps(skb)->hwtstamp = hwtstamp;
-@@ -1080,6 +1068,27 @@ static void kvaser_usb_leaf_tx_acknowledge(const struct kvaser_usb *dev,
- 	netif_wake_queue(priv->netdev);
- 
- 	spin_unlock_irqrestore(&priv->tx_contexts_lock, flags);
-+
-+	/* Sometimes the state change doesn't come after a bus-off event */
-+	if (priv->can.restart_ms && priv->can.state == CAN_STATE_BUS_OFF) {
-+		struct sk_buff *err_skb;
-+		struct can_frame *cf;
-+
-+		err_skb = alloc_can_err_skb(priv->netdev, &cf);
-+		if (err_skb) {
-+			cf->can_id |= CAN_ERR_RESTARTED;
-+
-+			netif_rx(err_skb);
-+		} else {
-+			netdev_err(priv->netdev,
-+				   "No memory left for err_skb\n");
-+		}
-+
-+		priv->can.can_stats.restarts++;
-+		netif_carrier_on(priv->netdev);
-+
-+		priv->can.state = CAN_STATE_ERROR_ACTIVE;
-+	}
- }
- 
- static int kvaser_usb_leaf_simple_cmd_async(struct kvaser_usb_net_priv *priv,
--- 
-2.43.0
+> diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c b/drivers/n=
+et/can/usb/kvaser_usb/kvaser_usb_leaf.c
+> index 909d0e919653f..4b96e3601a8f9 100644
+> --- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
+> +++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
+> @@ -1038,26 +1038,6 @@ static void kvaser_usb_leaf_tx_acknowledge(const s=
+truct kvaser_usb *dev,
+> =20
+>  	context =3D &priv->tx_contexts[tid % dev->max_tx_urbs];
+> =20
+> -	/* Sometimes the state change doesn't come after a bus-off event */
+> -	if (priv->can.restart_ms && priv->can.state =3D=3D CAN_STATE_BUS_OFF) {
+> -		struct sk_buff *err_skb;
+> -		struct can_frame *cf;
+> -
+> -		err_skb =3D alloc_can_err_skb(priv->netdev, &cf);
+> -		if (err_skb) {
+> -			cf->can_id |=3D CAN_ERR_RESTARTED;
+> -
+> -			netif_rx(err_skb);
+> -		} else {
+> -			netdev_err(priv->netdev,
+> -				   "No memory left for err_skb\n");
+> -		}
+> -
+> -		priv->can.can_stats.restarts++;
+> -		netif_carrier_on(priv->netdev);
+> -
+> -		priv->can.state =3D CAN_STATE_ERROR_ACTIVE;
+> -	}
 
+[ ... ]
+
+> @@ -1080,6 +1068,27 @@ static void kvaser_usb_leaf_tx_acknowledge(const s=
+truct kvaser_usb *dev,
+>  	netif_wake_queue(priv->netdev);
+> =20
+>  	spin_unlock_irqrestore(&priv->tx_contexts_lock, flags);
+> +
+> +	/* Sometimes the state change doesn't come after a bus-off event */
+> +	if (priv->can.restart_ms && priv->can.state =3D=3D CAN_STATE_BUS_OFF) {
+> +		struct sk_buff *err_skb;
+> +		struct can_frame *cf;
+> +
+> +		err_skb =3D alloc_can_err_skb(priv->netdev, &cf);
+> +		if (err_skb) {
+> +			cf->can_id |=3D CAN_ERR_RESTARTED;
+> +
+> +			netif_rx(err_skb);
+> +		} else {
+> +			netdev_err(priv->netdev,
+> +				   "No memory left for err_skb\n");
+> +		}
+> +
+> +		priv->can.can_stats.restarts++;
+> +		netif_carrier_on(priv->netdev);
+> +
+> +		priv->can.state =3D CAN_STATE_ERROR_ACTIVE;
+> +	}
+>  }
+
+[Severity: Medium]
+Can relocating the bus-off recovery block after spin_unlock_irqrestore()
+deliver an echoed TX frame and wake the TX queue while the interface is
+still in CAN_STATE_BUS_OFF with carrier off?
+
+When restart_ms is enabled and the firmware auto-restarts without sending a
+prior state change event, a valid TX acknowledge now runs
+can_get_echo_skb() and netif_wake_queue() before CAN_ERR_RESTARTED is
+queued via netif_rx(), before netif_carrier_on(), and before
+priv->can.state transitions to CAN_STATE_ERROR_ACTIVE.
+
+Detaching the echoed skb with __can_get_echo_skb() under tx_contexts_lock
+and delivering it after the bus-off recovery block would keep the original
+delivery and state transition order while still dropping idle contexts
+first.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214082231.5269=
+3-1-zhugl3@xiaopeng.com?part=3D1
