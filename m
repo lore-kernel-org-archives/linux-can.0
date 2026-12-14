@@ -1,86 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797238755;
-	b=tlavrZFU50Z3G+c/m8jHqPrId8fO1Gl8RErwld0e3efV47RD5o5MXOOW9G+Q+P2spQbZ
-	 xJhsHqjBuIaKum75hqJc4ts0NxzK3t/2kLBqM/kNcLaB+arfkCLa3M65mt914roIHxFM9
-	 fVG9djWsLXIJxEyLdQF8bWbXY/pWWnndQKnns86C6Gzdi5EiIIk+jQUpVAw5IiWKNgLrL
-	 gE75/IjegWLPupVjUSe29HyGC2L86hFLXJ3XCKieS21Iih3iV5ySIs0CTxOsclmbUf7Ep
-	 YYYcMVwZy40ecQ0xMqVY3j+lDqJTK3gUvNTSh3KctUXtpc7qbgbggNtnTfe43gk36Qw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238755;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=HKrWxZA9LTjfsCySy/Yd8onYY/c0nyAQyFNUyZrcLqw=;
-	b=YMjRP2+fulUZW0lHpU5UXdy7/Qi4o9fLOtmuXngQol0TkAOdYMW6NEdBkwBRPNIvTjKj
-	 I6pQvKVtlyYioJqhl/YsxwIq/pAl1VB/m5EN+bH0y3i15veGJ76tgiXL2JdzsrE23KbXj
-	 n8bN7d+UIDWUDekD7POpdCluypwV6aVS4iJEFg/fdX3g0Rp9CKVvHt/jPSdHgzJnYnu4F
-	 3Pa9A/TAHpvtjHOtstYtu9Dc0MzoeWEcRPjU92p1RV4VOVM4PAJ0Iy67v5oLWg1oaMkQa
-	 ZIUQI3e1+phqhe9Hagsm8P7MF1ty6CgzzvG8arClZH/7+ApGtP+ljG2D82wdR5/XTQw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="U3u/YGfi";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797239284;
+	b=Vywx+Ymc7ZKde6k2pQz/UerLSTv3482MKqT4z4kXcvitEGfNhe3yQhK22Lr5FIedZUK2
+	 bEw/AgfQlFLl92d5ngPF2GyWYgKrXttednaFPXvmj2LZ4ZoTz4g2ArS+zH/gY+9YH1/w2
+	 Bve7V69jIIBLRGThGt/YEp8la2EWbaxPBGqw0LSxR1z7TKrw/7s4iSfyIU7/EH1ABtqVV
+	 IPHtGvIsQbYOnjGXb4Q5r4lGLFT4da82KxI+Eh/I863HUdb5nf+3fwqL3xqsEZK6pcDE8
+	 whanV2mCRODhPJV4lU129Dh/OsbJbqVGJwL3B30ykP9/9NxKNB99I5n79cYL37QvzzQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0t4DkNSCAgKt3dYlV1F8/WlxJT7pMMOFskTWSK7FmtA=;
+	b=CZZX612qSyLD0tkRe+HWx5uXdxQVBLnHM+8nYLCpO78fpdg+ygTha2jBx3Ve19T6XD2J
+	 azFBI5cnXstL3c3yLWvdBaO7PEHz5OaurPCwK2CSDmVVJDwcxTYs5b2UwiiqIZe5LOIa9
+	 3Qcy9qgrp5nAWSgE7k2zr0Jci6YnTb/SMSMyXxmqrCIhe19HWYny8LVy5ZfDB0NgLO6Q/
+	 5gp5pLE8xFSKa+bJIg3HV7qMnIRY+7h5HUHm9eBHiX3K1gTGTrWWRuE7UDwQjILcUlJtn
+	 EBieoP8lraqC+gRmq2T2oULNGk4TYTZOxczxnm0xWJnvEtrLHGEwBzRr6bNgmE7cSXw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsX5fjwm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8140E606A327;
-	Mon, 14 Dec 2026 08:59:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8140E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E71D6072CB5;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=U3u/YGfi
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 2750B2009B9;
-	Mon, 14 Dec 2026 09:59:05 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797238745;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HKrWxZA9LTjfsCySy/Yd8onYY/c0nyAQyFNUyZrcLqw=;
-	b=U3u/YGfi66nTMne7RNP0a2ixssfWHAS3onZI978iRLIOSzOVJ5buX2X84nodjzwSPYOHwY
-	FuDrU88eImijXWf1NmvqniQDlfewyTpP3/WdO7eo2JOP4hEbJGCOqSsyB97cGJ+XjkqRwf
-	0IJq0Z0Xou16Li1udm8/HcsW+pSxH88KxdVapGP9ViBzn83E9EYUQitP9AV7nZrtlVJzOJ
-	u509rkY8HtbeD7dzYsxouNjNe98ik2ddjjM+zefKp7t5/0b27oEkwhCTd3M7M+hQn9rer1
-	plqyJCIWiZdqhV6zUFldPKPXI36ePkPWk0JRaBXs68YfQ8pWfiVCC9kwHH9BfQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797238745;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HKrWxZA9LTjfsCySy/Yd8onYY/c0nyAQyFNUyZrcLqw=;
-	b=QudYJ5rdbolAajLIAJqRiaNAKIBp3gNM8SFYsoVte761SyaWzhEjjE8x+nX1D4SlYV/dnC
-	Za1lrp+DfPVP0mdj1B88rnoDeqplxbLz7LQJPUKn6Bm3MIZVIQhovHyVh7dRcvwm0PGAhF
-	3hSXzHrXGsMzuvEd1ErHN76ZNcnfxOaUamUlr6yhram+0HEEdMTvLu+PLPKSZnbejhSFcA
-	6ohhCrdhxMDyxp37fh7DBm3uAdXs7JzQm92BWuZlaZPmZc53VbpvlS3UONJZmKWZxWZIeB
-	zUOYkYiVcDIlC8YWfCNRqdhicaaJk9Tittg207fW45klQC0JXyqqVcfLiKGXkQ==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797238745; a=rsa-sha256;
-	cv=none;
-	b=XEu8ojxggAKA3D8UNFpsO0N7BP+YGodekMmMZc4T7vLcyO2VMKnYEx9tuHaj8S/twDGruI
-	WfIg16+lG3DNNhYiRveFpbGG/zomiyBBlUqDmFhgbnbaO/jNUiOfoJWuyQkhn+mXh8gZfE
-	oRpK0jrdN3kicyUNr+iYI4LsY3q1iEuwgoEw7Xs241X6QsQhXwC5e2fv8qIyL9eBlbTaZA
-	YkLqHnIKEJU7NmbUAvr+uiPKyMtMk+BSVOj4ky2EsiwCNA5LGyLpMGBpSqm5obj/xJ9XbS
-	i1DY5XvshVRVjmBqivZCUjxiGXPejMWb9ChK/iioP7d8J/R+LJS1YCW3aGsESw==
-Date: Mon, 14 Dec 2026 09:59:04 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
-	linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net, 
-	kernel@pengutronix.de
-Subject: Re: [PATCH net-next 04/15] can: gs_usb:
- gs_usb_host_frame_header_valid(): new function to validate the host frame
- header
-Message-ID: <20261214-horned-orange-peccary-5c6dda-mkl@pengutronix.de>
-References: <20261211164003.4117333-5-mkl@pengutronix.de>
- <179709380361.3148.17194720820967069095@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsX5fjwm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2964D1F02828;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239283;
+	bh=0t4DkNSCAgKt3dYlV1F8/WlxJT7pMMOFskTWSK7FmtA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SsX5fjwmK/3bFre9M+9azArqyzxQC4cDG/2gVyhh8Wt31x58YmHVl+HFLRPGijZ3P
+	 vqrGhgXVErFIa/Y+hwvKNOEdMuvZsX3Z3CqDsZp1+BZ3c3fcNXt1kAHy9M2tEM89LH
+	 JtE9Roau0Ge6pIHI+g5tyzMHZfzjzNF8MkZmNc+R2KjxcYVkgfcoNFzxMMsggrw9dH
+	 JA08c/R2mvMd9kOwE6wa0dXZuUgJR5y5EbpBVhj2Wz486gQYe+79g/BRUU3vrkixss
+	 stqOrLWZhtTXoCiOfA2OocuwtFsEYKTxX4E3ZuHg+BeqjCa/asASLGez+kA6SjnUpt
+	 pxqrLETbsj4Lw==
+Date: Mon, 14 Dec 2026 10:08:01 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: =?utf-8?B?U3TDqXBoYW5l?= Grosjean <s.grosjean@peak-system.fr>, 
+	stable@vger.kernel.org, Marc Kleine-Budde <mkl@pengutronix.de>, 
+	Vincent Mailhol <mailhol@kernel.org>, Kees Cook <kees+treewide@kernel.org>, linux-can@vger.kernel.org
+Subject: Re: [PATCH] can: peak_canfd: initialize tx_lock before
+ register_candev()
+Message-ID: <20261214-infallible-formidable-raccoon-9eecf0@quoll>
+References: <20261212044036.2934315-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -90,58 +58,93 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="cqtqjxjd5zynnfvk"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179709380361.3148.17194720820967069095@kernel.org>
+In-Reply-To: <20261212044036.2934315-1-yuanfuxie@stu.pku.edu.cn>
 
 
---cqtqjxjd5zynnfvk
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH net-next 04/15] can: gs_usb:
- gs_usb_host_frame_header_valid(): new function to validate the host frame
- header
-MIME-Version: 1.0
+On Sat, 12 Dec 2026 12:40:36 +0800, Yuanfu Xie wrote:
+> pciefd_can_probe() calls register_candev() before spin_lock_init() on
+> priv->tx_lock. register_netdev() completes the registration of the netdev
+> by the time it returns, so once register_candev() returns the interface
+> can already be brought up and used, while priv->tx_lock is still the
+> zero-filled value from alloc_candev(). In that window a user who sets a
+> bitrate, brings the interface up and transmits reaches
+> pciefd_alloc_tx_msg(), which locks tx_lock under spin_lock_irqsave().
+> 
+> With CONFIG_PROVE_LOCKING=y (or CONFIG_DEBUG_SPINLOCK=y) the kernel
+> reports the uninitialized lock:
+> 
+>   INFO: trying to register non-static key.
+>   CPU: 1 UID: 0 PID: 99 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
+>   Call Trace:
+>    <TASK>
+>    lock_acquire+0x187/0x2f0
+>    _raw_spin_lock_irqsave+0x3b/0x60
+>    pciefd_alloc_tx_msg+0x66/0x220 [peak_pciefd]
+>    peak_canfd_start_xmit+0x189/0x640 [peak_pciefd]
+>    dev_hard_start_xmit+0xd0/0x3a0
+>    sch_direct_xmit+0x17d/0x420
+>    __dev_queue_xmit+0xaa2/0x1d00
+>    </TASK>
+> 
+> Without lock class debugging the bug is silent: locking an all-zero
+> spinlock does not dereference anything invalid, it just works on an
+> uninitialized lock.
+> 
+> Move spin_lock_init(&priv->tx_lock) ahead of register_candev(). The
+> statement has no failure path and does not depend on anything set after
+> register_candev().
+> 
+> Found by a static analysis of probe() ordering in CAN drivers.
+> 
+> Fixes: 8ac8321e4a79 ("can: peak: add support for PEAK PCAN-PCIe FD CAN-FD boards")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> Tested on a v7.3 forensic kernel (commit c03c1a14507d, CONFIG_PROVE_LOCKING=y,
+> CONFIG_DEBUG_SPINLOCK=y) in QEMU with a PCI stand-in device (e1000, 8086:100e)
+> bound to the unmodified driver via driver_override; the window was widened by
+> a kretprobe on register_candev() busy-waiting 4000 ms after it returns (the
+> natural window was not tried). Bringing can0 up and sending on it inside the
+> widened window reported "INFO: trying to register non-static key" in
+> pciefd_alloc_tx_msg() with the unmodified driver in 7 of 7 runs; with the
+> module rebuilt with only this change, the same trigger completed with no
+> report in 3 of 3 runs.
+> On torvalds/master b83b037f934ea2bc the patch was only applied ("git am") and
+> checked with checkpatch --strict; it was not compiled there.
+> 
+>  drivers/net/can/peak_canfd/peak_pciefd_main.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
 
-On 12.12.2026 16:43:23, netdev-bot+sashiko@kernel.org wrote:
-> [Severity: Low]
-> With the id < GS_MAX_TX_URBS check gone, gs_get_tx_context() indexes
-> dev->tx_context[] directly with an id supplied by the USB device.
->
-> This can't be reached today.
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
 
-ACK
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
 
-> The only caller is
-> gs_usb_receive_bulk_callback(), and it calls
-> gs_usb_host_frame_header_valid() first. That function rejects echo_id
-> values in [GS_MAX_TX_URBS, GS_HOST_FRAME_ECHO_ID_RX), and
-> GS_HOST_FRAME_ECHO_ID_RX takes the RX branch. This is still true at the
-> end of the series: gs_get_tx_context() has no check of its own, and the
-> validator is still the only guard.
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
 
-I plan to replace TX context handling altogether, so there will be no
-future users of that function.
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
 
-Marc
+Best regards,
+Krzysztof
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
---cqtqjxjd5zynnfvk
-Content-Type: application/pgp-signature; name="signature.asc"
 
------BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCax+v1gAKCRDMOmT6rpmt
-0jrjAP9MNcvcL3gSC84dh4lKvi5Iss8U1f/6wMdxWT6IB/L4ogD/WyPm/C3Adnhk
-+/f8bp2p/BqGzx2zrpllamSne87thQU=
-=OSub
------END PGP SIGNATURE-----
-
---cqtqjxjd5zynnfvk--
