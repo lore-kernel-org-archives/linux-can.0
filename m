@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797284770;
-	b=5je+XF2+G3LD3t5ZqdKAmThvqNgjdDZ11hWIr5ZpPk36P2N8GgJaHhX00b4f7KEXr/dR
-	 SqkKr/dZxc9mYfA2L3VMuu3wUd20V9d05YUfRSvbZaKnm/JfUD4wL2p3i1oVtKOWUplJ6
-	 HoEl2mJdqiXER1wk6hwFMf3a09h9f0V8clivqGrDDCglPpifpAclky8id3xClbKrQVDaB
-	 RvG+fPq+FhgPPkgGHVroyo9/pycuVfU4aABmeOmEz13m8QV8C2kYx2AY1qHvi40PN9MY+
-	 L55d33ifL/Eo4MD4Pga+ITkKKvZIUT3Zbw7Dr+vr3LGQo70IpMtKHOP0Vw/YW4fAvnQ==
+	t=1797284862;
+	b=Bw0AfCDMZuL4iAC4rx9Pqn2aO6Z8C3N7ukly/14aMJod21UqMNR+QyrkkaA+SQ95swQB
+	 yntG8G8rCQux0fIiRNbNlaV6udPs4k8uFr7kqGKCkAyVloNAYJMIhjk+G3Zi2Vw5Ur5RY
+	 oa1qP5k3tUasiki0wopRk0gbGfd5zl/2/HmXHs5NRsGCejngxoTO9Uwoe6f6BXr2hDke6
+	 ZHNSv9Muvvvo5s4uKCXyBt6JPiJfAGWQ9HFc35R+wbXtdxklHmOzXDVX0w6dldDqLDc5o
+	 r/LO5CgN0XhES99s6SOPBFu3/yZ8P6DH8H9tlRXLcWlFP11/6QrXwkMHLloOOWUWIIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797284770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797284862;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kJgPQ0i/b8AzbFLwjUHoA2YE1QmKteN4YjaO97XpyYQ=;
-	b=Ho9KZZ3IHavZ11KyHAKxgjmhstyAsbRAe8z48F1W0Yua30QJziAI/KiUZNRA07FHBOTB
-	 PdlOFmeCYj5Fe9jErYZSX/SIr52p69JTNPCu46C/7m8qvxhtq73vOXBq4ZqnMmV8swzyC
-	 fipf8t1etEY+YYmTQt5KUsDr614wlwOjMaJfhlCknFXQuU4nGM6HRL2U5qcuTqLS3Y2x7
-	 qj9yT4Wyw3Uo4MPQLYrjIFpjnr03jlhHRLQ2HUv58A9bxL/E+ZxWcrbd5sspXEXdTYo7X
-	 zDpg8LZbALYBDnN+vResLAu2Kx5fgP28ZyvRsRjKwQMMxaJOoHd+BKQ+6rKfUO9cUog==
+	bh=k0nWIbLTc1Iyz5SHx5RmUou/aAdrfGa9cplQI5837TA=;
+	b=ToiGAks1KkXyoTLlrziiasHbqvJjjQVY7WQN4s9Z5hvtYGOaHivpDBdJOv/PLU4fMRew
+	 Ud/8wxn9mDq+7E4HWs0MatFdOPo7I3j5n+DIkboH2pQwQpni70E3Y1qsR0ZVeDQaNJtFU
+	 LrfbR86E/goA20Ey8t9MJlUtd7ioVKjx1Qoq20yvSb1xvLXlkdjhGSmUGUySg/D58BXnb
+	 81KdPt3wsRnnH0Yc79cibrT5wb7iVT1RPzjYtFSDqLg0lmfiusdRJ+wxLEQDc4/yRrGgd
+	 /Hb3TtMHihhPeAguA07EmhD8T5U1es5eGbDXOrXi4e/aojKqwu97/pN+06F1G8UvK6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niXwSSHs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OoHe7ZQc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F33606A31D
-	for <linux-can@vger.kernel.org>; Mon, 14 Dec 2026 21:46:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F4D606A31D
+	for <linux-can@vger.kernel.org>; Mon, 14 Dec 2026 21:47:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niXwSSHs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A7CB1F00936;
-	Mon, 14 Dec 2026 21:46:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OoHe7ZQc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C8661F00936;
+	Mon, 14 Dec 2026 21:47:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797284769;
-	bh=kJgPQ0i/b8AzbFLwjUHoA2YE1QmKteN4YjaO97XpyYQ=;
+	s=k20260515; t=1797284861;
+	bh=k0nWIbLTc1Iyz5SHx5RmUou/aAdrfGa9cplQI5837TA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=niXwSSHstIQkeg0tYtQHotnajCorh5ENVOIncLu65ytqAe60nhOit7qZj+JnPZfCj
-	 VP6VfMtwHQ+gQVhQO+RsKwwjPIPAy9RxxEdAWGbG1LWhy3l6gpiir/fF8bQb/6X8p2
-	 zfgbOanbW6VlLQ4HFNVHfxOU81Ec8UjJ6Jy8YRpiipMB7JT+CIsUsJee3xFAFlJOQD
-	 FZlKhpDsFhSnT54B75rrrUGgOz705Qh+3MGFIPHqVcHiNLYbxiaOHSFYX+B0TkpVVh
-	 D12JPTVkwk4pxPSkOcRU0sbD++WHIA+bHnR4Gi9ZMC2MumPWJhIHRpLhA1nwqiLT74
-	 rMjC02U8Y1Qtw==
-Message-ID: <sashiko-outbox-269511@kernel.org>
+	b=OoHe7ZQc8M3Lg0Hif8LgnGgbvi6f3+q1c9Zd0mIiOtBbprIJckPKxbIXQd69HXDZS
+	 zq7cG8j1p4N2kiu7Pd9aKZre5OxnhTn5pk5+6qW9+dndDyurxXt+aTeoVGYVXhqAzH
+	 hkYTYkJ0sQWG6tJ//lVozopXHqo+hI1F9r5A4UrA2ZwCojDG7JAdO/LiXhlSprPH6a
+	 IMrYhX5P8vbQqdjKIPzyhOJXQt5yQwfwKfNAwUxVnj/Eg72Mb4fidIl7a6qkfpr7W1
+	 CIr7/CQTxpytyoDyddii2P7PP17DaRKzmK8WULFLS8OLhTRkE5KiTNebtt1ip8LOwx
+	 CVjXOa2fDgMjA==
+Message-ID: <sashiko-outbox-269512@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH can-next v3 3/8] can: gs_usb: gs_can_start_xmit(): mask
- invalid parts of CAN ID before sending
+Subject: Re: [PATCH can-next v3 7/8] can: gs_usb:
+ gs_usb_get_rx_data_length(): new function decode the RX'ed data length
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Marc Kleine-Budde" <mkl@pengutronix.de>
 Cc: linux-can@vger.kernel.org, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
  Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261214-b4-gs_usb-fixes-part2-v3-3-1844aebdb3da@pengutronix.de>
+In-Reply-To: <20261214-b4-gs_usb-fixes-part2-v3-7-1844aebdb3da@pengutronix.de>
 References: <20261214-b4-gs_usb-fixes-part2-v3-0-1844aebdb3da@pengutronix.de>
- <20261214-b4-gs_usb-fixes-part2-v3-3-1844aebdb3da@pengutronix.de>
+ <20261214-b4-gs_usb-fixes-part2-v3-7-1844aebdb3da@pengutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
@@ -62,57 +62,64 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 21:46:08 +0000
+Date: Mon, 14 Dec 2026 21:47:41 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] can: gs_usb: overflow path bypasses RX length check causing
-  slab OOB read
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] can: gs_usb: OOB/uninit timestamp read via check_overflow on
+  short RX URBs
+- [High] can: gs_usb: missing return NULL in gs_usb_get_gs_can() for
+  stopped netdev
 --
 
-commit 14fd492e95338cc7e3617c05c9f76d86c3661f79
+commit 9c61a629e7072c91ec0a6dc1bc452ebd865bf61c
 Author: Marc Kleine-Budde <mkl@pengutronix.de>
 
-can: gs_usb: gs_can_start_xmit(): mask invalid parts of CAN ID before sendi=
-ng
+can: gs_usb: gs_usb_get_rx_data_length(): new function decode the RX'ed dat=
+a length
 
-This commit masks out invalid CAN ID bits and flags in gs_can_start_xmit()
-before sending CAN-CC and CAN-FD frames to the device.
+This patch moves the RX frame minimum length check into a new
+gs_usb_get_rx_data_length() helper, converts data_length to a signed int
+for error returns, and jumps to check_overflow instead of resubmit_urb on
+short reads.
 
 > diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-> index 7bfe043337ef2..90ce1d3c55136 100644
+> index 8614378aa5a71..6d50abfec9c88 100644
 > --- a/drivers/net/can/usb/gs_usb.c
 > +++ b/drivers/net/can/usb/gs_usb.c
-> @@ -950,8 +950,14 @@ static netdev_tx_t gs_can_start_xmit(struct sk_buff =
-*skb,
+
+[ ... ]
+
+> @@ -748,18 +774,9 @@ static void gs_usb_receive_bulk_callback(struct urb =
+*urb)
+>  	if (!gs_usb_host_frame_header_valid(dev, &hf->header))
+>  		goto check_overflow;
 > =20
->  	if (can_is_canfd_skb(skb)) {
->  		cfd =3D (struct canfd_frame *)skb->data;
-> +		canid_t can_id =3D cfd->can_id;
+> -	minimum_length =3D gs_usb_get_minimum_rx_length(dev, hf, &data_length);
+> -	if (urb->actual_length < minimum_length) {
+> -		stats->rx_errors++;
+> -		stats->rx_length_errors++;
+> -
+> -		if (net_ratelimit())
+> -			netdev_err(netdev,
+> -				   "short read (actual_length=3D%u, minimum_length=3D%u)\n",
+> -				   urb->actual_length, minimum_length);
+> -
+> -		goto resubmit_urb;
+> -	}
+> +	data_length =3D gs_usb_get_rx_data_length(dev, hf, urb->actual_length);
+> +	if (data_length < 0)
+> +		goto check_overflow;
 
 [Severity: High]
-In gs_usb_receive_bulk_callback(), can the goto check_overflow path
-introduced by commit "can: gs_usb: gs_usb_host_frame_header_valid(): drop
-CAN frames with invalid DLC" read past the end of the RX URB buffer in
-gs_usb_set_timestamp()?
+Can jumping to check_overflow on a short read cause gs_usb_set_timestamp()
+to read past the RX URB buffer?
 
-When gs_usb_host_frame_header_valid() returns false, control jumps to
-check_overflow and bypasses gs_usb_get_minimum_rx_length() and the
-urb->actual_length check:
-
-drivers/net/can/usb/gs_usb.c:gs_usb_receive_bulk_callback() {
-    ...
-	if (!gs_usb_host_frame_header_valid(dev, &hf->header))
-		goto check_overflow;
-    ...
-check_overflow:
-	if (hf->flags & GS_CAN_FLAG_OVERFLOW) {
-    ...
-		gs_usb_rx_offload(dev, skb, hf);
-	}
-}
+When GS_CAN_FLAG_OVERFLOW and GS_CAN_FEATURE_HW_TIMESTAMP are set,
+check_overflow calls gs_usb_rx_offload() -> gs_usb_set_timestamp():
 
 drivers/net/can/usb/gs_usb.c:gs_usb_set_timestamp() {
+    ...
 	if (hf->flags & GS_CAN_FLAG_FD)
 		timestamp =3D le32_to_cpu(hf->canfd_ts->timestamp_us);
 	else
@@ -120,23 +127,49 @@ drivers/net/can/usb/gs_usb.c:gs_usb_set_timestamp() {
     ...
 }
 
-On a classic-CAN device with GS_CAN_FEATURE_HW_TIMESTAMP, gs_usb_probe()
-sizes parent->hf_size_rx to 24 bytes for the kmalloc() RX URB buffers.
-A packet with an invalid DLC and GS_CAN_FLAG_FD | GS_CAN_FLAG_OVERFLOW
-reads hf->canfd_ts->timestamp_us 56 bytes past the end of that buffer.
+On a classic-CAN-only device with hardware timestamps, gs_can_open()
+allocates 24-byte RX buffers via kmalloc().  If a short URB arrives with
+GS_CAN_FLAG_FD | GS_CAN_FLAG_OVERFLOW, check_overflow reads
+hf->canfd_ts->timestamp_us past the 24-byte slab allocation.
 
-Even without GS_CAN_FLAG_FD, a short transfer between sizeof(hf->header)
-and the full frame size reads 4 uninitialized bytes from the kmalloc()
-buffer into the error skb's hardware timestamp.
+The gs_usb_host_frame_header_valid() failure branch also jumps to
+check_overflow before verifying the length.  Even when the buffer is large
+enough, reading timestamp_us past urb->actual_length pulls uninitialized or
+stale heap memory into the error skb timestamp.
 
-Later in this series, commit "can: gs_usb: gs_usb_get_rx_data_length():
-new function decode the RX'ed data length" also jumps to check_overflow
-when data length decoding fails, widening this path.
+[Severity: High]
+Does gs_usb_get_gs_can(), introduced earlier in this series by commit
+"can: gs_usb: gs_usb_get_gs_can(): consolidate validation of struct gs_can",
+miss a return NULL when the channel is stopped or detached?
 
-Validating the minimum RX length before jumping to check_overflow, or
-skipping the timestamp read when the buffer has not been validated for it,
-would avoid both reads.
+drivers/net/can/usb/gs_usb.c:gs_usb_get_gs_can() {
+    ...
+	if (!netif_device_present(netdev) || !netif_running(netdev))
+		netdev->stats.rx_dropped++;
+
+	return dev;
+}
+
+Because dev is returned anyway, gs_usb_receive_bulk_callback() continues
+processing RX, echo, and overflow frames on a closing or stopped channel.
+On a multi-channel device where another channel keeps shared RX URBs
+running, this races with gs_can_close():
+
+CPU0                              CPU1
+gs_can_close()
+                                  gs_usb_receive_bulk_callback()
+                                    gs_usb_get_gs_can() -> returns dev
+                                    gs_get_tx_context()
+                                    skb =3D dev->can.echo_skb[...]
+  close_candev()
+    can_flush_echo_skb()
+      kfree_skb(echo_skb[i])
+                                    gs_usb_get_echo_skb(..., skb, hf)
+                                      <-- use-after-free
+
+The callback can also call netif_wake_queue() on the stopped netdev and
+enqueue RX or overflow SKBs onto the disabled NAPI offload queue.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-b4-gs_usb-=
-fixes-part2-v3-0-1844aebdb3da@pengutronix.de?part=3D3
+fixes-part2-v3-0-1844aebdb3da@pengutronix.de?part=3D7
