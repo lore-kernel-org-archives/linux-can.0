@@ -1,80 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797316369;
-	b=kAGF00mqHxdDwYN1S2Lrjw1SjSVfzfq/HiSGrQ6VPlcEFt5R6m3H6J9SLtAv7PLngKTo
-	 U2F/HlI/9J3iUowC6HQMAFfkHqpQcvst8Rv3KpwBpXs1MBr5bOzPcpj58ba+2AhLbMpHR
-	 rr5HsDRSI8/eyc/5AhdgcoP09ZSPvXtr7qMDK78je1ncyZvbcWE9lQkDauTGkZMMlE2xa
-	 im1QwtQ04DiBdLL8tWEnaOvkO1nGdEfOZnFHLAXSfrtShEVM66+/DEw3tKq3kr8A7es8i
-	 mWH22TxsAIG1MZaurkEAp43FGKYw/wqt4fMXBJQ6sJXQJLSe61EFXOrMpK5trPJ0dpg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797316369;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=7Fj2hTCYt3PguVjH94mfVf4QcTVXBumvpT8EH+CZaHI=;
-	b=f4hJRNXOXOldTqBIOUP3D4XY8e6seftZ3Jxc4qumePZHjYBt/lfAFfaa3+7RvUJRcnIP
-	 rVZBjwzfvOQFLM85URU0jy59Pf7Ukt9H5wfshd4/R7xjPuHnHZ+f71YlVmIotp9dVywq2
-	 R2qwChqvvec/A14wZnhBxE6/5KxDLkQkWNCYM6s0T9iaBGkkA8GZlMKVfqtKu2gk+KGUj
-	 UXPsqro2xNKLf6Cp6cVRsmxlEG4+0slWe2extARoLwcJkIK+xompWXZAwHqbKEpivDRyN
-	 pWhr9oGioE5cUnlRN1WUoGT5wXHmqAwOiI5LwuW9EEeTpcpJqvuru+Vpy6ciYfba7uw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=I6Pco5DM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797316743;
+	b=lrqnjkc0LyMGDLXQW7/M8fSPb+OsrIOeJuFAPN/FxYEfyFVMDEaVrF3SYAFEk5wTn7mz
+	 MaKcNeF9OMtvtp4x9Il9Ea0Prt7HV39udaE4RQtalHkbZ572dL3TboH/2JQRfg70AVt7G
+	 GE0tHwJtMmx7tSrwqKwBXsq6+jP3kJMpDDPqHG6B3/l6m1qKJBM2yhUPgIbNt/erIL5MX
+	 tNd+70EKjS3AnuuBx2yZApq+Cy5NiI272J6+rAzIZAO0vk9s08UzSyl2gp6UOqKP3AVMk
+	 3VsK93fzKpLVV/Jb1c+uqUp6nz+0FZhrKCQhkMEIw1hemow4l4Q7UcgA4wTi6GZt5cw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797316743;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=rfrIM7WZWbAsZUznTiDvSVa1VtzR+4McumnUMqJu7lw=;
+	b=DwShG91+tayRF0gIf6AVvIWZXAxNgcDYaDhc62fHFwcKxOkmDDcHlneZcWbu0c2kRufz
+	 13iNTAXhzNrGBlpdFUhcOeYY9e7/REsZbo5JVCkqTf1Y/s/xEU5/VNcauekxS8WxFyexS
+	 wVp9ftt6zzGNCe50E5n8gY7fRx2RKkrzmWUuS9vJ1wJOr6EXvW+Dz76EWXGLDG6LBVn4A
+	 Jkq7mcGaHZd8WddWgq8PKR4KLdDvgQNXhx1n0XsA/3V0T6HXQgXknelkSe0kwFu9LO5YI
+	 ZIQzAKhJ1j/bO4bzO2Owhk5WA45gBl/70aE5HDDJI9j3kGg6qHUUKLsyuvu72yTAYqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ioFL65i7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD98606A322;
-	Tue, 15 Dec 2026 06:32:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CD98606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52B9B606A32D;
+	Tue, 15 Dec 2026 06:39:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=I6Pco5DM
-Received: from pengutronix.de (p20030102af17cb000aa232f5763dc5d2.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:aa2:32f5:763d:c5d2])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 79A96205A77;
-	Tue, 15 Dec 2026 07:32:46 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797316366;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7Fj2hTCYt3PguVjH94mfVf4QcTVXBumvpT8EH+CZaHI=;
-	b=I6Pco5DMloaCyCky6R4m5O440WpM0FEoHQs8Z3mUQGeSsoCpHwGuwmQwCCR3EP3HBGCCz2
-	VCnixJoKH+R04ryCU2z0qwsxYXKCCmCMw9J5XobCXaxbHL86XFQGkCE9daexAzsfr61MEl
-	9yHw/oG0PTgAO/GqRxWWn3mx3uZAY5o98zZynNKH1m9uydktt0gPZL6O7+v6J3iT2BHX/f
-	mFOkRVjNvA5bXTzoa49R74ssPRpH2JyX7ASI9CMGGG4nJvsjoaimkjuZhZvGJQ8FAMOUWe
-	vUhoJM+IEIo4ULNHEGegfv2py+HAI+EFN2DtvmJp0JhvJR6WSCrYqibaKXSLgQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797316366;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7Fj2hTCYt3PguVjH94mfVf4QcTVXBumvpT8EH+CZaHI=;
-	b=KFX3+RuO4ypTreLKtw3Li8Rj4xiBXiY/ibBpPzEsXXYfBZEkMe7GRtrs+Y/y54eRs/pSCA
-	dw2qzfPize1Vo8uuFodDy7xzRFdtXRWpOnVteZ7iPSLAaozFDEy6vjFdpQA86V6/JkQciC
-	wq1NBu9kRnFp95rhPsNk4hUkstkYerNwnfgNuUFZPioYzIl22ZmnBOZqx29Hh94Eieo/4Y
-	dAESKhkOo15ACPuZIN9YuW31I2IQv1n4/GtqbYbBM1acKHU6T7KU+bvcoiY1StwGTIPNBU
-	b/9GCu+7+TLXJWCirCmOD5HeN+Z3ej2cB3qv6/tsp6bvZYnnog5csfbUgqZCPg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797316366; a=rsa-sha256;
-	cv=none;
-	b=dKkW4N5IClHVZr9fX9pRwQZxr56yC2PIJTmB3oBHC+3e6MbFeS4zm6dVlSJGaWz0yMPuc9
-	ygTX5fsBoq5LDQXfn1DKyyzigCdrnwBXFOFhjynhqeVLc9BPRIwFVqDpDhL//Fhtezfuyc
-	13zj4DhpNYy8bN7ahGsnb+PtjZugmCSYmCrvErRZ2OkmtwCtGowUTX2VZ5u5TWuVdj4JpC
-	ElrDpXdFOyycm3LuL4rdAVuh5PNfLrW/xF86NfOL5+ah+FybilxKCCfSWqRyRwV9r3l3Za
-	Pds7+huicqUap6LIMIf3LN1gkhOua0/Bl0Lj4B4ergTsdb7zCsQtxhXXZYPWHg==
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-Date: Tue, 15 Dec 2026 07:32:34 +0100
-Subject: [PATCH can-next v5 4/8] can: gs_usb:
- gs_usb_host_frame_header_valid(): drop CAN frames with invalid DLC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ioFL65i7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9333C1F01564;
+	Tue, 15 Dec 2026 06:39:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797316743;
+	bh=rfrIM7WZWbAsZUznTiDvSVa1VtzR+4McumnUMqJu7lw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ioFL65i7B7fh79dtPrylXh7NwjtN5ceN4FGb+HlbYs81N6aLPRvXojNPHlSgwy/pJ
+	 WI3mQq4JGi2Uyst56gHX5/fgEnKQHEMA+/9QFUqEomnMhDWL2uhHy5Tn0It1KOJvYr
+	 NbvxO3EoHnfIxm+rkUN/kHbpPU1lBqpC5lO40JI9QDIFLKGob08QGF0xgLj4gnCTxK
+	 +P73TPHRu8yVvnag+FY9OmMjqsDxgCBykLgvzSCjEF1HZ8fwBu6rrSddb82Wdknipq
+	 kh1+x2g6k8xO0IAoQt/p5ZgbsYQUBGU/yV0/EGXp+NdBaVrLhBSVIhGbDTvajFpiQp
+	 KtpV059B6UvlQ==
+Subject: Re: [PATCH v2 06/10] can: f81604: Unregister URBs before
+ close_candev() and cancelling work
+From: netdev-bot+sashiko@kernel.org
+To: lee@kernel.org
+Cc: mkl@pengutronix.de, mailhol@kernel.org, pengpeng@iscas.ac.cn,
+ haas@ems-wuensche.com, davem@davemloft.net, wg@grandegger.com,
+ linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, kuba@kernel.org
+Date: Tue, 15 Dec 2026 06:39:02 +0000
+Message-ID: <179731674212.3133.5356929701741924294@kernel.org>
+In-Reply-To: <20261213172231.3533738-7-lee@kernel.org>
+References: <20261213172231.3533738-7-lee@kernel.org>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -84,109 +64,169 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-b4-gs_usb-fixes-part2-v5-4-17f566434baa@pengutronix.de>
-References: <20261215-b4-gs_usb-fixes-part2-v5-0-17f566434baa@pengutronix.de>
-In-Reply-To: <20261215-b4-gs_usb-fixes-part2-v5-0-17f566434baa@pengutronix.de>
-To: Vincent Mailhol <mailhol@kernel.org>, 
- Maximilian Schneider <max@schneidersoft.net>, 
- Wolfgang Grandegger <wg@grandegger.com>
-Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
- Marc Kleine-Budde <mkl@pengutronix.de>, Sashiko <sashiko-bot@kernel.org>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.17-dev-f0275
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2744; i=mkl@pengutronix.de;
- h=from:subject:message-id; bh=3xjOemM6gUWKxjZ+5qq3UBjDDSb0y7yfTXiH99561S4=;
- b=owGbwMvMwCV2xirl17qZay8xnlZLYshWuM+qstNuU7bsw0X1NUV3Z2XovIz4+fqnVfSaQMv7H
- yNXXLXJ6ChlYRDjYpAVU2RZ+uOEokCgQ2nvy4RJMHNYmUCGMHBxCsBE5P4xMnQ2vtq5zfRwgP8y
- tz7fCaufC780XGc/ufBi4ZO++j/PO5IZGQ4mrln9+MGKKSbKgV+3OdkW9LPkhL1VtVJb1p7usTb
- 2DBcA
-X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
- fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
-According to the respective CAN standards, the maximum DLC length for
-CAN-CC and CAN-FD frames is 0xf. The later used can_frame_set_cc_len()
-assumes that this limit has been verified.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Add a new function gs_usb_host_frame_header_valid() to validate the header
-of the struct gs_host_frame of the received URB.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Drop CAN frames with DLC > 0xf, print an error message and re-submit the
-URB.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261004-gs_usb-cleanups-and-fixes-v1-0-7b4b06244a77@pengutronix.de
-Fixes: d08e973a77d1 ("can: gs_usb: Added support for the GS_USB CAN devices")
-Cc: stable@vger.kernel.org
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
----
- drivers/net/can/usb/gs_usb.c | 37 ++++++++++++++++++++++++++++++++++++-
- 1 file changed, 36 insertions(+), 1 deletion(-)
+- [Medium] The patch moves f81604_set_reset_mode() from the first step of
+  f81604_close() to the last.
+- [Low] f81604_set_mode(CAN_MODE_START) now returns -ENETDOWN once
+  __LINK_STATE_START is cleared (drivers/net/can/usb/f81604.c:880-881).
 
-diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
-index 7a2aaf0d0662..d25b4d1990ca 100644
---- a/drivers/net/can/usb/gs_usb.c
-+++ b/drivers/net/can/usb/gs_usb.c
-@@ -267,7 +267,7 @@ struct canfd_quirk {
- #define GS_HOST_FRAME_ECHO_ID_RX 0xffffffff
- 
- struct gs_host_frame {
--	struct_group(header,
-+	struct_group_tagged(gs_host_frame_header, header,
- 		u32 echo_id;
- 		__le32 can_id;
- 
-@@ -637,6 +637,38 @@ gs_usb_get_minimum_rx_length(const struct gs_can *dev, const struct gs_host_fram
- 	return minimum_length;
- }
- 
-+static bool gs_usb_host_frame_header_valid(const struct gs_can *dev,
-+					   const struct gs_host_frame_header *header)
-+{
-+	struct net_device *netdev = dev->netdev;
-+	struct net_device_stats *stats = &netdev->stats;
-+	bool valid = true;
-+
-+	if (!(header->echo_id == GS_HOST_FRAME_ECHO_ID_RX))
-+		return true;
-+
-+	/* check for RX'ed (non-echo) CAN frames */
-+
-+	if (header->can_dlc > CAN_MAX_RAW_DLC) {
-+		/* check for max CAN-CC and CAN-FD DLC at the same time, they are both 0xf */
-+		BUILD_BUG_ON(CAN_MAX_RAW_DLC != CANFD_MAX_DLC);
-+
-+		stats->rx_length_errors++;
-+
-+		if (net_ratelimit())
-+			netdev_err(netdev,
-+				   "out of range DLC (can_dlc=%u, max_can_dlc=%u)\n",
-+				   header->can_dlc, CAN_MAX_RAW_DLC);
-+
-+		valid = false;
-+	}
-+
-+	if (!valid)
-+		stats->rx_errors++;
-+
-+	return valid;
-+}
-+
- static void gs_usb_receive_bulk_callback(struct urb *urb)
- {
- 	struct gs_usb *parent = urb->context;
-@@ -693,6 +725,9 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
- 	if (!netif_running(netdev))
- 		goto resubmit_urb;
- 
-+	if (!gs_usb_host_frame_header_valid(dev, &hf->header))
-+		goto resubmit_urb;
-+
- 	minimum_length = gs_usb_get_minimum_rx_length(dev, hf, &data_length);
- 	if (urb->actual_length < minimum_length) {
- 		stats->rx_errors++;
+--
+
+can: f81604: Unregister URBs before close_candev() and cancelling work
+
+This patch reorders f81604_close() into these steps: disable TX, kill the
+URBs, call close_candev(), cancel clear_reg_work, disable TX again, and
+enter reset mode last. It also adds netif_running() checks to
+f81604_start_xmit() and f81604_set_mode(). The aim is to stop late
+transmits or bus-off restarts from touching the device while the
+interface is closing.
+
+Closes: https://sashiko.dev/#/bug/linux-43317392-772f-4843-b4cf-d8287de05750
+
+> diff --git a/drivers/net/can/usb/f81604.c b/drivers/net/can/usb/f81604.c
+> index 14f39c582ca87..4e8f6517fc270 100644
+> --- a/drivers/net/can/usb/f81604.c
+> +++ b/drivers/net/can/usb/f81604.c
+> @@ -877,8 +877,10 @@ static int f81604_set_mode(struct net_device *netdev, enum can_mode mode)
+>  
+>  	switch (mode) {
+>  	case CAN_MODE_START:
+> +		if (!netif_running(netdev))
+> +			return -ENETDOWN;
+
+[Severity: Low]
+Can this new -ENETDOWN return turn an ordinary ifdown into a reported
+restart failure?
+
+The caller is can_restart(), reached from can_restart_work(). It has
+already done the user-visible parts of the restart before it calls
+do_set_mode():
+
+drivers/net/can/dev/dev.c:can_restart() {
+    ...
+	can_flush_echo_skb(dev);
+
+	/* send restart message upstream */
+	skb = alloc_can_err_skb(dev, &cf);
+	if (skb) {
+		cf->can_id |= CAN_ERR_RESTARTED;
+		netif_rx(skb);
+	}
+
+	/* Now restart the device */
+	netif_carrier_on(dev);
+	err = priv->do_set_mode(dev, CAN_MODE_START);
+	if (err) {
+		netdev_err(dev, "Restart failed, error %pe\n", ERR_PTR(err));
+		netif_carrier_off(dev);
+    ...
+}
+
+__dev_close_many() clears __LINK_STATE_START first. It then calls
+dev_deactivate_many(), which waits for an RCU grace period, and only
+after that calls ndo_stop. Inside f81604_close(), restart_work is only
+cancelled in close_candev(), which runs after the sleeping
+usb_kill_anchored_urbs().
+
+Take restart_ms != 0 and a bus-off shortly before "ip link set down". A
+pending restart_work can then fire in that window. Userspace gets a
+CAN_ERR_RESTARTED frame for a restart that never happens, the carrier
+goes on and then off, and "Restart failed, error -ENETDOWN" is logged at
+error level.
+
+The check does keep the controller from being re-enabled. Would it be
+better to skip this case quietly? Alternatively, restart_work could be
+cancelled earlier in f81604_close() so it cannot run in this window.
+
+>  		ret = f81604_start(netdev, false);
+> -		if (!ret && netif_queue_stopped(netdev))
+> +		if (!ret && netif_running(netdev) && netif_queue_stopped(netdev))
+>  			netif_wake_queue(netdev);
+>  		break;
+
+[ ... ]
+
+> @@ -1079,13 +1087,12 @@ static int f81604_close(struct net_device *netdev)
+>  {
+>  	struct f81604_port_priv *priv = netdev_priv(netdev);
+>  
+> -	f81604_set_reset_mode(priv);
+> -
+> -	netif_stop_queue(netdev);
+> -	cancel_work_sync(&priv->clear_reg_work);
+> -	close_candev(netdev);
+> -
+> +	netif_tx_disable(netdev);
+>  	f81604_unregister_urbs(priv);
+> +	close_candev(netdev);
+> +	cancel_work_sync(&priv->clear_reg_work);
+> +	netif_tx_disable(netdev);
+> +	f81604_set_reset_mode(priv);
+
+[Severity: Medium]
+With f81604_set_reset_mode() moved to the end, the four bulk-IN RX URBs
+and the interrupt-IN URB are killed while the SJA1000 is still in
+operating mode. IER still has the value set by f81604_set_normal_mode().
+The bridge is still in F81604_RX_AUTO_RELEASE_BUF |
+F81604_INT_WHEN_CHANGE mode from f81604_start().
+
+For the rest of close (close_candev(), cancel_work_sync() of
+clear_reg_work, netif_tx_disable()), the controller keeps receiving bus
+traffic and raising status. Nothing on the host reads the endpoints
+during this time.
+
+Can RX frames and interrupt status reports that the bridge queues in
+this window stay in the device's IN endpoint buffers and be delivered
+after the next open?
+
+On reopen, f81604_start() does the chip-side ECC/ALC/IR read-clears
+first and only then calls f81604_register_urbs(). Nothing flushes the
+endpoints:
+
+	ret = f81604_sja1000_read(priv, F81604_SJA1000_IR, &tmp);
+	if (ret)
+		return ret;
+
+	if (register_urbs) {
+		ret = f81604_register_urbs(priv);
+		if (ret)
+			return ret;
+	}
+
+If so, frames received before the close would reach userspace through
+netif_rx() as new traffic. A stale interrupt report handled by
+f81604_read_int_callback() could also cause one of these on the newly
+opened interface:
+
+- a spurious overflow error frame
+- a spurious f81604_handle_tx() echo, with tx_packets accounting and
+  netif_wake_queue()
+- can_bus_off()
+
+In the old order the chip was quiesced while the URBs were still alive,
+so the endpoints were drained. The driver doesn't show whether the
+F81604 firmware drops buffered IN data on reset or on the
+CTRL_MODE_REG write.
+
+Is the reorder needed for the race being fixed? Entering reset mode
+first and then killing the URBs before close_candev() and
+cancel_work_sync() seems to close the same race. The new
+netif_running() checks already block late TX and restarts.
+
+>  
+>  	return 0;
+>  }
 
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213172231.3533738-1-lee%40kernel.org
