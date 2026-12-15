@@ -1,79 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797347911;
-	b=XhBZhvQVv3x4C5P4TjFAlRN93LLQmL5ZhpTp9ICVTDgAdDE20+8WL1+aOcu27G/+QyAF
-	 3FU1aHwOeEPCqdPFPg8XwXhZzqsyeuSsIRD5pgbn3+kqI/YfoGdxcDPcpUfYCzJj2qKRq
-	 angK4d+C0oBdEKwXy3JbtQgURYRvfnYoUPS9snwvku9tnLi3Umq+6OBiRB0Km4X2qW7bX
-	 O8bv6Nbl2DvI5bLdBJq7qjyuvPPSVTSTZHV2+tkuOFbpvot0Lw4TtswokQQGPMeW+gwgK
-	 CD7hUi+rdjgyC4/O0aYyAnlf97fxHaMSLFnMU5QDsokjLYc+bfOQkI4spQoGkV4URGQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347911;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1g2Ap3VUTBQpnMSdIre8EeRiD1Q6hFAS6DqcK+n0YsI=;
-	b=0xcpzhqFQyZsWRUQN9n66l/GH3MahpfSTehLCL2nKbTd2S0OA3khoXziW3sgHS/nwgXH
-	 QScLiNQgDl/18kXoda0Yx32E3+ujBmUkkmvls1hDMsBz/W9mO4gYua38u9uYxNsmZskQC
-	 OoJhRTS3xuHfrG+k4WsLdtSj5370JbMW9p7qqkQ0tG8Nfmv+QNUHHyvOBsudUR1o2XJDa
-	 5/zDKHf1Gz35s4CHSUMU6WMXaWNpt7WupLWPNFV3sVDPnDnL461wp9Wn5l2Ff4tgZtPY3
-	 9+3a88KIJfTRmsOb8COm2An07MiR1ufNYigHqA/M0HYlfGW+frIemdi+DDQxEkW+0nQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkYtTai0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9E660A381A;
-	Tue, 15 Dec 2026 15:18:31 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkYtTai0
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797347910;
-	b=KHS6Yl1IO5CdvWyBX1UCTt4L0NLCHDjAnGJLlDID7dcOmNgQSgL1jcOSH/Z8d1HJNwik
-	 SFEbzuqRva0EoaLHJAgc862MVL22gZBqe5JNXf7crDUaKHqPK1QO644hYIw6gEd4qgKZG
-	 sA6SByq/RLA1MlTAZTAxFPDpy6wPk4VnS5hV9n/xeAoZsSgMvklqw2bQaEvv0RPKGxnfQ
-	 JDKbLoHgcFE8CNQOMwHmFAFlQaYhgtGiStABgQBtkvdRCrgA3KzZQS4eqtYiFrAHY83yV
-	 0vlAi9GxGgq9xIa8KDfzEiFMlj0ZvRjH5l6Sf5LY0MmI2X6Tnn7MTL1NTxpXPoo8WtQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797347910;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1g2Ap3VUTBQpnMSdIre8EeRiD1Q6hFAS6DqcK+n0YsI=;
-	b=xnL5Ft8HH+4qHj01ORYe1yTCbUWqxoVS5F+6T3MFsw/1MmeLFqF7vHDuKrklS10uDH4j
-	 ZOq/3cpPimeFHXcAEkLYkss1t2+zrL4nLNQ/aduXOgCZ9aYg8Y4+ECTXLrUUB8CYKTEzt
-	 PYT7oyL51GZZNvnnsnphP0Z/Dvds2LqAGvx0hswbQeu+/YhM8v9yrgSzDXZtZVbycn0r6
-	 h6IlFjKXxdXdaL2LEQYANTUgbHe4HnhK4n8wTskI6c7MbEHDb4jglWVQSpEKYF6J/qqI6
-	 /QfrXsAMAAX508q2vu0rjkVYRU1fSgJqxTmKK7rFMiNIx9b54r7/9bKt2t9s40Mrwfg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.6
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797348132;
+	b=w6nJmucdy6GOBzcdVyibe5k0XrgkY3CA9CBVG1QLpmfapWUqCyMjiv5m1y5VdAao0/ZB
+	 1DWbNzw5kt9Pe0JVTD/ZvnJsbceaMecThPluSsbywwXCpPLOPlWUv5/mznXlES3X5al2y
+	 B5JZc7+RIulT8LTqFaWXIBFiM+bQmz6EZ78a53wDVrI0VskP20z9DgkNAw5cBjBcu5965
+	 TGD444W4jZaMe7v1hBuGFTWBjntAuMSGJNDHaPdja8BSE6HkAHvrwCUeapnGhUK1YkjmE
+	 Pe6sL9xsRbdq5bSc036pQy8pcjPoyQuewyyziP2PxNihVS6iP2JgSZPq3o2hozIRMGw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348132;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mCrEqArK1W23/OgmlvNlIL82jrCmFc40RE2u7nJ/DGo=;
+	b=iDe83TjWZYDf+FSgOTYZgpebfHK9XeHb1Ugww9Cm+RnMFK/8Qq456VR5Vsy//6Ectwtv
+	 9Wi5aaE35q7OX0J0t4bjFc3CeCtCSfXytasMhHcxPLM120VRG46G8naHOZk5y06TMxWKE
+	 cjk33RVCxJVqA4FvMgUYaAeS6jlmTIQqcJ+2uRXW7dvmElDCmHO3VVcF0Ugzve1Za+mX6
+	 s0fJwxyq3acmEAISWEFXzj7v7laSCfREanqtiunBUM/3izE2eC302gN11pzTwlvDsdz1j
+	 PpLgU1bBEsdIBhfNRraOwzCmu5xNKil6sQoAHnSAT8ECwuAR4BFcVkSypFooeHT6JRg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=free.fr;
+	spf=pass smtp.mailfrom=free.fr;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=dztFoyQY;
+	arc=none smtp.remote-ip=212.27.42.6
+Received: from smtp6-g21.free.fr (smtp6-g21.free.fr [212.27.42.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0F4E11F0156D;
-	Tue, 15 Dec 2026 15:18:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797347910;
-	bh=1g2Ap3VUTBQpnMSdIre8EeRiD1Q6hFAS6DqcK+n0YsI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DkYtTai0dAUrXOHbv0dd2ljJMqkBunGbMUeKIuxrQiPj9sREID3CMr9ObseiXDYSz
-	 5jJPPku1zrxFZvOnslvKb2Z2ZHnXLoeUCtXFhuF7Xqy0Hpr4kq1Jg+6iC62ttr+hSl
-	 yULIcyOqHJuP9uow3Cu1L8TvFsoNsy82PLRR3scGawYHNn9r52qpZr6AQfydKdfJjz
-	 GfDX7HKMX1lT58lbByaIGcFhEwHG/4/zdPget4FaPzkEEa6TWWuMKPjDLq7Z1DSrs0
-	 1jkV2v0WeEmx9irqEvlfkNyTz/DDoEgu93GPb7Lr6wi05CdVFLunZpljKvFRnc7roA
-	 /DXdaQq3QiLOg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8FF7C5422B;
-	Tue, 15 Dec 2026 15:18:26 +0000 (UTC)
-From: =?utf-8?q?St=C3=A9phane_Grosjean_via_B4_Relay?= <devnull+s.grosjean.peak-system.fr@kernel.org>
-Date: Tue, 15 Dec 2026 16:18:16 +0100
-Subject: [PATCH v11 15/15] can: peak_usb: don't send uninitialized heap
- bytes in restart commands
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F809606A6BF;
+	Tue, 15 Dec 2026 15:22:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F809606A6BF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=dztFoyQY
+Received: from stf-laptop (unknown [82.96.140.143])
+	(Authenticated sender: stephane.grosjean@free.fr)
+	by smtp6-g21.free.fr (Postfix) with ESMTPSA id E17B5780515;
+	Tue, 15 Dec 2026 16:21:54 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+	s=smtp-20201208; t=1797348129;
+	bh=ixJEOQUDwPZG+HeWyRCFYQz331IrIaOpwILW0EGKTz0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=dztFoyQYA0A0IU9i51SqLOmPYw+GT7L+AFojctlVgk5bO0yp6M9slntAqvBLnnODD
+	 A0uKgY1C+LSQtQBl1wHloyuzp0l7i/P9IMNNyQY4Ejif1wG2OAycee6kxMBCyZorhl
+	 3ZYvZYFt/EK+6LTiafYgn/G/a6VUadAMkIFPPtLWMwhR/Avq1hicE0i4sUdV+sXQ8f
+	 yTBNZ3zLOx0peVupaVIFQRFXIleif8yKU0NCkS6fhI48s2+PlqsOsY72mUMmXB3mSf
+	 QqApYqN57g82vY+MPs92CrlnUhS7pCDZVTeEhzLpTRgdylPLGqDayRrtfdav/olk+e
+	 bLTqI30mPKBtQ==
+From: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <stephane.grosjean@free.fr>
+To: netdev-bot+sashiko@kernel.org
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	wg@grandegger.com,
+	error27@gmail.com,
+	lukas.magel@posteo.net,
+	linux-can@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	tristmd@gmail.com,
+	tristan@talencesecurity.com,
+	stefangun@pm.me,
+	joasantonio108@gmail.com,
+	kuba@kernel.org,
+	s.grosjean@peak-system.fr
+Subject: Re: [PATCH v10 04/15] can: peak_usb: replace open-coded bitmask operations with bitops
+Date: Tue, 15 Dec 2026 16:21:41 +0100
+Message-ID: <20261215152145.33087-1-stephane.grosjean@free.fr>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <179713761617.3133.10991727130789855106@kernel.org>
+References: <20261211-canfd_check_channel_idx-v10-4-dae38e6429e4@peak-system.fr> <179713761617.3133.10991727130789855106@kernel.org>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -83,80 +77,44 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-canfd_check_channel_idx-v11-15-f90986b7ff65@peak-system.fr>
-References: <20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr>
-In-Reply-To: <20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr>
-To: Marc Kleine-Budde <mkl@pengutronix.de>, 
- Vincent Mailhol <mailhol@kernel.org>, 
- Wolfgang Grandegger <wg@grandegger.com>, 
- =?utf-8?q?St=C3=A9phane_Grosjean?= <s.grosjean@peak-system.fr>, 
- Dan Carpenter <error27@gmail.com>, Lukas Magel <lukas.magel@posteo.net>
-Cc: linux-can@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Tristan Madani <tristmd@gmail.com>, 
- Tristan Madani <tristan@talencesecurity.com>, 
- =?utf-8?q?Stefan_G=C3=BCnther?= <stefangun@pm.me>, 
- Joas Antonio dos Santos <joasantonio108@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797347901; l=1833;
- i=s.grosjean@peak-system.fr; s=20261020; h=from:subject:message-id;
- bh=sMMGO6UU5Thi1UxUr8NPthiFIANwTTZS3JotKPbW6GQ=;
- b=i+qg21reDjSn3/6M0gL2HJzIIs2CVyUXidF8TqecbBqXA3MuWE483XKkMBr2k2Duz3STDfaQy
- 8mvvVoj4E7qBUBEpDaqAq+hjF+ndI1bzcRLx37zwfAI5MWNfdiPZsPm
-X-Developer-Key: i=s.grosjean@peak-system.fr; a=ed25519;
- pk=bP7QV2zvvAKAfConZlUOGKGEcXL64SNUpVUm++Ai+/c=
-X-Endpoint-Received: by B4 Relay for s.grosjean@peak-system.fr/20261020
- with auth_id=1250
-X-Original-From: =?utf-8?q?St=C3=A9phane_Grosjean?= <s.grosjean@peak-system.fr>
-Reply-To: s.grosjean@peak-system.fr
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Stéphane Grosjean <s.grosjean@peak-system.fr>
+On 13/12/2026 05:53, netdev-bot+sashiko@kernel.org wrote:
+> - [High] In peak_usb_start()
+>   (drivers/net/can/usb/peak_usb/pcan_usb_core.c), PCAN_USB_STATE_STARTED…
+[...]
+> Can PCAN_USB_STATE_STARTED stay set on a channel that failed to open?
 
-peak_usb_restart() allocates the buffer of the asynchronous restart
-command with kmalloc(), and lets the dev_restart_async() callback of
-the adapter build the command in it. None of these callbacks fills the
-whole part of the buffer that it sends to the device:
+Yes, it can. As you say, the open-coded version had the same gap, but
+patch 8 relies on the bit being clear for every closed channel, so this
+has to be fixed there.
 
-- pcan_usb_restart_async() sets 3 of the PCAN_USB_CMD_LEN (16) bytes
-  that it sends;
-- pcan_usb_pro_restart_async() builds an 8-byte message, but sends the
-  whole PCAN_USB_MAX_CMD_LEN (32) bytes buffer;
-- pcan_usb_fd_build_restart_cmd() leaves the unused field of
-  struct pucan_wr_err_cnt and the args of the final struct
-  pucan_command unset.
+[...]
+> Would clearing the bit on the err_adapter path fix this? Setting it only
+> after dev_set_bus(dev, 1) succeeds would also work.
 
-Uninitialized heap bytes are thus sent to the device each time a
-channel is restarted after bus off.
+v11 does the latter, in patch 8 (this patch only converts the flags):
+peak_usb_start() now sets the bit at its very end, once dev_set_bus(dev,
+1) has succeeded and after the CAN_STATE_ERROR_ACTIVE store, still after
+smp_mb__before_atomic(). A failed open never sets the bit, so no decoder
+of a sibling can have seen it set, and the error path needs neither
+clear_bit() nor synchronize_net(). The records received between bus on
+and the end of peak_usb_start() are now dropped, like the ones received
+before the open. This also covers the single-channel case you mention,
+since the bit can no longer be left set by a failed open.
 
-Allocate the buffer with kzalloc(), so that the unset bytes are zero,
-as for the other command buffers of the driver.
+Tested on a PCAN-USB X6 and a PCAN-USB Pro FD, with a test-only hook
+that makes the open of every channel 1 fail with -EIO right after a
+successful bus on, its channel 0 being up: with v10, each closed channel
+1 still received the 1000 frames sent on the bus and its CAN state went
+to ERROR-ACTIVE; with v11 it received none and stayed STOPPED, then
+reopened normally.
 
-Found while checking the other adapters for the uninitialized command
-bytes reported by Sashiko AI review.
+v11: https://lore.kernel.org/r/20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr
 
-Fixes: bb4785551f64 ("can: usb: PEAK-System Technik USB adapters driver core")
-Cc: stable@vger.kernel.org
-Signed-off-by: Stéphane Grosjean <s.grosjean@peak-system.fr>
----
- drivers/net/can/usb/peak_usb/pcan_usb_core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks!
 
-diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_core.c b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
-index b881a7db5972..5f91a01dd194 100644
---- a/drivers/net/can/usb/peak_usb/pcan_usb_core.c
-+++ b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
-@@ -732,7 +732,7 @@ static int peak_usb_restart(struct peak_usb_device *dev)
- 		return -ENOMEM;
- 
- 	/* also allocate enough space for the commands to send */
--	buf = kmalloc(PCAN_USB_MAX_CMD_LEN, GFP_ATOMIC);
-+	buf = kzalloc(PCAN_USB_MAX_CMD_LEN, GFP_ATOMIC);
- 	if (!buf) {
- 		usb_free_urb(urb);
- 		return -ENOMEM;
+Stéphane
 
--- 
-2.53.0
-
-
+pw-bot: cr
