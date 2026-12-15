@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348147;
-	b=ZIhrfsSfdMKbq4rRqfRzERqrANEQfXjVbmKDFsuEORAeLjOguK9dOVlIiXbhrKMfjcWA
-	 0xovR6F1A1XPV/ZpNkmedf0EgyRaqpvAMTBs9a8ldM4HVuXa7oTTjnGFMev4wvooAqtqQ
-	 EFsfQ02lt27IBeTy0cdXxavQ74I7fO/g+5ZI4KHgVDDmYPeoRgUUGdyc4B7HS3KUIZl9d
-	 EK3MexP1QaukIbC4N6CSpzEmtYENyHD5chYK/W/yI0WFwnDw1UQ1WG1tj2JG1fJw/Sy5k
-	 TMERsAoOp/829Oa+Kjue9X7ZLmzlzTA8+tXzDyXTeVi7MNmeDykmCAYzYv9AiUYioSQ==
+	t=1797348163;
+	b=GE5KB/hJH1e/1siU78xnuJGE+jNpVJohHcEpy801uT4CRA5PfvTaBJ6EwjiqT+2g258w
+	 q55CMq+3REZH2Aj/WZQRZmI4uCZ3eFrimQUFsUXkALewRXPVfzrrwMt0dhqkfJqPW6CPq
+	 C+9Sa/IcipnLJxqprWzQSP7cQkSHWw8MhSE1Wy21WU4pRXrZZrOXLKK9pxUzvxpDWwN99
+	 gXIxjT2ThCWaa7kNEImEqTpboD3sRXQLeYPB8MSL9kQQJ9pL5/j17QQwsCbVw2TCk2s/O
+	 n9/30sOeGD2ZC1mV1fbh2EcsMRWIGeW6QpvdC1wCHYVsiE3Qu4c6LVyJi9pqqz87fDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348147;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348163;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=5BTFJMUcf8UfvGdzHxGtBnszLP3+EAu3mzWwQvxVKsw=;
-	b=E57oJqzr2vBH4XAhrisCjWG4IH3dLjN9ujhTP87it88FYhsPziTqLqLw2NbBM0Uoguv4
-	 5XH+/YcmZXt2snz4e7q+WAMo1+cWCX+pvVD3QNPpuqhc+r/lJGsfYWZxJNnmLchBmCdh1
-	 qNbimxuIzDhZoDSRanBQTYryobNkPaWKhh7Dhp/G8hqf26TKgmS200oIzK9G+l+OzP9r9
-	 umsF9K0Uwu2oPlKLxFd47jBVH7ESY1OOKteHyZFjI7eEHfequPFa8B2LMXjbAZR9zpVVz
-	 bom4sdb+I9skZ+JP54vGbbefP1ZJbdQA0zISZHTnJ4Y1HPrD91pQyqONYefEkZJng6A==
+	bh=48r2qhfyFxauS6MgAPY+A6AbvwDML+f5aM9QSq6oNvQ=;
+	b=sMU6YzF+pLvSmYFBveXgwpfmjOUceyCOpU9n+016Obb/5Reir+MAx/1TYG26yQoiCCiX
+	 FIixepoE1DgHV6AwegGLug4O4AoF9iotNPBTQcoAql0Wx5XF2gJFjrypw/IzWv8dOJMha
+	 KG91HIcMgk//WKRePGbgoZOO4ic2hJ8mfWTErQD9MlD5A/JnWYurWUx/VFw9L/W39vfhw
+	 yRPiPTuo6EkBIC+W+s59xKPB5vDiOlw8iDAqf+KeaEBAtA269Lhsd6pMwIT7WtmjZsvjQ
+	 bYn6CSgVePHab7+Q5uFEmtuVNXMRIJHzhR8NRG0s/2zfY6o4hqHACNnQb2CVA80dd+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=free.fr;
 	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=Y5Su+wQC;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=VqAtBB1l;
 	arc=none smtp.remote-ip=212.27.42.6
 Received: from smtp6-g21.free.fr (smtp6-g21.free.fr [212.27.42.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18F19606A31D;
-	Tue, 15 Dec 2026 15:22:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18F19606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3B82606A31D;
+	Tue, 15 Dec 2026 15:22:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3B82606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=Y5Su+wQC
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=VqAtBB1l
 Received: from stf-laptop (unknown [82.96.140.143])
 	(Authenticated sender: stephane.grosjean@free.fr)
-	by smtp6-g21.free.fr (Postfix) with ESMTPSA id E046C78035B;
-	Tue, 15 Dec 2026 16:22:09 +0100 (CET)
+	by smtp6-g21.free.fr (Postfix) with ESMTPSA id 96175780503;
+	Tue, 15 Dec 2026 16:22:25 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1797348145;
-	bh=hfCe6oYXdxBozMf6jrHcF8lIBMmxqL8N28HtTDKvA+g=;
+	s=smtp-20201208; t=1797348161;
+	bh=NJrolJOe4z9VW6yY4yV4Cf3hg73/e4TpehodxPdX9xs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Y5Su+wQCbkgzBZ3gh9z6t+xQisEBmSyErlkd9vehmzULIUjePDYFKi4VKnq0XSws9
-	 eakTrltf1QOdKtXq+2kbHUdjdayTnA7pb5nWiLlhg7eZC6JMVI6qiA9DINxylc1Kvq
-	 nXutqko5S5NFa6VwvhuOYzhTu7CPEfGPViQjioiCz4eaR+ZOT1o3BSmsx4oGmpPm5I
-	 hWkNbsRDpcLNRI55O68nm+IqbfYx13ZJVuaBi1mWTY66DdypJQ5LLAH48FW4CzyMYW
-	 S2gRkmgY2PYIQUXSstKsARK0VJRejHCJERr3oI3V0qb/bR2mmtSLGVm0WFm7/0u9o5
-	 LqF1uIBGF4jog==
+	b=VqAtBB1lWU/eX/ev0hE5msfzAFSZ/2s4WzAbpo6G1DWOL5FrgPeffW5hDwmoxRZez
+	 WMWnudrC2801rlKyGa4HICLNZ1dun2fd2vsD2thj5WGA8amgf5XGt2OCuQKp4CeD5H
+	 Di1q3j+jUdayjTzS9gHFk+KN01wd9BK6z64fIv502Glz2FSrgv5A1ascmflIWMP/B3
+	 vNjH8Zr2DT7PwnJI9ifuri/JMcUXA5VKj+0b3six0TkcA9h9Vp+r1u7pdlRHocznfm
+	 dr9Wl/LKGkwo6GpdZ+ysCXqp4avIno1Qk9s3FGDE/DfnKwDjXq+3xO/0xoQH2BmYN6
+	 iZskJbUX/BS1Q==
 From: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <stephane.grosjean@free.fr>
 To: netdev-bot+sashiko@kernel.org
 Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
@@ -62,12 +62,12 @@ Cc: Marc Kleine-Budde <mkl@pengutronix.de>,
 	joasantonio108@gmail.com,
 	kuba@kernel.org,
 	s.grosjean@peak-system.fr
-Subject: Re: [PATCH v10 07/15] can: peak_usb: reject records for unset channels in PCAN-USB Pro
-Date: Tue, 15 Dec 2026 16:21:42 +0100
-Message-ID: <20261215152145.33087-2-stephane.grosjean@free.fr>
+Subject: Re: [PATCH v10 08/15] can: peak_usb: register the netdevs only once all channels are set up
+Date: Tue, 15 Dec 2026 16:21:43 +0100
+Message-ID: <20261215152145.33087-3-stephane.grosjean@free.fr>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179713761751.3133.331873182762176585@kernel.org>
-References: <20261211-canfd_check_channel_idx-v10-7-dae38e6429e4@peak-system.fr> <179713761751.3133.331873182762176585@kernel.org>
+In-Reply-To: <179713761896.3133.14123232738441270694@kernel.org>
+References: <20261211-canfd_check_channel_idx-v10-8-dae38e6429e4@peak-system.fr> <179713761896.3133.14123232738441270694@kernel.org>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -81,31 +81,43 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 On 13/12/2026 05:53, netdev-bot+sashiko@kernel.org wrote:
-> - [Low] The commit message wrongly limits the scope of the bug, and the
->   patch has no Cc: stable.
+> - [Medium] If dev_set_bus(dev, 1) fails, peak_usb_start() leaves
+>   PCAN_USB_STATE_STARTED set on a channel whose open has failed.
+> - [Low] The patch moves dev_init(), dev_set_bus(dev, 0) and
+>   dev_get_can_channel_id() in peak_usb_create_dev()…
 [...]
->> handling in PCAN-USB FD". The window only exists between these two patches
->> of the series.
->
-> [Severity: Low]
->
-> Is the last sentence accurate?
+> If the dev_set_bus(dev, 1) call that follows fails, does
+> PCAN_USB_STATE_STARTED stay set on a channel whose open has failed?
 
-No, it isn't. As you show, peak_usb_create_dev() registers the netdev
-before dev_init() in every kernel since d8a199355f8f, so channel 0 can
-be opened while the slot of channel 1 is still NULL, or after the probe
-of channel 1 has failed.
+Yes. This is the same issue as the one reported on patch 4, answered
+there:
+
+https://lore.kernel.org/r/179713761617.3133.10991727130789855106@kernel.org
 
 [...]
-> Could the message be reworded so that backporters don't conclude the bug
-> only exists inside the series? Would a Cc: stable tag also be appropriate
-> here?
+> Would the error path need the same clear_bit() and synchronize_net()
+> sequence before close_candev() that peak_usb_ndo_stop() now uses?
+> Clearing the bit alone may not be enough, since a sibling decoder could
+> already have seen it set.
 
-Yes to both: v11 rewords the commit message (both cases exist since
-d8a199355f8f, they need a device that sends a record for a channel that
-is not set up, the patch does not depend on the rest of the series) and
-adds Cc: stable. I checked that the patch applies alone on the base of
-the series.
+v11 sets the bit at the very end of peak_usb_start() instead, once
+dev_set_bus(dev, 1) has succeeded and after the CAN_STATE_ERROR_ACTIVE
+store. A failed open never sets it, so no sibling decoder can have seen
+it set, and the error path needs no change. The commit message of patch
+8 now explains this, and gives the test of the failed open (a
+test-only hook failing the open of each channel 1 after a successful
+bus on: with v10 the closed channel still received the frames and went
+ERROR-ACTIVE, with v11 it didn't).
+
+[...]
+> The later patches in the series don't change these helpers. Should they be
+> converted too, or should the comment be reworded?
+
+Both, but not in this series: v11 rewords the comment, which now only
+claims to cover this message and says the command helpers are not
+converted yet, and the commit message says that their probe-time
+messages print "(unnamed net_device)". Converting them is cosmetic: as
+answered on v9 07/14, it is left for a separate linux-can-next patch.
 
 v11: https://lore.kernel.org/r/20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr
 
