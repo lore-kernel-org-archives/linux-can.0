@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797347907;
-	b=Dz1RQFuitNm/f+wQ3er/SZpwYxS3YP5yuIvX23db8ntTbfRgo6ufVsAZMcUlqGso2bS8
-	 KUkX9lseI69GX4HMuq4G4Cicb2BO+MrOe7ImxopH4CRZ0Ota0rjgy32LAOQ06sVzMwp73
-	 SKB2WYyLiyz2+v9ny10K9n3QToGsjRDRzHRb6gM7b4/Ay7KVZvd8Fc7frNuChWtDM39nc
-	 eaRMe6vvrkRHXxmr8hBINplnLX54cqbTOWul+6nxJy0qoy9BMGyZUhDoY+QQKMHLXBqgy
-	 A7c8ouXsrkOMPRQgKKDUQVfN3QD3bcxO9Y6tCK0Vk8AhDS7/+t+KDXdsqN0uFBhRfNQ==
+	b=qT/g6PreTl6b3l2mOef2plX3ECf64BJvU9iP7eopx7uFYtWISjF+R5wWDexuEVX2Sjy7
+	 yMFOrxvH3CXHDL7uUSM6W7N9mBbRumX5/k0SuHRYoYZG7Mq44r+URDuJog3E/Cj5eciL3
+	 8/OOfuT/t/b9YsCsfC+LOgViFya61nnskFKJdrfPYWCP9/Zh8SD4ADB+9du4tKdJCiV7k
+	 P8yT0tg6JdDb0OP+ogqd1aBDXc/GRzSWIiE2zbtkZdY7E/BDW+BDObgCVNkoRBcm3Fj1J
+	 RqwYP3HiMfhdOY3Gb69NznF+KBruPL5mSs8kIF7HX//l2rJScVke0ioAYneLhDOSBzg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797347907;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xpUgTuWwa2JQRXKOQrCbhZfubUyG/JhAMmbBcMNlyh8=;
-	b=zXHXRDp8RrRxLPedYkFTH7KD7iTe3fzd90HcPMyQSQuBq/cOS6fenJPI0GLTCTSEKvug
-	 g5BMKKU/Fo46X9V3MTbmFby9JPAa7Q7LarE9KNBinTE1Ovwp8AU1UvRa8AiRLX2cxctMd
-	 Fv8XP3eZSqNjkRB2XzpeVvw96QSRhZqAgIMaf0evi71ZQz7jq/CMdrXs9p1yEyDKH1jax
-	 2utxbhn66731NWwL8XXUBIwpzcD4pvlIKR2HCz3F/DimPoOEv216c0Bdm/VO0wFmhtrsa
-	 3vVQRKbWQ8wpkXnandMbWtn3RI3mjlCKZgYpAHa9C9Q67GeuWbUgW6+OsoSjrnOhpSQ==
+	bh=o4VCy77QHjHWjReII3kK4dPXUwlLaobRCiRK0yjq+bs=;
+	b=daNLktbdpDtBuRlS1aOoQb3Q8AyPkMfx8KVkAsshgHblKTTYem2UrLxbnIktvhelwzKS
+	 IKN/4AMdkB66strSvyp3gVzcvbbuNa1V4mjLblIzykOgoCRTho+jXdyKuYGpsEnDBnZ0r
+	 zzODJXsjJ8Pv1vSJxTkLAZDcm0/8TU6RtYjGTWcgRIZutPQf5ZGk4WxUkAh/7T1EmpLio
+	 zhOFSGNEghG7xYwXUWhlLkyob6fzpLrR/oE5zim+Se8dJC6S2DFipJ16Xe7P8rr+6rZh2
+	 nPCVzAmh2qEdJPjU5Huh+DNw2Y5yM5/M3ZsW/bACvDAmLkRQVpn/XM18ETFpCCSFsWw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anmiIviX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgjzynU8;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CD93606A6B0;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D3D606A6B9;
 	Tue, 15 Dec 2026 15:18:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anmiIviX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IgjzynU8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797347907;
-	b=PRsxW+nyO0Z4Z44aAN022dlsSnq6AZoVsXfFiHg9uMMI0DaHfdHP8D1dJ3t/gK0N6COO
-	 2b4/oaTiUEfObZW3zENomGFtcU7SZL3FXd4cJicjVVhzuKq9+ySmtMizDIQ1rMe7+9ZxY
-	 ry8RUIiYVW1cFgrZPiAJqNcF465/d42wj6jmPz7AKT2S32GgTltPdyVamcP7ZYhyK4uTN
-	 MszNMcJ/y9rgNE25l2a8bnmSWE4QTCcJnThwDr6If46Ixtf1ej2Bbca2JIfIntToNxWmV
-	 NGxfcWfA7IqHijn70C8QiUj5M2gez/WOPCCLc2BpphypaND1yi2b67xNBZf4Zh0S5+Q==
+	b=3Xu62OroSFs7ngM1u1YpQaGBvdaH2lRyjZuxZexypLtMsf8Da+E4+QI8Pzr9rObPBKWi
+	 f8dhavkExXE7ofOeYg5NYkBEo00+B6N0YcV9LF7EhFiXL/MYndUbXOh7Jcp+Tje+B0e+C
+	 uGZbOWvjTcZDF+nrarFQLADnW87honMdflto4vhM6hTryO+LW7seGbB/KkR72YjoHtOPQ
+	 BmL2XkrZYuNTPvyEPTHu8gWwpGhME9FCHXr/xSuwnMoQc3ziK/xzlXcD0KVPRCpdYg2St
+	 ziuCn0tRkTzsT5i4Tdxtl/4LwFqOL8SnfJ9NHT//jiXfAXA63B0lOX2AmZ5riUIpMgQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797347907;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xpUgTuWwa2JQRXKOQrCbhZfubUyG/JhAMmbBcMNlyh8=;
-	b=P7uxUP4lUbXghokl1qT2bxM8H395r3WwGOe2Jhdet1Cewmgg3nrAqIqlQCMtoypjijiW
-	 zBzgr4TDC2gxMwG4WqMtjFrUEVfngxJrWT3W2ax9pXbW8TuSlPOXJC4U25OEKWI1sUH9b
-	 5cBCJrM9j7yscTfgQIHAbS3u/l+I5/mh2HGxxK8kvmnwi0gL2EDizj+lyhBUs7H5JV0im
-	 21jo4k6k11vItzaYlPPz/TcHail9OjqtYgUMiOiTn1O/A8K0noiyRWx7FlbSXQZNteicz
-	 dAoOXEYAuVJzlc+o5YUctG5Dq4jdw7Dd3bRwa/+A/x3JP/wTiDS1QMNO4Zgob8JGzRA==
+	bh=o4VCy77QHjHWjReII3kK4dPXUwlLaobRCiRK0yjq+bs=;
+	b=UUYsWUnA5wEQ3SryYoQU7P5tQofjrnTKds/uxFPNAXy8y4VPNFOWjo5A/mSKpXmEmqxe
+	 2kZEVZmToOcq5aDk94ICNQ0Rm+QdK7bNIuY1RsrmWCRvODjYDHKTDS52fRXZofghB5l/1
+	 coWxKjH81hYHvi1DjlfqcnHrhgVpFZRe5W5hwm1MwIk7cFbL2j9Ycfbj/7v2UhYBwW4Lb
+	 UIX99vPwakJZDAfP1/AKXD9s7QL/CrqbeNyUejDlDQKKeYwIBtn1f+KCTaDSrQxbjW2zH
+	 bChVKZ7x26znA0e++5xWZLTZ7ihkRGkddYJzXpaGO8Nhl7r7nvoK52zcZS8DSmcnkqQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CFA891F01564;
-	Tue, 15 Dec 2026 15:18:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 085001F01567;
+	Tue, 15 Dec 2026 15:18:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797347907;
-	bh=xpUgTuWwa2JQRXKOQrCbhZfubUyG/JhAMmbBcMNlyh8=;
+	bh=o4VCy77QHjHWjReII3kK4dPXUwlLaobRCiRK0yjq+bs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=anmiIviXRxaWtQEw02l2Hl0d41UgFzCqAVit4mbPYuBa7ul8suh45CExT13cU0c4m
-	 m3HEjPz3hhz3uHG7u5CyIymGRm43dcqQWLMimCYRvctMgCvhNiZVuqIKqmqkRDpXKr
-	 xm2CcjPE1DVDfwM8lrA997cJeGmrEOFCSKQBeVc4qGBL9y0okC4NnQJh5btlsNLiwk
-	 bFyFPQNOiR2XgizwuVINGCG9c/4NyZoPCqpk5lp3/VMbiLsiFpml+A77o6n/o3CqQR
-	 2i5iI18asjF2f6JMkAYi8KIAc19RKLNZvDkovmSwVLUOCcR+n2ms+wHqWrba2MPoIL
-	 uTvoD+3FBb5sg==
+	b=IgjzynU8D6uL1P322wbF4r6W3gF5oEB5aozzsfYG51I5haT7YTUwczOMKQguyJ3MQ
+	 94YVKgKzkWmtjWKLGDkd1fCwY0uob0BcX8tEiIKBsN70v4e3vpwwaYvIRJeQWT1kB4
+	 xEt0uDqYYdhxf9LFoHJPPkUKW+eJYVh6NDF6y02ttRT1HdTJNJbztpBKNs56LAhQa2
+	 15vWeYMBIMtTUaTE2xgVHnC0MXWQHQVj73ri7t8YgzuhAK/8aOyOKAulNUs8X6GZlM
+	 SIvYDPH8e995CtwiLwidBZ1fzs/LwCv57rfm7jQ0wixPKdPo0sjUH31ZoKw2/MoC8z
+	 vdi67UmREmC0g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 23A3D54209;
-	Tue, 15 Dec 2026 15:18:24 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7A68C5421E;
+	Tue, 15 Dec 2026 15:18:25 +0000 (UTC)
 From: =?utf-8?q?St=C3=A9phane_Grosjean_via_B4_Relay?= <devnull+s.grosjean.peak-system.fr@kernel.org>
-Date: Tue, 15 Dec 2026 16:18:06 +0100
-Subject: [PATCH v11 05/15] can: peak_usb: harden channel handling in
- PCAN-USB FD
+Date: Tue, 15 Dec 2026 16:18:12 +0100
+Subject: [PATCH v11 11/15] can: peak_usb: dump undecodable URBs once and
+ rate limit decode errors
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-canfd_check_channel_idx-v11-5-f90986b7ff65@peak-system.fr>
+Message-Id: <20261215-canfd_check_channel_idx-v11-11-f90986b7ff65@peak-system.fr>
 References: <20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr>
 In-Reply-To: <20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr>
 To: Marc Kleine-Budde <mkl@pengutronix.de>, 
@@ -98,11 +98,11 @@ Cc: linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
  =?utf-8?q?Stefan_G=C3=BCnther?= <stefangun@pm.me>, 
  Joas Antonio dos Santos <joasantonio108@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797347901; l=9883;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797347901; l=7993;
  i=s.grosjean@peak-system.fr; s=20261020; h=from:subject:message-id;
- bh=YiMGcwSXuKBW3xE6AlLXVQtLwZBC176IqC1uIO4QO5c=;
- b=O899aUihqI3LCl5y8NdKoYh1bm8GdUfVnMIdnSBsH2vYQ90GvshJIHFqzs0pKcQwqRn1xOmAa
- pHTF8FHJBMkAXsg3tgpQYSpgxK8O7KBMS2Kt5Sk3mLKIPuRQhiow00U
+ bh=59A4QNVH8paXz/OioJXL3TlutTjIBmEp+exximRTU1E=;
+ b=ori1r2ANcMwXMjfAl/QEv4q5KJw40gmZwUSWdbUU+u9JnKvwhc5LdkUbVaVaDnaWG1DRjnxDk
+ 4ktVvsnSzmOB3X1ipPqOzqEjq/WuGz3L/PnnQ9CE3QJnpWVJTT1etNS
 X-Developer-Key: i=s.grosjean@peak-system.fr; a=ed25519;
  pk=bP7QV2zvvAKAfConZlUOGKGEcXL64SNUpVUm++Ai+/c=
 X-Endpoint-Received: by B4 Relay for s.grosjean@peak-system.fr/20261020
@@ -113,259 +113,237 @@ Content-Transfer-Encoding: 8bit
 
 From: Stéphane Grosjean <s.grosjean@peak-system.fr>
 
-Records received from PCAN-USB FD family devices carry a CAN channel
-number used to index the adapter CAN device table usb_if->dev[].
+When the decoding of a received URB fails, peak_usb_read_bulk_callback()
+dumps the whole RX buffer to the kernel log. The buffer is allocated with
+kmalloc() and its size is the adapter RX buffer size (up to 2048 bytes),
+so the bytes beyond urb->actual_length are uninitialized memory or
+leftovers from previous transfers.
 
-The decoders only checked this number against the size of the table
-(2 entries). On single-channel adapters (PCAN-USB FD, PCAN-Chip USB),
-dev[1] is never set, so a record for channel 1 led to a NULL pointer
-dereference in URB completion context. On two-channel adapters, a
-channel slot is also NULL until that channel has been initialized,
-while the RX URBs of channel 0 may already be running.
+Moreover, the PCAN-USB Pro and PCAN-USB FD decoders already dump the
+received bytes themselves before returning the error, so the same URB is
+dumped twice. Neither these dumps nor the error messages printed by the
+decoders are rate limited, while a faulty or malicious device can make
+every transfer fail to decode, or carry unknown records.
 
-Check the channel number against the number of controllers of the
-adapter and reject records for a channel whose slot is empty. Such a
-record makes the decoder stop processing the rest of the URB.
+Dump only the urb->actual_length bytes received, from
+peak_usb_read_bulk_callback() only, and rate limit this dump as well as
+the error messages the decoders print about the received data.
 
-When probing a channel fails after its slot has been filled, the channel
-is freed but its slot kept pointing to it. Clear the slot in
-pcan_usb_fd_free() and, before freeing the channel, stop RX on this
-channel and on the sibling channels already created, since the whole
-interface is then released anyway. Slots are published with
-smp_store_release() and read with READ_ONCE().
+The dump and these messages are rate limited separately, so during a
+burst one of them may be printed without the other. Drop the trailing
+colon of the PCAN-USB Pro "got unsupported rec in usb msg" message,
+which announced a dump that may no longer follow it.
 
-Finally, peak_usb_disconnect() now stops RX on all channels before
-unregistering any of them: it clears CONNECTED, which makes
-peak_usb_ndo_open() fail, then poisons the RX anchors. This matters
-when it is called from the probe error path, where the USB core has
-not disabled the interface.
+The dumps and messages of the adapter decoders were pointed out by
+Sashiko AI review.
 
-CONNECTED is cleared under RTNL, to serialize with peak_usb_ndo_open():
-otherwise, an ndo_open() that has already passed the CONNECTED test
-may have anchored an RX URB without having submitted it yet, which
-makes usb_poison_anchored_urbs() busy-wait until it is submitted.
-
-Fixes: 0a25e1f4f185 ("can: peak_usb: add support for PEAK new CANFD USB adapters")
+Fixes: bb4785551f64 ("can: usb: PEAK-System Technik USB adapters driver core")
 Signed-off-by: Stéphane Grosjean <s.grosjean@peak-system.fr>
 ---
- drivers/net/can/usb/peak_usb/pcan_usb_core.c | 39 ++++++++++++++++-
- drivers/net/can/usb/peak_usb/pcan_usb_fd.c   | 62 +++++++++++++++++++++-------
- 2 files changed, 84 insertions(+), 17 deletions(-)
+ drivers/net/can/usb/peak_usb/pcan_usb.c      |  8 +++++---
+ drivers/net/can/usb/peak_usb/pcan_usb_core.c |  4 ++--
+ drivers/net/can/usb/peak_usb/pcan_usb_fd.c   | 27 ++++++++++++-------------
+ drivers/net/can/usb/peak_usb/pcan_usb_pro.c  | 30 ++++++++++++++--------------
+ 4 files changed, 35 insertions(+), 34 deletions(-)
 
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb.c b/drivers/net/can/usb/peak_usb/pcan_usb.c
+index 479f75e1d2a2..0b494b89ba72 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb.c
++++ b/drivers/net/can/usb/peak_usb/pcan_usb.c
+@@ -638,7 +638,8 @@ static int pcan_usb_decode_status(struct pcan_usb_msg_context *mc,
+ 			return err;
+ 		break;
+ 	default:
+-		netdev_err(mc->netdev, "unexpected function %u\n", f);
++		if (net_ratelimit())
++			netdev_err(mc->netdev, "unexpected function %u\n", f);
+ 		break;
+ 	}
+ 
+@@ -777,8 +778,9 @@ static int pcan_usb_decode_buf(struct peak_usb_device *dev, struct urb *urb)
+ 			urb->actual_length);
+ 
+ 	} else if (urb->actual_length > 0) {
+-		netdev_err(dev->netdev, "usb message length error (%u)\n",
+-			urb->actual_length);
++		if (net_ratelimit())
++			netdev_err(dev->netdev, "usb message length error (%u)\n",
++				   urb->actual_length);
+ 		err = -EINVAL;
+ 	}
+ 
 diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_core.c b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
-index a1b17e1e6fea..f5c39b43b0fa 100644
+index 4d77cfd6b2f1..b881a7db5972 100644
 --- a/drivers/net/can/usb/peak_usb/pcan_usb_core.c
 +++ b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
-@@ -13,6 +13,7 @@
- #include <linux/init.h>
- #include <linux/module.h>
- #include <linux/netdevice.h>
-+#include <linux/rtnetlink.h>
- #include <linux/signal.h>
- #include <linux/slab.h>
- #include <linux/sysfs.h>
-@@ -574,6 +575,9 @@ static int peak_usb_ndo_open(struct net_device *netdev)
- 	struct peak_usb_device *dev = netdev_priv(netdev);
- 	int err;
- 
-+	if (!test_bit(PCAN_USB_STATE_CONNECTED, &dev->state))
-+		return -ENODEV;
-+
- 	/* common open */
- 	err = open_candev(netdev);
- 	if (err)
-@@ -904,6 +908,29 @@ int pcan_get_ts_info(struct net_device *dev, struct kernel_ethtool_ts_info *info
- 	return 0;
- }
- 
-+/*
-+ * stop RX on dev and on all its previous siblings: clearing CONNECTED makes
-+ * peak_usb_ndo_open() fail, then poisoning the RX anchors waits for running
-+ * completion handlers and makes any later submission on them fail.
-+ *
-+ * peak_usb_ndo_open() runs under RTNL: clearing CONNECTED under RTNL ensures
-+ * that no ndo_open() is in progress (so no RX URB is anchored but not yet
-+ * submitted, which usb_poison_anchored_urbs() would busy-wait on) and that
-+ * any later one fails.
-+ */
-+static void peak_usb_stop_rx(struct peak_usb_device *dev)
-+{
-+	struct peak_usb_device *d;
-+
-+	rtnl_lock();
-+	for (d = dev; d; d = d->prev_siblings)
-+		clear_bit(PCAN_USB_STATE_CONNECTED, &d->state);
-+	rtnl_unlock();
-+
-+	for (d = dev; d; d = d->prev_siblings)
-+		usb_poison_anchored_urbs(&d->rx_submitted);
-+}
-+
- /*
-  * create one device which is attached to CAN controller #ctrl_idx of the
-  * usb adapter.
-@@ -1014,6 +1041,13 @@ static int peak_usb_create_dev(const struct peak_usb_adapter *peak_usb_adapter,
- 	return 0;
- 
- adap_dev_free:
-+	/* the whole interface is released when probing a channel fails:
-+	 * stop RX on this channel, which may already be open, and on the
-+	 * channels already created, since their RX URBs may carry records
-+	 * for this one.
-+	 */
-+	peak_usb_stop_rx(dev);
-+
- 	if (dev->adapter->dev_free)
- 		dev->adapter->dev_free(dev);
- 
-@@ -1038,13 +1072,14 @@ static void peak_usb_disconnect(struct usb_interface *intf)
- 	struct peak_usb_device *dev;
- 	struct peak_usb_device *dev_prev_siblings;
- 
--	/* unregister as many netdev devices as siblings */
-+	/* stop RX on all channels before unregistering and freeing them */
-+	peak_usb_stop_rx(usb_get_intfdata(intf));
-+
- 	for (dev = usb_get_intfdata(intf); dev; dev = dev_prev_siblings) {
- 		struct net_device *netdev = dev->netdev;
- 		char name[IFNAMSIZ];
- 
- 		dev_prev_siblings = dev->prev_siblings;
--		clear_bit(PCAN_USB_STATE_CONNECTED, &dev->state);
- 		strscpy(name, netdev->name, IFNAMSIZ);
- 
- 		unregister_candev(netdev);
+@@ -273,10 +273,10 @@ static void peak_usb_read_bulk_callback(struct urb *urb)
+ 		rcu_read_lock();
+ 		if (test_bit_acquire(PCAN_USB_STATE_STARTED, &dev->state)) {
+ 			err = dev->adapter->dev_decode_buf(dev, urb);
+-			if (err)
++			if (err && net_ratelimit())
+ 				pcan_dump_mem("received usb message",
+ 					      urb->transfer_buffer,
+-					      urb->transfer_buffer_length);
++					      urb->actual_length);
+ 		}
+ 		rcu_read_unlock();
+ 	}
 diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_fd.c b/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
-index 729d294f71e5..43c16e743c15 100644
+index 1acc82b055a8..c0247ab76630 100644
 --- a/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
 +++ b/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
-@@ -60,6 +60,7 @@ struct __packed pcan_ufd_fw_info {
+@@ -825,15 +825,17 @@ static int pcan_usb_fd_decode_buf(struct peak_usb_device *dev, struct urb *urb)
  
- /* handle device specific info used by the netdevices */
- struct pcan_usb_fd_if {
-+	const struct peak_usb_adapter *adapter;
- 	struct peak_usb_device	*dev[PCAN_USB_MAX_CHANNEL];
- 	struct pcan_ufd_fw_info	fw_info;
- 	struct peak_time_ref	time_ref;
-@@ -536,10 +537,16 @@ static int pcan_usb_fd_decode_canmsg(struct pcan_usb_fd_if *usb_if,
- 	struct sk_buff *skb;
- 	const u16 rx_msg_flags = le16_to_cpu(rm->flags);
+ 		/* check if the record goes out of current packet */
+ 		if (rx_msg_size > msg_end - msg_ptr) {
+-			netdev_err(netdev,
+-				   "got frag rec: should inc usb rx buf sze\n");
++			if (net_ratelimit())
++				netdev_err(netdev,
++					   "got frag rec: should inc usb rx buf sze\n");
+ 			err = -EBADMSG;
+ 			break;
+ 		}
  
--	if (pucan_msg_get_channel(rm) >= ARRAY_SIZE(usb_if->dev))
--		return -ENOMEM;
-+	/* Reject invalid channel numbers reported by the firmware */
-+	if (pucan_msg_get_channel(rm) >= usb_if->adapter->ctrl_count)
-+		return -EINVAL;
-+
-+	dev = READ_ONCE(usb_if->dev[pucan_msg_get_channel(rm)]);
-+
-+	/* reject records for a channel that is not (or no longer) set up */
-+	if (!dev)
-+		return -EINVAL;
+ 		rx_msg_min_size = pcan_usb_fd_rx_msg_min_size(rx_msg_type);
+ 		if (rx_msg_size < rx_msg_min_size) {
+-			netdev_err(netdev, "got short rec\n");
++			if (net_ratelimit())
++				netdev_err(netdev, "got short rec\n");
+ 			err = -EBADMSG;
+ 			break;
+ 		}
+@@ -842,7 +844,7 @@ static int pcan_usb_fd_decode_buf(struct peak_usb_device *dev, struct urb *urb)
+ 		case PUCAN_MSG_CAN_RX:
+ 			err = pcan_usb_fd_decode_canmsg(usb_if, rx_msg);
+ 			if (err < 0)
+-				goto fail;
++				return err;
+ 			break;
  
--	dev = usb_if->dev[pucan_msg_get_channel(rm)];
- 	netdev = dev->netdev;
+ 		case PCAN_UFD_MSG_CALIBRATION:
+@@ -852,35 +854,32 @@ static int pcan_usb_fd_decode_buf(struct peak_usb_device *dev, struct urb *urb)
+ 		case PUCAN_MSG_ERROR:
+ 			err = pcan_usb_fd_decode_error(usb_if, rx_msg);
+ 			if (err < 0)
+-				goto fail;
++				return err;
+ 			break;
  
- 	if (rx_msg_flags & PUCAN_MSG_EXT_DATA_LEN) {
-@@ -605,10 +612,16 @@ static int pcan_usb_fd_decode_status(struct pcan_usb_fd_if *usb_if,
- 	struct can_frame *cf;
- 	struct sk_buff *skb;
+ 		case PUCAN_MSG_STATUS:
+ 			err = pcan_usb_fd_decode_status(usb_if, rx_msg);
+ 			if (err < 0)
+-				goto fail;
++				return err;
+ 			break;
  
--	if (pucan_stmsg_get_channel(sm) >= ARRAY_SIZE(usb_if->dev))
--		return -ENOMEM;
-+	/* Reject invalid channel numbers reported by the firmware */
-+	if (pucan_stmsg_get_channel(sm) >= usb_if->adapter->ctrl_count)
-+		return -EINVAL;
-+
-+	dev = READ_ONCE(usb_if->dev[pucan_stmsg_get_channel(sm)]);
-+
-+	/* reject records for a channel that is not (or no longer) set up */
-+	if (!dev)
-+		return -EINVAL;
+ 		case PCAN_UFD_MSG_OVERRUN:
+ 			err = pcan_usb_fd_decode_overrun(usb_if, rx_msg);
+ 			if (err < 0)
+-				goto fail;
++				return err;
+ 			break;
  
--	dev = usb_if->dev[pucan_stmsg_get_channel(sm)];
- 	pdev = container_of(dev, struct pcan_usb_fd_device, dev);
- 	netdev = dev->netdev;
+ 		default:
+-			netdev_err(netdev,
+-				   "unhandled msg type 0x%02x (%d): ignored\n",
+-				   rx_msg_type, rx_msg_type);
++			if (net_ratelimit())
++				netdev_err(netdev,
++					   "unhandled msg type 0x%02x (%d): ignored\n",
++					   rx_msg_type, rx_msg_type);
+ 			break;
+ 		}
  
-@@ -662,10 +675,16 @@ static int pcan_usb_fd_decode_error(struct pcan_usb_fd_if *usb_if,
- 	struct pcan_usb_fd_device *pdev;
- 	struct peak_usb_device *dev;
- 
--	if (pucan_ermsg_get_channel(er) >= ARRAY_SIZE(usb_if->dev))
-+	/* Reject invalid channel numbers reported by the firmware */
-+	if (pucan_ermsg_get_channel(er) >= usb_if->adapter->ctrl_count)
-+		return -EINVAL;
-+
-+	dev = READ_ONCE(usb_if->dev[pucan_ermsg_get_channel(er)]);
-+
-+	/* reject records for a channel that is not (or no longer) set up */
-+	if (!dev)
- 		return -EINVAL;
- 
--	dev = usb_if->dev[pucan_ermsg_get_channel(er)];
- 	pdev = container_of(dev, struct pcan_usb_fd_device, dev);
- 
- 	/* keep a trace of tx and rx error counters for later use */
-@@ -685,10 +704,16 @@ static int pcan_usb_fd_decode_overrun(struct pcan_usb_fd_if *usb_if,
- 	struct can_frame *cf;
- 	struct sk_buff *skb;
- 
--	if (pufd_omsg_get_channel(ov) >= ARRAY_SIZE(usb_if->dev))
-+	/* Reject invalid channel numbers reported by the firmware */
-+	if (pufd_omsg_get_channel(ov) >= usb_if->adapter->ctrl_count)
-+		return -EINVAL;
-+
-+	dev = READ_ONCE(usb_if->dev[pufd_omsg_get_channel(ov)]);
-+
-+	/* reject records for a channel that is not (or no longer) set up */
-+	if (!dev)
- 		return -EINVAL;
- 
--	dev = usb_if->dev[pufd_omsg_get_channel(ov)];
- 	netdev = dev->netdev;
- 
- 	/* allocate an skb to store the error frame */
-@@ -986,6 +1011,9 @@ static int pcan_usb_fd_init(struct peak_usb_device *dev)
- 		if (!pdev->usb_if)
- 			goto err_out;
- 
-+		/* needed by the decoders to check channel numbers */
-+		pdev->usb_if->adapter = dev->adapter;
-+
- 		/* allocate command buffer once for all for the interface */
- 		pdev->cmd_buffer_addr = kzalloc(PCAN_UFD_CMD_BUFFER_SIZE,
- 						GFP_KERNEL);
-@@ -1059,7 +1087,8 @@ static int pcan_usb_fd_init(struct peak_usb_device *dev)
- 		fw_info = &pdev->usb_if->fw_info;
+ 		msg_ptr += rx_msg_size;
  	}
  
--	pdev->usb_if->dev[dev->ctrl_idx] = dev;
-+	/* publish dev to the decoders, after the ctrlmode copies above */
-+	smp_store_release(&pdev->usb_if->dev[dev->ctrl_idx], dev);
- 	dev->can_channel_id =
- 		le32_to_cpu(pdev->usb_if->fw_info.dev_id[dev->ctrl_idx]);
- 
-@@ -1129,14 +1158,17 @@ static void pcan_usb_fd_exit(struct peak_usb_device *dev)
- 	}
+-fail:
+-	if (err)
+-		pcan_dump_mem("received msg",
+-			      urb->transfer_buffer, urb->actual_length);
+ 	return err;
  }
  
--/* called when the USB adapter is unplugged */
-+/* called when the USB adapter is unplugged, or when probing a sibling fails */
- static void pcan_usb_fd_free(struct peak_usb_device *dev)
- {
-+	struct pcan_usb_fd_device *pdev =
-+		container_of(dev, struct pcan_usb_fd_device, dev);
-+
-+	/* clear this channel's slot: dev is going to be freed */
-+	WRITE_ONCE(pdev->usb_if->dev[dev->ctrl_idx], NULL);
-+
- 	/* last device: can free shared objects now */
- 	if (!dev->prev_siblings && !dev->next_siblings) {
--		struct pcan_usb_fd_device *pdev =
--			container_of(dev, struct pcan_usb_fd_device, dev);
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_pro.c b/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
+index 378c349f155e..35ea2330f11c 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
++++ b/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
+@@ -753,7 +753,9 @@ static int pcan_usb_pro_decode_buf(struct peak_usb_device *dev, struct urb *urb)
+ 	rec_ptr = pcan_msg_init(&usb_msg, urb->transfer_buffer,
+ 					urb->actual_length);
+ 	if (!rec_ptr) {
+-		netdev_err(netdev, "bad msg hdr len %d\n", urb->actual_length);
++		if (net_ratelimit())
++			netdev_err(netdev, "bad msg hdr len %d\n",
++				   urb->actual_length);
+ 		return -EINVAL;
+ 	}
+ 
+@@ -772,16 +774,18 @@ static int pcan_usb_pro_decode_buf(struct peak_usb_device *dev, struct urb *urb)
+ 
+ 		sizeof_rec = pcan_usb_pro_sizeof_rec[pr->data_type];
+ 		if (!sizeof_rec) {
+-			netdev_err(netdev,
+-				   "got unsupported rec in usb msg:\n");
++			if (net_ratelimit())
++				netdev_err(netdev,
++					   "got unsupported rec in usb msg\n");
+ 			err = -ENOTSUPP;
+ 			break;
+ 		}
+ 
+ 		/* check if the record goes out of current packet */
+ 		if (rec_ptr + sizeof_rec > msg_end) {
+-			netdev_err(netdev,
+-				"got frag rec: should inc usb rx buf size\n");
++			if (net_ratelimit())
++				netdev_err(netdev,
++					   "got frag rec: should inc usb rx buf size\n");
+ 			err = -EBADMSG;
+ 			break;
+ 		}
+@@ -793,13 +797,13 @@ static int pcan_usb_pro_decode_buf(struct peak_usb_device *dev, struct urb *urb)
+ 		case PCAN_USBPRO_RXRTR:
+ 			err = pcan_usb_pro_handle_canmsg(usb_if, &pr->rx_msg);
+ 			if (err < 0)
+-				goto fail;
++				return err;
+ 			break;
+ 
+ 		case PCAN_USBPRO_RXSTATUS:
+ 			err = pcan_usb_pro_handle_error(usb_if, &pr->rx_status);
+ 			if (err < 0)
+-				goto fail;
++				return err;
+ 			break;
+ 
+ 		case PCAN_USBPRO_RXTS:
+@@ -807,20 +811,16 @@ static int pcan_usb_pro_decode_buf(struct peak_usb_device *dev, struct urb *urb)
+ 			break;
+ 
+ 		default:
+-			netdev_err(netdev,
+-				   "unhandled rec type 0x%02x (%d): ignored\n",
+-				   pr->data_type, pr->data_type);
++			if (net_ratelimit())
++				netdev_err(netdev,
++					   "unhandled rec type 0x%02x (%d): ignored\n",
++					   pr->data_type, pr->data_type);
+ 			break;
+ 		}
+ 
+ 		rec_ptr += sizeof_rec;
+ 	}
+ 
+-fail:
+-	if (err)
+-		pcan_dump_mem("received msg",
+-			      urb->transfer_buffer, urb->actual_length);
 -
- 		/* free commands buffer */
- 		kfree(pdev->cmd_buffer_addr);
+ 	return err;
+ }
  
 
 -- 
