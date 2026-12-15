@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797314253;
-	b=dZTyfr2vfCM29Ko/l/MwhQNh250XtEX8vy1vN4AT6QiVzZKnzMU4YeOZMR0P8Z7WIIiV
-	 u507Y0fzkpPtt6HDJlfHQNNbd1nWaufHOLEyFyOHXNfL6Ru6c+DcWDTN7RK9Hm3mSpWH8
-	 A8L+0kYGoVyxRa0u1c69itCXUv3HRwdVkewuCsGUgw2bzTBcv/hHpvw/RkRCxUhjJS/0Y
-	 +GTW/ZSHw9Qww3HZNFTTG5BpTpt4bkCQtdnX9vpU22tJL1yB+eXi/90hXXYPmITp3Lt/b
-	 f42YGgcjecY9PE6KzB854SAuGOiCCG7q5TMkmuZ6VNCQ60wXsTa5MNEQeZ3+aaaw7YQ==
+	t=1797314270;
+	b=X0+0e2yDPf0NUYAa3Qd6MzW1eNZTH1KOvjrsgL9xytEmQO6zQWLjXG/4B58R1OVm59xm
+	 i2nDGdBFd+g9ShzBWaDb9xgy2m+Chc8aXwGX7yNGDFmrrUu6O/7skysrmhb/QVTmBwxgW
+	 dQianr1JjGEh0sTea0uApUSkum1zDtrpqB2MfRAXW6Tau5ny4Tf+8RM9wzoADuA+Xmsia
+	 uitFO83dTUyjBpZrBwf5P6QSn+KB8sJyvGlF8CP8l2bKNjhBrc9yR4FFSZTMZ8U8xaamU
+	 /Lb8pnCpF3gG1WYCMAFaY8aNcIJEfbgGkkTISU9jsFK1pdZ51kMIXKRHvXeijGNhP2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314270;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=7mBI+aJA00DBILabCgSC4JqvfHRxNkAbQpuA85sVA7Y=;
-	b=Byx441PxM+r+SVc0PWFXJ3IvweWNzkqRpe9ujnKmlUpbOsK+UkMnxEu7BJlKvzb63DJ1
-	 jBHQc1sUQ3410dEaCnC0b2VBd11OEzQoglvJLx4gtN6o/4yUsrZuKIQKNurq99wPO07Ei
-	 73K4OUX4edd6Oqm4nR61T3H6tiIO4y95vr0S7AtI3+O0WsfIodVA1fBJAilCM6OuiRyvN
-	 w2ELzlT57wtrWv712ssR7kuYuIAlZJVzenJ0yHJDtMe42yo/DW35lQHSgRjfMlyhXXT/C
-	 8wmnKr3qkxr4ibU8LXW77+VHa9gC4ha+0ihZpOguNSzfVlm53Q4ExOA0h7kNczAQSzw==
+	bh=2pxdtV+ufB3Ki+uGmswGYDpVyPgvgXL6XgFOmX7yvcQ=;
+	b=1iLjC/UGeFUGPR/uldKaezHurC/6j9cv7Eocw8RZXVgLye4mvTVbBBijzuTXu+YTWqVS
+	 H/LvbvLoF9sNzfAi1APIz2Nsru0x6Iqi1O9vw5Zqn3FIrhmfTyoWvGHSa2sBj89ks+5jX
+	 Gn9MxU9vtqi7mF8h/+cpIlZTTlZxgjFj6T8tiAoCUclvssr8zBW6dhHxxTZG2Gnjq8DI3
+	 ne+nr9f/M77vS7ynDiGyzbN03H38z/2fnDWVYZ/StBDj6pm5X0OXu2INrES2B7KP+sl9r
+	 /MHxBFjl6VXs9QOWDmFiBvxX/Z9TXmIASrgX+Wr0Bp6qYA/Q0YFkYvVX8HxnBmp04FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i995atly;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R64VjddS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F98606A31D
-	for <linux-can@vger.kernel.org>; Tue, 15 Dec 2026 05:57:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB93606A31D
+	for <linux-can@vger.kernel.org>; Tue, 15 Dec 2026 05:57:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i995atly
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 107C11F00936;
-	Tue, 15 Dec 2026 05:57:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R64VjddS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD8151F00936;
+	Tue, 15 Dec 2026 05:57:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797314253;
-	bh=7mBI+aJA00DBILabCgSC4JqvfHRxNkAbQpuA85sVA7Y=;
+	s=k20260515; t=1797314270;
+	bh=2pxdtV+ufB3Ki+uGmswGYDpVyPgvgXL6XgFOmX7yvcQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=i995atlyk3C3ObvONmsH3/AjGNu5iDTOkr5sD2LPD78TESYFXFsuqX9qv2pfBnI5j
-	 job4o0pEGiLdrADYNNDyG9UfDakSjXAa0b8QkM5DprH5Q4zhz4MruYuel1wG33RvUb
-	 U7Mclp2S7Gf24vlH/bcwtPq6Tbm/2j1YeKmY7ECBN/fCcUFyYt2UPF9wdfEALc7LSn
-	 EMxQ46wHMrRp85o8PuqhaqEuUr8SZXgAf1U/Xx/Hux+rvuleUWDq8w3gXoPh1ajqmG
-	 CuRgxPeXynQ9YkQFCAnWdTgvNYvu34O6FlyRb/r/4tB3yKyPOeG6fPGc45m2AYYcuF
-	 umbQb4d0tkvfQ==
-Message-ID: <sashiko-outbox-270028@kernel.org>
+	b=R64VjddSpK5MTAaW/TW2kF25FPMw96F0Ua0+tQteknR8sseHo34T6YqzismMOnbjW
+	 R/xDi2FsWGgOV0GhsNu6v9b8IaZqHH77NlkIpClSQT7/SZE7RDyX8xawMSxchcu2Sr
+	 vwB/eGL3k93yl1uRQKLbcgEuG1PKvnvK73tUpqdrGjFtj4d9CpAHGaaMYsPFFWj3lr
+	 nRDEveTMOJdQCMh0XW5KJuKebns3EQxEG7MTDJigyeg/l6vy9vkuf+Zx+H0p4gWm7/
+	 u5R0ppW1neHyQhfMjzJ6cpAmFuPUm1xsCJgLWe5nXmJVIngUtej8Q042Y27osbG1Nr
+	 zSjYvv9nTatnA==
+Message-ID: <sashiko-outbox-270029@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH can 3/4] can: j1939: transport: abort a receive session
- on a DPO past the message
+Subject: Re: [PATCH can 1/4] can: j1939: transport: do not complete a
+ receive session before the data
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Oleksij Rempel" <o.rempel@pengutronix.de>
 Cc: linux-can@vger.kernel.org, "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver
  Hartkopp" <socketcan@hartkopp.net>, "Vincent Mailhol" <mailhol@kernel.org>
-In-Reply-To: <20261215-ore-j1939-rx-fixes-2026-12-13-v1-3-aff464566204@pengutronix.de>
+In-Reply-To: <20261215-ore-j1939-rx-fixes-2026-12-13-v1-1-aff464566204@pengutronix.de>
 References: <20261215-ore-j1939-rx-fixes-2026-12-13-v1-0-aff464566204@pengutronix.de>
- <20261215-ore-j1939-rx-fixes-2026-12-13-v1-3-aff464566204@pengutronix.de>
+ <20261215-ore-j1939-rx-fixes-2026-12-13-v1-1-aff464566204@pengutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
@@ -62,85 +62,82 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 05:57:32 +0000
+Date: Tue, 15 Dec 2026 05:57:48 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] can: j1939: abort timer cancel race in j1939_xtp_rx_dpo_one()
+- [Medium] can: j1939: data race and ordering bug on pkt.rx in
+  j1939_xtp_rx_eoma_one()
 --
 
-commit c5f0babfba60939836c5458854e4fa2b68a3470f
+commit 92f0065476520c07c99a384b602eef3366d73adb
 Author: Oleksij Rempel <o.rempel@pengutronix.de>
 
-can: j1939: transport: abort a receive session on a DPO past the message
+can: j1939: transport: do not complete a receive session before the data
 
-This commit checks the packet offset in j1939_xtp_rx_dpo_one() for
-receiving sessions and cancels the session with
-J1939_XTP_ABORT_BAD_EDPO_OFFSET when the offset is at or past
-session->pkt.total.
+This commit adds a check in j1939_xtp_rx_eoma_one() to ignore EOMA frames
+for receiving sessions until all expected data packets have been received.
 
 > diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-> index d97124bc78796..a3351e17dab5c 100644
+> index fa30273df3263..fc9316a16f98c 100644
 > --- a/net/can/j1939/transport.c
 > +++ b/net/can/j1939/transport.c
-> @@ -1855,6 +1855,7 @@ static void j1939_xtp_rx_dpo_one(struct j1939_sessi=
-on *session,
->  				 struct sk_buff *skb)
->  {
->  	const u8 *dat =3D skb->data;
-> +	unsigned int dpo;
-> =20
->  	if (j1939_session_aborted(session))
->  		return;
-> @@ -1864,8 +1865,19 @@ static void j1939_xtp_rx_dpo_one(struct j1939_sess=
-ion *session,
+> @@ -1426,6 +1426,18 @@ j1939_xtp_rx_eoma_one(struct j1939_session *sessio=
+n, struct sk_buff *skb)
 > =20
 >  	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
 > =20
-> +	dpo =3D j1939_etp_ctl_to_packet(dat);
-> +
-> +	/* a receiving session holds no data past its last packet */
-> +	if (!session->transmission && dpo >=3D session->pkt.total) {
-> +		netdev_warn_once(session->priv->ndev, "%s: 0x%p: DPO offset %u beyond =
-%u packets\n",
-> +				 __func__, session, dpo, session->pkt.total);
-> +		j1939_session_timers_cancel(session);
-> +		j1939_session_cancel(session, J1939_XTP_ABORT_BAD_EDPO_OFFSET);
+> +	/* The kernel sends its own EOMA only after every packet has
+> +	 * arrived (j1939_xtp_txnext_receiver()). A receiving session
+> +	 * completes on the loopback copy of it, but a bus frame with a
+> +	 * local source address also reaches this code.
+> +	 */
+> +	if (!session->transmission && session->pkt.rx < session->pkt.total) {
+> +		netdev_warn_once(session->priv->ndev, "%s: 0x%p: EOMA after %u of %u p=
+ackets, ignored\n",
+> +				 __func__, session, session->pkt.rx,
+> +				 session->pkt.total);
 > +		return;
 > +	}
+> +
+>  	session->pkt.tx_acked =3D session->pkt.total;
+>  	j1939_session_timers_cancel(session);
+>  	/* transmitted without problems */
 
 [Severity: Medium]
-Can calling j1939_session_timers_cancel() before j1939_session_cancel()
-cancel a concurrently armed abort rxtimer and wedge the session?
+Can reading session->pkt.rx without synchronization race with
+j1939_xtp_rx_dat_one()?
 
-CPU0                                    CPU1
-j1939_xtp_rx_dpo_one()
-  j1939_session_aborted() -> false
-                                        j1939_tp_rxtimer()
-                                          j1939_session_list_lock()
-                                          hrtimer_start(&session->rxtimer,
-                                                        ...)
-                                          __j1939_session_cancel()
-                                          j1939_session_list_unlock()
-  j1939_session_timers_cancel()
-    j1939_session_rxtimer_cancel()  <-- cancels abort rxtimer
-  j1939_session_cancel()
-    /* state is J1939_SESSION_WAITING_ABORT,
-       skips re-arming rxtimer */
+can_receive() only holds rcu_read_lock(), so j1939_can_recv() can run
+concurrently on multiple CPUs for the same device (for example on vcan
+or loopback racing with hardware RX).  Neither j1939_xtp_rx_dat_one()
+nor j1939_xtp_rx_eoma_one() holds a lock protecting session->pkt.rx:
 
-j1939_xtp_rx_dpo_one() runs without active_session_list_lock, so a
-concurrent j1939_tp_rxtimer() can transition session->state to
-J1939_SESSION_WAITING_ABORT and arm the abort rxtimer before
-j1939_session_timers_cancel() cancels it.
+CPU0                                  CPU1
+j1939_xtp_rx_dat_one()                j1939_xtp_rx_eoma_one()
+  memcpy(&tpdat[offset], ...)
+  session->pkt.rx++
+                                        if (session->pkt.rx < ...)
+                                        j1939_session_timers_cancel()
+                                        j1939_session_completed()
+                                          j1939_sk_recv() <-- stale data
+  j1939_tp_set_rxtimeout(...)  <-- re-arms timer on completed session
+  j1939_tp_schedule_txtimer(...)
 
-j1939_session_cancel() then sees J1939_SESSION_WAITING_ABORT and skips
-re-arming session->rxtimer, leaving the session stuck on
-active_session_list with no timeout to clean it up and leaking the
-session and its receive skb.
+Without a per-session lock or release/acquire ordering on pkt.rx, a
+weakly-ordered CPU can observe pkt.rx =3D=3D pkt.total and queue the cloned
+skb via j1939_sk_recv() before the memcpy() into se_skb->data is
+visible, delivering partially zeroed trailing bytes to userspace.
 
-In that same race, j1939_session_cancel() also emits a duplicate
-J1939_ERRQUEUE_RX_ABORT notification when !session->sk.
+Even on strongly-ordered CPUs, completing the session right after
+session->pkt.rx++ lets j1939_xtp_rx_dat_one() re-arm rxtimer and
+txtimer on the J1939_SESSION_DONE session, sending a spurious EOMA and
+later emitting a spurious J1939_ERRQUEUE_RX_ABORT.
+
+Reading session->pkt.rx twice across the condition and
+netdev_warn_once() can also log an inconsistent count if pkt.rx
+advances in between.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-ore-j1939-=
-rx-fixes-2026-12-13-v1-0-aff464566204@pengutronix.de?part=3D3
+rx-fixes-2026-12-13-v1-0-aff464566204@pengutronix.de?part=3D1
