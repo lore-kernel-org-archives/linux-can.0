@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348865;
-	b=HKwYNmIBkm2eHJrBGL1QothV28PRbvPAyN73FVrPXbR+/e5otIb5eNftRn31wOVZZ+zH
-	 Gx+Y8kqzW4mMceUuJOKu5xdLCuQo7346zRF7RRig8lJ89boCfq0p2tGZB8aXbI2bsiuFt
-	 02hzoruZ2lB0a9f1tljdfAwPla3Qs7LYT3qOs70pbJsBprHiCdtWHjPvTmqkiAqJRCM94
-	 BndPLOYngZ5FT1TV0PeFfXW/HvW/Dk9jMHTjzOfEhsAsIOog7M+GB066ll5zkzV+dr5ly
-	 MbQ1ijZJbPs5EWvxULc8DntG/65GWgD02MV4KMYZkYvOzI9Q1rtCeLYybX8Sa6sTiFQ==
+	t=1797348933;
+	b=x6ME5V99ToZJNJAbc6AHHiagfXg/kBy4OwWLlLdTpr+9t9X9YHcX95RYrbxi4//SeOZk
+	 4WFHp34GZR6TiKFtSQrBsdzhL93o2RLjaP/rpdGbuB/D1hO2YhQsIE+MSvLk9WX2KeiOJ
+	 zyjp427GNv7qnht08cqkTvf/tn4L3FK7NkPZ9FrqYm3NLcSXFLriZz0YE3v4X5gA+XA3F
+	 eBS76/TpWtooQigCaH6X+ypAqqYj6YceUTFG2/dXhhuXu5Gz2LMYvQMh7yct+pp0aodYX
+	 s7AmGnN9CfQjpRkgosOws25PW4SJ97pCwgJZwspzKHLf9kJL3AdZ6Lrg2r7W32kq8wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348933;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KCo8M5HL9nJPOmhS4YFM1eY2IjnVrKIn0gjO03HaGgg=;
-	b=ISYa9qpuyoFMuCVEWVzMq4p/9S3OmetLh3qXLhoXRJBRspGRRK0k9F5ZLxHAmKuLnpT8
-	 FZ/wj8mnbk0YGg6WeUV/M68QgCVZLRurH+FdDdf8/vrGL96bIlXFSOzKug5YONmI/oozc
-	 w95r5u7HiTAtBM7uJGx8oWDAzMS7ttBBGcHFnqEz+aYGUTjlul/tpW5Y4FRxhoOWX5kWv
-	 Z4VsL9By3vmmi3hj1L8bQ1ERkTKSWWEVL/sstaaAvM2XIvxWO+ciRAzKTfnVwGybEe993
-	 LeuVlUGocr6OmSphWra2PVQsHb/ANX+Ems262QpyGeag0WF3/J/Sak2Cg75qRg/oWiQ==
+	bh=5RJLCdTRDmpn6plozO7rxOYCz1bMqoRJ8/lgNksylvM=;
+	b=TsPzQdqRp4Dst8RPWmAbKiY8TH9yN8uo3H7oyDoXJSuERa0nfsDI5xWKIxBTr4Ddq8cx
+	 jKZniEJlNJqyrIrTl51HqcpGo/3zEr+GWkFXNFcJDHkK68a5sLmfr2t9eRvC467rYdJZd
+	 0vEHwPNqfsVq6KrSBC+nDH9gmNzEie43VZzSu35o/ZAD72PhYA4kMiGpPuWpZleBbYcny
+	 fBaVF6xgPXWutKE5A1L1CheQuwBdUPaEgPGFzHTDkaPkqgtAsko/W6RNd1XUhtnyObg8h
+	 L20py+318L4tjGYFzQhVIMR9cYB87MkchMwz6YAAX1Wk0dmvqwuBidvlJOzOxgnReFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEaPLkin;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZXdhuuJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9222C606A31D
-	for <linux-can@vger.kernel.org>; Tue, 15 Dec 2026 15:34:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626C3606A31D
+	for <linux-can@vger.kernel.org>; Tue, 15 Dec 2026 15:35:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iEaPLkin
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33C0C1F00936;
-	Tue, 15 Dec 2026 15:34:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OZXdhuuJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E32211F00936;
+	Tue, 15 Dec 2026 15:35:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797348865;
-	bh=KCo8M5HL9nJPOmhS4YFM1eY2IjnVrKIn0gjO03HaGgg=;
+	s=k20260515; t=1797348933;
+	bh=5RJLCdTRDmpn6plozO7rxOYCz1bMqoRJ8/lgNksylvM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iEaPLkinutNGdoZggwI6oAY0TX3NqHFmy/3wOzitV7R9y3H8LKYk171VfyEiUGsXS
-	 OV2kJx3lqke6OiiHcQCltTckFQqCEIq/JNf7LWa6r1jwKL7bCCnc5Z4oU7E9tHbmL+
-	 6eiZeJ6lKVIKovwwm87qoSzTAMKzLEgSTaaD/zFsJsvhw5UQIGaujyjcyypW2RtaxJ
-	 y4PZbqyW8cPusBLL5AzXFXCXE9MKMJYeGtABm2uHHQ19lCCTLJfiUl/wmGcl+jsE9m
-	 ZLXdQpdAnK6/XBJLaz95mux2nZuCfrEwTiWO/Cd7tEuFHfN0YkaBiUaz4dW9yMHlrh
-	 mm0hdzGs6aWNQ==
-Message-ID: <sashiko-outbox-270975@kernel.org>
+	b=OZXdhuuJJKPgIHB8BkxlWiXVZQ/inyRDjOeIjEgV7xcP2KaWuvhQPLT7Yzcn4cM0Y
+	 BnBPM53RgqLVuc5eHPnSGR/JT6F/WMmVmhQ0MHQUNNOcJEpDcAlNSmASscNXSsmwm0
+	 EOQaIlKmj/Vgs/DFbuckQXW5ZWNi0VxVIr0gnr6JGGYbUOpAEmCkcI5y8g5PVCPSYx
+	 MXnCofYkevFBScKTqbaWjEMbhEor1Zpmq4w9V4eIGAz0JoNHj0Uy0XO9901fJqsTcq
+	 k9LcQZ3tjm/VKAmf/aO9O3oLZ8J3KU/mc8AJpiVNiliR/0JdwCeZHbgl3t+q3+cuks
+	 WTMP9Ie0eSigg==
+Message-ID: <sashiko-outbox-270978@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v11 05/15] can: peak_usb: harden channel handling in
- PCAN-USB FD
+Subject: Re: [PATCH v11 08/15] can: peak_usb: register the netdevs only once
+ all channels are set up
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?U3TDqXBoYW5lIEdyb3NqZWFu?= <s.grosjean@peak-system.fr>
 Cc: linux-can@vger.kernel.org, "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver
  Hartkopp" <socketcan@hartkopp.net>, "Vincent Mailhol" <mailhol@kernel.org>, "Oleksij
  Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261215-canfd_check_channel_idx-v11-5-f90986b7ff65@peak-system.fr>
+In-Reply-To: <20261215-canfd_check_channel_idx-v11-8-f90986b7ff65@peak-system.fr>
 References: <20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr>
- <20261215-canfd_check_channel_idx-v11-5-f90986b7ff65@peak-system.fr>
+ <20261215-canfd_check_channel_idx-v11-8-f90986b7ff65@peak-system.fr>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
@@ -63,75 +63,135 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 15:34:24 +0000
+Date: Tue, 15 Dec 2026 15:35:32 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] can: peak_usb: spurious netdev_err() on -EPERM in
-  peak_usb_read_bulk_callback()
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] can: peak_usb: deferred STARTED bit widens sibling RX drop
+  window on open
+- [Low] can: peak_usb: unconditional synchronize_net() in
+  peak_usb_ndo_stop()
 --
 
-commit 19263f557091c979b308ae94ad29e78b925be865
+commit dda7df52d44fa5e17fb7f6b1c296e8875250e43d
 Author: St=C3=A9phane Grosjean <s.grosjean@peak-system.fr>
 
-can: peak_usb: harden channel handling in PCAN-USB FD
+can: peak_usb: register the netdevs only once all channels are set up
 
-This commit validates channel indices and non-NULL device slots in the
-PCAN-USB FD decoders, clears slots in pcan_usb_fd_free(), and adds
-peak_usb_stop_rx() to clear PCAN_USB_STATE_CONNECTED under RTNL and poison
-RX URB anchors before teardown.
+This patch moves register_candev() from peak_usb_create_dev() to the end
+of peak_usb_probe() so netdevs are only exposed after all channels are
+initialized.  It also defers setting PCAN_USB_STATE_STARTED until the end
+of peak_usb_start(), checks it in the multi-channel RX decoders under RCU,
+and adds synchronize_net() and early RX URB killing in peak_usb_ndo_stop().
+
+Link: https://lore.kernel.org/r/179633953785.3146.2072007949033451924@kerne=
+l.org
+Link: https://lore.kernel.org/r/sashiko-outbox-252922@kernel.org
+Link: https://lore.kernel.org/r/179713761617.3133.10991727130789855106@kern=
+el.org
+Link: https://lore.kernel.org/r/179713761896.3133.14123232738441270694@kern=
+el.org
 
 > diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_core.c b/drivers/net/c=
 an/usb/peak_usb/pcan_usb_core.c
-> index a1b17e1e6fea6..f5c39b43b0fa1 100644
+> index f5c39b43b0fa1..4d77cfd6b2f1b 100644
 > --- a/drivers/net/can/usb/peak_usb/pcan_usb_core.c
 > +++ b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
 
 [ ... ]
 
-> @@ -904,6 +908,29 @@ int pcan_get_ts_info(struct net_device *dev, struct =
-kernel_ethtool_ts_info *info
->  	return 0;
->  }
+> @@ -538,8 +546,6 @@ static int peak_usb_start(struct peak_usb_device *dev)
+>  			goto err_adapter;
+>  	}
 > =20
-> +/*
-> + * stop RX on dev and on all its previous siblings: clearing CONNECTED m=
-akes
-> + * peak_usb_ndo_open() fail, then poisoning the RX anchors waits for run=
-ning
-> + * completion handlers and makes any later submission on them fail.
-> + *
-> + * peak_usb_ndo_open() runs under RTNL: clearing CONNECTED under RTNL en=
-sures
-> + * that no ndo_open() is in progress (so no RX URB is anchored but not y=
-et
-> + * submitted, which usb_poison_anchored_urbs() would busy-wait on) and t=
-hat
-> + * any later one fails.
-> + */
-> +static void peak_usb_stop_rx(struct peak_usb_device *dev)
-> +{
-> +	struct peak_usb_device *d;
+> -	set_bit(PCAN_USB_STATE_STARTED, &dev->state);
+> -
+>  	/* can set bus on now */
+>  	if (dev->adapter->dev_set_bus) {
+>  		err =3D dev->adapter->dev_set_bus(dev, 1);
+> @@ -549,6 +555,16 @@ static int peak_usb_start(struct peak_usb_device *de=
+v)
+> =20
+>  	dev->can.state =3D CAN_STATE_ERROR_ACTIVE;
+> =20
+> +	/* mark the channel started only once its open can no longer fail,
+> +	 * so that the decoders never handle the records of a channel whose
+> +	 * open has failed (the records received until then are dropped, as
+> +	 * before the open). Make what dev_start() did and the state above
+> +	 * visible to the RX decoders before they see this channel started
+> +	 * (paired with test_bit_acquire()).
+> +	 */
+> +	smp_mb__before_atomic();
+> +	set_bit(PCAN_USB_STATE_STARTED, &dev->state);
 > +
-> +	rtnl_lock();
-> +	for (d =3D dev; d; d =3D d->prev_siblings)
-> +		clear_bit(PCAN_USB_STATE_CONNECTED, &d->state);
-> +	rtnl_unlock();
+>  	return 0;
+> =20
+>  err_adapter:
+
+[Severity: Medium]
+Does deferring PCAN_USB_STATE_STARTED past dev_set_bus(dev, 1) widen the
+window where already-submitted RX URBs silently drop sibling channel
+packets?
+
+peak_usb_start() submits PCAN_USB_MAX_RX_URBS bulk-IN URBs before calling
+dev_start() and dev_set_bus(dev, 1).  On multi-channel adapters, both
+channels share ep_msg_in, so while the opening channel blocks in
+dev_set_bus(dev, 1), its URBs compete with an already-open sibling.
+
+Because PCAN_USB_STATE_STARTED is still clear on the opening channel,
+peak_usb_read_bulk_callback() discards the entire USB packet (including
+sibling CAN frames, status events, and calibration records) and
+immediately resubmits the URB.
+
+On single-channel PCAN-USB, pcan_usb_write_mode() also sleeps for
+PCAN_USB_STARTUP_TIMEOUT (10 ms) after turning the bus on, so frames
+arriving during that sleep are now dropped too.
+
+Submitting the RX URBs only after dev_set_bus(dev, 1) succeeds would avoid
+pulling sibling packets off the shared endpoint while unstarted.
+
+[ ... ]
+
+> @@ -636,6 +652,20 @@ static int peak_usb_ndo_stop(struct net_device *netd=
+ev)
+>  	struct peak_usb_device *dev =3D netdev_priv(netdev);
+> =20
+>  	clear_bit(PCAN_USB_STATE_STARTED, &dev->state);
 > +
-> +	for (d =3D dev; d; d =3D d->prev_siblings)
-> +		usb_poison_anchored_urbs(&d->rx_submitted);
-> +}
+> +	/* the RX callback drops the URBs of a channel that is not started,
+> +	 * though on a multi-channel adapter they also carry the records of
+> +	 * the other channels: kill them right away
+> +	 */
+> +	usb_kill_anchored_urbs(&dev->rx_submitted);
+> +
+> +	/* the RX URBs of a sibling channel may be decoding a record for
+> +	 * this one: wait for them to see that it is no longer started, so
+> +	 * that no bus-off record re-arms the restart work after
+> +	 * close_candev() has cancelled it
+> +	 */
+> +	synchronize_net();
+> +
+>  	netif_stop_queue(netdev);
+> =20
+>  	close_candev(netdev);
 
 [Severity: Low]
-Will poisoning rx_submitted cause peak_usb_read_bulk_callback() to log a
-spurious error during teardown?
+Should synchronize_net() be skipped when no connected, started sibling
+channel exists?
 
-If an RX URB completion is already running when peak_usb_stop_rx() poisons
-rx_submitted, usb_submit_urb() fails with -EPERM on resubmission.
-peak_usb_read_bulk_callback() only suppresses -ENODEV and logs a
-netdev_err() ("failed resubmitting read bulk urb: -1") for any other error,
-so -EPERM should be ignored there as well.
+peak_usb_ndo_stop() runs under rtnl_lock(), so synchronize_net() always
+calls synchronize_rcu_expedited() and sends broadcast IPIs across online
+CPUs while holding the global RTNL lock.
+
+No sibling RX callback can be running on single-channel adapters, on
+multi-channel adapters when no sibling is started, or during
+peak_usb_disconnect() after peak_usb_stop_rx() has poisoned all siblings'
+rx_submitted anchors.
+
+Gating synchronize_net() on a sibling having both PCAN_USB_STATE_CONNECTED
+and PCAN_USB_STATE_STARTED set would avoid these redundant expedited grace
+periods.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-canfd_chec=
-k_channel_idx-v11-0-f90986b7ff65@peak-system.fr?part=3D5
+k_channel_idx-v11-0-f90986b7ff65@peak-system.fr?part=3D8
