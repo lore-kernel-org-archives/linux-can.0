@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434885;
-	b=RU8g4sZLvums5jyiI8efdyb2gdAg0C8/5XzxFyWXE7U1om9nigfqpJzTwdkaNOsGCUai
-	 KhtzKUG5idyAq1WdFp8UJNRs28kOooMy608ChZJv2XGtQSUodBnTitbcm48RSaqNQad8p
-	 VXrXDKiWoKoSvgfg6i/CXqMSrwipi3WXAn6eN5k8t6AnCUPWB2sIp/cnE/FQtghTvbTEf
-	 ebHXc1N37leHDycOaeVmRyRkeGfiEubZEyL2koXqwyO6F8hrHM9v9iw49K1579TWnVx0C
-	 XIyYp3+dbo+hPw4MkY6cCBpsC5hhpq1m2XmlVloUHT9Ct8FLVfjT32jJJkqjNOFLneg==
+	t=1797438767;
+	b=FTCvb8AP0Bo0eb5sdxYPEgehbuN4ygtp6/CYMMdw8BtHHA814VYE17OPPHLNn+GeQsPB
+	 Dx+OqE7JIGEiyfEh3JjfWtXABHIgkyL+zqkwAyNm3p1JRNoQ1kOLzoFEP/Md8Rhdq+xbI
+	 +a8EzbfILguw6UdIHJNNUQrXH0kaptVFHifOznjHRreFHUV3EDjviW/8SQafe0LbauKmB
+	 Wu32C8TAXAggKWRkw6u1K942/NC5U7awkgsbZlxcl8SjSNBS8O4Av/9gWQ5rhcXusoFks
+	 HXoLOCT8NgY4Gea6mHfYT3Bi49ecaCSN8F4+QPKjC201S/Y1hMcJgQEGexPYrN4mjeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438767;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=iA7rV+qvuquzfbSttPKfu2PmA/X6ojwVejKgj6HsKfw=;
-	b=EZDnGhMXcog06XmmyJXryaDvb/TNuRGIaxKEpht/WAPtTynZkeQxLdlaKdHGR8h5dZ6O
-	 Gk7R7AraHjpXs4vIjhN/kmuJwUPH6SdKTwGZV9+EZtIlLqdf1/SsbtvLmxdrVs2NmtKIo
-	 oBZhRFgNaCbcQ8y93AxnzfBAW5O5btg8rx957NCKkTZSBnM4z7SyFCTNWgcBwLSpTx6Bk
-	 /mohzSBIDJYRWKZhqljp+nALH1MH11KpqqFtXov1IS+LaW8WmpskKcf9cuLSU/mCir96S
-	 9EyYfpbj1eSxK7bxm8BlKUyw6rNfyLlsq/pQzAeNPv24gQHhtVn1/PmL/uwyWrDA/EA==
+	bh=J6c2KmIHQWORETJzcYq/u2LIJGeWfhXtkjWapDT7qYo=;
+	b=J9H4nSJQ9KHmzeqZEHOhg0kwXOtMT1JqYtahBQ/Jiz70mhXsq9wTz2ZLoNqOAWU5seof
+	 nrE8YfWvXQIJLlrAC8epXaqyO33rhBhsUxn933sVA9YtFIokUvWelgJsUnNs1rGOvCepG
+	 EJ6B/9b0u0HCA7P6IUbpQsLX/THNRx00/qfWZIqR9akdbEMPc2IFgKsQN6nqL8mvwfZxF
+	 DgmkDwmKiOtj2xUjSbZSgThsFl/7SCyLbRQKDzaBMqsGDO42S1F6RhaU9gVa51U/G8a4w
+	 KNZu7BRvLNYvwe+yZPg7J2GWYg+h4yv8c2dDXWRwqp5Dtj/M5nbw4E24rkw8ZXVIBog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbHhCCUm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cjYDsPiF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA48606A31D;
-	Wed, 16 Dec 2026 15:28:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0EA4606A31D;
+	Wed, 16 Dec 2026 16:32:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbHhCCUm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EC0B1F00936;
-	Wed, 16 Dec 2026 15:28:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cjYDsPiF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E8951F00936;
+	Wed, 16 Dec 2026 16:32:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434884;
-	bh=iA7rV+qvuquzfbSttPKfu2PmA/X6ojwVejKgj6HsKfw=;
+	s=korg; t=1797438767;
+	bh=J6c2KmIHQWORETJzcYq/u2LIJGeWfhXtkjWapDT7qYo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nbHhCCUmNdjFIPxS2xmhE0i3zG6eCUYQj0dvnYWdaGRvGVoRpH+ku8vnt4iCpeuGD
-	 SvLryaa8TrucoUxG/vp+ydH7vvqnn0fimsQcF9ANfzaAIi1tSMD+KrV8MmCUly+js7
-	 9Vplp+/s/8w+vQc+6SPxvFfnNgqn+7GrRCwGkw4I=
+	b=cjYDsPiFiMSgA318DBcTPVU2MgdOqrarFoUVQ51s/F+g8BBGWXM64QHuCco7SKQki
+	 ncWcm90oa4BSZ+ZTbZYXjhWQmB5vk098WCtMJZZlVQyI0707A495bqtMqOfhyFx1u1
+	 hzDJx8yqWXUxXdFLZF160e8r0KsMp5AawETHHHvg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -48,12 +48,12 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	linux-can@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
-Subject: [PATCH 7.3 0504/1124] can: flexcan: Fix probing for m68k/coldfire
-Date: Wed, 16 Dec 2026 15:44:05 +0100
-Message-ID: <20261216145355.102909550@linuxfoundation.org>
+Subject: [PATCH 6.18 433/986] can: flexcan: Fix probing for m68k/coldfire
+Date: Wed, 16 Dec 2026 15:44:52 +0100
+Message-ID: <20261216145339.495103712@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: <20261216145342.712504757@linuxfoundation.org>
+In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
+References: <20261216145329.350441726@linuxfoundation.org>
 User-Agent: quilt/0.69
 X-stable: review
 X-Patchwork-Hint: ignore
@@ -69,7 +69,7 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
@@ -108,7 +108,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 --- a/drivers/net/can/flexcan/flexcan-core.c
 +++ b/drivers/net/can/flexcan/flexcan-core.c
-@@ -2077,10 +2077,9 @@ MODULE_DEVICE_TABLE(of, flexcan_of_match
+@@ -2078,10 +2078,9 @@ MODULE_DEVICE_TABLE(of, flexcan_of_match
  static const struct platform_device_id flexcan_id_table[] = {
  	{
  		.name = "flexcan-mcf5441x",
@@ -120,7 +120,7 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
  };
  MODULE_DEVICE_TABLE(platform, flexcan_id_table);
  
-@@ -2148,6 +2147,15 @@ static int flexcan_probe(struct platform
+@@ -2149,6 +2148,15 @@ static int flexcan_probe(struct platform
  		return PTR_ERR(regs);
  
  	devtype_data = device_get_match_data(&pdev->dev);
