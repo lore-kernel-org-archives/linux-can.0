@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425572;
-	b=ajAdoQaAvF1HojFbizoctd4cb0+5qW9hG5TCDz9c4Fh0Ju2vimWiISIpVo9vCqDcvltD
-	 yK3kG056PqYN9T7Ri97I6JLS5F9TzRsUuV9d73O150Z2Y6qX1Dij42h7oaXnGeljjjKmF
-	 R5qRBsQlzTkDYU8AG1TaY2Jol/fzr9ECoy2yX1+IhwMv1KpdySTwGn4pkMuMxQOg4t9mL
-	 CzvlCoJbmNh+TnkkgCrZvaoqLQWdAMKNtPOWnKHELbJaqAKKNFOBJyj989g7Bp7meg0fq
-	 8M+99TBuZm4I8asoi6nB41Y6q0/VOsUiApeNhj2pL2L9CgkrjlqT4H2Api4/Ygv+38A==
+	t=1797425573;
+	b=VzZ4IY25XGMSx48yzyTgJzJ9s6rjebs2mhnk96+2bB+Oog8Zr4sGGgQp5eefzwitfHg+
+	 PU9D3h/PRtaCDpclQ/HddzgRg9K0UggTx7GsBDPA0dl2wHyDcI6Ini9ruQwlDDLDjTsq8
+	 dxYAPA4aOjJUuM2DYYTKP9u2Wbl1KimKSWHQsHPboc6b/V41TGJObMQ4OCrxZUpU6xhvt
+	 Z0lHqK1ZSIOks2KpSK2Qi6HbHSQg4DfZYRSJH9NkWoAq429HHS+E8c6ULyk9xJZOuxXfd
+	 +CCG4JxbdKJMWT4ZbFtu7TlQllHp7zIxBMsj7vYYNuE/VjsUAleyJ+0ZyHTKRh0bu3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425573;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=OvoohEAUte/5jZ0DE/DMzj2ihJ40o7tegDsIdif2gTc=;
-	b=Ri3ZKU3WXcHZQBZPiWW0Vbkh1WMm5QJm29Syv0Y4GSe+uq2Qvj7VXS1XcVk8TMRMjuqN
-	 hSDWcf0U9i4PTOUsTFgyfMiZJGFsuDhCEJIzQCNf+t9lQxf3uSDZOynlRW2v+56dalWAL
-	 av2zZ/meSZkqUrtLngCYOFl2zImczz7LSzhY3WdFiDLWYC9gkL3HJvqMidMGXuABXUpW4
-	 GC2kmUQuYl9AbFXI+HBz8j/6vZndRtq6q4yu3+AisQ+F3XsEJyvcdxC2skI7KULTvSmqL
-	 rwdMmcm5c2dVoNT+Ywe+CuYBF3FxY7udn0Qi4bg6lbeFKJgb9Jkfm6/+5iRSJm5ECAA==
+	bh=0MQkntt6vQGMnBvmzYjRQ6uSoJ5C2Z3gtjT9vKYHhlg=;
+	b=Fk4/FwlrOEcKbVmUyDHYeX/aeOx/lKNnpYZh00LB9L8TWZLxNLQT2zkUEZNsNwktfck6
+	 Q0gDqt8irCaVv770PcGNHBDcgvP427MLPUL7dDxEQcYh4guDytGXtMh+95zjKaYb+ue62
+	 s695lT4FkFpdLReQvjn1s9xMoNIV7WZATBUEHSqgbXfR3pRBiFLNzIgAdrWLlj3I256Ci
+	 J48MY8Xr9QglVMmtxaDXQpudHc6SyWeSoU3Y4iMAPcMjfaDVGPdbrPzZsvd34gHe7QZ1K
+	 +AQVTKo2xqvV+EoyEytPI5XfgFosGurmeGpFNNYUHq3+oEqr1Yitb7v0RLlsyH/WEQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL6Jwf85;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJyHkV3f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6F8606A321
-	for <linux-can@vger.kernel.org>; Wed, 16 Dec 2026 12:52:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E8E8606A320
+	for <linux-can@vger.kernel.org>; Wed, 16 Dec 2026 12:52:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL6Jwf85
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 841671F00936;
-	Wed, 16 Dec 2026 12:52:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJyHkV3f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82F191F00936;
+	Wed, 16 Dec 2026 12:52:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797425571;
-	bh=OvoohEAUte/5jZ0DE/DMzj2ihJ40o7tegDsIdif2gTc=;
+	s=k20260515; t=1797425572;
+	bh=0MQkntt6vQGMnBvmzYjRQ6uSoJ5C2Z3gtjT9vKYHhlg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AL6Jwf85l4QvlPHD/ywOifsnwqXoamIO/OuQuYPcEA+SkBjxGa7siit3WhGYVlT/S
-	 g+xtt82e2Fgv/G0GvtHDz9ND7ZAkz8sqvKvbUN3tMQnIF7sqJCK/UqeEe7PdoPanYj
-	 PI7g8ZcnY8RQAbcs0/9zbYHgrRgjeUDu40GQNqZkwSPED2VvV9uQtzPdh72iuZ7Fxo
-	 QMMWS9o36+M0LnvSq67xMtBel483h/zdUJdPHkeqOdItgGjaHoph7wKLbFwzbnPBhq
-	 orJ7U+XmymvR7l2vcibc9F7UZGc8+3Upb+5D1L+fo8WWbNnqvgv0p8iJ3VY/tWrR0J
-	 375q4670aTWgw==
-Subject: Re: [PATCH can-next v3 4/8] can: gs_usb: detach all interfaces if
- usb_submit_urb() fails with -ENODEV
+	b=DJyHkV3fgbZ0jxNx7ODt6fmpfyGR9YU1B6eTV3xR50aLoSsWl1Dippge8JvOjwdDq
+	 Uy5yItfLwwDAsmD8r9nkCvrOeqyYuH23uRm8QbnC+zogDMtm7jyU1fqvmEL3S1fUaV
+	 ta37bIHdhvBZ5o8WiPEOr4Y7YNUZkT/87u+8olBxfpXfwCdg/5tIufUWUJre+BfgKl
+	 YwsiiwBkzIDWpSHWvTZxN3CeReZEgQW7c2grE/Ha5GvA7UrCneVD/yOgt6bLFHC2wY
+	 a+xj//kZeLzJuVRlcqadBlUO1TaEJejr3mvAx9VRoF5xAmgWj6RedrJAEt3KafOop3
+	 LlV5fUTrBcVaA==
+Subject: Re: [PATCH can-next v3 5/8] can: gs_usb: gs_usb_get_gs_can():
+ consolidate validation of struct gs_can
 From: netdev-bot+sashiko@kernel.org
 To: mkl@pengutronix.de
 Cc: mailhol@kernel.org, max@schneidersoft.net, wg@grandegger.com,
  kernel@pengutronix.de, linux-can@vger.kernel.org, kuba@kernel.org
-Date: Wed, 16 Dec 2026 12:52:51 +0000
-Message-ID: <179742557109.3133.3814300566001202338@kernel.org>
-In-Reply-To: <20261214-b4-gs_usb-fixes-part2-v3-4-1844aebdb3da@pengutronix.de>
-References: <20261214-b4-gs_usb-fixes-part2-v3-4-1844aebdb3da@pengutronix.de>
+Date: Wed, 16 Dec 2026 12:52:52 +0000
+Message-ID: <179742557208.3133.368946257624708276@kernel.org>
+In-Reply-To: <20261214-b4-gs_usb-fixes-part2-v3-5-1844aebdb3da@pengutronix.de>
+References: <20261214-b4-gs_usb-fixes-part2-v3-5-1844aebdb3da@pengutronix.de>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -63,10 +63,10 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -74,77 +74,210 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] can: gs_usb: slab OOB/uninit read in gs_usb_set_timestamp() on
-  bad RX header
+- [High] The patch is described as a readability refactor, but it removes
+  the RX callback's gate for inactive interfaces.
+- [Medium] can: gs_usb: OOB timestamp read when invalid DLC skips length
+  check
 
 --
 
+can: gs_usb: gs_usb_get_gs_can(): consolidate validation of struct gs_can
+
+This commit moves three checks out of gs_usb_receive_bulk_callback() and
+into a new helper, gs_usb_get_gs_can(): the short read check, the channel
+range check, and the netif_device_present()/netif_running() checks. The
+helper is meant to return NULL on error so the caller re-submits the URB.
+It also bumps rx_dropped when the interface is not present or not running.
+
 > diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
+> index a2fcf040a1e17..3a873635d1995 100644
 > --- a/drivers/net/can/usb/gs_usb.c
 > +++ b/drivers/net/can/usb/gs_usb.c
-> @@ -831,16 +839,12 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
->  	usb_unanchor_urb(urb);
->  
->  	/* USB failure take down all interfaces */
-> -	if (rc == -ENODEV) {
-> -		for (rc = 0; rc < parent->channel_cnt; rc++) {
-> -			if (parent->canch[rc])
-> -				netif_device_detach(parent->canch[rc]->netdev);
-> -		}
-> -	} else if (rc != -ESHUTDOWN) {
-> +	if (rc == -ENODEV)
-> +		gs_usb_netif_device_detach_all(parent);
-> +	else if (rc != -ESHUTDOWN)
->  		dev_info_ratelimited(&parent->udev->dev,
->  				     "failed to re-submit IN URB: %pe\n",
->  				     ERR_PTR(rc));
-> -	}
+> @@ -669,6 +669,38 @@ static bool gs_usb_host_frame_header_valid(const struct gs_can *dev,
+>  	return valid;
 >  }
 >  
->  static int gs_usb_set_bittiming(struct gs_can *dev)
+> +static struct gs_can *
+> +gs_usb_get_gs_can(const struct gs_usb *parent,
+> +		  const struct gs_host_frame_header *header, u32 actual_length)
+> +{
+
+[ ... ]
+
+> +	struct gs_can *dev = parent->canch[header->channel];
+> +	struct net_device *netdev = dev->netdev;
+> +
+> +	if (!netif_device_present(netdev) || !netif_running(netdev))
+> +		netdev->stats.rx_dropped++;
+> +
+> +	return dev;
+> +}
 
 [Severity: High]
-This patch doesn't change it, but while looking at
-gs_usb_receive_bulk_callback() it looks like the earlier patches in
-this series opened up an out-of-bounds read here.
+Should this branch also return NULL? As written, gs_usb_get_gs_can()
+increments rx_dropped and then returns dev anyway. The caller drops the
+frame only when the helper returns NULL:
 
-As far as I can see, the only length guarantee before the header is
-used comes from gs_usb_get_gs_can(), which only ensures that
-urb->actual_length covers sizeof(hf->header). If
-gs_usb_host_frame_header_valid() then fails, for example on an RX
-frame with can_dlc > 0xf, we jump straight to check_overflow. That
-skips the check of urb->actual_length against the minimum frame
-length.
+	dev = gs_usb_get_gs_can(parent, &hf->header, urb->actual_length);
+	if (!dev)
+		goto resubmit_urb;
 
-If that same frame has GS_CAN_FLAG_OVERFLOW set, check_overflow
-allocates an error skb and calls gs_usb_rx_offload(dev, skb, hf).
-When the channel has GS_CAN_FEATURE_HW_TIMESTAMP, this ends up in
-gs_usb_set_timestamp(). That function reads either
-hf->canfd_ts->timestamp_us or hf->classic_can_ts->timestamp_us, and
-the choice depends only on the GS_CAN_FLAG_FD bit sent by the
-device.
+The patch also removes the old checks from gs_usb_receive_bulk_callback():
 
-On a classic CAN only device with hardware timestamps, gs_usb_probe()
-sets parent->hf_size_rx to struct_size(hf, classic_can_ts, 1), which
-is 24 bytes. gs_can_open() then kmalloc()s the RX buffers with that
-size. A frame with GS_CAN_FLAG_FD | GS_CAN_FLAG_OVERFLOW and a bad
-DLC makes gs_usb_set_timestamp() read canfd_ts->timestamp_us at
-offset 76, well past the end of the slab object.
+-	if (!netif_device_present(netdev))
+-		goto resubmit_urb;
+-
+-	if (!netif_running(netdev))
+-		goto resubmit_urb;
 
-The FD flag isn't needed for a problem either. The RX buffer is not
-zeroed, so a short transfer leaves the timestamp field holding stale
-heap bytes. Those bytes end up in skb_hwtstamps(skb)->hwtstamp and
-are delivered to userspace.
+As a result, frames for a channel that is closed, was never opened, or is
+detached are now fully processed instead of dropped. The commit message
+says the helper will "return a struct gs_can pointer on success, or NULL
+on error" and "In case of an error re-submit the URB".
 
-The data_length < 0 path after gs_usb_get_rx_data_length() jumps to
-the same label, so it appears to have the same problem.
+Normal use can reach this path. All channels share the RX URBs in
+parent->rx_submitted, and gs_can_close() kills them only once
+parent->active_channels drops to 0. On a multi-channel adapter with one
+channel up, frames for a down channel end up here. The USB device also
+chooses the channel value in the header.
 
-Before the series, the length check ran unconditionally and bailed
-out to resubmit_urb before check_overflow was reached. Should the
-invalid header and short frame paths skip the overflow handling, or
-at least not take a timestamp from hf? Or would you rather validate
-urb->actual_length against the timestamp layout before calling
-gs_usb_rx_offload()?
+Some of the effects:
+
+RX data and error frames are allocated and queued through
+gs_usb_rx_offload(). The target rx_offload has its NAPI disabled, either
+by can_rx_offload_disable() in gs_can_close() or because it was never
+enabled. In that state napi_schedule() in can_rx_offload_irq_finish() does
+nothing. The skbs pile up in offload->skb_queue and are delivered stale on
+the next open.
+
+gs_update_state() can change dev->can.state and can_stats after
+gs_can_close() has set CAN_STATE_STOPPED and reset the channel.
+
+The echo path can run while gs_can_close() is blocked in gs_cmd_reset().
+At that point active_tx_urbs is already 0 and the tx_context reset loop
+has not run yet:
+
+gs_can_close()
+    usb_kill_anchored_urbs(&dev->tx_submitted);
+    atomic_set(&dev->active_tx_urbs, 0);
+    dev->can.state = CAN_STATE_STOPPED;
+    gs_cmd_reset(dev);
+
+gs_usb_receive_bulk_callback()
+    txc = gs_get_tx_context(dev, hf->echo_id);  /* still valid */
+    ...
+    atomic_dec(&dev->active_tx_urbs);           /* goes negative */
+    netif_wake_queue(netdev);
+
+gs_can_open() does not reset active_tx_urbs. The GS_MAX_TX_URBS check in
+gs_can_start_xmit() would then be off in later sessions. The callback also
+calls netif_wake_queue() on a netdev that is closing.
+
+The same echo path reads and clears dev->can.echo_skb[] through
+gs_usb_get_echo_skb() without a lock. Can that race with
+close_candev()->can_flush_echo_skb() freeing the same entries?
+
+Before this patch, the callback never reached this code for a closing
+netdev. __dev_close_many() clears __LINK_STATE_START and then calls
+synchronize_net(), so the netif_running() check sent it to resubmit_urb.
+
+rx_dropped is also incremented for frames that are then delivered and
+counted again in rx_packets or tx_packets.
+
+The later commit in this series, "can: gs_usb:
+gs_usb_host_frame_header_valid(): drop invalid CAN error frames", still
+has the same fall-through in the helper.
+
+Would something like this match what the commit message describes?
+
+	if (!netif_device_present(netdev) || !netif_running(netdev)) {
+		netdev->stats.rx_dropped++;
+		return NULL;
+	}
+
+[ ... ]
+
+> @@ -696,35 +728,13 @@ static void gs_usb_receive_bulk_callback(struct urb *urb)
+>  		return;
+>  	}
+>  
+> -	minimum_length = sizeof(hf->header);
+> -	if (urb->actual_length < minimum_length) {
+> -		dev_err_ratelimited(&parent->udev->dev,
+> -				    "short read (actual_length=%u, minimum_length=%u)\n",
+> -				    urb->actual_length, minimum_length);
+> -
+> +	dev = gs_usb_get_gs_can(parent, &hf->header, urb->actual_length);
+> +	if (!dev)
+>  		goto resubmit_urb;
+> -	}
+> -
+> -	/* device reports out of range channel id */
+> -	if (hf->channel >= parent->channel_cnt) {
+> -		dev_err_ratelimited(&parent->udev->dev,
+> -				    "channel number out of range (channel=%u, channel_cnt=%u)\n",
+> -				    hf->channel, parent->channel_cnt);
+> -
+> -		goto resubmit_urb;
+> -	}
+> -
+> -	dev = parent->canch[hf->channel];
+>  
+>  	netdev = dev->netdev;
+>  	stats = &netdev->stats;
+>  
+> -	if (!netif_device_present(netdev))
+> -		goto resubmit_urb;
+> -
+> -	if (!netif_running(netdev))
+> -		goto resubmit_urb;
+> -
+>  	if (!gs_usb_host_frame_header_valid(dev, &hf->header))
+>  		goto check_overflow;
+>  
+>
+
+[Severity: Medium]
+This isn't introduced by this patch. It came in earlier in the series
+and is still present at the end of it, but this is where the RX length
+checks get consolidated, so I'm raising it here.
+
+gs_usb_get_gs_can() only guarantees that urb->actual_length covers
+struct gs_host_frame_header, i.e. 12 bytes. If the device sends a frame
+with echo_id == GS_HOST_FRAME_ECHO_ID_RX and can_dlc > CAN_MAX_RAW_DLC,
+gs_usb_host_frame_header_valid() returns false and the callback jumps
+straight to check_overflow. That skips gs_usb_get_minimum_rx_length()
+and the urb->actual_length < minimum_length check.
+
+If the same frame also has GS_CAN_FLAG_OVERFLOW set, check_overflow
+allocates an error skb and calls gs_usb_rx_offload(dev, skb, hf). With
+GS_CAN_FEATURE_HW_TIMESTAMP enabled, that ends up in
+gs_usb_set_timestamp(), which reads hf->canfd_ts->timestamp_us when
+GS_CAN_FLAG_FD is set and hf->classic_can_ts->timestamp_us otherwise.
+Which one is read depends only on the flags the device sent.
+
+On a classic CAN only adapter with hardware timestamps, gs_usb_probe()
+sets parent->hf_size_rx to struct_size(hf, classic_can_ts, 1), which is
+24 bytes, and gs_can_open() allocates the RX buffers with kmalloc() of
+that size. A frame with GS_CAN_FLAG_FD | GS_CAN_FLAG_OVERFLOW set and an
+out of range DLC makes gs_usb_set_timestamp() read bytes 76..79, past
+the end of the 24 byte allocation.
+
+Without the FD flag, or on an FD capable adapter, a short transfer still
+makes gs_usb_set_timestamp() read the timestamp from beyond
+urb->actual_length. Those bytes are uninitialized or left over from an
+earlier transfer, and they end up in skb_hwtstamps(skb)->hwtstamp where
+SO_TIMESTAMPING users can see them.
+
+This needs a misbehaving device, but rejecting malformed frames from the
+device is what this series is about. As far as I can tell, the later
+patch in this series that sends short reads to check_overflow has the
+same problem.
+
+How would you like to handle this? One option is to check
+urb->actual_length against the timestamped frame size before calling
+gs_usb_rx_offload() on the overflow path. Another is to not take a
+hardware timestamp at all from frames that failed header validation.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-b4-gs_usb-fixes-part2-v3-0-1844aebdb3da%40pengutronix.de
