@@ -1,117 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444078;
-	b=zEYYiTi8MfGksWRP626WdMkjoKDBvQ++On5PmgfC5UyGcQRDfr8F/7rEQs0DxhXYXjHK
-	 UbelUUivLuHSLnuYaVEq9ndyCyxvG29NnFiGMwe6ELjKRhRsE4kVrIcbm5GaZykDBT8Ev
-	 NHT+c2meGEgENk92GuZtjdTFK5oG+KzBmcdaTZe6Fqq7hRYvQEecD87zq0F9vFVGH/K3R
-	 OzFmyackydsKYXSelF6oilDpkkcorn9ct4Z//pxGO/n09WgqCpjsfqiHdyhg/rWfApFo9
-	 AkDkZfUt2KgSfVrzYNZMNccaHEG3cmMp2se1KwWIo9Vb/DQyVk2owD+cMTx+EmpWqcQ==
+	t=1797449321;
+	b=rUI7DHLY/WWUe0seiAEhvQBb85kwSeQGQpvNDV0mPazLbiNlbQ8oQ9QyfPIoyMv/VpF+
+	 0xgxvYFi1OlsDKz96GORp6QaHu5HfXr1E6spkBX4VVh4vl/N8b6N8p2pD5gErHW1JpE9x
+	 lDTloAhORRZvI1d563p2lZklvgNG15Jf5lOQHqoD0Ov66Rrf4UlxklCyu7xDwkh0Wn4CR
+	 sDSFKrEJDz1WMPYb695l5ECkfwBWExzvvi+1KWTneF03qqX8Kld8zA1e37KHh6xDrsmGg
+	 4DCWdEWE2EY62NqBecRb1Fc3mTax3NZ2QblzjadFDMMwqCnLpzJDuf8JEL0EgsMfYqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444078;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qVQ2bJNDUfMi6B+Uqhh9hy9hLa31JcZdMdyL40T+57U=;
-	b=ntgmD5wwKuBIfGnYgLHASrVR7OAJfANjo6CCLZpFb4t8PIhme8YcxPV7rCIBUK7Nu3UL
-	 WTl6A39SxyxxC+xnmTXIIBaUQ9qHhEEd77lOYCFDyuw3rOFlruxgf5zzJj7oT7CeIl9ln
-	 2C9u0aIDUDAmTneDrK1KvIgbkPv4MCQryMhOm8O/msJB4Gb9C7mQa9jL+rYLv7/ViHRPO
-	 tqLrQeN/eItlwP7avtuOdAPls/epDaZCfyLv+pnl2u0mJHIVSImco1Gi31uKGCoP0Sg0w
-	 gGwLH7l18Ifwr/+8PZmAwnqRW7Qb2m8KN0z4IxmiZmg2IuTLFPf++h6TGl1DBw5Pbxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449321;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=5nHvhkkbE4NiSgjpbsAqDtOZaQSo0/NBVSrz6xGRGDc=;
+	b=zb82+pZw1cjc8yGkHJ51Q2x83DNeNu56osnS+CH7yvhZlNkbeawFncguvO7MePctfXMb
+	 Uk38Vt0kWlp8jMrDyGskkDCMD8vrDiQEdzh+6ylMlIsyHy0JO8idGx4jvRL8b2eYWuYx4
+	 K3PpnGGpDUwK8Z84Lbz/SJx/0pSVNcCl44jmYHnPr6ubEvVLwd8w4j7oG2aOeICft0MjB
+	 Z58Y6SqUpx/Hg9GS3O/psIfa0CJWwG669FdU/t3S5DY8ejca0PIVFu17SoYz4aaDgM/rT
+	 p8ANsXiQtSnseCjQqDzTnA9m+rhjYtw+LebfHDDfPPvmvpTJ9ael8bpWZ7XimUiOEhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=b7ouzyOG;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LFRA4TId;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STaJw4lY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBE32606A33B
-	for <linux-can@vger.kernel.org>; Wed, 16 Dec 2026 18:01:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBE32606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6811D606A326;
+	Wed, 16 Dec 2026 19:28:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=b7ouzyOG;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=LFRA4TId
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797444076;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=qVQ2bJNDUfMi6B+Uqhh9hy9hLa31JcZdMdyL40T+57U=;
-	b=b7ouzyOGMhk5krSzqEHmEszUsCSZOLOdzXBhl7FcTP84e/OBjA07fMkGOUPIVwtH5d7OPC
-	brgYsF3gGwhOOKE309fB16ND4iEaRi6o5WC/Ynmw7ZknNMJgKeXH//t1kIMo1fGjSICuNf
-	QIDxU5RvLlLEBmwJlpafuirfjSWDQdo=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-55-yJp6FB7yPiyo55Nxzjscaw-1; Wed, 16 Dec 2026 18:01:14 +0000
-X-MC-Unique: yJp6FB7yPiyo55Nxzjscaw-1
-X-Mimecast-MFC-AGG-ID: yJp6FB7yPiyo55Nxzjscaw_1797444073
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4925ef75fc4so1452044f8f.1
-        for <linux-can@vger.kernel.org>; Wed, 16 Dec 2026 10:01:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797444073; x=1798048873; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qVQ2bJNDUfMi6B+Uqhh9hy9hLa31JcZdMdyL40T+57U=;
-        b=LFRA4TIdAnvf5U5BZDzcff5URORFA1uhN+Rd3j8cYS/dwIFYxlVeZM1uaOsmu/0XN4
-         ZD88LC6eP3DmpuBj/QWUASQl3dBU9h9OKTdN9bGCwBcJKHvWNw1zudPJwhiMBQkNoIpk
-         1U4EDknHn73O3IyeRKr9jLMljsTru1otj17NtDIxPZmXMep2OfjTbjTc9cLpEeeNhfL4
-         JAu3YKafXVzftVkUjQbkmjSDHdwki/NSkKX4QNK5AkHqskYYTA1stt2XPGYFp8HV399O
-         QON2K58r0IJ7ovVcpYl2Q4HGp4+0oOR51zA0GIqrSp6iR0+gDeniqxNMiYop8Q0ndHMm
-         H4dQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797444073; x=1798048873;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qVQ2bJNDUfMi6B+Uqhh9hy9hLa31JcZdMdyL40T+57U=;
-        b=MLVhGh3IBhc8pBSVVDEqwImecajt1FCAF6U6tk6eDamPOSkRfKSUmXGQqhNOMAQKJL
-         7TImf5+u5h4nBnmPtPR1z0y/sAtlHuzcvhbbsyqAV4jjyO6TtSkkhKEm5IRC+O9Y5Hu+
-         Bugo1wSjH4qEWzFn4uVFNv6vG23Ma9DnYpc5+YycOwAaIHx3yyr0qdfV2PLyYrxYegl4
-         wHzQEPE9h0sS0WWFMujex5OJJLHjlkp5WkobRCtD05KuthuZQL/bmz0J/WKuOgSlfp8+
-         Ajlgt67ZrSCd+Z9oZ9yQAOZeN7mG/GH43XjIMemqubV2clbV5nQKvi0+nRNHfpKMmvQO
-         Qkug==
-X-Forwarded-Encrypted: i=1; AL+hErHKkhHHEKIINMP74VeBKZcUf8Vb5VS59g+6Rd7w3lPkbyj1peHqE/o/rdtAPCEua9HL7RrTvJc9feY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMm/QkxAqul7BpPhZIL8nJiZXoH0JA+rvtK8jIMBEDW6FfTJVi
-	JdhHwWe4wCedc9hqj2KK0isT1zcNBYlD7uPad5DO7gooZJvtetI1QaHTeTHKFIZ+Ns01f5nncjt
-	tu5K+we+yQcwu1yx3raSqRpRQLBAm2/jyW85TArAHWJEJcx9lf182c11OcoVc9g==
-X-Gm-Gg: AZFdTZfmr0PmNadxQa182ujx2qadaUd955yV44F15WtaclbegQl2KpKcQr6/loIKIyG
-	200f3F+eNAfBky9wARg+7afoSMlYZKfYjIcPtly1ZxuFBvKPR56nrz8H+eBIhDDOwT8GxsJWypK
-	FtZXDdg5S87VAuz6pLX93U3yhEVlEwjuyHWQ/4O4Acz4dinX0WdQ/FaSrKIrhmSI13gV7eAsbls
-	pCZuTAMxRW6wXVDES8TIoW+kECSBrxypZTngjLwSn9rH40UqLavnficl+ubm5hvVksOye7E1BMs
-	xPlGOTQxx8TPgIukbrodUf+gTAPLVeoM2/5FgE6Nzsl7U6CbJKRt8Kq4VZWq5Pb2B2wPH0fCqk0
-	h5Gwxy+BvnNU+jEw6Q2l1FJQdKwCH3qFOvIJ4G12DhcdkbjKy75R+
-X-Received: by 2002:a5d:584b:0:b0:4e1:af87:644e with SMTP id ffacd0b85a97d-4ea58d32872mr6974956f8f.1.1797444072929;
-        Wed, 16 Dec 2026 10:01:12 -0800 (PST)
-X-Received: by 2002:a5d:584b:0:b0:4e1:af87:644e with SMTP id ffacd0b85a97d-4ea58d32872mr6974830f8f.1.1797444072116;
-        Wed, 16 Dec 2026 10:01:12 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5d4cdsm6990469f8f.31.2026.12.16.10.01.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:01:11 -0800 (PST)
-Date: Wed, 16 Dec 2026 13:01:08 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Elkin Cruz <elkin@google.com>
-Cc: Harald Mommer <harald.mommer@oss.qualcomm.com>,
-	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	virtualization@lists.linux.dev, linux-can@vger.kernel.org,
-	llvm@lists.linux.dev, irogers@google.com,
-	linux-kernel@vger.kernel.org, kuba@kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] can: virtio: clear vqs[] on error and reset device in
- del_vq()
-Message-ID: <20261216125638-mutt-send-email-mst@kernel.org>
-References: <20261216175511.99239-1-elkin@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STaJw4lY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 466641F00936;
+	Wed, 16 Dec 2026 19:28:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797449321;
+	bh=5nHvhkkbE4NiSgjpbsAqDtOZaQSo0/NBVSrz6xGRGDc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=STaJw4lYzyOe7rflTrjw3DomU4XHBBkqBF0SSSiZzjHUoiMC8TQxsQVVSXLic4Z9x
+	 nLxtDBEkOQ3rF+MBZeDPCgDnHp/T8kKTlDZXlE0Q/EXGqanKer1eIL32pAe/QiWQW7
+	 6uL5w6gNGdgs6zInTtysY30OU7xNHpudbz7h1K0Jth/AWWPxqbBeh3iI2PjuPhW6QB
+	 7SdZt/9NRYePHgjMjCpZkfnLJTvT1TXh3UyXCNtQdTnYaAxr9eE1tdSeuxPDfcPf9V
+	 a1Hg38AZodTJdd2D5y+p8qJQyE4WNiUlvSOgODYGU3OtiwQT3ni041/e3SR1Nf0pr9
+	 q9eCI//t9NJcA==
+Subject: Re: [PATCH can 1/4] can: j1939: transport: do not complete a receive
+ session before the data
+From: netdev-bot+sashiko@kernel.org
+To: o.rempel@pengutronix.de
+Cc: mkl@pengutronix.de, robin@protonic.nl, socketcan@hartkopp.net,
+ bst@pengutronix.de, ecathinds@gmail.com, dev.kurt@vandijck-laurijssen.be,
+ maxime.jayat@mobile-devices.fr, lkp@intel.com, linux-can@vger.kernel.org,
+ kernel@pengutronix.de, stable@vger.kernel.org, kuba@kernel.org
+Date: Wed, 16 Dec 2026 19:28:39 +0000
+Message-ID: <179744931977.3133.1698117839102190971@kernel.org>
+In-Reply-To: <20261215-ore-j1939-rx-fixes-2026-12-13-v1-1-aff464566204@pengutronix.de>
+References: <20261215-ore-j1939-rx-fixes-2026-12-13-v1-1-aff464566204@pengutronix.de>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -121,108 +64,115 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216175511.99239-1-elkin@google.com>
 
-On Wed, Dec 16, 2026 at 05:55:10PM +0000, Elkin Cruz wrote:
-> virtio_find_vqs() makes no guarantees about the contents of the vqs[]
-> array when it fails: transports such as virtio_pci can leave an
-> ERR_PTR() or freed virtqueue pointer in priv->vqs[] on partial setup
-> failure.
-> 
-> If virtio_can_find_vqs() fails during virtio_can_restore(), the device
-> remains bound while priv->vqs[VIRTIO_CAN_QUEUE_TX] is non-NULL. A
-> subsequent virtio_can_remove() or virtio_can_freeze() calls
-> virtio_can_del_vq(), bypasses its `if (!vq)` guard, and passes the
-> ERR_PTR() or dangling virtqueue pointer to virtqueue_detach_unused_buf().
-> 
-> Clear priv->vqs[] when virtio_find_vqs() fails, matching the cleanup in
-> virtio_can_del_vq(). Also move virtio_reset_device(vdev) ahead of the
-> `if (!vq)` return in virtio_can_del_vq() so a subsequent unbind after
-> any failed restore (whether in virtio_can_find_vqs(), devm_krealloc(),
-> or virtio_can_open(), after virtio_device_restore_priv() sets
-> VIRTIO_CONFIG_S_FAILED) still resets the device before
-> virtio_dev_remove() checks WARN_ON_ONCE(dev->config->get_status(dev)).
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Please rewrite commit log yourself. I just can't read this style
-extremely verbose and skipping important detail.
-Format to follow:
+- [High] The new EOMA guard in j1939_xtp_rx_eoma_one()
+  (net/can/j1939/transport.c:1434), `if (!session->transmission &&…
 
-	Currently ABC this is a problem if DEF because GHI but JKL as a result
-	MNO. To fix this do PQR as a result STU.
+--
 
+can: j1939: transport: do not complete a receive session before the data
 
-> Fixes: 083082a4e6d8 ("can: virtio: Add virtio CAN driver")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Michael S. Tsirkin <mst@redhat.com>
-> Signed-off-by: Elkin Cruz <elkin@google.com>
-> ---
-> 
-> Changes in v2:
-> - Move virtio_reset_device(vdev) ahead of the `if (!vq)` check in
->   virtio_can_del_vq() so unbinding after a failed restore (find_vqs,
->   devm_krealloc, or virtio_can_open) resets the device before
->   virtio_dev_remove() checks WARN_ON_ONCE(dev->config->get_status(dev)),
->   per netdev Sashiko+Claude review.
-> - Rebase onto next-20261215.
-> 
-> v1: https://lore.kernel.org/r/20261214224801.2508494-1-elkin@google.com
-> 
-> I am trying out new Clang static analysis checks for kernel bug
-> classes, and they flagged this code as possibly buggy. The findings
-> were triaged/fixed and commit descriptions were drafted with help of AI,
-> then checked against linux-next (not runtime-tested on hardware).
-> 
-> Thanks,
-> Elkin
-> 
->  drivers/net/can/virtio_can.c | 15 ++++++++++-----
->  1 file changed, 10 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/net/can/virtio_can.c b/drivers/net/can/virtio_can.c
-> index f67d0bf09681..2326b9bf4813 100644
-> --- a/drivers/net/can/virtio_can.c
-> +++ b/drivers/net/can/virtio_can.c
-> @@ -778,10 +778,15 @@ static int virtio_can_find_vqs(struct virtio_can_priv *priv)
->  		{ "can-rx", virtio_can_rx_intr },
->  		{ "can-state-ctrl", virtio_can_control_intr },
->  	};
-> +	int err;
+This commit makes j1939_xtp_rx_eoma_one() ignore an EOMA on a receiving
+session while pkt.rx is below pkt.total. The goal is to stop a peer from
+completing a receive session with a spoofed local-source EOMA, which
+would hand a zero-filled message of the announced size to sockets.
+
+> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+> index fa30273df3263..fc9316a16f98c 100644
+> --- a/net/can/j1939/transport.c
+> +++ b/net/can/j1939/transport.c
+> @@ -1426,6 +1426,18 @@ j1939_xtp_rx_eoma_one(struct j1939_session *session, struct sk_buff *skb)
 >  
->  	/* Find the queues. */
-> -	return virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
-> -			       vqs_info, NULL);
-> +	err = virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
-> +			      vqs_info, NULL);
+>  	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
+>  
+> +	/* The kernel sends its own EOMA only after every packet has
+> +	 * arrived (j1939_xtp_txnext_receiver()). A receiving session
+> +	 * completes on the loopback copy of it, but a bus frame with a
+> +	 * local source address also reaches this code.
+> +	 */
+> +	if (!session->transmission && session->pkt.rx < session->pkt.total) {
 
-so init directly with the declaration?
+[Severity: High]
+Does this check still let a TP (non-ETP) receive session complete before
+its data arrives?
 
-> +	if (err)
-> +		memset(priv->vqs, 0, sizeof(priv->vqs));
-> +
-> +	return err;
->  }
->  
->  /* Function must not be called before virtio_can_find_vqs() has been run */
-> @@ -792,12 +797,12 @@ static void virtio_can_del_vq(struct virtio_device *vdev)
->  	struct virtio_can_tx *can_tx_msg;
->  	int q;
->  
-> -	if (!vq)
-> -		return;
-> -
->  	/* Reset the device */
->  	virtio_reset_device(vdev);
->  
-> +	if (!vq)
+For TP, pkt.total comes from the peer, not from the announced size.
+j1939_xtp_rx_rts_session_new() computes it from len and then replaces it
+with the packet-count byte from the RTS. A mismatch only logs an alert:
+
+net/can/j1939/transport.c:j1939_xtp_rx_rts_session_new() {
+    ...
+	session->pkt.total = (len + 6) / 7;
+	session->pkt.block = 0xff;
+	if (skcb.addr.type != J1939_ETP) {
+		if (dat[3] != session->pkt.total)
+			netdev_alert(priv->ndev, "%s: 0x%p: strange total, %u != %u\n",
+				     __func__, session, session->pkt.total,
+				     dat[3]);
+		session->pkt.total = dat[3];
+		session->pkt.block = min(dat[3], dat[4]);
+	}
+    ...
+}
+
+So a node on the bus could do this:
+
+  TP.CM_RTS with size N and dat[3] = 0
+    -> receive session with pkt.total = 0, pkt.block = 0
+  TP.CM_EOMA for the same PGN with the local ECU address as SA
+    -> j1939_can_recv() sets J1939_ECU_LOCAL_SRC
+    -> j1939_tp_cmd_recv()->j1939_xtp_rx_eoma()->j1939_xtp_rx_eoma_one()
+    -> the size mismatch only warns, and the new check is 0 < 0, so false
+    -> j1939_session_completed()->j1939_sk_recv()
+
+The socket then gets an N-byte zero-filled message. This looks like the
+same outcome the commit message describes for ETP.CM_RTS, reached through
+TP.CM_RTS.
+
+There is also a variant that needs no spoofing. If dat[3] = k and k is
+less than (N + 6) / 7, the peer sends k data frames and pkt.rx reaches
+pkt.total. j1939_xtp_txnext_receiver() then sends the kernel's own EOMA:
+
+	if (session->pkt.rx >= session->pkt.total) {
+		ret = j1939_session_tx_eoma(session);
+
+Its loopback copy completes the session. The socket gets N bytes, but
+only 7 * k of them came from the bus. Doesn't that contradict the new
+comment saying the kernel sends its EOMA only after every packet has
+arrived?
+
+The later patches in this series don't seem to touch the dat[3] handling
+in j1939_xtp_rx_rts_session_new() or this check, so the gap appears to
+remain at the end of the series.
+
+Would it work to compare against the count implied by the announced
+size? For example:
+
+	session->pkt.rx < DIV_ROUND_UP(session->total_message_size, 7)
+
+Another option is to abort a TP.CM_RTS whose dat[3] differs from
+(len + 6) / 7, or at least one where dat[3] is smaller.
+
+> +		netdev_warn_once(session->priv->ndev, "%s: 0x%p: EOMA after %u of %u packets, ignored\n",
+> +				 __func__, session, session->pkt.rx,
+> +				 session->pkt.total);
 > +		return;
+> +	}
 > +
->  	/* From here we have dead silence from the device side so no locks
->  	 * are needed to protect against device side events.
->  	 */
-> -- 
-> 2.98.0.rc1.299.g237ac43ce3-goog
-> 
+>  	session->pkt.tx_acked = session->pkt.total;
+>  	j1939_session_timers_cancel(session);
+>  	/* transmitted without problems */
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-ore-j1939-rx-fixes-2026-12-13-v1-0-aff464566204%40pengutronix.de
