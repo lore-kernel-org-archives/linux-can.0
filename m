@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797390511;
-	b=pXFwSdthU6chgvUyNqgHQWjNwslyajmzojnuguxH3IkzkWIsR31zS/qncKopyTBEJ67Y
-	 DYcGKJ5VbcnWTlH8laqIjVxzHgQ2xrvbhpzEfIRcThYNcEooQOXtL6+wAkH25HxjC4Nze
-	 N3D8zPrWN8E+pMxGbAO8huUdffLTHDethzGcbkhlYq2DYk6b/fZJAjm33W7PwBPcYrMzw
-	 aac24PsbamIxRSxTodfBnXnWcgxhCxiYiqwwsPTWzif4PkgiaqZpZqytvBvGWOi2ZPS6T
-	 OVZ2Mh6zistNzjD/LYU4+TdKOouSKf5flPwiBfiEYjAcvF04BnnBZejtWBQRWMZKvAg==
+	t=1797390512;
+	b=xn924JXBCCPXLrtW+RY5V4jltj/rYdhFDKxmDu0oeXh42z6Pmq0BX5+GnB8Le1+ogG4R
+	 CnwQEq99bVo+xiHUIahoYntSnjQdpfuRl5xrNZIXPyojRDMSWTZcFwx0JBraJnMHyjs49
+	 41W3ftaPSZs4LhJZdZr42rQvb9nZvU0WqVWlLGKQcZIXZf+Nd1okcctpUkByY7O6oKxzS
+	 GdoUGVAdq8MxJDuqSVRSMOGdiGE70W6uTI0XVtemHSNV29KV8+CWYUizVzwI+nKPPnZrz
+	 mZkXtp8LSAVrYUuwxt8pyR6zLO5QIjal81OsJr9gYGAcKs9JJvox4uxjLKirHtfnv7g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797390512;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2juQh2jQA+USY+yq4mggmenjNZJZEjFsdO1pkOM70sE=;
-	b=20VzMnPhYQ3e58A+0hnk8qRtSl+arCbYM8/ZgtI4XNYeLzWhmVM4Wxjgtca0sHYV2Byv
-	 Dsdph58iNUYb8F20B5hjM1XiPXjqEAcjSjUlkzOd2ak5uK8z9hnebrlPcHx1sZ7hTmmCz
-	 YWaFPTamOqI4CV6p0SSdlk2GmNlmMBPd3qHaJp1pLaUh+ojSAVXpQOlj+QceZI3R8bvXe
-	 OTreSOTO9g39B/lnQG8gfilrda7GMgqMQNcglYUzG2rBDuOQM6xNLXnYuSlzigAsZKakV
-	 Rdz0g6F1ZzQb3Ub982+Xf1d9AaH46jd12e36rhpYfVHlnXt2owUZVH31LN2DHCkiLDw==
+	bh=Dq0G1la52+Y8gS+WOEr0D+MK8fWvtwt/iIzQGrIGw9Q=;
+	b=qRw1VLZ31lq35BiEn5QMIAUmtRd8ydfFQOv1g8WKdxtjf6ax+PLdiQ5wnYK1JvnjAHts
+	 qNj3Ake4ZpXxjCRzImqfs4dvnGjXPf+OyuB/Dy++W8BbLk0gtvLNxa1YPOX60LbrLuufo
+	 LREiBNF2F4Y5q1DAGjCE35rRS0jmonRrZoMHQYMH+aEI+IyTsixb+d4EIuVxxucsKjosI
+	 4I/dfcx/9FXyB0KViXPA1dyiCR0S8m5AYdkh5AKb5ftOTCmyJL015qBDw7+KnzKvleJMS
+	 AHUjhye1mj8rvGqEpXhiBIJvPD9xZwNm23TXydgdnY9pzooyLZjoxCeII/zcv/3+o4g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lq+dhXiA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g93iHoR8;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80496606A690;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E882A606A69B;
 	Wed, 16 Dec 2026 03:08:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lq+dhXiA
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g93iHoR8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797390511;
-	b=LmJhCH7I3+G0vjcVj3y8oKTei3Sj+pOy376CNeS2kQW9EcJRPRuoIGLPaD6xtFFxZIE5
-	 UYDi6e7wsm8AiRHW0yXTpxIVYlXIAkxUSrryoSld5BAwqQGESQGh98QoJ031JFLTZHdaw
-	 3ZgA+uj1TIpNw92vGOX0TI3xfmpmG3ltwEYZ/1kTjaKb+B6keFJTCZplXhXHTEpkVUNr4
-	 0HtnloCzoyDIc0mnpwAHFTKzEb/D5+nVIPX5yX0MAvASJeiQkOuwU0f9zlcMnk0MolYtW
-	 Oa20Bu3GRdQsMvlqeqvxjsTFLU4DHZyQ+zixqZHVzwfCqh0y/kfFJ71DLL/pD2Fn87A==
+	b=ULAtQd3RrVVz0YGmaq2coyvsClLpP+1fXnz3ab/cvTNCaL0c76EVcztWBiwl9et85f0D
+	 5sEg3FheEGST7Hmay0pMN8ObfibvR0Lpsxpn4u+l/N1hDVPTgLvA3flvJc8AQ6S8MxZBw
+	 D5VxtVUT/45FhmhLMk8HwoNlQmh+uWx/gFS0JTYcB+sye1DXTpyWKUwYPHNm6HawrLwo4
+	 xGu73029lwXnMSPqstko3gwP/Ww2TNQiwgeeWC/cQKXHnCqOOaARGGX3mBqSNKvpwGDlh
+	 6lCfkyS8vlbcrrYNvWSR4yhyQbvaCtKZO6H5fZiKu9+vcI4zD70ZpV4JAVr+peOv2mQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797390511;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2juQh2jQA+USY+yq4mggmenjNZJZEjFsdO1pkOM70sE=;
-	b=LcCYY+JIkOZiWvL/y0LEh2uj+3XKAFhrfT3ZWOAEsGVrvl4X5qeXswRq59bXIJ23YsxC
-	 pgjnahR70UiYy+ZxsQDiA0CBm+t8k11uJ+RpvqMQi0AEvp2qYO/Fz9KWE3Lre4Oq4njPs
-	 zWbAKdbc+xvCRPlqYAHdUJkKcnbPSU90nkQC4E+EzaAILU9d4DWfOoFteHOxx5uhXgn+0
-	 YSzO2l6OepzU/7JpMiTpj5GLmGC201jP+XjYmmE30Sn3PPBXe3LdT/qZegS5OSkCzZueE
-	 yNkxWCsDug1Paa9d4UbRjkc0vvgKVCMxmYuGAocPeA5PxHfhlgOqImrgIgvgmm9+w/w==
+	bh=Dq0G1la52+Y8gS+WOEr0D+MK8fWvtwt/iIzQGrIGw9Q=;
+	b=LXZAXH1d4tjUoa02JurnAhwCrCZ6pcpR0u+JdSCYqRHzuJGR91+zKpPtIMFIVqZLKpzo
+	 XGcCsAku1sqiRNx1cjh42HOvs6ni3WMMphTWiSHQLhH7vjeztz6KkC3f9N3jf+sPpmu3B
+	 NhzvCrfMXdENGpLO70CKzx38SGQlynxIcBh65AajXs1FbmO+BndHCo+bzL7xNLyc0jnMF
+	 SKEzWWmaHWms2te+3Iil0ZDLUiDjJRahAgKfmWzrM5/jQUZD8cpAZiHRpl/BGoosNk6uO
+	 ZBXjmwUupGMZcnQdt3pdNAqidP8sTtYzqiFz7gnjcAaAHxXLkQHInRfsVzaDxzT0ExA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4BB371F0156F;
-	Wed, 16 Dec 2026 03:08:29 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 960621F01570;
+	Wed, 16 Dec 2026 03:08:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797390511;
-	bh=2juQh2jQA+USY+yq4mggmenjNZJZEjFsdO1pkOM70sE=;
+	bh=Dq0G1la52+Y8gS+WOEr0D+MK8fWvtwt/iIzQGrIGw9Q=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lq+dhXiAp5bndnfMPLYfEk/mXZIVdhUEVm4nUoNxSLKWljiJTwsI0i6LgG59DS1Wi
-	 oRPMvIRxDUPunn1eWE6q5Q4Pb8Ig7cZtSB+WvwXoj4xgObKeVDPpFDQNSFkUQ2fxWz
-	 J6hoxPDEEBWGaTmLyxLt00hBOwV7KYCDVHmoESfY66976v3QkkJjgln4ZGbdFe1gEb
-	 l9dcIYM1FQIu+Tx8YqkYYBUlzng7gCEYj0jYjgyCXaGHcCbZ2oiu0WNDp9xAB/7p0W
-	 /twhMG0ZHwvYREjPTzdc6k/R5yEfr5OBwt9HndIgsuAzhFPVmhu4dnXnR2XkeBPkS5
-	 r3dQmzgzDtswA==
+	b=g93iHoR87uDbzVxbouzwWcQIbl910PKtpJZqoJqzLwRU9G5gs0k0/dgSmJgaYDso+
+	 wA7FCnRBGGatA8OtOwdbdSsdj8T+qiwpZCjPBDaol+6hSMKRsTSWX1+WlyiNhhnybb
+	 wiFRwM7sewLtf05jduhhNlaiaBBAQQuOTwdgk/UGCzHN7Yy8QKCb58hGyQhcAG1dvC
+	 vSRnIEcqV62tYb0rSUKnRtUkeAlDLwfU6ahqSw2IqleSaH9S3tZaT4IOFTIpQSvMj0
+	 4OVqx8VszSItGOgX0N/icYQn4W4hIKqx8AWCfIv+i9o5aC1vOHXpoKOUrMBboEBZgd
+	 9TCMQCwqPHYIQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A546654484;
-	Wed, 16 Dec 2026 03:08:28 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 86DB154493;
+	Wed, 16 Dec 2026 03:08:29 +0000 (UTC)
 From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
-Date: Wed, 16 Dec 2026 03:07:26 +0000
-Subject: [PATCH RESEND net v10 06/10] can: rockchip_canfd: disable RX
- offload on open failure
+Date: Wed, 16 Dec 2026 03:07:30 +0000
+Subject: [PATCH RESEND net v10 10/10] can: rockchip_canfd: serialize
+ timecounter timestamp conversion
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-rockchip-canfd-restart-close-v10-6-5343c16241a2@qq.com>
+Message-Id: <20261216-rockchip-canfd-restart-close-v10-10-5343c16241a2@qq.com>
 References: <20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2@qq.com>
 In-Reply-To: <20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2@qq.com>
 To: Marc Kleine-Budde <mkl@pengutronix.de>, kernel@pengutronix.de, 
@@ -100,11 +100,11 @@ Cc: linux-can@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
  linux-doc@vger.kernel.org, Cunhao Lu <1579567540@qq.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797390505; l=1266;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797390505; l=2925;
  i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
- bh=EvJP4wp8LEXjUpz2VtEFc2cnnBcD33flTJPNr1szA7w=;
- b=lOm2oIwhHho0uGynjzZOOkWqltq10citVh2jznmC16JIB0hq25e1Xip/4k910tdTrCT1Pmyw7
- pzg2GuCE2YbBQjwXepn+wyP/V7gQyzrEOZ5V4H+orh5TnkzFq1xWDmH
+ bh=h02i4jEqg4ACzcaFuDxePjWrCsPfqr4gVbmPk28bdBs=;
+ b=1J7yKjQYAyPvYa9fCPuFTMBDnQ4oTMsgq2W2uHX5I5YeaA8YFE/fC/oqEMvKsW+7lG5ACCroT
+ Ves2cUf/9sdBH0xUrpznifO+UIEpSdgBzr7rlHP7OJfaBlund5neFPO
 X-Developer-Key: i=1579567540@qq.com; a=ed25519;
  pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
 X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
@@ -115,39 +115,73 @@ Content-Transfer-Encoding: 7bit
 
 From: Cunhao Lu <1579567540@qq.com>
 
-rkcanfd_open() enables RX offload before requesting the IRQ. If
-request_irq() fails, the error path leaves the offload enabled. A later
-open calls napi_enable() on an already enabled NAPI instance.
+The timestamp worker advances the timecounter with timecounter_read()
+while RX, TX completion and error-frame paths use timecounter_cyc2time()
+to convert hardware timestamps without holding timestamp_lock.
 
-Disable RX offload on that error path before stopping the controller and
-releasing the runtime PM reference.
+timecounter_read() updates frac, cycle_last and nsec in separate steps.
+A concurrent conversion can observe the new cycle_last with the old
+nsec and produce an incorrect timestamp.
 
-Fixes: ff60bfbaf67f ("can: rockchip_canfd: add driver for Rockchip CAN-FD controller")
+Hold timestamp_lock across timecounter_cyc2time(), using the same lock
+as timecounter_read() and timecounter_init(). Keep the SKB timestamp
+assignment outside the critical section.
+
+TX completion nests timestamp_lock inside tx_lock; no timestamp-lock
+holder acquires tx_lock.
+
+Fixes: 4e1a18bab124 ("can: rockchip_canfd: add hardware timestamping support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Cunhao Lu <1579567540@qq.com>
-
 ---
-Changes in v7:
-- Split the open error cleanup into a separate patch.
+ drivers/net/can/rockchip/rockchip_canfd-timestamp.c | 5 ++++-
+ drivers/net/can/rockchip/rockchip_canfd.h           | 4 ++--
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-Changes in v3:
-- Disable RX offload when request_irq() fails during open.
----
- drivers/net/can/rockchip/rockchip_canfd-core.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/net/can/rockchip/rockchip_canfd-core.c b/drivers/net/can/rockchip/rockchip_canfd-core.c
-index 59a79fe057e6..d05264605efc 100644
---- a/drivers/net/can/rockchip/rockchip_canfd-core.c
-+++ b/drivers/net/can/rockchip/rockchip_canfd-core.c
-@@ -747,6 +747,7 @@ static int rkcanfd_open(struct net_device *ndev)
- 	return 0;
+diff --git a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
+index 7c7b95343aa8..76d522ee972e 100644
+--- a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
++++ b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
+@@ -15,13 +15,16 @@ static u64 rkcanfd_timestamp_read(struct cyclecounter *cc)
+ 	return rkcanfd_get_timestamp(priv);
+ }
  
- out_rkcanfd_chip_stop:
-+	can_rx_offload_disable(&priv->offload);
- 	rkcanfd_chip_stop_sync(priv, CAN_STATE_STOPPED);
- 	pm_runtime_put(ndev->dev.parent);
- out_close_candev:
+-void rkcanfd_skb_set_timestamp(const struct rkcanfd_priv *priv,
++void rkcanfd_skb_set_timestamp(struct rkcanfd_priv *priv,
+ 			       struct sk_buff *skb, const u32 timestamp)
+ {
+ 	struct skb_shared_hwtstamps *hwtstamps = skb_hwtstamps(skb);
++	unsigned long flags;
+ 	u64 ns;
+ 
++	spin_lock_irqsave(&priv->timestamp_lock, flags);
+ 	ns = timecounter_cyc2time(&priv->tc, timestamp);
++	spin_unlock_irqrestore(&priv->timestamp_lock, flags);
+ 
+ 	hwtstamps->hwtstamp = ns_to_ktime(ns);
+ }
+diff --git a/drivers/net/can/rockchip/rockchip_canfd.h b/drivers/net/can/rockchip/rockchip_canfd.h
+index 9fa0327b3e74..b84ab01eaab4 100644
+--- a/drivers/net/can/rockchip/rockchip_canfd.h
++++ b/drivers/net/can/rockchip/rockchip_canfd.h
+@@ -477,7 +477,7 @@ struct rkcanfd_priv {
+ 
+ 	/* Serialize TX submission/completion with bus-off and restart. */
+ 	spinlock_t tx_lock;
+-	/* Serialize timestamp work with start/stop. */
++	/* Protects tc and timestamp_active. */
+ 	spinlock_t timestamp_lock;
+ 	void __iomem *regs;
+ 	unsigned int tx_head;
+@@ -561,7 +561,7 @@ void rkcanfd_ethtool_init(struct rkcanfd_priv *priv);
+ 
+ int rkcanfd_handle_rx_int(struct rkcanfd_priv *priv);
+ 
+-void rkcanfd_skb_set_timestamp(const struct rkcanfd_priv *priv,
++void rkcanfd_skb_set_timestamp(struct rkcanfd_priv *priv,
+ 			       struct sk_buff *skb, const u32 timestamp);
+ void rkcanfd_timestamp_work_init(struct rkcanfd_priv *priv);
+ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv);
 
 -- 
 2.53.0
