@@ -1,72 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374440;
-	b=YueOnabutmpKUljPmWgnRIPLf5oug48BKYI552xwYl54ZWX2S9nMeB8oz+TPB0K9h1tn
-	 c6ZSMBeJmlE33eC4CEv265lKA3vyt2/5d3XdMqtibEamn02I2Em8NIKSzSyoqDrO9wc7w
-	 KdPUyuSSSv87ObrlqZt4HZ0UlZyolljvo6LO3viGBY8VKhyrgjd1uopTOTWx76a9FVnhI
-	 nEBpr8oNRsTbrRIVk+Csmk7VASCcoPBSMn6MRLX2Zw5LxwkVn3R5A4b+sm+/C3ENqN0ge
-	 FdoHOb5gI1pdNFXBa1qw1fBU6aaxs3DZA72U7+grXmGLWLPpbO1CiDOl5LPF4WBqLcw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374440;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=6XJGc7hzDWSKPbEyZlcWLwFA9aUAfbHnS2UHDbAAN/k=;
-	b=lZPRmeG792khwCAOymIccECyE+/BsG0+WPv15PCNe5tdlyjRxaD9spr+1XeOddH6/PSV
-	 oxejlvnzWTaicZ6VURcez8DNpqbdLgE5IRQ3EVzW+Fpk84qer7UZwHAG6C3IxnUa+LZmz
-	 ZBMe40JLXUV5RN+39mO5zn6tYnEqL4/rJjcNqzLD+Gtm/tIWV4CoTiN0gftsQafy5yYP/
-	 X6YPdKAvn4y5JlwIU2aiiaapdOCbwn369/S5tp6RnyTyvsuB6yMi2P9SUIq0bjzHoSErA
-	 b+2zIdthP92ors9kxHHtnXK4n69dkdQShhnTIRa1r7fxH0btFIo05Sy5TTBgD55d5QA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nhEuwi1Q;
-	arc=none smtp.remote-ip=74.125.82.69
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797390509;
+	b=RDysDeTO3Tnz2BDSR82jkAlPlUxWRk67/jpVFYELxphYgA4zkwtaQEb1oaT0/1D5lDGH
+	 ehwDIo382TQ/GEkv833dCrc7hED/K3AwvZSymzk2x2CAYt9vTAytNxf2j6tINCVac62Mw
+	 hkkW2xwfLRVgpuw29AgzPSxEF0wXEu+VhaU1QgfrtHP9dowGOxHREd6oWDdKTuU6HQPyg
+	 KrtRl+sYTbBRnrvnhdTG3mLFMeA5xcblcHAH/yi6HOxNjS34O91HGSOBjt1nOw45CkyAD
+	 TvNeuRO6u2pbRkhT336t3nsL5alRsy7U+yzvVMCH0ZvjaiYdEtKmsUnxdTR1Pm0zM/w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797390509;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=YVXy0iEh+Se+6N5gLtIr8z+Y09iEKNWzxmsGxvYb0QM=;
+	b=UvK2IhBuCPhej8RV3KEWLspzLt4HFOLdrkczz/R4evx7drWocTDxu0ejprO830zSgE/7
+	 jg2PsCEBUywIssdwlThYG8UvQbd8VB3jsdfsXpRlR0x2OljbaCexL/TLgaPiP71RJlC6M
+	 PMfIV/l7U3xSCGECQL3L8SWxQsKs41Ag/I19aBipBxVu4wPfNDUoSdZExuocf4PAzOsBb
+	 vi0dvK7p9hSkTLddY6shoraS0Ctqh9G/tig53GngNYTYV8Fpi7RHWEWq5xiqDUoYm4wR1
+	 quOezOhPHb6SQAhZaooqiC6jyPw5mMjUSCKd8iNXTN1TV5Ds+hzZAr/yVW0B84+tL/g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HogDegRT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F25D606A329;
+	Wed, 16 Dec 2026 03:08:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HogDegRT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797390508;
+	b=vHiiDlx/FEl77+Qngdx4sJQoqgVRBGrLyR8IynhN4IKg02OoVpvdBepRYzg18HLCrSNh
+	 rlOBSRfHfR2BdpwdlfnEVkh5d+GB5IvgyOZV0m8XEjNOX1XKe9g4yMwDso1KNwqKRKiBw
+	 uCtsEtDKEZjk2KPwvs6s1tjgcscflT939JQi2gKfE+Q2WP6bpPHVfGA3DHNThO56cgBKr
+	 bFk/QJCFp78EKPr9Pgji9GS8IVg/5VICYInNaa3ScuGwb6YX00lvwq6r+EB4CiGcGkAs6
+	 oQoPKaWs5mqFX5ytZOMv+3ejUX8VupPKYFcfc/eAxew3KzaMTxStssJF2W/v6qvapMA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797390508;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=YVXy0iEh+Se+6N5gLtIr8z+Y09iEKNWzxmsGxvYb0QM=;
+	b=BHsr7ju9f94Ud1fthttN7nL+zkM0qM+oQLVXIyVGIi8zHvQij9gOJ11ugvk38HBRpn/H
+	 mMrtFhOcQSM6orsHewWFTydeIgy5n0cSmCrkH4f+yZTr4RNNtwqrktuZDLKvdLB+jTnAJ
+	 l6bHmBPM3qyr+Z/WmFSvf5I+EA0qY1hEWNTNdd+zHGv2Yu4Jka99p41jsHr1r5n+pqJ10
+	 blt6ylJkfvD/dFQAm4pnbY01wAmb9KnKcp4bYQcTT1P2IQ2CwjrrkToGjx4wcRlzkpvJN
+	 hREPz/+WnVaL26sI9tuGp44LAQyfAdHR262OOtd9iWgmKRGIu6uTayGxh4GaHS/VwiA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26C0E606A326
-	for <linux-can@vger.kernel.org>; Tue, 15 Dec 2026 22:40:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26C0E606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nhEuwi1Q
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b5fdc87a7eso1436234c88.1
-        for <linux-can@vger.kernel.org>; Tue, 15 Dec 2026 14:40:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797374439; x=1797979239; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6XJGc7hzDWSKPbEyZlcWLwFA9aUAfbHnS2UHDbAAN/k=;
-        b=nhEuwi1QE99cDilDZ96T/c633Qas6XmyLsZkuc6a7StoVdQNGi1EzJ1ssWqrBLnhb7
-         V4kZicBT2VbDyORs1K142/N5w/kIxIyl/rd6+L0cWi0yxP4NqYWyEgxGSpMq3mPo8IJM
-         ekVp5kV9vKGy6/hY8htXUocJpi90HojXWrJgV4KebuCT01k/mo6U7ryoIt5t9QJhB6mW
-         /zXGpltHnZ7YQwQicj/ZPTP9lr1wei8Tc6WX/I3CCa1nhWevF3AK7DAzry4aHsKEBFgp
-         wJEjxhopVALcN8SSdUEM2wRVwKb4N5HkiLdunljCOsBzZLNtKLTiP1uvPIBTQNxC1Pc2
-         yRkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374439; x=1797979239;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6XJGc7hzDWSKPbEyZlcWLwFA9aUAfbHnS2UHDbAAN/k=;
-        b=bshck0siJMOroWyYQri2Y0htlon99003iPs/3ZljLmwep5BDQZgvgri2er0tSTgVML
-         c8UFIe9gJhSvTiNk8BcnDQpfTq9xx0h8hmxBXdNZzhQj6ICoFWB2+0eGHFM4k5l4FPLk
-         ZYUyu2dta1crFjgb5ZEbMFLpYY57byuddf05DgnNF2Ku9fp4tcD9ShJdFfCXN920Wg3c
-         Xs5MTiTjjwxD5/CC65SENCYyfh/fScUsDUe4OOBbXedqiJniUkPhatdSsNN1pXxhYpqt
-         DbDAkdPsmOyo/zNmbOxBbp2hZ3GA66HdD9MiFDyPkrkKlmkfvxF3NQjKnRIFr74CI1z/
-         RFGw==
-X-Forwarded-Encrypted: i=1; AL+hErE6ilUfr2XSg1ywXhYJ8/GmYzR/nihk9yI0iEEwDnZvkPl+tIaHmz/DLLfGhG+pnkJiayDCTfxbx6g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGdYVoetXU6sUOkykvQaGAmQyjpLkKMzKbnZZ5DpUDkS6683gZs
-	t5q7zm/5j3N1R1BI61RlTHCn1dh/cszoObe+S/IHpPd8ufMb8DdG+w36fKmWkBBCvvNqll78IlO
-	oDPuLDIGiAQ==
-X-Received: from dycoi10.prod.google.com ([2002:a05:7301:da8a:b0:386:ad03:ac2c])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:8b2b:b0:387:13e7:d0bf
- with SMTP id 5a478bee46e88-38a576588d4mr103059eec.12.1797374439065; Tue, 15
- Dec 2026 14:40:39 -0800 (PST)
-Date: Tue, 15 Dec 2026 14:40:33 -0800
+	by smtp.kernel.org (Postfix) with ESMTPS id B34741F01562;
+	Wed, 16 Dec 2026 03:08:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797390508;
+	bh=YVXy0iEh+Se+6N5gLtIr8z+Y09iEKNWzxmsGxvYb0QM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=HogDegRTDAkP3gzWY7svTifu3lQyPsdBZm8g4af9uMmQSomYbrzfRwIRfIg0D4zIT
+	 +e42f3gpdjhCPrqGxeSzYS/drz4CdBdXW9moMLVuN6hdERCQRgs4bbc3w1GB4ddS34
+	 MTrOVU1D9t+odnefwqVxU7y2exSWuRIlZdoWnFEmn1MaELCB8aWihbo8KCAn7E2YXP
+	 Xftug2BZSo2CaiXLYwjUwkp8rzcAywnDJXudBaOr4+hTdi9Tw+Wt5oO7Fd3MM8vQVZ
+	 Q6LnT1WgHT2SCzJZ4RsJS/1MP0RB8QEwVQyfMeaOcvlmaXUy7Gfp8Q1HY/3UAkdCY0
+	 JNF20gybXzoRg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 15C2B54468;
+	Wed, 16 Dec 2026 03:08:27 +0000 (UTC)
+From: Cunhao Lu via B4 Relay <devnull+1579567540.qq.com@kernel.org>
+Subject: [PATCH RESEND net v10 00/10] can: fix Rockchip TX stalls and
+ bus-off restart/close races
+Date: Wed, 16 Dec 2026 03:07:20 +0000
+Message-Id: <20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2@qq.com>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -75,47 +83,242 @@ List-Subscribe: <mailto:linux-can+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261215224033.2178227-1-irogers@google.com>
-Subject: [PATCH] can: peak_pcmcia: Set .owner = THIS_MODULE in pcan_driver
-From: Ian Rogers <irogers@google.com>
-To: Marc Kleine-Budde <mkl@pengutronix.de>, Vincent Mailhol <mailhol@kernel.org>, 
-	"=?UTF-8?q?St=C3=A9phane=20Grosjean?=" <s.grosjean@peak-system.fr>
-Cc: PEAK-System Linux support <socketcan@peak-system.fr>, Oliver Hartkopp <socketcan@hartkopp.net>, 
-	Dominik Brodowski <linux@dominikbrodowski.net>, linux-can@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+To: Marc Kleine-Budde <mkl@pengutronix.de>, kernel@pengutronix.de, 
+ Vincent Mailhol <mailhol@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Oliver Hartkopp <socketcan@hartkopp.net>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Wolfgang Grandegger <wg@grandegger.com>
+Cc: linux-can@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-doc@vger.kernel.org, Cunhao Lu <1579567540@qq.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797390505; l=10600;
+ i=1579567540@qq.com; s=20261015; h=from:subject:message-id;
+ bh=mxhpZVZxz7jdkUKVqjEPHyt21jzRh6YbN+iUGRWURLs=;
+ b=HnIXklfXAENB+TY1V9slCXxnYU7bwioVIrDYHZsIbpEMVsNGht8KOOGzbkZ6rhq9Aha7ZSFsC
+ qhtBx2WhE02CvakhX0cggE25qrao78boYqhrCMuSULeoKysC6s3Cd/4
+X-Developer-Key: i=1579567540@qq.com; a=ed25519;
+ pk=sUTWrzlIwT4C7ctjNfVZAzzg0G7QUn2XxRGpYsw4RtM=
+X-Endpoint-Received: by B4 Relay for 1579567540@qq.com/20261015 with
+ auth_id=1177
+X-Original-From: Cunhao Lu <1579567540@qq.com>
+Reply-To: 1579567540@qq.com
 
-pcmcia_register_driver() copies driver->owner to driver->drv.owner, and
-pcmcia_device_probe() calls try_module_get(p_drv->owner) to pin the
-driver module while a PCMCIA card is bound. Because pcan_driver omits
-.owner, try_module_get(NULL) succeeds without taking a module
-reference, allowing peak_pcmcia to be unloaded while a card is bound
-and omitting the driver's sysfs module symlink.
+On a production robot using a LubanCat-5IO with an RK3588, the CAN TX
+queue remained stopped while RX continued, and subsequent sends returned
+ENOBUFS. The interface still reported ERROR-ACTIVE, with neither a
+hardware bus-off condition nor a pending TX request.
 
-Set .owner = THIS_MODULE in pcan_driver to match other PCMCIA drivers.
+During CAN traffic, the driver also repeatedly reported an inconsistent
+TX echo state:
 
-Fixes: 2b61972b7421 ("can: sja1000: add support for PEAK-System PCMCIA card")
-Signed-off-by: Ian Rogers <irogers@google.com>
+  rockchip_canfd fea60000.can can0: rkcanfd_tx_tail_is_eff:
+  echo_skb[0]=NULL tx_head=0x00060f7d tx_tail=0x00060f7c
+
+The Rockchip CAN-FD driver completes transmissions by matching
+self-received frames with entries in the echo skb ring. A race between its
+transmit and completion paths can expose a partially updated echo entry,
+dereference an skb queued for NAPI, or stop the TX queue without a later
+completion to wake it. If the driver cannot install an echo skb, it now
+drops the frame before issuing a TX request. Retries use the outstanding
+frame's slot and block new TX until both request bits clear, even if the
+original echo arrives first.
+
+While testing the echo-loss fix with fault injection, I discovered a
+separate race between bus-off restart and device close.
+
+Rockchip currently cancels restart_work in close_candev(), after freeing
+the IRQ, disabling RX offload and stopping the controller. A concurrent
+restart can re-enable the controller and interrupts after IRQ teardown,
+and requeue timestamp work that accesses registers after runtime suspend
+has disabled the controller clocks.
+
+The CAN core skips scheduling or starting recovery when its
+netif_running() check observes the interface down. These checks apply to
+CAN core software recovery and do not serialize it with device close.
+Rockchip waits for active core restart work before freeing the IRQ and
+stopping the controller. The final close_candev() call still cancels
+restart work and flushes the echo ring.
+
+Rockchip restart masks the device's interrupts and drains active IRQ
+handlers without disabling the shared interrupt line. It also drains
+timestamp work before reinitializing the controller and timecounter.
+The reset path restores and flushes the interrupt mask immediately after
+reset deassertion. The Rockchip IRQ handler stays suspended until
+initialization is complete.
+
+Disabling timestamp work prevents workers from rearming after bus-off.
+Timestamp locking keeps timestamp conversions consistent with timecounter
+updates.
+
+The bus-off path drains TX submission and RX-side echo users before
+publishing BUS_OFF. Consumed RX FIFO entries are dropped while TX is
+disabled to prevent self-transmitted frames from reaching ordinary RX.
+Startup serializes carrier restoration, IRQ resumption and queue wake
+with a new bus-off. The series also fixes RX offload cleanup when
+request_irq() fails during open.
+
+Hardware testing used a LubanCat-5IO running Linux 6.18 PREEMPT and
+PREEMPT_RT kernels with v7 and the applicable prerequisites backported.
+Tests on each kernel covered 600 seconds of bidirectional classic CAN
+traffic, plus CAN FD and CAN FD+BRS. Local echo and both software and
+hardware TX timestamps were also verified.
+
+All 1,000 socket-close iterations passed. Instrumentation captured
+1,150 cases where the last TX skb of a closed socket was destroyed,
+all after releasing tx_lock and with IRQs enabled.
+
+All 200 injected echo clone failures dropped the frame without
+submitting TX, advancing tx_head or adding BQL bytes; subsequent sends
+succeeded after removing the injection. BUSY, occupied slots, missing
+echo skbs and invalid indices were also tested, along with automatic and
+manual recovery from hardware bus-off triggered by bitrate mismatches.
+All passed.
+
+Test-only instrumentation captured 20 restart/close and 20 close/FIFO
+interleavings. No timestamp worker ran during about 300 seconds after
+close, and no WARN/Oops, deadlocks or persistent TX stalls were observed
+during CAN testing.
+
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
+
 ---
- drivers/net/can/sja1000/peak_pcmcia.c | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v10:
+- Move the retry fix (v9 03) after TX/IRQ synchronization and block new
+  submissions after a retry until both TX request bits clear.
+- Limit the recovery documentation to CAN core software recovery and
+  clarify that running checks do not serialize recovery with shutdown.
+- Link to v9:
+  https://patch.msgid.link/20261111-rockchip-canfd-restart-close-v9-0-6643f3825ba3@qq.com
 
-diff --git a/drivers/net/can/sja1000/peak_pcmcia.c b/drivers/net/can/sja1000/peak_pcmcia.c
-index c3c2aa21da47..a672efecc829 100644
---- a/drivers/net/can/sja1000/peak_pcmcia.c
-+++ b/drivers/net/can/sja1000/peak_pcmcia.c
-@@ -725,6 +725,7 @@ static void pcan_remove(struct pcmcia_device *pdev)
- }
- 
- static struct pcmcia_driver pcan_driver = {
-+	.owner = THIS_MODULE,
- 	.name = PCC_NAME,
- 	.probe = pcan_probe,
- 	.remove = pcan_remove,
+Changes in v9:
+- Use workqueue disable/enable operations to prevent timestamp work from
+  rearming after bus-off, balancing repeated stop calls.
+- Move worker requeueing and initial scheduling outside timestamp_lock.
+- Restore and flush device interrupt masking immediately after hardware
+  reset, before the remaining controller configuration.
+- Count consumed RX FIFO entries discarded while TX is disabled.
+- Link to v8:
+  https://patch.msgid.link/20261108-rockchip-canfd-restart-close-v8-0-3e7a23fd9eae@qq.com
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+Changes in v8:
+- Merge the previously submitted Rockchip TX fixes, with TX serialization
+  before the retry fix.
+- Move retained-skb handling and the missing-echo guard into the echo
+  failure fix, using the original skb as the frame-data source.
+- Establish the TX/RX critical sections and caller-held helper locking in
+  the TX serialization patch, covering queue updates, TX diagnostics and
+  RX pending checks, with assertions for command writes.
+- Reuse those critical sections in the bus-off/restart lifecycle patch.
+- Rebase onto the latest testing branch in the mkl/linux-can-next repository.
+- Link to the Rockchip TX fixes:
+  https://lore.kernel.org/linux-can/tencent_E25C9BE6689264E4138A464803B810FDFD09@qq.com
+- Link to v7:
+  https://patch.msgid.link/20261106-rockchip-canfd-restart-close-v7-0-accdb11bc845@qq.com
+
+Changes in v7:
+- Clarify that running checks do not serialize recovery with close, and
+  keep the restart-ms example tied to configuration while down.
+- Introduce Rockchip restart/IRQ synchronization and TX protection
+  together, keeping close cancellation and open failure cleanup in
+  separate patches.
+- Build on the CAN skb and Rockchip TX fixes, reusing the TX lock and
+  adapting failure cleanup to the updated skb ownership contract.
+- Link to v6:
+  https://patch.msgid.link/20261017-rockchip-canfd-restart-close-v6-0-ed605feb4b6e@qq.com
+
+Changes in v6:
+- Update the can_bus_off() comment and document the running-interface
+  requirement for automatic recovery.
+- Explain Rockchip's use of the cancellation helper.
+- Release the original TX skb after unlocking.
+- Abort TX submission if echo preparation fails.
+- Link to v5:
+  https://patch.msgid.link/20261015-rockchip-canfd-restart-close-v5-0-ae77327037c9@qq.com
+
+Changes in v5:
+- Drop consumed RX FIFO entries under tx_lock when TX is disabled
+  instead of only skipping echo filtering.
+- Link to v4:
+  https://patch.msgid.link/20261015-rockchip-canfd-restart-close-v4-0-ad149ff79450@qq.com
+
+Changes in v4:
+- Serialize timecounter_cyc2time() with the worker's timecounter_read()
+  and startup's timecounter_init() using timestamp_lock.
+- Update rkcanfd_skb_set_timestamp() to take a non-const private pointer
+  and document the expanded scope of timestamp_lock.
+- Link to v3:
+  https://patch.msgid.link/20261014-rockchip-canfd-restart-close-v3-0-f0eb41090242@qq.com
+
+Changes in v3:
+- Replace disable_irq()/enable_irq() in Rockchip restart with device
+  interrupt masking, mask readback, irq_suspended and synchronize_irq().
+- Use release/acquire ordering when resuming the IRQ handler.
+- Initialize timestamp delayed work once at probe and synchronously
+  cancel it before restart reinitializes the timecounter.
+- Balance RX offload enablement when request_irq() fails during open.
+- Prevent timestamp work from reading the counter or rearming after
+  deactivation, with cancellation outside the lock.
+- Drain TX submission and RX-side echo users before publishing BUS_OFF,
+  protecting the core's pre-restart echo flush.
+- Serialize carrier restoration, IRQ enablement and queue wake with a new
+  bus-off; suspend shared IRQ handling during open until startup finishes.
+- Link to v2:
+  https://lore.kernel.org/linux-can/tencent_82C93561D200C84C24608C80049C23EEF80A@qq.com/
+
+Changes in v2:
+- Split the series into the common checks, the cancellation helper, and
+  its use in Rockchip.
+- Check netif_running() after the do_set_mode capability check and before
+  the restart notification, echo cleanup, and carrier update.
+- Only queue automatic recovery for a running interface; keep reporting
+  bus-off and make the log message match the scheduling decision.
+- Add close_candev_cancel_restart_sync() in linux/can/dev.h and use it in
+  close_candev() without changing the existing cleanup order.
+- Replace the Rockchip mutex and closing flag with an early call to the
+  helper. Drop the extra close-path IRQ synchronization and mask readback.
+- Retain IRQ exclusion around hardware reinitialization in the restart
+  callback.
+- Link to v1:
+  https://lore.kernel.org/linux-can/tencent_5802EE88434010229EDF7A53084D994C6106@qq.com/
+
+---
+Cunhao Lu (10):
+      can: rockchip_canfd: prevent TX stall on echo skb failure
+      can: rockchip_canfd: serialize TX state and command writes
+      can: dev: check netif_running() before bus-off recovery
+      can: dev: add close_candev_cancel_restart_sync()
+      can: rockchip_canfd: cancel bus-off restart before closing the device
+      can: rockchip_canfd: disable RX offload on open failure
+      can: rockchip_canfd: serialize TX with bus-off and restart
+      can: rockchip_canfd: retry the outstanding TX buffer
+      can: rockchip_canfd: prevent timestamp work from rearming after bus-off
+      can: rockchip_canfd: serialize timecounter timestamp conversion
+
+ Documentation/networking/can.rst                   |   9 +-
+ drivers/net/can/dev/dev.c                          |  17 ++-
+ drivers/net/can/rockchip/rockchip_canfd-core.c     |  79 ++++++++++++-
+ drivers/net/can/rockchip/rockchip_canfd-rx.c       |  30 +++--
+ .../net/can/rockchip/rockchip_canfd-timestamp.c    |  41 ++++++-
+ drivers/net/can/rockchip/rockchip_canfd-tx.c       | 124 +++++++++++++++++++--
+ drivers/net/can/rockchip/rockchip_canfd.h          |  19 +++-
+ include/linux/can/dev.h                            |  17 +++
+ 8 files changed, 303 insertions(+), 33 deletions(-)
+---
+base-commit: 48bcad36a131fa67a29a5ac430aceedf2d6f3d0f
+change-id: 20261013-rockchip-canfd-restart-close-ebde5954f1bf
+
+Best regards,
+--
+Cunhao Lu <1579567540@qq.com>
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+Cunhao Lu <1579567540@qq.com>
+
 
