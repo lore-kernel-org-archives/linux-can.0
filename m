@@ -1,62 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441449;
-	b=Y9PXDycBRM+YrW9UHc8QfuF25hfaMTSVlTMwKvjfDIZ1mY84rAJp5OawpB8rgwi2lGdH
-	 lnzSCjpEWRafo51q9LW3M1DkrhbfVapT5FNXT8VQpUMSoo/V0UbOnSkiU+lev/E2l+g1k
-	 MndpmwuuzQTCllKwwhnVhYjO+O8IC/KGvf22XHR+kZhR9CoGomr0pBoD6rElCO70DrJmI
-	 AzJ7YjZdXyy/8zelV4Pq2QJWAZfgc/d3xOhWrpLXRZSr/7U5yHbFHeaeguSJRNKu0HDBf
-	 uQLQ32EBMHHgpWZBs+9tMQxjdI1XJqMdLmE1wHOxFTIYAZQPB0xiyLlqAJiD2/cdUDw==
+	t=1797443640;
+	b=xBP90oANndK5xoMVl7ZQSsMtwY23gEhEykVdrixdrADztf1/OtgNSDHePpHBWOE37fyF
+	 IWA9I5NblHzSwoxk7JXFV1SglhYqheLs5hI3gvNDckQi8cGy7qf9aFTFCw8oQZoAOPiFW
+	 YZ4FK/z2rSN7HHUAGtCqjaqINgsvV1QAE6OphXUj0WYB8WLc9hfhFhBhihFc2R19HP3mE
+	 CH8Q8edUOl9C/veVVUXlWXWbgW0Fd18A0oy+E6DXx/Bnm/pnajTFbg2Tx8PB/X/1DN5uF
+	 y9XFPrccmZsOsMH31r+8xxEWH1VMm03rLihUNIJW0UItoA9Ho4wjB4zOER4WOVWACew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441449;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=kdDcWCMSBWBRZiyfssF7lvHI8Me//dX9wxomdRHKr+s=;
-	b=hlFJp4VYd52M1daKsuUybxIGGUITeos6myBALas9Nn0n3t7QkdTpmhQ2PICmIMfxvjN4
-	 1ypw9o5urLxKAfEh4zhBm077dDGkt3ZSMHdcX+utXXDlNitGgz721m834dH1vmkZRJeY0
-	 D8Ui2dORtyOZr/tLZNgIKezDj+kHCdIHiuHxW6az4N+mWDC8n6P1oQSxt4xAmWpWpXxtb
-	 04w/Xp0Gqz1boeGUTdR40oR7aRDqoClfrdGIdoHqW84uanoLDLZ57W4zFuA5NEtAJcRFd
-	 BdAkbaTMzpYZ07LUdN5AZP573/ICz0ri1StH2ZkDdY9DZ/GUSdwkek+8DEw8lsv1a6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443640;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=d8GdWY0m5hssNyfbMlqaUia66C/tS67JOsdflXz+Blg=;
+	b=VD1rQAGbcH46ocdOKFAOiy+JYO3vpwP740qTA8Y8B+FP+DNPh0t2yOGtl786jJ79Z746
+	 PiyB6VudOnrMVKronRGVMlxS1Bsv9wSSi1KXCujx+1xMKI5ClCOZ8W0zrA3P4/60GEq4x
+	 n2b1B2mKx11Vjvv86y3N/eKXPKIpk3btXzon7UbEMCDcuu+Zxb9hanTgacWUontYPkcXu
+	 Ak1vM0m8g30/ao1gBvamNOYNBBOvrIvfVaXAQze0cavW5fqkCq04mRQvQW8+AoQMV9psz
+	 hp0Ly4h292EejhQGC5DhBDpi3biJrZzFci0jxhWUwvFPmXZh31B+I+VkvVEZNUMCHfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X+hN4wtl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z6dl48rv;
+	arc=none smtp.remote-ip=74.125.82.72
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC5D606A31D;
-	Wed, 16 Dec 2026 17:17:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4127606A32E
+	for <linux-can@vger.kernel.org>; Wed, 16 Dec 2026 17:53:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4127606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X+hN4wtl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D413C1F01562;
-	Wed, 16 Dec 2026 17:17:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441449;
-	bh=kdDcWCMSBWBRZiyfssF7lvHI8Me//dX9wxomdRHKr+s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X+hN4wtlnqLeFUuyeinFmYvGKs8cubC77BrQJoGoKFDNfeIyFhGsIEtpoBU0+uyHN
-	 KuQG2zYieQTuCI+Uv21XvxTA0DVzPn0M1z4raKlaezLwhcfxw+VEPFiZ4GmbghfOfg
-	 xELMl/FK1UgoGCQ05SkmUJ+w7IXpodx7HnEM2djk=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20 ?= <u.kleine-koenig@baylibre.com>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
-Subject: [PATCH 6.12 390/747] can: flexcan: Fix probing for m68k/coldfire
-Date: Wed, 16 Dec 2026 15:47:40 +0100
-Message-ID: <20261216145316.558068602@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
-References: <20261216145305.510565757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Z6dl48rv
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5d5f81059so1937096c88.1
+        for <linux-can@vger.kernel.org>; Wed, 16 Dec 2026 09:53:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797443639; x=1798048439; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d8GdWY0m5hssNyfbMlqaUia66C/tS67JOsdflXz+Blg=;
+        b=Z6dl48rvAJ0lBKo/f0nWSiR1HZnKnY7zKLoHWFpGC7yj54flVv42VM7K5F/dVqFbaM
+         ZjUctcK4m4/AXh+10HsUxgDtuqy5GmbRe6HjlkJ3nMdFrMjbjqnEB8BhVFD5HNBtntIr
+         xPDl0c/QyXGY9Y2MUsHWsgG2c9rXspFUSzKcqh+FC9gHqfT3iAU4UeU4MQDUL3eD22+e
+         eZjN5KAkVE7eDCK3Pl+FquBp86oAeIBn8lMqc7Gs7NjUtnGyn2PIVVTd7QiAk8nIdFjj
+         dU9fZcdcvnNwRZ3+C74rmoqGx2qLIioWWwnPQ8oRL9cdpWqDf6Wn2pg12TgovmwVE/Ux
+         hXZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797443639; x=1798048439;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d8GdWY0m5hssNyfbMlqaUia66C/tS67JOsdflXz+Blg=;
+        b=V6tq/RrfjtnywExsSwIWGGAT3+NzCQC0v3d/9WYdcKORyAW8qcMp3aeTBm/TQ9ynAh
+         RyHoWAQPFROalEu+ANqIhrYkjY1nPLjTZhXBNG/p6kssUxOFvl0Fa1BicKc9ipRz8qTL
+         BDdKT7eUvsdKY6vd+A454R3wWYQm/koxL+vHwpefFKFubXIacf/4wI5NmRvGUwQeAMW/
+         3xKIOe3RgiLHrGTflLrjVfZT5bCO4muig03H5mZGMfWtMauKipJX9pyZmMRZWUzFjQxF
+         xxpm899iawhU8kc2MsWgMgNby+nBpGOYdtNVgKCKNgfOK9CQ92kR81eo22Cwf6WPF7Xk
+         pK9g==
+X-Forwarded-Encrypted: i=1; AL+hErGCd7SHzkxvd0mhiZLHk9tAvHAWt/gEyKcq7Goc2bfzeoTWT4fIlSYbbpgzcq1zj9daDA5O+BEsyH4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFG0dww2xsTU0qVrjmIUANL/RSSzZd3nHBi6Jc7jhP8ZVVvHh+6
+	6y6je/iZoOP2e6gCAZcjMohUiag72mxE45kSZlGoQeiAea7FkCGl92eKkY6Hx+/y2GUkQ7UNjSA
+	bXw==
+X-Received: from dyfi11.prod.google.com ([2002:a05:7300:238b:b0:38a:1dc9:156b])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:2201:b0:38a:4b1b:1b3
+ with SMTP id 5a478bee46e88-38a542fb013mr5353471eec.20.1797443638437; Wed, 16
+ Dec 2026 09:53:58 -0800 (PST)
+Date: Wed, 16 Dec 2026 17:53:56 +0000
+In-Reply-To: <179742626857.3133.14554490153873412559@kernel.org>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -65,76 +78,30 @@ List-Subscribe: <mailto:linux-can+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <179742626857.3133.14554490153873412559@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261216175356.96733-1-elkin@google.com>
+Subject: Re: [PATCH] can: virtio: clear vqs[] on error in virtio_can_find_vqs()
+From: Elkin Cruz <elkin@google.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Harald Mommer <harald.mommer@oss.qualcomm.com>, 
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>, Marc Kleine-Budde <mkl@pengutronix.de>, 
+	Vincent Mailhol <mailhol@kernel.org>, virtualization@lists.linux.dev, 
+	linux-can@vger.kernel.org, "Michael S. Tsirkin" <mst@redhat.com>, llvm@lists.linux.dev, 
+	irogers@google.com, linux-kernel@vger.kernel.org, kuba@kernel.org, 
+	Elkin Cruz <elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+On 2026-12-16, netdev-bot+sashiko@kernel.org wrote:
+> - [Medium] This patch stops the crash but leaves the device un-reset on
+>   unbind after a failed resume.
 
-------------------
+Good catch Sashiko+Claude.
 
-From: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
+Sending a v2.
 
-commit 8691992932377570ec79cbeb2ce5f24748bfe698 upstream.
+Thanks,
+Elkin
 
-When determining the device details was reworked in commit 5e6c3454b405
-("net: can: Use device_get_match_data()") there was no replacement for
-the previous handling of non-of instantiated devices via the device's
-id_entry which then results in a NULL pointer exception. The only
-in-tree provider of such a device is arch/m68k/coldfire/device.c.
-
-Given the id_table only contains a single entry just hardcode the result
-of `platform_get_device_id(pdev)->driver_data` and drop the unused
-assignment to .driver_data from the table.
-
-While touching the id table, drop the unusual comma after the terminator
-entry.
-
-Fixes: 5e6c3454b405 ("net: can: Use device_get_match_data()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
-Link: https://patch.msgid.link/20260618140147.142489-2-u.kleine-koenig@baylibre.com
-Cc: Vincent Mailhol <mailhol@kernel.org>
-Cc: Rob Herring <robh@kernel.org>
-Cc: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: linux-can@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/net/can/flexcan/flexcan-core.c |   12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
---- a/drivers/net/can/flexcan/flexcan-core.c
-+++ b/drivers/net/can/flexcan/flexcan-core.c
-@@ -2073,10 +2073,9 @@ MODULE_DEVICE_TABLE(of, flexcan_of_match
- static const struct platform_device_id flexcan_id_table[] = {
- 	{
- 		.name = "flexcan-mcf5441x",
--		.driver_data = (kernel_ulong_t)&fsl_mcf5441x_devtype_data,
- 	}, {
- 		/* sentinel */
--	},
-+	}
- };
- MODULE_DEVICE_TABLE(platform, flexcan_id_table);
- 
-@@ -2138,6 +2137,15 @@ static int flexcan_probe(struct platform
- 		return PTR_ERR(regs);
- 
- 	devtype_data = device_get_match_data(&pdev->dev);
-+	if (!devtype_data)
-+		/*
-+		 * If the device was instantiated via the traditional platform
-+		 * mechanisms (i.e. not by device tree), device_get_match_data()
-+		 * returns NULL. The only remaining such device is mcf_flexcan0
-+		 * (defined in arch/m68k/coldfire/device.c). Pick the right
-+		 * device type for that.
-+		 */
-+		devtype_data = &fsl_mcf5441x_devtype_data;
- 
- 	if ((devtype_data->quirks & FLEXCAN_QUIRK_SUPPORT_FD) &&
- 	    !((devtype_data->quirks &
-
-
+pw-bot: cr
