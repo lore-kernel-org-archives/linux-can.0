@@ -1,89 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797462034;
-	b=DTSfVmvDraTAmuA5hRHetYXLDneqdeJepW8OadQNznzrVSpV+WdsMOiRLbgjmMwiYdq4
-	 gwjOa7SnjMDsi1ChGmE1+srQq+wcuJ0IOvGRcVABeL+Vxb5Ufhl0sYiEpSAjF9oV3JySn
-	 V2BuaE0JE+pf2cLr+/WW2tc3gCi4BkfNrHmB58kRELRIxrcwHhrWkbp385hRRAyEFae4M
-	 OQBjKH/5zy05fbACAh4xnUQtLrdejq5T3phPDhADiH9cNdZgFGNnRjirUMmnv15D8xkj5
-	 BmtIpNUMDcCclq/nc7QtVlh6h0ydcD6Uoh7yBthnEomxdeDka8oDTC5UMP1+I8vm8Bw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797462034;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=dLj6AtkA6nkqmjNsTqRqzNNYGuWt7dryTZ4fh1Fw1AY=;
-	b=VtxiKzpFQnfxdFvFdI5Q2T46ZKecT1m4bVJOXhxSSRUs7ul07SXn+H7cHNt86UYPwq2m
-	 CIYiMsg13LYaivZvgGHqypqcVXzESdOrFVXqEywk8ZSMy8GmGnvFsMpglOqSYW+VUzwpH
-	 sUp9OupVSkwbKozoWKoFOeCHjAW4kHbgj00qaLeWujRowG1ivIxQJlA2OBLxsvHfnTlYB
-	 QfMwZpb/7eSQ2kyEkgxadpZyHDEmill37gkKXPyJb6GrezamUATM489rL8ZZjEtICJdwZ
-	 tEHh8/OZX+VSosH7NH6aAo5mLN0qT8+Io13xQgXL1fCxeB31ejiRk2riRX9v8X/dPNg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Kny8goTU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797483547;
+	b=gI0oDpYHodfP7imkkJnAQ74Wv+A6STQuPY0DqeZrzLdA11F5QXX5nk+kBEPqjbS84NV3
+	 fJafeE2Pj6w3j+OSucFbqemgU3GFdoe3Vr1a6Z666OKXucyEVgKHJRUxWQ6dWrqneffM4
+	 dp0IyWR2kvMsqE8ay61am31oVUCPqS3edU2dMpPjVPSqXDTlHu7BcBe32ShmyMu8P3Sz4
+	 5csIo3SZEnCvyYF5VaVEyqlqO4laAI7Kfj+i5TI3HNUdjwY6zCunSUEVtqObOLN6VaFP6
+	 Cu3yDBIyjGji8F2xeqIM8kzwoN9fspnIaAzp6EcD72odsYKScUsye5hPHnrfwQJzXlg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797483547;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=zOdaWO44Gu8+ZQ8o7LXwLLiSPzIKyEqxQrOt1YEwv+k=;
+	b=jb4PLM1aTN5Cat064jZ3fpvgxl4huo2R/8eXqYSAp9fLIoKiuRaG5vJY2PG7zwjAv9YX
+	 WnhyMaUS27jajKsm9OHgMdvrzbIgTLTCf3WbsfeEZamAokjbQA/cT5PkRs6Dmc2slU7Qu
+	 7fNddMeVAnNy5usEBe2ymQJKwmew5rYLXd79bcwLZa7Y/E2gPL3pGSwmDLb+D1KoZnfBp
+	 oF9APagN7uKXWs6EoS61rNGlSRhHKCsbS6Nl+8gGOl2uvmYXUYjaFoUkRJG9ag8wz75uP
+	 XMVvqWJPO+OuVh8cIQiHgSYths3wm4mh1ZykwHK+INu1kekhTazUGidY6JDmmaKSm7w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXBx2g8y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2549A606A324;
-	Wed, 16 Dec 2026 23:00:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2549A606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F478606A327;
+	Thu, 17 Dec 2026 04:59:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Kny8goTU
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id BB83F2019BD;
-	Thu, 17 Dec 2026 00:00:25 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797462026;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dLj6AtkA6nkqmjNsTqRqzNNYGuWt7dryTZ4fh1Fw1AY=;
-	b=Kny8goTUfaw/B7mR/HBBNwfAJWObf0VYFsa8itQUs3ug1PSetvCmj63PCF1yZ3YrFgxAjT
-	L5gulVdwt/EbHVrVzkzatViNlTEoGDCp3FQBfgjau3J/fzzt380h3dJAHeKb22O9CMvPtG
-	aKmTQhzRCR+N4ZLibKklCx8CzrRA0jcs8c1CoL3kgBQE4iPF3aF7JrSQQ/C1e/yRqq47fx
-	UNIOcLcipDY8op2/zjVDzJsZxIJ5TwGaBhrBUYK947Tti+kuHLhYcaPk7iDp95dwXzETc4
-	7AtnClV/fYpiRnwKjO9FHsrqopUZ4sU+xh0nM1v8TwbNOH5G1iOca1ou3G69Gw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797462026;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=dLj6AtkA6nkqmjNsTqRqzNNYGuWt7dryTZ4fh1Fw1AY=;
-	b=fm4Xyss+R5pr7wM2c2pcM5k/gogj2aPSbEGVCY4p5qA/0AigFw9Mz4OKk0jYs7zPM2Lx0c
-	FnXfoqhDnEq9LXw8vzzMFmC46lUf43sQTKXhIpES3Ez0qQmmM5+9FSOT1cmE5T3mi1TsOx
-	+byJfsVChadw8pSEDshKnRDwfK3bTBk1FSg/Bsq4o1NgalYqcpwdX9SlLoV+n5GK3MobLf
-	P/jahD/eDBxaVaN6+rBRiYGAXcjsubZFWrxFwJcvRSh659IKBSE2UxqtCj3Usr1Qc8SL1B
-	7OOYpw9vfj280uLu+2W3s2UtcFqJVbOmpYD1RY+DvY4r86vFJowAYfbXUECBzg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797462026; a=rsa-sha256;
-	cv=none;
-	b=OMsKCqJWKHjVlWNN3rdEReWLlSiLo0N5/hNW2LyzAS5tIBF0EO7DAIpgmqHPlzgviacdu0
-	HO9NAfO76tmCmyJaxvRHAlA58oRJW9kC8zPi+BR9Phzv2JCMBm55+rMTvSSvpq/PrBf0mF
-	d1vpBYvPffKvgtpF2/GHo4o9nuVCHgKtLCyhFAs1J6C/9H9PLp42GrDB6uuXj+wKyp65eN
-	j8wgVb+6N+1U5guK7/o8Z0BcP2Paizs2FDe8cjOagTLYPkB2KFcgSmiFVe2zfPpPQxRElT
-	+y7Rc0sarMvkNLbQoyrmzyBsxNk+JGR5PBgeYMUX1qG/0KBvFBuQI4KalNQHbA==
-Date: Thu, 17 Dec 2026 00:00:25 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Kendall Willis <k-willis@ti.com>
-Cc: Markus Schneider-Pargmann <msp@baylibre.com>, 
-	Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Chandrasekar Ramakrishnan <rcsekar@samsung.com>, s-kochidanadu@ti.com, a-kaur@ti.com, s-tripathi1@ti.com, 
-	vishalm@ti.com, linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v9 0/2] can: m_can: introduce ti,am62-mcan compatible for
- out-of-band wakeup
-Message-ID: <20261216-premium-pragmatic-lizard-ef8194-mkl@pengutronix.de>
-References: <20261117-temp-v9-0-1d094ff918c6@ti.com>
- <20261124-maroon-taipan-of-cookies-2d9113-mkl@pengutronix.de>
- <f7cec76c-3bb9-48d1-9860-191d11ee7284@ti.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UXBx2g8y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B99091F01564;
+	Thu, 17 Dec 2026 04:59:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797483547;
+	bh=zOdaWO44Gu8+ZQ8o7LXwLLiSPzIKyEqxQrOt1YEwv+k=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=UXBx2g8y8diePhrozihViTEBt+1PdybbBHvIgFyFZz1TmkLqY8f8uWmFl1n4ZB0l4
+	 eHCJZF+oSzyPzkG4gw6NBsef3Y0Ux003lC5PQKNpqwO1L3oLHmxymCPmFU3ABI/CCY
+	 fweDpelfCbCAsYXDFfwVCeFwSeq9jPo7vZUrvDqlaPYF1eIoh9G/WuUoAbO0+/KkgH
+	 GLRrbLZmZZCw+FtxDzhubxU3D0HwrqH6DAIbO6SJFaA3yUYhCD4LxH6FqNccUQPTuV
+	 patXWK45MsqEAd0c2LTZoMBKwLIApxcA4acgNPzOwAeCHYXuu3R+z1PciUs5A1XACE
+	 S7bJmp/nQoLBQ==
+Subject: Re: [PATCH v11 08/15] can: peak_usb: register the netdevs only once
+ all channels are set up
+From: netdev-bot+sashiko@kernel.org
+To: s.grosjean@peak-system.fr
+Cc: mkl@pengutronix.de, mailhol@kernel.org, wg@grandegger.com,
+ error27@gmail.com, lukas.magel@posteo.net, linux-can@vger.kernel.org,
+ linux-kernel@vger.kernel.org, tristmd@gmail.com, tristan@talencesecurity.com,
+ stefangun@pm.me, joasantonio108@gmail.com, stable@vger.kernel.org,
+ kuba@kernel.org
+Date: Thu, 17 Dec 2026 04:59:06 +0000
+Message-ID: <179748354634.3144.15482603569876903137@kernel.org>
+In-Reply-To: <20261215-canfd_check_channel_idx-v11-8-f90986b7ff65@peak-system.fr>
+References: <20261215-canfd_check_channel_idx-v11-8-f90986b7ff65@peak-system.fr>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -93,68 +65,141 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="lz3g6wchiugl7swz"
-Content-Disposition: inline
-In-Reply-To: <f7cec76c-3bb9-48d1-9860-191d11ee7284@ti.com>
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
---lz3g6wchiugl7swz
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v9 0/2] can: m_can: introduce ti,am62-mcan compatible for
- out-of-band wakeup
-MIME-Version: 1.0
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-On 16.12.2026 16:49:56, Kendall Willis wrote:
-> Hi Marc,
-> On 11/24/26 06:46, Marc Kleine-Budde wrote:
-> > On 17.11.2026 15:22:13, Kendall Willis wrote:
-> > > This series introduces the "ti,am62-mcan" compatible which adds suppo=
-rt
-> > > for out-of-band wakeup capability in m_can devices.
-> > >
-> > > A corresponding DTS series enabling this feature on TI K3 AM62 family
-> > > of devices has been submitted separately:
-> > > "arm64: dts: ti: use ti,am62-mcan compatible for m_can devices" [1]
-> > This series looks good, but it depends on Markus' work. But LLM based
-> > review has found some issues ranked medium.
-> >
-> > | https://sashiko.dev/#/patchset/20261016-v7-3-topic-mcan-suspend-fix-f=
-ix-v2-0-7efa2b172cce@baylibre.com
-> > | https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261016-v7-3-top=
-ic-mcan-suspend-fix-fix-v2-0-7efa2b172cce@baylibre.com
-> >
-> > Without any comments by the author, Upstream will not take any patches
-> > with "medium" open issues.
-> >
-> > regards,
-> > Marc
-> >
-> If I rebase this series to not depend on Markus' work, would I be able to
-> get these patches upstreamed?
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Yes - at least Markus' patches will not be the blocker.
+- [Medium] Opening one channel of a multi-channel adapter (PCAN-USB Pro,
+  PCAN-USB Pro FD, PCAN-USB X6) now silently drops frames on its…
 
-regards,
-Marc
+--
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+can: peak_usb: register the netdevs only once all channels are set up
 
---lz3g6wchiugl7swz
-Content-Type: application/pgp-signature; name="signature.asc"
+This patch moves register_candev() out of peak_usb_create_dev(). It is now
+called in peak_usb_probe(), once all channels of the interface are
+initialized.
 
------BEGIN PGP SIGNATURE-----
+It also adds per-record PCAN_USB_STATE_STARTED checks to the PCAN-USB Pro
+and PCAN-USB FD decoders. peak_usb_start() now sets the STARTED bit only
+at the end of a successful open, and peak_usb_ndo_stop() kills the RX URBs
+and waits with synchronize_net() before close_candev().
 
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayMYBwAKCRDMOmT6rpmt
-0tvjAQCXdlJSbPfP/giOf2QSSDuHNL9w889TkXjQ/UFpTqBpIgEA2+jLLremUcWo
-Iju7IbxVhplheIuTgdrFob8muIuBAQ8=
-=PMJL
------END PGP SIGNATURE-----
+Link: https://lore.kernel.org/r/179633953785.3146.2072007949033451924@kernel.org
+Link: https://lore.kernel.org/r/sashiko-outbox-252922@kernel.org
+Link: https://lore.kernel.org/r/179713761617.3133.10991727130789855106@kernel.org
+Link: https://lore.kernel.org/r/179713761896.3133.14123232738441270694@kernel.org
 
---lz3g6wchiugl7swz--
+> diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_core.c b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+> index f5c39b43b0fa1..4d77cfd6b2f1b 100644
+> --- a/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+> +++ b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+
+[ ... ]
+
+> @@ -263,14 +264,21 @@ static void peak_usb_read_bulk_callback(struct urb *urb)
+>  
+>  	/* protect from any incoming empty msgs */
+>  	if ((urb->actual_length > 0) && (dev->adapter->dev_decode_buf)) {
+> -		/* handle these kinds of msgs only if _start callback called */
+> -		if (test_bit(PCAN_USB_STATE_STARTED, &dev->state)) {
+> +		/* handle these kinds of msgs only if _start callback called.
+> +		 * The decoders of the multi-channel adapters also check that
+> +		 * the channel each record is for is started, and
+> +		 * peak_usb_ndo_stop() waits for the end of this RCU read-side
+> +		 * section once its channel is no longer started.
+> +		 */
+> +		rcu_read_lock();
+> +		if (test_bit_acquire(PCAN_USB_STATE_STARTED, &dev->state)) {
+>  			err = dev->adapter->dev_decode_buf(dev, urb);
+>  			if (err)
+>  				pcan_dump_mem("received usb message",
+>  					      urb->transfer_buffer,
+>  					      urb->transfer_buffer_length);
+>  		}
+> +		rcu_read_unlock();
+>  	}
+
+[ ... ]
+
+> @@ -538,8 +546,6 @@ static int peak_usb_start(struct peak_usb_device *dev)
+>  			goto err_adapter;
+>  	}
+>  
+> -	set_bit(PCAN_USB_STATE_STARTED, &dev->state);
+> -
+>  	/* can set bus on now */
+>  	if (dev->adapter->dev_set_bus) {
+>  		err = dev->adapter->dev_set_bus(dev, 1);
+> @@ -549,6 +555,16 @@ static int peak_usb_start(struct peak_usb_device *dev)
+>  
+>  	dev->can.state = CAN_STATE_ERROR_ACTIVE;
+>  
+> +	/* mark the channel started only once its open can no longer fail,
+> +	 * so that the decoders never handle the records of a channel whose
+> +	 * open has failed (the records received until then are dropped, as
+> +	 * before the open). Make what dev_start() did and the state above
+> +	 * visible to the RX decoders before they see this channel started
+> +	 * (paired with test_bit_acquire()).
+> +	 */
+> +	smp_mb__before_atomic();
+> +	set_bit(PCAN_USB_STATE_STARTED, &dev->state);
+> +
+
+[Severity: Medium]
+Will this make an open of one channel drop frames on its siblings that are
+already running, for longer than before?
+
+On PCAN-USB Pro, PCAN-USB Pro FD and PCAN-USB X6, all channels of an
+interface share the same bulk-IN endpoint. peak_usb_start() submits the RX
+URBs of the channel being opened at the top of the function. Until
+STARTED is set, peak_usb_read_bulk_callback() skips the whole buffer of
+those URBs, and that includes records for siblings that are started.
+
+Before this patch the bit was set before dev_set_bus(dev, 1). Now it is set
+after it, and dev_set_bus() is synchronous. On the FD adapters it waits in
+pcan_usb_fd_send_cmd():
+
+    err = usb_bulk_msg(dev->udev,
+                       usb_sndbulkpipe(dev->udev,
+                                       fw_info->cmd_out_ep),
+                       packet_ptr, packet_len,
+                       NULL, PCAN_UFD_CMD_TIMEOUT_MS);
+
+On PCAN-USB Pro, pcan_usb_pro_set_bus() sends two blocking commands:
+
+    if (onoff) {
+        ...
+        pcan_usb_pro_set_bitrate(dev, pdev->cached_ccbt);
+    }
+    ...
+    return pcan_usb_pro_send_cmd(dev, &um);
+
+So the drop window now also covers one USB command round-trip on the FD
+adapters and two on Pro. The CAN frames and status records lost in that
+window are not counted in rx_dropped.
+
+This patch also adds per-record STARTED checks to the Pro and FD decoders,
+so records for a channel that is not started are already ignored there.
+For these adapters, it looks like the per-URB check in
+peak_usb_read_bulk_callback() now only discards valid records for
+siblings that are running.
+
+The close side was shortened on purpose with usb_kill_anchored_urbs()
+right after clear_bit(). Could the per-URB check be relaxed on the
+multi-channel adapters, so that the open side does not get longer?
+
+>  	return 0;
+>  
+>  err_adapter:
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-canfd_check_channel_idx-v11-0-f90986b7ff65%40peak-system.fr
