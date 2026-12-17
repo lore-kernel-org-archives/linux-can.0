@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531412;
-	b=YCpR1olHVzcxTotdEmVndMPxa9HUqaYm3Tq/IwAYUwz1NemBkYZp8m1S/EHbB+FJ232u
-	 9d4FcBiDXFlKXcKuI7LBQBwLEE7A1vnR68voU+5146qsLfMHkpaeGhjgEuh7nLF1eQDCS
-	 QJSMOGd5AzXeC0GhIMCzCJbGbX78QIeXjiPJxvaUyOk8U40rWZ3vqccpyDJnlTnRhvgK4
-	 kKufLqfv5grMlA8tGSAZIo53+nC9U7dGOPMicdAMv8wFPkTO4GNrpJ6jo9PQ0uuRCNmLs
-	 HSiZXnFVHB+VCUYQMFwCabEcXV2vV9PQIJ3hMnm4HSuVk4YVCwyPK6PDf9hq+06aTXw==
+	t=1797531414;
+	b=A6NMdrkNGl2lvqJbsmRqhjFV3K0m7FvVG1U1i4dYoTTTo4RuI81n4AZaaTClIQnrZpJl
+	 dakNodRn3w5GIECPOeIfJBKuEMjdjMNzaEAcGZzPwy1XjledqSGYOaM/QVj/dJ3z7Sdi2
+	 sUbn75HBAJL5y10Nazdau27yJpCs+yA8aOzrWFz5V98FnGRmK5qvEkpP92uixeoXUo99T
+	 7kGRf8uiVjE2YLpSTVfUmwRnFdV8/ZWu1YgbjmdWF+QAFMo6Axb2b/AOc7KkUf9XiLZ2x
+	 jDkMhONdEEF4hL/PJYlRB1d+4QZJ2GgcAWQPytYqeaf5wRUcuQ7UAyOp7SzUTlM75dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531412;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531414;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=m0sZHzwWNbRzsSTXP8BSj9V8iPHZp2Q9tbJMiQ3WUkg=;
-	b=3WwVj1wnqt6Q3l9aHSWtmvpdXBL8nXQOjIAggGX1dgJLuN+ug2COyW729M8Z6Y3yfp5G
-	 6owlQPI7XrI72taC95rJk6ymvy3r1dF+e15+cXyMMPQan4FVzR7zvzPMtGpUKL+0FRPo1
-	 +593PJiIea70p3QfK0s6Aqb4VgvuCwvmGUC0Wn2XXaCmorPw3AqKqEmAZsidFGDD156Yw
-	 ho4gCF+i40t6BhCx+jH0m7ysM0HJdb3Hs6lHspYfwvQ3yQ+33R7sQYSbRO/v+JBWXsCFT
-	 oaQ7Vcz2qroRgTNH0+jhdb+A1fnUKrD9Y6T4C1NtpfNUYHWkN5fAAqKIBzgRRtNKWvQ==
+	bh=6izu3vDtvqc6rsqXcuse4MJ7rAqTEWh1EbIIyEvdoXc=;
+	b=mMyb0KI59ZbzshQPTkbgpexuCh+pNKlKVDaeJtLLZrAcPHxS7ju8JpPuaqcDRaqYoSqh
+	 EghGd0cX1qoV9Gui7e9dZ8dJGMyIF/r9qT3/wxuNA8vVAn1kvwXw2pN6lmIiNjxIgxnP/
+	 zD61C5eT4IfG8PRFYY+jGb3EStOFU33pya0/DeI62mHaVKB10+LaKaSOG9qe8D0T6nZ8F
+	 u8heEKI12cSIcA+ch+lNOLlEr9/W1nXFtOvgMC6eNBgvPweuX7jB6raVoxLmfX1DxOrzY
+	 +JbTkT71v7B/PlbCT7DkV4p9E243LGErxPoi7qXGE0y/z04Pp13FoB1aBgaUsnqvX4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hp2zxd73;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvZ6MWfi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D7C9606A31D;
-	Thu, 17 Dec 2026 18:16:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7383606A32C;
+	Thu, 17 Dec 2026 18:16:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hp2zxd73
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BE7E1F000DE;
-	Thu, 17 Dec 2026 18:16:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TvZ6MWfi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 983EB1F000DB;
+	Thu, 17 Dec 2026 18:16:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531412;
-	bh=m0sZHzwWNbRzsSTXP8BSj9V8iPHZp2Q9tbJMiQ3WUkg=;
+	s=k20260515; t=1797531413;
+	bh=6izu3vDtvqc6rsqXcuse4MJ7rAqTEWh1EbIIyEvdoXc=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Hp2zxd738p5XmW2po4pUFqJJqdVdSUpR9eMYTDErc09xDUg3AdaUJjse8J1LkJecM
-	 w9O45i1PNRd6VDQYSLHzoKKjEE7GWKjMrZkg9qGcf98CvikmcAiBTkPy+tDyXlzZEw
-	 IIYXIikgrRRLCvJdnu2MUYoHj+vW9leKGmIxCLLZvKL3/Wob3w8R025f5EmcnBgb60
-	 0CeAboiAA7q0yxC5TJT6Af3s6zEzMtywbVPCnhI3cqLRe71QeVrxjO12xQmbr5mYsL
-	 YVX6//7Ug+lcRgDBrMPE5G8sk8QK/iBrnFvMSMSHWIO+l3aejrCKJeFz5o89WGxfxZ
-	 +N0hj25DUMj8w==
-Subject: Re: [PATCH RESEND net v10 05/10] can: rockchip_canfd: cancel bus-off
- restart before closing the device
+	b=TvZ6MWfiQqTiGPG7r8F+gzrc+9OwI2tgR488p9kkW6b/a3RGg4oM77KEgNsqG/p/I
+	 W3TS67f7bvHz62Ylb0pL9uU3QG9eJM2EhJ4KmFn8HfybvxSwCAo9n5kAht5eGboxvR
+	 cZ7YOPrDfCg1StgfRDwbxLbPDAqc1xAMiqQyHQ0qvLAH4Qyyr66zyRPBcLTlDssiJa
+	 rytbZ4JCasNxXWYPlhlLUNq4MaRO34Qh+FIZSfl1ee9D7v1V3A7PBgLTYBxS5C/waH
+	 DclVwgULr+AuYrnA2178sJFZgPgC45jrvPvNAefRd80olaothq1GRT4fnVLit0oVeB
+	 GgCQfDXnQTx6Q==
+Subject: Re: [PATCH RESEND net v10 08/10] can: rockchip_canfd: retry the
+ outstanding TX buffer
 From: netdev-bot+sashiko@kernel.org
 To: 1579567540@qq.com
 Cc: mkl@pengutronix.de, kernel@pengutronix.de, mailhol@kernel.org,
@@ -51,11 +51,11 @@ Cc: mkl@pengutronix.de, kernel@pengutronix.de, mailhol@kernel.org,
  wg@grandegger.com, linux-can@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-Date: Thu, 17 Dec 2026 18:16:50 +0000
-Message-ID: <179753141057.3144.3651399345083771000@kernel.org>
-In-Reply-To: <20261216-rockchip-canfd-restart-close-v10-5-5343c16241a2@qq.com>
-References: <20261216-rockchip-canfd-restart-close-v10-5-5343c16241a2@qq.com>
-X-sashiko-severity: Low
+Date: Thu, 17 Dec 2026 18:16:52 +0000
+Message-ID: <179753141219.3144.5327008314506793874@kernel.org>
+In-Reply-To: <20261216-rockchip-canfd-restart-close-v10-8-5343c16241a2@qq.com>
+References: <20261216-rockchip-canfd-restart-close-v10-8-5343c16241a2@qq.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
@@ -68,132 +68,199 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] The commit message relies on a guard from another patch in the
-  series but never says so.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Pre-existing issues:
-- [High] Pre-existing at this revision: on bus-off,
-  rkcanfd_handle_state_error_int() calls rkcanfd_chip_stop() ->…
+- [Medium] The retry guard does not cover the retried frame's own self-
+  received copy (RXSTX).
+- [Low] In rkcanfd_get_effective_tx_free()
+  (drivers/net/can/rockchip/rockchip_canfd-tx.c), the new comment "The…
 
 --
 
-can: rockchip_canfd: cancel bus-off restart before closing the device
+can: rockchip_canfd: retry the outstanding TX buffer
 
-This patch adds a close_candev_cancel_restart_sync() call at the start of
-rkcanfd_stop(). Pending bus-off restart work is now cancelled before the
-IRQ is freed and the controller is stopped. The cancellation inside
-close_candev() stays, and is meant to drain restart work queued late by a
-racing bus-off IRQ.
+This changes rkcanfd_xmit_retry() so the erratum 6 retransmission uses
+the tx_tail slot instead of tx_head. While a retry is pending, a new
+guard stops the queue and makes new submissions return NETDEV_TX_BUSY.
+A delayed worker polls the TX request bits and releases the guard once
+they clear. Retries are disabled on bus-off, restart and close.
 
-> A bus-off IRQ can pass the scheduling check before close, then queue
-> restart work after the early cancellation. The final cancellation after
-> free_irq() drains that late work so it cannot survive close.
+> diff --git a/drivers/net/can/rockchip/rockchip_canfd-tx.c b/drivers/net/can/rockchip/rockchip_canfd-tx.c
+> index 7e3f478422e0e..745029c23645e 100644
+> --- a/drivers/net/can/rockchip/rockchip_canfd-tx.c
+> +++ b/drivers/net/can/rockchip/rockchip_canfd-tx.c
+> @@ -39,6 +39,10 @@ unsigned int rkcanfd_get_effective_tx_free(const struct rkcanfd_priv *priv)
+>  {
+>  	lockdep_assert_held(&priv->tx_lock);
+>
+> +	/* The original echo can precede completion of a retry. */
+> +	if (!priv->tx_retry_enabled || priv->tx_retry_pending)
+> +		return 0;
+> +
 
 [Severity: Low]
-Is this description complete? The final cancel inside close_candev()
-only waits for the late work to finish. The work can still run anywhere
-between the new early cancel and that final cancel, for example after
-free_irq() and rkcanfd_chip_stop_sync().
 
-The late work does nothing only because of the netif_running() check in
-can_restart():
+This isn't a bug, but the comment only explains the tx_retry_pending half
+of this condition.
 
-drivers/net/can/dev/dev.c:can_restart() {
+The !tx_retry_enabled half makes tx_retry_enabled a second TX gate next to
+tx_enabled. Whenever retries are disabled, it blocks every submission and
+every queue wake from rkcanfd_start_xmit(), rkcanfd_rxstx_filter() and
+rkcanfd_tx_retry_work().
+
+That covers two cases. One is the rkcanfd_stop() window before
+rkcanfd_tx_disable(). The other is a restart racing close. There,
+rkcanfd_tx_retry_start() sets tx_retry_enabled from netif_running(),
+which is false, while rkcanfd_chip_start_finish() sets tx_enabled to
+true.
+
+Could the comment say this?
+
+The new tx_retry_enabled and tx_retry_pending fields in struct
+rkcanfd_priv also have no comment. The tx_lock comment ("Serialize TX
+submission/completion with bus-off and restart.") was not updated to say
+that tx_lock now protects them.
+
+>  	if (priv->devtype_data.quirks & RKCANFD_QUIRK_RK3568_ERRATUM_6 &&
+>  	    rkcanfd_tx_tail_is_eff(priv))
+>  		return 0;
+> @@ -46,6 +50,68 @@ unsigned int rkcanfd_get_effective_tx_free(const struct rkcanfd_priv *priv)
+>  	return rkcanfd_get_tx_free(priv);
+>  }
+>
+> +static void rkcanfd_tx_retry_work(struct work_struct *work)
+> +{
+> +	struct rkcanfd_priv *priv = container_of(to_delayed_work(work),
+> +						 struct rkcanfd_priv, tx_retry_work);
+> +	const u32 tx_req = RKCANFD_REG_CMD_TX0_REQ | RKCANFD_REG_CMD_TX1_REQ;
+> +	unsigned long flags;
+> +	u32 reg_cmd;
+> +
+> +	spin_lock_irqsave(&priv->tx_lock, flags);
+> +	if (!priv->tx_retry_enabled || !priv->tx_retry_pending)
+> +		goto out_unlock;
+> +
+> +	reg_cmd = rkcanfd_read(priv, RKCANFD_REG_CMD);
+> +
+> +	if (reg_cmd & tx_req) {
+> +		schedule_delayed_work(&priv->tx_retry_work, 1);
+> +		goto out_unlock;
+> +	}
+> +
+> +	priv->tx_retry_pending = false;
+> +
+> +	if (rkcanfd_get_effective_tx_free(priv) >= RKCANFD_TX_START_THRESHOLD)
+> +		netif_wake_queue(priv->ndev);
+
+[Severity: Medium]
+
+Is it enough to release the guard based only on the TX request bits? The
+retried frame's own self-received copy may not be covered.
+
+With RKCANFD_REG_MODE_RXSTX_MODE set, the retry issued by
+rkcanfd_xmit_retry() puts its own self-received copy into the RX FIFO.
+Clear TX0_REQ and TX1_REQ bits only mean the retry has gone out on the
+bus. They do not mean that copy has been drained.
+
+Take the PREEMPT_RT delay case from the commit message:
+
+1. Extended frame E has already been sent. Its self-received copy E' is
+   still in the RX FIFO, behind a matching standard frame from another
+   node.
+
+2. rkcanfd_rxstx_filter() treats the standard frame as erratum 6, and
+   rkcanfd_xmit_retry() writes TX_REQ(tx_tail). E is sent a second time
+   (E2).
+
+3. E' then matches echo_skb[tx_tail], so E is completed and tx_tail
+   advances. The driver no longer holds an echo slot for E2.
+
+4. E2's self-received copy E2' lands in the RX FIFO.
+
+5. rkcanfd_tx_retry_work() sees both TX request bits clear, clears
+   tx_retry_pending and wakes the queue.
+
+If nothing is pending when E2' is processed, rkcanfd_handle_rx_int_one()
+skips the filter:
+
+drivers/net/can/rockchip/rockchip_canfd-rx.c:rkcanfd_handle_rx_int_one() {
     ...
-	if (!netif_running(dev))
-		return -ENETDOWN;
+	err = 0;
+	if (rkcanfd_get_tx_pending(priv))
+		err = rkcanfd_rxstx_filter(priv, cfd, header->ts, &tx_done);
     ...
 }
 
-It also relies on the gate in can_bus_off():
+E2' is then delivered to local sockets as ordinary RX.
 
-	restart = priv->restart_ms && netif_running(dev);
+If a different successor is at tx_tail, E2' fails the header/data
+compare. It then returns early from the erratum 6 path because it is an
+extended frame:
 
-Both checks come from the earlier patch in this series, "can: dev: check
-netif_running() before bus-off recovery".
+drivers/net/can/rockchip/rockchip_canfd-rx.c:rkcanfd_rxstx_filter() {
+    ...
+	if (!(cfd_nominal->can_id & CAN_EFF_FLAG) ||
+	    (cfd_rx->can_id & CAN_EFF_FLAG))
+		return 0;
+    ...
+}
 
-Without those checks, the late work would call
-can_restart()->rkcanfd_set_mode(CAN_MODE_START)->rkcanfd_chip_start() and
-rkcanfd_chip_interrupts_enable(). That restarts the controller after
-free_irq() and re-arms the timestamp work. pm_runtime_put() then turns
-off the clocks while that work still reads registers, which is the
-failure this commit is meant to fix.
+so it is again delivered as RX.
 
-Could the commit message name this dependency explicitly, rather than
-only referring to "the scheduling check"? Could the Cc: stable tag also
-carry a "# depends on" note for it? The close_candev_cancel_restart_sync()
-helper patch is already marked as a prerequisite.
+The commit message says:
 
-The netif_running() patch has its own Cc: stable tag, so it will likely
-be picked up anyway. Without it, a backport of this patch would still
-build but would leave the fix incomplete.
+    In RK3588 tests, the peer
+    received the current extended frame twice and local sockets received the
+    extra copy as ordinary RX.
 
-> diff --git a/drivers/net/can/rockchip/rockchip_canfd-core.c b/drivers/net/can/rockchip/rockchip_canfd-core.c
-> index 1cae86973da5a..59a79fe057e66 100644
-> --- a/drivers/net/can/rockchip/rockchip_canfd-core.c
-> +++ b/drivers/net/can/rockchip/rockchip_canfd-core.c
-> @@ -758,6 +758,7 @@ static int rkcanfd_stop(struct net_device *ndev)
->  {
->  	struct rkcanfd_priv *priv = netdev_priv(ndev);
->  
-> +	close_candev_cancel_restart_sync(ndev);
->  	netif_stop_queue(ndev);
->  
->  	rkcanfd_chip_interrupts_disable(priv);
+The limitations paragraph at the end only mentions the duplicate seen by
+the peer. Is the local RX duplicate still expected in this case?
 
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. It
-showed up while looking at the restart path. Can the bus-off restart
-re-initialise the timestamp delayed_work while it is still armed?
+Now suppose the guard has already been released and an identical
+successor S was queued, as with constant periodic traffic. Wouldn't E2'
+match echo_skb[tx_tail] == S? That would complete S's echo, BQL and stats
+while S is still pending in hardware:
 
-On bus-off, rkcanfd_handle_state_error_int() runs in IRQ context and
-does:
+drivers/net/can/rockchip/rockchip_canfd-rx.c:rkcanfd_rxstx_filter() {
+    ...
+	if (rkcanfd_can_frame_header_equal(cfd_rx, cfd_nominal,
+					   cfd_rx->flags & CANFD_FDF) &&
+	    rkcanfd_can_frame_data_equal(cfd_rx, cfd_nominal,
+					 cfd_rx->flags & CANFD_FDF)) {
+		unsigned int frame_len;
 
-rkcanfd_handle_state_error_int()
-  rkcanfd_chip_stop(priv, CAN_STATE_BUS_OFF)
-    rkcanfd_timestamp_stop()
-      cancel_delayed_work(&priv->timestamp);
+		rkcanfd_handle_tx_done_one(priv, ts, &frame_len);
 
-That cancel is not synchronous. If rkcanfd_timestamp_work() is running
-on another CPU at that moment, it re-arms itself:
+		WRITE_ONCE(priv->tx_tail, priv->tx_tail + 1);
+    ...
+}
 
-	timecounter_read(&priv->tc);
+After that, the erratum 6 check in rkcanfd_get_effective_tx_free() (tail
+is EFF) no longer blocks TX. Another frame could then be written to the
+shared TX registers while S's TX_REQ is still set.
 
-	schedule_delayed_work(&priv->timestamp, priv->work_delay_jiffies);
+Erratum 6 mangling of S could also no longer be detected or retried.
+S's real self-received copy would later be delivered as RX.
 
-The later restart then runs:
+The later patches in the series, which stop the timestamp work from
+rearming after bus-off and serialize timecounter timestamp conversion,
+do not appear to change the retry, echo or guard logic.
 
-rkcanfd_chip_start()
-  rkcanfd_timestamp_init()
-    INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
-  rkcanfd_timestamp_start()
-    timecounter_init(&priv->tc, &priv->cc, ktime_get_real_ns());
-    schedule_delayed_work(&priv->timestamp, priv->work_delay_jiffies);
+> +
+> +out_unlock:
+> +	spin_unlock_irqrestore(&priv->tx_lock, flags);
+> +}
 
-If INIT_DELAYED_WORK() runs on a timer that is still pending and
-schedule_delayed_work() follows, can the same timer be added to the
-timer wheel twice and corrupt its list? timecounter_init() also races
-with timecounter_read() in the work that is still running.
-
-Later patches in this series appear to fix this:
-
-- INIT_DELAYED_WORK() moves to probe time in
-  rkcanfd_timestamp_work_init().
-- The bus-off path switches to disable_delayed_work(), protected by
-  timestamp_active and timestamp_lock.
-- rkcanfd_set_mode() calls synchronize_irq() and
-  rkcanfd_timestamp_stop_sync() before rkcanfd_chip_start().
-
-The relevant patches are "can: rockchip_canfd: serialize TX with bus-off
-and restart", "can: rockchip_canfd: prevent timestamp work from rearming
-after bus-off" and "can: rockchip_canfd: serialize timecounter timestamp
-conversion".
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216-rockchip-canfd-restart-close-v10-0-5343c16241a2%40qq.com
