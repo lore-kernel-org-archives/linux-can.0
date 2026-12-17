@@ -1,79 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797516069;
-	b=wPHic8/OyMzDBPqkRnN51WSTK9BjmU307i1kbTKdzfu2lLy6E1fGZNpRjEoZkqayy8I9
-	 CCNZqWpsuNSr4tvChRQ9OWZtbpku91T8GhN7HMAMV0tXHpVStf4NBzAtfd2XXidwfYWuQ
-	 7qubaGAneeNPpIpVBs9SR4CbyusLrELMwTz7qyHPRN12z9D1QZqHHoHOkzDnZjxgXMSMt
-	 aKGdhZTvdSrRDaQCBBKvU/5/YfTouEDqxsuqRNUkmUwQJamEMx+UoFrvTFJQoNlFXwgSh
-	 V47+Q5NeAWFv7D0c/goxLMCbTMHEa3MqPKTGx0HzvnIdgE5cDk4ZK2SbFQ3bMkg8H+g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516069;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sfCcgnpLrcPpJBlcprPjmLJK6xochvp5yg7zjhB19fc=;
-	b=kwepabkeA8Mq870so3GcgI9qzDhZ8+x8BHB2mZVgeWcItOr7YXVVuYD5TjCTWhZv3eF2
-	 5NjgLOTgfKJpaFA2ufsVlzklhrj5MizAsrTSeL6CdFPF8ipvCXHos4mwHLROZ8CwVX5UO
-	 1CZhA6WAPQDDeMjcsfGW1kIy7EZckWF0RnGQwcuUm/jXQwm9P2qXfh064Goi3y6Lij04W
-	 sH01Dz5v9s8G4+w2jtAIBG0ephBt+NuYwz58NRk1458SrQOwg8D16TSqJcZnqZ+G5xmus
-	 EHxzmhtpKDZgVg2Slq3pA96JAOXowFQBurTZStkSFPlDja1jENpOMIREGlC7V+w4/7g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYJLwDl7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797516288;
+	b=G7bu3Vt1WdWmMYKSIvdGwT5eAH5DlosxH5eT4j1IA7x+JWsqGBy8rqBxbLCPagQej+wX
+	 6VmMFwXEqa8P91Fwrk97p6mz5xVuctoj7SLmQ29fz/bdoMJ2tu4YluJpYs9ng9u+BDfoL
+	 M2Lk2ML7ri989W+GTzlkl2QzJO4uK6JeBm4O5lCPKGnvRIGajRNQQNIMp7R1x56Kkf7gb
+	 nXbSXKNbj8J68M5AydZwtrBLtQoNpLt3cCTJt9xNZlJnhlxmVNfhcD4/5RiJltHck15Bg
+	 jjLU9LnrCeArDbybuLihMZpspaHtfNfs9ie5iZq8gj/vIrxI7M9I/fCE3/sbd1pvZfA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516288;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=fWnsZymX+qR4NnuZdaGfGGHefumMCspf6AyRJ6iBRo8=;
+	b=qA7HKs6h8ad2WxP5/e99VxUMK5rS+bJjC97TRyrpfrcYXw/Lnj60arO7NXDo8WdygOjt
+	 KaPhfApnMynLUxnTJQMrUCm4S+IZW6OP2EZtFXiXdVje0n+O7UZ9f3tvuVsjIW9PMRtjX
+	 mEcfmMSpakWUXY5E5mxJDQEMI+E2wYLYwKcRNiJ4NwooXg2uREsRQW1cUITmMNivq/Aj2
+	 BqfCPdJK1ANDuc/6XE6YS7XMCFwwzksOkJZAR3Y9UhX5V7EBBmyilRounS9la/z3BQy4I
+	 ddjz0qNJw2CtOSEDQU75K96ft8jwo2QERGEToEgWYH4jLIzfgZ3vRin1aL25iwDWmng==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsvvxtCW;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB6E606A696;
-	Thu, 17 Dec 2026 14:01:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC316606A323;
+	Thu, 17 Dec 2026 14:04:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nYJLwDl7
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797516069;
-	b=o/eGv7aHugUEiYz6xm+/5ITACjBEp/0xLj+EdRtMM1J/OrJRaFXv9RUrBgR2xXGtq070
-	 GN7GVZ6Mj5/ZOs+wOFoLEUq1dgpVNVdqR1dhPIYpEbrMSZbNLNJFQmfQfNIhvdz2Qv9H+
-	 UZUxUSkQFFRIPP+KKTlqjAemF6z1AIVaekOX6SCW8CHpchlkfRi7CYGJGwrw75X/7uHF7
-	 YoQei8900+GLjgF7jjRVfXfJkmb3dpuJtyKkGnPTErviDFG7UzUJpyTwSkGdMiXeAvLa8
-	 iLZ8LxKMPEgNGh2acVW6yLQZR6e4Lj+9PGzt7vqTzgOxrp2wQxgVR9h0aAAcjP0yKmw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797516069;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=sfCcgnpLrcPpJBlcprPjmLJK6xochvp5yg7zjhB19fc=;
-	b=1g3t5uiuIRUEB9jMTDm0jxIqZAVReQLOjasmqCnql94HHQhOg0Vucyk5ptL4n9Q1ZV7v
-	 KeGVOXzE2524U3WU0Ul8aBNJ76d4dbd95CiuS3BisbwNWT2GXq8yKDDvPKJNaunmllxrs
-	 ddK5JwabVcRkF/CAdfnmDbG8yStjSn5ZCcY0+EFAqTTI9XvGmN3A7klr7cfhMK0rZ5I4J
-	 ww8EVDBsdJL0tTwBDfc7PBopVByfj0kmsF/VhVzvgvrpn2Jcm50kMS1nwgaWJDN21Vk8z
-	 qQc2JbA47sBQhckIFD0vWmN42dmHDF99PVoSDMr3uzH/qmuUqzdJ+HWNFspIDxuXwDQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 89DEE1F0156B;
-	Thu, 17 Dec 2026 14:01:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsvvxtCW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 360771F00936;
+	Thu, 17 Dec 2026 14:04:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516069;
-	bh=sfCcgnpLrcPpJBlcprPjmLJK6xochvp5yg7zjhB19fc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=nYJLwDl7U4sb98YuPYQ0GJzrMDZkfQ2WXpomE6ZAjL2YJ/LWBxcM1SZgHv1GMajr1
-	 xR5etGT/P5n4fQpdNxHiqGRwSBxOITrirUn2Yo/oKUMgmJFU5sxLAarbGASUkxhDSz
-	 vTzwdAg3dXaZWpBV0K3VgIb3+Z+bCVhYzGYeWdwzi92Rj2gE8TAtq99zQelBhVf07c
-	 NVu99f3JePiPO/dSD1n6MZkOWiQTKN8aG+tTJxSPKcxOlG07KUEGRHjk8UQTTME8Fw
-	 L+EHUyUuS81ca4N6M+xuhdPyRepwJ7IAQIAIpDrtgfTBFz0t5LLJez3NSgbVKMsFov
-	 YxH/Jx0COc5BA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1992F54D39;
-	Thu, 17 Dec 2026 14:01:06 +0000 (UTC)
-From: =?utf-8?q?St=C3=A9phane_Grosjean_via_B4_Relay?= <devnull+s.grosjean.peak-system.fr@kernel.org>
-Date: Thu, 17 Dec 2026 15:01:00 +0100
-Subject: [PATCH v12 14/15] can: peak_usb: don't send uninitialized stack
- bytes to PCAN-USB devices
+	s=k20260515; t=1797516287;
+	bh=fWnsZymX+qR4NnuZdaGfGGHefumMCspf6AyRJ6iBRo8=;
+	h=From:To:Cc:Subject:Date;
+	b=QsvvxtCW2qLDgcILub5Vdhe5BVE9cwj2yuKI5OG5VGm6LKptWPg0Wqm443KegiwMz
+	 Lm/eNTa53fjAOBJzzOzyrLdgyQDPeGkbJBjA5K9oiFbQdg+MtXUFHAqhS0qKKkUYFV
+	 AczqSMl29+V/tDILESkDCVFvzRr4q1J0uSnt71rnaHT4eKfjxeD8flpQSmfZCSrSq3
+	 bSr/yLHt3PS5DkOfTj7TeETxhOlS927XY7Z+UMvZgoqQ8KgiyNzqFr7hslA2lvnr0E
+	 kDwXbdDE7DTjj8eLLrclj6sYXCW8PBLR9PgiaxJjl1XYl4bKvtpnHPIJXbwVRtjFfE
+	 E8qe07VZn7Geg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	"Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>,
+	"N. van Kempen" <waltje@uwalt.nl.mugnet.org>,
+	Akshay Bhat <akshay.bhat@timesys.com>,
+	Casey Fitzpatrick <casey.fitzpatrick@timesys.com>,
+	Christer Beskow <chbe@kvaser.com>,
+	Cunhao Lu <1579567540@qq.com>,
+	Henning Colliander <henning.colliander@evidente.se>,
+	Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>,
+	Jimmy Assarsson <extja@kvaser.com>,
+	kernel@pengutronix.de,
+	Kvaser AB <support@kvaser.com>,
+	linux-can@vger.kernel.org,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Martin Elshuber <martin.elshuber@theobroma-systems.com>,
+	Max Staudt <max@enpas.org>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Pavel Skripkin <paskripkin@gmail.com>,
+	Philipp Tomsich <philipp.tomsich@theobroma-systems.com>,
+	Sebastian Haas <haas@ems-wuensche.com>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Wolfgang Grandegger <wg@grandegger.com>
+Subject: [PATCH v3 00/10] can: Fix locking, lifetime, DMA bounds, and URB teardown bugs
+Date: Thu, 17 Dec 2026 14:03:24 +0000
+Message-ID: <20261217140440.2825660-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -83,81 +80,91 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-canfd_check_channel_idx-v12-14-adc1da3ca7b8@peak-system.fr>
-References: <20261217-canfd_check_channel_idx-v12-0-adc1da3ca7b8@peak-system.fr>
-In-Reply-To: <20261217-canfd_check_channel_idx-v12-0-adc1da3ca7b8@peak-system.fr>
-To: Marc Kleine-Budde <mkl@pengutronix.de>, 
- Vincent Mailhol <mailhol@kernel.org>, 
- Wolfgang Grandegger <wg@grandegger.com>, 
- =?utf-8?q?St=C3=A9phane_Grosjean?= <s.grosjean@peak-system.fr>, 
- Dan Carpenter <error27@gmail.com>, Lukas Magel <lukas.magel@posteo.net>
-Cc: linux-can@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Tristan Madani <tristmd@gmail.com>, 
- Tristan Madani <tristan@talencesecurity.com>, 
- =?utf-8?q?Stefan_G=C3=BCnther?= <stefangun@pm.me>, 
- Joas Antonio dos Santos <joasantonio108@gmail.com>, stable@vger.kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797516061; l=1921;
- i=s.grosjean@peak-system.fr; s=20261020; h=from:subject:message-id;
- bh=prGPQghCiYsSfZmgCW6x7b/AdkRWcUZdJGJ/DFQzg28=;
- b=JLV/ANKGM/q1/eiZNlBL6m/EK5AswodWKnGz/9JaO1ZiqffnGweh+DKNqmoC/1wi9ZI51Wl+8
- 2XfstIKRvO+CD/1f5I1/w/jhXJuN6ucExI+yynTS4l0tC1oE6Y0IM+o
-X-Developer-Key: i=s.grosjean@peak-system.fr; a=ed25519;
- pk=bP7QV2zvvAKAfConZlUOGKGEcXL64SNUpVUm++Ai+/c=
-X-Endpoint-Received: by B4 Relay for s.grosjean@peak-system.fr/20261020
- with auth_id=1250
-X-Original-From: =?utf-8?q?St=C3=A9phane_Grosjean?= <s.grosjean@peak-system.fr>
-Reply-To: s.grosjean@peak-system.fr
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Stéphane Grosjean <s.grosjean@peak-system.fr>
+These issues were reported by Sashiko.
 
-pcan_usb_send_cmd() copies the PCAN_USB_CMD_ARGS_LEN (14) bytes of the
-args[] array of its caller into the command buffer, and sends the whole
-command to the device.
+This v3 series incorporates the latest review feedback across can327,
+f81604, kvaser_pciefd, and ucan, rebased onto latest linux-next.
 
-pcan_usb_set_bittiming() only sets the first two bytes of its args[]
-array, and pcan_usb_set_can_channel_id() only the first one. The other
-12 or 13 bytes of these uninitialized stack arrays are thus sent to the
-device each time the bitrate or the CAN channel ID is set.
+v2 => v3:
+ - Rebase onto latest linux-next
+ - can327 (patch 2): note -ENODATA error return accurately in the commit
+   message (no code change)
+ - f81604 (patch 6): align commit message with the teardown sequence and
+   still enter reset mode in f81604_close() unless the device was
+   disconnected (-ENODEV)
+ - kvaser_pciefd (patch 7): bound DMA reads using the Classical/FD frame
+   length while preserving the existing can_fd_dlc2len() word stride
+ - ucan (patch 8): replace non-existent netdev_warn_ratelimited() with
+   if (net_ratelimit()) netdev_warn()
 
-Zero-initialize both arrays, as the other setters of the driver do.
+v1 => v2:
+ - Rebase onto latest linux-next
+ - can327 (patch 2): fold Reviewed-by from Max Staudt
+ - hi311x (patch 3): expand commit message to document both
+   close_candev() reorderings in hi3110_open() and hi3110_stop()
+ - f81604 (patches 5-6): pass a register_urbs flag to f81604_start() so
+   URBs are registered only on open (not bus-off recovery) after
+   controller reset, guard f81604_start_xmit() and f81604_set_mode()
+   with netif_running(), and order f81604_close() as netif_tx_disable()
+   -> f81604_unregister_urbs() -> close_candev() -> cancel_work_sync()
+   -> netif_tx_disable() -> f81604_set_reset_mode()
+ - kvaser_pciefd (patch 7): use can_cc_dlc2len() for Classical CAN
+   frames (when KVASER_PCIEFD_RPACKET_FDF is clear)
 
-Found by Sashiko AI review.
+Cc: "David S. Miller" <davem@davemloft.net>
+Cc: "Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>
+Cc: "N. van Kempen" <waltje@uwalt.nl.mugnet.org>
+Cc: Akshay Bhat <akshay.bhat@timesys.com>
+Cc: Casey Fitzpatrick <casey.fitzpatrick@timesys.com>
+Cc: Christer Beskow <chbe@kvaser.com>
+Cc: Cunhao Lu <1579567540@qq.com>
+Cc: Heiko Stuebner <heiko@sntech.de>
+Cc: Henning Colliander <henning.colliander@evidente.se>
+Cc: Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>
+Cc: Jimmy Assarsson <extja@kvaser.com>
+Cc: kernel@pengutronix.de
+Cc: Kvaser AB <support@kvaser.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-can@vger.kernel.org
+Cc: linux-rockchip@lists.infradead.org
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: Martin Elshuber <martin.elshuber@theobroma-systems.com>
+Cc: Max Staudt <max@enpas.org>
+Cc: Oliver Hartkopp <socketcan@hartkopp.net>
+Cc: Pavel Skripkin <paskripkin@gmail.com>
+Cc: Philipp Tomsich <philipp.tomsich@theobroma-systems.com>
+Cc: Sebastian Haas <haas@ems-wuensche.com>
+Cc: Vincent Mailhol <mailhol@kernel.org>
+Cc: Wolfgang Grandegger <wg@grandegger.com>
 
-Fixes: 46be265d3388 ("can: usb: PEAK-System Technik PCAN-USB specific part")
-Fixes: e7a7b3d22503 ("can: peak_usb: allow flashing of the CAN channel ID")
-Cc: stable@vger.kernel.org
-Signed-off-by: Stéphane Grosjean <s.grosjean@peak-system.fr>
----
- drivers/net/can/usb/peak_usb/pcan_usb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Lee Jones (10):
+  can: rockchip_canfd: Initialise timestamp delayed work once in probe
+  can: can327: Validate DLC and skip payload copy on RTR frames
+  can: hi311x: Hold hi3110_lock across CAN_MODE_START in
+    hi3110_do_set_mode()
+  can: f81604: Anchor TX URBs to urbs_anchor
+  can: f81604: Register URBs only on open and cancel work on start error
+  can: f81604: Unregister URBs before close_candev() and cancelling work
+  can: kvaser_pciefd: Bound DMA word index against DMA buffer size
+  can: ucan: Validate error and RTR frame lengths in ucan_rx_can_msg()
+  can: ems_usb: Prevent double-free of RX DMA buffers in
+    unlink_all_urbs()
+  can: ems_usb: Call close_candev() before ems_usb_write_mode() on close
 
-diff --git a/drivers/net/can/usb/peak_usb/pcan_usb.c b/drivers/net/can/usb/peak_usb/pcan_usb.c
-index 00e608194361..740b01e86dcb 100644
---- a/drivers/net/can/usb/peak_usb/pcan_usb.c
-+++ b/drivers/net/can/usb/peak_usb/pcan_usb.c
-@@ -274,7 +274,7 @@ static int pcan_usb_set_led(struct peak_usb_device *dev, u8 onoff)
- static int pcan_usb_set_bittiming(struct peak_usb_device *dev,
- 				  struct can_bittiming *bt)
- {
--	u8 args[PCAN_USB_CMD_ARGS_LEN];
-+	u8 args[PCAN_USB_CMD_ARGS_LEN] = {};
- 	u8 btr0, btr1;
- 
- 	btr0 = ((bt->brp - 1) & 0x3f) | (((bt->sjw - 1) & 0x3) << 6);
-@@ -406,7 +406,7 @@ static int pcan_usb_get_can_channel_id(struct peak_usb_device *dev, u32 *can_ch_
- /* set a new CAN channel id in the flash memory of the device */
- static int pcan_usb_set_can_channel_id(struct peak_usb_device *dev, u32 can_ch_id)
- {
--	u8 args[PCAN_USB_CMD_ARGS_LEN];
-+	u8 args[PCAN_USB_CMD_ARGS_LEN] = {};
- 
- 	/* this kind of device supports 8-bit values only */
- 	if (can_ch_id > U8_MAX)
+ drivers/net/can/can327.c                      | 17 ++++---
+ .../can/kvaser_pciefd/kvaser_pciefd_core.c    | 25 ++++++++---
+ .../net/can/rockchip/rockchip_canfd-core.c    |  2 +
+ .../can/rockchip/rockchip_canfd-timestamp.c   |  8 +++-
+ drivers/net/can/rockchip/rockchip_canfd.h     |  1 +
+ drivers/net/can/spi/hi311x.c                  |  7 +--
+ drivers/net/can/usb/ems_usb.c                 | 14 +++---
+ drivers/net/can/usb/f81604.c                  | 45 +++++++++++++------
+ drivers/net/can/usb/ucan.c                    | 38 +++++++++++-----
+ 9 files changed, 113 insertions(+), 44 deletions(-)
 
 -- 
-2.53.0
-
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
