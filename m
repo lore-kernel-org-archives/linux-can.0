@@ -1,18 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797549631;
-	b=gqk8+aOoOOnKCTPI5PKC56LvVWO4TjT6cinyqFTJN/4gUO1WkuSHHyMg7UkDUbuBcnWY
-	 oI/7HRlUaR2bzEvrZVhp1VDGYoLv7AF+swx6t769z0MTH3ObpBO9tRCxDnKEf6cxa5oN2
-	 PedQ/fSN7ZlWE3fLAC1dV1zx3u5Lk3AzZqtGgGTrHEwr97q1+vkBrXILKbk1AB/WjxZAP
-	 g6d28J43d5GHlgPDrvO/R9q3VD+RrI5TZiemUcEObsA6l3/x+QbqTItkij6zqT7hfPffI
-	 78XXs2L20BfS1NMt6n6pPf+DvCS+GNqPRW9WwUabaVKhUpMxkM/dtZRchqsF1eCwogQ==
+	t=1797549638;
+	b=0j6noPS3PL3hj+3FwEdgmD/a4q3T62Alli8tfh8yN4MbWpCLUtdlOnbyLZ/QcwMsQ7PR
+	 HF/Ab0drTvZk/PdAPLQaMBFF5TdBhSq8l8QUrLNn2X1vX/aLXCPamUQpLH8gHI272ghDy
+	 G4EEYDkGWn8kgWH1TT9hWS0B6xh4PwKI9OGRm4/dJB1m2znwYucY2LsiA1YQrxeivOWn8
+	 0YTaQ/vsNX7UXIGCcY4lYKVros1aJm3eJApPsYy8t6X+1go5+bMYJRmvfbl5E5bdnPEGj
+	 eVPcCbBgDX8CqhGfbCpthA8kpTWr9GD+EEMINSCE66s/dKrd5uhYCzCeQB2ZJ7ihImw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797549631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797549638;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
-	 References:In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:
+	 Received:Received:Received:Received:Received:From:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
@@ -27,105 +27,105 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=rQZ2hIHLJcU9RTRj+YO+Hq1xdmk91aJAQevSxY2Taeg=;
-	b=x7CLBBJbXaoe/NWmFkLTfzmJXc4uAZhZDtC2PC3iHemIyuy2ukVoYtyTp6PllpVmcQxr
-	 mlKqasfLPs8GWRFjNAw1mFZphlyOvKjqW9B4zrthgZmALDyUzmgVdKPsXfZkoKwec4sAY
-	 rWaj7oddI63UwHcYZd5Eu6O/h850jJjJOQz2g5gcChZ2NxXRsX8QsS04YcLEEkHUb0tgQ
-	 u6s2zkjgo54HO7dp06IxU1QxfwWZB0xYKacQiduW6Kd4VKVMyw7JMqQedOJXZpuOe7yWS
-	 sXz/TTgFPez+tyHUdKIpxOUlXw/3hB06VEc3a3sWNj7PjOQ/bC3zCoRqNwBRJeucDXQ==
+	bh=Q0ckMdRzsd4Q+p5Qjtrq8j5H5BHNCViDUhpkTq9vFD4=;
+	b=0aYPRGgpTE5fv/J+J9CsJPoGmSvopW3caQ6OEmt4zORTdH0s9Y0pVM3x0ttbTzhx0+nc
+	 uBiD0S4xe3fn+O6qxDBAIci65M5TfSlD7wM22YuAo7CY8B3OYkiVv94nsRcANatl42iGH
+	 j9W0K3v8JGAtFzVjJ9Z0txeEeVTFfWdR0jNuSh0qorIq7+w+auos/OT1kNz4r1VVpPKed
+	 Q/fkKky3kbZNNakNdFDuXOI4Qt5m4PQBUqpPM9x1cDTDhEt581pkg5hd+FgFiND4zbQ+I
+	 pEkX6f9maXqzlOZ94RWDIJNNo0yI3xDqvLUChFHwLYAAjJ9D7byzbaEIHqSlDWZtIlQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ti.com;
 	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=YI0KoVmE;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=bakJZdeQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=ksJxU2MK;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=eQv7P9nA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
+Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 727AE606A31D;
-	Thu, 17 Dec 2026 23:20:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 727AE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A00606A31D;
+	Thu, 17 Dec 2026 23:20:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5A00606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=YI0KoVmE;
-	dkim=pass (1024-bit key, unprotected) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=bakJZdeQ
-Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHN2iGc4167862;
-	Thu, 17 Dec 2026 17:20:17 -0600
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=ksJxU2MK;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=eQv7P9nA
+Received: from pps.filterd (m0380145.ppops.net [127.0.0.1])
+	by m0380145.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BHN2eOC3766982;
+	Thu, 17 Dec 2026 17:20:25 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=rQZ2hIHLJcU9RTRj+YO+Hq1xdmk91aJAQevSxY2Ta
-	eg=; b=YI0KoVmETWCdc1OWHv+CoOv4riDAi4Q6jue98uTCUrHPxFetOe77xDHjh
-	j80TS4T/dSPg8BZehNbTmzlCkbqsvMnJJ1j/3mvWoIYaGDmymvMclYmgJJpxLeB6
-	qh8+vL6uOsx4OATtDmYCwfa/g3qo8idGd739qA6EbxnfINpGP5K1r1IiHOjIMr0L
-	1GsbeNCvnHUhxsxMSOuKVVfppSzXsS8rzTtb/zGI/3a5wBr+5Rpzf1K7W3ERzDH+
-	CBwp/AWFDO75T00ycFvgPmqORx+jxd7d+RoWuQ7szsSeRO6n/NR4J1DjARvVtT71
-	amQQcl0UEPGXJel8rEegvCajCVGrQ==
-Received: from sn4pr0501cu005.outbound.protection.outlook.com (mail-southcentralusazon11011025.outbound.protection.outlook.com [40.93.194.25])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jm6htpb2v-1
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=proofpoint-05-2026; bh=Q0ckMdRzsd4Q+
+	p5Qjtrq8j5H5BHNCViDUhpkTq9vFD4=; b=ksJxU2MKSMS9Zoc0+ScTgcBZDWI6D
+	5TIQ5+ZAqQQq1kidoTA+GMVsGaKBAZ/ewxE4DN1oOwSyVkko3q0XBZIh8DAcqUft
+	RABVOCF9Gu3pG58nojyawmWI7tKKVQ3Z75+xpcTKxU6NnWrPrc/RR3IS2FjAL05q
+	10PfhWqVLuo8HCdahe8pvuL4FzUNARBefpgG/lsStDyBcuMgdLZQ3LROeC1jCaMx
+	EwjKJFDniEY/XL4ruazuirk+2yUQxXn9GLsC1f3FOGBl9M2Z7P4fRRbQj6sPl7Ez
+	JZkUJkkalO8mCApsskJLRa1TWtGXV+2zif6AdpHCs7Iq/y2oXFcKKjkZQ==
+Received: from co1pr03cu002.outbound.protection.outlook.com (mail-westus2azon11010018.outbound.protection.outlook.com [52.101.46.18])
+	by m0380145.ppops.net (PPS) with ESMTPS id 4jmpuw0nge-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 17 Dec 2026 17:20:17 -0600 (CST)
+	Thu, 17 Dec 2026 17:20:25 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=VhBGrbiDVLma2LSh8b5Ybb9R76z5Vns2OVk1ajSnoblSVsKseAELS8Pd9spjaogshQer/ceGnvTxqzZl49xD3N6RJPHct3KgIj+IXtPGcralNQRLFUaBsy4n0vRZiDWHO5zjiqJLmyvnJfkP023BoA9a0LloC9N7/YngmftwjbXqFEkb0nvz0yrCk1/egnuNBHLd4QaTtJt6jfgaK0Qj+yiwlhUG6lGv6wIKppkYgrHgJS1yAAxd8VKyZeptaqJhvCinGtqSYZsmdnP+EO2Tp9u2T6tFs/MPB6vdjBeYuoAMdksE3G/gEXBOin4uO81tmmTcPoQTRAvLMFXzWqJM9w==
+ b=OdyuUvy2x480R6MqOjsGWuMg8jQupPfWGWbwfTZ5aSFnndCJXRBHB1uAbV687Hh4h9doigeCEynh2k+b2yGaza4Udj4k20DQ+4K/9jh7XCqpbgLAheB+zkAY9DJP5SVYq10fPRmFauXzfooWuwh0+5Gx5rfnv0uCkFkUQdn35wCVNymVh3cwHVpBZnRb1Plh+yCVIKC3+ua6wcOivHDstPBHcl3hLYvcgsCC4ODdJW9wLdAn57mKQXQitz9Chmi+c64E3YKxr+DRxq17LN5+8nsuXqZhbVG7AwxIKrgG5S85lk9KHUqx0fXLlu920CQIyd5w1n6rSHp2f7XbJ4HLvw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rQZ2hIHLJcU9RTRj+YO+Hq1xdmk91aJAQevSxY2Taeg=;
- b=uKQb1cJcqQskXiuA03mHUoPUrgW72SRGbb7g7kZbHXHsKtLKQYLHThIKXTULt0iRu+KbECwlRyUF7nviyZzUVVLS+tGLXZZlQvfq+Am380ZTBNF8ldpo74EwGkv/GvemMekLD+gG3cfCuictexXu8s1PFsr/bEoFpmp6wfhbmcq5N18ozW6FuqnUOaqbF64heww4WMTJ5qRc/Nyq2QeM8D99QPxrEBJNt7cZBHuyd85VOpohWtaFI5n2RbVa5EPQBAQTC3O/W+42phhkmA67Y/EFgu48QeeNkRCHXSy2DbJB7QeVT4DNnJjxCKv3wW4amOL8+Snu5ChyWf7LyG/oLg==
+ bh=Q0ckMdRzsd4Q+p5Qjtrq8j5H5BHNCViDUhpkTq9vFD4=;
+ b=OI0NVJpMhijwskHxALoTcBEjw/AJTtA2ic60iikkJW2wZzytRtGsYF8Y0lPDWmeaUlvYcsQEMq/Hm4JxlMzFJvR0ge1WUzUlZtjuvxtSt8qiSeaH1Qc09Ndkwporhh6An9OeNoPpJx04cvI69aueIvs5J56c4QZ9ezi6XoG4qz4xiKC5qti8xmvc1DuGCR80/z0oTFPJOrO337WUmvS59f0+BBpLiA6blxILCpQwvcrBmA22yvCjFEjFz1YH93b8Q8XScjx7F9JMW2peuTuWYT81615R50d30bV3Z8d1fEpAdMw0hPvLVjPINMopCp/xGyel+m4Zr2RnHp8lt7WlBg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.194) smtp.rcpttodomain=pengutronix.de smtp.mailfrom=ti.com;
+ 198.47.23.195) smtp.rcpttodomain=pengutronix.de smtp.mailfrom=ti.com;
  dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rQZ2hIHLJcU9RTRj+YO+Hq1xdmk91aJAQevSxY2Taeg=;
- b=bakJZdeQIKSyIk23JqjHajz8fLOaVjlDYOgDoWFAcHkIa8zThMBF6qwIpj1Eho5jwVCqQ+7vLRI5UhB8z+5l6O8wN3in5ngdQNOAiYfAGV41l2HMFGlVk9hxVn81P4RKusN8dIQDN7o7DvmtlUFtnIUFY5e3PQwtBhaYhk+u5Ls=
-Received: from BN9PR03CA0204.namprd03.prod.outlook.com (2603:10b6:408:f9::29)
- by SA9PR10MB808315.namprd10.prod.outlook.com (2603:10b6:806:a5::23) with
+ bh=Q0ckMdRzsd4Q+p5Qjtrq8j5H5BHNCViDUhpkTq9vFD4=;
+ b=eQv7P9nAIjRaMxJp7oh/8QrNFoB9rcdmYkrHiOy8gj0bhnP33giMGfJ4sol2DgmF924unXIpOB3L8S4qfVYSvroEQGxuAlK/qZ/snMVR8VzRiqvDDAlDY67dJo7jcgHxIxPlq6VX8bAUBkrun2AsbOLxDJAIgzy+C3aFn3NoKio=
+Received: from CH0PR03CA0067.namprd03.prod.outlook.com (2603:10b6:610:cc::12)
+ by PH8PR10MB6455.namprd10.prod.outlook.com (2603:10b6:510:22d::5) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Thu, 17 Dec
- 2026 23:20:14 +0000
-Received: from BN3PEPF00022BDB.namprd03.prod.outlook.com
- (2603:10b6:408:f9:cafe::4e) by BN9PR03CA0204.outlook.office365.com
- (2603:10b6:408:f9::29) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Thu, 17 Dec
+ 2026 23:20:17 +0000
+Received: from LV8PEPF00000060.namprd02.prod.outlook.com
+ (2603:10b6:610:cc:cafe::7) by CH0PR03CA0067.outlook.office365.com
+ (2603:10b6:610:cc::12) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 23:20:14 +0000
+ 17 Dec 2026 23:20:17 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
 Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
-Received: from lewvzet200.ext.ti.com (198.47.23.194) by
- BN3PEPF00022BDB.mail.protection.outlook.com (10.167.248.106) with Microsoft
+ 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
+Received: from lewvzet201.ext.ti.com (198.47.23.195) by
+ LV8PEPF00000060.mail.protection.outlook.com (10.167.245.139) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 23:20:13 +0000
-Received: from DLEE201.ent.ti.com (157.170.170.76) by lewvzet200.ext.ti.com
- (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 23:20:16 +0000
+Received: from DLEE207.ent.ti.com (157.170.170.95) by lewvzet201.ext.ti.com
+ (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 17 Dec
  2026 17:19:59 -0600
-Received: from DLEE210.ent.ti.com (157.170.170.112) by DLEE201.ent.ti.com
- (157.170.170.76) with Microsoft SMTP Server (version=TLS1_2,
+Received: from DLEE207.ent.ti.com (157.170.170.95) by DLEE207.ent.ti.com
+ (157.170.170.95) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 17 Dec
  2026 17:19:59 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE210.ent.ti.com
- (157.170.170.112) with Microsoft SMTP Server (version=TLS1_2,
+Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE207.ent.ti.com
+ (157.170.170.95) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
  Transport; Thu, 17 Dec 2026 17:19:59 -0600
 Received: from [127.0.1.1] (uda0506412.dhcp.ti.com [128.247.81.196])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BHNJwHG2399221;
-	Thu, 17 Dec 2026 17:19:59 -0600
+	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BHNJwHE2399221;
+	Thu, 17 Dec 2026 17:19:58 -0600
 From: Kendall Willis <k-willis@ti.com>
-Date: Thu, 17 Dec 2026 17:19:59 -0600
-Subject: [PATCH v10 2/2] can: m_can: add ti,am62-mcan compatible with
- out-of-band wakeup support
+Subject: [PATCH v10 0/2] can: m_can: introduce ti,am62-mcan compatible for
+ out-of-band wakeup
+Date: Thu, 17 Dec 2026 17:19:57 -0600
+Message-ID: <20261217-temp-v10-0-383d4f46339f@ti.com>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -137,9 +137,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261217-temp-v10-2-383d4f46339f@ti.com>
-References: <20261217-temp-v10-0-383d4f46339f@ti.com>
-In-Reply-To: <20261217-temp-v10-0-383d4f46339f@ti.com>
+X-B4-Tracking: v=1; b=H4sIAB1uJGsC/1XRzU7DMAwH8FeZciYozrc58R6IQ+s4LIe1o+0q0
+ LR3J9vK1h5t+fe3LJ/FyEPhUbztzmLguYyl72oB6mUnaN90XyxLqg2hlfYqAsqJD0eJRiO2zDq
+ 0QdTR48C5/NxyPj5rvS/j1A+/t9gZrt17gAYjD9R0sj9Nss+ybbokZ5Agm+xjsuSCas37VF6pP
+ 4hr0qyfOmp1Xz9rqWRKJkdqiMDxRpi1gEWYKrAhyDEqjxo3wj4FKr0IW4WJ6HNI4InjRriVgH/
+ hqtBstAKql6rtDr8WbhH+dkcGC5C8IdqIsBLaLiJUka1KnNmhC3kj8CEAICwCq4Ck0OaMEMk/x
+ OX+uIG/T/Xv0/K9y+UPHvXC6RUCAAA=
+X-Change-ID: 20260819-temp-93299bee27b7
 To: Markus Schneider-Pargmann <msp@baylibre.com>,
         Marc Kleine-Budde
 	<mkl@pengutronix.de>,
@@ -151,168 +155,161 @@ To: Markus Schneider-Pargmann <msp@baylibre.com>,
         Chandrasekar Ramakrishnan <rcsekar@samsung.com>
 CC: <s-kochidanadu@ti.com>, <a-kaur@ti.com>, <s-tripathi1@ti.com>,
         <vishalm@ti.com>, <k-willis@ti.com>, <linux-can@vger.kernel.org>,
-        <devicetree@vger.kernel.org>
+        <devicetree@vger.kernel.org>,
+        Krzysztof Kozlowski
+	<krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797549598; l=3610;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797549598; l=3773;
  i=k-willis@ti.com; s=20251230; h=from:subject:message-id;
- bh=3SVtf02kBllKmyNIr6G5xB38MmMxy4xmEEM2bwm3gpo=;
- b=ViUTnL4a97U3d4846gVGrqXnh5ZoNG6fVAd06KybylmMK4bgnM3sU7bOEmAwUt15hSiwU6vwJ
- 7LGduKK793gAShEdG+0yMicHq9hvicJe61miaCp3cpNDZJddVqIpHuV
+ bh=yghmEiqpmyOAOyLTqVlVvhIkAbC3ktYHZsAHl7LVJ7M=;
+ b=sOjB/1PemozNhDewITk+yPMJxHS/e87KDjjaiD/Te3FrdCAKVNp9yIlpmcScI+DzD3DQVYKNO
+ Var0LeQjA37CTHykk52KgO8NE4Wx/Ckl99AOCeDj/iftKylppNeW7ow
 X-Developer-Key: i=k-willis@ti.com; a=ed25519;
  pk=fQiPVFwmogfDAKdaAKq163RWSfgHZVE/MrsDzp0Xo1k=
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BDB:EE_|SA9PR10MB808315:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8d1c96a3-585a-4f90-1577-08df5c944da8
+X-MS-TrafficTypeDiagnostic: LV8PEPF00000060:EE_|PH8PR10MB6455:EE_
+X-MS-Office365-Filtering-Correlation-Id: 02252709-d1c7-4b7a-175c-08df5c944f47
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|1800799024|23010399003|376014|56012099006|18002099003|22082099003|261021121427099003|261026121527099003|261022113327099003|261026140227099003|261022105027099003|261009223027099003|261022075727099003|261028144727099003|261102123227099003|261021123027099003|10067099003;
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|18002099003|10067099003|261021123027099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261022075727099003|261022113327099003|261026140227099003|261028144727099003|261026121527099003|56012099006|13003099007;
 X-Microsoft-Antispam-Message-Info:
-	UKcoBUi35vDfvry7YXKwrW9VIOJzQorDHEFm8FYA5BRxB3TOz6gd4jARaJKIV+ehZlF7leiw9i+tiEw9QzD8Qam2iDJBBdugmsGOPqFUTi5oI7rECbZwJCINRcZRmvhWz1Ydc1YMGu2tGeXzFN7m2xo6id2nIfjEAJ+4eKHmv+f6pRHDAe5+6SBe7ypNDo2II+EcrdbLSPBSBx/SJaFpoJp62XUQE0t1a9bhxEcPI6jfir5Qei+b7DGqHnKUeLZ6SbArHyldRclJsMrI5PF226I0xGXbjZOaOjIfLdIyNmLQu/OmfGkPr7eT+IuqA3XXeaq2iNAdGyG/88+Lbr5Dwmhilw8yIOHy1jHqU9G9LPhjjibAgR1b/1htabycRkXgC5FP6smLtBiIuVu9dVgrMacq4X+YbL19vyXknCRqSK+XA7UAn+CVOwofoaHuNtiN9U84e2ZDGRuL3tLcAk4NKy4rNd+x2J2an0tz/zgi+fjZKGsMR7f8CcNmeuTEll4izs/rJRdGxYbxwUxXBpHrtsMD5J1QIxaSrBwtoe6Jg0kllOCC0CVClwuvi2DUapVd6bctltIn2lhoXaBX5AmAclqGjJ7Q/uASICrQPpP1d7BmsIfOfaVSiHOZcZtFufapr3awejUoXoa8/4p0RgQCnflBC34TRUZi3TQ8BiarP9FP6+t7zgmQfmMnGo1J88pzMHh1iGSjpHxRW5cJ2Jq3mw==
+	aZvJ7Dq4VwM6QPL+ZTyUsd4EKy1V6Ugx9FpymSwhePFU8zLa8mr7QrZpzjPf7DHF6zRFXgkRZr0OFICJ5gc8kzpJNCVNmfEaBRI8G8TsHdsSQuBf9ZCzb3V3y6VZTzMj7W5c99BhHPG4xbURq0Q7bB7x32XXcf61vnAuLUHEqkFlyJCXgfTgwsgdv+bgn7/1Qd49kOBdx1eNfJHqzkqU4VDDtBepfm0/BeCg5LPbAQrXdYppiqwbi6BbOIElkrTR42sem6S47jEWpE+1AtXf+wOAPskeb6loATNKaqD/Rm08NaxrVtKJqwzDve56QbLCDRU549uz7MzlTmQ8iVbbQLikPs9JjMUEFn1ofdUad3BopdoDRX33qD0NCUh+57CzIZ8yuX/LzK51SeN64t4wCAiW78N85Vxj2XipIxspoqimzMJaps0RxwLpkfVMgkwy630mOzdTiEyeAdlVmAXc8g6lD3CcOMc/fGJNSALvH2RFkHA+MygojjzDLCGd4GS856oKuhQn8R8maGSBYVrT/oUMHPDnDK6F9v+SiN1zVnmLrAhtkfofKsZvy8E/9YYD6czFhHltORxxttRX1G37D/6Rh7ak9Li8GvlOrgOTR1kbcLxDK6D5Kt2ONnI7nmVbliYRvS9hUaI4VDUVNoeriA==
 X-Forefront-Antispam-Report:
-	CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(1800799024)(23010399003)(376014)(56012099006)(18002099003)(22082099003)(261021121427099003)(261026121527099003)(261022113327099003)(261026140227099003)(261022105027099003)(261009223027099003)(261022075727099003)(261028144727099003)(261102123227099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(18002099003)(10067099003)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261022075727099003)(261022113327099003)(261026140227099003)(261028144727099003)(261026121527099003)(56012099006)(13003099007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	ZASVmnwXp6+TPyKevGsvhbYHMslLmeh1gOCd0cfsrTEgLnqXeckTGSbF9Ij7uyBsqvqN3rX7xmFhcy31ReuLxVHcZsdRoMX2hxNfIPyAhm3GIrk14mNc0/DXqqpcY6TkznGBA0p9Lovm6ItbJihi7GgD9MARx2PnBOdmH388PAys8egx557RW34vbikbmfq1b61bdrQ4nTPyNimLjre0eUhbGWv2392t7AuGuW8mAIAecGGog2mO1/aVYboWML5F4pXn85YVs3gw556fzcPfOLahsWpfo7aKX+86hyrZqICyHD8GIVNohSsL3SEFEsYLUoznI+gzCG6PgSe4NHBHKpmegClcz7yKGf+odlmJgNUuYOonTVLFdxWfiq5gaF6SFjFJz9T3zMAtLLHUi5fCRfrUIa3TWFtrKC5af0udarc8TRMW0+VFSRLXZ2CrAFgV
+	yVQzLGvpTyh0HCGf5/ahRTn85YcZQEMXlEOmYdF//LAay2ZSsNRKMbQUzAbO9XygzNNER/gDHAsLKqKA9wMSF2pAdJ5WllQ7BuuMNMmKO03qGphihmnozXzql0kzLypifOGSULLmtK63nEnAAD5bmaRjV2o7tQMg11o8YCgGLluFegNoyiK2y4I6m+B5cGJLBHRBGmN9/hEuHAEml50rqBjq42vQMfdYNmAEnmk/GUTIfS6Nb97dTzb/v55u7lZeypm9K82I1Fvt85lnECNyb51lkRjqt9Qc7Btn/DFPzme7WDmu2ZzoKlMDud1VORsBVV/yGcOZ/GnMNef62xTl8/DZeD35VB8VAYSt8IscXncHuYzUEw1TtM/BnrEZ1fVqQ9Cfrw4K44K26WZku1KCWM7eVlSjhCa8+zLuaDUf8gn+QufgRZJsBiCFbMh98j42
 X-Exchange-RoutingPolicyChecked:
-	FUaU4IoPPTUKkqyIGkBZmeaMd8mBUa3FeHxdAgIRLd7hAv5rrXP21/vKbvkkgidtctxU0dI+moJcQE5VWTY6+apghP3TUAq+SP4dDzCCPvNRjr5gLDLMzMAnQpzBhdUemV+epS0Hq3/93Pj3rP+Z7mS3gDp0dFc2lmW7G8yZTdOpNORmZekoIgigNBE7LMzJB3OnkWFsMCDmPtdOZouDhR5cz8KXwpxE0Mnwo0o0sw8jV6HPZ0mX+wi4guHHhLhQXjvRsXj6fB//JMAUWRGpCqpvVf6mHmuxqWYAa3RjzYQUs0SnUNaluOarpDs9YdwrLoK8Is8Cb3MZHdXvsgdsAA==
+	GT9jAr1edCAZfHrT7gl/8NrewW48EANrLiJLeRvspP8QCx8D3grp0SFkoqBFh3wv4jn2l+2mDEoazdMbo8DXsTf4YNQUUVzt0s2LZBSkusrrwdCFQ0WQWyTFy2Jg718VfRxDiHGislJWlKZxtRgLChMRooTwtLNhsCbSH112JAMeE31ew8UBM0Au/fS9xTIAJCSVCxfIhtf57OJvHiVPKxg5BE3FpoF5LYQydUfCIP18onBHmJOICPNOeWqK3hR2jB3WHClLtaKodbrx9mtVWNzgpvhx8N/dKQ/1eDny4wHo/u4gkl6QrKpTmF02xeE80bVH3b29odLc0sBPLkBy9g==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 23:20:13.6431
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 23:20:16.3623
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8d1c96a3-585a-4f90-1577-08df5c944da8
+X-MS-Exchange-CrossTenant-Network-Message-Id: 02252709-d1c7-4b7a-175c-08df5c944f47
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	BN3PEPF00022BDB.namprd03.prod.outlook.com
+	LV8PEPF00000060.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA9PR10MB808315
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA5MyBTYWx0ZWRfX4uuFMxoVUzUb
- 8CI3qmPhNMykFh/32l1KpavFeNFTCOw9RKyWBdYTKScByF4uvW3PZH/DlOQnsOfYKGuCnBmN9HC
- ZxwwJP5G16tFmzt6CtbJCnrBkJHjnr4=
-X-Proofpoint-ORIG-GUID: cp-BpkmLvvFWL6-DPu3y0eQBpsDpDuTr
-X-Proofpoint-GUID: cp-BpkmLvvFWL6-DPu3y0eQBpsDpDuTr
-X-Authority-Analysis: v=2.4 cv=H9pOUOYi c=1 sm=1 tr=0 ts=6b246e31 cx=c_pps
- a=YlG5uxA/pALHGIum7WOvew==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR10MB6455
+X-Authority-Analysis: v=2.4 cv=XeccX455 c=1 sm=1 tr=0 ts=6b246e39 cx=c_pps
+ a=xtX6lszn+wSwJ/mzueWfcw==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=fPAWb5peG099m5CrUpKH:22 a=sozttTNsAAAA:8
- a=q7fBzAs-YHYjZ8l8ll0A:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA5MyBTYWx0ZWRfXyBnQfLyLFDGb
- p8Od7xNlcsWpeaHJpqxoxl8FTsUg+l9W6d3TNZr81M685TGbcsGXm93eVxGGO3Oly7jvt6aMCpV
- 5gTHEI/Fx2d8iDei7tkxqK+nxjqw4ZByTiXT4uubqeLUQYKEv7dT2TJde1SK9N6JyiH5Hz472Rq
- qF+T0ZeGDCTk4sPW9vTaXY0zGsa25sDBaNQUR3hzP4aGs/Ji1NQlOEvgfPEit1Ibdi2wCi5H9wz
- 4zlACVGJJ5Po5AnBcU4odrTCPYrkUfKL2/aEf+6Su8gjK4OsLQm+2eHOmQV9xf40she5RlcNDTH
- fnSruvd+AGBSA5DqjPqZ5pHSyjiaZHO/X2Da9Bv7WMOqWm0jl53j2Yrz2mKjpH79OL0oTCNIynB
- tbZ/Slh2aEFaIiYZITHdsKNgcRJom/oT/QuKo5qUAGBKj7unlszMjSagL79JWP4OMMa5ZnLa4Dh
- y6WJ5ZLW6K8QOHU0S5w==
+ a=Z8NIEmU8O1QQgoT56wFK:22 a=gO1vWkAQAl3rybz1DQOp:22 a=VwQbUJbxAAAA:8
+ a=sozttTNsAAAA:8 a=IOcPGU-4WoNUi0UXtpYA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: R9h0_h0tvBw2nc1lttvueCIJiON8FG6l
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA5MyBTYWx0ZWRfX+KtYHKJJtgFB
+ 106EJW4oPX1MnecaSd3+YR3fFFfBVbd+29K7A9RmQ1LhTaZqK5I8OUHKhfS4On47SVqwaoBqLuW
+ ryomokZR4S7KNpQQ/0A5KClMGkebdpw=
+X-Proofpoint-GUID: R9h0_h0tvBw2nc1lttvueCIJiON8FG6l
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA5MyBTYWx0ZWRfX7tnXWgqkNvNU
+ gDSEHHvgNfbpcEAH4U3V5XZhlhGCa/NBDYpCMPfEC63z+ixO6HzTiB5htP/RhL46ZGmICkYPtlK
+ CjXlVos3Uaxm+6N9/W9vHNAitw1MP4NxU/AdtSGXfZD8yuzxsD2UA8Ok4qdTBLKP0dL1j2gMUc0
+ Wxw/HjpKL0H/1Rm1IZyFTutupfWndc/i8g7oGzcRjcjXoxnElAyJVAPOIoTo7ZSKbdRv3owb0UQ
+ BbY91vgaErLTpL8X87DE2tIVM+q8Qq5bizLdFk0ptOtqcYwVP3Ox2CuJHJlxonO8zYx5zUMwHon
+ TF7icZz6WztJaGAQae1Xm+iW5I8DKh6t0g1yAJBC4DV4xy+P9Xy/1a0y5kV3vTRLA2rlb0firhL
+ 7fhkL4jQ3+kBH9YYI1uVoAff5ml7+KJvf9S+daErJ30EJPYTSpGap2C1olD/hYg6QGyS9WeqAa3
+ RedaFpX77qWpiNckiaQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-17_06,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 impostorscore=0 malwarescore=0 adultscore=0 bulkscore=0
- lowpriorityscore=0 clxscore=1015 priorityscore=1501 phishscore=0 spamscore=0
+ clxscore=1015 priorityscore=1501 adultscore=0 bulkscore=0 lowpriorityscore=0
+ impostorscore=0 phishscore=0 malwarescore=0 suspectscore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170093
 
-In TI K3 AM62 SoCs, the M_CAN controllers are in power domains which are
-OFF in the deepest low power states. However, the m_can pins are able to
-wakeup the system from states where the power domain is OFF through its
-out-of-band wakeup functionality.
+This series introduces the "ti,am62-mcan" compatible which adds support
+for out-of-band wakeup capability in m_can devices.
 
-Introduce the ti,am62-mcan compatible with match data to identify the
-out-of-band wakeup capability for TI AM62 SoCs. During suspend, set the
-out-of-band wakeup flag when the device is configured as a wakeup
-source, the "wakeup" pinctrl state is present, and the match data
-indicates out-of-band wakeup support.
+A corresponding DTS series enabling this feature on TI K3 AM62 family
+of devices has been submitted separately:
+"arm64: dts: ti: use ti,am62-mcan compatible for m_can devices" [1]
+
+Testing
+-------
+Tested suspend/resume with CAN wakeup on AM62P SK EVM.
+
+[1] https://lore.kernel.org/all/20260912-smth-v3-0-6fa661ae5a4c@ti.com/
 
 Signed-off-by: Kendall Willis <k-willis@ti.com>
 ---
- drivers/net/can/m_can/m_can.c          |  6 +++++-
- drivers/net/can/m_can/m_can.h          |  2 ++
- drivers/net/can/m_can/m_can_platform.c | 13 +++++++++++++
- 3 files changed, 20 insertions(+), 1 deletion(-)
+Changes in v10:
+- Rebase to v7.4-rc7
+- Remove dependency on Markus' patches for "can: m_can: Fix suspend
+  deinit() error path".
+- Link to v9: https://lore.kernel.org/r/20261117-temp-v9-0-1d094ff918c6@ti.com
 
-diff --git a/drivers/net/can/m_can/m_can.c b/drivers/net/can/m_can/m_can.c
-index 16f80607e150e2ca2950616ff2c39b7aa13710b4..8943d83ff19c124840607adfbef66f1f843c5050 100644
---- a/drivers/net/can/m_can/m_can.c
-+++ b/drivers/net/can/m_can/m_can.c
-@@ -2622,8 +2622,12 @@ int m_can_class_suspend(struct device *dev)
- 		cdev->can.state = CAN_STATE_SLEEPING;
- 	}
- 
--	if (!m_can_class_wakeup_pinctrl_enabled(cdev))
-+	if (m_can_class_wakeup_pinctrl_enabled(cdev)) {
-+		if (cdev->out_band_wakeup)
-+			device_set_out_band_wakeup(dev);
-+	} else {
- 		pinctrl_pm_select_sleep_state(dev);
-+	}
- 
- 	return ret;
- }
-diff --git a/drivers/net/can/m_can/m_can.h b/drivers/net/can/m_can/m_can.h
-index 4743342b2fba3823819b9e2bc5b085cc0fe6d1e2..7b5466b02666a4e1d327e3c8d8a4b57efd0c6eaf 100644
---- a/drivers/net/can/m_can/m_can.h
-+++ b/drivers/net/can/m_can/m_can.h
-@@ -132,6 +132,8 @@ struct m_can_classdev {
- 
- 	struct pinctrl *pinctrl;
- 	struct pinctrl_state *pinctrl_state_wakeup;
-+
-+	bool out_band_wakeup;
- };
- 
- struct m_can_classdev *m_can_class_allocate_dev(struct device *dev, int sizeof_priv);
-diff --git a/drivers/net/can/m_can/m_can_platform.c b/drivers/net/can/m_can/m_can_platform.c
-index 51dd41dbf2c9a971295994946e190ec0187addd5..eaa76c98ad0c603ef9b9dc2b78863217d9c62d99 100644
---- a/drivers/net/can/m_can/m_can_platform.c
-+++ b/drivers/net/can/m_can/m_can_platform.c
-@@ -18,6 +18,10 @@ struct m_can_plat_priv {
- 	void __iomem *mram_base;
- };
- 
-+struct m_can_of_data {
-+	bool out_band_wakeup;
-+};
-+
- static inline struct m_can_plat_priv *cdev_to_priv(struct m_can_classdev *cdev)
- {
- 	return container_of(cdev, struct m_can_plat_priv, cdev);
-@@ -83,6 +87,7 @@ static int m_can_plat_probe(struct platform_device *pdev)
- 	void __iomem *addr;
- 	void __iomem *mram_addr;
- 	struct phy *transceiver;
-+	const struct m_can_of_data *of_data;
- 	int irq = 0, ret = 0;
- 
- 	mcan_class = m_can_class_allocate_dev(&pdev->dev,
-@@ -148,6 +153,9 @@ static int m_can_plat_probe(struct platform_device *pdev)
- 
- 	mcan_class->is_peripheral = false;
- 
-+	of_data = of_device_get_match_data(&pdev->dev);
-+	mcan_class->out_band_wakeup = of_data && of_data->out_band_wakeup;
-+
- 	platform_set_drvdata(pdev, mcan_class);
- 
- 	pm_runtime_enable(mcan_class->dev);
-@@ -218,8 +226,13 @@ static const struct dev_pm_ops m_can_pmops = {
- 	SET_SYSTEM_SLEEP_PM_OPS(m_can_suspend, m_can_resume)
- };
- 
-+static const struct m_can_of_data m_can_plat_am62 = {
-+	.out_band_wakeup = true,
-+};
-+
- static const struct of_device_id m_can_of_table[] = {
- 	{ .compatible = "bosch,m_can", .data = NULL },
-+	{ .compatible = "ti,am62-mcan", .data = &m_can_plat_am62 },
- 	{ /* sentinel */ }
- };
- MODULE_DEVICE_TABLE(of, m_can_of_table);
+Changes in v9:
+- Rebase to v7.4-rc3.
+- Link to v8: https://lore.kernel.org/all/20261001-temp-v8-0-489dd82e4b50@ti.com/
 
+Changes in v8:
+- Remove redundant error check before the logic to set out-of-band
+  wakeup.
+- Move m_can_of_data definition from m_can.h to m_can_platform.c since
+  the struct is only used in that file.
+- Link to v7: https://lore.kernel.org/r/20260924-temp-v7-0-f40defe5957f@ti.com
+
+Changes in v7:
+- Rebased on top of "can: m_can: Fix suspend deinit() error path" and 6c507ab36a83
+  ("can: m_can: Remove comma after sentinel-entry in match-table").
+- Link to v6: https://lore.kernel.org/r/20260915-temp-v6-0-ddf1411d63cc@ti.com
+
+Changes in v6:
+- Fix indentation for items under the compatible property in DT
+  bindings.
+- Link to v5: https://lore.kernel.org/r/20260912-temp-v5-0-2e3201c02109@ti.com
+
+Changes in v5:
+- Rename compatible string from "ti,am62-m_can" to "ti,am62-mcan".
+- Update dt binding to use "oneOf" with a fallback compatible chain instead of a flat "enum".
+- Rename "struct m_can_pdata" to "struct m_can_of_data".
+- Read match data at probe time and cache it in "m_can_classdev" instead of fetching it in suspend.
+- Add "out_band_wakeup" flag to "struct m_can_classdev".
+- Guard wakeup/sleep pinctrl selection in suspend with a return value check.
+- Link to v4: https://lore.kernel.org/r/20260902-temp-v4-0-3896f7d16ce8@ti.com
+
+Changes in v4:
+- Remove patch for "out-band-wakeup" property in dt binding.
+- Create "ti,am62-m_can" compatible in the dt binding and m_can driver.
+- Add "struct m_can_of_data" for compatible-specific data which keeps track
+  of "out_band_wakeup" flag.
+- Replace check "out-band-wakeup" dt property in the device driver upon
+  suspend with check for "out_band_wakeup" variable from the
+  "m_can_of_data".
+- Link to v3: https://lore.kernel.org/r/20260821-temp-v3-0-9ac1f8806929@ti.com
+
+Changes in v3:
+- Remove definition of "out-band-wakeup" property in dt binding.
+- Allow "out-band-wakeup" property in dt binding.
+- Link to v2: https://lore.kernel.org/r/20260820-temp-v2-0-dd3f8cacc15e@ti.com
+
+Changes in v2:
+- Create "out-band-wakeup" property in dt bindings.
+- Use "out-band-wakeup" property to set the out_band_wakeup flag upon
+  suspend.
+- Rebase to v7.2
+- Link to v1: https://lore.kernel.org/r/20260213-mcan-out-of-band-v1-1-af68d4c570b3@ti.com
+
+---
+Kendall Willis (2):
+      dt-bindings: can: m_can: add ti,am62-mcan compatible
+      can: m_can: add ti,am62-mcan compatible with out-of-band wakeup support
+
+ Documentation/devicetree/bindings/net/can/bosch,m_can.yaml |  6 +++++-
+ drivers/net/can/m_can/m_can.c                              |  6 +++++-
+ drivers/net/can/m_can/m_can.h                              |  2 ++
+ drivers/net/can/m_can/m_can_platform.c                     | 13 +++++++++++++
+ 4 files changed, 25 insertions(+), 2 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20260819-temp-93299bee27b7
+
+Best regards,
 -- 
-2.34.1
+Kendall Willis <k-willis@ti.com>
 
