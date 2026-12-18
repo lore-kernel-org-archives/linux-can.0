@@ -1,92 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797604353;
-	b=qldYs+zZQaAZmTk0wMAB+QjVeZvcSe5AEkb/KgwNVqVPu/aUyYWIBIyGkC09PtN8JpC7
-	 3mUFHfit6VpkbjoVhEyg2BZWxdWlm5D7AQM/FjAv5PzEqH8vf4c8ICtZvEx6AVSqEHI78
-	 qCm7GnVJUlGsqha9qOI/GELiNLOeK4EZ643F52XIJQMol29kL1V6/YoJorXHbPL5rt8go
-	 yRPPwFrS0qgHGn5gCm5uqOsub+Ot+a2X4y8nW6pOJFeogSUQ8tRPMU78mdwdugEflivAu
-	 RGwRWALMcwQOioHhvFABsSfKDaCjhKNsVND+H4QkmJhtUAXiYpcBX/h33uE3tshDkCA==
+	t=1797606165;
+	b=pWCSPjMsWB2ZIbUcbq1evrPiMS9IpzEHyJhfObIRdt8xZqV2ZPZkuUya7nXpALnjc1Vc
+	 8UZpwReCqdbdwwH33OM+OMtMXRNdQT++9wrZkanqWPZ1P1NHxGPtzuBxIDnkEThDAzp+m
+	 gmmYQ67UpAbKvdYaatDIr8ejK2Ev0Rx8fxilG1YdECpeR8JqlH8igGcfh6BM7UPGoirxj
+	 UZkLSZ0i4b9OxyKlITbHARHts3ycLS5HP/TJu61Xx9Q/qhfrfOpHTDfY2ECBo+kcB3/UU
+	 iNYQb2EdFY0zT3vKHaqdz23A+EwMzmWo+Nr41Kec3gX1UQDs2NyVfsL51grEzol3mWg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604353;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wMExr85Rk4TkiEF/gT9q/uUHkhtbUEgpbeceKf9uRPs=;
-	b=Hkov1ooa9k6jKMQyqymBB4lDNkha76nV6/vqUoY3o7PzC7TA0UMbGDAfQZBBTWDL5yOe
-	 k+uABmLv73Q9kf1lpZooeIGViuvjG8Slh0IXhWPX8qQLAB0wfhTz0tbdkgO8VDqQj4I7S
-	 AS5wbOsyCwZOWsNEL/Z/Uw/v15ohen0tW4XnBA+R/km5y7uFt0KI74PK5RsbSp1get1L1
-	 y73L071Z7yeB5b5MI5o0KGbEJKYj/HiGGsNjFPHAK/8lMTzX+US2E5x4I69IBATLdxV0O
-	 33o+gXQ5MFfSCzFTnrRHK/eu7OsS5DZAfLF0wHbFQCKO9x9mHEWB3bnhkPMA1bGLK7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606165;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=r3/xI9xTrg9H6K0uA1rv9iCeNKDY0d5sGKa+0mbmrLs=;
+	b=hBd1YSG23p8fuP64JfdK4c7BfPL3+0vBTCowypRNl0vokvOIke370AjnNXN4Wc735JrW
+	 kSjFpzLgVHLwG0ZNMW7HVDZHDItgw2/MsHXdyQrXefc5+pGR1pqaP87hP4Hg60iS7ko9c
+	 9iNpcVnaDR1TIJzOEhA+XOe72C5tHcD+Vwk57IOiT6SbBHFHVbCl97ptfc8/+vysmpfo9
+	 cp+b3/3NozX/9lQUsLC7N7FnTfR5Cfo45c82P1CQigddo9Fce/+/YHqTc72f9qRkUBI+u
+	 P/pjLJ3PlZHVYAHe9ZyfMvj3YVwdWpZ+ZAkIMHSybYaOKfAdcioCvjF+7XsC8yaF/Fg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QM7CXBWL;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=JBg7DdFv;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F10A606A32D;
-	Fri, 18 Dec 2026 14:32:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F10A606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12EC4606A336
+	for <linux-can@vger.kernel.org>; Fri, 18 Dec 2026 15:02:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12EC4606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QM7CXBWL
-Received: from pengutronix.de (p20030102af17cb00ce3a85e7338f6e9b.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:ce3a:85e7:338f:6e9b])
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=JBg7DdFv
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 6F794201223;
-	Fri, 18 Dec 2026 15:32:27 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9FF80200044;
+	Fri, 18 Dec 2026 16:02:37 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797604347;
+	s=20260414; t=1797606157;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=wMExr85Rk4TkiEF/gT9q/uUHkhtbUEgpbeceKf9uRPs=;
-	b=QM7CXBWLzK7WjY+WG6JjelepPLOcAYg0+l9CuDT84QIMLVKzAmippP1aZY7YUUfkI31unq
-	JnBHrYXph9W9V8YQsie3TmfARtX7SBDF6ZhVTRacDqeLxPG6AvWDkEUr0TGNCMn61lWP2j
-	Yc1dcJoAG/5LPRDyMTAk0DA94VQ9S7lKqZ8IkWurBwjN3zfae+T+Bok2CfFpS9rQ9dCdtA
-	MFX1QQxpGY9VMTDAdiZSz5or08t1bZze+JlAxRL8ATOZvi0NHno+3/cMM/kRUvn5K7OCf6
-	93Oq0rT0eZMuGcu5mDyN9dNyN+9bDlV/XFiNmA0AqEvMJw4TfYgvKjRGjIzsLg==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797604347; a=rsa-sha256;
+	bh=r3/xI9xTrg9H6K0uA1rv9iCeNKDY0d5sGKa+0mbmrLs=;
+	b=JBg7DdFvS6Y7I/H9UGxRvP6sjwuKocfd4m6HyX7bEfWPK6Tn5WR3IN8rmLHdHWp1W4L5LQ
+	+7KzTm2ucE/s/MwPF5pxwB9tqBHtgArbvFdpO+QqvX0Q0D27vjlz0sOLrsFo0VH2+KLqyc
+	HE1DPt+tQgeWFCqdw7KsSlo/pSnyw0wiC0a4a/dz33QjX1jpQwdqKNtBvsrtwIaYr+Wgd+
+	S/JLDdVBoq/aiGSHim5S99ixuv4nlg80R6dJI7dLZMalMHYOLZO5nEEjpnoAUJafNz1+55
+	//oAfnYvIFR6/47QJlKcGCPE057nsX7lyUEKBzKtDE+G7zv7WOtJ84ovG2nMbw==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797606157; a=rsa-sha256;
 	cv=none;
-	b=e3SzDM/bGBTIEc79qPHdePYo1Uhi39OuvmWXPbTBgoEMES4SY1PuOht2HGLP/DYRoCJ2Qt
-	cpVq79eYkHvTnTU0A0aZ1ssFGsDpx7et4IOr5pAVAfA0AyHz+TTUkQIHmDIaLgr663SUHu
-	2DdV+MJ/34ooAje1rSqvk0Tuyw+0V5ynA51koZiFVS8oQvCbwXyAFc2jBkKcHO/bO8q/s4
-	Xp46Xx7+1KzNPYAwi6kVK0cXjJE9H8NSlcgMvvJ3nHy54BZ5iDIqDdQQ2IQ6BUnj1abr3G
-	mE5/3+7GgIYp4d6tPg62mIJEUFkIA11kVI0Gs6ABmjAbhCY102JupgpNLH8itw==
+	b=C+k+KL78QZ/9RBHSAIgp/4/OrtW03m531aF7hRsayQVIlIXRQsj57+XVSOW7OvnGAX6aYo
+	cc+bTrBysHo4zrzkCcflRRp+yJzowuZ1f1Iu3xw5G3QltQ4a9EhE28/0MYUcuQ+F2zDXOf
+	18NI08TGzQjmmswoqGWHBRzrGd2hZq1I8Vbt4/XGvalczy/NmML3xLfUdWK89cMRkDIR3V
+	tWwoiHJrTCTtTRhCy65Rl0LVWKsfAPX6GODjmgsqAfsCdMuhPrPNS4BzcxlFVRgKf3r5x6
+	07iGdSFEywP6VMqf4Uk/6N/T47ljwTBlOBWrJcwlvnmn63Tp0mNE2oFX974CGA==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797604347;
+	s=20260414; t=1797606157;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=wMExr85Rk4TkiEF/gT9q/uUHkhtbUEgpbeceKf9uRPs=;
-	b=RkyLqoHaBmVx9j8ySV8oinLnMCDOM7BdTfC9e4JjVsq/019vI1xAOVKbLPxg9SPwlmezvx
-	3rdOiD2P5StRixNBWFwgzwpNqe676NLdKio85vXlbfasy1QpoYwfnWSUSP0o1f8ofqkfms
-	glKU0KCfjSLbYo/o0wcdtX4PHZEBLpsBGoRdFFmztQHXUSKuP1cqubJV+S5QblczT1geC2
-	Bv2BYIDH8eaAqaUOTmdZhaBCCZGqA0QG2NWQSa+k1soO/wEYms8Phkk/HZC01/rkiD3SSg
-	QHAmCqHbMckYaQ81NvueFo1QOVkziyD/WEDk9x4aathZBfYiK+auK329UYBzmA==
+	bh=r3/xI9xTrg9H6K0uA1rv9iCeNKDY0d5sGKa+0mbmrLs=;
+	b=Yd8FWfX37Gz6+8/Wr7Mo80ZDGfO9zw+H76yKmbPlcxYqJGAT9QF/bPyJV4+jwjWPB8fSjt
+	P31ae7zCbCjLX1Arypkp04+Rzo6w44BqluwTXJ4mV/CYlmCp4CdtYPI+7E/5PaLMAvdoWa
+	3+Nw4ZJbTA03wa6Q72RXqxrI9F7hPF5096iJ3eUszUawdZSHcvX6o8Zjigy8tGPrVATONN
+	zVk0xabGgOVRjfca5Rqm2YTZzIAqi/BiWZwu7fqzKadnt8w+kV2D6ZvNT7ZNo5tVGQMJ7l
+	62/PK9n1nIOBzN9PbdDnQ72HuPzFL4MQVXESHH1nRQ+LN5vhV9ermizRvHOEyQ==
+Date: Fri, 18 Dec 2026 16:02:37 +0100
 From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	linux-can@vger.kernel.org,
-	mailhol@kernel.org,
-	socketcan@hartkopp.net,
-	kernel@pengutronix.de,
-	Zhu Jun <zhujun2@cmss.chinamobile.com>,
-	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 8/8] can: gw: avoid losing statistics updates on concurrent receive
-Date: Fri, 18 Dec 2026 15:19:13 +0100
-Message-ID: <20261218143146.824403-9-mkl@pengutronix.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218143146.824403-1-mkl@pengutronix.de>
-References: <20261218143146.824403-1-mkl@pengutronix.de>
+To: sashiko-bot@kernel.org
+Cc: linux-can@vger.kernel.org, Oliver Hartkopp <socketcan@hartkopp.net>, 
+	Vincent Mailhol <mailhol@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>
+Subject: Re: [PATCH net-next 15/16] can: kvaser_usb: validate command format
+ before parsing in hydra receive path
+Message-ID: <20261218-ancient-influential-teal-4136b4-mkl@pengutronix.de>
+References: <20261218102036.781628-1-mkl@pengutronix.de>
+ <20261218102036.781628-16-mkl@pengutronix.de>
+ <sashiko-outbox-277847@kernel.org>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -96,157 +89,155 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="wp7zgyuhojhmt75t"
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-277847@kernel.org>
 
-From: Zhu Jun <zhujun2@cmss.chinamobile.com>
 
-can_can_gw_rcv() can run on multiple CPUs for the same gateway job. RCU
-protects the job's lifetime, but does not serialize its frame counters.
-Concurrent plain increments can lose updates, and netlink dumps race with
-the counter updates as well.
+--wp7zgyuhojhmt75t
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH net-next 15/16] can: kvaser_usb: validate command format
+ before parsing in hydra receive path
+MIME-Version: 1.0
 
-Use atomic counters for handled, dropped and deleted frames. Read each
-counter once into a u32 for the netlink dump, preserving the existing
-32-bit attributes and their wraparound behavior.
+On 18.12.2026 14:01:56, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] can: kvaser_usb: unratelimited dev_err() in hydra
+>   read_bulk_callback()
+> --
+>
+> commit 94e548de982c69746aaa1453884707c706920677
+> Author: Cen Zhang (Microsoft Security FORGE Labs) <cenzhang@linux.microso=
+ft.com>
+>
+> can: kvaser_usb: validate command format before parsing in hydra receive =
+path
+>
+> This commit adds receive-path command length and format validation for
+> Kvaser USB hydra devices in kvaser_usb_hydra_wait_cmd() and
+> kvaser_usb_hydra_read_bulk_callback() to reject malformed or undersized
+> extended commands.
+>
+> Link: https://patch.msgid.link/20260910135000.34796-1-cenzhang@linux.micr=
+osoft.com
+>
+> > diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c b/driver=
+s/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
+> > index 5b4c82bee084b..7274c10b978c1 100644
+> > --- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
+> > +++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
+>
+> [ ... ]
+>
+> > @@ -2091,27 +2168,61 @@ static void kvaser_usb_hydra_read_bulk_callback=
+(struct kvaser_usb *dev,
+> >  	spin_lock_irqsave(usb_rx_leftover_lock, irq_flags);
+> >  	usb_rx_leftover_len =3D card_data->usb_rx_leftover_len;
+> >  	if (usb_rx_leftover_len) {
+>
+> [ ... ]
+>
+> > +		err =3D kvaser_usb_hydra_cmd_size_rx(cmd, usb_rx_leftover_len,
+> > +						   &cmd_len);
+> > +		if (err || cmd_len < usb_rx_leftover_len) {
+> > +			dev_err(&dev->intf->dev, "Format error\n");
+> > +			card_data->usb_rx_leftover_len =3D 0;
+> > +			spin_unlock_irqrestore(usb_rx_leftover_lock, irq_flags);
+> > +			return;
+> > +		}
+>
+> [ ... ]
+>
+> >  		if (remaining_bytes + usb_rx_leftover_len =3D=3D cmd_len) {
+> > +			if (kvaser_usb_hydra_verify_cmd_size(cmd, cmd_len)) {
+> > +				dev_err(&dev->intf->dev, "Format error\n");
+> > +				card_data->usb_rx_leftover_len =3D 0;
+> > +				spin_unlock_irqrestore(usb_rx_leftover_lock, irq_flags);
+> > +				return;
+> > +			}
+> > +
+> >  			kvaser_usb_hydra_handle_cmd(dev, cmd);
+> >  			usb_rx_leftover_len =3D 0;
+> >  		} else {
+> > @@ -2123,11 +2234,17 @@ static void kvaser_usb_hydra_read_bulk_callback=
+(struct kvaser_usb *dev,
+> >  	spin_unlock_irqrestore(usb_rx_leftover_lock, irq_flags);
+> >
+> >  	while (pos < len) {
+> > +		int err;
+> > +
+> >  		cmd =3D buf + pos;
+> >
+> > -		cmd_len =3D kvaser_usb_hydra_cmd_size(cmd);
+> > +		err =3D kvaser_usb_hydra_cmd_size_rx(cmd, len - pos, &cmd_len);
+> > +		if (err && err !=3D -EAGAIN) {
+> > +			dev_err(&dev->intf->dev, "Format error\n");
+> > +			return;
+> > +		}
+> >
+> > -		if (pos + cmd_len > len) {
+> > +		if (err =3D=3D -EAGAIN || pos + cmd_len > len) {
+>
+> [ ... ]
+>
+> > @@ -2145,6 +2262,11 @@ static void kvaser_usb_hydra_read_bulk_callback(=
+struct kvaser_usb *dev,
+> >  			break;
+> >  		}
+> >
+> > +		if (kvaser_usb_hydra_verify_cmd_size(cmd, cmd_len)) {
+> > +			dev_err(&dev->intf->dev, "Format error\n");
+> > +			return;
+> > +		}
+> > +
+> >  		kvaser_usb_hydra_handle_cmd(dev, cmd);
+> >  		pos +=3D cmd_len;
+> >  	}
+>
+> [Severity: Medium]
+> Should these four new dev_err() calls use dev_err_ratelimited() instead?
+>
+> kvaser_usb_read_bulk_callback() invokes dev_read_bulk_callback() in atomic
+> URB completion context and unconditionally resubmits each RX URB via
+> usb_submit_urb().  A faulty or malicious USB device sending a stream of
+> malformed extended commands can flood the kernel log and console.
+>
+> The first two calls also log while holding usb_rx_leftover_lock with IRQs
+> disabled, risking IRQ-off stalls and softlockups on slow consoles.
+>
+> Both kvaser_usb_hydra_wait_cmd() and kvaser_usb_leaf_read_bulk_callback()
+> already use dev_err_ratelimited() for this message.  Unlocking
+> usb_rx_leftover_lock before logging would also avoid printing with IRQs
+> disabled.
 
-Signed-off-by: Zhu Jun <zhujun2@cmss.chinamobile.com>
-Reviewed-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Acked-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261111062907.16857-1-zhujun2@cmss.chinamobile.com
-[mkl: fix coding style]
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
----
- net/can/gw.c | 43 ++++++++++++++++++++++++-------------------
- 1 file changed, 24 insertions(+), 19 deletions(-)
+Good point.
 
-diff --git a/net/can/gw.c b/net/can/gw.c
-index a46f781aa67f..480ea95ae621 100644
---- a/net/can/gw.c
-+++ b/net/can/gw.c
-@@ -39,6 +39,7 @@
-  *
-  */
- 
-+#include <linux/atomic.h>
- #include <linux/module.h>
- #include <linux/init.h>
- #include <linux/types.h>
-@@ -129,9 +130,9 @@ struct can_can_gw {
- struct cgw_job {
- 	struct hlist_node list;
- 	struct rcu_head rcu;
--	u32 handled_frames;
--	u32 dropped_frames;
--	u32 deleted_frames;
-+	atomic_t handled_frames;
-+	atomic_t dropped_frames;
-+	atomic_t deleted_frames;
- 	struct cf_mod __rcu *cf_mod;
- 	union {
- 		/* CAN frame data source */
-@@ -484,12 +485,12 @@ static void can_can_gw_rcv(struct sk_buff *skb, void *data)
- 	 */
- 	if (csx->can_gw_hops >= max_hops) {
- 		/* indicate deleted frames due to misconfiguration */
--		gwj->deleted_frames++;
-+		atomic_inc(&gwj->deleted_frames);
- 		return;
- 	}
- 
- 	if (!(gwj->dst.dev->flags & IFF_UP)) {
--		gwj->dropped_frames++;
-+		atomic_inc(&gwj->dropped_frames);
- 		return;
- 	}
- 
-@@ -510,7 +511,7 @@ static void can_can_gw_rcv(struct sk_buff *skb, void *data)
- 		nskb = skb_clone(skb, GFP_ATOMIC);
- 
- 	if (!nskb) {
--		gwj->dropped_frames++;
-+		atomic_inc(&gwj->dropped_frames);
- 		return;
- 	}
- 
-@@ -521,7 +522,7 @@ static void can_can_gw_rcv(struct sk_buff *skb, void *data)
- 	ncsx = skb_ext_add(nskb, SKB_EXT_CAN);
- 	if (!ncsx) {
- 		kfree_skb(nskb);
--		gwj->dropped_frames++;
-+		atomic_inc(&gwj->dropped_frames);
- 		return;
- 	}
- 
-@@ -552,7 +553,7 @@ static void can_can_gw_rcv(struct sk_buff *skb, void *data)
- 		/* dlc may have changed, make sure it fits to the CAN frame */
- 		if (cf->len > max_len) {
- 			/* delete frame due to misconfiguration */
--			gwj->deleted_frames++;
-+			atomic_inc(&gwj->deleted_frames);
- 			kfree_skb(nskb);
- 			return;
- 		}
-@@ -571,9 +572,9 @@ static void can_can_gw_rcv(struct sk_buff *skb, void *data)
- 
- 	/* send to netdevice */
- 	if (can_send(nskb, gwj->flags & CGW_FLAGS_CAN_ECHO))
--		gwj->dropped_frames++;
-+		atomic_inc(&gwj->dropped_frames);
- 	else
--		gwj->handled_frames++;
-+		atomic_inc(&gwj->handled_frames);
- }
- 
- static inline int cgw_register_filter(struct net *net, struct cgw_job *gwj)
-@@ -637,6 +638,7 @@ static int cgw_notifier(struct notifier_block *nb,
- static int cgw_put_job(struct sk_buff *skb, struct cgw_job *gwj, int type,
- 		       u32 pid, u32 seq, int flags)
- {
-+	u32 handled, dropped, deleted;
- 	struct rtcanmsg *rtcan;
- 	struct nlmsghdr *nlh;
- 	struct cf_mod *mod;
-@@ -652,18 +654,21 @@ static int cgw_put_job(struct sk_buff *skb, struct cgw_job *gwj, int type,
- 
- 	/* add statistics if available */
- 
--	if (gwj->handled_frames) {
--		if (nla_put_u32(skb, CGW_HANDLED, gwj->handled_frames) < 0)
-+	handled = atomic_read(&gwj->handled_frames);
-+	if (handled) {
-+		if (nla_put_u32(skb, CGW_HANDLED, handled) < 0)
- 			goto cancel;
- 	}
- 
--	if (gwj->dropped_frames) {
--		if (nla_put_u32(skb, CGW_DROPPED, gwj->dropped_frames) < 0)
-+	dropped = atomic_read(&gwj->dropped_frames);
-+	if (dropped) {
-+		if (nla_put_u32(skb, CGW_DROPPED, dropped) < 0)
- 			goto cancel;
- 	}
- 
--	if (gwj->deleted_frames) {
--		if (nla_put_u32(skb, CGW_DELETED, gwj->deleted_frames) < 0)
-+	deleted = atomic_read(&gwj->deleted_frames);
-+	if (deleted) {
-+		if (nla_put_u32(skb, CGW_DELETED, deleted) < 0)
- 			goto cancel;
- 	}
- 
-@@ -1148,9 +1153,9 @@ static int cgw_create_job(struct sk_buff *skb,  struct nlmsghdr *nlh,
- 		goto out_free_cf;
- 	}
- 
--	gwj->handled_frames = 0;
--	gwj->dropped_frames = 0;
--	gwj->deleted_frames = 0;
-+	atomic_set(&gwj->handled_frames, 0);
-+	atomic_set(&gwj->dropped_frames, 0);
-+	atomic_set(&gwj->deleted_frames, 0);
- 	gwj->flags = r->flags;
- 	gwj->gwtype = r->gwtype;
- 	gwj->limit_hops = limhops;
--- 
-2.53.0
+I'll send an incremental patch to "net", probably next year, that
+converts to dev_err_ratelimited() and released the spinlock before
+printing the message.
 
+regards,
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--wp7zgyuhojhmt75t
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayVLBQAKCRDMOmT6rpmt
+0uSeAP93q1i9Cy7GKMPttV2/7+ZfM9t9J5MGZwDVUJvlz5U0sAEA6bHxNXoPfzn5
+0q9UIZ5kZ2OLjyWJ4Ko6Wf8mzQhXww8=
+=Ys9q
+-----END PGP SIGNATURE-----
+
+--wp7zgyuhojhmt75t--
