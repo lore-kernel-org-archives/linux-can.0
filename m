@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797589246;
-	b=HG9r9ylQLJOoOfXNwVsHNgFek7s2hgf7k6v57kRD/0Y9ETSp9weJvk+rny2FmLJ05I3r
-	 qWZiDdqfjtqRro7DQ6hRS29WQdayvUm6olgovR+fAe1iOFdSggIf0Ky3UKdqqQeeseBVs
-	 52grDe1BHlDyEe3iYVYsFAyGgxCOxKsaC4v2OoVqUdkjjHmhJeLnrwnBamohI8ahhDPgZ
-	 bcxN52DmeYH4gHeiPdGbGWsccYi5GZ1Uxn7u4TnRi44jv7hklPTW/iegZKSEdyiB4MQsm
-	 reELOj5688rbKIrjvoAv/xTTvdeFuBss0K3pSPI0LGxnXcUWM9NM4Hp0zIxN8dgOXOw==
+	b=2XlLIDC1QYVf7fz3OT7R4/f31P71nqrYuv/1V7BWpHjy3RvVFTqIgCYKp9AZIdtT1X/R
+	 CbWvW3IK45LrMkyPBkpdBSXCwRMhKnLfn0kMiGJpfCXMNffwBDXkY7kJjip59SwYjkiUg
+	 LzMXnpAI2SoVvGvEuwxvpYnvAO4Byg6oq3Tp2UAtH0dkZ4dTJhnl2osvGyNJHqhPjo8Xz
+	 2hR0hJ2HVRQJC7Fx4ucKuciNDw6oJOE59FShdqDvXkcEUtP4OR9SAC9F/LR9QCmM21nO2
+	 FNLXZH3qaYjTC3FuLk7n0Seagt8G8U8c1UNU98Tm0M3TLgPV59maP+2vfZxkk/PM/BA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797589246;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=e+u7aG9DjHUT5Ui0nlSVYaRxj4abs/7xdcOdBOFOGKw=;
-	b=BBxoWD2Wi2GzkqqDuhUaMk0taLULcahltBKu7XAPZrGYDBx/qkQrvcG8mVkrxlXM61Fh
-	 VuU9Vt2k6KgGPfRMIgS8uAAVMZvyUaKMpR99eK82PlLKx2Y1jukwSYJ3NMhNzgWnGlBWF
-	 tSyjBAt5nmeX93TZl2QpKgKSLykCihy6ldtJjzSgH5dgTOkDT7vMHMIIph9YABaMzBLnl
-	 n5Kc5no6ZmCrrNhRaC4R0mHxZuo2QSY6LTZfTuuAlV63SyUoAK7v/JudBkhOxSm/PaxwU
-	 +RrDSZyoeX4vSn9ll2zUAGZtKaihFdx56j/f2rcZXjZA2AWiXmJ179nHvg9QdMu5q3g==
+	bh=kh2jSWFC/sCOPvomdNnwSvkCANzTrmirqRbgjxtksIk=;
+	b=UTnKXpJWit6lVTqeKmpnhxYZVUG9OKdknLPPJKTvxPsG1lAdCfXsliaD8Zk+zA5LN/82
+	 iQ8rN7U0qfQU/Sr0jdxhgid3RM8iraFHpREXxZjmPUAu/st65a0+EGtYnGlPserSvhaWU
+	 1YkhiKlR1T4tTO++Ol8DjbCy1gEXTAQUz2j0n4uBNFPVqalZ5psITEBgdwMzbUQQVZ/FD
+	 uSG6ujT2Pe8TTXv0msqqmEZH5DaweS5+aI/qs51+W4IJkcrYxVbjAsgSGuYPNGCwwu8g3
+	 skc1gCnHFvBFPd6Dr1zIijyBgm9lsxFKb24DXQiMW4PUAPC98vBVnt+Z4GT2yl7T2cw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=aWxdvkJj;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=b0siEXkR;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 489EC606A32E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A44606A68F;
 	Fri, 18 Dec 2026 10:20:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 489EC606A32E
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48A44606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=aWxdvkJj
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=b0siEXkR
 Received: from pengutronix.de (p20030102af17cb00ce3a85e7338f6e9b.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:ce3a:85e7:338f:6e9b])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id B8963205AD5;
-	Fri, 18 Dec 2026 11:20:39 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 33890205BD1;
+	Fri, 18 Dec 2026 11:20:40 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797589239;
+	s=20260414; t=1797589240;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=e+u7aG9DjHUT5Ui0nlSVYaRxj4abs/7xdcOdBOFOGKw=;
-	b=aWxdvkJjyLeXKAt0qwuVHRqcBg0hlwuEVisntiMQpGZCm8FTNrMAczMeR7hblwUfMTO9DJ
-	iWN6nB4TM6nipKtJMwPZJl5qRH91ejLZp7Mp89FsYuLzz32/+9F1vpAKNyXMpdVU6eVj/v
-	wUCu8ff4ZMXR/Pt8OtC9+6RBNI2nXLiLz7vZjNmU+ztabJ2utqG3Godadf+Ms/du6prrnC
-	0ttqnis3MVgn3ZVa6vcpZTWIlE9fgchNOYCTmEC012FXXEhlpB0IQDOujHec5WGBp/oJtA
-	67sXPNAWULik7fO5K9XKa2unNIyoHeUliXS+G3FGapriImd6N6zVsFdFIx8baA==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797589239; a=rsa-sha256;
+	bh=kh2jSWFC/sCOPvomdNnwSvkCANzTrmirqRbgjxtksIk=;
+	b=b0siEXkRetr03LwY0x1Qyx6rudv1N4oPSwTcFgf/FoAu5cJR3spC1e1fXGMLlZNeUt1/ZF
+	GBDYCPpiDhJHAxTSVEf7+r+JJluHvJ/EEpUdaCyvBAaey9rL89vVc9ulTbfAyGfD/Jrxs4
+	4ySR3+ZERNEE+3LdX5qrC2x19d6S3bMrabC9LIy6IslzRFuq7x94V6H5bDj3kkUHVOYdLK
+	rnt1FRwF27ORYoAcuagdozNt0eUKjOOvbdSA0cenBbLYqRLk26Hj0sOuOWQuGejD2N2Fuv
+	1UryPoPUBzvkztWcm+clM6JilV+4gPwp5Az7ZibaMuSvhWteqRGul2DXeCC2EA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797589240; a=rsa-sha256;
 	cv=none;
-	b=fwKWAFCTkEiGOkoIjdS6rJKuYPZjIXQuZCs/grEYhn8uk7VXitehBJjepIMiXkcXBpgz3+
-	iPVcgfoQvc4y58/HhVF0FqLGoGu01zftZMFhaYbCWdKk3dbsdiNaZhOTI2T6FFd7PAa86r
-	nblHmqpDwmphjjuO+JQ08nr9lqPeyJg0zdz8UQrqfm0AxcELeRkd32JhALOPuP65H/vFCD
-	bGFSeJwDeXxx7wxHcSgd2KDjikrzX4boEuUaZMWIUy9sSKg4pq882HOuk/+I6rczRsLB5y
-	Xl4ggvo0y9VfXbAWIrvkC6rp2HXmRsig3LgqWSamMxkUJg6I3hJ2g3H0G7PFRg==
+	b=aKG0NBb9RwRbVvlwGsTnJ9pNLAVlO+R7E+x0f+GC5JkqFmZDD8ASe85XIgqeNE1OZ1AN6k
+	ywsPb6b9g8grL5e+Yv4t1GW6xITDVoXcCNyHj8MsjJSAe+/XuY6Rdf7Kt3y6ovdc7lcL+S
+	S9ghaFF+KByMs1XofO6tr9Sx14HgjsU9o6wuc1JWUJba0s9wi1wS+tTxOpsGZG06cIEyXd
+	kaOuTm9WhTe91gRzP5LviI34Zo3j9EYKT2U0sszGy+oE1GLa6DC5ISpQOvsyI+zd/9V8PQ
+	Tott4caFkRUpFYxG5hzIA46BMPAst+DZQ4vPK3RGS0xuXMFKyODQ9opRVoJ0mQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797589239;
+	s=20260414; t=1797589240;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=e+u7aG9DjHUT5Ui0nlSVYaRxj4abs/7xdcOdBOFOGKw=;
-	b=VBrL9u5K5Xm8o9CPDGwwi1jyBvnoMTkspDurrlr0HjQtnoDo0S0uhMasvmLi0lKDuE8kpR
-	TT4wX+7V/lJwdcsSjNMZ/UkJGQW0c9mGmqTBuijuZ9AJY1m7DI2LVzh8VaZ3E3ADebTYZG
-	Jdto4cEFymczllYM/WAsLZlS5TSxyZ0gptieBhv8lIyRGXyJLrEdhaz3gGZkPa9LbC0rXu
-	zbYJPu0xX//+AFyIZ6yQXETmjNLZddJgC7P4HdHMz1ceLaHP1TYjwq9LVPqcGdZW60bFvu
-	MjxADHwIXQKeh6Arj20nmce99AceGJ1BUIH6iUzbqIHiy1IEkwb1JqriS5WIKw==
+	bh=kh2jSWFC/sCOPvomdNnwSvkCANzTrmirqRbgjxtksIk=;
+	b=T1B46eaC5Drijs8LkjL6EAQywqQ/ROOsFoOBUugGbis/jwQ5nvOoB61svVHFMdDWZKbL/K
+	gRduGz/BAzHz5lx8ga0cO96uQt/xVlTxZZu9OLrXHAYYsi8lflvkqhWLB+5uv6dXPAqbDK
+	Rlrla9lYd8Qq2RSxbnhimpSZ8zVuaDUmOv5mp2LZxms1nV2N7uczXh2nnrQBe9bCaAUT4L
+	BMzgozN+zUB1WwAw4XsijG/0b+sUVamFp+lxckTFvJquEunnX4egMrcuuzq6uDYTYOpsHo
+	8kyJNULRZeRg4Q+uH0ReZOfKQ5rlg13wjkUYUGTQfVt1C62W23+XiquMCtGqRA==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -79,12 +79,11 @@ Cc: davem@davemloft.net,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
-	Wentao Liang <vulab@iscas.ac.cn>,
-	stable@vger.kernel.org,
+	Liu Changjie <liucj1228@outlook.com>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 05/16] can: flexcan: flexcan_setup_stop_mode_gpr: fix OF node reference leak
-Date: Fri, 18 Dec 2026 11:02:17 +0100
-Message-ID: <20261218102036.781628-6-mkl@pengutronix.de>
+Subject: [PATCH net-next 07/16] can: flexcan: use 32-bit writes to initialize ECC RAM
+Date: Fri, 18 Dec 2026 11:02:19 +0100
+Message-ID: <20261218102036.781628-8-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218102036.781628-1-mkl@pengutronix.de>
 References: <20261218102036.781628-1-mkl@pengutronix.de>
@@ -99,37 +98,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Wentao Liang <vulab@iscas.ac.cn>
+From: Liu Changjie <liucj1228@outlook.com>
 
-of_find_node_by_phandle() takes a reference on the GPR node and the error
-path releases it through out_put_nodeq. The success path returns before
-reaching that label, so the reference is leaked every time the stop mode is
-set up successfully, and the node can never be freed.
+FlexCAN has a 32-bit register interface. On RV64, memset_io() can
+issue 64-bit stores to aligned I/O ranges.
 
-Release the node reference before returning.
+Clear the ECC-protected RAM in 32-bit words using the driver's register
+accessor. Clear the second RAM window only when CAN FD is enabled.
 
-Fixes: e9f2a856e102 ("can: flexcan: fix an use-after-free in flexcan_setup_stop_mode()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-Link: https://patch.msgid.link/20260917095302.2145506-1-vulab@iscas.ac.cn
-[mkl: update Fixes: tag]
+Link: https://github.com/orangepi-xunlong/linux-orangepi/blob/ae9e974d3e19f460b6397bfe8f0f1417a073ce05/drivers/net/can/flexcan/flexcan-core.c#L1382
+Signed-off-by: Liu Changjie <liucj1228@outlook.com>
+Link: https://patch.msgid.link/CH5PR19MB997156112D17AF95FBA48512ACAC4C2@CH5PR19MB997156.namprd19.prod.outlook.com
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/flexcan/flexcan-core.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/can/flexcan/flexcan-core.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/flexcan/flexcan-core.c
-index e9b822678213..1411343d941d 100644
+index 1411343d941d..a7db17543b34 100644
 --- a/drivers/net/can/flexcan/flexcan-core.c
 +++ b/drivers/net/can/flexcan/flexcan-core.c
-@@ -1986,6 +1986,7 @@ static int flexcan_setup_stop_mode_gpr(struct platform_device *pdev)
- 		"gpr %s req_gpr=0x02%x req_bit=%u\n",
- 		gpr_np->full_name, priv->stm.req_gpr, priv->stm.req_bit);
+@@ -292,6 +292,8 @@ struct flexcan_regs {
+ };
  
-+	of_node_put(gpr_np);
- 	return 0;
+ static_assert(sizeof(struct flexcan_regs) ==  0x4 * 18 + 0xfb8);
++static_assert(IS_ALIGNED(sizeof_field(struct flexcan_regs, init), sizeof(u32)));
++static_assert(IS_ALIGNED(sizeof_field(struct flexcan_regs, init_fd), sizeof(u32)));
  
- out_put_node:
+ static const struct flexcan_devtype_data fsl_mcf5441x_devtype_data = {
+ 	.quirks = FLEXCAN_QUIRK_BROKEN_PERR_STATE |
+@@ -1354,6 +1356,13 @@ static void flexcan_set_bittiming(struct net_device *dev)
+ 		return flexcan_set_bittiming_ctrl(dev);
+ }
+ 
++static void flexcan_memset(const struct flexcan_priv *priv, void __iomem *addr,
++			   size_t size)
++{
++	for (size_t offset = 0; offset < size; offset += sizeof(u32))
++		priv->write(0, addr + offset);
++}
++
+ static void flexcan_ram_init(struct net_device *dev)
+ {
+ 	struct flexcan_priv *priv = netdev_priv(dev);
+@@ -1372,10 +1381,10 @@ static void flexcan_ram_init(struct net_device *dev)
+ 	reg_ctrl2 |= FLEXCAN_CTRL2_WRMFRZ;
+ 	priv->write(reg_ctrl2, &regs->ctrl2);
+ 
+-	memset_io(&regs->init, 0, sizeof(regs->init));
++	flexcan_memset(priv, &regs->init, sizeof(regs->init));
+ 
+ 	if (priv->can.ctrlmode & CAN_CTRLMODE_FD)
+-		memset_io(&regs->init_fd, 0, sizeof(regs->init_fd));
++		flexcan_memset(priv, &regs->init_fd, sizeof(regs->init_fd));
+ 
+ 	reg_ctrl2 &= ~FLEXCAN_CTRL2_WRMFRZ;
+ 	priv->write(reg_ctrl2, &regs->ctrl2);
 -- 
 2.53.0
 
