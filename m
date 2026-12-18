@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797589245;
-	b=l0QlzoBH/o4FwZVXc7h8z8AIE9z/b5kxOXeytaQV9PaNkVV3xBsga4yzFqAYc71FLHeo
-	 BKBpI++Y6RMsQivWFrA321iWLcGSg1fLF6bUlAsxguqQLYKGwQWdZQOJFsHfxQp7YhBYc
-	 CVjBe5bZxxSDepTQufr4Q5YdJGVhiG24dVCe54DvBK8Y0VKb8KpaQPN93CMsgB+Z5NZMk
-	 XVBb7UdGFPFQXFRDyG5IFeOSHMVCE8TRe6UH/bWQt/MzgiS6IaSCbwmjdwGBkZ5B1kbZg
-	 MjTHRcJVmwuM5JZNn0el3YecYtbDT57CsR3mmpy2Qmm2+El1zaTQjWi9DJmFp5zvwUQ==
+	t=1797589246;
+	b=EbjDcMhNzU37ReWlMkeUPs46kZl07YvhMO6tYidG2AbaAlql33ZRmmKMSMcz2xRWGLhw
+	 zpeOVBX5nbmON9AlQTdolP8HwI8Mk2i4V6uUTOVca3c19qlrJwbzxEsQpzhzHjvHChP2N
+	 pcH+RvXY0OTqhErMeG77JCRnNDU7b6HR+A1FXX53jJDxwPt7ycfMachDEqL6RcAdjayWS
+	 K1w4PO9ZrbSa8PqDAuF+XTXa7RedsakxR//wsA6f1dY4p50/zpQkeYRwbXUQ7Bu9dUBUY
+	 lb5AwlTIxeeDgl6aL04ikSlzQgJXT/KU9GEHBlmZ0ijPWpEJ0f22XcHk3b5Z8qCULpg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589245;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589246;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=0KwcBpgbkFN1O08T0p20mGvm4bq9PnwO5t5sEPDYySs=;
-	b=YIz8u3tASl85jcFYsH+KvSq/5GqRLdFdTPo7q0AbhAel6X4Mwrp0OfLVyHfEizy3Qg51
-	 skcwImcZ/glElPu9r7z8ctKo9q/Rog2Lze1JYQorxYhlIX3LHnRUEGnrvg4xqvwgAcSgf
-	 KHXKJ7kcASYsUgmI21uWhqrzZwv8OmotkZIdtWd2B55rS1StbZE0v0OSLKf4I9tW9wMn9
-	 sItPvuVahqK/hiMBKCGp5/GoTwmMM+NvlLEV6ANMgyy55lcNiYhmcLTmfiv8yqHYXP6Yj
-	 sgbdZRzsUzLV+jp1OD+ti4sLGfAKK4c4/LC90O9qcOXkco8bkTrumQ+yVzd8JjB7nQQ==
+	bh=75qZnV/eGotv3GhjYKvrC9akf/JWxWea4PYP90B0vY4=;
+	b=ZD/aKxNPz2Z+c5NnjDj8lkIKCBkwLUoDT312F8hFvB3cHVLeXqp633UDG32fYryLEn8n
+	 RpSa8frEZ2/e/a5xdNm974Do/Vb+IglPH6IoMXBypgTytPDAZ3ywveIRr9lSXVbnnlLQs
+	 8aaIvCeeZRkxQXuDiDe9Hqz3NBLMLL4V4cLLphWOAx1MpkloD1u0A74COVcFl8KOThBHf
+	 5yzlOd20lxFoG4XM+ygY6+x6TyG/T7ZO4elI9/Gtr0X6iUoeLHTX9hrO9R1qg3aV0KLy4
+	 TyxjlKpYKKPhMd4J5RGcdKIEPLHtvDftC13tAu2Q9XB5Ml/aoIeoURdxeoSK42x9xEg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=N+jqPUNc;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=AuvYUptL;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48A6B606A690;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B1CA606A33A;
 	Fri, 18 Dec 2026 10:20:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48A6B606A690
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B1CA606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=N+jqPUNc
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=AuvYUptL
 Received: from pengutronix.de (p20030102af17cb00ce3a85e7338f6e9b.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:ce3a:85e7:338f:6e9b])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 68036205BD2;
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CF657205BE0;
 	Fri, 18 Dec 2026 11:20:40 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1797589240;
@@ -43,19 +43,19 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=0KwcBpgbkFN1O08T0p20mGvm4bq9PnwO5t5sEPDYySs=;
-	b=N+jqPUNcW+QfKykxpYVykN1VgTmpFMe6axSztalFdeQ3f062jets9nu77F34kqN7fOeyo6
-	FCPDTSip7Qn5P4PVQBPPDQ5F2JzJjjzLrDw9+d7X8aTTBqjH8H3TnVNrFjdXtig9S0ePbA
-	wFdY3z9WkuJM06/e6JqbmJZJx/wTQ1WpJREP6PcRmtrnPamBf1Dufc8Xl+r8jnorRyKaRL
-	Cwb01m7e5Qx+YXlS1hGXh7fVJGckjz16pjS68MVQwjzywJLXIC7MgEvlTn8qxi+fEHo4bh
-	tmZT0W+bz740wYIefXVxqF1o6b+Qfndhxg/emgSbCXYmEA6vSvrI5hxYfC/F7A==
+	bh=75qZnV/eGotv3GhjYKvrC9akf/JWxWea4PYP90B0vY4=;
+	b=AuvYUptLKyo34gHdDtojquHjAdYFpa0+qjf/A5huZq7VUOG2XY0hgRap5bvrcecdfbHHku
+	AIJNcPZtzkFpMuC50/hsRrRyH2NIX41ejibQJEx/Rg+W+aQWOxSU/3s3YpzbuOTCKx6kyh
+	3K8cd0oom6fW+Z5LZcvEZnpkRKhCn/c1c87Zmhr/TSUVIMfhYT4CRN9GYmi+INQlFogldg
+	8m1gEfPTFnVytzmbcQlS5NI1434KfkjazcDg2+Dwsl7otGrP3bVIRjmnZkjTRVgL1fMzEH
+	Sheb+wlEIM3LCAvf3XNAUTrWpYACPwP809bZTAWQTp/+/DO7Ozyyz4qubBUVvw==
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797589240; a=rsa-sha256;
 	cv=none;
-	b=AzG8A5ttSjITHHgK3jZtlZL2JRvZA4KnKbDVx+2Vg3MCpbRwYRpSk4oi6fq+/itxJRtp59
-	VJfceLopKfngcf+LQVXogzYgNhBIjL0wQwhN0ZcIlSkfWmKV4GdKyz2Fi8q6EyOqqOhS6L
-	BnaNA/6vW9GP8x6H4JrNDFDV3mikeJ+MV8+5hIzLAyHkgJkVwXbSB1S3Uhh3bjvYg8xGH2
-	YyREAH15t6yDBDl/eFrHUTHC5/1nIK8NnlIjFv1gMCPxozEp3dyqYCH+vcLw9X30elN6h1
-	x/o2sKeiQGyDBvDqsrGb8N/4aYj8K2Nn/9rSzve1wXg8Y5fani9i3QzUrWFtDg==
+	b=XrwggxG0UOt7fHaNT/Mnu+ACxfiva8+ZM3TZ7aseDrvdYaQYfQjMHEQ1skwFY/P0WyutQo
+	YdvG1V7XUgqzQQBkuNThXyzxryXKlbeWrPsG2TkMARJpsOjmeDvUVEaSEo38d//ksG3MA3
+	E7OPfzPTk25T4rn/tNrFGBQiEtEKd9z2W9etkYmu+hee/MQNck24hUSmq9T7ZJ5DiDJXHV
+	tZ4cCQLlXD3TN7TBz2lCp5f7sCs5eTZK4Bb2wRlppjZ12RXc0OW0Y7SBOZarCDgAwuGLvK
+	i+TIA09XC8YnQTe3st3qj8F/EirgP+C0kU0VaC7jiT3HMk6hqf/dsrx6hoINLA==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
@@ -65,12 +65,12 @@ ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=0KwcBpgbkFN1O08T0p20mGvm4bq9PnwO5t5sEPDYySs=;
-	b=G1UeLqpX+vbZFfXBzf6CHuvpcz8kb1wnReMWCmSLMYlNsun2jYNiQKMvqk/w8U6FnLFHNj
-	yDZUv7f8C69lXI01XLL5padaiVjLa1UvXvwLb83j/1zSxgCdUNfvPbfIA9M05HTc4XXzB8
-	TieKDBSG8ykO1giFzYOVXY+GYf2yHEj/hKB1vqYTnyKIgZ8N8MMx/7AH3scWCoHfHM0kYH
-	DjrI661B3yxia+gO3DDwNnvvMT9HcU4pkEyFB0CaSlAfPkpHzCi0GKJELdxf+AKtb1NK5m
-	G6vbOZanX7rI2MPzp55WQA/ZOGwn1/kKo910R2i8kuKjJpFIZq7//lXJnE58CA==
+	bh=75qZnV/eGotv3GhjYKvrC9akf/JWxWea4PYP90B0vY4=;
+	b=DL7u/SveEqLQG1BmoRzauxqNywoR0Dsxl4gr8JLjQLZo37hlXsRl7X0sFs74DlE3OiIbNl
+	K6Vrq9zyiSjc+4qNWugp1I7+zyRlnvOI5CiSnr55pv24Hxsam7LekmJ5bjQ9dkWxX9F2Ew
+	+PJpa7okn8CrZ1turYTqDUoczat/bit2saJlwdlCWTsDNh7aYAE6Pj1Pz6gZl0ZtEzszY7
+	Yc5lwLEXXPYduGL2EPJbhy+hN6yZMZdS783NxLyOu4UgIvnw33gFq8TLPIDw1ypFW77V/I
+	unQYCLpgd11IIncf2qBXH65UHDOnIZxi24+pflJn/s3cqmyfPJ78kpdZ/WpPgw==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -79,11 +79,11 @@ Cc: davem@davemloft.net,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
-	Liu Changjie <liucj1228@outlook.com>,
+	Quchaosheng <quchaosheng000406@163.com>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 08/16] can: flexcan: add support for SpacemiT K1 CAN0
-Date: Fri, 18 Dec 2026 11:02:20 +0100
-Message-ID: <20261218102036.781628-9-mkl@pengutronix.de>
+Subject: [PATCH net-next 10/16] can: cc770: fix the clock divider check on the platform bus
+Date: Fri, 18 Dec 2026 11:02:22 +0100
+Message-ID: <20261218102036.781628-11-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218102036.781628-1-mkl@pengutronix.de>
 References: <20261218102036.781628-1-mkl@pengutronix.de>
@@ -98,77 +98,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Liu Changjie <liucj1228@outlook.com>
+From: Quchaosheng <quchaosheng000406@163.com>
 
-On K1, the RST bit in APBC_CAN_CLK_RST holds both the register interface
-and the CAN protocol engine in reset at power-on. Enabling the two clocks
-alone leaves the controller in reset.
+cc770_get_platform_data() tests priv->cpu_interface for CPUIF_DSC before
+assigning it from pdata->cir:
 
-Match the K1 controller and deassert the reset before register access.
-Request the line as optional so existing platforms without a reset line
-can continue to probe. The K1 binding requires a reset specifier.
+	priv->can.clock.freq = pdata->osc_freq;
+	if (priv->cpu_interface & CPUIF_DSC)
+		priv->can.clock.freq /= 2;
+	priv->clkout = pdata->cor;
+	priv->bus_config = pdata->bcr;
+	priv->cpu_interface = pdata->cir;
 
-Signed-off-by: Liu Changjie <liucj1228@outlook.com>
-Link: https://patch.msgid.link/CH5PR19MB997156B56002BD8BFD3AA70031AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com
+priv comes from alloc_cc770dev() -> alloc_candev() -> alloc_netdev_mqs(),
+which uses kvzalloc_flex(), so cpu_interface is still zero here and the
+test can never match.
+
+A board that sets CPUIF_DSC in pdata->cir therefore gets its system clock
+halved in the hardware but not in can.clock.freq, and the bit timing is
+computed from twice the real clock. The platform data example in the file
+header, .cir = 0x41, sets that bit.
+
+Assign pdata->cir before the test, as the ISA path in cc770_isa.c already
+does.
+
+This patch was created with LLM assistance.
+
+Fixes: e285e44d91fe ("can: cc770: add platform bus driver for the CC770 and AN82527")
+Signed-off-by: Quchaosheng <quchaosheng000406@163.com>
+Link: https://patch.msgid.link/20260917114311.534863-1-quchaosheng000406@163.com
+[mkl: convert Assisted-by: tag into prose]
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/flexcan/flexcan-core.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ drivers/net/can/cc770/cc770_platform.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/flexcan/flexcan-core.c
-index a7db17543b34..ee737d8bf5c6 100644
---- a/drivers/net/can/flexcan/flexcan-core.c
-+++ b/drivers/net/can/flexcan/flexcan-core.c
-@@ -31,6 +31,7 @@
- #include <linux/property.h>
- #include <linux/regmap.h>
- #include <linux/regulator/consumer.h>
-+#include <linux/reset.h>
+diff --git a/drivers/net/can/cc770/cc770_platform.c b/drivers/net/can/cc770/cc770_platform.c
+index c714a80ffd91..154d3346226f 100644
+--- a/drivers/net/can/cc770/cc770_platform.c
++++ b/drivers/net/can/cc770/cc770_platform.c
+@@ -137,11 +137,11 @@ static int cc770_get_platform_data(struct platform_device *pdev,
+ 	struct cc770_platform_data *pdata = dev_get_platdata(&pdev->dev);
  
- #include "flexcan.h"
+ 	priv->can.clock.freq = pdata->osc_freq;
++	priv->cpu_interface = pdata->cir;
+ 	if (priv->cpu_interface & CPUIF_DSC)
+ 		priv->can.clock.freq /= 2;
+ 	priv->clkout = pdata->cor;
+ 	priv->bus_config = pdata->bcr;
+-	priv->cpu_interface = pdata->cir;
  
-@@ -399,6 +400,14 @@ static const struct flexcan_devtype_data nxp_s32g2_devtype_data = {
- 		FLEXCAN_QUIRK_SECONDARY_MB_IRQ,
- };
- 
-+static const struct flexcan_devtype_data spacemit_k1_devtype_data = {
-+	.quirks = FLEXCAN_QUIRK_DISABLE_RXFG | FLEXCAN_QUIRK_ENABLE_EACEN_RRS |
-+		FLEXCAN_QUIRK_DISABLE_MECR | FLEXCAN_QUIRK_BROKEN_PERR_STATE |
-+		FLEXCAN_QUIRK_USE_RX_MAILBOX | FLEXCAN_QUIRK_SUPPORT_FD |
-+		FLEXCAN_QUIRK_SUPPORT_ECC | FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX |
-+		FLEXCAN_QUIRK_SUPPORT_RX_MAILBOX_RTR,
-+};
-+
- static const struct can_bittiming_const flexcan_bittiming_const = {
- 	.name = DRV_NAME,
- 	.tseg1_min = 4,
-@@ -2080,6 +2089,7 @@ static const struct of_device_id flexcan_of_match[] = {
- 	{ .compatible = "fsl,ls1021ar2-flexcan", .data = &fsl_ls1021a_r2_devtype_data, },
- 	{ .compatible = "fsl,lx2160ar1-flexcan", .data = &fsl_lx2160a_r1_devtype_data, },
- 	{ .compatible = "nxp,s32g2-flexcan", .data = &nxp_s32g2_devtype_data, },
-+	{ .compatible = "spacemit,k1-flexcan", .data = &spacemit_k1_devtype_data, },
- 	{ /* sentinel */ }
- };
- MODULE_DEVICE_TABLE(of, flexcan_of_match);
-@@ -2099,6 +2109,7 @@ static int flexcan_probe(struct platform_device *pdev)
- 	struct net_device *dev;
- 	struct flexcan_priv *priv;
- 	struct regulator *reg_xceiver;
-+	struct reset_control *rst;
- 	struct phy *transceiver;
- 	struct clk *clk_ipg = NULL, *clk_per = NULL;
- 	struct flexcan_regs __iomem *regs;
-@@ -2156,6 +2167,10 @@ static int flexcan_probe(struct platform_device *pdev)
- 	if (IS_ERR(regs))
- 		return PTR_ERR(regs);
- 
-+	rst = devm_reset_control_get_optional_exclusive_deasserted(&pdev->dev, NULL);
-+	if (IS_ERR(rst))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(rst), "failed to deassert reset\n");
-+
- 	devtype_data = device_get_match_data(&pdev->dev);
- 	if (!devtype_data)
- 		/*
+ 	return 0;
+ }
 -- 
 2.53.0
 
