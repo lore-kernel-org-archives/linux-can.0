@@ -1,56 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797607633;
-	b=mp9rDSB4G7bGg3CLTA3uO6gonEE7Bt4w/iIoBAojM6SCgJjACiyk49zhcdoxjG8Z7aO3
-	 sZTQHf5NnJt0wM65+KfPunkPjS160k3Fl4RcZrdnhRx7wMF2wPcwKNTCEwlo6UvWnH/CI
-	 ICFAsSkAPab3hem1l4De1Fg+h3za4G+Te09nQ5n1dYvj3Fkj84HuIDl/hYLTt5K2F9Kcw
-	 Iq0UMFaP2/Wqyjh0Xb2f8t7f/iL6Vch5nHkPqc2S+oQzKXMFR1kqdA9o86DQG5dKpvnTM
-	 QpbKzNEOhBzHYw80XOgU+52A651wFfnRgergSjMuSDF2tykbqPhfFJo8E0LXDmpBmCQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797607633;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PIS0Ncl14TFIZrCK8dbRyeUuTsf0mG8ePaYCI1pTh30=;
-	b=pk0ofBfKbETMeB8O8YFX7PFyzg5+Duf/e9Q/BkDwjZfqaNLrkMaLmNE2oujt1WXiJZ4t
-	 XNOWwhIHD1YdJKyj/q2LH8sJPZ0qUnIaVJ7iCxQXpwI/kbJY2VlEVSKkCejjsAmDy5jEL
-	 GI9iRTOhqpIVW96yGKLZoMHLcL6YQv/mqJFcUTJrwIR726dcCf2ud8ch9+PyWSgOAwgBZ
-	 93ww8/8ubHAKU91y0carWUp7pDYF+7vXnfF58gPWabHh8vx6W9kVXzHpDkK1VrR4CImhi
-	 X3fEiC/yK/jdFr8aIxqG5nycDsKQ5v7iwyyB9ML4isxZu308xnM2WSZPrrj9UYPZbyA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOL+M0CW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797607718;
+	b=vTM+dZ9Xv8N26625XHk+XGhuD9dPOyqFGOxS+74WuApYOGLPI0TqgXtcuHrzOSnEeLx/
+	 7HcAlutUDPdUY0PBxfLUXuecsZbn0s5ruc1+UStSJ12DK5t7FJHmwz5syutpFG5Y/LB6M
+	 cR07+GcGSK589sx0R778za8q3DkPstWn/vo7X9b9hk6fDDducFxMc3TWgRfXLzTn5k52M
+	 JEbVG+1TDxlQZ/L02AHXrkPQTLzf/dJCbZ8OIRqQw9/Q8QIyOMT26EJnxDCfclMdhLKzV
+	 ynf1jJytDuow17oUmYsf2YzWbYn8ASflqFu2Ll9lxlc+SWx4eoQ2/JLJHz3cQco/k2w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607718;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=bhXcMddhfc9TNc/Us8DUf7fV98dTgbXw90pglQr2oTQ=;
+	b=Mr0A8ks7yligWPTYXPynikCOyG5Z6/aHhCT5M8mvE/knrLuYUUnjDqsbx97dlUT5kl0A
+	 aCCtnIfvKoHb6FN+xdvDDapzxTT8LntTc6uCK/ik+ko+zYIuYkM9PO6+759GHhFSAIszU
+	 ypNgsjXiA7pa9xdl6sHVN81BfRHrmFM3QQG4My4rCmSyWkNjMxiaZD/NN0Oo7Mefby9Wm
+	 xNFdoPKKS8/iLoqzKbuRQ8de753wBpN+86GLxIxpi2UBQLSbpySIo4QKDX0RkpEVGL/F4
+	 F2cj1+aa9SRdJAR2mYswqmUnSXWKmPSljjuPBAAvJWgoZCZn0WKzZ97NghJhmWfHRBQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cer2G9Og;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBFE606A684
-	for <linux-can@vger.kernel.org>; Fri, 18 Dec 2026 15:27:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE4A606A68A
+	for <linux-can@vger.kernel.org>; Fri, 18 Dec 2026 15:28:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DE4A606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOL+M0CW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC25C1F000DD;
-	Fri, 18 Dec 2026 15:27:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797607633;
-	bh=PIS0Ncl14TFIZrCK8dbRyeUuTsf0mG8ePaYCI1pTh30=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lOL+M0CW4NlKmOa+M8lHEtBKzvIQvE7QAiEO50Vvuh2W80tcEcV1KfhqSDr0BGeIS
-	 qzhce8PKyy8ZW8tLqyXN0nfuWe97pEf0DVK7e/YmmywpCxjevZP16csH9VbN1B/crc
-	 mb69kdwrfKmzjaUuzFlYcWIwmDbJnA0FcQKrjUsnv1JvSTFG/uTQtAO19zur3bbjB3
-	 CPOgzWX6fz5c+oHlh8VjoV/pHyPWsC3mOZHVHQX334Dm6Tl9y/ONP4yCHsVDbhjCsH
-	 kLkzOA2lkRIyZAk85HW7QTBGbml0gpqKaP1kKqg2kti1yswPiTzHKEZ8qlthEDi8Pm
-	 iJ6sszEYor6nw==
-Message-ID: <sashiko-outbox-278015@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] can: j1939: fix "struct j1939_session" refcount leak
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Tetsuo Handa" <penguin-kernel@I-love.SAKURA.ne.jp>, linux-can@vger.kernel.org
-Cc: "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
- Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <e1aa7e61-188d-47d0-b0bc-9213130fb187@I-love.SAKURA.ne.jp>
-References: <e1aa7e61-188d-47d0-b0bc-9213130fb187@I-love.SAKURA.ne.jp>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cer2G9Og
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-91c847584b8so7821026d6.0
+        for <linux-can@vger.kernel.org>; Fri, 18 Dec 2026 07:28:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797607717; cv=none;
+        d=google.com; s=arc-20260327;
+        b=d/Z4cwjvXCRAd1Y0aRLqRO3qgoayLRKxXzGMqfkuBFS57HLpjf+uvJ1LCch0HlmLR+
+         4nrV/4b1HQPWY1iNNFWvxPWDd0NPFAppH28/KnWQJGeyiWO9l1LOJzMoLTuejyfUldCr
+         WS44CVyjYin9I81CkjQNu+zUDfWGQjMfsJd0hz87JYGtZl6fy9Sd8FbtRy007hg5l0na
+         e+h54RHoDKGgPVLkUAznLnhzgdlQ7LqBveSrQkfQB+wdB4jXh4HlPEo70d0x0Sj0DnAh
+         M2rUUZaJ3fsAB9oqdm5V5APjJt5BjAkRpOtGI0HVkMnSLC2lgHcjpSclRc2Oy8cTFx9O
+         05HA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=bhXcMddhfc9TNc/Us8DUf7fV98dTgbXw90pglQr2oTQ=;
+        fh=/FwEW3mvN2GX65sWhLk8sTCxUmiSCgTFp8FMbD8iYLg=;
+        b=BclsGizC+QwTMNoxvcd9smN56lJ/FHEY1bvopV/LPuObkH/ceOHJdFCIgs63AC9r6t
+         OvxOy/2MBjigUigS1UbENyApWlZ9MC2aTYE3MVLS+F+DtUOmsulsqXUgcmDtnFtx5u3x
+         IiDDSwyAZKAVFEF4cK16kg0dDOiltBh2FZ+rr/cNxWkB8kzjcUAebR/OeSjFYJLLlAgX
+         NP/mOpMn3wNl2Ll7lObjNgzST30B2IfvHUvkWbJDEy2+tfKHFjbPd8xyQWW7sj3dLjtb
+         l8GzbcIs/aYgxLj5PN5kmJzN+FlcoxadQf6LRSsV30FtSvA5aHXan+es4ZB0dsKx/hCq
+         QhpQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797607717; x=1798212517; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=bhXcMddhfc9TNc/Us8DUf7fV98dTgbXw90pglQr2oTQ=;
+        b=cer2G9OgJVQ6FN1RPZBDf7RFM+uWjhBzj07Wb+HyR3DYqImT+qm4hBgLTn9h2XnOeS
+         ujsoySIoOMWGoG2gtN5xRKy6bmjalxSzeReUDcat3s6Cp2ucd94lqyILJsyW1POz2nTR
+         6wLNKU338593Ycrj9X08ox7rWoW0SELiR+dZMdefv0uLsrrhBMp+DSGZzob5XOW1OO9q
+         zl5ys71fQTbXWCgO5/Gw/WdK1V3Nb9bKatUHOGXNY00vf3dv7BQ7IJQMvKrdMgZ8JaYl
+         t7iishn17sUTPX2n9QDN6UoXohLWOBaT8pFqehALO/CPdsAB+EN2gUU68pQ93h8Mzr4S
+         JOaw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797607717; x=1798212517;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bhXcMddhfc9TNc/Us8DUf7fV98dTgbXw90pglQr2oTQ=;
+        b=YzjvaQsQh8yDMWVkbQoaoAomr9MXjVjUonGjp3AVbXYkHCQ9scOex0aOapi8okZ0R7
+         +k2Mg0JtGDFyu/kj3idNX1asFhIlxtrxFvpOZYpThXjqrwKlGtxdhP0dNp8ZhzzBJyGX
+         ohs2TNdVLGgSSJx/EgBF2HjNXyKlLy4o5BPUQfJzmSbIWFdkAA82xl9EaVO0vT2VM5Kv
+         O/R2Ux3ToeEoGfGm0IRlVTrE4HO5w0baHCYG2dDff9y6prXsMrg/ujvT9kz2dU7FmVX6
+         zjZ/keABWsjZ0E4rm0Xqmwa1oe7M2Nt9nBSKeEUwMWr7fFSc0I9XsBEu8dI5M2E4mvlL
+         Us2Q==
+X-Forwarded-Encrypted: i=1; AL+hErFdWyRFxM02EsMCo/aLffxvFsYxxpcKRnxiUwWt3EH48mnt1/26bbsRv+hj+73dI0P9REU4kLyO0AE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGklqdsf6tIv2PBmYOv5OjMz6Lb5SZJPJ9KWN4oP3XDzOWZ1Dt
+	K5jd1TZ5fuevAgQx+ncs1JTmHrlS4LF3MDGCgykj8ffjOI4lHxzIaVE8zUbRSizhuPRAxwwDuup
+	R9sFspGHAaMes1O/XtYjJbEZuaD7Oyfg=
+X-Gm-Gg: AZFdTZc9MOT5v9QUYwUaxOTqtIPEwbHNuCdHY9ftKuYLcas0DbPYs/RNzJqR9KJoAEP
+	g85RXuB9mqd8Las2BGyDvf09WAoXeH4I6BERfciLR26AMc5qWxwF+BIwIghD2u3pc2Y4ewz8YTw
+	f4wu01r/bOI4NPunU6cTeM5HA6Rk5QU2uw1HshXoPw0XDXgGYkuhqr0I74lUDMwGzb2y50+o61I
+	iMadnnaibOd2mYmKb7NFV5thY9CkKHEQPY9m7Vl0lhcXanihwoxJB6KzLm7bcWfOhidYtEN8CrG
+	LIpQlmiBCxEbFgYgDZkrqdISd2VBM6EjhO+hmGISu1hJ8ThZ66iSYLfGuygZI6dKAoinBVrsFH3
+	JRsoodgJeHJWIyam+RP4kCWlYLPl6YQhzqc9Ipc8EduoQAP1fhAC0tjKp1wI=
+X-Received: by 2002:a05:6214:f64:b0:923:c1b3:f9bc with SMTP id
+ 6a1803df08f44-92469a0b0aemr4140706d6.19.1797607717072; Fri, 18 Dec 2026
+ 07:28:37 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 18 Dec 2026 07:28:35 -0800
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 18 Dec 2026 07:28:18 -0800
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -60,145 +107,50 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 15:27:12 +0000
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Fri, 18 Dec 2026 07:28:02 -0800
+In-Reply-To: <179756854528.3144.17912419392224309999@kernel.org>
+References: <20261216151816.29692-3-samsun1006219@gmail.com> <179756854528.3144.17912419392224309999@kernel.org>
+From: Yue Sun <samsun1006219@gmail.com>
+Date: Fri, 18 Dec 2026 07:28:35 -0800
+X-Gm-Features: Aa3M54q0D0IBacdCTCqoN03vF-KGh9zoBau-kVQwHEOq2Aj7dUjgkZQC1_OwJCw
+Message-ID: <CAEkJfYNexwUD9ckjtSgas0yeqJOj64j3Yt6_0ptM2J=bSPnrrQ@mail.gmail.com>
+Subject: Re: [RFC net 2/4] net: rtnetlink: Check request credentials in
+ cross-netns newlink/changelink
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, willemb@google.com, andrew+netdev@lunn.ch, 
+	netdev@vger.kernel.org, linux-rdma@vger.kernel.org, linux-can@vger.kernel.org, 
+	bpf@vger.kernel.org, bridge@lists.linux.dev, ipsec@lists.linux.dev, 
+	jgg@ziepe.ca, leon@kernel.org, jv@jvosburgh.net, mkl@pengutronix.de, 
+	mailhol@kernel.org, subash.a.kasiviswanathan@oss.qualcomm.com, 
+	sean.tranchetti@oss.qualcomm.com, sd@queasysnail.net, daniel@iogearbox.net, 
+	razor@blackwall.org, idosch@nvidia.com, olteanv@gmail.com, dsahern@kernel.org, 
+	steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
+	maoyixie.tju@gmail.com, xmei5@asu.edu
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] can: j1939: non-atomic hrtimer cancel/start still leaks session
-  refs
-- [High] can: j1939: hrtimer_try_to_cancel() leaks refs when timer
-  callback runs
-- [High] can: j1939: j1939_tp_rxtimer() double-cancels WAITING_ABORT
-  session
---
+> Could the skb be passed through do_set_master() to the rmnet callbacks?
 
-commit cf69b0268eaef6e4c5cd2379f6300a3b76554917
-Author: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+Passing the skb to do_set_master() alone wouldn't be enough. Neither
+ndo_add_slave nor ndo_del_slave takes an skb.
 
-can: j1939: fix "struct j1939_session" refcount leak
+> If not, could the commit message, and the new comment above
+> rtnl_dev_link_net_capable(), describe these NULL callers as reachable from
+> userspace rather than as in-kernel callers?
 
-This commit replaces open-coded j1939_session_txtimer_cancel() and
-j1939_session_rxtimer_cancel() calls with an inline
-hrtimer_try_to_cancel(), hrtimer_start(), and conditional
-j1939_session_put() sequence inside j1939_tp_schedule_txtimer() and
-j1939_tp_set_rxtimeout().
+Yes. Userspace can reach the RMNET bridge callbacks via IFLA_MASTER.
+A NULL skb only tells us that the callback lacks the request context.
+I'll clarify this in the commit message and the helper comment.
 
-> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-> index fa30273df3263..d040138fdaf3c 100644
-> --- a/net/can/j1939/transport.c
-> +++ b/net/can/j1939/transport.c
-> @@ -716,18 +716,27 @@ static int j1939_xtp_tx_abort(struct j1939_priv *pr=
-iv,
-> =20
->  void j1939_tp_schedule_txtimer(struct j1939_session *session, int msec)
->  {
-> +	int ret;
-> +
->  	j1939_session_get(session);
-> +	ret =3D hrtimer_try_to_cancel(&session->txtimer);
->  	hrtimer_start(&session->txtimer, ms_to_ktime(msec),
->  		      HRTIMER_MODE_REL_SOFT);
-> +	if (ret =3D=3D 1)
-> +		j1939_session_put(session);
->  }
+This series leaves the existing RMNET bridge checks in place. The
+tests described in the cover letter didn't exercise those callbacks.
 
-[Severity: High]
-Can concurrent callers still leak a struct j1939_session reference here
-and in j1939_tp_set_rxtimeout()?
+I'd prefer to handle the slave callbacks in a separate follow-up to
+keep this series focused on rtnl_link_ops. Would that split work for
+the maintainers?
 
-hrtimer_try_to_cancel() and hrtimer_start() acquire the hrtimer base lock
-separately, and hrtimer_start() returns void while silently replacing an
-already-enqueued timer in __hrtimer_start_range_ns().  When two RX
-softirqs race under rcu_read_lock(), neither sees ret =3D=3D 1:
+Thanks,
+Yue
 
-CPU0                              CPU1
-j1939_tp_schedule_txtimer()       j1939_tp_schedule_txtimer()
-  j1939_session_get(session)
-  hrtimer_try_to_cancel() -> 0
-                                    j1939_session_get(session)
-                                    hrtimer_try_to_cancel() -> 0
-  hrtimer_start(...)
-                                    hrtimer_start(...)  <-- overwrites timer
-
-Neither CPU calls j1939_session_put(session), while only one timer
-remains enqueued.  The same leak happens when the timer starts active
-(one CPU cancels and puts, the other sees ret =3D=3D 0 and overwrites the
-newly armed timer).  Each leaked session keeps priv->ndev pinned via
-session->priv_dev_tracker, hanging unregister_netdevice().
-
->  static inline void j1939_tp_set_rxtimeout(struct j1939_session *session,
->  					  int msec)
->  {
-> -	j1939_session_rxtimer_cancel(session);
-> +	int ret;
-> +
->  	j1939_session_get(session);
-> +	ret =3D hrtimer_try_to_cancel(&session->rxtimer);
->  	hrtimer_start(&session->rxtimer, ms_to_ktime(msec),
->  		      HRTIMER_MODE_REL_SOFT);
-> +	if (ret =3D=3D 1)
-> +		j1939_session_put(session);
->  }
-
-[Severity: High]
-Does switching from blocking hrtimer_cancel() to hrtimer_try_to_cancel()
-introduce a regression when the timer callback is already running?
-
-hrtimer_try_to_cancel() skips remove_hrtimer() and returns -1 whenever
-hrtimer_callback_running(timer) is true, even if the timer has already
-been re-enqueued.  j1939_tp_set_rxtimeout() can now run concurrently with
-j1939_tp_rxtimer(), which still calls j1939_session_get() and a bare
-hrtimer_start() for the abort timeout:
-
-CPU0 (j1939_tp_rxtimer)           CPU1 (j1939_tp_set_rxtimeout)
-  j1939_session_get(session)
-  hrtimer_start(&rxtimer, ...)
-                                    j1939_session_get(session)
-                                    hrtimer_try_to_cancel() -> -1
-                                    hrtimer_start(&rxtimer, ...)
-                                      <-- overwrites abort timer, leaks ref
-  j1939_sk_errqueue(...)
-  j1939_session_put(session)
-
-The reverse ordering also leaks a reference when j1939_tp_rxtimer()
-overwrites a timer just armed by j1939_tp_set_rxtimeout().  Removing
-j1939_session_txtimer_cancel() in j1939_xtp_rx_cts_one() and
-j1939_xtp_rx_rts() causes the same leak on txtimer when
-j1939_tp_txtimer() re-arms itself (for example on -ENOBUFS retry) while
-an RX handler calls j1939_tp_schedule_txtimer(), leaving priv->ndev
-pinned on teardown.
-
-[Severity: High]
-With j1939_tp_set_rxtimeout() no longer waiting for j1939_tp_rxtimer() to
-finish, can j1939_tp_rxtimer() now double-cancel a session that
-j1939_session_cancel() already moved to J1939_SESSION_WAITING_ABORT?
-
-Previously j1939_session_cancel() blocked in
-hrtimer_cancel(&session->rxtimer) while holding active_session_list_lock.
-Now it can arm rxtimer, update session->state, and drop the lock while
-j1939_tp_rxtimer() is waiting on active_session_list_lock:
-
-CPU0 (j1939_tp_rxtimer)           CPU1 (j1939_session_cancel)
-  state =3D=3D WAITING_ABORT -> false
-                                    j1939_session_list_lock()
-                                    j1939_tp_set_rxtimeout()
-                                      hrtimer_start(&rxtimer, ...)
-                                    __j1939_session_cancel()
-                                      state =3D WAITING_ABORT
-                                    j1939_session_list_unlock()
-  j1939_session_list_lock()
-  state < ACTIVE_MAX -> true
-  j1939_session_get(session)
-  hrtimer_start(&rxtimer, ...)      <-- overwrites timer, leaks ref
-  __j1939_session_cancel(...)       <-- duplicate abort, clobbers err
-
-Because J1939_SESSION_WAITING_ABORT is less than
-J1939_SESSION_ACTIVE_MAX, j1939_tp_rxtimer() re-enters
-__j1939_session_cancel(), leaking CPU1's session reference (pinning
-priv->ndev), overwriting session->err, and sending a duplicate abort
-frame.  Checking session->state < J1939_SESSION_WAITING_ABORT in
-j1939_tp_rxtimer(), matching j1939_session_cancel(), would prevent this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/e1aa7e61-188d-47d0-=
-b0bc-9213130fb187@I-love.SAKURA.ne.jp?part=3D1
+pw-bot: cr
