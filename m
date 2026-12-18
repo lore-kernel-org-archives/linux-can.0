@@ -1,76 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797589246;
-	b=g5uzjYlYtdI8+LV47simU5AHxuzYdimxW+A4vYuzdh5e2byamv12O9lDl/p7PoymEtNa
-	 uHWZYIWk9xhzvZY/NGK9BUW9iewUdQJGc1+rT2uVhTnARSV2yJX3jvJx4cTGMdkv9t7pk
-	 wA1SK1wY7TgoE9R+cf+E+BrsbqpeGNu5pdPKjrLOtG4P+14dta4CBXxIKJeCGfdW2ZEsT
-	 BN273l2q8NxKDALXnSooYMe1ZbwUQPUa+d5m1CSaq+yeMo2FBLYcjznBxtE29skIyH5y2
-	 CO5Dhyvi4Ig92LYVTCfGQMDaAuCPXYUT9WnO+tB3vM0Cv/FTwSpl91V/Yq7ngQ8UAww==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797589248;
+	b=E+qgDk19VTp7NQs+1QsoHnqxIxc82LTn+LnkITbxFV2qvOSo7BmkJN2VsPhK9cwuKXqe
+	 b2Qwt/Kt+K607DGAUIXnj113rZIbL7ERszeKl2s/bU/9Tn2fZDbkdzvSsuZQbY9i+0MEe
+	 QEhprLlRate3ntYCM8vmvTJh90+s6JhZ1BBy54ENRDKKvK533pLFvFKoJkmGYeKHYluqu
+	 y9dLOZY7GFTvlp4w0XDQ2FdWFxIvkaq20oEHVTDqeZBS6IFz2//0RZKTpDXkOajH2kilw
+	 9BHsI74Ewf9da2nwxyKQ+yCaINebCu/8AvZrfLwZR/2YC+cv5MCX5Fd2LwbMLaqe06A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589248;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XVfaiHfN1z0sLsRST89F+gSzK1DVg/e0PZJQCFq2CAk=;
-	b=M1SLILCaHybggehe1w280hzl1yjrpXPqhkeFTakiieJsmsgq8VYql8e/UXhgSxHyYedA
-	 inYAPChlVZhon95Yy28+NK66odYWfvofTfiDrK50GUOQ2UZ1d/njFyrtZvV+fDK6GjhHM
-	 sQGjFUmWe226FwE0/Ge3Dcg6bPGscJY+rhAkPU5BorZr3CpbvgC5xAdCPnzmGH0b1yoCh
-	 1tUx3g3XDPrzZXNDizXHc0LdARBQZKWd65yfAsdqTrxqHu/t0EM2brYw5UaG19FfpF9wC
-	 tNH5cQ/byYjFW9d/LjIdGv2XdcC2STWISV1nJfNQ03KJzgwx0kYvMQpbfcNOHi0cc9g==
+	bh=XwNRY9rQPeokRZ7duDQFczVZ3KSjd6cROcNMFPmAhfg=;
+	b=azwIIFG4X435Pv1a9utbWf7MMw9OqR9ZHn1RzZSTrhNI0UyqWE8TNLBzVODBXN+YhTIH
+	 1TOz/uY/vhswYNWIMBrwXTKt4vKkIVwpuRFnnRp1QARCrPCHHjT1XcKRBRJDdlH6flTNU
+	 S7ICkLZZJ9SRJdcT/GWFn9DQoH2eSkLN2zilQBh/X0l/3skg+XSBOME4Kq2uZrY0ppICF
+	 7FPgTRgoXqO0imqHVkrfqnGqeIfvqQg3IZiTxDQSx4Od64YqTQLJ6XDEuR4nRD2EXn6hj
+	 EAcCnOPNfL5JPudf//4eiH52V5PfFCGiusON+MsOcW2eH0OAxRVJV5Tc4zC8TSthHQw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ebLCaqQW;
-	arc=fail smtp.remote-ip=185.203.200.13
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=hIsPIwtW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFDD6606A339;
-	Fri, 18 Dec 2026 10:20:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFDD6606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A915A606A68D;
+	Fri, 18 Dec 2026 10:20:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A915A606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ebLCaqQW
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=hIsPIwtW
 Received: from pengutronix.de (p20030102af17cb00ce3a85e7338f6e9b.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:ce3a:85e7:338f:6e9b])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 55AA0205C52;
-	Fri, 18 Dec 2026 11:20:41 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 81918205C9C;
+	Fri, 18 Dec 2026 11:20:42 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797589241;
+	s=20260414; t=1797589242;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=XVfaiHfN1z0sLsRST89F+gSzK1DVg/e0PZJQCFq2CAk=;
-	b=ebLCaqQWRPpy9B4iEUMbewJ1pJg7SU1grg+w8PxteA+chJ9dFe6zwroH7LTcvBOs6MSBjN
-	+7NlPY3Zkoy51vIfV++pnwMsMbSd/RFauTefRPKmM1EsesD1a5fxSstiaPOitBtEmm0skN
-	luyDruBOUOWdRIewxIB3QJTsaLM7BmyTafQXP3hdCngIkgXzXEGNND69NV20/+1CpypZMQ
-	BF1/yot7i8Exni8mM88tdliPjG/hJ2FZtshktjH53Z4F78tT2KOJGOV3d7xYezOwuPI5po
-	WcH1ldgq+JDEpuVkIHGw9aP3Z6h3FSKPiIceRczv3n6LiveqzX6XudLVLBtqxg==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797589241; a=rsa-sha256;
+	bh=XwNRY9rQPeokRZ7duDQFczVZ3KSjd6cROcNMFPmAhfg=;
+	b=hIsPIwtW5aGz3wOwkEdULi37wcMe5rz6q+FBeCMwMf46PlbpxOQVJSElksZbWMR9pq1/1t
+	DvGo69h0tYXT0NuacwfBXucCf+3aedmiOdfmKkXTjezLdiepVADVrpjw/2FdefykkSSlUz
+	vrwv2CRMKEzv70OP1jc6xA+0CP8tlIHMcrFlOfhaHFO3lEYBLBkkP+PVLYP5gvICtrcCjJ
+	Fg5wScFg4cxBy/OU76JcpNlzMMlWls3rXtvWImYd4hem85Iqvz3CkE54kYC98aQQ7IKjUg
+	2gIWuBRZaFmalCYCaLvOcSi9cX1hwYUBi3wWQpyQutEHoJZSz3x+FCUaIFRrOw==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797589242; a=rsa-sha256;
 	cv=none;
-	b=V3bx9dbqGSZ4xyfhbeVOrLvv8pZx3O1oqhxSBQufQIkNy600qDiVP9GApIDx3Mco6dSz1S
-	bVmRLTE2ilaRkPDyW9AH/WG/QR8zUwbmqJTnYVo/o9lGLp9/gzm8jugHJ/cgIb/gX55HCP
-	s4waC80c5e3+sRtzxJO0CIHfBuquyQPJYX/fqO2vsCSDJRhI2jEpdKDg0UYgl/YGsBCggN
-	F1BfhbVqrFab5LbSmxxY9+snEkxkMonLVEFaDqG2aaQJOmL6vmDj0S3xF4Lxucn42/57/v
-	RJPzejQJDoPYq4YXnImudu773X7RJBtvgIfx/qdtZ2XDvQwEc2pkdkgDoiNMEA==
+	b=M1TlU4PT/tUFafnd03Gp2QeeV6LrZ9qd1URAToaQTu3FUUcgRjlu7xmSbmXUHiTvw/z9oi
+	bdwLlBlYgXnEQl/Wt2Vcfk9mrPLe9DDPy9RHByOHZylyylXKwIRmJ+0dXqC/OPPba5N+h3
+	GXMZ8a0+wtnbK9C8BvDPbp4db4RVF2rsWmlZPogzw5Lu8hkEYuIJ4CRKb/+6OEZiN9yukU
+	xAJPKa5iXp0zEy999P500rVLtJwms04yjkVzoD5dGkNd/ryXuZr32QCmDV4QwEPGt1b+7q
+	NG8V9+oZ3zFodfCtShZFIl8yfTAuj0l/Kz6BVtqVQ15tONPFshdEmUHeTQmbmQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797589241;
+	s=20260414; t=1797589242;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=XVfaiHfN1z0sLsRST89F+gSzK1DVg/e0PZJQCFq2CAk=;
-	b=Pau6znwJyM3rWkM8DsBmOoeofz+hrP6pHsHNJr81SzvRxj9SG39wk4XVmuPTwDZ0/WREpU
-	g89IWb/r7PzX426giAuKinOjVX4FVBWyoJyo6b+jz5RgV7jk4nnmgIdcxNYIFduB0Xhdfm
-	di1hlirIBJh9S7NlndcZc4aqJU+bNIdLBg8L52HYgXS/o8KpgY8xhO86zCugyOMx8JutF+
-	ZvDNLZMMx5H2yqwjw41/chPaxXH30ra72qkV/+1W6vLtlzruzLeDJ55FJpOJ6dkaXRfruM
-	ukBp/a9CJJFTDHviZXEWPKvYT2dRIW+3gC/Z5WoWTsdtxDJv+8phL3nE/ls55Q==
+	bh=XwNRY9rQPeokRZ7duDQFczVZ3KSjd6cROcNMFPmAhfg=;
+	b=IOeMhXAefXDibe6GnBd0Q2nxBhBzzgHMRcxa80kgOjTg7pu5EgnEfztG9gxu4V0eAyonKV
+	S7/IFKNBVNDtBP7kjcDzXp9o9nASsBDvmnQAWkm37BlQOR2c9XWHbej5M7xw1Odt777FXE
+	/9KzZ0XXSKca45PC4RrHDkirPDMQ8OFaQ8MSzitaTDfzFZzWTRzwHC8Zuzp0wrhRTRvq3f
+	xMAvTzBKID6n9Ae/RjwJgltfU4H1AUMR8uT2ho7l2edWe0e9G1yYMwNtWx7LkIrXNwaQfX
+	8FdKoqsFX0OzrAG2dChyasMgYKDp9WHoUbYOUlpxBNW5N9Jv9a2H01Hpsw0HWw==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -79,13 +79,13 @@ Cc: davem@davemloft.net,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
-	Fan Wu <fanwu01@zju.edu.cn>,
-	stable@vger.kernel.org,
-	Song Li <songl@zju.edu.cn>,
+	Anton Olsson <anol@kvaser.com>,
+	Farhad Alemi <farhad.alemi@berkeley.edu>,
+	Jimmy Assarsson <extja@kvaser.com>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 12/16] can: ems_usb: use usb_kill_urb() to stop the intr URB
-Date: Fri, 18 Dec 2026 11:02:24 +0100
-Message-ID: <20261218102036.781628-13-mkl@pengutronix.de>
+Subject: [PATCH net-next 16/16] can: kvaser_usb: fix potential crash in probe
+Date: Fri, 18 Dec 2026 11:02:28 +0100
+Message-ID: <20261218102036.781628-17-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218102036.781628-1-mkl@pengutronix.de>
 References: <20261218102036.781628-1-mkl@pengutronix.de>
@@ -100,53 +100,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Fan Wu <fanwu01@zju.edu.cn>
+From: Anton Olsson <anol@kvaser.com>
 
-The intr URB submitted in ems_usb_start() is not anchored, and its
-completion handler ems_usb_read_interrupt_callback() resubmits it, so
-it stays in flight as long as the interface is up. But unlink_all_urbs()
-stops this URB with usb_unlink_urb(), which only initiates an
-asynchronous unlink and returns without waiting for the handler.
+The leaf driver does not return any errors when no clock configuration
+can be found, and instead it emits a null-check warning. Add default
+cases to return an error when no matching clock configuration can be
+found.
 
-The handler can therefore still be running while ems_usb_disconnect()
-frees its data: it reads the transfer buffer dev->intr_in_buffer, which
-is kfree()d there, and dereferences the private context, which is
-released via free_candev() together with the network device.
-
-Fix this by stopping the intr URB with usb_kill_urb(), which waits
-until the handler has returned, so the frees in ems_usb_disconnect()
-happen strictly after the last callback.
-
-The handler treats the -ENOENT completion of a killed URB as terminal and
-does not take RTNL or any sleeping lock, so the resubmit loop is cut and
-no RTNL deadlock occurs.
-
-This issue was found by an in-house static analysis tool.
-
-Fixes: 702171adeed3 ("ems_usb: Added support for EMS CPC-USB/ARM7 CAN/USB interface")
-Cc: stable@vger.kernel.org
-Co-developed-by: Song Li <songl@zju.edu.cn>
-Signed-off-by: Song Li <songl@zju.edu.cn>
-Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
-Link: https://patch.msgid.link/20260923030522.409344-1-fanwu01@zju.edu.cn
+Signed-off-by: Anton Olsson <anol@kvaser.com>
+Reported-by: Farhad Alemi <farhad.alemi@berkeley.edu>
+Link: https://lore.kernel.org/linux-can/20260828-sassy-ammonite-of-focus-b2f17c-mkl@pengutronix.de/T/#t
+Reviewed-by: Jimmy Assarsson <extja@kvaser.com>
+Tested-by: Farhad Alemi <farhad.alemi@berkeley.edu>
+Link: https://patch.msgid.link/20260902110611.2426535-1-anol@kvaser.com
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/usb/ems_usb.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/can/usb/ems_usb.c b/drivers/net/can/usb/ems_usb.c
-index 24cf8f651f8f..2d31f0b86859 100644
---- a/drivers/net/can/usb/ems_usb.c
-+++ b/drivers/net/can/usb/ems_usb.c
-@@ -748,7 +748,7 @@ static void unlink_all_urbs(struct ems_usb *dev)
+diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c b/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
+index 472b5c6062ae..a417906652c0 100644
+--- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
++++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
+@@ -747,8 +747,8 @@ static int kvaser_usb_leaf_send_simple_cmd(const struct kvaser_usb *dev,
+ 	return rc;
+ }
+ 
+-static void kvaser_usb_leaf_get_software_info_leaf(struct kvaser_usb *dev,
+-						   const struct leaf_cmd_softinfo *softinfo)
++static int kvaser_usb_leaf_get_software_info_leaf(struct kvaser_usb *dev,
++						  const struct leaf_cmd_softinfo *softinfo)
  {
- 	int i;
+ 	u32 fw_version;
+ 	u32 sw_options = le32_to_cpu(softinfo->sw_options);
+@@ -777,6 +777,8 @@ static void kvaser_usb_leaf_get_software_info_leaf(struct kvaser_usb *dev,
+ 		case KVASER_USB_LEAF_SWOPTION_FREQ_32_MHZ_CLK:
+ 			dev->cfg = &kvaser_usb_leaf_m32c_dev_cfg_32mhz;
+ 			break;
++		default:
++			return -ENODEV;
+ 		}
+ 	} else {
+ 		switch (sw_options & KVASER_USB_LEAF_SWOPTION_FREQ_MASK) {
+@@ -789,8 +791,11 @@ static void kvaser_usb_leaf_get_software_info_leaf(struct kvaser_usb *dev,
+ 		case KVASER_USB_LEAF_SWOPTION_FREQ_32_MHZ_CLK:
+ 			dev->cfg = &kvaser_usb_leaf_imx_dev_cfg_32mhz;
+ 			break;
++		default:
++			return -ENODEV;
+ 		}
+ 	}
++	return 0;
+ }
  
--	usb_unlink_urb(dev->intr_urb);
-+	usb_kill_urb(dev->intr_urb);
+ static int kvaser_usb_leaf_get_software_info_inner(struct kvaser_usb *dev)
+@@ -809,7 +814,9 @@ static int kvaser_usb_leaf_get_software_info_inner(struct kvaser_usb *dev)
  
- 	usb_kill_anchored_urbs(&dev->rx_submitted);
- 
+ 	switch (dev->driver_info->family) {
+ 	case KVASER_LEAF:
+-		kvaser_usb_leaf_get_software_info_leaf(dev, &cmd.u.leaf.softinfo);
++		err = kvaser_usb_leaf_get_software_info_leaf(dev, &cmd.u.leaf.softinfo);
++		if (err)
++			return err;
+ 		break;
+ 	case KVASER_USBCAN:
+ 		fw_version = le32_to_cpu(cmd.u.usbcan.softinfo.fw_version);
 -- 
 2.53.0
 
