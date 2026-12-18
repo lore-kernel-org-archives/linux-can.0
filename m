@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797589248;
-	b=4uOQ3LDKnzFvPMLlIrsKRqnYr025JBgkukUUABSJPN1UWQ+wElgQyjqUXarR2A9D0dZL
-	 Wa8CXMigOroztI4blucLKbqSQQExnsAbJRrjJlxtDk84kS8ExLb9MM3m6awm6fzUd4ZAm
-	 q3/QVA/Vzyxe3hE8+sVsp9VqyHCu9fTUqNvOdXjnppQOYLDtB0rgUItnUq6Ao9D87QYmf
-	 QOlnxZGmOjEHBf8KZDARQHkwlfzDhCYMnF1/SEZ4LUHw1dUwt4fwsZwK4MjkfnFHG0MJq
-	 DP9Iy7AhZLwbmMf5v2xWcrx/lGQDsFELWDi7fSItPuMkL7YjVAb0gbir97qyk7u6XZQ==
+	t=1797589243;
+	b=Y252w3IzmgJ0r99jT+0DOSGI10nvyhA/fnc4/wknaCM7S0r0mBsvwqMuJ5U9N6MTF1vv
+	 Fh427Z2yAT1nuhYd26NIfLTMd7uozTBzdMTZHxS+ZgzmXLJUMFbIKVxDqi7q66j7HKuCv
+	 CDnP9LQNUM4XT7/eOwKnM3dNkH0K3c1H0L+i9oj25AM3TfNjB/gCpZpZpGG0tvsSCZZ4U
+	 lEJxQ8FPAR7k+ttotZn3Pwv0ktauhCKqes9vXFMp1cNbCH12rYKO1vhGG+YGPTMMKdvnQ
+	 eUs9v8WZzawtMih8eIx0jwVUv3U7qhVVNB6JcMvJsFkKTbJk23dGPgIAtaQVi0O17RQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589243;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=vZXxE1f2R2A7m5w2/RvfZDL5pV4f4hWwcaGM4+63hkw=;
-	b=WX5mrUN0egaYf5QcdpAgtQw6i0SJHbadQqln4kPMPNmCx91zLgvbg6JMyUzDnJH8aQbU
-	 8bv6XMvXQ9DaVHA/VStFN9QRlSebbi5PBV3wnl0CZdS2azHn4qDjKEzZj4/oQ8K2V7G8R
-	 Vn4dPSGSBCgU6vpR4LsbwnsF97VA1/X5tl/Krp8fHVK8v91gt76yGdRMyezZwm0xMLG0s
-	 JDLyVVueJKAVNniYujKULtJIC3QkwnUyi5Q73KDWCs6+PlQ1nvK+UqiOZI08oMd6iXWUW
-	 BR+2Gu2AbunKSbmuaQIgUkUXC/AsSohqmRfdqMT4hLD+43vpmbthhbfJzgaNSM9eDmg==
+	bh=jXHYN/KeUXmOXCM1yhjWn9Vfb7nv/+Vr/oOG4yqNCTE=;
+	b=WbJki34Zwr6YuK9yTY2kTa3h1PUEm2F2as0dWLnKN8CaDBq/vRxm1UZWdlhVHtWzT9IY
+	 lH+hc1dcrxaTHaqEg1gaQowTXOfZhA3xZJj8rlVkNbwFyQiPc20qVJvIROajc+z53exgq
+	 qeZepDfm7TNX5PPsd0u9sPEecak38Xn4bGG+nQcmaFicTBl3ZK3InWKoHoj5lLDvOxTie
+	 y0qJLZahr+Z0/m2fIQJpozT1xrxPrCFmCPKwgN54Gp+B/rd0Vc01elcHheJbJcN9w+vNT
+	 l5NbctmFJyzjOMXhINwI/8+rfc9tr4YwHfkdx+yq+zV/6BnzCaFdzcD948j0xCrv2og==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=JRB57eC6;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Wo4+18Mr;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CBCB606A6BA;
-	Fri, 18 Dec 2026 10:20:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CBCB606A6BA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2085606A332;
+	Fri, 18 Dec 2026 10:20:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2085606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=JRB57eC6
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Wo4+18Mr
 Received: from pengutronix.de (p20030102af17cb00ce3a85e7338f6e9b.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:ce3a:85e7:338f:6e9b])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C7DC9205C85;
-	Fri, 18 Dec 2026 11:20:41 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 80705201B44;
+	Fri, 18 Dec 2026 11:20:38 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797589241;
+	s=20260414; t=1797589238;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=vZXxE1f2R2A7m5w2/RvfZDL5pV4f4hWwcaGM4+63hkw=;
-	b=JRB57eC6OTS5XIe8RKf3STxuSruWoMq2eIM4XupdkUZHEwMqnoU5NC9ObPxFOQz0bHpMZ1
-	wgDYmqQ3yJdlF788XBFfQQ6PoW5q71x1mU090YERjEsqIIX6mvalJ90jZx0rBqWsnF7r9J
-	mrTvfvpVLGfypGWVhEhkQODIAIjjZ6cXHNcH4G8uhfXhV58LioC6gE52PubkR0Oc7BNLXl
-	wjVYcyY2PGZuTDZylGKRKO1zNwSEnyfSRed4M7rzbOkmGCfb/VSwAshIcI+7brrsDy4Hvd
-	hXsYZpYMZPL2GTNWfT2kESq78y2LMuJfENVbUGlJGjKbr7DKnEVmeTd02SRu/w==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797589241; a=rsa-sha256;
+	bh=jXHYN/KeUXmOXCM1yhjWn9Vfb7nv/+Vr/oOG4yqNCTE=;
+	b=Wo4+18MrBWB4ib4ylCzuQsoq1XypyM0PvzHZ782aF/ttRiIqbBbJJUY/D4q4UjKDIuZJK4
+	ZOH8qGyP1x8AOr8WbVMjyT5ECDjwICdIo+7jD0qFomtSS7v0VjRqnvOMq5mZnuTkUwMYjn
+	KU1/QeBtmfktvLIoPUgH1Au7/GG/eknFGDKvJvYC16Zp81+tAhcCupFZDz2xU5nf+FbTkl
+	p/6G+xPmKTQ31cuaQg4loYp+DcStIAyu+tYoNywgdDn6W2zBIVyWHwZcHEvsinuwKvV/2l
+	Qkf+W4QRvrEixSlHv59nuYzZ0PonZUJCSnwLRZODf9am5gVAM/+yV8tmUZDKkg==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797589238; a=rsa-sha256;
 	cv=none;
-	b=W01L21qpya/gdhcCZeGWAeSWVwnGuWaZLLeVGkKyYq2XyCrxm2ifN8y5xlvPMzhTPUs0X1
-	xVEI4TdRN18CeJUHRjb9+JFv1IZEo8eW9Aw2jzrEASf/iPSrSDAQBj1zygfCvgYZMSmLvz
-	oQEtiyvBri+eQ2CboKyNNAI1a7uytQX0WvwyjcxtbDkr/NJUu2a98sPS5zyE/6snemNJAc
-	RHmYuJBLvPy4UZYoihFUQRfdFKGkromM72J133Tc401AnJZ9mC7rRp9rRotk2BPPU4dSvr
-	8vkAV/K3gCs5iA98CjaJeVd2mo5ybeYdkdIMfNHq0oJxcFuV9defVJeCNcVNLw==
+	b=YZ8YLN2N9zBlxCkunS3NxNj65rq1Wq2r3M7p0Hi0Rgou4D70xcTLBgR4ISQIcpPA9xX2Wt
+	Gt/8nZTgqfxZweEAbB188aeJm4efkuZoABD+v1/WjU40k0By1YfPtjundDsV0Z5v50Oysy
+	GuY8lbsMRu3y3IVtsJjMatre2/CNcKghm+RO65V2caJ+GTvOGuYidg4P0ztdl8/7y0VqeA
+	XHGVl6ozSkCUPKnQWi6zczuj/kdZC3ETjiyTGX3crr8qH8cSJ5a2Qr1RzAHs1lBs0Uqfom
+	9/dHwiYMxqSG79+nAxGwYB9b22uWPLyHtUpTIpS37gx3/qM5S21jsng/C0ppag==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797589241;
+	s=20260414; t=1797589238;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=vZXxE1f2R2A7m5w2/RvfZDL5pV4f4hWwcaGM4+63hkw=;
-	b=HSu88U+X5BKY0TbToAqZ70uenzhh0YsZGiLNqfU6gWsQBkMETXZhQYv1xB/PwoI1UQM3gn
-	iuxmMbXRA3joc7jP1rEwMw84PAYVNSx/iZCBPU+brWcT7dBUvGzvi5ubcyjy15rU7zsPY1
-	ilYqQEGqRz2b4sWLPcersdzH+eQPOH8u4ljfjNKnq61bV5RG9uFTVfxgU0Ubh1DgeBoaXG
-	D8ot0f//zOJTNGnoLb+oyF4gXF99FlLc+eqr5ALEpy4n6vZxhmtifibMxdj1voqtBCF1yp
-	L3n7tD0UEIBsJHiZ+M4DkSBVPSFp6DVabHyiS0uLWcXkiApPn/+Da/hWmDrnjA==
+	bh=jXHYN/KeUXmOXCM1yhjWn9Vfb7nv/+Vr/oOG4yqNCTE=;
+	b=I0SfOR1ojEloCFKxIMtDPI8+NWEFw051Bpm+Y4yFsyqAZM5Nx1VSZgOyb4h4lAyuvvmNwS
+	OEaZCcprddspatat1g3qREs87o+JKX4fqzZxe4sryoHLPlKdQa5zgbQqfC2pR5bFb71v3U
+	PcKREY7M2sziyTRnIC1BGdZxWHPE6snRv2zbPFM0FpwRaTodmB3xHztw3m9QjKUEpYJiM5
+	vDKPdEHx6dXNWldxrj/jpc4qiodFTizG3edw7GPxzHtduCqt57EIkwwITQzrHq1xloSezZ
+	FGlIifz4BCRgSoDBZAk/d06M8Wlb04QTPMApojRloOMAv1ilM1IVsl+50SW/vg==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -79,12 +79,11 @@ Cc: davem@davemloft.net,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
-	Anton Olsson <anol@kvaser.com>,
-	Jimmy Assarsson <extja@kvaser.com>,
+	Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 14/16] can: kvaser_usb: refactor endpoint lookup
-Date: Fri, 18 Dec 2026 11:02:26 +0100
-Message-ID: <20261218102036.781628-15-mkl@pengutronix.de>
+Subject: [PATCH net-next 01/16] can: replace GPLv2 license headers with SPDX-License-Identifier
+Date: Fri, 18 Dec 2026 11:02:13 +0100
+Message-ID: <20261218102036.781628-2-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218102036.781628-1-mkl@pengutronix.de>
 References: <20261218102036.781628-1-mkl@pengutronix.de>
@@ -99,173 +98,126 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Anton Olsson <anol@kvaser.com>
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 
-The check for endpoint addresses in mhydra is redundant as the correct in
-and out endpoints will always be first.
+Several files in drivers/net/can contain GPLv2 boilerplate text in their
+header comments. Replace this text with SPDX-License-Identifier
+comments.
 
-Move kvaser_usb_leaf_setup_endpoints() to kvaser_usb_core() and use with
-both mhydra and leaf. Remove dev_setup_endpoint() from struct
-kvaser_usb_dev_ops.
+These changes were largely scripted.
 
-Signed-off-by: Anton Olsson <anol@kvaser.com>
-Reviewed-by: Jimmy Assarsson <extja@kvaser.com>
-Link: https://patch.msgid.link/20260817112052.1477126-1-anol@kvaser.com
+Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Link: https://patch.msgid.link/20261207031506.12262-1-enelsonmoore@gmail.com
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/usb/kvaser_usb/kvaser_usb.h   |  2 --
- .../net/can/usb/kvaser_usb/kvaser_usb_core.c  | 19 +++++++++++-
- .../net/can/usb/kvaser_usb/kvaser_usb_hydra.c | 30 -------------------
- .../net/can/usb/kvaser_usb/kvaser_usb_leaf.c  | 17 -----------
- 4 files changed, 18 insertions(+), 50 deletions(-)
+ drivers/net/can/c_can/c_can.h          | 5 +----
+ drivers/net/can/c_can/c_can_main.c     | 5 +----
+ drivers/net/can/c_can/c_can_pci.c      | 5 +----
+ drivers/net/can/c_can/c_can_platform.c | 5 +----
+ drivers/net/can/ifi_canfd/ifi_canfd.c  | 5 +----
+ 5 files changed, 5 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb.h b/drivers/net/can/usb/kvaser_usb/kvaser_usb.h
-index 46a1b6907a50..2e862120ec3f 100644
---- a/drivers/net/can/usb/kvaser_usb/kvaser_usb.h
-+++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb.h
-@@ -161,7 +161,6 @@ struct kvaser_usb_net_priv {
-  * @dev_get_data_busparams:	readback data busparams
-  * @dev_get_berr_counter:	used for can.do_get_berr_counter
+diff --git a/drivers/net/can/c_can/c_can.h b/drivers/net/can/c_can/c_can.h
+index 029cd8194ed5..cc251629ff34 100644
+--- a/drivers/net/can/c_can/c_can.h
++++ b/drivers/net/can/c_can/c_can.h
+@@ -1,3 +1,4 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+  * CAN bus driver for Bosch C_CAN controller
   *
-- * @dev_setup_endpoints:	setup USB in and out endpoints
-  * @dev_init_card:		initialize card
-  * @dev_init_channel:		initialize channel
-  * @dev_remove_channel:		uninitialize channel
-@@ -189,7 +188,6 @@ struct kvaser_usb_dev_ops {
- 	int (*dev_get_data_busparams)(struct kvaser_usb_net_priv *priv);
- 	int (*dev_get_berr_counter)(const struct net_device *netdev,
- 				    struct can_berr_counter *bec);
--	int (*dev_setup_endpoints)(struct kvaser_usb *dev);
- 	int (*dev_init_card)(struct kvaser_usb *dev);
- 	int (*dev_init_channel)(struct kvaser_usb_net_priv *priv);
- 	void (*dev_remove_channel)(struct kvaser_usb_net_priv *priv);
-diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_core.c b/drivers/net/can/usb/kvaser_usb/kvaser_usb_core.c
-index d0a2a2a33c1c..9687dfb89b4c 100644
---- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_core.c
-+++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_core.c
-@@ -926,6 +926,23 @@ static int kvaser_usb_init_one(struct kvaser_usb *dev, int channel)
- 	return err;
- }
+@@ -13,10 +14,6 @@
+  * Bosch C_CAN user manual can be obtained from:
+  * http://www.semiconductors.bosch.de/media/en/pdf/ipmodules_1/c_can/
+  * users_manual_c_can.pdf
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2. This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
  
-+static int kvaser_usb_setup_endpoints(struct kvaser_usb *dev)
-+{
-+	struct usb_host_interface *iface_desc;
-+	int ret;
-+
-+	iface_desc = dev->intf->cur_altsetting;
-+
-+	/* use first bulk endpoint for in and out */
-+	ret = usb_find_common_endpoints(iface_desc, &dev->bulk_in,
-+					&dev->bulk_out, NULL, NULL);
-+
-+	if (ret)
-+		return -ENODEV;
-+
-+	return 0;
-+}
-+
- static int kvaser_usb_probe(struct usb_interface *intf,
- 			    const struct usb_device_id *id)
- {
-@@ -949,7 +966,7 @@ static int kvaser_usb_probe(struct usb_interface *intf,
- 	dev->driver_info = driver_info;
- 	ops = driver_info->ops;
+ #ifndef C_CAN_H
+diff --git a/drivers/net/can/c_can/c_can_main.c b/drivers/net/can/c_can/c_can_main.c
+index b3b321d9ce68..129b45a8c92f 100644
+--- a/drivers/net/can/c_can/c_can_main.c
++++ b/drivers/net/can/c_can/c_can_main.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * CAN bus driver for Bosch C_CAN controller
+  *
+@@ -19,10 +20,6 @@
+  * Bosch C_CAN user manual can be obtained from:
+  * http://www.semiconductors.bosch.de/media/en/pdf/ipmodules_1/c_can/
+  * users_manual_c_can.pdf
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2. This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
  
--	err = ops->dev_setup_endpoints(dev);
-+	err = kvaser_usb_setup_endpoints(dev);
- 	if (err) {
- 		dev_err_probe(&intf->dev, err, "Cannot get usb endpoint(s)");
- 		goto free_devlink;
-diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c b/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
-index 687911d764de..5b4c82bee084 100644
---- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
-+++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
-@@ -37,9 +37,6 @@ static const struct kvaser_usb_dev_cfg kvaser_usb_hydra_dev_cfg_kcan;
- static const struct kvaser_usb_dev_cfg kvaser_usb_hydra_dev_cfg_flexc;
- static const struct kvaser_usb_dev_cfg kvaser_usb_hydra_dev_cfg_rt;
+ #include <linux/kernel.h>
+diff --git a/drivers/net/can/c_can/c_can_pci.c b/drivers/net/can/c_can/c_can_pci.c
+index 093bea597f4e..91934af733f8 100644
+--- a/drivers/net/can/c_can/c_can_pci.c
++++ b/drivers/net/can/c_can/c_can_pci.c
+@@ -1,13 +1,10 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * PCI bus driver for Bosch C_CAN/D_CAN controller
+  *
+  * Copyright (C) 2012 Federico Vaga <federico.vaga@gmail.com>
+  *
+  * Borrowed from c_can_platform.c
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2. This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
  
--#define KVASER_USB_HYDRA_BULK_EP_IN_ADDR	0x82
--#define KVASER_USB_HYDRA_BULK_EP_OUT_ADDR	0x02
--
- #define KVASER_USB_HYDRA_MAX_TRANSID		0xff
- #define KVASER_USB_HYDRA_MIN_TRANSID		0x01
+ #include <linux/kernel.h>
+diff --git a/drivers/net/can/c_can/c_can_platform.c b/drivers/net/can/c_can/c_can_platform.c
+index 75607b1afd2e..04559a0ba003 100644
+--- a/drivers/net/can/c_can/c_can_platform.c
++++ b/drivers/net/can/c_can/c_can_platform.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Platform CAN bus driver for Bosch C_CAN controller
+  *
+@@ -13,10 +14,6 @@
+  * Bosch C_CAN user manual can be obtained from:
+  * http://www.semiconductors.bosch.de/media/en/pdf/ipmodules_1/c_can/
+  * users_manual_c_can.pdf
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2. This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
  
-@@ -1733,32 +1730,6 @@ static int kvaser_usb_hydra_get_berr_counter(const struct net_device *netdev,
- 	return 0;
- }
+ #include <linux/kernel.h>
+diff --git a/drivers/net/can/ifi_canfd/ifi_canfd.c b/drivers/net/can/ifi_canfd/ifi_canfd.c
+index e0f5abd934fa..8da341f6719b 100644
+--- a/drivers/net/can/ifi_canfd/ifi_canfd.c
++++ b/drivers/net/can/ifi_canfd/ifi_canfd.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * CAN bus driver for IFI CANFD controller
+  *
+@@ -5,10 +6,6 @@
+  *
+  * Details about this controller can be found at
+  * http://www.ifi-pld.de/IP/CANFD/canfd.html
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2. This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
  
--static int kvaser_usb_hydra_setup_endpoints(struct kvaser_usb *dev)
--{
--	const struct usb_host_interface *iface_desc;
--	struct usb_endpoint_descriptor *ep;
--	int i;
--
--	iface_desc = dev->intf->cur_altsetting;
--
--	for (i = 0; i < iface_desc->desc.bNumEndpoints; ++i) {
--		ep = &iface_desc->endpoint[i].desc;
--
--		if (!dev->bulk_in && usb_endpoint_is_bulk_in(ep) &&
--		    ep->bEndpointAddress == KVASER_USB_HYDRA_BULK_EP_IN_ADDR)
--			dev->bulk_in = ep;
--
--		if (!dev->bulk_out && usb_endpoint_is_bulk_out(ep) &&
--		    ep->bEndpointAddress == KVASER_USB_HYDRA_BULK_EP_OUT_ADDR)
--			dev->bulk_out = ep;
--
--		if (dev->bulk_in && dev->bulk_out)
--			return 0;
--	}
--
--	return -ENODEV;
--}
--
- static int kvaser_usb_hydra_init_card(struct kvaser_usb *dev)
- {
- 	int err;
-@@ -2203,7 +2174,6 @@ const struct kvaser_usb_dev_ops kvaser_usb_hydra_dev_ops = {
- 	.dev_set_data_bittiming = kvaser_usb_hydra_set_data_bittiming,
- 	.dev_get_data_busparams = kvaser_usb_hydra_get_data_busparams,
- 	.dev_get_berr_counter = kvaser_usb_hydra_get_berr_counter,
--	.dev_setup_endpoints = kvaser_usb_hydra_setup_endpoints,
- 	.dev_init_card = kvaser_usb_hydra_init_card,
- 	.dev_init_channel = kvaser_usb_hydra_init_channel,
- 	.dev_get_software_info = kvaser_usb_hydra_get_software_info,
-diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c b/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
-index 909d0e919653..472b5c6062ae 100644
---- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
-+++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_leaf.c
-@@ -1964,22 +1964,6 @@ static int kvaser_usb_leaf_get_berr_counter(const struct net_device *netdev,
- 	return 0;
- }
- 
--static int kvaser_usb_leaf_setup_endpoints(struct kvaser_usb *dev)
--{
--	struct usb_host_interface *iface_desc;
--	int ret;
--
--	iface_desc = dev->intf->cur_altsetting;
--
--	/* use first bulk endpoint for in and out */
--	ret = usb_find_common_endpoints(iface_desc, &dev->bulk_in, &dev->bulk_out,
--					NULL, NULL);
--	if (ret)
--		return -ENODEV;
--
--	return 0;
--}
--
- const struct kvaser_usb_dev_ops kvaser_usb_leaf_dev_ops = {
- 	.dev_set_mode = kvaser_usb_leaf_set_mode,
- 	.dev_set_bittiming = kvaser_usb_leaf_set_bittiming,
-@@ -1987,7 +1971,6 @@ const struct kvaser_usb_dev_ops kvaser_usb_leaf_dev_ops = {
- 	.dev_set_data_bittiming = NULL,
- 	.dev_get_data_busparams = NULL,
- 	.dev_get_berr_counter = kvaser_usb_leaf_get_berr_counter,
--	.dev_setup_endpoints = kvaser_usb_leaf_setup_endpoints,
- 	.dev_init_card = kvaser_usb_leaf_init_card,
- 	.dev_init_channel = kvaser_usb_leaf_init_channel,
- 	.dev_remove_channel = kvaser_usb_leaf_remove_channel,
+ #include <linux/clk.h>
+
+base-commit: d3b2e59b37b1d0ac7523f8af27388cd013f86b6a
 -- 
 2.53.0
 
