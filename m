@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797602515;
-	b=bTEw63UYjE6QzspjOscDGpdtoC6PL2el4gn3xRdLDpo1olDAoG+G2zOO9AidW/HZ9inl
-	 gOKRkGuEypiHjz+CrPSqUroBebVz9dub8n6uNBi/YvZzHVS7OIRaZiwrjWankay1HZiZq
-	 4WpzXg2OeT/HjyLtvuFupct5ytBIkMkBTkswjC5jbJXR9x18FeJ7KEU7gwkmnbHIbR5lo
-	 8FrR77LXOR/vrsGbIpxL83PzO20zWQ8zkQhdtz8uraAeJvM0S7l05zSj0+XtI8XC1r59G
-	 9hq+PZF8h1KQmyDKC48YoT21/tcmMBQV5gJ+MzH14uQ0/y6Yym8LYBC7f87Vsv90vXA==
+	t=1797602516;
+	b=zHcT5lggac/Bv9MJWuvMw90ldUYKu8ZQuDE8qZpo4CGWCkfc8L4hpDwGYks6zJ9DC7xh
+	 6CJjhv6JUwvHuO9LgXqrYWrAPetwNMitqGllJwpsp/KsmhTdc9ZSGXkH3zcYkil2ZVFzH
+	 ND3brlft6g1Ky14sX6mpKoqL7hsP9YA9c7/2M2b/RKz7umUuHdH8gYSIGNWOD5KChmmSG
+	 ZjAQc2BTkWVnKa33xXobdal1Jnn6OOc8ufMKSkfrZLh4Rw5hJmqduxnICVBOzYWp+Gd2W
+	 W/B5jZCW2+DT7frt+BIQRYKfrWALxTQGzbIvNKYB02bicV7bWueb/1jPhOXuW+VDUHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797602515;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797602516;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=l/YokkxSalZihQCWHB8oJxW7oL24c9pljBUxvDcYod8=;
-	b=aotF5iDN0I0hDYEHoLLXWKWZpgJufBmjW8gQTyG2t+PPkdgMPLqpm0vfN7w+3SKWcgfb
-	 0KJ/w1dVTKPeoVT6l1ZsNJxq2cMtfITzUzXSZIcm+BO+um50i1SNOVRw6GNOlvj7aRWsV
-	 x1kCiuLySHji2Q9/EGXM124uAZuTHzho1LHCkNCD4TFgEO4a5gUZvQuTtjZ+Y/BEsGL66
-	 OmgkVXIZvX78tn3i4vNplXp2BJY6VK8GQGuige4Lp0qoebjfR9eKvzjN9V/YT0V12jnNT
-	 nUQofbZ/Wq+uSJEYAU6uzbdjUXxgGV9xF5rzvBbVJ4wX1CUfkzQodkWmQvJVASlG9cQ==
+	bh=yXs6GkUg3o7jZ/s+rFox2xIpmUJ+coaJBbOSks3gsXs=;
+	b=tEqZtttpgPL9rroAIvZCVghVqZX7xfuICRYD8MJrB+/FukWJdunPwufopF1wo7wZlyzK
+	 SOBBMpAiWRSCrjq2wxllu0b/44l9hm2suv4AhQgk7sKSgkP8dkSgPJg1gHyIjwtOtOyou
+	 zuaihW9YCrJLCxWtAVGIeL4e6h4AWGsWUoaTh1BslLxdKxjsHXYRORxLE8Zmvd1ghtcD5
+	 sks428pu4UvX+ySucRERCTxWvGFqra8yJdCmNM4lQXmCYLX68NyHu4c7lRGTKr+7jHUNS
+	 nkYagPnvz96u8qUc0jSy97uTOoyM3fCI212kD13Rj/Elhi/1gRb3mn9hmnjxKTBk5Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxTCDdiL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6S9ym3F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70026606A338
-	for <linux-can@vger.kernel.org>; Fri, 18 Dec 2026 14:01:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 133CF606A32D
+	for <linux-can@vger.kernel.org>; Fri, 18 Dec 2026 14:01:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZxTCDdiL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 090DB1F000DB;
-	Fri, 18 Dec 2026 14:01:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n6S9ym3F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B13E41F000DD;
+	Fri, 18 Dec 2026 14:01:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797602515;
-	bh=l/YokkxSalZihQCWHB8oJxW7oL24c9pljBUxvDcYod8=;
+	bh=yXs6GkUg3o7jZ/s+rFox2xIpmUJ+coaJBbOSks3gsXs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZxTCDdiLgSOUhTK4auLyzIJ16emsDIau/FH3JUtYj8RgaUeYXjJ0y3KT/3AjO3+xo
-	 yI7cfGKHn0DQmdLVEDVwMNJgqKu32E9HK+ZIASUA25tAEF9fG9rNrFutQna1uMSFmX
-	 raCVcs9dMD6BT0bHrLVJgHCsMPv0EuqClNZhfivUottavwmw5EAhyGqEcUPWqbJzSV
-	 Lze0w9OnfvX1ExpWGmRq+F73NDpNNjYMVVUB2jfKUMOr1R3p41c1nd+B7iFrmtnWKE
-	 Ynn+rTrnWG+3AU6yvPdBhLe+1Ksmnep8BYmkIUxavXT81hejkFfllvSYcTcr8lO6cT
-	 /y0A1dklJkjPw==
-Message-ID: <sashiko-outbox-277837@kernel.org>
+	b=n6S9ym3Flr0vVyzdf+2T9tRJGTKnhINT848DlWQMjLR9aesxtB7p+D5PkPw83phsa
+	 dP1ewUvOK3zxO1ZZojaFY3Abo8Lg7WYsyJI0vEPrEXDPkQCUpmJIi5Edsb2fWN0LGt
+	 euEOH/F41V1437OfEEPXc6e1SAnr7gWU1Fr58C8nHrIU+E55aQLjINT+Ldg+Nty2T5
+	 Eq7p9uATDjdPCHoqhpD+Vrs/RyEm70b2YxaQzgLzboU8bUQw7K2xIS/Ovtrrv7+6nq
+	 jbu+KJ8Jzmzry0CpMqWZYwJtVS3zE7enF5AH6BtFXf/PCtae/9P4RFE8IBz8Q8j/32
+	 xJ6sLYgpY0+6g==
+Message-ID: <sashiko-outbox-277845@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 05/16] can: flexcan:
- flexcan_setup_stop_mode_gpr: fix OF node reference leak
+Subject: Re: [PATCH net-next 13/16] can: esd: acc_start_xmit(): avoid
+ use-after-free of skb after can_put_echo_skb()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Marc Kleine-Budde" <mkl@pengutronix.de>
 Cc: linux-can@vger.kernel.org, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
  Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261218102036.781628-6-mkl@pengutronix.de>
+In-Reply-To: <20261218102036.781628-14-mkl@pengutronix.de>
 References: <20261218102036.781628-1-mkl@pengutronix.de>
- <20261218102036.781628-6-mkl@pengutronix.de>
+ <20261218102036.781628-14-mkl@pengutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
@@ -62,78 +62,56 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 14:01:54 +0000
+Date: Fri, 18 Dec 2026 14:01:55 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] can: flexcan: Fixes trailer cites e9f2a856e102 instead of merge
-  13dfb3fa4943
-- [Low] can: flexcan: duplicated of_node_put() in
-  flexcan_setup_stop_mode_gpr()
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [High] can: esd: incorrect endianness handling in acc_txq_put() [1]
 --
 
-commit d36b8117fd30fee645cd780b7cac3528b04c16f9
-Author: Wentao Liang <vulab@iscas.ac.cn>
+commit 8af5c137078b2b5f157c450016bfdc7326cf669e
+Author: Marc Kleine-Budde <mkl@pengutronix.de>
 
-> can: flexcan: flexcan_setup_stop_mode_gpr: fix OF node reference leak
->
-> of_find_node_by_phandle() takes a reference on the GPR node and the error
-> path releases it through out_put_nodeq. The success path returns before
-> reaching that label, so the reference is leaked every time the stop mode =
-is
-> set up successfully, and the node can never be freed.
->
-> Release the node reference before returning.
->
-> Fixes: e9f2a856e102 ("can: flexcan: fix an use-after-free in flexcan_setu=
-p_stop_mode()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-> Link: https://patch.msgid.link/20260917095302.2145506-1-vulab@iscas.ac.cn
-> [mkl: update Fixes: tag]
-> Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+can: esd: acc_start_xmit(): avoid use-after-free of skb after can_put_echo_=
+skb()
 
-[Severity: Low]
-Does the Fixes: tag point to the commit that introduced this leak?
+This commit splits acc_txq_put() into acc_txq_put() and acc_txq_start() so
+that acc_start_xmit() loads the CAN payload into the controller before
+calling can_put_echo_skb(), avoiding a use-after-free of skb->data.
 
-Commit e9f2a856e102 ("can: flexcan: fix an use-after-free in
-flexcan_setup_stop_mode()") removed return 0 so the success path fell throu=
-gh
-to out_put_node and released gpr_np.
+Link: https://patch.msgid.link/20260929-esd-fix-skb-deref-v2-1-542e3e19fb25=
+@pengutronix.de
 
-The leak was introduced later by merge commit 13dfb3fa4943 ("Merge
-git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net"), which kept
-return 0 above out_put_node while resolving a conflict with 915f9666421c
-("can: flexcan: add support for DT property 'wakeup-source'").
-
-Since e9f2a856e102 was backported earlier than the merge, pointing Fixes: at
-it can mislead automated stable backporting.  Should this be:
-
-  Fixes: 13dfb3fa4943 ("Merge git://git.kernel.org/pub/scm/linux/kernel/git=
-/netdev/net")
-
-> diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/fle=
-xcan/flexcan-core.c
-> index e9b8226782135..1411343d941d9 100644
-> --- a/drivers/net/can/flexcan/flexcan-core.c
-> +++ b/drivers/net/can/flexcan/flexcan-core.c
-> @@ -1986,6 +1986,7 @@ static int flexcan_setup_stop_mode_gpr(struct platf=
-orm_device *pdev)
->  		"gpr %s req_gpr=3D0x02%x req_bit=3D%u\n",
->  		gpr_np->full_name, priv->stm.req_gpr, priv->stm.req_bit);
+> diff --git a/drivers/net/can/esd/esdacc.c b/drivers/net/can/esd/esdacc.c
+> index 73e66f9a3781c..05d41ed34a02e 100644
+> --- a/drivers/net/can/esd/esdacc.c
+> +++ b/drivers/net/can/esd/esdacc.c
+> @@ -62,14 +62,17 @@ static void acc_resetmode_leave(struct acc_core *core)
+>  	acc_resetmode_entered(core);
+>  }
 > =20
-> +	of_node_put(gpr_np);
->  	return 0;
-> =20
->  out_put_node:
+> -static void acc_txq_put(struct acc_core *core, u32 acc_id, u32 acc_dlc,
+> -			const void *data)
+> +static void acc_txq_put(struct acc_core *core, u32 acc_dlc, const void *=
+data)
+>  {
+>  	acc_write32_noswap(core, ACC_CORE_OF_TXFIFO_DATA_1,
+>  			   *((const u32 *)(data + 4)));
+>  	acc_write32_noswap(core, ACC_CORE_OF_TXFIFO_DATA_0,
+>  			   *((const u32 *)data));
 
-[Severity: Low]
-Instead of adding a second of_node_put(gpr_np) before return 0, could retur=
-n 0
-simply be removed?  ret is already guaranteed to be 0 here from the earlier
-of_property_read_u32_array() call, so falling through to out_put_node avoids
-duplicating the cleanup.
+[Severity: High]
+This problem wasn't introduced by this patch, but doesn't acc_txq_put()
+reverse the CAN payload byte order [1] on big-endian systems?
+
+acc_txq_put() reads data with a native u32 cast and writes it via
+acc_write32_noswap(), which wraps iowrite32() in esdacc.h.  Because
+iowrite32() converts to little-endian, big-endian CPUs byte-swap each
+32-bit word, corrupting transmitted CAN frame payloads.
+
+[1] https://sashiko.dev/#/bug/linux-af35807e-b071-459d-b0c7-96a543cdcdd9
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218102036.7816=
-28-1-mkl@pengutronix.de?part=3D5
+28-1-mkl@pengutronix.de?part=3D13
