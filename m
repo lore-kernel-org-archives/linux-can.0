@@ -1,86 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797621606;
-	b=k3V8XSwLW5j/NDzkxdjhu3dIFDLhjeKIkfsvtHOsqszkLh37Y4eoEE3keeXgpdS8/i3V
-	 s0HQuL/vWo0PeVZKcvS7Bs8GNvy5nHJQ3pifE1ZVXNuZRNM7zRyYVzSubbXxNjjBCaWFt
-	 fj1yz5vXTGwK6X4EL48cXz3pMl8zflXVW1oec0gHfKBeu5qkgPnexs4UroGCwqzdpKhf0
-	 EX1f4+cZBZaQzhz7Y7sfgNyqsnpT9EPDV70s0ZnDbYtEqrc6lXnCsndOIzHS5G2sbGYaf
-	 fJeNOFsn7YeEDGhcS/5Xi5tV5kaWuiIjjYGO3ggUo9eaf307mP0AixOmxq+UA1Bgr+w==
+	t=1797623004;
+	b=t5xScFljOIAZJnMrVIZ40UX3Czo0uyNpzobU2ntI97dvTAn21t1NcBTqY9KnQNaT4led
+	 xqjk8ibWkWQGPFyC4CfFl6u9rFskGdRd6oD7C8tpXFV/nr3UOhRSdshcjO2nWjMqAGpiD
+	 haX3vH/VQTEuGvX5agsAIYLYCy0rIMx2huRu4M1Noh1te2lrguhla3ZNOtU7JZDV8o+4F
+	 i86jQuEHWxGjv7iT79aNsnNG5Z9yxjRveQXB0dyp3DTphPrixOySb/lemlh8r2ZvJCch7
+	 /xxxBajGRVvGpNts4EhK7wiDKPbvgqWGhaE004XiacAACuZS5cQ7QhdqNJb9TDp61kw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797621606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623004;
 	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To;
-	bh=ha+UGRQ/jy87t9QqyYnx0IyEuRwILmW5Kj9OD3yyUr8=;
-	b=voqlKDz6P38D9GpfvDFR0iYUQcVZc2vodE6j3G6vRrSa62gVRyx4JgDF9GdCAFhJhLXB
-	 RioZneDpQoXVOrlUGyNBVjGMylsO2vSkg2zmYJDd2DFyHbDK/TOGCiT1AQiP9T1PCBVnC
-	 ucbnmTD4hf58aVRsfQWyPpjGfMtSdZIpzG8qE/KwomN7DTZSiogFNPgsDrjYbGHUe1nBh
-	 gHSk+pIEGQoYsVyjlwEYfkFbLDiMOcw6oKsgGzTnjRM25b7lh00XBS3AxVdzl4SXHDkdB
-	 PMAUCVXfSv3xC7si/o58NkdbTWLLPhtqGh6lde++lifQlz0BI4dlLv+bhUMXnGtbljA==
+	bh=16+8LCeIYhepXOxrnPEAUwZe93KzIEgInoViAO/4tSI=;
+	b=YxwvZIyf1c4PUzL1HMdKgZUi098RqumnVKYcUn7/ZgB4KIruBWgT1YMIlsdiXTdJTJO/
+	 l6CBOpciD2n7I3kCq6xxunrDN/9eX64S1o/gbAknKzZ7bFUIe1qgCSZtA0UJjcIDbUYGX
+	 N+8y4U/UshXTnkri8nmNDZ+icDeFv/TkjwZcp7XSQSQp/Qf856asMFCd1gc9dCsrRJl1w
+	 2BWG6wqivsl6m46Be0U4og+VT3021bfYsv5IaGaFdJISLeVbdMVyVFYJVfxaAikdJKxXA
+	 N2UvV+ykFr1n+QWHikB8XaFR3soT3CH2TzW+aiAVUpAU33V5U9l4h0EYJrcJ+zKCeeA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="M/lBDU6i";
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Dlq2pNgp;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FC1E606A6BF;
-	Fri, 18 Dec 2026 19:20:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FC1E606A6BF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3BF6606A32D;
+	Fri, 18 Dec 2026 19:43:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3BF6606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=M/lBDU6i
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Dlq2pNgp
 Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D6751200100;
-	Fri, 18 Dec 2026 20:19:58 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 30E67205BCF;
+	Fri, 18 Dec 2026 20:43:16 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797621599;
+	s=20260414; t=1797622996;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ha+UGRQ/jy87t9QqyYnx0IyEuRwILmW5Kj9OD3yyUr8=;
-	b=M/lBDU6iLwUAic7KCbDy/NLyNE1mt4YM6GZFIMkAOCfGVLpW7vP+Iai1M2aMMWVziZttzo
-	LZyW8AcncmrlMrf0VyYUadAOVWI632cGTQhzMTknc27cnW21bkXwuFY7mN49kT34teI7QT
-	HGhKEwBDQRB6h5ljkWKtMIlWPd2x+OG/RrJctN3uh0weHjDesrjfTwLTySKoKzXmS1+9Mq
-	bRbcCQKpZ2xIKI5L+peOd2VyvdE2RPxcVAQuNy52Gvr3eCw593iz3eISCWLaZ3hK2NnLQO
-	gAvlGLcgW8oMaiEluZwudVCkAQMcT6LP4o5ytxy0S75Q3rhMoHUF3DL0+/SG8w==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797621599; a=rsa-sha256;
+	bh=16+8LCeIYhepXOxrnPEAUwZe93KzIEgInoViAO/4tSI=;
+	b=Dlq2pNgpun8uFf7YkT0R9kH3myrcSn01Fsew35tmxv0YMG7PcS4f5NbOy7fwyXTBcwlQsJ
+	aGYnjA9Q528SeduhGs17isTzNRGNqUibR48+2pSfWHNEwdcqnBE+Rs99T7qrUYqkT94MOE
+	VmhxITjaU9zBl6/l023AA4PI/SbL4r2mVAh9j0oyBR3BqkSOPGKuTvON91oRE6KfwHiEdQ
+	H0jVC+WA6nmXLZ9HKDr3rWIkghUQSPiI/xrODFAg1MEkTqRjwLtZOJPUTZYwzM4xqCIGvA
+	2wzAZqyRX1n30lM4IrWPAHaN2cCVDI/y5qHL5gzfyAcOcTz77w9WJ1EJiQojRQ==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797622996; a=rsa-sha256;
 	cv=none;
-	b=UnCyf09Rjs1AkfXezLborH7EtE29hAP34AELdzgWjo/yICBqvt2SmnnOVKB260gRYZ62hL
-	71JVnH7eu76b8iNNn1CmV1ZcpI2blKaBz0wif3wt3LJVmfE7a9KqNfAloSv5APnEV+BPAt
-	CD0llfU4PPnJTMHKBC/raBhp7TzvXtgxFg5F+5iHN4zPGef/EErZ6pcKgPnzWeMeJTh1tn
-	CWeErBruosHq5Q0XjjXJrwk/BR9n/Mwri9d/0bUh3fJCCFMiwR1TGgaYl93IoyGB5bDe5r
-	9gxNWu3glEYIDICelzWTyqdzsmp/lrRG1oL8k7K5574aG8UyzdYAvcc1Zo4btQ==
+	b=LQunFUzCTzrCxXl0DAL52RZ3PNBDqL1YOG1PlQIrvmXsldTboba53Lz/Kx9YbxDSUu5NOT
+	5jgniMjyy0EZzLc4DRYRWsDw4NyP6njYMEh98hfxWFJuycG0zY+qlmoN+YB9qZWA42XLly
+	NO6QJRbh4p/xZuULYvRJuTLs+jz4E3eWRUJc0BEK8yd7tz1XC/YgkzDuH41VLUX5svjTo0
+	WrG93dfXEt7SG2QiEbvyIuqQLE9Abi4etFVV9N49aDyV9jEfZIWDsr4IU30W57Sh2oUTQo
+	Votzz5PxrAydcrUpT9M9F5XwugT5KdwMxp4hh8nhC23A9DFIo5nTTUXFsiv5gg==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797621599;
+	s=20260414; t=1797622996;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ha+UGRQ/jy87t9QqyYnx0IyEuRwILmW5Kj9OD3yyUr8=;
-	b=XaiC1abbtUodU3FVZkX/nYI9YUeO87/DYW+zNqIZcy+S/UaeNmHBw9Xd1Rm8syi0Wa41f0
-	t/Lf57tyMzdYoehMneiCThV8cUwBlg4Ff7PTOcAyoLPdy6Y96lGyk8UpNcksirhTBQ/G7a
-	KFJ3bwmPddhbr5QWPQ5o6Qwt3ViRqY/AFMEjN0qlnLK0XNGDvt4r+54ptFUuXYvGZnVfkv
-	lzXmVWbUvR/qBDa+05b6gOjfMqhE2YLU7Rnj78vRFhQXbLoayvD52hgWRqhVnqiSoYmIrq
-	8dZgPBeYLJKSHPnFkXZX1hN8c7emiEH5wBvC67t5tymHHT+L2RvAQzQWqoa7fA==
-Date: Fri, 18 Dec 2026 20:19:58 +0100
+	bh=16+8LCeIYhepXOxrnPEAUwZe93KzIEgInoViAO/4tSI=;
+	b=GEzcv8t/LwIDdg2OF5CrWi488y0m7gJ0M0hCIP67EEgJwb6RcF1n0kRPWjpNBQynnDvOQq
+	CReo4hD0pN8kUNlkY0bfobms+wlyb66FzF9U4kRTyrrDXeTAfYb87vZT5C8HWgb1I3kjKy
+	W10CeE7GI4VTZudBFjkilrnvmm6hOy0w9x69fNBCz/UVyKBLDjID+t2nJl3/wHJdNVuK0H
+	pSsPyqZdESYQfTXnjiBaAxY3BEbuIFKvfoxwVLFqHeXE0OoA+Lz44AHsqyIWDtNYQz9WFN
+	6sPZyJ85a9/2+wg1CDpfTBHpO9eJHhjWxywA91Bg0ngtr5vRkB8cYv0SkIDtMQ==
+Date: Fri, 18 Dec 2026 20:43:15 +0100
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev-bot+sinfo@kernel.org
 Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
 	linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net, 
-	kernel@pengutronix.de, Ethan Nelson-Moore <enelsonmoore@gmail.com>
-Subject: Re: [PATCH net-next 01/16] can: replace GPLv2 license headers with
- SPDX-License-Identifier
-Message-ID: <20261218-spiritual-diligent-corgi-e1fd0d-mkl@pengutronix.de>
-References: <20261218102036.781628-1-mkl@pengutronix.de>
- <20261218102036.781628-2-mkl@pengutronix.de>
- <179761094493.382735.4107030127685068378@kernel.org>
+	kernel@pengutronix.de, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, 
+	stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>, Cheng Wen <wencheng@xidian.edu.cn>
+Subject: Re: [PATCH net-next 1/8] can: bittiming: register_candev(): reject
+ unusable bit-timing constants
+Message-ID: <20261218-married-alligator-of-kindness-05341c-mkl@pengutronix.de>
+References: <20261218143146.824403-1-mkl@pengutronix.de>
+ <20261218143146.824403-2-mkl@pengutronix.de>
+ <179761110537.382735.413853240680488253@kernel.org>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -91,20 +92,22 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ynxixtnofayzzkxc"
+	protocol="application/pgp-signature"; boundary="xbxaqsj6me4se2ix"
 Content-Disposition: inline
-In-Reply-To: <179761094493.382735.4107030127685068378@kernel.org>
+In-Reply-To: <179761110537.382735.413853240680488253@kernel.org>
 
 
---ynxixtnofayzzkxc
+--xbxaqsj6me4se2ix
 Content-Type: text/plain; protected-headers=v1; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH net-next 01/16] can: replace GPLv2 license headers with
- SPDX-License-Identifier
+Subject: Re: [PATCH net-next 1/8] can: bittiming: register_candev(): reject
+ unusable bit-timing constants
 MIME-Version: 1.0
 
-On 18.12.2026 16:22:24, netdev-bot+sinfo@kernel.org wrote:
+On 18.12.2026 16:25:05, netdev-bot+sinfo@kernel.org wrote:
+> Hi!
+>
 > This is an automated message. This series looks like a fix, but its
 > commit messages seem to be missing some information:
 >
@@ -121,19 +124,15 @@ On 18.12.2026 16:22:24, netdev-bot+sinfo@kernel.org wrote:
 > can take it into account.
 
 No fixes in:
-- patch #1: add SPDX-License-Identifier
-- patch #2: delete driver
-- patches #6...#9: add support for new SoC to existing driver
-- patch #14: code refactor
+- patch #4/#5: convert getsockopt_iter
+- patch #6: documentation clarification
+- patch #7: add new feature to CAN_BCM
 
 Fixes found by LLM, not reported by user:
-- patches #3/#4: enable NAPI before starting controller
-- patch #5: fix reference leak
-- patch #10: fix clock divider check
-- patches #11...#13: fix potential use-after-free
-- patch #15: validate URB data before parsing
-- patch #16: fix potential crash in probe
+- patches #1...#3: prevent 32 bit math overflow
+- patch #8: fix statistics update in CAN_GW
 
+regards,
 Marc
 
 --=20
@@ -142,15 +141,15 @@ Embedded Linux                   | https://www.pengutronix.de |
 Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
 Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
---ynxixtnofayzzkxc
+--xbxaqsj6me4se2ix
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayWHWwAKCRDMOmT6rpmt
-0pdKAQDGsMQOYuz5Pa7WA76rBMBckhM8c5qqhO2d3eMxzS2OxQEAhRM7/g30oAZB
-JTky3Mmy0kikf2xRbYWoTNc/0wCNVAw=
-=SzCo
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayWM0QAKCRDMOmT6rpmt
+0j+AAQDPirEdy9U18btrWt6opl6ZhMSEeQG7bpQy1euCyWbZOgD/T7mwH6h/MjXN
+owdd1l8mVnbrMeo3OyQ+lafAAS2PUw0=
+=nv3c
 -----END PGP SIGNATURE-----
 
---ynxixtnofayzzkxc--
+--xbxaqsj6me4se2ix--
