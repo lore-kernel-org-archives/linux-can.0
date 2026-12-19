@@ -1,61 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.181.97.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797682166;
-	b=LOnnYBzNdk8d6sYGsahGfw6C7DKosemCT9SNhfNMJzeihyzOTkIfpLJwjxs/J+BD1u5H
-	 I2tFwBJ1rGT3QJRLH9T+yv2yc+pYnUKZ+ltv64PJ6gNMh3jaAHBxFroYY+0LYrs2y784b
-	 UBCQJtTYh1DvNatKRFvYcMB9ORlGZkXiHA+47RjqUd2q9aQkXt+9zRkAtzThac0Zzeu7L
-	 FF9PR2vL/Frdb/i9HT9Q/UGQF2AcIHvjbRVu3CIi8SHo43xB5qsUowACvUY31mh0dULQS
-	 hch6Uyz4CRFyxQhgqPzIZ/kktURdwUhF1RSG1wOAKzcMUVM9ueCSdVnXue9GgeRwIyw==
+	t=1797682597;
+	b=wz7xEWtqc/joWUBAJSj1HIdWvZIzDmEdYScwnmmuiJ8P1sOED97VQ5iiiD3QCHTExV+H
+	 kZUyv4yE+ZPCB4uBYgsA7u0lL4QU8IOVAfKc+MEla9KpY9xfwv2IORWI2EzgfmVTRKBTA
+	 /rfJRm4yb9J/jy2TaQDa4bzoFjaWN1Bjum7ZYA6+vR5+7a84brhJH3bo+KK6Q3CGFkRts
+	 jAUPHhCufN5sXZA04/eYAjlyCPYDoRbm6IN1K+Tph8csrsBVxcnMUQepAxLMTAxzTsSK4
+	 uH5QVZ7rvV5miknHZhEvMaihAwQhcUyNnvJ0NniLoIMPl31lzKGjBysICrhLgEpCPuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797682166;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=IjMERx4iM42dTXwEgCexds7MEMIlQrf5oY3lLu6O4UY=;
-	b=N2oY3VTf2fmnJ+0IbdcafrzzLVNlJUf2A59bOmZA292hwVOYoLRrYbBCdSDPMJqdOWsQ
-	 lT3uXZ4XEQtOwPzNIgebYF7r1Ktl8LvuAjdxrlYJ9O9uyKYYvQmbXX+twV138Jabq2mMb
-	 p6z7T+91U/eEv5FfDyK6MMjjF+EbuNv7YBW6vEGGEvqyt8yTj6YVMMAtR1DOiHWjwBSV4
-	 RigDihRBVF3ymjpqF8OPbT86XNZM+cduBSq82GBUmyE4LF4VbvtNCDkELKfGzn1bGo33W
-	 YRGRubzl/yVfdcMhO4cTxQ5IDbcfV4rTXfZ5X7HXiHcM1eFm40xKr2y7+J3D2MmDQtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797682597;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Content-Language:To:From:Subject:Content-Type:
+	 Content-Transfer-Encoding:X-Anti-Virus-Server:X-Virus-Status;
+	bh=uJPuCWBLed0HLGU6fUee1YdDxcEXI58SY06CrAsSYw0=;
+	b=FZ9MCqHwubq+g+0wqy3Sb4GUXm4pfOX7NkCZlcapIV88XPQMrauZy2g6qk0Svh5FWI/N
+	 iMLlEY/GkhkN0XNmHlWeeh5DlZnC/sK7k/ej9J7OiwO7plYNXoYfour4ViEPsZkPNgs3e
+	 4VIzUvHpY4CaHolnKOdCps9afxKM4ZOQrfxNldckk6avCxwMU265szw6rW9LY+/pgL9hG
+	 HrYmTGPNfIRIPkqvZL5M5D5gXG/7Ey75U3kAAAo8vB2urHp7ajTX+amhCjRcvBv+UmUfT
+	 utni3oob0gP9DxJcB6bi233azcAxt+zcoT9a5LOhWvbJ9Ly+SlRek9STNA3lLqOCVeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jp7x2Nr0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=I-love.SAKURA.ne.jp;
+	spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp;
+	arc=none smtp.remote-ip=202.181.97.72
+Received: from www262.sakura.ne.jp (www262.sakura.ne.jp [202.181.97.72])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A79606A32F;
-	Sat, 19 Dec 2026 12:09:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jp7x2Nr0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D73ED1F000D9;
-	Sat, 19 Dec 2026 12:09:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797682165;
-	bh=IjMERx4iM42dTXwEgCexds7MEMIlQrf5oY3lLu6O4UY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jp7x2Nr02sMBkFBvhmt5YRbHXHBN+/t0XkdzSdg3QsPKMLoh/xpnUX2EsUlfcDVJz
-	 /casjlSWGYdFXmEic3KH+EaW04RkqMg26iyhzDEDMPB+UCR3WeBeJbOmet2psiDP8I
-	 HnlrFBFzn40ETLgaIUqXq84YahM2qqTw9BLfvL50SclTD7NDPekRB+as4TdgRADsYr
-	 uKtBRY7RHejAdvhnvSY9jA+7BdwHljLt/36OaWBgv57HTenEUsa+tYSsACV2Sreokf
-	 pY98184+/QGxTDSG4+R3Qo88VPnsMkdZgAp+//D/Mpy13rWE9l/sOQwq+pOohhmD9/
-	 pbG+Tonuqi+0A==
-Subject: Re: [PATCH v10 2/2] can: m_can: add ti,am62-mcan compatible with
- out-of-band wakeup support
-From: netdev-bot+sashiko@kernel.org
-To: k-willis@ti.com
-Cc: msp@baylibre.com, mkl@pengutronix.de, mailhol@kernel.org, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org, rcsekar@samsung.com,
- s-kochidanadu@ti.com, a-kaur@ti.com, s-tripathi1@ti.com, vishalm@ti.com,
- linux-can@vger.kernel.org, devicetree@vger.kernel.org,
- krzysztof.kozlowski@oss.qualcomm.com, kuba@kernel.org
-Date: Sat, 19 Dec 2026 12:09:24 +0000
-Message-ID: <179768216439.3144.5251022450732565179@kernel.org>
-In-Reply-To: <20261217-temp-v10-2-383d4f46339f@ti.com>
-References: <20261217-temp-v10-2-383d4f46339f@ti.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BBF9606A332
+	for <linux-can@vger.kernel.org>; Sat, 19 Dec 2026 12:16:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BBF9606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=I-love.SAKURA.ne.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp
+Received: from www262.sakura.ne.jp (localhost [127.0.0.1])
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6BJCGRhJ038398
+	for <linux-can@vger.kernel.org>; Sat, 19 Dec 2026 21:16:28 +0900 (JST)
+	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
+Received: from [192.168.1.6] (M106072072000.v4.enabler.ne.jp [106.72.72.0])
+	(authenticated bits=0)
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6BJCGR3L038394
+	(version=TLSv1.2 cipher=AES256-GCM-SHA384 bits=256 verify=NO)
+	for <linux-can@vger.kernel.org>; Sat, 19 Dec 2026 21:16:27 +0900 (JST)
+	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
+Message-ID: <27ef274e-456e-4634-ad20-20238313d831@I-love.SAKURA.ne.jp>
+Date: Sat, 19 Dec 2026 21:16:27 +0900
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -65,118 +50,189 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: linux-can@vger.kernel.org
+From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+Subject: [PATCH v2] can: j1939: fix "struct j1939_session" refcount leak
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Anti-Virus-Server: fsav411.rs.sakura.ne.jp
+X-Virus-Status: clean
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+sashiko is reporting that there is a "struct j1939_session" refcount leak
+in j1939_xtp_rx_dat_one(), for the do_cts_eoma path forgot to call
+j1939_session_txtimer_cancel() before calling j1939_tp_schedule_txtimer().
+This leak was confirmed using a reproducer generated by Gemini.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+  unregister_netdevice: waiting for vcan0 to become free. Usage count = 3
+  ref_tracker: netdev@000000009faf0457 has 1/2 users at
+       j1939_session_new+0xe8/0x280 [can_j1939]
+       j1939_xtp_rx_rts+0x40a/0x750 [can_j1939]
+       j1939_tp_recv+0x302/0x4b0 [can_j1939]
+       j1939_can_recv+0x1e0/0x290 [can_j1939]
+       can_rcv_filter+0x11e/0x350 [can]
+       can_receive+0xda/0x160 [can]
+       can_rcv+0x98/0x100 [can]
+       __netif_receive_skb+0xa5/0x150
+       process_backlog+0x24f/0x5f0
+       __napi_poll+0x28/0x140
+       net_rx_action+0x23a/0x480
+       handle_softirqs+0x1ba/0x540
+       do_softirq+0x5f/0x90
+       __local_bh_enable_ip+0xee/0x100
+       netif_rx+0x5f/0x70
+       can_send+0x210/0x2d0 [can]
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+  ref_tracker: netdev@000000009faf0457 has 1/2 users at
+       j1939_netdev_start+0x19c/0x450 [can_j1939]
+       j1939_sk_bind+0x2eb/0x330 [can_j1939]
+       __sys_bind+0x160/0x1c0
+       __x64_sys_bind+0x15/0x20
+       do_syscall_64+0x125/0x490
+       entry_SYSCALL_64_after_hwframe+0x76/0x7e
 
-- [Medium] On the new ti,am62-mcan compatible, m_can_class_suspend()
-  (drivers/net/can/m_can/m_can.c:2625-2630) calls…
+However, since this path is called with only RCU read lock held, calling
+j1939_session_txtimer_cancel() before j1939_tp_schedule_txtimer() is not
+sufficient. We need to use a spinlock in order to make cancel and re-arming
+of an hrtimer atomic.
 
---
+Therefore, fix this problem by updating hrtimer_start() callers to use
+spin_lock_bh() => j1939_session_get() unless hrtimer_try_to_cancel()
+succeeded to cancel => hrtimer_start() => spin_unlock_bh() pattern, and
+updating hrtimer_try_to_cancel() callers to use spin_lock_bh() =>
+hrtimer_try_to_cancel() => spin_unlock_bh() pattern.
 
-can: m_can: add ti,am62-mcan compatible with out-of-band wakeup support
+Also, since j1939_tp_set_rxtimeout() no longer waits for running
+j1939_tp_rxtimer() callback via hrtimer_cancel(), j1939_session_cancel()
+can arm rxtimer for J1939_XTP_ABORT_TIMEOUT_MS and transition the session
+state to J1939_SESSION_WAITING_ABORT while j1939_tp_rxtimer() is waiting
+for active_session_list_lock. Therefore, update j1939_tp_rxtimer() to
+check session->state < J1939_SESSION_WAITING_ABORT (matching
+j1939_session_cancel()) so that it will not re-enter
+__j1939_session_cancel() and send a duplicate abort.
 
-This patch adds a ti,am62-mcan compatible to the m_can platform driver.
-Its match data marks the controller as supporting out-of-band wakeup.
-During suspend, m_can_class_suspend() sets the out-of-band wakeup flag
-when wakeup is enabled, a "wakeup" pinctrl state exists, and the match
-data says out-of-band wakeup is supported.
+Closes: https://lkml.kernel.org/r/179653427229.3144.15628492792888012475@kernel.org
+Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+---
+Changes in v2:
+- Use a spinlock to serialize hrtimer_try_to_cancel() and hrtimer_start().
+- Check session->state < J1939_SESSION_WAITING_ABORT in j1939_tp_rxtimer().
 
-> diff --git a/drivers/net/can/m_can/m_can.c b/drivers/net/can/m_can/m_can.c
-> index 16f80607e150e..8943d83ff19c1 100644
-> --- a/drivers/net/can/m_can/m_can.c
-> +++ b/drivers/net/can/m_can/m_can.c
-> @@ -2622,8 +2622,12 @@ int m_can_class_suspend(struct device *dev)
->  		cdev->can.state = CAN_STATE_SLEEPING;
->  	}
->  
-> -	if (!m_can_class_wakeup_pinctrl_enabled(cdev))
-> +	if (m_can_class_wakeup_pinctrl_enabled(cdev)) {
-> +		if (cdev->out_band_wakeup)
-> +			device_set_out_band_wakeup(dev);
+ net/can/j1939/j1939-priv.h |  2 ++
+ net/can/j1939/transport.c  | 36 ++++++++++++++++++++++--------------
+ 2 files changed, 24 insertions(+), 14 deletions(-)
 
-[Severity: Medium]
-Can this flag the device as an armed out-of-band wake source when the
-pads were never switched to the wakeup pinctrl state?
-
-m_can_class_wakeup_pinctrl_enabled() only checks that wakeup is enabled
-and that a "wakeup" state was found in DT:
-
-    return device_may_wakeup(class_dev->dev) && class_dev->pinctrl_state_wakeup;
-
-The only place that selects that state is the ethtool path in
-m_can_set_wol():
-
-    if (wol_enable)
-        ret = pinctrl_select_state(cdev->pinctrl, cdev->pinctrl_state_wakeup);
-
-m_can_class_allocate_dev() calls device_set_wakeup_capable(dev, true)
-when DT has "wakeup-source". That creates the standard power/wakeup
-sysfs attribute. Writing "enabled" there goes through
-device_set_wakeup_enable() and never touches pinctrl, so the pads stay
-in the "default" state.
-
-In that case suspend still takes this branch:
-
-  m_can_class_suspend()
-    pinctrl_pm_select_sleep_state() is skipped
-    device_set_out_band_wakeup(dev)
-
-  ti_sci_pd_suspend()
-    ti_sci_pd_set_wkup_constraint()
-      if (device_out_band_wakeup(dev)) ... return;  /* no constraint */
-
-  genpd_finish_suspend()
-    if (device_awake_path(dev) && genpd_is_active_wakeup(genpd) &&
-        !device_out_band_wakeup(dev))
-        return 0;  /* no longer taken */
-
-The MCAN power domain then powers off and the system can enter a deeper
-low-power state. Nothing in hardware is armed to wake it, and the
-platform driver uses pm_wake_source = 0, so m_can_stop() has already
-stopped the controller.
-
-ethtool also cannot fix this after a sysfs enable. m_can_set_wol()
-returns early before it reaches pinctrl_select_state():
-
-    if (wol_enable == device_may_wakeup(cdev->dev))
-        return 0;
-
-The same state can also be reached this way:
-
-- set WoL through ethtool
-- disable wakeup through sysfs
-- run a suspend/resume cycle, which selects the sleep state and then
-  the default state
-- enable wakeup through sysfs again
-
-For comparison, 8250_omap selects the wakeup state right next to setting
-the flag in its suspend path:
-
-    device_set_out_band_wakeup(dev);
-
-    return pinctrl_select_state(priv->pinctrl, priv->pinctrl_wakeup);
-
-Should this branch also select cdev->pinctrl_state_wakeup? Or should the
-out-of-band flag only be set when the wakeup state is actually the one
-currently selected?
-
-> +	} else {
->  		pinctrl_pm_select_sleep_state(dev);
-> +	}
->  
->  	return ret;
->  }
-
-[ ... ]
-
+diff --git a/net/can/j1939/j1939-priv.h b/net/can/j1939/j1939-priv.h
+index 6ddc9b3710d5..cdc27f154c31 100644
+--- a/net/can/j1939/j1939-priv.h
++++ b/net/can/j1939/j1939-priv.h
+@@ -288,6 +288,8 @@ struct j1939_session {
+ 		unsigned int dpo;
+ 	} pkt;
+ 	struct hrtimer txtimer, rxtimer;
++	/* Serializes start/try_to_cancel of txtimer and rxtimer. */
++	spinlock_t timer_lock;
+ };
+ 
+ struct j1939_sock {
+diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+index fa30273df326..03e903966fcd 100644
+--- a/net/can/j1939/transport.c
++++ b/net/can/j1939/transport.c
+@@ -716,18 +716,23 @@ static int j1939_xtp_tx_abort(struct j1939_priv *priv,
+ 
+ void j1939_tp_schedule_txtimer(struct j1939_session *session, int msec)
+ {
+-	j1939_session_get(session);
++	spin_lock_bh(&session->timer_lock);
++	if (hrtimer_try_to_cancel(&session->txtimer) != 1)
++		j1939_session_get(session);
+ 	hrtimer_start(&session->txtimer, ms_to_ktime(msec),
+ 		      HRTIMER_MODE_REL_SOFT);
++	spin_unlock_bh(&session->timer_lock);
+ }
+ 
+ static inline void j1939_tp_set_rxtimeout(struct j1939_session *session,
+ 					  int msec)
+ {
+-	j1939_session_rxtimer_cancel(session);
+-	j1939_session_get(session);
++	spin_lock_bh(&session->timer_lock);
++	if (hrtimer_try_to_cancel(&session->rxtimer) != 1)
++		j1939_session_get(session);
+ 	hrtimer_start(&session->rxtimer, ms_to_ktime(msec),
+ 		      HRTIMER_MODE_REL_SOFT);
++	spin_unlock_bh(&session->timer_lock);
+ }
+ 
+ static int j1939_session_tx_rts(struct j1939_session *session)
+@@ -1284,13 +1289,10 @@ static enum hrtimer_restart j1939_tp_rxtimer(struct hrtimer *hrtimer)
+ 	} else {
+ 		j1939_session_list_lock(session->priv);
+ 		if (session->state >= J1939_SESSION_ACTIVE &&
+-		    session->state < J1939_SESSION_ACTIVE_MAX) {
++		    session->state < J1939_SESSION_WAITING_ABORT) {
+ 			netdev_alert(priv->ndev, "%s: 0x%p: rx timeout, send abort\n",
+ 				     __func__, session);
+-			j1939_session_get(session);
+-			hrtimer_start(&session->rxtimer,
+-				      ms_to_ktime(J1939_XTP_ABORT_TIMEOUT_MS),
+-				      HRTIMER_MODE_REL_SOFT);
++			j1939_tp_set_rxtimeout(session, J1939_XTP_ABORT_TIMEOUT_MS);
+ 			__j1939_session_cancel(session, J1939_XTP_ABORT_TIMEOUT);
+ 		}
+ 		j1939_session_list_unlock(session->priv);
+@@ -1494,7 +1496,6 @@ j1939_xtp_rx_cts_one(struct j1939_session *session, struct sk_buff *skb)
+ 			if (session->pkt.tx_acked)
+ 				j1939_sk_errqueue(session,
+ 						  J1939_ERRQUEUE_TX_SCHED);
+-			j1939_session_txtimer_cancel(session);
+ 			j1939_tp_schedule_txtimer(session, 0);
+ 		}
+ 	} else {
+@@ -1550,6 +1551,7 @@ static struct j1939_session *j1939_session_new(struct j1939_priv *priv,
+ 
+ 	hrtimer_setup(&session->txtimer, j1939_tp_txtimer, CLOCK_MONOTONIC, HRTIMER_MODE_REL_SOFT);
+ 	hrtimer_setup(&session->rxtimer, j1939_tp_rxtimer, CLOCK_MONOTONIC, HRTIMER_MODE_REL_SOFT);
++	spin_lock_init(&session->timer_lock);
+ 
+ 	netdev_dbg(priv->ndev, "%s: 0x%p: sa: %02x, da: %02x\n",
+ 		   __func__, session, skcb->addr.sa, skcb->addr.da);
+@@ -1817,10 +1819,8 @@ static void j1939_xtp_rx_rts(struct j1939_priv *priv, struct sk_buff *skb,
+ 		if (!session->transmission)
+ 			j1939_tp_set_rxtimeout(session, 750);
+ 	} else {
+-		if (!session->transmission) {
+-			j1939_session_txtimer_cancel(session);
++		if (!session->transmission)
+ 			j1939_tp_schedule_txtimer(session, 0);
+-		}
+ 		j1939_tp_set_rxtimeout(session, 1250);
+ 	}
+ 
+@@ -2250,9 +2250,17 @@ int j1939_cancel_active_session(struct j1939_priv *priv, struct sock *sk)
+ 				 &priv->active_session_list,
+ 				 active_session_list_entry) {
+ 		if (!sk || sk == session->sk) {
+-			if (hrtimer_try_to_cancel(&session->txtimer) == 1)
++			int ret;
++
++			spin_lock_bh(&session->timer_lock);
++			ret = hrtimer_try_to_cancel(&session->txtimer);
++			spin_unlock_bh(&session->timer_lock);
++			if (ret == 1)
+ 				j1939_session_put(session);
+-			if (hrtimer_try_to_cancel(&session->rxtimer) == 1)
++			spin_lock_bh(&session->timer_lock);
++			ret = hrtimer_try_to_cancel(&session->rxtimer);
++			spin_unlock_bh(&session->timer_lock);
++			if (ret == 1)
+ 				j1939_session_put(session);
+ 
+ 			session->err = ESHUTDOWN;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-temp-v10-0-383d4f46339f%40ti.com
+2.56.1
+
