@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797654234;
-	b=PCDNQktuV8X05lgoyEHAQX8EybcXY+1NlNz9naxj/aWCeZCsqWyLb2kS1Z0NGXOTpAll
-	 dxO1QwOMe6pEevQvODSejBcfnGvLt1MF2hVxc8igDsE4EZ5z+kSbLliI+BDLwFxSaLmS+
-	 mI2KFI8IQStMnDWmbw4bdERVtBzeaz2kvtF5AOHQMNDacMAMd6XhCHcG9AQfTxSKYfek3
-	 NyhZY2tqVH21CeEy1Cine7oKx2QQg+L8W4GoLsXo13wLmrIHwzC5icVlYuMAZKYSR9/WT
-	 3LHrfBBKJvCWAUl4WlRIUbait4N+7d6t3/Z43WkJDsS4wwTWT1K3dYN/41vSxukgSsw==
+	t=1797656460;
+	b=Vz90bLqn5IStLzy+ZTxNldjccrSZF7ZJNtu8qprSVnTydODST8XeYB0kMSzBjnviTT6g
+	 uK2AccymU4W6f6+J3Fwrj7tcdXAV2CmHBWSB3chtGqm1eWVe9WVACvL6f+lued7sj+EoG
+	 v3egWG09pWf/PsWDI3U+12JGfNYfFK8fbM1u6NhKu4zUclu+wjbB+KAj9ddYXCB4lUCUX
+	 ZYPTHw10mlePYaLKGkVI2ftQqTuBcNW9mEls446vpcSR4Tm2ka7c3WgJWhfNa7VcRMOgt
+	 WOc4lmGoX6jJSrj59aZwFQnN2KpHDEFwvnFA0FTb53mDaj8hopd5mGrlyb5nzWBmR1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797654234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797656460;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=CFtRVSVWqaMLjXkMEHYwMjyBSDwHIAu5ERQDdeKoIjQ=;
-	b=WkoTbbNdbeiNhF9BN8qoZpsQKOELCVL/a42TMRwj9Xs84hThn9POETRHvwNfFDZV0xQ3
-	 rCA7hAffIicFUEkCw+ZC/WMh2XqvezN+Qp9USdQOiPVdwQPXT9UCAi48T08sEJm6Qv2cT
-	 xAe6MB7ia9qnBVRhXxx3VTE71kSW3+mK4pqbUvsQOLoOQu9sKxTVM/KP5qHBtzDI39t4G
-	 0qNinQBwAluV798jV9GbX5it0VnKpCiU7+4tQWooibVIl++qcUj4csuu26XS0KA6oX1uj
-	 haiTc0Go2WpOOWqwKDdCtAl+S7vbmt7UW8+81qfEz5j6Bas+g9lYdC+vfLbX2uU6Vjw==
+	bh=Zq9k+dk5W2vemBOzvp1R1mNmSzvltvkf6SHj0B08y50=;
+	b=AaDEY0NvYED4IU67pX5few9J0vQFSBy0poVOCjmgDnsrQaik3jfdrfz/XvVXpceaMkF8
+	 fXYFmyRIfb0kx1bKoNVcpH/KlBrippcC/lsRLOCsfi1Gn1rYshesw4X3mnZrTabcq+dXO
+	 HEJCt/wrLWHXi01Bj49yneLIzAci7n53iXzxV10laXKshEwWkAGx/V6vrQNZsvIMYTbvZ
+	 hToCYEzgWPvm5QRZ8RezTkFOwlYJ6YMUr1k6W4C1nAgrPVZGy5jMZlEJxWv1e0RrlLth3
+	 AeBjzPuA5SQUt1ho3jXQirR3JiCmaqaHuaEhhoNpvBx5EefPdgA3zmap9WAPTePuovw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjwR7p3F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlXWl8fi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D127606A695;
-	Sat, 19 Dec 2026 04:23:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991E2606A32D;
+	Sat, 19 Dec 2026 05:01:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hjwR7p3F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E2F61F000E7;
-	Sat, 19 Dec 2026 04:23:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlXWl8fi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C8AE1F000D9;
+	Sat, 19 Dec 2026 05:00:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797654234;
-	bh=CFtRVSVWqaMLjXkMEHYwMjyBSDwHIAu5ERQDdeKoIjQ=;
+	s=k20260515; t=1797656460;
+	bh=Zq9k+dk5W2vemBOzvp1R1mNmSzvltvkf6SHj0B08y50=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hjwR7p3Fbh77gHPnnNF8wwzfhukYEw+KTBKP+R5FRr6DotRjydNojemDHvjMUx8ZJ
-	 +QAOG8AtBLhXJhGABCRIrn24FDxFgDlIJWMRzHfWkkwOOe+NfW04ON6kLneE3tWhtJ
-	 lsT4mQhkX8nhXoq6Lj4P+ELT5cNxg8W18hcEzXi39rIOBtWZN7wXSyzyJigGylI6W8
-	 AOOsuhtda6ykEgSqcxGAaxQ6ghAslJN47WPnmFRaU0dEnab8R94BAubRyt9Ot5alcZ
-	 lIIK92Dvr6+1r+x04vGvh84++sJkPDZ7WG9fAms2OYdKr+DZAlPrLh7uPnvu3Cw5gC
-	 vMNOp+jH9Zkzg==
-Subject: Re: [PATCH v12 12/15] can: peak_usb: don't return an uninitialized
- PCAN-USB CAN channel ID
+	b=MlXWl8fi+ldK1A2IPUFij0JkOt5t32uRFU4qP0sbEvi/HhYzQ/U4b6WtuXmSvQbVe
+	 5v/kWFGuWPMdbjusDO/4cUiUrBTmEcMkt3ZzjA0pu5aqXSkxZIiwwgw/Mt0rpDJghJ
+	 jdwJ6msJvfnBD6wHsorf9dpASpQIEjRuBKhPIkSe3ED5rIE/ujk2Rel4qjzUuNttNR
+	 kCwOtACY6Zw8GDAG4maf0Be0C5dm2tb+O5vjZf+QWAAEETsQcPoub86hlHm32ZiCD8
+	 wGgyRjOWJ+quppgaoi9mbDdTqawQJNXX6sRVP05Yaug9EoqnGgquTWQ5R1vwh0AP4Y
+	 MgW3Ni5kOuudQ==
+Subject: Re: [PATCH v3 02/10] can: can327: Validate DLC and skip payload copy
+ on RTR frames
 From: netdev-bot+sashiko@kernel.org
-To: s.grosjean@peak-system.fr
-Cc: mkl@pengutronix.de, mailhol@kernel.org, wg@grandegger.com,
- error27@gmail.com, lukas.magel@posteo.net, linux-can@vger.kernel.org,
- linux-kernel@vger.kernel.org, tristmd@gmail.com, tristan@talencesecurity.com,
- stefangun@pm.me, joasantonio108@gmail.com, stable@vger.kernel.org,
- kuba@kernel.org
-Date: Sat, 19 Dec 2026 04:23:53 +0000
-Message-ID: <179765423306.3144.18362314987263772076@kernel.org>
-In-Reply-To: <20261217-canfd_check_channel_idx-v12-12-adc1da3ca7b8@peak-system.fr>
-References: <20261217-canfd_check_channel_idx-v12-12-adc1da3ca7b8@peak-system.fr>
-X-sashiko-severity: Medium
+To: lee@kernel.org
+Cc: mkl@pengutronix.de, mailhol@kernel.org, pengpeng@iscas.ac.cn,
+ haas@ems-wuensche.com, davem@davemloft.net, wg@grandegger.com,
+ linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, kuba@kernel.org
+Date: Sat, 19 Dec 2026 05:00:59 +0000
+Message-ID: <179765645912.3144.3279097971287484817@kernel.org>
+In-Reply-To: <20261217140440.2825660-3-lee@kernel.org>
+References: <20261217140440.2825660-3-lee@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
@@ -66,64 +65,52 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] can: peak_usb: ethtool EEPROM ops fabricate 0 and omit -ENODEV
-  on disconnect
+- [Low] The commit message says that for RTR frames the payload copy loop
+  in can327_parse_frame() ends up "overrunning frame->data and reading…
 
 --
 
-> diff --git a/drivers/net/can/usb/peak_usb/pcan_usb.c b/drivers/net/can/usb/peak_usb/pcan_usb.c
-> --- a/drivers/net/can/usb/peak_usb/pcan_usb.c
-> +++ b/drivers/net/can/usb/peak_usb/pcan_usb.c
-> @@ -386,7 +386,7 @@ static int pcan_usb_get_serial(struct peak_usb_device *dev, u32 *serial_number)
->   */
->  static int pcan_usb_get_can_channel_id(struct peak_usb_device *dev, u32 *can_ch_id)
->  {
-> -	u8 args[PCAN_USB_CMD_ARGS_LEN];
-> +	u8 args[PCAN_USB_CMD_ARGS_LEN] = {};
->  	int err;
->  
->  	err = pcan_usb_wait_rsp(dev, PCAN_USB_CMD_DEVID, PCAN_USB_GET, args);
->
+can: can327: Validate DLC and skip payload copy on RTR frames
 
-[Severity: Medium]
-This closes the stack leak, but doesn't it trade it for a silent wrong
-answer? In the disconnect window pcan_usb_wait_rsp() still returns 0
-without talking to the device, so pcan_usb_get_can_channel_id() now
-reports success with *can_ch_id = 0. Since 0 is a perfectly valid
-PCAN-USB channel ID (pcan_usb_set_can_channel_id() accepts 0..255),
-userspace has no way to tell it apart from a real read. On top of that,
-peak_usb_get_eeprom() also overwrites the cached dev->can_channel_id
-with it, and that is then what the can_channel_id sysfs attribute
-shows.
+This patch makes can327_parse_frame() reject a non-hex DLC character. It
+also clamps frame->len with can_cc_dlc2len() and skips the payload copy
+loop for RTR frames. Together these changes stop writes past the 8-byte
+frame->data array.
 
-The write side has the same problem. peak_usb_set_eeprom() goes through
-dev_get_can_channel_id() and dev_set_can_channel_id(), and
-pcan_usb_send_cmd() also returns 0 once PCAN_USB_STATE_CONNECTED is
-cleared. So ETHTOOL_SEEPROM reports success and updates
-dev->can_channel_id without anything being written to the device. As
-far as I can tell, the PCAN-USB Pro and FD paths behave the same way
-through pcan_usb_pro_wait_rsp(), pcan_usb_pro_send_req() and
-pcan_usb_fd_send_cmd().
+Closes: https://sashiko.dev/#/bug/linux-004d8a99-1cc3-4f80-ad57-254fe43ae341
 
-peak_usb_stop_rx() clears PCAN_USB_STATE_CONNECTED under rtnl_lock(),
-and the ethtool ops also run under RTNL. Given that, would it make more
-sense to check the bit in peak_usb_get_eeprom() and
-peak_usb_set_eeprom() and return -ENODEV, the way peak_usb_ndo_open()
-already does? Or would you rather have pcan_usb_wait_rsp() return
--ENODEV when disconnected? Keeping the zero init as belt and braces is
-fine, but I don't think it should be what decides what userspace sees
-here.
+> For RTR frames, the line-length check is skipped
+> entirely and the subsequent payload copy loop still runs for frame->len
+> iterations, overrunning frame->data and reading past elm->rxbuf.
+
+[Severity: Low]
+Is the "reading past elm->rxbuf" part of this accurate?
+
+Before this patch frame->len is a u8, so it is at most 255. datastart is
+either 6 or 14. The highest index the old loop could read is therefore:
+
+    datastart + 3 * (len - 1) + 1 = 14 + 3 * 254 + 1 = 777
+
+elm->rxbuf is declared in struct can327 as:
+
+    #define CAN327_SIZE_RXBUF 1024
+    ...
+    u8 rxbuf[CAN327_SIZE_RXBUF];
+
+So the old loop could read past the end of the current line (past hexlen)
+into stale buffer contents. It could not read past the end of the rxbuf
+array. The memory-safety problem is the write overrun into frame->data,
+and the message already describes that correctly.
+
+The code change itself looks fine. Since the patch is tagged for stable
+and links to a bug tracker, could the commit message drop the out-of-bounds
+read claim, or say that the loop reads stale data beyond the current line?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217-canfd_check_channel_idx-v12-0-adc1da3ca7b8%40peak-system.fr
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217140440.2825660-1-lee%40kernel.org
