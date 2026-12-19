@@ -1,83 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797701037;
-	b=Zk8bXw6qii1Y672nHQx4b0XKL7ln/5QnVNlUITEmn8Hhj2bvUY/CTYFQVbJuBLaUAubb
-	 OniXaNJXjQXTGPYmUEtsVqe0GYjLBopIyknDk6eJfYM/WnY19jIFXaeafIUcWhtc7K2Mu
-	 q9JSzWRMqgd8abq6XceDWQpsD7sf+/sZMGOUDuvHyGbykg3R3lCSa2DsJwTxukGewAqvZ
-	 ps1cSfPCHTrdyJCmgO4lWkRAd/Gxi39XMknKF+Tagx9Royyo3udrOUheUqUkxpzGVp7J0
-	 YLrk9y1BqIz3uMkg8rFh4KbTTEZQGcXIulxNOCPJ/E1UL73hdEbU7LsbHS+SzHUSnbA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797701037;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=0HE9MAVJzr5OH44j6B4omG0WN36XpY//ftQnodekkpw=;
-	b=oeYVDNzL4L5aNaUDo0VU5kEBOlbi3fzfeyV65Rzf7QGDR43e4n3o15arXy71jIzFFZ6M
-	 mvM+lv3bdjR7y9SLIw6cxH5yiuvcIubh1tNRh8ctXZiudIKiThYKBYdC2oRP8atN6KqUI
-	 D6xUxHLOGfFrDk+4IN+9VCpI4i6GfXbjszYiwAEfUxm2lclcB785PdSDeV41RQoUqgi9X
-	 vnAiFtMfsH41wa9b5pfwbhG24dg0wtnvNcqnd5IYYXIJG4RayZjlHEziXmExKnaGHL7Dp
-	 gBTof4WexgkmucSk8BDSpoc3KyAlWaY41nd6LVn+ll2S/b09SOVCynPaC89QLNcRzvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=G5yYUaZL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797701258;
+	b=reDspReyL+THIJ5kBaYSIImxkuUa0oxbWR97XjD53z6wEZLIJ+pp5zFMFNUtpoUnFzHZ
+	 FnqIVJhhTPt8ueNZnLJdTwldZ3tdYk2UlEKuDbXH4jGi3CJclHW7MK4OooQqzMVJh90Bn
+	 idy8qMYr4Ab1OUEJ3qau9S7f+EzOmETdqcEA7TZiTPJm4quvYKNRO+fMngm2n6yh6l3mk
+	 /NOEvHr/W4YSQkOmpn1SAfnSyjfe57FDC8SJq4+y+CMIlgaA1Gz1VxmTfnfQ1oUI/TqOP
+	 kWsLkuNkP0naBE6bF4xooF10NW+Hm+9u2e0+KHaDX6CwJKjXujBCt0S8bnKFfKWcCcg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797701258;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=hlMU4cGe8QBFxF0418SAO0hE6Xs8CRsEYhunA4Z4dRg=;
+	b=lJPDwdTG167SsPdv1JdyfbS/pBTTwpzuCNIPONgn7+d4CYzRxEBNpJ/izlhBLPeBAQ5b
+	 lcBh/YObpYIR4Eh4hH5wvuockpMVOTu+OGcF4LHDtnzQrq4lGyBZCzTYCdbMRKSxL6cE9
+	 OrzcCdH/dri+KgMt6TOBaL+63QItVm6lnn4rMf/+wYuHpJs+kBW41XjfwI3sRoSQ1EBqH
+	 e2f+//yg/V2eMCW+InhDkv5RbHcLstpoK3l6FwrBoXbqNlkKEoziuY2uRJVd2yBNbAQnC
+	 wjBVK/YxiSe4Kt4vltKa424aG6P0pp4UEl0L64OXlPRw+H+9W0dJLYdgSepR05SXC4Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MuaoTZFr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E878606A32F
-	for <linux-can@vger.kernel.org>; Sat, 19 Dec 2026 17:23:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E878606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7851F606A32F;
+	Sat, 19 Dec 2026 17:27:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=G5yYUaZL
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 1DBA02001FC;
-	Sat, 19 Dec 2026 18:23:41 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797701027;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0HE9MAVJzr5OH44j6B4omG0WN36XpY//ftQnodekkpw=;
-	b=G5yYUaZLV4FOkSPOPYWgUfgq60Ze4mcDO1TiEUzbcP2lJeV4CSVYvrnuRNyIc3BAyjSHde
-	33Db6CLVsCkJtcA+NGgeycYVq/LNqSspSL/VQ2RQheT6nh6XRo3/CxvtQE6eHtBTmCInDQ
-	ncUYObzp91jxFjtcBn7v94Y9LDfNSHTC8rDtof2ZEW9TMLtA3w8kqIdwn1AkZpyn0cGbem
-	Ct4yFCV6ZSftVjWLwV59nQvdS1B2m8m+6uBW8E5UmA0f5SOileF3kVfUjbNCM+IY4QkhUF
-	ecXpL/9DEjJv2F+bvVQIW9C4scKkyLzh7yhtVLVCjhTOHDaCVDaOcFeMNyeKkQ==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797701027; a=rsa-sha256;
-	cv=none;
-	b=VJZK4mDPLUSN56EBbjyEwM54JaL5Bfquho09lWIePBahF/X5l9LhC7PLdcyY8EcGLMAHUn
-	C28vWIrz+gf3gxnl9OReCU3ilQE4aZ9aQELcVc9lsrxVAvecFYupYdaKSQkeR8+TttLCjc
-	jDOT4s+SU86ftNJqD5D73jfZbTnhHYQbyZP9U3l9aE0WExbmVD3gVVCBxD7m02SxkSgu48
-	pp2fX5pZqYYQq/VFltEvtvRYmGiqFr2dvNPZ6Dhir6Dc+N/C7NuCs1gwOQnbG4Qv/pQR58
-	GIo0ArdLqD+6WCYiPSipj/w0Nw4SMN2qL/lnNuUp/XuX6jTLb5VN7KGnQmDdtw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797701027;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0HE9MAVJzr5OH44j6B4omG0WN36XpY//ftQnodekkpw=;
-	b=KhVO7FqcB6JE+4xiQAhq4V+O+z3ynZCmWuHGCgXKdAB4CbYiBtV2BLoxXPux6+xQ0TcBGt
-	AkaOxgkL+/p9A07MYdvfDVMyypNr58+rhiYbVRL6l5Zd1s5wAuSxk4ndBb8LoqLZv1vWAV
-	4DyMo1qmsg6dddocYDxDGWcZ0KO+dwnXNwiRFMvFWFAA0jeAuZQb1MxunJ4cEIIOmeFPz5
-	WW2AmB5NuS6EuIIGayNUaD9lC7smtWP1uSUr4MPLDY7FUX4fS09nKQoGvID0b6e2NuwIhC
-	Ptx0WitGFvGVvWP+VcGPmIrSuCtPGz179eW7GJs6H8qtpxsjdCExmWTGcBX0sQ==
-Date: Sat, 19 Dec 2026 18:23:29 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Vincent Mailhol <mailhol@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, linux-can@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MuaoTZFr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73FB11F000D9;
+	Sat, 19 Dec 2026 17:27:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797701258;
+	bh=hlMU4cGe8QBFxF0418SAO0hE6Xs8CRsEYhunA4Z4dRg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MuaoTZFrLDcSQCbBGz+6HHUf/gCn7T+yz2T+g3Jiq6seZGYy7hilMOytZj4dxqjv9
+	 zr5Xyeznc7/PVKSfYP/lLA6M+3onbRdaAj3oyGpZosWz6T7yP/E/xOZOMby8eYl5+I
+	 U7xHn7PD0WL1U9iEIhFpojLD2pa1peyO26PRbtHeptStpuNDiqanlJE8CcTbrvKIpY
+	 3Gz0TKgE8tV2pQLIfohfprV1PlOjBjg+2WM+AFo7wDawpEl8wNioUlS02FN8p5Y/C5
+	 kzFGrhmBAt81sO1zYwGxrmd7mB4H8p7IeBTZmjGqCNeqr6yIFnzFxAXXChh2Z7gL6A
+	 JY8oxHcPt4UvQ==
+Message-ID: <sashiko-outbox-279706@kernel.org>
+From: sashiko-bot@kernel.org
 Subject: Re: [PATCH can-next] can: sun4i_can: add system suspend and resume
-Message-ID: <20261219-satisfied-wolf-of-popularity-9b3b94-mkl@pengutronix.de>
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Angelo Compagnucci" <angelo.compagnucci@gmail.com>
+Cc: linux-can@vger.kernel.org, linux-sunxi@lists.linux.dev, "Marc
+ Kleine-Budde" <mkl@pengutronix.de>, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
+ Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
+In-Reply-To: <20261219171547.1341911-1-angelo.compagnucci@gmail.com>
 References: <20261219171547.1341911-1-angelo.compagnucci@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -87,42 +61,43 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="fwhhwwjggz6a7574"
-Content-Disposition: inline
-In-Reply-To: <20261219171547.1341911-1-angelo.compagnucci@gmail.com>
+Date: Sat, 19 Dec 2026 17:27:37 +0000
 
+Thank you for your contribution! Sashiko AI review found 11 potential
+issues to consider:
+- [High] can: sun4i_can: missing IRQ disable/sync in sun4ican_suspend()
+  and resume
+- [High] can: sun4i_can: uncanceled restart_work delayed work in
+  sun4ican_suspend()
+- [Medium] can: sun4i_can: missing netif_tx_disable() in
+  sun4ican_suspend()
+- [Medium] can: sun4i_can: corrupted bus-off and carrier state across
+  suspend/resume
+- [Medium] can: sun4i_can: netif_start_queue() after
+  netif_device_attach() on resume
+- [Medium] can: sun4i_can: missing rtnl_lock() in sun4ican_suspend() vs
+  linkwatch
+- [Medium] can: sun4i_can: sun4ican_resume() error paths leave netdev
+  detached and off
+- [Medium] can: sun4i_can: sun4ican_get_berr_counter() reads MMIO while
+  reset asserted
+- [Medium] can: sun4i_can: sun4ican_suspend() ignores sun4i_can_stop()
+  failure
+- [Medium] can: sun4i_can: sun4ican_resume() leaves INTEN enabled on
+  start error
+- [Low] can: sun4i_can: sun4ican_suspend() drops TX skb without stats
+  update
+--
 
---fwhhwwjggz6a7574
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH can-next] can: sun4i_can: add system suspend and resume
-MIME-Version: 1.0
+commit a03dcfd7e347044621cc1b278cd1fc09736c6fe1
+Author: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 
-Thanks for you contribution!
+can: sun4i_can: add system suspend and resume
 
-On 19.12.2026 18:15:47, Angelo Compagnucci wrote:
-> The driver has no PM callbacks. If the interface is up during a system
-> suspend, the controller keeps running with its clock on, and nothing
-> stops the network queue.
->
-> Add suspend and resume callbacks:
-> - on suspend, stop the queue, put the controller in reset mode, gate
->   its clock and assert its reset. Any frame still waiting in the TX
->   buffer is dropped.
-> - on resume, release the reset, enable the clock and start the
->   controller again with the same bit timing.
->
-> An interface that is down is left alone: it is already off.
+This commit adds system suspend and resume PM callbacks to the sun4i_can
+driver to stop the queue, put the controller in reset mode, and gate its
+clock while suspended, then reinitialize it on resume.
 
-Can you tell us, how you've tested the patch?
-
-> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-> ---
->  drivers/net/can/sun4i_can.c | 66 +++++++++++++++++++++++++++++++++++++
->  1 file changed, 66 insertions(+)
->
 > diff --git a/drivers/net/can/sun4i_can.c b/drivers/net/can/sun4i_can.c
 > index 7765f4ef6ac89..227d0e7bac98a 100644
 > --- a/drivers/net/can/sun4i_can.c
@@ -131,7 +106,7 @@ Can you tell us, how you've tested the patch?
 dev)
 >  	return err;
 >  }
->
+> =20
 > +static int sun4ican_suspend(struct device *device)
 > +{
 > +	struct net_device *dev =3D dev_get_drvdata(device);
@@ -139,36 +114,238 @@ dev)
 > +
 > +	if (!netif_running(dev))
 > +		return 0;
+
+[Severity: Medium]
+Can sun4ican_suspend() race with linkwatch_event() here because rtnl_lock()
+is not held?
+
+linkwatch_event() runs on the non-freezable system workqueue under
+rtnl_lock() and checks netif_device_present(dev) in __linkwatch_run_queue():
+
+CPU0                              CPU1
+sun4ican_suspend()                linkwatch_event()
+                                    rtnl_lock()
+                                    __linkwatch_run_queue()
+                                      netif_device_present(dev) =3D=3D true
+  netif_device_detach(dev)
+  sun4i_can_stop(dev)
+  clk_disable_unprepare(...)
+  reset_control_assert(...)
+                                      linkwatch_do_dev(dev)
+                                        can_fill_info()
+                                          sun4ican_get_berr_counter()
+                                            readl(SUN4I_REG_ERRC_ADDR)
+                                              <-- MMIO while in reset
+
+In addition to reading SUN4I_REG_ERRC_ADDR while priv->reset is asserted,
+linkwatch_do_dev() can call dev_activate(dev) during teardown.  Acquiring
+rtnl_lock() in sun4ican_suspend() and sun4ican_resume() would serialize
+against linkwatch and other RTNL-protected operations.
+
 > +
 > +	netif_stop_queue(dev);
 > +	netif_device_detach(dev);
+
+[Severity: Medium]
+Can an in-flight sun4ican_start_xmit() still be running on another CPU when
+sun4ican_suspend() tears down the hardware and frees echo_skb[0]?
+
+Neither netif_stop_queue() nor netif_device_detach() acquires the TX queue
+lock (HARD_TX_LOCK) that sch_direct_xmit() holds around ndo_start_xmit():
+
+CPU0                              CPU1
+                                  sch_direct_xmit()
+                                    HARD_TX_LOCK(dev, txq, ...)
+                                    !netif_xmit_frozen_or_stopped(txq)
+                                    sun4ican_start_xmit()
+sun4ican_suspend()
+  netif_stop_queue(dev)
+  netif_device_detach(dev)
+  sun4i_can_stop(dev)
+  clk_disable_unprepare(...)
+  reset_control_assert(...)
+  can_free_echo_skb(dev, 0, NULL)
+                                      writel(..., SUN4I_REG_BUF0_ADDR)
+                                        <-- MMIO while clock off/in reset
+                                      can_put_echo_skb(skb, dev, 0, 0)
+                                        <-- stale skb left in echo_skb[0]
+
+If can_put_echo_skb() runs after can_free_echo_skb(), echo_skb[0] stays
+occupied across suspend/resume and the first post-resume transmit fails.
+Calling netif_tx_disable(dev) would drain any in-flight transmit first.
+
 > +
 > +	sun4i_can_stop(dev);
+
+[Severity: Medium]
+Should sun4ican_suspend() check the return value of sun4i_can_stop()?
+
+If set_reset_mode() times out inside sun4i_can_stop(), it returns -ETIMEDOUT
+early before clearing SUN4I_REG_INTEN_ADDR.  On A10/A20 where priv->reset
+is NULL, the controller stays in operating mode with interrupts enabled
+across suspend, so interrupts can fire as soon as clk_prepare_enable() runs
+during sun4ican_resume() before sun4i_can_start() reinitializes the chip.
+
 > +	clk_disable_unprepare(priv->clk);
 > +	reset_control_assert(priv->reset);
+
+[Severity: High]
+Does sun4ican_suspend() leave dev->irq enabled and unsynchronized across
+clock gating, reset assertion, and can_free_echo_skb()?
+
+Without disable_irq(dev->irq), an active sun4i_can_interrupt() on another
+CPU can race with teardown:
+
+CPU0                              CPU1
+sun4ican_suspend()                sun4i_can_interrupt()
+  sun4i_can_stop(dev)
+  clk_disable_unprepare(...)        readl(SUN4I_REG_INT_ADDR)
+  reset_control_assert(...)           <-- MMIO while clock off/in reset
+  can_free_echo_skb(dev, 0, NULL)   can_get_echo_skb(dev, 0, NULL)
+                                      <-- use-after-free / double free
+
+Because neither can_free_echo_skb() nor can_get_echo_skb() locks
+echo_skb[0], and can_free_echo_skb() frees the skb before clearing the
+slot, concurrent execution causes a use-after-free and double free; the ISR
+can also wake the TX queue while suspended or overwrite priv->can.state.
+
+In addition, omitting disable_irq(dev->irq) lets dpm_resume_noirq() ->
+resume_device_irqs() re-enable dev->irq before sun4ican_resume() restores
+the clock and reset, and during sun4ican_resume() an early ISR can run in
+sun4i_can_start() before priv->can.state changes from CAN_STATE_SLEEPING.
+Calling disable_irq(dev->irq) in sun4ican_suspend() before hardware teardown
+and enable_irq(dev->irq) in sun4ican_resume() after sun4i_can_start() would
+prevent these races.
+
+[Severity: High]
+Can priv->can.restart_work fire while suspended or race with post-resume
+traffic?
+
+When restart_ms is non-zero and the controller enters bus-off, can_bus_off()
+schedules priv->can.restart_work on system_percpu_wq, which is not
+freezable.  Because sun4ican_suspend() never cancels it, can_restart() can
+run while priv->clk is disabled and priv->reset is asserted, calling
+can_flush_echo_skb() locklessly (racing with can_free_echo_skb() for a
+use-after-free / double free) and invoking sun4i_can_start() against a
+clock-gated, reset-asserted peripheral.
+
+If the work stays armed and fires after sun4ican_resume(), can_restart()
+similarly flushes echo_skb[0] and resets the controller concurrently with
+live TX and interrupts.  Calling cancel_delayed_work_sync(&priv->can.restar=
+t_work)
+in sun4ican_suspend() after disabling the IRQ would close this window.
+
+[Severity: Medium]
+Can sun4ican_get_berr_counter() now read SUN4I_REG_ERRC_ADDR while
+priv->reset is asserted?
+
+can_fill_info() gates priv->do_get_berr_counter only on netif_running(dev),
+which stays true while suspended or after a failed sun4ican_resume().  On
+R40 and D1 SoCs where priv->reset is present, an RTM_GETLINK query (or
+linkwatch notification) invokes sun4ican_get_berr_counter(), which enables
+priv->clk and reads SUN4I_REG_ERRC_ADDR while priv->reset is asserted.
+Returning early when !netif_device_present(dev) (or when priv->can.state is
+CAN_STATE_SLEEPING) would avoid MMIO reads while the controller is in reset.
+
 > +
 > +	/* A frame still in the TX buffer is lost */
 > +	can_free_echo_skb(dev, 0, NULL);
 
-Can you use can_flush_echo_skb()?
+[Severity: Low]
+Should this account for the dropped frame in dev->stats?
 
-Marc
+Unlike can_flush_echo_skb(), can_free_echo_skb() frees priv->echo_skb[0]
+without incrementing tx_dropped or tx_aborted_errors, leaving a frame
+discarded on suspend unaccounted in TX statistics.
+
+> +
+> +	priv->can.state =3D CAN_STATE_SLEEPING;
+
+[Severity: Medium]
+Does overwriting priv->can.state unconditionally corrupt bus-off and carrier
+state across suspend/resume?
+
+When the interface enters CAN_STATE_BUS_OFF, can_bus_off() turns carrier off
+while netif_running(dev) stays true.  On resume, sun4ican_resume()
+unconditionally calls sun4i_can_start(), which puts the controller back on
+the bus and sets priv->can.state =3D CAN_STATE_ERROR_ACTIVE (violating manu=
+al
+bus-off isolation when restart_ms is 0), but never calls netif_carrier_on().
+
+Userspace is then unable to recover with ip link set ... restart because
+can_restart_now() rejects it with -EBUSY once priv->state is no longer
+CAN_STATE_BUS_OFF, leaving the interface stuck with carrier off until closed
+and reopened.
+
+[ ... ]
+
+> +	err =3D sun4i_can_start(dev);
+> +	if (err) {
+> +		netdev_err(dev, "could not start CAN peripheral\n");
+> +		goto exit_can_start;
+> +	}
+> +
+> +	netif_device_attach(dev);
+> +	netif_start_queue(dev);
+
+[Severity: Medium]
+Can the trailing netif_start_queue(dev) wake the TX queue while a newly
+started frame is already in flight?
+
+netif_device_attach() already calls netif_tx_wake_all_queues() when
+netif_running(dev) is true:
+
+CPU0                              CPU1
+sun4ican_resume()
+  netif_device_attach(dev)
+    netif_tx_wake_all_queues(dev)
+                                  sun4ican_start_xmit()
+                                    netif_stop_queue(dev)
+                                    writel(..., SUN4I_REG_BUF0_ADDR)
+                                    can_put_echo_skb(skb, dev, 0, 0)
+  netif_start_queue(dev)
+                                  sun4ican_start_xmit()  <-- 2nd TX
+                                    writel(..., SUN4I_REG_BUF0_ADDR)
+                                      <-- overwrites active TX buffer
+
+Because the controller has a single TX buffer and one echo slot, the second
+transmit overwrites SUN4I_REG_BUF0..12 and hits the occupied-slot error in
+can_put_echo_skb().  Dropping netif_start_queue(dev) avoids this race.
+
+> +
+> +	return 0;
+> +
+> +exit_can_start:
+> +	clk_disable_unprepare(priv->clk);
+> +exit_clock:
+> +	reset_control_assert(priv->reset);
+> +	return err;
+> +}
+
+[Severity: Medium]
+Does the exit_can_start path leave SUN4I_REG_INTEN_ADDR enabled when
+sun4i_can_start() fails in set_normal_mode()?
+
+sun4i_can_start() writes SUN4I_REG_INTEN_ADDR before calling
+set_normal_mode(), and does not clear it on timeout.  On A10/A20 where
+reset_control_assert(priv->reset) is a no-op, interrupts remain enabled in
+hardware whenever the clock is later re-enabled.
+
+[Severity: Medium]
+What happens on a later close, reopen, or second suspend if any step in
+sun4ican_resume() fails?
+
+device_resume() logs the error and continues resuming with netif_running()
+still true, priv->clk disabled, priv->reset asserted, and
+__LINK_STATE_PRESENT cleared.  A subsequent sun4ican_close() or
+sun4ican_suspend() then runs sun4i_can_stop() against a clock-gated,
+reset-asserted device and calls clk_disable_unprepare(priv->clk) a second
+time, triggering clock enable_count/prepare_count underflow warnings.
+
+Even after closing the interface, __LINK_STATE_PRESENT remains cleared
+because sun4ican_open() never reattaches the netdev, so later attempts to
+bring the interface up fail permanently with -ENODEV in __dev_open().
 
 --=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---fwhhwwjggz6a7574
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaya9iwAKCRDMOmT6rpmt
-0kCbAQDH6nOD1m+iyW+mNQg+tMahfesimzOjdAfpNRF7M3XXtQEA9BtRnSj+/O9H
-gDOxQYLtl4c/XJyGfClvksHVbKOdZws=
-=7acG
------END PGP SIGNATURE-----
-
---fwhhwwjggz6a7574--
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219171547.1341=
+911-1-angelo.compagnucci@gmail.com?part=3D1
