@@ -1,100 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797701968;
-	b=RBAAP1G6ReTTjq3EAq7KUi2YMcjZObBNiH/CUCY9aVrrK3rkwUM20p6FcViTI1U7kt6S
-	 Kf4scXD1YzDsuP3PEj8q6Y1zY0ZX+84MFMs/BbBQRx+GAudPKVqWfIG/9TR0l/7it8f7I
-	 btVqJzJH9WwiQQ3h9nP89F8EqzyPSzCjsfSUO8m71ZuC3hCWoJCC0sHlBTSbLTz0OFP9p
-	 8V5g+qde7lIDrTMjfqLt5QHepgQ5dsl3Y/hulFHIb1U+UMFRHp7MX+E78PtrdO5vqnMYE
-	 FNuLrLAx6rgD3DD+nlJMvEIPZ39QF/qU1nHXmZq+BYuqpO14s9o22dmgNN5mq48m81g==
+	t=1797702013;
+	b=cyykKq0ObDJXaeKBek2Ac4vJCw/l6vIGCK2Dtqzeu2SoWqvJi264Xdp7LasaJVH58p6N
+	 FviCtgz5SKqVRO//8Tp9Ooxh13Tn+yLfO5ExaQNCHFlSbaW5C5NzloNTTGTUOMoJ9TDHo
+	 I6yHMHVj0d7EUkN2fMMHk8Tk8tEOsBopilaeq1KxYGA86sphaQKB2EACxU3Fubz4NClaE
+	 aGXKwles8WXc10BVP8B9E3zcsZ1Wa++GwaGS+hbDNmPMTdX/LAWmebkM3D14Dyh0Gqsm7
+	 x6+yndXSg0ftSZno/59LdVUHZPJt4juy7T1NsLHhVcpdVqaKclxyTf+dJGQ3R7sZpwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797701968;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oY/ieVe6rllMtB/GQ3VGIpTJmiYDGGyazYf3Hrxc7Mc=;
-	b=vCIbQEQyJ7rRXzoK15/pz6h6zP71iZ9d93I1WgoZFv2BtDTG2Oulbj7VwT3btXwlSBZE
-	 Vq6cKByEWjmY/l1Hm7zfYLeHsm/qOcDHggRH/6A8zsW0UBp6/Ic/ZN3MYcJ3mYkaljAHq
-	 7JZ+lqBRSppb/bOShm0csx05dslj1j6Zo7XXS/zjpQXqWP81cqYA9tlx0VKXJ8u/QXjd1
-	 NegCBrrittAx42pUxO5RPCWjJbZuzN9u7mDg2LrxAHIfiXU4ol3QcJYYzUF1lDX4LbLf1
-	 yqS3ALz8DeIyFB0Z7swSM36HuDxj613J9dqYwJYFtmZA+g6BrE0Oy3h5HPX/BXgAXCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797702013;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=hhTyvLJR1xmioWCha3naBpBnlVjLD3mhENcn1FKil8I=;
+	b=3bGiO5tvuAZTRAWeT6GLRyf/iVJHzmsrGjvKwYp753VsCqCLtOdO0Z5HaeiE94ukoe9o
+	 Dp08z4XJV2iPqnpuT0BC7RWHLuzq74LBD2Jedd14SrX/rZjFwl4WbZgDbxvS1D9si/Y65
+	 nr819DkeAJFSXz5vbNtlILaZlT1ojbkylWkKJVlk2y5qrN23F1/mCeKwkCUzAsdhbAhlm
+	 wde+kAbwSB1e3i2pIVgsqcfMape6k2wUOmz7Vb+BGn99g8/Z/FlADCz3YCl+6q8+KCgoq
+	 xRGKpYMcAvu7a9HnP7S+jEDXGQjxisxASx+oww2oMcXgXrY4Gm/kCcE3dMUtz9N7eqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mxBi8b45;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgkOJesy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816EC606A332
-	for <linux-can@vger.kernel.org>; Sat, 19 Dec 2026 17:39:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 816EC606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCDD5606A32F;
+	Sat, 19 Dec 2026 17:40:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mxBi8b45
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so27364515e9.1
-        for <linux-can@vger.kernel.org>; Sat, 19 Dec 2026 09:39:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797701967; x=1798306767; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oY/ieVe6rllMtB/GQ3VGIpTJmiYDGGyazYf3Hrxc7Mc=;
-        b=mxBi8b45K8dL3gBU7B99N49OD82h32Pt/YZrvW8BDuJNfYSAnbwXlljw2E4gQIJdQL
-         7MS5zaMcP4eXSBz1fh3pXMxqO95S5WdpwbAFX6JtEJ7xwqB5umSAoknHmULp8/ZFTdfY
-         z3t/zPfAorHyc5bhmzYSqZO0QXHNX5I2szQXe+StNiDNRTcsSa8c47tvWcZ6bfeLZPOU
-         tlwqNG5tohxTHBj9YyVOsEs8988p+hK/+vYfl3pdf+OayYOXjBj0sLL3TL3QR4kpIE5u
-         Zlcos4mZswGEvpsFhbzGP0F5t3Dtnmsowwab6nEuzYj4G1c+byE/seqdswjp6acc6tT4
-         04Zw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797701967; x=1798306767;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oY/ieVe6rllMtB/GQ3VGIpTJmiYDGGyazYf3Hrxc7Mc=;
-        b=ER1ao4mV5MRwiTOfarcfr7tqp3OgmTLNRrTTwJhDIPbjd7PlYsvNikVIPhILbzojj0
-         iiG5x5vasVSyZdnl157VHN1QTjNkLw9ClcyVfUIEig1MjXkRaWhRRl7SJLhHm9JWKHwF
-         MMBeVz6QjWnKapkrEW064d7zJJsfNASPE5n6iBkWVWyKnOyN3ishz4IC2+9hlUP15MgQ
-         cmbcwMTUFzerr7RnIxhRsaeMCMVBZISXo0FYxcI3+IGn2vjuJZ2rNXx6hfyIpZjKN5oD
-         T2YikKE4jhJLQAsIvFjCq6DPP29IkCPB/utpD3YG50T19OpogpOAmVNcHnXI7JUuv6mK
-         IfBw==
-X-Forwarded-Encrypted: i=1; AL+hErGUG47H+wTkVkOmTjwPL+ZFmsxis7Iwygrx+j8gKx5yDggMMiiLnriYlOyfY9AgpQbV+iYuEOfMY0U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOwcYRcBi76HuofKjKm6HrAzUDiT8F6T7klRuHeAv5WMTKkqzP
-	Z+PofBoS4uVqq1kULUmQvWBVN2ramPRVa86wIZnaCCrt5UpGvyQUjbPY
-X-Gm-Gg: AZFdTZfypCHXjQGOen84J0FH/GTQTYKjhmWXBg72iZ56N7v62m4RBySA3HZakOhIf1R
-	e3axLyx5/12ODHU4GcUJc7vyPYeZ46zF9ZG14i/HL8CXMFgF3INSaIhf5U2rzYOAYycf64y9Q06
-	Eb6W3duxUpOIOHjp9xiv4+7HC38GZe1tB22hi8p0O6rKT+vKyhgclgyhp3teRum71PyoRDz2Cym
-	dJZEjWRGGZsLuMzMj31iuW6yF8c05i1fxJ7V4bfngfDjMjM8Ay9suoXSFUgB3MtAUE8TZP9qJEM
-	B0wYbUS+ezlN6ayhOJ+aB9ofKg3e1AfThqoklEY0jc6fReAUo4YxM5b8utVV2GWpV+v7vrq7Cbg
-	3AATcKF4ID4SOIDlI+u+82gwZ0q59UjQ+TeSczp+iIVq4uBkgqT78269bOL9fIKKB6HPBLAvaLN
-	uI8M7filwGXGeuGGFdBlP5f84k7z3yoPF8J4IE/HOZ+6lwRa56bueO7zjoUuwGALyaUgm83Jw9H
-	Wl/oufvJ9qBYJc2/6okxQwKqeUuF9jD5I9/tJj3ez61ptFgTv2whsP26XbSchW8KlI4933w12dR
-	0oG+Zb9pjqb2TWZ23zGZFWAUiLZ/No/mrAsnIvo2kq9q/sJcqSSXLuuDEH2HXFaNeRHchEN3XON
-	cpPyBXKmsWVVXt91j6g==
-X-Received: by 2002:a05:600c:4f12:b0:4bd:8110:259f with SMTP id 5b1f17b1804b1-4bdb25746d1mr42467485e9.31.1797701966824;
-        Sat, 19 Dec 2026 09:39:26 -0800 (PST)
-Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb2sm98656735e9.1.2026.12.19.09.39.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 09:39:26 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Vincent Mailhol <mailhol@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	linux-can@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: Re: [PATCH can-next] can: sun4i_can: add system suspend and resume
-Date: Sat, 19 Dec 2026 18:39:24 +0100
-Message-ID: <20261219173924.1383605-1-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219-satisfied-wolf-of-popularity-9b3b94-mkl@pengutronix.de>
-References: <20261219171547.1341911-1-angelo.compagnucci@gmail.com> <20261219-satisfied-wolf-of-popularity-9b3b94-mkl@pengutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgkOJesy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B78BF1F000D9;
+	Sat, 19 Dec 2026 17:40:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797702013;
+	bh=hhTyvLJR1xmioWCha3naBpBnlVjLD3mhENcn1FKil8I=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=NgkOJesyc8UReFKU7bolQgCPJpFjJBg2VAmrtCqf8/6089+hweLe3EoMiV+Br0Wqk
+	 d+1IlNVdUsWo6oKhxB9SZ73SLCrQSvSvvF/KxwQPx9LmtgLaZT8iRosMnLPPzdEQmr
+	 KLSPn8JP6qpnwT4z9of2rrzDN3ofGfEzvK2rtXd2zvC4okTlfBDEuJCVhJpMDWf1AU
+	 0Ut47a9saxn+s+n9tbenJmgNCVXZm+xtrvt20T06zKexYrYJiPj3ZacbCY/wLt4Fys
+	 wANk41wVlYbH89l+I14DTZCy8axzDpq0F5lULtgwnHe3qQ+thMjGZ9UmUNM0M0yA8Q
+	 RQRbEiW3VnFKQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACBB539D0C3A;
+	Sat, 19 Dec 2026 17:40:13 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -105,37 +54,72 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next 01/16] can: replace GPLv2 license headers with
+ SPDX-License-Identifier
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179770201251.2412725.16931548620262211123.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 17:40:12 +0000
+References: <20261218102036.781628-2-mkl@pengutronix.de>
+In-Reply-To: <20261218102036.781628-2-mkl@pengutronix.de>
+To: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
+ kernel@pengutronix.de, enelsonmoore@gmail.com
 
-On 19.12.2026 18:23, Marc Kleine-Budde wrote:
-> Can you tell us, how you've tested the patch?
+Hello:
 
-On an Allwinner T113-S3 board, with a USBtin (MCP2515) on a PC as the
-other node, at 500 kbit/s. The kernel is v7.4-rc7 with this patch. The
-board only has s2idle, and the SoC RTC alarm wakes it after 8 s.
+This series was applied to netdev/net-next.git (main)
+by Marc Kleine-Budde <mkl@pengutronix.de>:
 
-- Frames in both directions before and after resume. After resume the
-  controller is ERROR-ACTIVE with both error counters at 0.
-- I wrote 0 to the interrupt enable register before suspend. After
-  resume it reads 0x7f, so resume ran sun4i_can_start().
-- A frame sent by the PC while the board sleeps is received after
-  resume: the PC retransmits it until the controller ACKs it again.
-- With the interface down, suspend and resume leave it down, and it
-  comes up and works afterwards.
-- Suspend and resume also work with a flooded bus (about 1900 frames/s
-  and 120 errors/s, from a missing termination).
+On Fri, 18 Dec 2026 11:02:13 +0100 you wrote:
+> From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+> 
+> Several files in drivers/net/can contain GPLv2 boilerplate text in their
+> header comments. Replace this text with SPDX-License-Identifier
+> comments.
+> 
+> These changes were largely scripted.
+> 
+> [...]
 
-I didn't test suspend with a frame waiting in the TX buffer.
+Here is the summary with links:
+  - [net-next,01/16] can: replace GPLv2 license headers with SPDX-License-Identifier
+    https://git.kernel.org/netdev/net-next/c/174db35266d5
+  - [net-next,02/16] can: sja1000: remove the EMS CPC-CARD PCMCIA driver
+    https://git.kernel.org/netdev/net-next/c/0cbff1b02d01
+  - [net-next,03/16] can: ctucanfd: enable NAPI before starting the controller
+    https://git.kernel.org/netdev/net-next/c/233fd174dde6
+  - [net-next,04/16] can: xilinx_can: enable NAPI before starting the controller
+    https://git.kernel.org/netdev/net-next/c/1dc65c5e2a07
+  - [net-next,05/16] can: flexcan: flexcan_setup_stop_mode_gpr: fix OF node reference leak
+    https://git.kernel.org/netdev/net-next/c/93532a0fffa7
+  - [net-next,06/16] dt-bindings: can: flexcan: document the SpacemiT K1 controller
+    https://git.kernel.org/netdev/net-next/c/1733520cdb29
+  - [net-next,07/16] can: flexcan: use 32-bit writes to initialize ECC RAM
+    https://git.kernel.org/netdev/net-next/c/06ab0f65947e
+  - [net-next,08/16] can: flexcan: add support for SpacemiT K1 CAN0
+    https://git.kernel.org/netdev/net-next/c/cffe95050620
+  - [net-next,09/16] can: flexcan: document SpacemiT K1 hardware features
+    https://git.kernel.org/netdev/net-next/c/49635d2564cc
+  - [net-next,10/16] can: cc770: fix the clock divider check on the platform bus
+    https://git.kernel.org/netdev/net-next/c/0b9e12322571
+  - [net-next,11/16] can: kvaser_pciefd: fix use-after-free in bec poll timer
+    https://git.kernel.org/netdev/net-next/c/7b6b15c27540
+  - [net-next,12/16] can: ems_usb: use usb_kill_urb() to stop the intr URB
+    https://git.kernel.org/netdev/net-next/c/d7f17dbe83e5
+  - [net-next,13/16] can: esd: acc_start_xmit(): avoid use-after-free of skb after can_put_echo_skb()
+    https://git.kernel.org/netdev/net-next/c/908d7826106f
+  - [net-next,14/16] can: kvaser_usb: refactor endpoint lookup
+    https://git.kernel.org/netdev/net-next/c/846f90cae4b2
+  - [net-next,15/16] can: kvaser_usb: validate command format before parsing in hydra receive path
+    (no matching commit)
+  - [net-next,16/16] can: kvaser_usb: fix potential crash in probe
+    https://git.kernel.org/netdev/net-next/c/b77369a2e0e4
 
->> +	/* A frame still in the TX buffer is lost */
->> +	can_free_echo_skb(dev, 0, NULL);
->
-> Can you use can_flush_echo_skb()?
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-Yes, it fits better: it also counts the frame as dropped. It isn't
-exported, though: only the CAN core uses it. Is it OK to export it in
-a first patch, and use it here?
 
-The Sashiko review also points at races with the IRQ handler,
-restart_work and a running xmit. I'd cover them the way close does:
-disable the IRQ, cancel restart_work and use netif_tx_disable(). Is
-that the right approach?
