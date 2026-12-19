@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797656460;
-	b=Vz90bLqn5IStLzy+ZTxNldjccrSZF7ZJNtu8qprSVnTydODST8XeYB0kMSzBjnviTT6g
-	 uK2AccymU4W6f6+J3Fwrj7tcdXAV2CmHBWSB3chtGqm1eWVe9WVACvL6f+lued7sj+EoG
-	 v3egWG09pWf/PsWDI3U+12JGfNYfFK8fbM1u6NhKu4zUclu+wjbB+KAj9ddYXCB4lUCUX
-	 ZYPTHw10mlePYaLKGkVI2ftQqTuBcNW9mEls446vpcSR4Tm2ka7c3WgJWhfNa7VcRMOgt
-	 WOc4lmGoX6jJSrj59aZwFQnN2KpHDEFwvnFA0FTb53mDaj8hopd5mGrlyb5nzWBmR1g==
+	t=1797656463;
+	b=W/VA7zEYbOcpineVgINpDqUd3INeQA2bByHO1Rq3f7J1mEjhedO6HDIaZ2DkE/jzWmYT
+	 TLwAgOq/pYyvHpi4U8QRcCqrGJhzuryOUr3AYtICXUhd4cW4/eSg1up4iIsD+XzWxul0x
+	 D8xBbjd4QLyhs+FOy1M2DNoyBVQgPr9dEGHmssL7GFMXOBZRsNvCxr+yeX0DsToSXsvdy
+	 vdGSseH3W8yEvZc8zU8rt/8jHK1cd+ASppRUMW7f02RdZdV9DbnBgRzfWiqngQt+wRRZW
+	 99oPw6Xa239cDccYFRuWyrqY6N1t/xylrNPoTZSsCFxFx7tAtXzDqnp3mK/CO868HsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797656460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797656463;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Zq9k+dk5W2vemBOzvp1R1mNmSzvltvkf6SHj0B08y50=;
-	b=AaDEY0NvYED4IU67pX5few9J0vQFSBy0poVOCjmgDnsrQaik3jfdrfz/XvVXpceaMkF8
-	 fXYFmyRIfb0kx1bKoNVcpH/KlBrippcC/lsRLOCsfi1Gn1rYshesw4X3mnZrTabcq+dXO
-	 HEJCt/wrLWHXi01Bj49yneLIzAci7n53iXzxV10laXKshEwWkAGx/V6vrQNZsvIMYTbvZ
-	 hToCYEzgWPvm5QRZ8RezTkFOwlYJ6YMUr1k6W4C1nAgrPVZGy5jMZlEJxWv1e0RrlLth3
-	 AeBjzPuA5SQUt1ho3jXQirR3JiCmaqaHuaEhhoNpvBx5EefPdgA3zmap9WAPTePuovw==
+	bh=eokjE7Vj2whjSWjVux3CZ6wXfOg5cJCa8o4uMbiOzO4=;
+	b=RIY2Lx/VTmwI/ZXFjZkWyfD2YS8IpoRo85CNV2qV9csbu8ct9iRIkRk7d9HDUyHCXPhq
+	 7XBqVexcyBwR9pQJuWqjEdHy77Tonnq0UOvNg0hw78RgdwpzeAm3qktLfL1uwFs9kBnZc
+	 sIzfQvS5n3GQYo8EsyqTWOOlSv4jIwQBtiKaR7wjMW9YNyuy4J4aoXF4oeF8fK6ZP5bf1
+	 ClnyN56IG6DS8snkijXCSaKZnAuKD62SVKIwR27vfe6UpKGH+PgbrHLHNy7eej/cjbvWN
+	 q9H/qVhV4hvQvBKTcyRrw463J7oprEJDTq2ufIXGenvUhHGd+MUHYxIWW9+2xrQUcyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlXWl8fi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBjyGezz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991E2606A32D;
-	Sat, 19 Dec 2026 05:01:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12F76606A683;
+	Sat, 19 Dec 2026 05:01:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlXWl8fi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C8AE1F000D9;
-	Sat, 19 Dec 2026 05:00:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cBjyGezz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1417C1F000DE;
+	Sat, 19 Dec 2026 05:01:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797656460;
-	bh=Zq9k+dk5W2vemBOzvp1R1mNmSzvltvkf6SHj0B08y50=;
+	s=k20260515; t=1797656462;
+	bh=eokjE7Vj2whjSWjVux3CZ6wXfOg5cJCa8o4uMbiOzO4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=MlXWl8fi+ldK1A2IPUFij0JkOt5t32uRFU4qP0sbEvi/HhYzQ/U4b6WtuXmSvQbVe
-	 5v/kWFGuWPMdbjusDO/4cUiUrBTmEcMkt3ZzjA0pu5aqXSkxZIiwwgw/Mt0rpDJghJ
-	 jdwJ6msJvfnBD6wHsorf9dpASpQIEjRuBKhPIkSe3ED5rIE/ujk2Rel4qjzUuNttNR
-	 kCwOtACY6Zw8GDAG4maf0Be0C5dm2tb+O5vjZf+QWAAEETsQcPoub86hlHm32ZiCD8
-	 wGgyRjOWJ+quppgaoi9mbDdTqawQJNXX6sRVP05Yaug9EoqnGgquTWQ5R1vwh0AP4Y
-	 MgW3Ni5kOuudQ==
-Subject: Re: [PATCH v3 02/10] can: can327: Validate DLC and skip payload copy
- on RTR frames
+	b=cBjyGezzwrnjCKYwLR6qCFTtNSJBuAtaKuSOn2kNqb9aUDZZzIwZhpA40PgBuLTqw
+	 7IgRQgqvcWz+jG4ngsnoilVBcLbSRC8HCE490KbnD8mdyQD+JjrTyN5sSMy9efpRDT
+	 kEez0bBj4jD01hQCCjyUOyPcB7lldcbgae0Tz4Vrndlh4w4UhYPv3zsRvX9KxW+H5F
+	 dIE03Z8HHqOZMAJa814E3d6bAKF4OABLOSZtLWvW20lEe5Caj13gBBNG0K/cN0eBOf
+	 w9LlmZRDMLn4lgFc5LxhEggX11J0AInD/wC/5iaizOhTfK1qeLDuEY5fQhkgzaYEfh
+	 F+VnJClh5m4oA==
+Subject: Re: [PATCH v3 09/10] can: ems_usb: Prevent double-free of RX DMA
+ buffers in unlink_all_urbs()
 From: netdev-bot+sashiko@kernel.org
 To: lee@kernel.org
 Cc: mkl@pengutronix.de, mailhol@kernel.org, pengpeng@iscas.ac.cn,
  haas@ems-wuensche.com, davem@davemloft.net, wg@grandegger.com,
  linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org, kuba@kernel.org
-Date: Sat, 19 Dec 2026 05:00:59 +0000
-Message-ID: <179765645912.3144.3279097971287484817@kernel.org>
-In-Reply-To: <20261217140440.2825660-3-lee@kernel.org>
-References: <20261217140440.2825660-3-lee@kernel.org>
+Date: Sat, 19 Dec 2026 05:01:01 +0000
+Message-ID: <179765646158.3144.1135049471613660032@kernel.org>
+In-Reply-To: <20261217140440.2825660-10-lee@kernel.org>
+References: <20261217140440.2825660-10-lee@kernel.org>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,46 +71,112 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message says that for RTR frames the payload copy loop
-  in can327_parse_frame() ends up "overrunning frame->data and reading…
+- [Low] The commit message describes only one trigger: disconnecting
+  while the interface is up, so that unregister_netdev() calls…
+
+Pre-existing issues:
+- [High] This patch fixes the RX DMA buffer double free in ems_usb, but
+  two sibling CAN USB drivers still have exactly the same bug, and…
 
 --
 
-can: can327: Validate DLC and skip payload copy on RTR frames
+can: ems_usb: Prevent double-free of RX DMA buffers in unlink_all_urbs()
 
-This patch makes can327_parse_frame() reject a non-hex DLC character. It
-also clamps frame->len with can_cc_dlc2len() and skips the payload copy
-loop for RTR frames. Together these changes stop writes past the 8-byte
-frame->data array.
+This patch changes unlink_all_urbs() in ems_usb so it skips NULL RX
+buffers and clears dev->rxbuf[i] after usb_free_coherent(). This stops
+a double free when ems_usb_disconnect() calls unlink_all_urbs() after
+unregister_netdev() has already run ems_usb_close().
 
-Closes: https://sashiko.dev/#/bug/linux-004d8a99-1cc3-4f80-ad57-254fe43ae341
+Closes: https://sashiko.dev/#/bug/linux-35ae4a6a-479c-4f7d-973a-6522202db4b4
 
-> For RTR frames, the line-length check is skipped
-> entirely and the subsequent payload copy loop still runs for frame->len
-> iterations, overrunning frame->data and reading past elm->rxbuf.
+> ems_usb_disconnect() calls unregister_netdev(), which invokes
+> ems_usb_close() and unlink_all_urbs(), and then calls
+> unlink_all_urbs() a second time.  Because unlink_all_urbs() does not
+> clear dev->rxbuf[i] after calling usb_free_coherent(), each RX buffer
+> is freed twice.
 
 [Severity: Low]
-Is the "reading past elm->rxbuf" part of this accurate?
+This isn't a bug, but is this the only way to trigger the double free?
 
-Before this patch frame->len is a u8, so it is at most 255. datastart is
-either 6 or 14. The highest index the old loop could read is therefore:
+Before this patch, bringing the interface up, taking it down and then
+unplugging seems to hit it as well:
 
-    datastart + 3 * (len - 1) + 1 = 14 + 3 * 254 + 1 = 777
+ems_usb_close()
+    unlink_all_urbs()     <- frees dev->rxbuf[], pointers left stale
 
-elm->rxbuf is declared in struct can327 as:
+ems_usb_disconnect()
+    unregister_netdev()   <- no ndo_stop, the interface is already down
+    unlink_all_urbs()     <- frees the same dev->rxbuf[] again
 
-    #define CAN327_SIZE_RXBUF 1024
+If a later ems_usb_start() fills only some of the rxbuf[] slots, the
+stale entries left in the other slots would also be freed again on the
+next close.
+
+The code change handles all of these cases. Could the commit message
+mention them as well, so stable backporters can see how reachable the
+bug is?
+
+> diff --git a/drivers/net/can/usb/ems_usb.c b/drivers/net/can/usb/ems_usb.c
+> index 24cf8f651f8f1..fedec4efd645b 100644
+> --- a/drivers/net/can/usb/ems_usb.c
+> +++ b/drivers/net/can/usb/ems_usb.c
+> @@ -752,9 +752,13 @@ static void unlink_all_urbs(struct ems_usb *dev)
+>  
+>  	usb_kill_anchored_urbs(&dev->rx_submitted);
+>  
+> -	for (i = 0; i < MAX_RX_URBS; ++i)
+> -		usb_free_coherent(dev->udev, RX_BUFFER_SIZE,
+> -				  dev->rxbuf[i], dev->rxbuf_dma[i]);
+> +	for (i = 0; i < MAX_RX_URBS; ++i) {
+> +		if (dev->rxbuf[i]) {
+> +			usb_free_coherent(dev->udev, RX_BUFFER_SIZE,
+> +					  dev->rxbuf[i], dev->rxbuf_dma[i]);
+> +			dev->rxbuf[i] = NULL;
+> +		}
+> +	}
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but
+usb_8dev and mcba_usb look like they have the same RX buffer double
+free.
+
+In drivers/net/can/usb/usb_8dev.c:
+
+unlink_all_urbs() {
     ...
-    u8 rxbuf[CAN327_SIZE_RXBUF];
+	for (i = 0; i < MAX_RX_URBS; ++i)
+		usb_free_coherent(priv->udev, RX_BUFFER_SIZE,
+				  priv->rxbuf[i], priv->rxbuf_dma[i]);
+    ...
+}
 
-So the old loop could read past the end of the current line (past hexlen)
-into stale buffer contents. It could not read past the end of the rxbuf
-array. The memory-safety problem is the write overrun into frame->data,
-and the message already describes that correctly.
+usb_8dev_close() calls it, and then usb_8dev_disconnect() calls it
+again:
 
-The code change itself looks fine. Since the patch is tagged for stable
-and links to a bug tracker, could the commit message drop the out-of-bounds
-read claim, or say that the loop reads stale data beyond the current line?
+	unregister_netdev(priv->netdev);
+	unlink_all_urbs(priv);
+
+In drivers/net/can/usb/mcba_usb.c, mcba_urb_unlink() has the same loop
+over priv->rxbuf[]. mcba_usb_close() calls it, and then
+mcba_usb_disconnect() calls it again:
+
+	unregister_candev(priv->netdev);
+	mcba_urb_unlink(priv);
+
+Neither driver sets priv->rxbuf[i] to NULL, and usb_free_coherent()
+only returns early when addr is NULL.
+
+Wouldn't each RX buffer then reach hcd_buffer_free() twice? That would
+happen on an unplug or sysfs unbind while the interface is up. It would
+also happen after any earlier up/down cycle.
+
+Depending on the HCD, the result would be a double dma_pool_free(),
+dma_free_coherent(), gen_pool_free() or kfree().
+
+esd_usb and kvaser_usb free rxbuf only from disconnect, so they don't
+look affected.
+
+Would it make sense to apply the same fix to usb_8dev and mcba_usb?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217140440.2825660-1-lee%40kernel.org
