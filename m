@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797749487;
-	b=1xT3WrRKw4wvHAG+qAWgGrU6yt/9iCuqTdGDAFv6l2nu7jBYyNpxd5A7pQ/WCzccXOV3
-	 oSDcJEBXdoy6syKr7RmrXyZRvEpzls13SBNMTqKq7MaH6iZV9nEPROOzj8qoGW9N2nYvQ
-	 vx7+hfcIlj+kHYQzjLL0/T2VCQAsB2H1Zv95u5EfVZ8Ix37C/A1+ptZPatIx6FHvwVpym
-	 EChJldT9Kkh7ki3AnujUFjg9v4pa26LjTpRyWNvtHmDCfUts4KFEDc3ISP7WRRDvPHGb3
-	 MboEs58GfaZEGXQUoiYCtPaWhuLOKg3H7tQD9YCoz+iKlQ69J0c4nFyUvivZurSdMLQ==
+	t=1797749489;
+	b=vDvupMmqvcXgbpDYp5XLvUhQWwfNZcXy+PIW2FecB/iMy8FEYuHfT+pjAcfhrKmveqeN
+	 XmUpOCtoX7jynzBb8ViAQtyr0hUsBLZpr3PPuF7JI2TYvP6tYOuEa4kDnob2c6TDyWVKH
+	 Ad5/4J5wp0ZVs4+wED1xm517lLbFGlfI4X77HxWqOI2YkV6mR01JuH79R8Vuv78Bxlu95
+	 EjXQX2Te57Z9lvXArgoFHivd3PW59C2qV5WFNHoVS4hcSSPObtbSdhvQUTugeMWnlR0DD
+	 f2HZYc9CxZeRm4QP5XkFXQ++XKINvLz6yBXdj1rlLI5y8wjPCdvUdWkCRdz52khBhgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797749487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797749489;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=lETOpFbuMExsBr6qjeFwt2/CE6U0MOZMuhyyI09iIOg=;
-	b=Xb4xL2TksNP3MtBNZBgFTueLrjOTH8nPzHWDKrYh5BOxA+IVgpVXVGy3jpo5eZa8PvSv
-	 +SbkJwwNyqnN3cAoKNNa9FuJA3mYQEgP4ZFIS4uOypkwBX4kzc3cD+TcboQa3kQn1Okml
-	 hMAPx1vIpObw63Z9yv/5H3uyPBhzN8YnYj163LTHy+x33TlHejIEVHUUPe9tUUDR5G+V/
-	 dTcdI80CWstJ4tDhzedD75b6w4Bp5FZCT6KiOY3UilooT8dJWlPEHii6B1sbc0TGbJamI
-	 fb8DJnt9q0gsEHD+4q8V6V/KTNcYybmtBafKyilGW4iBRvgmldqrlymolfonTOzmrTA==
+	bh=c/U2VOGeZ8O2BoB57zVXwMv+VZHw3shrUDHhwEM1Tz4=;
+	b=kf1HiJuU25MW4zENNiY4T2lpY0mP1lx7HfHYP4h9ZIcAElqYgxLORJC+ZezUuRspXINw
+	 LF7mU6RUcbxAp2shjyTD0xmzr8oviganJb1wwXolzmvGniRlE36GryfvZtDho8GD0mMSI
+	 1EDPtO2qKJgJsgs3oalEKJbCXqkgIR2lvF2OvloPg5wbbV6uDShMllXMJesB90ZjlHETv
+	 kgEeDEzMDtKt3I1zlmmHv/v5TYzOcywHEv2NbaHQ30mI/s8NU8Sf3rCBYIABgZ38y490d
+	 o1k2B99sADYYwodfDf/fEYPZtREZn+NKwBUMlu+xV6rQ+ZCwKTvWvsStLCmnWxgr/Ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEZnA43T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+RYzEfb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5DE2606A33A;
-	Sun, 20 Dec 2026 06:51:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 020D6606A334;
+	Sun, 20 Dec 2026 06:51:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEZnA43T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAAF81F000D9;
-	Sun, 20 Dec 2026 06:51:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+RYzEfb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03C2D1F000D9;
+	Sun, 20 Dec 2026 06:51:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797749487;
-	bh=lETOpFbuMExsBr6qjeFwt2/CE6U0MOZMuhyyI09iIOg=;
+	s=k20260515; t=1797749488;
+	bh=c/U2VOGeZ8O2BoB57zVXwMv+VZHw3shrUDHhwEM1Tz4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=kEZnA43Trq5n2iSHSaND7ekI6PGSesPBLza7kvN473sXag9PChBci3mVtXLFYr99x
-	 y0lFmjGFaRrIE0Fw0v8PCVJ9UnmTb0/hyhWRbo4y0Off0tIupyywNaOUHCxns9y0Jh
-	 TqptOEx1qLjtyRHuPUiPCnKeDtfjYrERV067Ooo89FlVAbyvASzUAVSsRw5WQqoY9A
-	 WKnEM0Dp2VL20ThvizbJ67o0oyQ8cYjnM0sh4boYNLvFKktqmBTTPvho+OG38Qo32y
-	 hqG8Ioqx3/vbFCz+bWJyl2hNOg7lxb9ELPYrUg+jJ1hP8OlwxLP94nls8Ool1604fC
-	 Ggw0IAZjUeCDw==
-Subject: Re: [PATCH net-next 12/16] can: ems_usb: use usb_kill_urb() to stop
- the intr URB
+	b=M+RYzEfbfjxCYEHFkOk7bqtkv87JUkKFoH867iuPV7jwtQJE9rhLALU+skuoBG2V0
+	 y/CaNMzNgwkipIZZiSIYzZneeRML5UJokE0nmx5uIi0uSJvuvZiCykH8eBvseFA4xI
+	 cXWT0w9UnEfYom4lHCin8yW/rUILdK4bYBcEV4fb6prTDuIN9/JlAtg6Uigiy95BKn
+	 XaHE3+SAa2COJ3QukcARj6diusaTdHrfzn8Yxay9F0rKNWsifcUkiLWmkEzyxER0v0
+	 vVct8s/gKQLnImS70fWfTuIC9/6Wmn1HOvRPN4nTc1s9TCv4vNcsrb7BJAS0ud0sm+
+	 OYRC74HyGqWcw==
+Subject: Re: [PATCH net-next 14/16] can: kvaser_usb: refactor endpoint lookup
 From: netdev-bot+sashiko@kernel.org
 To: mkl@pengutronix.de
 Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
  linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net,
  kernel@pengutronix.de, anol@kvaser.com, farhad.alemi@berkeley.edu,
  extja@kvaser.com
-Date: Sun, 20 Dec 2026 06:51:26 +0000
-Message-ID: <179774948638.3144.8610255886446619041@kernel.org>
-In-Reply-To: <20261218102036.781628-13-mkl@pengutronix.de>
-References: <20261218102036.781628-13-mkl@pengutronix.de>
+Date: Sun, 20 Dec 2026 06:51:27 +0000
+Message-ID: <179774948757.3144.8507151873397815731@kernel.org>
+In-Reply-To: <20261218102036.781628-15-mkl@pengutronix.de>
+References: <20261218102036.781628-15-mkl@pengutronix.de>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -71,124 +70,105 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] Commit message overstates the disconnect UAF and omits the more
-  likely failure the patch fixes.
-
-Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but
-  unlink_all_urbs() can free the RX buffers twice.
+- [Low] In kvaser_usb_setup_endpoints()
+  (drivers/net/can/usb/kvaser_usb/kvaser_usb_core.c), hydra devices no…
+- [Low] The commit message says it moves
+  "kvaser_usb_leaf_setup_endpoints() to kvaser_usb_core()".
 
 --
 
-can: ems_usb: use usb_kill_urb() to stop the intr URB
+can: kvaser_usb: refactor endpoint lookup
 
-This commit switches unlink_all_urbs() from usb_unlink_urb() to
-usb_kill_urb() for the unanchored intr URB. The goal is to make sure
-ems_usb_read_interrupt_callback() has returned before ems_usb_disconnect()
-frees dev->intr_in_buffer and the candev.
+This commit removes the hydra endpoint lookup, which required bulk
+endpoint addresses 0x82/0x02. It moves the leaf helper into
+kvaser_usb_core.c as kvaser_usb_setup_endpoints(), and both hydra and leaf
+devices now use it. The dev_setup_endpoints op is removed from struct
+kvaser_usb_dev_ops.
 
-Link: https://patch.msgid.link/20260923030522.409344-1-fanwu01@zju.edu.cn
+Link: https://patch.msgid.link/20260817112052.1477126-1-anol@kvaser.com
 
-> The handler can therefore still be running while ems_usb_disconnect()
-> frees its data: it reads the transfer buffer dev->intr_in_buffer, which
-> is kfree()d there, and dereferences the private context, which is
-> released via free_candev() together with the network device.
+> Move kvaser_usb_leaf_setup_endpoints() to kvaser_usb_core() and use with
+> both mhydra and leaf. Remove dev_setup_endpoint() from struct
+> kvaser_usb_dev_ops.
 
 [Severity: Low]
-Is this description complete? ems_usb_driver doesn't set .soft_unbind, so
-usb_unbind_interface() disables and flushes the interface endpoints before
-ems_usb_disconnect() runs:
+This isn't a bug, but there is no function named kvaser_usb_core(). The
+patch moves the helper into the file kvaser_usb_core.c and renames it to
+kvaser_usb_setup_endpoints().
 
-drivers/usb/core/driver.c:usb_unbind_interface() {
-    ...
-	if (!driver->soft_unbind || udev->state == USB_STATE_NOTATTACHED)
-		usb_disable_interface(udev, intf, false);
+Could the message name the file and the new function instead?
 
-	driver->disconnect(intf);
-    ...
-}
-
-usb_disable_interface()->usb_disable_endpoint() clears ep->enabled, so a
-resubmit from ems_usb_read_interrupt_callback() fails. Then
-usb_hcd_flush_endpoint() calls usb_kill_urb() on every URB still on
-ep->urb_list. After that, ems_usb_disconnect() also sleeps in
-unregister_netdev() before it gets to the kfree()/free_candev() calls.
-
-So the disconnect use-after-free seems to need a narrow window. The URB
-has to have left ep->urb_list while its giveback is still queued in BH
-(HCD_BH controllers such as xhci), and the giveback has to still be pending
-after unregister_netdev(). The patch does close that window.
-
-The old usb_unlink_urb() has a more visible effect in the ifdown/ifup case,
-and the message doesn't mention it. ems_usb_close() also calls
-unlink_all_urbs(). usb_unlink_urb() doesn't raise urb->reject. If the URB
-is being given back with status 0, usb_hcd_check_unlink_urb() doesn't find
-it on ep->urb_list and returns -EIDRM. The handler then resubmits, because
-netif_device_present() is still true after ifdown.
-
-The next ems_usb_open()->ems_usb_start() then refills and submits the
-still-active intr URB. usb_submit_urb() hits the "URB submitted while
-active" WARN and returns -EBUSY, so the interface can't be brought up
-again.
-
-Could the commit message describe the core endpoint teardown and this
-close/reopen failure, since this is tagged for stable?
-
-> diff --git a/drivers/net/can/usb/ems_usb.c b/drivers/net/can/usb/ems_usb.c
-> index 24cf8f651f8f1..2d31f0b86859c 100644
-> --- a/drivers/net/can/usb/ems_usb.c
-> +++ b/drivers/net/can/usb/ems_usb.c
-> @@ -748,7 +748,7 @@ static void unlink_all_urbs(struct ems_usb *dev)
->  {
->  	int i;
+> diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_core.c b/drivers/net/can/usb/kvaser_usb/kvaser_usb_core.c
+> index d0a2a2a33c1c8..9687dfb89b4cc 100644
+> --- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_core.c
+> +++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_core.c
+> @@ -926,6 +926,23 @@ static int kvaser_usb_init_one(struct kvaser_usb *dev, int channel)
+>  	return err;
+>  }
 >  
-> -	usb_unlink_urb(dev->intr_urb);
-> +	usb_kill_urb(dev->intr_urb);
->  
->  	usb_kill_anchored_urbs(&dev->rx_submitted);
->  
+> +static int kvaser_usb_setup_endpoints(struct kvaser_usb *dev)
+> +{
+> +	struct usb_host_interface *iface_desc;
+> +	int ret;
+> +
+> +	iface_desc = dev->intf->cur_altsetting;
+> +
+> +	/* use first bulk endpoint for in and out */
+> +	ret = usb_find_common_endpoints(iface_desc, &dev->bulk_in,
+> +					&dev->bulk_out, NULL, NULL);
 
-[Severity: Critical]
-This isn't a bug introduced by this patch, but can unlink_all_urbs() free
-the RX buffers twice? Right after the hunk above it does:
+[Severity: Low]
+For hydra devices, this now takes the first bulk IN and the first bulk OUT
+endpoint in descriptor order. The removed
+kvaser_usb_hydra_setup_endpoints() only accepted specific addresses:
 
-	for (i = 0; i < MAX_RX_URBS; ++i)
-		usb_free_coherent(dev->udev, RX_BUFFER_SIZE,
-				  dev->rxbuf[i], dev->rxbuf_dma[i]);
+    if (!dev->bulk_in && usb_endpoint_is_bulk_in(ep) &&
+        ep->bEndpointAddress == KVASER_USB_HYDRA_BULK_EP_IN_ADDR)
+            dev->bulk_in = ep;
 
-Nothing sets dev->rxbuf[i] back to NULL. The only code that writes
-rxbuf[] is ems_usb_start():
+It returned -ENODEV for any interface without the 0x82/0x02 pair.
 
-		dev->rxbuf[i] = buf;
-		dev->rxbuf_dma[i] = buf_dma;
+The commit message covers the ordering part ("the correct in and out
+endpoints will always be first"). The address check also stopped
+kvaser_usb_probe() from binding an interface that has bulk endpoints but is
+not the CAN interface.
 
-If the device is unplugged while the interface is up, unlink_all_urbs()
-runs twice:
+The kvaser_usb_table entries, hydra included, use USB_DEVICE() with no
+interface filter:
 
-ems_usb_disconnect()
-  unregister_netdev()
-    ems_usb_close()
-      unlink_all_urbs()     <- first free of rxbuf[]
-  unlink_all_urbs()         <- second free of the same rxbuf[] pointers
+    { USB_DEVICE(KVASER_VENDOR_ID, USB_BLACKBIRD_V2_PRODUCT_ID),
 
-The same thing happens if the interface was brought up and down earlier
-and the device is unplugged or unbound later. Also, if a later
-ems_usb_start() only partly allocates RX buffers, the slots it didn't
-refill keep stale pointers, and the next close frees those again.
+So probe runs for every interface of a matching device.
 
-usb_free_coherent()->hcd_buffer_free() only skips a NULL addr. Any other
-stale pointer is passed on:
+Suppose a hydra product lists another bulk endpoint before 0x82/0x02, or
+has a second interface with bulk endpoints. Would dev->bulk_in and
+dev->bulk_out then point at the wrong endpoints?
 
-- On HCDs without DMA (for example vhci_hcd) it goes to kfree().
-- On DMA HCDs such as xhci or ehci it goes to dma_pool_free().
+All command and CAN frame traffic uses these pointers, for example in
+kvaser_usb_send_cmd():
 
-Without DMAPOOL_DEBUG, pool_block_err() doesn't catch the second free. The
-same block lands on the pool free list twice, and two later allocations
-can end up sharing one DMA buffer.
+    return usb_bulk_msg(dev->udev,
+                        usb_sndbulkpipe(dev->udev,
+                                        dev->bulk_out->bEndpointAddress),
+                        cmd, len, NULL, KVASER_USB_TIMEOUT);
 
-The commit message says the frees in ems_usb_disconnect() happen strictly
-after the last callback, but that doesn't cover this double free. Would
-setting dev->rxbuf[i] to NULL after usb_free_coherent() avoid it?
+In that case, probe would likely time out in dev_init_card() or
+dev_get_software_info(). The other outcome is that the driver claims an
+interface it should leave alone.
+
+This depends on descriptor layouts that are not visible in the tree, so it
+may be fine for all shipping hydra devices. If so, could the commit message
+also say that hydra devices have only one interface with bulk endpoints?
+The later kvaser_usb patches in this series do not change this code.
+
+> +
+> +	if (ret)
+> +		return -ENODEV;
+> +
+> +	return 0;
+> +}
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218102036.781628-2-mkl%40pengutronix.de
