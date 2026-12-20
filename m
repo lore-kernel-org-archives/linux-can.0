@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797748004;
-	b=wPSf+QFnrprf0WPnka8ZNznmPHp85I9yRRMpmnYApoKd1abjYseD/U8ghpqFcZcUpSGN
-	 PHgmnfLAL8KX1ClMTpSlR2UMcQ40DO1S0gnV7tUmdxeldDxxhy6p0e1GANyYz9MDzXBax
-	 ZnInQfxV/AoBAGxVTq7UKAYGGCqEW2O2LIXwfewDZFkxSR++ttL+25D09JsYNXUt6IpCK
-	 +SV6CMfLEYVUdLiy/R3eaKbIkBuYQu15JLIwTAO7K4vfYMpxXs83/oraCWCi+7LWnB5dR
-	 MbZ6pmTcHIxLX26n4pEuQInq0lgh4xeZrVt5z2vnMJQshDCi2cOFVne0gWsNLWEo+xg==
+	t=1797748255;
+	b=WUU3M7YzE38hQca4euHdAqPvaPRNWBpiNQBl569ktHeOBXyhTg3YGEbmPszzMuKsZKJe
+	 P829j4l+6k0Yl1XCo34gJAT/vEDiOA6iW/B4kZrfI3THnRq0g3fa/GsaDHnwdjWsYq2tf
+	 ruKDudy8POuaoL9ZotzmZovWct/pK4jFFoD3KsHIxNtPuXhQUScFdwmz/GzEHEhLergos
+	 cOeA9AvuNhuNhFH8zpYVIWw1lUanOOjLSfPuMgXjdr+FFciPSePPZGXPvLehW9OUWaJVy
+	 UQRcNpxRAy7hdIUb2QTDS7a/VI5QMWzkaBGLWhVsvgLff8Qrp5JcqtnfsW9QS/umzCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797748004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797748255;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=uyJs0NEI0rt5Sjc115ukoJDdMKYjHtHM+pqeoTEVbB8=;
-	b=IjKG9ZwyK3CNYSDd1nTizaZFkIPPjH+Mr8U8bjr7YbjLfHsP4k0zCd4/U+8PQI0HlkM2
-	 RLmBBGGtLVQpbkqfqSM04Jky9Vh43xVJtMkVO+2eUPCCdra2+M+S3oQ0PQCW0hTOm6EIa
-	 Eq8rjLo899ShTNicTupvlWASh9VYmgNy1zL/1Y6z/bOGdeMEqhNhltMtsg2z24NJUdjQ/
-	 hvYv1WEG4Mq1bgbffECD4Q7rtG4iFfDBIVi/8ML4gozwwx0lz8fmDTQ0450KsXxQCcuDE
-	 k0nyxUmizWOszWg6tNsoqRS2MDX4apA4kum1iwpqVbluoyqCzCoTo0+K/AvPvRee+iQ==
+	bh=KEZRNGcDDKRHkPrIRJ35F0X7R3s8Q7sdoM7CTk2u8bw=;
+	b=DBxBLBVfhpOMywIs5TzIdNF3jMKQytc4YKAXpb8eEtoeyhwUOp5d2jNLOTzkeZCTjceH
+	 6va2/WwjYSkjY3mCe/JMonbzG/muR1ipZKZRdrZV/xHvwhhzzyr8uUFxygXAdDzGfqht2
+	 1HAEs7eRKzkhvoRLwrIrI49MSxoJfz+PWtetF9ElnyN8CSxql1l00QebWV5I4gfD9fCan
+	 Xvk8OUhOADGtYA9vZdOFxtAPnX/v2gFdRGcbuYeSjg3B6aryLapYEBILoUpdobPL2uks2
+	 jJHgUfTjDHoXSRCH06Flfedu99/FAybDqdWKMIULE2A99fX2Oetvd0YXKCAu6HwAzOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4A2yOM3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EofGgo47;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0DA606A31A
-	for <linux-can@vger.kernel.org>; Sun, 20 Dec 2026 06:26:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB2E5606A31A
+	for <linux-can@vger.kernel.org>; Sun, 20 Dec 2026 06:30:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4A2yOM3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06F3A1F000D9;
-	Sun, 20 Dec 2026 06:26:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EofGgo47
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27F451F000D9;
+	Sun, 20 Dec 2026 06:30:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797748004;
-	bh=uyJs0NEI0rt5Sjc115ukoJDdMKYjHtHM+pqeoTEVbB8=;
+	s=k20260515; t=1797748255;
+	bh=KEZRNGcDDKRHkPrIRJ35F0X7R3s8Q7sdoM7CTk2u8bw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M4A2yOM3JJF6S3/8LAeQiVdr7OjV+3/ewcBUnkxN7hchbwsBtqLn4teGD4krYldoJ
-	 ihs/btSwI7ujvsMR5TUnp8S5dQb+Nt2NVdZf4guw2sjUW+ATF1WXKnVUc9XD2BaIwN
-	 gI8ccNvDt3ti+9Q0gGO/0TK9iGr1QsXWecHZuVzN2qCaMqsGi/rG96n8/hRugsccVF
-	 yRQZia12zu9xU1K9YVmxPK5Kd3RpAgRCgYrEMfRRkp+4BBDUQmY9XjDYpxAw9KlTfC
-	 UtK2cLf2h5kMhcs1sDDqUhCBPZqGhK8wkP04He0A2SHYvezI8GPLAcHQUT5vOavln7
-	 w83SDdQZvj8gQ==
-Message-ID: <sashiko-outbox-280133@kernel.org>
+	b=EofGgo47EGd0HSo3J/n1BqDDKZtaVYxLfCQH/sfzJqMXhOvh6EOr4fHhgW71nta5t
+	 oURlrnW0dlkq+47AuDkdsDZuSxaNBWy1XP8yuSHhX7p/klYqejl3baItafJiNMrEl1
+	 Hhou+vIhnpXjdJMCu2VOGOBGp1Ms5Jqa61wNvNbywKE8TiFuSwT438z4Nr8aeQFJbP
+	 HMKJ3Nwt9daYeXp+XPZN5rQA1M8iwGhvF1WhA6QeBYWDjryW3cn5/4W8vYly+diB9B
+	 GAdxrqi3v85D2b/FGc3durPOkhUDXKobry9CZrv0zcvZgHzMl+eBRj5JXdbilB1WsW
+	 fdrEweoJ17r1w==
+Message-ID: <sashiko-outbox-280135@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net] can: mcba_usb: stop the RX URBs when probe fails
+Subject: Re: [PATCH v4] can: j1939: fix "struct j1939_session" refcount leak
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Liu Chao" <liuc63@xiaopeng.com>
-Cc: linux-can@vger.kernel.org, "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver
- Hartkopp" <socketcan@hartkopp.net>, "Vincent Mailhol" <mailhol@kernel.org>, "Oleksij
- Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261220060847.1690659-1-liuc63@xiaopeng.com>
-References: <20261220060847.1690659-1-liuc63@xiaopeng.com>
+To: "Tetsuo Handa" <penguin-kernel@I-love.SAKURA.ne.jp>, linux-can@vger.kernel.org
+Cc: "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
+ Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
+In-Reply-To: <e583117f-27ae-476c-a084-80264699aced@I-love.SAKURA.ne.jp>
+References: <e583117f-27ae-476c-a084-80264699aced@I-love.SAKURA.ne.jp>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
@@ -61,52 +60,75 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 06:26:43 +0000
+Date: Sun, 20 Dec 2026 06:30:54 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] can: mcba_usb: double free of priv->rxbuf in mcba_usb_probe()
-  error path
-- [Medium] can: mcba_usb: double-free of rxbuf in mcba_usb_probe() error
-  path
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] can: j1939: redundant timer_lock cycles in
+  j1939_tp_set_rxtimeout()
 --
 
-commit e2cf5408241799a2ed10c0435648a3af9f2b1167
-Author: Liu Chao <liuc63@xiaopeng.com>
+commit 589cd3d7edc8d73bc3d30a018b8120ee7b63d04c
+Author: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 
-can: mcba_usb: stop the RX URBs when probe fails
+can: j1939: fix "struct j1939_session" refcount leak
 
-This commit adds a call to mcba_urb_unlink() in the probe error path of
-mcba_usb_probe() after unregister_candev() to stop submitted RX URBs
-before freeing the CAN device.
+This commit adds per-timer reference tracking flags and a timer_lock
+spinlock to struct j1939_session so that txtimer and rxtimer each take
+at most one session reference and drop it only when not re-armed.
 
-> diff --git a/drivers/net/can/usb/mcba_usb.c b/drivers/net/can/usb/mcba_us=
-b.c
-> index 04170326dc7e1..0171f7dee8fbb 100644
-> --- a/drivers/net/can/usb/mcba_usb.c
-> +++ b/drivers/net/can/usb/mcba_usb.c
-> @@ -884,6 +884,7 @@ static int mcba_usb_probe(struct usb_interface *intf,
+> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+> index fa30273df3263..9167d87c8437c 100644
+> --- a/net/can/j1939/transport.c
+> +++ b/net/can/j1939/transport.c
+
+[ ... ]
+
+> @@ -716,18 +749,28 @@ static int j1939_xtp_tx_abort(struct j1939_priv *pr=
+iv,
 > =20
->  cleanup_unregister_candev:
->  	unregister_candev(priv->netdev);
-> +	mcba_urb_unlink(priv);
+>  void j1939_tp_schedule_txtimer(struct j1939_session *session, int msec)
+>  {
+> -	j1939_session_get(session);
+> +	spin_lock_bh(&session->timer_lock);
+> +	if (!session->txtimer_has_ref) {
+> +		session->txtimer_has_ref =3D true;
+> +		j1939_session_get(session);
+> +	}
+>  	hrtimer_start(&session->txtimer, ms_to_ktime(msec),
+>  		      HRTIMER_MODE_REL_SOFT);
+> +	spin_unlock_bh(&session->timer_lock);
+>  }
+> =20
+>  static inline void j1939_tp_set_rxtimeout(struct j1939_session *session,
+>  					  int msec)
+>  {
+>  	j1939_session_rxtimer_cancel(session);
+> -	j1939_session_get(session);
+> +	spin_lock_bh(&session->timer_lock);
+> +	if (!session->rxtimer_has_ref) {
+> +		session->rxtimer_has_ref =3D true;
+> +		j1939_session_get(session);
+> +	}
+>  	hrtimer_start(&session->rxtimer, ms_to_ktime(msec),
+>  		      HRTIMER_MODE_REL_SOFT);
+> +	spin_unlock_bh(&session->timer_lock);
+>  }
 
 [Severity: Medium]
-Can this double free the coherent DMA buffers in priv->rxbuf[]?
+Does j1939_tp_set_rxtimeout() still need j1939_session_rxtimer_cancel()
+before re-arming rxtimer under session->timer_lock?
 
-mcba_usb_probe() registers the netdev before calling mcba_usb_start(),
-so userspace can bring the interface up while RX URBs are being set up.
-If mcba_usb_start() then fails partway through, unregister_candev()
-closes the interface via mcba_usb_close() -> mcba_urb_unlink(priv).
+j1939_xtp_rx_dat_one() calls j1939_tp_set_rxtimeout() on every 7-byte
+TP/ETP data packet while rxtimer is already armed.  Each packet then takes
+session->timer_lock twice, runs the hrtimer_active() seqcount check, and
+does a kref put/get instead of re-arming directly via hrtimer_start().
 
-mcba_urb_unlink() calls usb_free_coherent() on each priv->rxbuf[i]
-without clearing the pointer to NULL.  The second mcba_urb_unlink(priv)
-call here then frees the same non-NULL buffers a second time,
-corrupting the USB HCD DMA pool or slab allocator.
-
-Setting priv->rxbuf[i] =3D NULL after usb_free_coherent() in
-mcba_urb_unlink() would make it safe to call more than once.
+Sharing one session->timer_lock between txtimer and rxtimer while holding
+it across hrtimer_start() also serializes concurrent j1939_tp_txtimer()
+and j1939_xtp_rx_dat_one() softirq paths on different CPUs, even though
+the two timers are independent.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220060847.1690=
-659-1-liuc63@xiaopeng.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/e583117f-27ae-476c-=
+a084-80264699aced@I-love.SAKURA.ne.jp?part=3D1
