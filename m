@@ -1,85 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797730926;
-	b=Ervw0Ofqh4sE8+QCsnL/3OiD8e2MvBpO2DnBeWa+5/ySklXjXPxUReur0Xe+ns/f2Sk2
-	 gojpDKcAVKPJQUtsrV4g/tLLwxKR+oDLehQcIqvMl0yWP8dHQlkGU78xAe5Ptv5NMHtvX
-	 P9jB074f4HnyT73C7glyDtQ8dDmdpLYK7OfV6jXFoZ1NjXOO6YmyTk/7aH+DYKHKZxlsc
-	 4V6gG0Fu16xKATH4t9/4A533vXOEkxAfpGWNj+zWdtWe2zAqDrmzQy8Nmfn0aWZ4m+m1+
-	 xz7mzdnFbNf5VKcqvgEXxtj3OEslXwOGjHOB4ZHjWsMlPwvIHkAwoTNWm/O2xjPPrhw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797730926;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=4L0rDuQAfHi5K7zNxM3stHUEL4Urm/XlpLvRLw3JjwM=;
-	b=JrxDpFCauR9yimB2KPxG9j8SPwZ3ZvyDkPfHehfZrJYeUCwk+WvnebQRY9PmHDdpUYNZ
-	 fVuzyf/t5S0w3HH56FWopZRD692biqiOI91dQW9t7b1DKfZdOlq4e3xuUzX3QVowEgRIr
-	 4UElLSeP6Ck/AznzgdLTTdyHubxswrkvwikcCEP6Zlh+IRrc4yPXPuYlg9tj57YCyLEIY
-	 QuBnNq95c8du7Pd9SqO9WmNZEsjVzk7My4VgsjA5eEEaZhwyVsB1iMRhw5GSBh0/Kju2p
-	 1o0d95cVTLL2qoPcDXr549UMRUDRX0yHdjOIqvxJNeR7qtBfWyqie4lJqCqtB8tjjHw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QKQ74voi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.181.97.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797742941;
+	b=c9iKwBca24cbSH17wwoJi6NXRubZ4jLLmzQ1UFQ5HDGe8K3OJZ71a2ea7Z6K99koy9k7
+	 dCHOOzBAHS1tNawZWSBcZOSaNH8RgKHgGH/xL3zqmm3V7OP2J1lTjQVHFcCSzpEUHEUAW
+	 qKHSBBZPwSfxGhVWy3Zv5PbEQmQ7g412OZTi9JPY7lhF/RkeeJarlhbHPW+cjfSPFxtoD
+	 XzyCmqhVkyBwO6FqD9JstCsfpoRxhOdRHpAcEToQ8WMUxoSjBin/u12DOH4Jk4DcnlHqj
+	 kd08ifcpZSsrkKehNJ2ao+7eJcvSZxUjtf0AN0r2Q67XvOENYXQ/kz6d3vlMwKviFvw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797742941;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Content-Language:To:From:Subject:Content-Type:
+	 Content-Transfer-Encoding:X-Virus-Status:X-Anti-Virus-Server;
+	bh=fSy2PTz6NqvqbgzlwF7zJFQF77RtXqtqCAgtBIy4RlU=;
+	b=b+7oyZ0jTI9oDXfrzqycQqHNeD3TyJLMNHzhAgUy7zVcU/aXPUVJZ4iRU8xpjdrOc2fj
+	 Yy9EGTBO3sRw6Ld6OoPUp2g9iT8K6AfzJu320O4puh89lu75ea1bxqMSsHiMADYARHPHd
+	 m/PXH6GM7S6AIgM7Fh5/97vwA70rU38Y3aq8CSf1q/FpSA+Ph1Qg0pIcZQ4uBIGE4OIof
+	 wFz9pG6gBSQy2Zbt4VZmYPCUa8ukhDoou373m72ZBbEZ9ZkSwGCq+qMlbcOzwaXN+lUJW
+	 KFiHWRx78Zi8hkeiRNaqQpzkUjYPPqon7wAQ37DHYJK4Ru5yGB04/mU1mYtQFP33O9g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=I-love.SAKURA.ne.jp;
+	spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp;
+	arc=none smtp.remote-ip=202.181.97.72
+Received: from www262.sakura.ne.jp (www262.sakura.ne.jp [202.181.97.72])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3606B606A32F
-	for <linux-can@vger.kernel.org>; Sun, 20 Dec 2026 01:42:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3606B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QKQ74voi
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 0DC9F2016D9;
-	Sun, 20 Dec 2026 02:41:55 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797730915;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4L0rDuQAfHi5K7zNxM3stHUEL4Urm/XlpLvRLw3JjwM=;
-	b=QKQ74voic0ld49BIqjmttpYP1kqpVCyMJ/tLQ8WoiImKCQ8AXQX9iaFfXPOLveoqvlVkS5
-	jOGCuUwB9Omnv8g9dYZWUZhHf+y5/AYHlZy1FdTtY8GH6BTJ73TxXZgz3saEp6kRpTKfD2
-	D1sM2ALrq+UxqoB+slKrDDiljfeo+cvrkWQDxx6lnZ7BUH6wsM+Kaz/q1gawUaHvNzAK29
-	ARXIEVbX0MbGHigexfaHKl1K8xibMnO0FUIiGlD7dWjiznHsQlw7TRNBmylb+Pz2LSvMFH
-	H5RnxlljSY6jlyUE0RZEnbz3RugMH+y7MnSzH5Cq9A0QPpwtA8Ncd5+ZTqEajg==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797730915; a=rsa-sha256;
-	cv=none;
-	b=AtqdlSh4kOjM3UColV9dADWf1Bj91zFHFC0hRo/oN+WEuR7/qRm65jB3CbuqRbIMj8Yq6v
-	o6k2xv7VcLLgPrsN1oeMpwgFiYl3sRXEWJfBdm2YutghNm06wAfk+PRpDhqcUwGcN01moe
-	S/52OJyFdbT2YZkRB4mRjzDjSjCgZapVrM4R8/biL3e7lW5aXD37TUrzU9ofBEVMcIAhjq
-	fJqC5u26LAQEAo7+fBOOMnxxiJ4OO+Br23T/PSxWyPNZ48dzsCxTOE9U9hroTjdBFQYph6
-	6AiGBsLsHX5Bb/QXbQ74lhSwi3Gnpq/Nh3Wlscznmu7Lkfny4D/uT886DihLcA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797730915;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4L0rDuQAfHi5K7zNxM3stHUEL4Urm/XlpLvRLw3JjwM=;
-	b=SY8/xCQG+sdkzCNw6yQm4H++UJKKKDYBa9m1srP710/RwVNwmvPN21Zkes++qAqM7fSAO+
-	m6AN4gDCTMLKxMVg3ZZMqmOcgt4QpMyFFF+A4rCKxov/Y1FBsDDcv4U4XHUN1MRc09RirR
-	SCW4PCAcVo2eDB1Qgq5zqvsZVUQqhz1PHkg/InQTmMWW1fZG8fzOye9RRDWabfAixrC/Y7
-	jSFYEg/st2K3fxbyNrkL9mjqsPK3ZexptOJW+/VBTgDRGC4MswVQ36b6iRCNiE0yEVZFp2
-	HiNQEaXniXJ6TUQEpMO07uGylayr2JFKWfdumuDUhc5qVjxnuFBnNOPhuzfeDg==
-Date: Sun, 20 Dec 2026 02:41:54 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Vincent Mailhol <mailhol@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, linux-can@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-Subject: Re: [PATCH can-next] can: sun4i_can: add system suspend and resume
-Message-ID: <20261220-horned-durable-cassowary-58b049-mkl@pengutronix.de>
-References: <20261219171547.1341911-1-angelo.compagnucci@gmail.com>
- <20261219-satisfied-wolf-of-popularity-9b3b94-mkl@pengutronix.de>
- <20261219173924.1383605-1-angelo.compagnucci@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA52606A32F
+	for <linux-can@vger.kernel.org>; Sun, 20 Dec 2026 05:02:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA52606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=I-love.SAKURA.ne.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp
+Received: from www262.sakura.ne.jp (localhost [127.0.0.1])
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6BK52I6M066247
+	for <linux-can@vger.kernel.org>; Sun, 20 Dec 2026 14:02:18 +0900 (JST)
+	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
+Received: from [192.168.1.6] (M106072072000.v4.enabler.ne.jp [106.72.72.0])
+	(authenticated bits=0)
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6BK52Ilr066243
+	(version=TLSv1.2 cipher=AES256-GCM-SHA384 bits=256 verify=NO)
+	for <linux-can@vger.kernel.org>; Sun, 20 Dec 2026 14:02:18 +0900 (JST)
+	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
+Message-ID: <6e43fb1d-8e88-4590-8c0d-8467d7cdcc80@I-love.SAKURA.ne.jp>
+Date: Sun, 20 Dec 2026 14:02:18 +0900
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -89,82 +50,264 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="hk572u37u6226bnh"
-Content-Disposition: inline
-In-Reply-To: <20261219173924.1383605-1-angelo.compagnucci@gmail.com>
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: linux-can@vger.kernel.org
+From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+Subject: [PATCH v3] can: j1939: fix "struct j1939_session" refcount leak
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Virus-Status: clean
+X-Anti-Virus-Server: fsav211.rs.sakura.ne.jp
 
+sashiko is reporting that there is a "struct j1939_session" refcount leak
+in j1939_xtp_rx_dat_one(), for the do_cts_eoma path forgot to call
+j1939_session_txtimer_cancel() before calling j1939_tp_schedule_txtimer().
+This leak was confirmed using a reproducer generated by Gemini.
 
---hk572u37u6226bnh
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH can-next] can: sun4i_can: add system suspend and resume
-MIME-Version: 1.0
+  unregister_netdevice: waiting for vcan0 to become free. Usage count = 3
+  ref_tracker: netdev@000000009faf0457 has 1/2 users at
+       j1939_session_new+0xe8/0x280 [can_j1939]
+       j1939_xtp_rx_rts+0x40a/0x750 [can_j1939]
+       j1939_tp_recv+0x302/0x4b0 [can_j1939]
+       j1939_can_recv+0x1e0/0x290 [can_j1939]
+       can_rcv_filter+0x11e/0x350 [can]
+       can_receive+0xda/0x160 [can]
+       can_rcv+0x98/0x100 [can]
+       __netif_receive_skb+0xa5/0x150
+       process_backlog+0x24f/0x5f0
+       __napi_poll+0x28/0x140
+       net_rx_action+0x23a/0x480
+       handle_softirqs+0x1ba/0x540
+       do_softirq+0x5f/0x90
+       __local_bh_enable_ip+0xee/0x100
+       netif_rx+0x5f/0x70
+       can_send+0x210/0x2d0 [can]
 
-On 19.12.2026 18:39:24, Angelo Compagnucci wrote:
-> On 19.12.2026 18:23, Marc Kleine-Budde wrote:
-> > Can you tell us, how you've tested the patch?
->
-> On an Allwinner T113-S3 board, with a USBtin (MCP2515) on a PC as the
-> other node, at 500 kbit/s. The kernel is v7.4-rc7 with this patch. The
-> board only has s2idle, and the SoC RTC alarm wakes it after 8 s.
->
-> - Frames in both directions before and after resume. After resume the
->   controller is ERROR-ACTIVE with both error counters at 0.
-> - I wrote 0 to the interrupt enable register before suspend. After
->   resume it reads 0x7f, so resume ran sun4i_can_start().
-> - A frame sent by the PC while the board sleeps is received after
->   resume: the PC retransmits it until the controller ACKs it again.
-> - With the interface down, suspend and resume leave it down, and it
->   comes up and works afterwards.
-> - Suspend and resume also work with a flooded bus (about 1900 frames/s
->   and 120 errors/s, from a missing termination).
->
-> I didn't test suspend with a frame waiting in the TX buffer.
->
-> >> +	/* A frame still in the TX buffer is lost */
-> >> +	can_free_echo_skb(dev, 0, NULL);
-> >
-> > Can you use can_flush_echo_skb()?
->
-> Yes, it fits better: it also counts the frame as dropped. It isn't
-> exported, though: only the CAN core uses it. Is it OK to export it in
-> a first patch, and use it here?
+  ref_tracker: netdev@000000009faf0457 has 1/2 users at
+       j1939_netdev_start+0x19c/0x450 [can_j1939]
+       j1939_sk_bind+0x2eb/0x330 [can_j1939]
+       __sys_bind+0x160/0x1c0
+       __x64_sys_bind+0x15/0x20
+       do_syscall_64+0x125/0x490
+       entry_SYSCALL_64_after_hwframe+0x76/0x7e
 
-Yes. A separate patch is the way to go here!
+However, since this path is called with only RCU read lock held, calling
+j1939_session_txtimer_cancel() before j1939_tp_schedule_txtimer() is not
+sufficient.
 
-> The Sashiko review also points at races with the IRQ handler,
-> restart_work and a running xmit. I'd cover them the way close does:
-> disable the IRQ, cancel restart_work and use netif_tx_disable(). Is
-> that the right approach?
+Therefore, fix this problem by introducing spinlocks and plain counters
+for accumulating how many times j1939_session_get() was called for txtimer
+and rxtimer respectively, and batch-calling j1939_session_put() upon
+completion of timer callback or successful cancellation of timer.
 
-Probably yes. I haven't done any suspend/resume handlers since sashiko
-finds all the races :/
+Closes: https://lkml.kernel.org/r/179653427229.3144.15628492792888012475@kernel.org
+Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+---
+Changes in v3:
+- Changed to counter based batch-calling approach.
 
-FYI:
-The bus-off restart handler races with the close callback, too. It
-probably needs rework in the CAN framework and in all drivers, too.
-That's on my todo list.
+ net/can/j1939/j1939-priv.h |  2 +
+ net/can/j1939/transport.c  | 98 ++++++++++++++++++++++++++++++++++----
+ 2 files changed, 90 insertions(+), 10 deletions(-)
 
-regards,
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---hk572u37u6226bnh
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaycyXgAKCRDMOmT6rpmt
-0o3vAP0ZhwyIXbMFe3tlUk9yOSr8ylKTPVdrz+z6Uh4AfuId2AD/SQbnAWr4D3qZ
-3t8fsf0MS5F5CPnd+qdRL80yTL2YCgg=
-=VZyp
------END PGP SIGNATURE-----
-
---hk572u37u6226bnh--
+diff --git a/net/can/j1939/j1939-priv.h b/net/can/j1939/j1939-priv.h
+index 6ddc9b3710d5..7068bc5e3a57 100644
+--- a/net/can/j1939/j1939-priv.h
++++ b/net/can/j1939/j1939-priv.h
+@@ -288,6 +288,8 @@ struct j1939_session {
+ 		unsigned int dpo;
+ 	} pkt;
+ 	struct hrtimer txtimer, rxtimer;
++	/* Number of refcounts held by txtimer and rxtimer, respectively. */
++	unsigned int txtimer_refs, rxtimer_refs;
+ };
+ 
+ struct j1939_sock {
+diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+index fa30273df326..26ca413ed9a1 100644
+--- a/net/can/j1939/transport.c
++++ b/net/can/j1939/transport.c
+@@ -301,16 +301,55 @@ void j1939_session_put(struct j1939_session *session)
+ 	kref_put(&session->kref, __j1939_session_release);
+ }
+ 
++/* Lock for protecting session->txtimer_refs. */
++static DEFINE_SPINLOCK(txtimer_refs_lock);
++/* Lock for protecting session->rxtimer_refs. */
++static DEFINE_SPINLOCK(rxtimer_refs_lock);
++
+ static void j1939_session_txtimer_cancel(struct j1939_session *session)
+ {
+-	if (hrtimer_cancel(&session->txtimer))
+-		j1939_session_put(session);
++	/* Wait until this timer stops. Whether to consume refcounts for this timer depends on
++	 * "whether this timer was active" and "whether this timer became active again".
++	 *
++	 * Case 1: If this timer was not active, the callback function or previous cancel
++	 *         attempt already consumed refcounts. Therefore, this function does not
++	 *         consume refcounts.
++	 *
++	 * Case 2: If this timer was active, and start_hrtimer() is not called again before
++	 *         holding the lock, this function consumes refcounts.
++	 *
++	 * Case 3: If this timer was active, and start_hrtimer() is already called again before
++	 *         holding the lock, the callback function or next cancel attempt will consume
++	 *         refcounts. Therefore, this function does not consume refcounts.
++	 */
++	if (hrtimer_cancel(&session->txtimer)) {
++		int refs = 0;
++
++		spin_lock_bh(&txtimer_refs_lock);
++		if (!hrtimer_active(&session->txtimer)) {
++			refs = session->txtimer_refs;
++			session->txtimer_refs = 0;
++		}
++		spin_unlock_bh(&txtimer_refs_lock);
++		while (refs--)
++			j1939_session_put(session);
++	}
+ }
+ 
+ static void j1939_session_rxtimer_cancel(struct j1939_session *session)
+ {
+-	if (hrtimer_cancel(&session->rxtimer))
+-		j1939_session_put(session);
++	if (hrtimer_cancel(&session->rxtimer)) {
++		int refs = 0;
++
++		spin_lock_bh(&rxtimer_refs_lock);
++		if (!hrtimer_active(&session->rxtimer)) {
++			refs = session->rxtimer_refs;
++			session->rxtimer_refs = 0;
++		}
++		spin_unlock_bh(&rxtimer_refs_lock);
++		while (refs--)
++			j1939_session_put(session);
++	}
+ }
+ 
+ void j1939_session_timers_cancel(struct j1939_session *session)
+@@ -717,8 +756,11 @@ static int j1939_xtp_tx_abort(struct j1939_priv *priv,
+ void j1939_tp_schedule_txtimer(struct j1939_session *session, int msec)
+ {
+ 	j1939_session_get(session);
++	spin_lock_bh(&txtimer_refs_lock);
+ 	hrtimer_start(&session->txtimer, ms_to_ktime(msec),
+ 		      HRTIMER_MODE_REL_SOFT);
++	session->txtimer_refs++;
++	spin_unlock_bh(&txtimer_refs_lock);
+ }
+ 
+ static inline void j1939_tp_set_rxtimeout(struct j1939_session *session,
+@@ -726,8 +768,11 @@ static inline void j1939_tp_set_rxtimeout(struct j1939_session *session,
+ {
+ 	j1939_session_rxtimer_cancel(session);
+ 	j1939_session_get(session);
++	spin_lock_bh(&rxtimer_refs_lock);
+ 	hrtimer_start(&session->rxtimer, ms_to_ktime(msec),
+ 		      HRTIMER_MODE_REL_SOFT);
++	session->rxtimer_refs++;
++	spin_unlock_bh(&rxtimer_refs_lock);
+ }
+ 
+ static int j1939_session_tx_rts(struct j1939_session *session)
+@@ -1181,7 +1226,15 @@ static enum hrtimer_restart j1939_tp_txtimer(struct hrtimer *hrtimer)
+ 		container_of(hrtimer, struct j1939_session, txtimer);
+ 	struct j1939_priv *priv = session->priv;
+ 	int ret = 0;
++	int refs;
+ 
++	spin_lock_bh(&txtimer_refs_lock);
++	refs = session->txtimer_refs;
++	session->txtimer_refs = 0;
++	spin_unlock_bh(&txtimer_refs_lock);
++
++	if (!refs)
++		return HRTIMER_NORESTART;
+ 	if (session->skcb.addr.type == J1939_SIMPLE) {
+ 		ret = j1939_simple_txnext(session);
+ 	} else {
+@@ -1232,7 +1285,8 @@ static enum hrtimer_restart j1939_tp_txtimer(struct hrtimer *hrtimer)
+ 		}
+ 	}
+ 
+-	j1939_session_put(session);
++	while (refs--)
++		j1939_session_put(session);
+ 
+ 	return HRTIMER_NORESTART;
+ }
+@@ -1265,7 +1319,15 @@ static enum hrtimer_restart j1939_tp_rxtimer(struct hrtimer *hrtimer)
+ 						     struct j1939_session,
+ 						     rxtimer);
+ 	struct j1939_priv *priv = session->priv;
++	int refs;
+ 
++	spin_lock_bh(&rxtimer_refs_lock);
++	refs = session->rxtimer_refs;
++	session->rxtimer_refs = 0;
++	spin_unlock_bh(&rxtimer_refs_lock);
++
++	if (!refs)
++		return HRTIMER_NORESTART;
+ 	if (session->state == J1939_SESSION_WAITING_ABORT) {
+ 		netdev_alert(priv->ndev, "%s: 0x%p: abort rx timeout. Force session deactivation\n",
+ 			     __func__, session);
+@@ -1288,9 +1350,12 @@ static enum hrtimer_restart j1939_tp_rxtimer(struct hrtimer *hrtimer)
+ 			netdev_alert(priv->ndev, "%s: 0x%p: rx timeout, send abort\n",
+ 				     __func__, session);
+ 			j1939_session_get(session);
++			spin_lock_bh(&rxtimer_refs_lock);
+ 			hrtimer_start(&session->rxtimer,
+ 				      ms_to_ktime(J1939_XTP_ABORT_TIMEOUT_MS),
+ 				      HRTIMER_MODE_REL_SOFT);
++			session->rxtimer_refs++;
++			spin_unlock_bh(&rxtimer_refs_lock);
+ 			__j1939_session_cancel(session, J1939_XTP_ABORT_TIMEOUT);
+ 		}
+ 		j1939_session_list_unlock(session->priv);
+@@ -1299,7 +1364,8 @@ static enum hrtimer_restart j1939_tp_rxtimer(struct hrtimer *hrtimer)
+ 			j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_ABORT);
+ 	}
+ 
+-	j1939_session_put(session);
++	while (refs--)
++		j1939_session_put(session);
+ 
+ 	return HRTIMER_NORESTART;
+ }
+@@ -2250,13 +2316,25 @@ int j1939_cancel_active_session(struct j1939_priv *priv, struct sock *sk)
+ 				 &priv->active_session_list,
+ 				 active_session_list_entry) {
+ 		if (!sk || sk == session->sk) {
+-			if (hrtimer_try_to_cancel(&session->txtimer) == 1)
+-				j1939_session_put(session);
+-			if (hrtimer_try_to_cancel(&session->rxtimer) == 1)
+-				j1939_session_put(session);
++			int refs = 0;
++
++			spin_lock_bh(&txtimer_refs_lock);
++			if (hrtimer_try_to_cancel(&session->txtimer) == 1) {
++				refs += session->txtimer_refs;
++				session->txtimer_refs = 0;
++			}
++			spin_unlock_bh(&txtimer_refs_lock);
++			spin_lock_bh(&rxtimer_refs_lock);
++			if (hrtimer_try_to_cancel(&session->rxtimer) == 1) {
++				refs += session->rxtimer_refs;
++				session->rxtimer_refs = 0;
++			}
++			spin_unlock_bh(&rxtimer_refs_lock);
+ 
+ 			session->err = ESHUTDOWN;
+ 			j1939_session_deactivate_locked(session);
++			while (refs--)
++				j1939_session_put(session);
+ 		}
+ 	}
+ 	j1939_session_list_unlock(priv);
+-- 
+2.56.1
