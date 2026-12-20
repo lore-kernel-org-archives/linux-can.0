@@ -1,56 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797754182;
-	b=RZm0XX7pOF7yVm76J0PO6V58WVXiCkbIjhuc87b9Hrb6DKHwUPtY9Mc1JSsQRS5Ikavr
-	 Ejb4ngIYY3isP3//vmGdSRchRhHRgittnOx4hkHIVAipnKC6v+Sg3ij0Vp8RO3Spy6gli
-	 Kik6f5rQcAfPYZ9bp2mvuwVF3bbxKyZ8SkOS0jAPQympafw33OL5eLu2EmrOQKd4t8qUx
-	 /unylRgegcuYQPoxx/j+31gO+nFbGjjpbeQEVl2XzWFOkWOwVHnONOOHMZr7GXadWB69e
-	 B9knN18Sfma17y7ZCKlDCCemIRAjUrnMbNwhVowqDAuy2o8FqetbYeo0uqASLvqRTzQ==
+	t=1797756271;
+	b=FmmmSAocHcak1cG2dKg64tUqJMzVGtVMMQnnaVNB3WrpshiAPEgtDFD/wah3WZwnDdfd
+	 szbVFMhyFx/89A58nQhtbWoIhpo42XYfwXJN3VLOfyu4Q7kgct3K2hWOPXMF9wmsb5tID
+	 wsqIzEzWkpGSOkJr6GUtCtZ4QX4MGftDry22FGsbyb+zDNkP9eEtTu7zJyCpyIwVnnCU3
+	 srTnuvdZQwu9YJxr9QEqqzOmE629VQcBs3dG+OulHS0z209zCae5/ZLreI+pN78dK/m7s
+	 xXhUo+bqOJ7Sq7nCYJI5tPuB20OlGlGZMbdOQ0g1F+DA6sE7zzax3dDaAYd2Rg6KCSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797754182;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=EbnboIBjpVCOgKl3Szm4aLqb5FWVWgWajOq1gEDAtSE=;
-	b=PT6qiH7XJS8d2qDvl2cbMHqy8VPp1PjerZMzKMN6lYX+fBLT+PYDf+rjLwAugyz70676
-	 yFJXLIMAWLBYRRloNtClWYTh6TcZ2HpHSjh9gcAT4H8qUFS0jJiY+DVWhKt3tAfirs9Ft
-	 kIe6NCL8iuDd2etrs+UlybqwdIw0T5WbfZqdw7/P9CgSrpYd0g2PY9kfMV8qbGmRlWzz3
-	 LlBEdAO285iqH/VYGl3a8h4JNfQ4Fmj4VcTcK7ZvzRZAE0eTVukrLBmXm4lxiDomCtHgk
-	 6B4DXTlm42aD5irkKw7tOzr0AS26cWrBwB4Fi3Ql60ZPNOgZ8qD/CCzmhwVr+kPVJuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797756271;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qQ8zicxcHUP/y5mj47DQVJmDBMGT2ja4fqzcEt0uTFE=;
+	b=c1TpVYHPb5b1X9DotNaZOdJys/osHA8Q1R7ICbyOijCD42KJbtiLeX2JF4nDf1lA6s42
+	 ydcWRvyVCl771pUYQWKAXr+aQEZisOFjLFwtJ05m8AvbF9MBszYeTE0DUzptv40SWMg0u
+	 X3TzvG4qTSouCc02OsKTl6jffNYFdV+P6DvHZOe2cGKabAvS2mNYp1uT5pginaOT/Y9iW
+	 ipVcWVnmhjIcbR875NW8HHhEabm2HH1dCuzdnxYDkmtyp0aB0gRKJOUxl18M+LK4CbapI
+	 of4GDJBWldWT76tEujuDXisE8HwIzhW5BsQ4ZQ43Nlq5cHbu1F2DzbL9Hua6CN3YTUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMthZH2T;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KJEh6TE3;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDE69606A31A
-	for <linux-can@vger.kernel.org>; Sun, 20 Dec 2026 08:09:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A74AA606A325
+	for <linux-can@vger.kernel.org>; Sun, 20 Dec 2026 08:44:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A74AA606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMthZH2T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 470BA1F000D9;
-	Sun, 20 Dec 2026 08:09:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797754182;
-	bh=EbnboIBjpVCOgKl3Szm4aLqb5FWVWgWajOq1gEDAtSE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JMthZH2THoTP3SbfEx3SJV3wBSctvRPf7pH+zJhd33Y+D7tJSu5Kt/nhzLYf9sanl
-	 yTw5xczHi68/kTa2LuohNrrr1e3QbYMFryRQi7aPmKh/hwsgL94ILwV0mKOsfxTpxH
-	 XYjMwU1YZq5WPAlilohUBYGXfbbvMd7wu5LTPpWvcwV19mVfvyZdAkTJUOH5MfEdBm
-	 39XH/ocTUGDsC60kJxVMtx81JUGIqSEn4pJgF+Lv5Z8P6lqupyrQVkhuJiteXyTqaC
-	 zoalz6rDXUlB0B8w7DRhG76SJB2mkbuXKuIBJ3TNnabH6O/wwUHbAasxBBg9vrMb8E
-	 dPO6XJdQed6sg==
-Subject: Re: [PATCH] can: j1939: fix "struct j1939_session" refcount leak
-From: netdev-bot+sashiko@kernel.org
-To: penguin-kernel@I-love.SAKURA.ne.jp
-Cc: linux-can@vger.kernel.org, kuba@kernel.org
-Date: Sun, 20 Dec 2026 08:09:41 +0000
-Message-ID: <179775418177.3144.12389894397183612933@kernel.org>
-In-Reply-To: <e1aa7e61-188d-47d0-b0bc-9213130fb187@I-love.SAKURA.ne.jp>
-References: <e1aa7e61-188d-47d0-b0bc-9213130fb187@I-love.SAKURA.ne.jp>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KJEh6TE3
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ecbcb9b17fso1929563f8f.0
+        for <linux-can@vger.kernel.org>; Sun, 20 Dec 2026 00:44:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797756269; x=1798361069; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qQ8zicxcHUP/y5mj47DQVJmDBMGT2ja4fqzcEt0uTFE=;
+        b=KJEh6TE3UNkOnGuQoxwaHvsPKC+bAtbmGS6hdbeP/3wsc3ULmip21+QABbkt/gctNZ
+         wOJz9R2EqYziRM6S+S1B+c1UFppYgG9vpSB2rrJWL4jgrZtSua+RA5jyvR6FJgrJr/ft
+         QavzNPJjUp4N9yyCJWxlKy8YQLUOlxppBQ3cy++QTQorJnSLoxsEx125h1AV2H5EzUlH
+         +UDwxFKA2K28kjsjZsoiFZwwUX8V7h3nsqjBkowiecGswAoiKO3BfdEer0tnMgHdX6In
+         caSw7kvR0lmULTAe//mbEqVyFGkSblOUiqNk1LhvDwpNAyVuZ7M9scIDe0Vax6VO+Wdy
+         xSZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797756269; x=1798361069;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qQ8zicxcHUP/y5mj47DQVJmDBMGT2ja4fqzcEt0uTFE=;
+        b=OQCNPc1ZEvFYEv4y9ChN9jmnB1COYB3iG6sszP9fSkK+USP8vI2xozT8F+2ZKbjs6t
+         4Oeev4wtXLMgjEv3Rvjws3h/HfPeq31A+rYo0ulrrYUIg67OyoMm/OeHFuWM0NoiLGJf
+         jaxoxaWjn/lcGg/J+D9Z5e+25iLz15Eq1YDkfe7h6ik31bEl9SyrEqTHsb2IzUsN/w1+
+         UDXqTe8P4qEeugK2umNkwF5YqbTsR1+VLJyUiqCN77JSIKFlN/yeFxhyIqyKyV7r4BWc
+         rzf+gnrEfJdw7rstLbh7lbJmlPhoCtPZFS5tYmQuO/9bPunwGPA1rRvSfHiL/p3qgkO3
+         bqGQ==
+X-Forwarded-Encrypted: i=1; AL+hErEAuYYpRE3inQS6ynmcpRuFORPop0OE5s7/HDUnual99neNEUCZlqQyNsPOGcd0eyaf6j/q+a6IhNw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG6fc9N4uDjWTxd2hLOI4OmoJ5jVAp4rIPPoaQyjCvufnwqKLJ7
+	25bL4IdHmAY1HeejgmGDxdu4442thP5mHl9UVLqfJ1NcuUzgw34h9gWj
+X-Gm-Gg: AZFdTZe0yD0mhne3zUxuWY+CnjnVICprWtVai0a1nMnycmaQ62OU3TSRDWlGKm7x7U5
+	SeDMmEmMDJ1mRkDhHeNIiIwK9k2krn8v2Qkbv7nv1/JkSuQqTAy1sjh1yAxSB+6lG06hCR1q/zV
+	4j8YHJuA09PagooUcdaGWELEeXHNdolErkXfc0zOKr+ZLIfShZI6A4RqRJixSx/pHHjbuUMXLKK
+	bpuJBNyznnsAHlDJfXeFnJsw3rrxzTRaY8W65pLB/Gqv8kiRymTFrIPXHLjnR+WyfhtUlR8Ui3K
+	P8X2QgO7zSRIuoKB5yrWWvdM8Zx+emM/pd0Kg9/tFM1hTbL4gUacnf9yubx2SPHNZgPPaqCQIq8
+	DTh6gNvwASfuMZ6tOSZWEY8SKkZmJBBTxrYwnxl3678WXKOt31Bo3YpqvyAnoB0pWHsrMHqM7VC
+	3D73Tft3gJ3fVJxWRj5GQgofbN70OqtnT3lG9VUvZqv3kNepMRthiB+tNWW0P1y+3Bs5ffPBzhu
+	4tg0aIwkdRzORmY+Ux49PFA2kjk79joLhU9Hun+/L6TxuVpt2SavszUYBu2GNTWCZaQei9SY9Ub
+	s/e0qZR0PtBV3/h3VgpwJaCs2cW1+D/Yj+psLPOF1OLxGViCPpETbShraFrI7870XrC90AIc
+X-Received: by 2002:a05:6000:4a0a:b0:4ed:ae18:d4c3 with SMTP id ffacd0b85a97d-4eee4625afemr6436921f8f.43.1797756268674;
+        Sun, 20 Dec 2026 00:44:28 -0800 (PST)
+Received: from angelo-Precision-7550 ([87.120.97.30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef902c4529sm4703466f8f.28.2026.12.20.00.44.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 00:44:28 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	linux-can@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [PATCH can-next v2 0/2] can: sun4i_can: add system suspend and resume
+Date: Sun, 20 Dec 2026 09:44:24 +0100
+Message-ID: <20261220084426.3333841-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -60,240 +100,29 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+The sun4i_can driver has no PM callbacks. This series adds system
+suspend and resume.
 
-Critical: 0 · High: 3 · Medium: 0 · Low: 0
+Patch 1 exports can_flush_echo_skb(). The driver uses it to drop the
+frame still waiting in its TX buffer, and to count it.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Patch 2 adds the callbacks.
 
-- [High] The new sequence in j1939_tp_schedule_txtimer()
-  (net/can/j1939/transport.c:717-727) and j1939_tp_set_rxtimeout()…
-- [High] This patch adds a new refcount leak when hrtimer_try_to_cancel()
-  returns -1.
-- [High] can: j1939: j1939_tp_rxtimer() double-cancels WAITING_ABORT
-  session
+Changes v1 -> v2:
+- new patch 1: export can_flush_echo_skb() [Marc Kleine-Budde]
+- patch 2: fix the races found by the Sashiko review
+- patch 2: keep the bus-off state across a suspend
 
---
+Angelo Compagnucci (2):
+  can: dev: export can_flush_echo_skb()
+  can: sun4i_can: add system suspend and resume
 
-can: j1939: fix "struct j1939_session" refcount leak
-
-This commit fixes a j1939_session refcount leak in the do_cts_eoma path of
-j1939_xtp_rx_dat_one(). The open-coded cancel-then-schedule pattern is
-replaced by a get ref, hrtimer_try_to_cancel(), hrtimer_start(),
-put-if-cancelled sequence inside j1939_tp_schedule_txtimer().
-j1939_tp_set_rxtimeout() is changed to the same pattern.
-
-Closes: https://lkml.kernel.org/r/179653427229.3144.15628492792888012475@kernel.org
-
-> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-> index fa30273df3263..d040138fdaf3c 100644
-> --- a/net/can/j1939/transport.c
-> +++ b/net/can/j1939/transport.c
-> @@ -716,18 +716,27 @@ static int j1939_xtp_tx_abort(struct j1939_priv *priv,
->  
->  void j1939_tp_schedule_txtimer(struct j1939_session *session, int msec)
->  {
-> +	int ret;
-> +
->  	j1939_session_get(session);
-> +	ret = hrtimer_try_to_cancel(&session->txtimer);
->  	hrtimer_start(&session->txtimer, ms_to_ktime(msec),
->  		      HRTIMER_MODE_REL_SOFT);
-> +	if (ret == 1)
-> +		j1939_session_put(session);
->  }
-
-[Severity: High]
-Can this still leak a session reference when two CPUs call
-j1939_tp_schedule_txtimer() for the same session at the same time?
-
-The commit message says the new sequence is needed "for we need to protect
-from concurrent execution because this path is called with only RCU read
-lock held". Nothing serializes the window between hrtimer_try_to_cancel()
-and hrtimer_start(), though.
-
-hrtimer_try_to_cancel() returns 0 without taking a lock when the timer is
-not active. hrtimer_start() silently removes and re-enqueues a timer that
-is already queued. With the txtimer inactive:
-
-CPU0                                CPU1
-j1939_session_get()
-hrtimer_try_to_cancel() == 0
-                                    j1939_session_get()
-                                    hrtimer_try_to_cancel() == 0
-hrtimer_start()
-                                    hrtimer_start()
-                                      /* displaces CPU0's enqueue */
-
-Neither CPU sees ret == 1, so neither one puts. The single expiry in
-j1939_tp_txtimer() drops only one of the two references taken.
-
-The same thing happens if the timer was already pending with one
-reference. CPU0 sees 1, CPU1 sees 0, both start the timer, and only the
-original reference is dropped.
-
-The do_cts_eoma path in j1939_xtp_rx_dat_one() that the commit message
-names still runs both helpers under rcu_read_lock() only:
-
-	} else if (do_cts_eoma) {
-		j1939_tp_set_rxtimeout(session, 1250);
-		if (!session->transmission)
-			j1939_tp_schedule_txtimer(session, 0);
-
-So two DT frames for one session handled on two CPUs (the fork() variant
-described below the commit message) look like they can still leak a
-reference. That reference pins the netdev through priv_dev_tracker, and
-unregister_netdevice() keeps waiting on vcan0.
-
-j1939_xtp_rx_cts_one() and j1939_xtp_rx_rts() reach this helper the same
-way. Would this need real per-session serialization, rather than a new
-order of the cancel and start calls?
-
->  
->  static inline void j1939_tp_set_rxtimeout(struct j1939_session *session,
->  					  int msec)
->  {
-> -	j1939_session_rxtimer_cancel(session);
-> +	int ret;
-> +
->  	j1939_session_get(session);
-> +	ret = hrtimer_try_to_cancel(&session->rxtimer);
->  	hrtimer_start(&session->rxtimer, ms_to_ktime(msec),
->  		      HRTIMER_MODE_REL_SOFT);
-> +	if (ret == 1)
-> +		j1939_session_put(session);
->  }
-
-[Severity: High]
-Does switching j1939_tp_set_rxtimeout() to hrtimer_try_to_cancel()
-open a race between j1939_session_cancel() and a j1939_tp_rxtimer()
-callback that is already running?
-
-j1939_session_cancel() calls this helper with active_session_list_lock
-held, and then moves the session to J1939_SESSION_WAITING_ABORT:
-
-	if (session->state >= J1939_SESSION_ACTIVE &&
-	    session->state < J1939_SESSION_WAITING_ABORT) {
-		j1939_tp_set_rxtimeout(session,
-				       J1939_XTP_ABORT_TIMEOUT_MS);
-		__j1939_session_cancel(session, err);
-	}
-
-Before this patch, the rxtimer cancel here used hrtimer_cancel(). So
-j1939_session_cancel() could not set J1939_SESSION_WAITING_ABORT and
-drop the lock while j1939_tp_rxtimer() was still executing. Now the
-helper returns at once with -1 from hrtimer_try_to_cancel().
-
-j1939_tp_rxtimer() checks for J1939_SESSION_WAITING_ABORT without the
-lock. It then takes active_session_list_lock and re-checks against a
-different upper bound:
-
-	if (session->state >= J1939_SESSION_ACTIVE &&
-	    session->state < J1939_SESSION_ACTIVE_MAX) {
-		...
-		j1939_session_get(session);
-		hrtimer_start(&session->rxtimer, ...);
-		__j1939_session_cancel(session,
-				       J1939_XTP_ABORT_TIMEOUT);
-	}
-
-J1939_SESSION_WAITING_ABORT sorts below J1939_SESSION_ACTIVE_MAX in
-enum j1939_session_state, so this interleaving looks possible:
-
-CPU0                                CPU1
-j1939_tp_rxtimer()
-  state == WAITING_ABORT? no
-                                    j1939_session_cancel()
-                                      list lock
-                                      j1939_tp_set_rxtimeout()
-                                        get, try_to_cancel() == -1
-                                        hrtimer_start()
-                                      __j1939_session_cancel()
-                                        state = WAITING_ABORT
-                                      list unlock
-  list lock
-  state < ACTIVE_MAX? yes
-  j1939_session_get()
-  hrtimer_start()
-    /* displaces CPU1's enqueue */
-  __j1939_session_cancel()
-
-Nothing ever drops the reference CPU1 took. That reference pins
-priv->ndev through priv_dev_tracker, so unregister_netdevice() keeps
-waiting.
-
-On top of the leak, session->err is overwritten with the timeout
-error, a second abort frame goes out on the bus, and
-j1939_sk_send_loop_abort() runs twice for the same session.
-
-A remote CAN peer, or an unprivileged user on vcan, can drive this by
-sending a frame that triggers j1939_session_cancel() while the rx
-timeout is firing.
-
-Should the locked re-check in j1939_tp_rxtimer() use
-session->state < J1939_SESSION_WAITING_ABORT, to match
-j1939_session_cancel()? Or should this be handled together with the
-per-session serialization question raised for
-j1939_tp_schedule_txtimer()?
-
-[Severity: High]
-What happens to the session reference when hrtimer_try_to_cancel() returns
--1 here?
-
-hrtimer_try_to_cancel() returns -1 whenever the callback is running, even
-if the callback has already re-enqueued the timer:
-
-kernel/time/hrtimer.c:hrtimer_try_to_cancel() {
-    ...
-	if (!hrtimer_callback_running(timer)) {
-		ret = remove_hrtimer(timer, base, HRTIMER_STATE_INACTIVE);
-    ...
-}
-
-j1939_tp_rxtimer() re-arms the rxtimer while it is still running:
-
-net/can/j1939/transport.c:j1939_tp_rxtimer() {
-    ...
-			j1939_session_get(session);
-			hrtimer_start(&session->rxtimer,
-				      ms_to_ktime(J1939_XTP_ABORT_TIMEOUT_MS),
-				      HRTIMER_MODE_REL_SOFT);
-    ...
-}
-
-Suppose an RX path such as j1939_xtp_rx_cts_one() or
-j1939_xtp_rx_dat_one() calls j1939_tp_set_rxtimeout() on another CPU at
-that moment. It takes a reference and sees -1. Its hrtimer_start() then
-displaces the instance the callback enqueued, and nobody drops the
-reference that instance owned. Two references end up held for one pending
-timer.
-
-The reverse order also leaks. The RX path enqueues while the callback is
-running, and the callback's re-arm then displaces it.
-
-Before this patch, j1939_session_rxtimer_cancel() used hrtimer_cancel().
-That waits for the callback to finish, then removes the re-armed instance,
-returns 1, and puts. Was this interleaving balanced before, and is it now
-unbalanced?
-
-The txtimer has the same problem. j1939_tp_txtimer() re-arms on -ENOBUFS
-via j1939_tp_schedule_txtimer(session, 10 + get_random_u32_below(16)).
-j1939_session_tx_dat() re-arms via j1939_tp_schedule_txtimer(session,
-pdelay). Both run while the txtimer callback is executing.
-
-A concurrent j1939_tp_schedule_txtimer() from j1939_xtp_rx_cts_one(),
-j1939_xtp_rx_rts() or j1939_xtp_rx_dat_one() would see -1 in that state.
-In j1939_xtp_rx_cts_one() and j1939_xtp_rx_rts(), the
-j1939_session_txtimer_cancel() calls removed further down in this patch
-used hrtimer_cancel(), which covered this case.
-
-[ ... ]
+ drivers/net/can/dev/skb.c   |  1 +
+ drivers/net/can/sun4i_can.c | 73 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 74 insertions(+)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/e1aa7e61-188d-47d0-b0bc-9213130fb187%40I-love.SAKURA.ne.jp
+2.53.0
+
