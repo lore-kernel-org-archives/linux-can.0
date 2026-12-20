@@ -1,85 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.165
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797790694;
-	b=mQ1Q9h0PvxFhxxova8YX421hIdaMpIOA8rlM8vCY8tQ3V0QHDtflCNYpS7z1nJY7mTr+
-	 HinNcz3m1Cqe2Qm/oGS2HXvhcJ2iT5RJfnydSTRPV+Zkd0r87ooaqQ/5gLbLIP2E7ihmA
-	 ma1snZy2Wb4W/bBdcgNlrSI0GPFEF7uYv8bjwLX7ntrfIWOsllH7DZgSo2ixrjlBzfoQd
-	 HwcldEMXmSYtvALwkb3faE+tlXDRJl/M395+a8wHgWRzhklY+S0WzqahL4GpTzb4PL8R8
-	 JkhD7hSgClRjhhkui5Nz1k76zSg5EDnv/jaTaBADEFeifeGw0xq5qFftwooL/30//Cg==
+	t=1797792702;
+	b=zs/+9kpG/wPINsGFhEey6UmadvOxYtN83VhDHWdYZdbeDrGtW//F2wOfV1igxAcm9FIn
+	 hR6aAjWGSFWLQlcksygxkJ+G01ZnMfK9UT5jMVjmx29FwpJkMZEOrnrtQuZb7CxnL/FPj
+	 xIzCt8n7MvClyKOPz2r1lVqevCisoPosS7p8OfUYeho5WMRgr7IPZXEwNMTtgBqsbipmO
+	 Uj9L4LVnX42EwfG4aQFPIJIeCFvpcx3v6U5YkuhpHe1/nSnzwYIr23yCQ8eEuzIzlvFYB
+	 C+dfp2pzcuVM5zbVFYbwvXdBOslL/h9+YK81s4qNrqoI0ggOFAXlCNPrY09+49LaPLA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797790694;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=IAppWsbNyxjHOWt/S0kqyF9BLiJ3MUg6RUBvnpHe/8A=;
-	b=YDEUvLN9MSAmUQUIPCmBxRRT+2soCSAc+GH650ZPxlxjWLCX5P6fFpOivIrn4aMiqxW9
-	 iymnXU9Sf/1rIiyfEa/ZD8hVDtwZY6yXQ7om044JqPyST2OYanymxunQktfOWVaU2mqUD
-	 JJPUJ7f3IRvlXssoc2wJSYu+loHHxcvhYsq3j5AEyzVEZXQCQAnrwz1aIuYUGYjQZNBLJ
-	 Vjq/QDNPp/LGdAuebILTjwIlL0A/IsHcLwQCLY/dT1sBXqa2GXqGxxCp8qPnAk/ZUuPt9
-	 znk9iz/Wamqud040R5UzOo/DP/AMUKLO+V74RDQEsTvtgUVA9Fh2/AaWYBT8DBWQsIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797792702;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=efrSZjg5bTQPTkfGeFuaH7yhwGG5OxQgj8R5jhjPwz0=;
+	b=vqLD/8r4wDP6QAeZFsSBMXlIcrrl6Yk1QxlNj/QGUir9B5U2hi57H4+HpbDhJRJSgXKd
+	 FYcLAM5l4Ck0+S6qj0Tb7cspKps8P7RF1weIryY5gxfVgep+kxMhOntQ4mkVlUlvyIsEt
+	 8dKiGpPLveCWUWbQsfRbMtcxWzqLoIAhktWoKhHTeplbDuB9d9cKmXrrhGVECKxEXd5D5
+	 wAUpXSbDuWQRit2BJy9zvb9kEO7lLOg7cDhGkK7/wtrnFkzzKILO7KHRpHXxXwWmPCiAH
+	 DtJozG7/nPyNazQK6WgTb0+71ZhT08H8QLVp5oTQTNgC2Xunic+79ZClK9yj6l6Yxzw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=e1XEFkRH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	dmarc=pass header.from=hartkopp.net;
+	spf=fail smtp.mailfrom=hartkopp.net;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b="Gap5O/Pr";
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b="q/LN2yiU";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.165
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [81.169.146.165])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C56E606A31A;
-	Sun, 20 Dec 2026 18:18:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C56E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28510606A31A;
+	Sun, 20 Dec 2026 18:51:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28510606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=e1XEFkRH
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8ED80200194;
-	Sun, 20 Dec 2026 19:18:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797790684;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IAppWsbNyxjHOWt/S0kqyF9BLiJ3MUg6RUBvnpHe/8A=;
-	b=e1XEFkRHpRrb35XwqBEyNu/HbP/j3DI6hhISiPdnZD03zXbO4ecFmoRg1jUYm0SfFwPLKj
-	OWW1cGFyAxRNXP9VJAaLnf9YKIWSoe0AGi+uSqqTW+knrib5u55sh//31/WWAKsVwpehFV
-	vf2hHHnBROk/KsVj6WBWNI660FSECuKbKgCy0F9emEOL7lN2mN75iet7fINOK5anW6IQZj
-	6bDdvkeLtyRhUyUAgbaOfVHPmZygSbvm2a4oAfb+rjRL4uc6HVD05DSQdvFTXBmUIc545Z
-	2YaPn31PWEyr3keiRxW9ouXN4XS1x58sW/jqNj5z2O1u1mM0LobFKaKnCWMuTg==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797790684; a=rsa-sha256;
-	cv=none;
-	b=EIXrOMJil/YciYFNUaR/kmWBvCKXpVNBrLUd9NNK1Ne1LxLHUZW0yAuf8S5zslbioKtWeK
-	GYtWNT6FhlvNPrvhRX0rvptQLkcknO2XHcekxS3/JsaOmi9i6BcoykZNL2bK91nYWlZct8
-	Mt6QusAYj65fHi3p5XBzvxBHPwMXj7jKWCC4JWKtV3v564UTfncklZn6qQUxTWnfB1QgMa
-	hmwoSW3BjaMIWVSvqCn+mgZPkYagYeFBLutQx+4kVDKyOf/FojnGsAoAmf3eXksW5gaPBD
-	G20cawtQ6sNwp7Mv2TGfMvFun/TvDo4gXIfYvEtC53cEEMl4YFW9GX5hpwLhEg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797790684;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IAppWsbNyxjHOWt/S0kqyF9BLiJ3MUg6RUBvnpHe/8A=;
-	b=FSRATxnlPBzmUo8WhuuIOeOx83e5/G5F2g7EPdHe96obMPQxijHPo4So+IYjDFDeUgKfnx
-	KmLZDjjjEiiXaJGI29GU+5na0ndiA8Ceq7yvG9TT0k8mNe58YU6u1qWLdtEYtHYA7cj1ew
-	o8GRK+wNwuiIzvspxilUVb6zuNvyxqEvW0f+05PvETy5i809A+QOObIDxCzsAi0tqcs0wF
-	1s4HARLXfcyXHji3uv6eHjVyad7WEf+GWQXD1zK5JQifKN1G8s3YYnwHXZ+Yralb6MSkjh
-	Q2tN/8b1etWkrq8DZQOgNO9mYvDFPa6Y7ReCW7A7kQTbONGLkENbz52wHni9Uw==
-Date: Sun, 20 Dec 2026 19:18:03 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
-	linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net, 
-	kernel@pengutronix.de, 25031212351@stu.xidian.edu.cn, stable@vger.kernel.org, 
-	byu@xidian.edu.cn, wencheng@xidian.edu.cn
-Subject: Re: [PATCH net-next 5/8] can: isotp: convert to getsockopt_iter
-Message-ID: <20261220-evasive-objective-quokka-5b8ad8-mkl@pengutronix.de>
-References: <20261218111320.787409-6-mkl@pengutronix.de>
- <179774743753.3144.10212929456430284196@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=Gap5O/Pr;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=q/LN2yiU
+ARC-Seal: i=1; a=rsa-sha256; t=1797792677; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=tqA+NGuKxdhCXotrCHqXXoh35rr3yd4bJZP/sqAAUrKrTYyMvgTiuDS8pkDlNO14kC
+    pxthQZ6qE6OWkVjU4fgf6uhQdPoOGIPBTuZFFZGDwygphu/5XS4u9xTsQwAdT/F78LiW
+    dK174J8dDqwUyV44ujXUnvtOU7suIp/iSnBnT20p1/PH94993wJt0ryX0Zu/OQ0sg3/7
+    uq8D95Oq/VzHJMwnDuWs0wapna5D2U2Xo5ZlS48bxvExYXhmI0334Adx6kVbrZHBsfCU
+    Z9ZLttNSn6ZQYKfMHjOZX44tEN7IOe+5+slAW/obn7RLDyoELXPaxgJjlUrQMFXWcjQ1
+    dfyQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1797792677;
+    s=strato-dkim-0002; d=strato.com;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=efrSZjg5bTQPTkfGeFuaH7yhwGG5OxQgj8R5jhjPwz0=;
+    b=HtOf7IKsXxmJlPx8XMIJ52sMohJ2g/2f3KGlv3CCDk583J7M6jVgFtoBfZjVQg2Tos
+    WboNSo4Kbd30XBLtEm71q9xLHmAdbR/UdquALYk1Mssak/j5PoTH6qyLcsOTkTNPrC4w
+    7tVqs9jwqrwVanvgc/E1ocY6TrHAj2Ou+zGMtt+0aPhpZJDXxzkASCPoBmcgI9drqstZ
+    m6ag8PtBy6RUjWm4hoWFOOWm18EPArVpvhY/dwZ456Y4Cg57cSnGikkEPevCIziSfVAy
+    196hPcv9K7G422mKhLiZ4t5I202mrnU25rD2V/tnpyra/kEclHYMz6TEsiIhFsP1lB+u
+    qsDQ==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797792677;
+    s=strato-dkim-0002; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=efrSZjg5bTQPTkfGeFuaH7yhwGG5OxQgj8R5jhjPwz0=;
+    b=Gap5O/PrebN2KoGMRJ3aC53Qqd4RqLG09lbbu4HDEkpMZ2aWyfUV1J8ysc/eDqilHf
+    FvsiidRKUhIw4CuG/Fgjnz1xKdIa/ZFPXfqzSD7lIJmzBhBZmeksGtrZrmGazrvoDtbU
+    LFL+Lg6wdzCQr2cqEemgHl1qPbUoMOXTRmWS6AUE79Ms1a2oMEzlXg3CmpOiZzBA4gNG
+    7lN+RGEW3dD2vQK4q7deI5UiSPLpQsqEAz+qc2Jhtr6c5cNr9Nod9Tpfb8zrtze8kyNs
+    GBK09BDlY9Bu8DZzyZeIornxe3gAKSCElySa401KmIRTNlSuZzkDQ8HZZg9wxalXpLHN
+    n7zA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797792677;
+    s=strato-dkim-0003; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=efrSZjg5bTQPTkfGeFuaH7yhwGG5OxQgj8R5jhjPwz0=;
+    b=q/LN2yiUkoCc1slP1cSN4LICgSYXeoBYIV9Cr8u/mtgoijt2dZao1zFIeDGuZtQkVZ
+    4WWGDURhH0Np9Ttz/QCQ==
+X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
+Received: from [IPV6:2a00:6020:4a38:6810::989]
+    by smtp.strato.de (RZmta 55.6.3 AUTH)
+    with ESMTPSA id Kfdf2a2BKIpG16E
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Sun, 20 Dec 2026 19:51:16 +0100 (CET)
+Message-ID: <efe609d2-aab6-41d2-9eea-b2ad12230d0f@hartkopp.net>
+Date: Sun, 20 Dec 2026 19:51:11 +0100
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -89,56 +95,57 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="yuhemxetmg3vg3cv"
-Content-Disposition: inline
-In-Reply-To: <179774743753.3144.10212929456430284196@kernel.org>
-
-
---yuhemxetmg3vg3cv
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH net-next 5/8] can: isotp: convert to getsockopt_iter
-MIME-Version: 1.0
+To: Marc Kleine-Budde <mkl@pengutronix.de>, netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
+ linux-can@vger.kernel.org, mailhol@kernel.org, kernel@pengutronix.de,
+ 25031212351@stu.xidian.edu.cn, stable@vger.kernel.org, byu@xidian.edu.cn,
+ wencheng@xidian.edu.cn
+References: <20261218111320.787409-6-mkl@pengutronix.de>
+ <179774743753.3144.10212929456430284196@kernel.org>
+ <20261220-evasive-objective-quokka-5b8ad8-mkl@pengutronix.de>
+Content-Language: en-US
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+In-Reply-To: <20261220-evasive-objective-quokka-5b8ad8-mkl@pengutronix.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 20.12.2026 06:17:17, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
->
-> - [Medium] In net/can/isotp.c, isotp_getsockopt() now calls
->   `copy_to_iter(val, len, &opt->iter_out)`, but `val` is a local on-=E2=
-=80=A6
 
-Correct finding. Already fixed in follow up PR.
 
-pw-bot: cr
+On 20.12.26 19:18, Marc Kleine-Budde wrote:
+> On 20.12.2026 06:17:17, netdev-bot+sashiko@kernel.org wrote:
+>> Thank you for your contribution! Sashiko AI review found 1 potential
+>> issue(s) to consider.
+>>
+>> Critical: 0 · High: 0 · Medium: 1 · Low: 0
+>>
+>> If you believe none of the issues are legitimate, please reply to each
+>> issue of Medium severity or higher and explain why the AI is wrong.
+>> If any of them are legitimate and you plan to respin, please let patchwork
+>> know by including "pw-bot: cr" as a separate line at the end of your reply
+>> (one such reply per series is enough).
+>>
+>> - [Medium] In net/can/isotp.c, isotp_getsockopt() now calls
+>>    `copy_to_iter(val, len, &opt->iter_out)`, but `val` is a local on-…
+> 
+> Correct finding. Already fixed in follow up PR.
 
-Marc
+Yes, the fix inside your linux-can-next-for-7.5-20261218-2 PR already 
+made it into net-next yesterday:
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git/commit/?h=main&id=d7e8b63394a7c15bc46f2e6c5c0d3206dd5945a9
 
---yuhemxetmg3vg3cv
-Content-Type: application/pgp-signature; name="signature.asc"
+\o/
 
------BEGIN PGP SIGNATURE-----
+Best regards,
+Oliver
 
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaygb2QAKCRDMOmT6rpmt
-0pFFAP9W7+5de92fXY7iQwHOsbwLPDnyX2lq1TpwruwLnjR4CwD/TRnPbfETxNzZ
-66g/E4fABxJQT7GqTXFdVgLOeRYmxAs=
-=F8C8
------END PGP SIGNATURE-----
 
---yuhemxetmg3vg3cv--
+
+> 
+> pw-bot: cr
+> 
+> Marc
+> 
+
