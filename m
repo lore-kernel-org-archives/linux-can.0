@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797880577;
-	b=Zk967P7C2zgP0AdM8aY7QGpghe2drx2/Td2zJVvc0K90Q2jrXq6Pi3SzZUvVNye67bkR
-	 KMr1PvwqhamBFWeg18kpK3ChiCPwGlJ50aPoHdYehmzH7zyQ2nixmQQjEyUjvQ2Sw+KyI
-	 DLwSd4cJyK4CrfHaqpChNXQaH8j0qiNgQGr4Es92dEEFX2rU30erAyj2ZIyMojt/uVZ44
-	 cWxmwZkvHwS6lQL/nSsPHiVO37lblwOg/cn+y8zYhPEERegsMI+IwvViuFGS8FMkq+041
-	 cL9MBPkLQYE2B+AVNfdU6fK2LcqvoG6P55tkKOMLq81NCKLmQlMPhsBFmHtPZ2vvnMQ==
+	t=1797890387;
+	b=ZB5KVXTj7lS7UogEuGUMrD1jz03TE5BS7Jcfw32Z2CiwTYh4AyI3r9ssWEVvel35M+5v
+	 zrtpUEVUlJTT2ycENkcSz8h2oV8mIx1uAw7d9Xypnlnu7rYYNSSzhVLMrCfrTcTu50kKq
+	 /ggHKmVcttSbmHHIDTAT7pAlLwwyA+tTZtf5Zz9Ncul/NThUssogodNn2bw0GC43tdMPC
+	 G5ivspRZxVYRAzCYvzg9ezOPCYZ1cpySNkDuTPsySp4xEd2Zygs5mQd+td5acb3Rwtm2T
+	 Hi46ULcctE/4tUUJ8p7jbqiNRP32jaKTY8+6d3UhhA+MQZ4OU8SdUtcZiCDir5uAWIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797880577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797890387;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=P1lWU3NCJ509HFfUC4OByqdjXqP693JwENvHUGUthd4=;
-	b=fuOjsk+smIsgLdlDktu/R9lCSuI43l8m5LyjWBQpDzGPRXf7lJ9QFa+ovdn6dHgpnqtT
-	 GmlJcH+Ov1xmxQOxDV9tBIRIdnvp4Tna0iXaVoSOcMp3KPh5u9sL4B1Pzof+q7l90n5bW
-	 VRiHk/m+R+7tM4WqmWNji/sF6fHLbVOYOJ5/i9j9hOdkcvvEGNirSbpV1kpJk/7hBRPkN
-	 2xqdo7jOV6ClkspgMx+LncUEq7CGCp6cKtvNmsEkl819a6AIGRE/DgsTMHWky4vpDdFiB
-	 nmwP5I2bgDl2Z/pJ1Ppa5uCd4Jxs5pCs/db0ClikTnIkR8rMjEiuzj4exfsKLGlW/hA==
+	bh=bZAiHznbth+ui8QD/pbq5HxkI6Kqi5YaZHv1XbiLwmw=;
+	b=zk/+yqun2PzAvS8c36YYjTldC0ZT+YF4S6Z1TxjAucirJRvWffa8h3LhdQa4jkjn/hvi
+	 L93n34ps8hSlh8TQzPYXZBIEMKqtzqUY9iIo8liGwIpuL0VafaQiJlA/KRc1BTaxX7fJX
+	 YMQMw1XNQl3K9GCnxgO0CyhAphiRwgyrvOghkAZOtM3zjnxpTY4K1Zfz1RkKoJXZbwgKj
+	 eQY/d90a1yTEdqzTUzOiKNqnU+C9/j1m5iHtmjj2QuDBVrNr7ocDwvHFHOsj7OkCv1vzK
+	 AXfGKula2t4ls1qF1hdqyg9LR/PplKGuVJjgLqtD5fVMTezvi19bLWc9w4QPdL71R7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5aKc1qq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKJRPEvO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA732606A628;
-	Mon, 21 Dec 2026 19:16:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A38606A31A;
+	Mon, 21 Dec 2026 21:59:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5aKc1qq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D27171F000DA;
-	Mon, 21 Dec 2026 19:16:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKJRPEvO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0916B1F000DA;
+	Mon, 21 Dec 2026 21:59:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797880577;
-	bh=P1lWU3NCJ509HFfUC4OByqdjXqP693JwENvHUGUthd4=;
+	s=k20260515; t=1797890387;
+	bh=bZAiHznbth+ui8QD/pbq5HxkI6Kqi5YaZHv1XbiLwmw=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=L5aKc1qqy1fDdPYyvSQ4W2ej2o0nzwzJecf9hA0BxQe0zrs6p4LmeqdrqwxFzPAzi
-	 24l9pm+qnPUI56oNfCzpgjmauJGilvoiwZ44+ToS7hasRmqX6DIY8dCSdsJgu1enCf
-	 YP+Z+gvoQZdZqTIgVTR6VY7MHgJXNPEznwYj0+4hsMvyVKCxRIMe/D4ImPOdWorY7f
-	 XEbmTqwAzuQnvecghW0g7cwlx+ztDZjbXeO9LYNj24TLY53gHorcVaoCU8tMHSh9yQ
-	 F8U8rDP/w1YRCFXXjxShi/tKhDvGECWqObxZ/6HkPBkw3N+t9SN4fYd9NEz6kfPh8U
-	 7NIiafuBa33Tw==
-Subject: Re: [PATCH net] can: mcba_usb: stop the RX URBs when probe fails
+	b=BKJRPEvOuehnRl7tBPTlvFLXoBSpt60MfY/7hGoD/laHfnXO3mjFunO0SNGfYkbZi
+	 txTEz9HiQtSeYPQ36EMVFoi28Wo8UKRUSi3wFUapJLGFf+EvZIjJVxOe9gURwfbtwL
+	 h/a6oe82ZL1FfQY4hhrCu8v7s3/e/XRBeXoisKgfYXUDreesaTKvw8dciHW/SJCgV7
+	 YFHbiME3F2F7AxmmZjc97fNKVvdd+eSAnlbdiozZc/nHf4WP00w/b2RdbxZ6E5+icG
+	 EY9yOVPH144vT/Z+E6+jaNPfeDJs9NVn6oN6VGcc6nW81c2ksMfxuYqHrexIJQeMzp
+	 r+oxjkft6OAIg==
+Subject: Re: [PATCH can-next v2 1/2] can: dev: export can_flush_echo_skb()
 From: netdev-bot+sashiko@kernel.org
-To: liuc63@xiaopeng.com
-Cc: mkl@pengutronix.de, mailhol@kernel.org, linqj@xiaopeng.com,
- yashi@spacecubics.com, remigiusz.kollataj@mobica.com,
- linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, kuba@kernel.org
-Date: Mon, 21 Dec 2026 19:16:16 +0000
-Message-ID: <179788057636.3130.14097109340254378458@kernel.org>
-In-Reply-To: <20261220060847.1690659-1-liuc63@xiaopeng.com>
-References: <20261220060847.1690659-1-liuc63@xiaopeng.com>
-X-sashiko-severity: High
+To: angelo.compagnucci@gmail.com
+Cc: mkl@pengutronix.de, mailhol@kernel.org, wens@kernel.org,
+ jernej.skrabec@gmail.com, samuel@sholland.org, linux-can@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ kuba@kernel.org
+Date: Mon, 21 Dec 2026 21:59:46 +0000
+Message-ID: <179789038654.3130.16760932688168439055@kernel.org>
+In-Reply-To: <20261220084426.3333841-2-angelo.compagnucci@gmail.com>
+References: <20261220084426.3333841-2-angelo.compagnucci@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
@@ -64,164 +64,77 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 1
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The new mcba_urb_unlink() call on the probe error path in
-  mcba_usb_probe() (drivers/net/can/usb/mcba_usb.c:887) can free the RX…
-- [Low] The commit message understates what the change fixes.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch
-  copies the pattern and its commit message cites it as the reference:…
+- [Low] This patch exports can_flush_echo_skb() in
+  drivers/net/can/dev/skb.c (lines 27-42) for drivers to use, but the…
 
 --
 
-can: mcba_usb: stop the RX URBs when probe fails
+can: dev: export can_flush_echo_skb()
 
-This commit adds a call to mcba_urb_unlink() on the
-cleanup_unregister_candev error path of mcba_usb_probe(). The goal is to
-kill the URBs submitted by a partially successful mcba_usb_start() before
-the net device is freed. It copies the teardown order already used in
-mcba_usb_disconnect().
+This commit exports can_flush_echo_skb() so CAN drivers can call it. The
+first driver user will be sun4i_can, which uses it on suspend to drop the
+frame still waiting in its TX buffer.
 
-> mcba_usb_start() submits the RX URBs and reports failure when it could not
-> set up all of them, or nothing at all.  The error path in
-> mcba_usb_probe() then unregisters and frees the net device without
-> killing the URBs that were already submitted, so their completion handler
-> can still run with a pointer to the private area of the freed device.
+> diff --git a/drivers/net/can/dev/skb.c b/drivers/net/can/dev/skb.c
+> index 738d5968dfa68..382ca332b51b1 100644
+> --- a/drivers/net/can/dev/skb.c
+> +++ b/drivers/net/can/dev/skb.c
+> @@ -39,6 +39,7 @@ void can_flush_echo_skb(struct net_device *dev)
+>  		}
+>  	}
+>  }
+> +EXPORT_SYMBOL_GPL(can_flush_echo_skb);
 
 [Severity: Low]
+This isn't a bug, but now that can_flush_echo_skb() is a public API,
+should it have a comment of its own that states its contract?
 
-This isn't a bug, but the commit message leaves out part of what the change
-fixes. On the partial setup path, mcba_usb_start() also submits TX URBs
-before it returns err:
+The only comment above it is the "Local echo of CAN messages" block. That
+block covers IFF_ECHO fallback for the whole echo skb section. It doesn't
+say that the function frees every pending priv->echo_skb[] entry and counts
+each one in tx_dropped and tx_aborted_errors.
 
-drivers/net/can/usb/mcba_usb.c:mcba_usb_start() {
-    ...
-	mcba_usb_xmit_read_fw_ver(priv, MCBA_VER_REQ_USB);
-	mcba_usb_xmit_read_fw_ver(priv, MCBA_VER_REQ_CAN);
+The function also takes no lock while it walks priv->echo_skb[] and updates
+dev->stats. The neighbouring exported helper can_put_echo_skb() documents
+the locking rule:
 
-	return err;
-}
+    /* Put the skb on the stack to be looped backed locally lateron
+     *
+     * The function is typically called in the start_xmit function
+     * of the device driver. The driver must protect access to
+     * priv->echo_skb, if necessary.
+     */
 
-These TX URBs are anchored on priv->tx_submitted, with
-&priv->tx_context[i] as their context. Their completion handler,
-mcba_usb_write_bulk_callback(), dereferences ctx->priv->netdev. Before this
-patch they could also complete on freed memory.
+The only place the flush's locking assumption is written down is in the
+core caller, can_restart() in drivers/net/can/dev/dev.c:
 
-The RX coherent buffers in priv->rxbuf[] were also leaked on this error
-path before the patch.
+    /* No synchronization needed because the device is bus-off and
+     * no messages can come in or go out.
+     */
+    can_flush_echo_skb(dev);
 
-The added mcba_urb_unlink() handles both cases, but the subject and body
-mention neither. Could the message also cover the TX URBs and the rxbuf[]
-leak, to help stable backporters?
+That reasoning holds only for the bus-off restart path. A driver that calls
+this export before it stops its xmit path and its TX-done interrupt would
+race with both of them on priv->echo_skb[].
 
-> diff --git a/drivers/net/can/usb/mcba_usb.c b/drivers/net/can/usb/mcba_usb.c
-> index 04170326dc7e1..0171f7dee8fbb 100644
-> --- a/drivers/net/can/usb/mcba_usb.c
-> +++ b/drivers/net/can/usb/mcba_usb.c
-> @@ -884,6 +884,7 @@ static int mcba_usb_probe(struct usb_interface *intf,
+The planned sun4ican_suspend() user does stop both first, with
+disable_irq(), cancel_delayed_work_sync(), netif_tx_disable() and
+sun4i_can_stop(), so nothing in the tree is affected today.
+
+Would a short kernel-doc comment help here? It could say that the function
+drops all pending echo skbs, updates the TX drop and abort stats, and that
+the caller must make sure TX and TX completion can't touch priv->echo_skb[]
+concurrently.
+
 >  
->  cleanup_unregister_candev:
->  	unregister_candev(priv->netdev);
-> +	mcba_urb_unlink(priv);
-
-[Severity: High]
-
-Can this free the RX coherent buffers twice if the interface is already up
-when mcba_usb_start() fails?
-
-register_candev() makes the netdev visible before mcba_usb_start() runs,
-and probe does not hold RTNL across mcba_usb_start(). Userspace
-(iproute2, systemd-networkd and so on) can bring can0 up in that window.
-mcba_usb_open() only calls open_candev() and netif_start_queue().
-
-Suppose mcba_usb_start() submits at least one RX URB and then fails on a
-later iteration. That can be a GFP_KERNEL allocation failure, or
-usb_submit_urb() returning -ENODEV on unplug. The error path then runs:
-
-mcba_usb_probe()
-  unregister_candev()
-    unregister_netdev()
-      netif_close_many()
-        mcba_usb_close()       /* ndo_stop, interface is up */
-          mcba_urb_unlink()    /* frees priv->rxbuf[k] */
-  mcba_urb_unlink()            /* frees priv->rxbuf[k] again */
-
-mcba_urb_unlink() does not clear the pointers after freeing them:
-
-	for (i = 0; i < MCBA_MAX_RX_URBS; ++i)
-		usb_free_coherent(priv->udev, MCBA_USB_RX_BUFF_SIZE,
-				  priv->rxbuf[i], priv->rxbuf_dma[i]);
-
-usb_free_coherent() and hcd_buffer_free() only skip NULL addresses. The
-second call therefore passes the same stale rxbuf[k]/rxbuf_dma[k] to
-dma_pool_free(), gen_pool_free() or kfree() again.
-
-With dma_pool_free(), the block ends up pointing to itself on the pool's
-free list. Later usb_alloc_coherent() calls on that HCD can then return
-the same block more than once.
-
-Before this patch, mcba_usb_close() freed the buffers once when the
-interface was up. Only the interface-down case left live URBs.
-
-Would setting priv->rxbuf[i] to NULL after usb_free_coherent() in
-mcba_urb_unlink() avoid this? It would also cover the disconnect and close
-paths described below.
-
-[Severity: High]
-
-This is a pre-existing issue and was not introduced by this patch. The
-commit message names mcba_usb_disconnect() as the model for this change,
-and that function has the same problem:
-
-drivers/net/can/usb/mcba_usb.c:mcba_usb_disconnect() {
-    ...
-	unregister_candev(priv->netdev);
-	mcba_urb_unlink(priv);
-	free_candev(priv->netdev);
-}
-
-If the adapter is unplugged while the interface is up, unregister_candev()
-runs mcba_usb_close()->mcba_urb_unlink(). The explicit mcba_urb_unlink()
-call then frees the same priv->rxbuf[] pointers a second time.
-
-mcba_usb_start() allocates the RX buffers only once, at probe time. They
-are freed on every close, and mcba_usb_open() never reallocates them or
-resubmits the RX URBs:
-
-static int mcba_usb_open(struct net_device *netdev)
-{
-    ...
-	err = open_candev(netdev);
-	if (err)
-		return err;
-
-	priv->can_speed_check = true;
-	priv->can.state = CAN_STATE_ERROR_ACTIVE;
-
-	netif_start_queue(netdev);
-
-	return 0;
-}
-
-That means "ip link set can0 down; ip link set can0 up; ip link set can0
-down" also calls mcba_urb_unlink() twice on the same stale pointers.
-
-RX also stays dead after the first close, because the URBs are never
-resubmitted.
-
-Clearing priv->rxbuf[i] after usb_free_coherent() would make all of these
-paths safe, including the new probe error path.
+>  /* Put the skb on the stack to be looped backed locally lateron
+>   *
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220060847.1690659-1-liuc63%40xiaopeng.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220084426.3333841-1-angelo.compagnucci%40gmail.com
