@@ -1,100 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797858614;
-	b=foTG9isWPo1BODG/lO59S5LxFdiyYsjdn6hIajMlz81LGPv/2dm7wb1wmjnjTiC3ouGy
-	 IIvLZLAlOiAbaCl1K3dSX3bP6hDjGe1ofC2n87lkXH6dE37Ma/ZMAAP3Sp5amoNrkUMqn
-	 GH2OelDQhTTq1UsWXNBW1s5TsU5go/2u5EnqQCb4IBbDCelngm+b8yxWwIT6IWGVdACxv
-	 v4993wH6XhZY1fW9uOdAtmNXy16s3ZbwLkdMM+ifCowp6AuRrXbwPbbvTkkksmfMODaYA
-	 f6Uuf703x0kSfHcZzHKEJGPUYPmswlTHLPYUXcGDmSo/zyFSfrIqtrEaZowPJIx6lhw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797858614;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=Cw7mkq1Vb44y0+IhN773U3mMTvML/h0yVN3M0Q7H7uk=;
-	b=KuT4x96mmSsIPkEaFwGLQnKntmh9w85EG2A+YlI037jW3FJjbJCsDEGzHBmKM/twwbIW
-	 88wdo9fzHrZyxjXXLlphunH+rI92K6C4R3r6y5RP+tDQlbaYfm9ruB3gZiKREEdpBtdTg
-	 9CYDF6ag6Ye/RJTaP71tOQIPqvxuIVSq0Hwv5Dt9PtyF78Jd6ZnTNyRSRBd9z/D5Ju/3R
-	 slF+asnMVxbldZg1u7hT02cNXHxzRNEheRjsD1nkYjnTOyN4dh0//coeSoTfheq2jsQPQ
-	 wBpGRjjeEws3MGyDn3YgYj5Q4XZ5VjzOBo7vczb7c5VcLBJN67L8VSnO2l2H7JNqnAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FA061+Vc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.181
-Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2EA4606A686
-	for <linux-can@vger.kernel.org>; Mon, 21 Dec 2026 13:10:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2EA4606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797859112;
+	b=AAdfGzdELEnFgfqGy7ZYnM+0VppfWXq+jkngZEqwHMz0zxpizZjKEYSzGBkI+BMktvlV
+	 TSISyAerRukJkGJGDyZtS+Xk/dYOMBWDJGglTgdQN0tYBz0rE9oUdyWWLCEBenhdAn1p1
+	 NipKmHcXMGIrnZtTU+6C5RFVyv1mmVaCJBR16fIEhqPcSV0W/78fV/JtHwo7P0JJZ37T1
+	 yPc07s0tsfczMJoHc6f6b6XkUT2Bqmk1LJWxkAlBj5bBqMfinPqvbbi4Oz+5Y6m0UetEu
+	 sNzjPKe+ID+5sxMLAuXbE20NS1xKHAWLlwg07qXPonNqwc8eNMw6ZBNNv3Oc7R4cgNg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797859112;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=BdVJlkbf48zUEdz2gXVzYBUzk/kvSJF61ZEmPUGKcSo=;
+	b=4Cx7VSSdNj9moknRtKB1zhU131C1XIwg4X4fY8AC32tW/OCgUaJ5fHk8riqcRIo+CbY7
+	 PVP+LyXHJp7pz0x41pBa+0pzVJBOZSMo7v+nCgtx3AdBlsiLbr1IH9lyzX+eOG7EQxsIm
+	 aCx/k/gGga0h74lbvALNEIS/XVo45VFEl9h4LnvHswiO/yUNsVk3yxIAGOHNjEB+F2pFi
+	 tJioWCmf8qVXhIfsUbwWXEZfImJda73T1QDPfLw16vlg6RBDPlsfjOn9T2nfQrciU5fiK
+	 kr5Z0e2+bREnCus9M3B3TLfvm0l0fzbgvYnVUXqC3OxJCThcT6QDjgBPrOVRzQgVyxg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=hsec3xwn;
+	arc=none smtp.remote-ip=132.226.202.154
+Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C4B10606A333;
+	Mon, 21 Dec 2026 13:18:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4B10606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FA061+Vc
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3b049886bb1so32244891fa.2
-        for <linux-can@vger.kernel.org>; Mon, 21 Dec 2026 05:10:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797858612; cv=none;
-        d=google.com; s=arc-20260327;
-        b=k108XltlZ20ELik+BpGaKkV93y6q5jwV59O4/o5bKd80UQmMg5UcouZHH//4etdHMt
-         nafDpGiffCyTug5iwFI/hP8fb/lMsW1DY1kdJLEiCDsNHniJwPwuHX7B6hq9KXH55KLT
-         KzlX8zmoOgqXYgcTAuVi7/YAV93nabsNlzv4qaZerGrlM/UFQbs+oAZ+vqUA/Peh8Ie0
-         AdzGkoEA51Sz3ea68qGPllAjvf3zdVUwmH8HJjkXw/bkv9dxfmge0iHpid0y0Y6gG4Ui
-         IZPYYqSVR4gzzyM/EuUzTIFTA4ZKiLjToLYeSiv+49u+Ytps9YAbiFB33r/PAy5tVq3R
-         7XZw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Cw7mkq1Vb44y0+IhN773U3mMTvML/h0yVN3M0Q7H7uk=;
-        fh=X3zMKoR3FrRuYgvT3mBCITs/RFlmutdyg7aBmeBKOS4=;
-        b=rKYsPo6FlLhAetqNpYb9tXO+JkF/SL4pJFJQMTDPrXCUHwxv+FxT2WvB6M9YLqHQ6d
-         Gd+TKz+vqCR10FlCE4lRY0Ifnvp+ktNPqcDgTD/m6PQJjOuxt6dKXGzPm5vJv0//UbPv
-         1PfuXaAQVKybIScKwjdIxmPWKuqEPequH1/nyrhwRekMv9qqlcpxrDgkSJfaa8nlHzo/
-         G99z+cfnkqXhl3E7kDB8dyqEFwFXSQZS64dXCRB3utLkrRqCl0GbVUnD1nhyxtL5kLXn
-         vV/DPaD1dvL0dJ+Daq67CH40hiIvepv6HpyKVGxhunS8gGDl1F1iOETNv/vIaJRqQuVV
-         8lLA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=hsec3xwn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797858612; x=1798463412; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Cw7mkq1Vb44y0+IhN773U3mMTvML/h0yVN3M0Q7H7uk=;
-        b=FA061+Vc3LXxHbQjIa1LpSm8kmsD9J8LTdtfNvEwt/tBexKIqIDwYR+2Iy0YYAY0kQ
-         tdFSaVuw4qpUVSDyFnYBpNOAMioHDhwIMQhC30UMjOm67roqp1kmbv3bBgqTHkI0Lh6h
-         QePqJ/lYNhOwjUtS3bMFXxNFywe6CoIBZNT7DlLzFRgUxQRarPdB7mDx8BJ453+Ytza2
-         SG1s7W0fVUs3pICTUiE3GBCjGzZSHhtrGDFYUQ5SxqzRHDdheZ3k+5Whc2wggZQfBdrE
-         Znxsg0NyKmN9iLQ/3KCzzRhJyFtf/t7YOQR/umerIgM+Xiy7Wg4uXSwfSLZzrqcXLBtK
-         JaqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797858612; x=1798463412;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Cw7mkq1Vb44y0+IhN773U3mMTvML/h0yVN3M0Q7H7uk=;
-        b=NPhDN5GH2k4/eeV5zN6/+9ilaHIId8z32s84cEXSbBhUW5cAx3y6T9n5/5oiZ+plBX
-         IPXsGx54q9ymrFCDgwBaD2XJVcJZSUcLYeF1bMnz9Y1jnU1pg9OgKIazGW9YM+iiFmVW
-         S64QOlxoyymX4SgwrNwDUij0NwsxBKMj0NJrF71j58SAOs0fwCGLb0vFRP8NT3DqiP/l
-         bf7DJk8EQjhAocupvcKlYgco9OFZvTzl7R9TQYp+7Y7AzGm9pPZtx/+mXZEiI2d9Exol
-         p5jYfNrasjgC7O4zxYzJdjL3XvnJ/wdcOL1fvLTeYq8HSUXkCY8HkouvPXR+BDGPqidr
-         7K1A==
-X-Forwarded-Encrypted: i=1; AL+hErGBdT9VoVCAQGt3V9uwgeA613iAjIyA2z5v4JCh79H7CtVW1Vgiv95KCOC5uyL6rqbK91snLnXoEvM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEh1QpUqPne9n4GzUCi9r+oPrwjzttLISCdCqWp+7O5V6RIRvR
-	Xj7QbpTCpfVujBrEJF63OGSpGAwckHUpah6XwMvtM1MjxoBAwlCghiXGWMJPUEgntK01dy1IB4n
-	+Ey+e0mmlGL9fjpE8t6nzusTUxjy6rHk=
-X-Gm-Gg: AZFdTZdYMb0rDll2QEkMX8TfibxQgIt7EXkKYJbeLzYmaxXwiR4ZU7GN1wH7beQ0k5d
-	nGRJ97Rh4jgyL1Vg60a5Ilhr/QGGriEB1ySeU4IahEIxxHQous4qjSLMMxbzLEhiZoVs7mN4Gu5
-	2DSyWm7yaA7wQVCKLmwGTcey2oOgMOmBauEVrIslcS08lbRp763c+3pg/N8H4EcdjYy0m2SG6Ph
-	l57iclV3ixX2U67QrYe7x1NJJCbd0OD6E71xtlXgB/UJYupUMvwID9+6cn+JxBO7TcGDXDQpCLa
-	3MtKaNmXmY9JbucNtmbIgnwdu9hdkTriT0hII6X/vBeA6ZuLi8k4gdeRJ7WnM89jjqruPxDjYzE
-	+hJnp9Bn8/NSzcJIc1GHvjzBkAurh5UYrtjQ8IGg6/xOeTMX4DWVGve+JWfJ94nv1s6nxMGLWnW
-	PDY2AQCbBQWVq6O/8t
-X-Received: by 2002:a05:6512:1092:b0:5c3:9b39:cb4e with SMTP id
- 2adb3069b0e04-5c580a3b490mr1467797e87.24.1797858611640; Mon, 21 Dec 2026
- 05:10:11 -0800 (PST)
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=BdVJlkbf48zUEdz2gXVzYBUzk/kvSJF61ZEmPUGKcSo=;
+	b=hsec3xwnV3tBnyYRuQXjrWbOGhLEHFDxyD5trI7x9CQKhY0kXHVKArsThOVBWx
+	9+4xojo8i+WvWtNbBJzSYQWeDYfzs+xbQbkWVmatk4qH01602ZIBvAwPYZJLVFUS
+	g0LLLjvNdcae7dvcyiF3yXvWQ2TyF/U+z4WIy9e5TmA7g=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgB3bRggJylrY0SLAA--.35012S2;
+	Mon, 21 Dec 2026 21:18:24 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wAX8rIcJylrbYgxAQ--.16877S2;
+	Mon, 21 Dec 2026 21:18:22 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Robin van der Gracht <robin@protonic.nl>,
+ Oleksij Rempel <o.rempel@pengutronix.de>,
+ Oliver Hartkopp <socketcan@hartkopp.net>,
+ Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: kernel@pengutronix.de, linux-can@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [BUG] can: j1939: transport: deadlock calling hrtimer_cancel() under
+ active_session_list_lock
+Date: Mon, 21 Dec 2026 21:18:20 +0800
+Message-ID: <179785910097.243262.2512479665176790359@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -104,52 +65,121 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com> <20261221-fluffy-lilac-mantis-12720e-mkl@pengutronix.de>
-In-Reply-To: <20261221-fluffy-lilac-mantis-12720e-mkl@pengutronix.de>
-From: shun peng <pengshun2007@gmail.com>
-Date: Mon, 21 Dec 2026 21:09:34 +0800
-X-Gm-Features: Aa3M54ppuikHO6ofLafagLzQLx9SbJ_25ckVsZYNXOu2-q3VXj4np9rwJuxi9r4
-Message-ID: <CAAYdFTd-u3nDQ6nTn7qD8T=NctZcJ0uSD7zHgDQYCWwua4XoDQ@mail.gmail.com>
-Subject: Re: [PATCH v2 0/3] Add CAN support for SpacemiT K3
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Peng Shun via B4 Relay <devnull+pengshun2007.gmail.com@kernel.org>, Yixun Lan <dlan@kernel.org>, 
-	Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>, 
-	Conor Dooley <conor.dooley@microchip.com>
-Content-Type: text/plain; charset="UTF-8"
+X-CM-TRANSID:Bw4BCgB3bRggJylrY0SLAA--.35012S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxJw45Xr4xZFW5urykuw4fGrg_yoW7Jw1Upr
+	Wagry7Gr15XF45Zrs7JayDWry09FnxWw4xXr13twn7Aa17CF43tF1DKr92gayDtrWUZ3y3
+	u3W2qw1DWr4jkrDanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUB2b7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
+	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0x
+	vE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE
+	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
+	kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUfGNtDUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGsn9OU47QAAsM
 
-Hi Marc,
+Hi,
 
-> When the CAN controller is not in loopback mode and connected to a bus,
-> you should get first an error warning and then a error passive IRQ. What
-> show the error counters when you start sending CAN frames?
+During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I found a
+deadlock in the CAN J1939 transport layer when j1939_session_cancel()
+calls hrtimer_cancel(&session->rxtimer) while holding
+priv->active_session_list_lock.
 
-Both error counters stayed at zero, and INT1 never triggered in my
-previous test. However, I noticed that I hadn't configured pinctrl
-to mux the CAN pins to the controller, so I muxed GPIO45 to
-CAN0_RXD while leaving CAN0_TXD unmuxed and tried again.
+I am sending this as a bug report rather than a patch because simply
+dropping priv->active_session_list_lock around hrtimer_cancel() when
+hrtimer_try_to_cancel() returns -1 races with j1939_tp_rxtimer() (or a
+concurrent j1939_session_cancel()) re-arming the abort timer and can
+leave the session stuck in J1939_SESSION_WAITING_ABORT without an
+active timer.
 
-Without an external CAN bus, I was able to trigger bit errors.
-The TX error counter increased and INT1 fired.
+1. Deadlock in j1939_session_cancel()
+-------------------------------------
+In net/can/j1939/transport.c:1161, j1939_session_cancel() acquires
+priv->active_session_list_lock via j1939_session_list_lock() (line 1164)
+and calls j1939_tp_set_rxtimeout(session, J1939_XTP_ABORT_TIMEOUT_MS)
+at line 1168:
 
-> Maybe the busoff and error interrupts are wired to INT1.
+  Path A (session cancel holding active_session_list_lock):
+    j1939_session_cancel()       (net/can/j1939/transport.c:1161)
+      -> j1939_session_list_lock(session->priv) (transport.c:1164)
+      -> j1939_tp_set_rxtimeout()               (transport.c:724, 1168)
+        -> j1939_session_rxtimer_cancel()       (transport.c:310, 727)
+          -> hrtimer_cancel(&session->rxtimer)  (transport.c:312)
 
-You're right! I tested BOFF_MSK, ERR_MSK and TWRN_MSK individually.
-Each triggered INT1, while INT0 remained quiet.
+  Path B (rxtimer hrtimer callback):
+    j1939_tp_rxtimer()           (net/can/j1939/transport.c:1254)
+      -> j1939_session_deactivate_activate_next() (transport.c:1265)
+      or j1939_session_deactivate()               (transport.c:1275)
+      or j1939_session_list_lock(session->priv)   (transport.c:1277)
+         (all branches acquire priv->active_session_list_lock)
 
-I then registered flexcan_irq() for INT1 as well. At 50 kbit/s,
-I saw the TEC reach 96 and then 128, followed by bus-off. The
-driver correctly reported all three state transitions. I also
-reproduced them at 500 kbit/s.
+If j1939_tp_rxtimer() is running concurrently and waiting on
+priv->active_session_list_lock while j1939_session_cancel() holds that
+lock and enters hrtimer_cancel(&session->rxtimer), both contexts
+deadlock.
 
-I'm planning to add support for this two-IRQ layout in v3. Would
-a new quirk similar to FLEXCAN_QUIRK_NR_IRQ_3 make sense here,
-or would you prefer a different approach?
+2. Why a simple lock-drop retry loop is unsafe
+----------------------------------------------
+Using hrtimer_try_to_cancel(&session->rxtimer) under
+priv->active_session_list_lock and dropping the lock to call
+j1939_session_rxtimer_cancel(session) when it returns -1 introduces a
+state/timer loss race:
 
-Thanks,
-Peng Shun
+1) j1939_session_cancel() observes ret == -1, drops
+   active_session_list_lock, and calls hrtimer_cancel(&session->rxtimer)
+   via j1939_session_rxtimer_cancel().
+2) Meanwhile, the running j1939_tp_rxtimer() (or another CPU calling
+   j1939_session_cancel()) acquires active_session_list_lock while
+   session->state is still active, re-arms session->rxtimer for
+   J1939_XTP_ABORT_TIMEOUT_MS (transport.c:1283), and transitions
+   session->state to J1939_SESSION_WAITING_ABORT via
+   __j1939_session_cancel() (transport.c:1286).
+3) hrtimer_cancel() in step 1 waits for j1939_tp_rxtimer() to return and
+   then cancels the newly armed J1939_XTP_ABORT_TIMEOUT_MS rxtimer.
+4) When j1939_session_cancel() re-acquires active_session_list_lock, it
+   sees session->state == J1939_SESSION_WAITING_ABORT and exits without
+   restarting rxtimer, leaving the session stuck in
+   J1939_SESSION_WAITING_ABORT with no timeout timer to deactivate it.
+
+Additionally, j1939_tp_rxtimer() inspects session->state ==
+J1939_SESSION_WAITING_ABORT outside active_session_list_lock at
+net/can/j1939/transport.c:1261, so transitioning session->state under
+active_session_list_lock without cancelling an already-started
+j1939_tp_rxtimer() callback can cause j1939_tp_rxtimer() to
+immediately deactivate the session instead of waiting for the abort
+timeout.
+
+Callers of j1939_session_cancel() include j1939_tp_txtimer()
+(transport.c:1218, 1227), j1939_xtp_rx_cts_one() (transport.c:1500),
+j1939_xtp_rx_rts_session_active() (transport.c:1721, 1731), and
+j1939_xtp_rx_dat_one() (transport.c:1980).
+
+3. Possible fix directions
+--------------------------
+1) Serialize session state transitions and rxtimer arming/cancellation
+   so j1939_tp_rxtimer() reads session->state under
+   active_session_list_lock and only uses hrtimer_start() /
+   hrtimer_try_to_cancel() safely with respect to an in-flight callback
+   (e.g., tracking a timer generation/epoch or deferring abort timer
+   cleanup without calling blocking hrtimer_cancel() under
+   active_session_list_lock).
+2) Alternatively, cancel rxtimer outside active_session_list_lock before
+   state transition while preventing concurrent re-arming (note
+   j1939_tp_txtimer() at transport.c:1218, 1227 also calls
+   j1939_session_cancel() from softirq hrtimer context).
+
+I have not reproduced this on hardware; it was found by code inspection
+against v7.4-rc4.  Maintainer guidance on the preferred synchronization
+between j1939_session_cancel() and j1939_tp_rxtimer() would be
+appreciated.
+
+Thanks.
+
