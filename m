@@ -1,78 +1,91 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797861168;
-	b=AB1EODOJhg0oFhn4NDP0MhdDOeCyrEGsgepHejmL2wiS17ECMA7EbFEBsmaxVtKqypoU
-	 M+jp4Y0vUGEiobNJuZ1CW3/8nbLZehd1Rv40aVTheaUvdtxknSo/uRsq0gDMg/4uqz4o1
-	 3r3gBqTONYxc+cNqYoBo3YCfyts273NOsojx+do/RJ6wvwlSWANvAAfETIY33LHxjzkhI
-	 hxnCiLEG3ilJtq4H2MHkeF17cJYpH2TlnG141y0eO5aA1IaW4A8eDFMAL2FQX5pnX6IKm
-	 GeZ+bWZwUnQT2fEcmG52kVT8GUdTVkmHGDPvTFJy1cJZ3/OSSe/XPnfi49/SX0CcmIQ==
+	t=1797861444;
+	b=QPpS3QtiTDqnGHLhnTvu18He3rtGa//9EJXIVjWnVL4V268xx08e7iALw9JKFYP8ryIW
+	 iGRgo1Y9Qeo2y0/zeqwT+TKl1x7kxSmyQttADwAt/eaWnvJSTfDMtuL2LOflqqm8POWSz
+	 lChyRgV8gynJbRLFBxH5zqYh/NixoZXHCWc5Cp7e70JHh0JVgLYzHfQCgsKLs/zkd/6O/
+	 4LVCnuxiIAtVOQVEuSEWuLReHl1Dl0uz/Lei+xBJENVLAF/d5D8JCZbNkAGbjutCdOUrG
+	 zm2YhcBqNGOi+BQb6Cotz8+C4VMSnAsr/xfxa4823pnGs3z5u2wMzXI/InRKP/1PzdA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861168;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=IBPad3NHU9d+n7mjb2jpLZnGqPpvJ+lAc5aR5gXDzkw=;
-	b=VxapUQWeplewt/v3IR0FL9uVBxz1CtgCF5WxHjiHGylP+SSE92seigCW8bJuU7rN1GHQ
-	 u0xdJFWfmNAm0gMlES1n6qY3daCInM2I38SrUGRZWDHqjPfMDuzFq4tHSV7a+zo6hmH29
-	 dR1B63EAbAWyFbKbmTMseD27QrbCv+R0QPo6NUbWuAsBB0sLVa/FhxBINms0hJJ4YWzzt
-	 fYgNzqwRvcmJuv8/7/qbPi+7MpOADdys65A0eKRs4m4qoM6p3J5JDM8YIWFBmLyoTPoMJ
-	 ORGcpFaFtgQLyODdwudwd2kcVnOSjY36KPCpN999IzakS59cqv+YVxlk6ew306/sTTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861444;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=XBHHGsYNgC1swY/1VMelGM2yWVJAK+I8UBSpn2O7+fk=;
+	b=5S/dLAAkzl6EqPVHdORscn4+2HPysZQQnO6kHGRb6a3Ka7sScUDoG67C/LL3t5XAcFG2
+	 58vh+/42dWgJBkn607kdiwYX92KtwwhhOfhDrvY9ipfgXCFugLuso2fRmudb2YggAG5T1
+	 2wXONryeU5EhO05auqLO23Z18N7yxjRbNF4Cyi1WfECXsBAK7SwapP2U665yDolKW9FaO
+	 sjCjDgxasb4uQs5L87tF2CUKTKGMx7ayG2JrM6R9GSc2QnzNKMQ0bNPEQapn9ntYmJdnG
+	 kqbHqJVohAr9cCzPkUu/RGVqCEwW+C0ieMoCZY2WcLXea7LInHspiCL3bgQc32H3R6Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EfPJ3h1T;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=a7c66ran;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97621606A31A;
-	Mon, 21 Dec 2026 13:52:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97621606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B75A606A333;
+	Mon, 21 Dec 2026 13:57:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B75A606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EfPJ3h1T
-Received: from pengutronix.de (2a02-8206-24d8-ea00-f13f-a77c-c1eb-09b6.dynamic.ewe-ip-backbone.de [IPv6:2a02:8206:24d8:ea00:f13f:a77c:c1eb:9b6])
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=a7c66ran
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 0F6F72021DB;
-	Mon, 21 Dec 2026 14:52:45 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 9FF8F2010AE;
+	Mon, 21 Dec 2026 14:57:21 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797861165;
+	s=20260414; t=1797861442;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=IBPad3NHU9d+n7mjb2jpLZnGqPpvJ+lAc5aR5gXDzkw=;
-	b=EfPJ3h1Tfm6meCjAJBxB5peWmQxyf80G5SXdVOh4IHPmxbed1P7K1mDgrkvMTjvYz/T6DB
-	MnX+ZGJVwIfd3KjTJHl/LeBNfH4lYOFZnoNy0Jhq8o8aHb4ywuBR6k5n1lgW3+k3bf2Irs
-	MFThQgcPRkrdflnBfTYR4dyRX9FAQs1VBun23BcDpSFEhj2hb/DUl8ChBEufaJINshayVV
-	7WAiDrNCUsBNTTXc+LNkzMV/HFaAG+d1c8BVFrN7OrJDXAQORs7zRaYnf7bI4z99XkkErK
-	Bkn5dSBs7lNcMIqOtDZ+dAmaXl/0pvE/Kih3Ps3wpHmAUCNe7qOP3iKraTtbDQ==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797861165; a=rsa-sha256;
+	 in-reply-to:in-reply-to:references:references;
+	bh=XBHHGsYNgC1swY/1VMelGM2yWVJAK+I8UBSpn2O7+fk=;
+	b=a7c66ranatSzFCZk7dKBU81kOSLzLlGrlTH/F+mzBFHC4PrO4893Lmyck12W3fED9O09xQ
+	FoxBW+7zyLgGpygmJ1XxA4Qv4lMlQcek8COTNgpciXDtURBtlAKaxdI93Fc3avt6mOkTld
+	jOeligFNIIXQTUaSSPFlLABANakAVnKkEPG0NaKwBCUjw7kmTzPMjFV6oMsxSxszvCQLfU
+	D1m8doxn5lPU4OhLDvoyOazvW4Y2zlEfmA9b889ioQL7ZANq4VDUZoP95xoDrIJCLAo6RA
+	A7nALegX1hHXnm60DCFAJwyzEvaFV6Nwj/UkDZr/JN9ZDHfHKKN7Lx7Tmf9mEA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797861442; a=rsa-sha256;
 	cv=none;
-	b=U9HyE5B4PeZghEDvBauli2AnxhIFYEcnPK71bmquJ5VHqszkK+uL4E+FEewzRP+TPHI0d7
-	Wgd3jFHBRbmKRjgLpPi7KYKlm/9lz3+TBWG5PgSaK5DP9+hlHvEw/QmGlJRaUEdMJhm1Rt
-	FOoAgMXfFwr/goDaCY/UEC5d2aP3so/qgWLrRg96Y5ChDznbcyz3Pl74zfamvGoZxwc/2J
-	lc1HzqBZV0y8jYABHgXtbxnA8EHUDsziqV8P17ud85ySGgUo4reGBOJqiaoVOC21GlqDTl
-	cPEHKliAP0Vb3sYYq8nDboFKwgyehWklbNeogR+75lUpCKjCSUeymc5bpX9eWg==
+	b=QBnwu21IkyMk+4rxsje83ioHxkXkJ+DjvMLuhIMI+kczpK1FttCTZs1cLLRyHhjJhGMFsU
+	k6rC1YPkC1gYwyyMu4zBswgpSpX7VMX8RtuejCOO9ns1nz4+0FjygKJCkMQ0gzgdSCHWo0
+	oXuj1mAnAUk7FQ5ImNOzD0mbTOSxoEpxkocaYXBm+WDEc6WxQz//KazwVhDI9llMqw9gCC
+	clqMnOHM+RF6pJlkQ4a4M/FrGBgm8Bt+IkFzgl7/g3eyKYxpsAEKdkRCycMV0vFxy9CzFE
+	OXkVPYE5XgG/nRID/iNzELyYAtwDxi49Fg3iIxomjRXTZ6VCLPYvrRTbFj/X9A==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797861165;
+	s=20260414; t=1797861442;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=IBPad3NHU9d+n7mjb2jpLZnGqPpvJ+lAc5aR5gXDzkw=;
-	b=gnPze0/QOtMcHr1iUmVaklJyrAAxAGY71s34YvH6zcx8/Qy/Biz90Pbd9QxD9aTB3EeG1/
-	jmmAqW82+QlTfZvwMq4S7PPRlAwtW+xV0SRCbMhAl2bteg35b5ksSaESYi8hlQfvVHSsT5
-	rOCO4BIWrys9b33XxkmkvMdy12RBs0TNkaya6rpM2+DF1oJaX9arR4sx6UqAueHprIC9u3
-	DbOoyGsOiJfcTKoqIaOsMYnZVdLN3PLkH4D9T+/s7VHFQSG3Qxn4XwgKFt9LguuHvvNxwq
-	N16NsJ0r7bqlGIAM56mAr1CUoDB/TrBVwpBWXoNKVA/Xf97hobqiPoyyLKN//w==
+	 in-reply-to:in-reply-to:references:references;
+	bh=XBHHGsYNgC1swY/1VMelGM2yWVJAK+I8UBSpn2O7+fk=;
+	b=Rk0C15gBcHm9lqrNMGPVI1sPR3hjIXgsgoz52SxfRIAcuMsZDbJmmA079RoC4akaGJilta
+	LJnuaeM70IJIgQ53DLpVZH3xNAIsCZK1Gs66fAqQsrfrI4Nid9TUoBioTHTdrXg6x/4ZTg
+	9J3zOUYxzfU5ZdNrGsN5bGYsYrHnBVHgZ9P2sA8yZN4Zef0LuOC/UXMqlb7FWQ+g6pYCce
+	OZwpA7vHd06ne8+TXNqR+P0BmMdP2zAJp2JFQ6KrrrPMEI9RQFqfr1JtIPRdTvMmx73lpL
+	wDxzSqIwh8eBrarL/JpM4IsVqJu4lLlsrPWkMI/tDxMci6TZ2XoJnd9pQK+vkw==
+Date: Mon, 21 Dec 2026 14:57:21 +0100
 From: Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH v8 0/6] can: flexcan: Add NXP S32N79 SoC support
-Date: Mon, 21 Dec 2026 14:52:29 +0100
-Message-Id: <20261221-flexcan-s32-v8-0-8c9c843df9ea@pengutronix.de>
+To: shun peng <pengshun2007@gmail.com>
+Cc: Yixun Lan <dlan@kernel.org>, Vincent Mailhol <mailhol@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, linux-can@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>
+Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP
+ CAN controllers
+Message-ID: <20261221-orthodox-stirring-mammoth-e0e648-mkl@pengutronix.de>
+References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com>
+ <20261221-k3-flexcan-v2-3-1fbf9acd43e6@gmail.com>
+ <20261221105315-GKA342804@kernel.org>
+ <CAAYdFTckfJZfJuduRduNd+iZ9qB9ePZc+XvSVQDFKFiJkGe-AQ@mail.gmail.com>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -82,116 +95,68 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z3MwQrCMAzG8VcZOdvRZHVUT76HeKg1cxXXjmbKY
- Ozd7RS8BH6Q77+AcA4scKwWyPwOElIssLsKfO/inVW4FQNpapEIVffk2buopCHlDO7ZoG5Jt1A
- WY+YuzN/a+fKzvK4P9tOW2D66nAY19Zndv6ptg2gaYw41kiWrUPkw5uDi4LZb+yQTu1MSqeM8F
- g6wrh/dihm6uQAAAA==
-X-Change-ID: 20261221-flexcan-s32-a415e4106206
-To: Marc Kleine-Budde <mkl@pengutronix.de>, 
- Vincent Mailhol <mailhol@kernel.org>, Peng Shun <pengshun2007@gmail.com>, 
- Angelo Dureghello <angelo@kernel-space.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
- devicetree@vger.kernel.org, 
- Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>, 
- Haibo Chen <haibo.chen@nxp.com>, 
- Enric Balletbo i Serra <eballetb@redhat.com>, 
- Andra-Teodora Ilie <andra.ilie@nxp.com>, 
- Larisa Grigore <larisa.grigore@nxp.com>, 
- Conor Dooley <conor.dooley@microchip.com>
-X-Mailer: b4 0.17-dev-61706
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3327; i=mkl@pengutronix.de;
- h=from:subject:message-id; bh=OUbcoKEIWEgdAkvi0W1eJwx24Bos0UHQLqQL8HL6Wc8=;
- b=owGbwMvMwCV2xirl17qZay8xnlZLYsjW1FdO7WLfI2e4ZmHhZSGexkW/D5qalq8+163StauPj
- Xv2geuvOkpZGMS4GGTFFFmW/jihKBDoUNr7MmESzBxWJpAhDFycAjARqVJGhsbDDzfvtXnXFrFh
- a0nuj4odH9s9ROJUnTRMGlabTGq5zMbI0Dp51Skru51/fcTTFujubua1lz7yQGpP+MlUtjNJ73M
- vcQMA
-X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
- fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="jaitmiqjmkjg3bcl"
+Content-Disposition: inline
+In-Reply-To: <CAAYdFTckfJZfJuduRduNd+iZ9qB9ePZc+XvSVQDFKFiJkGe-AQ@mail.gmail.com>
 
-This patch series adds FlexCAN support for the NXP S32N79 SoC.
 
-The S32N79 is an automotive-grade processor from NXP with multiple FlexCAN
-instances. The FlexCAN IP integration on S32N79 differs from other SoCs in
-the interrupt routing - it uses two separate interrupt lines:
-- one interrupt for mailboxes 0-127
-- one interrupt for bus error detection and device state changes
+--jaitmiqjmkjg3bcl
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP
+ CAN controllers
+MIME-Version: 1.0
 
-The CAN controllers are connected through an irqsteer interrupt controller
-in the RCU (Resource Control Unit) domain.
+On 21.12.2026 21:26:10, shun peng wrote:
+> Hi Yixun,
+>
+> > Could you clarify the actual reason behind to choose clock source 0,
+> > or what the register bit FLEXCAN_CTRL_CLK_SRC means for SpacemiT IP?
+>
+> I did some experiments on CAN0 to check this:
+>
+> I switched the functional clock between 20, 40 and 80 MHz and tested
+> both CLKSRC settings, keeping the same number of clock cycles per
+> nominal bit. I also verified the CLKSRC bit by reading back CTRL1.
+>
+> The FlexCAN TIMER counted at approximately 250 kHz, 500 kHz and
+> 1 MHz respectively with either setting.
+>
+> I also removed fsl,clk-source from the live DT and verified that
+> Classical CAN, CAN FD and CAN FD with BRS all passed internal
+> loopback with the driver's default clock source.
 
-This series:
-1. Splits flexcan_irq() into dedicated handlers for multi-IRQ platforms
-2. Adds dt-bindings documentation for S32N79 FlexCAN
-3. Introduces FLEXCAN_QUIRK_IRQ_BERR to handle the two-interrupt
-   configuration
-4. Adds S32N79 device data and compatible string to the driver
-5. Adds FlexCAN device tree nodes for S32N79 SoC
-6. Enables FlexCAN devices on the S32N79-RDB board
+Please discuss with Liu Changjie why they chose the fsl,clk-source
+setting.
 
-Tested on S32N79-RDB board with CAN and CAN FD communication.
+> I haven't confirmed how the two inputs are wired internally, but
+> I couldn't find a reason to override the default. I'll drop
+> fsl,clk-source in v3.
 
----
-Changes in v8:
-- picked up Ciprian Marian Costea's v7
-- rebased to current net-next/main
+Note: with loopback only testing you'll not find most of the clocking
+problems, as you don't have an external reference to check if your clock
+is correct.
 
-Changes in v7:
-- Fixed an issue reported by 'sashiko-bot'regarding the
-  'FLEXCAN_QUIRK_BROKEN_PERR_STATE' quirk, caused by irq handlers refactor
-  in this patchset
+regards,
+Marc
 
-Changes in v6:
-- Addressed a couple of cosmetic issues on patches 3 and 5 .
-- Removed dts related changes as they should be sent on different review
-  list
+--
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
-Changes in v5:
-- Simplified splitting rx/tx masks per mailbox IRQ line
+--jaitmiqjmkjg3bcl
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Changes in v4:
-- flexcan_chip_interrupts_enable(): disable/enable all IRQ lines
-  (not just dev->irq) during IMASK register writes
-- Split rx/tx masks per mailbox IRQ line (struct flexcan_mb_irq) so
-  each handler on S32G2 only processes its own MB range
-- Added received Acked-by tag on DT bindings patch
+-----BEGIN PGP SIGNATURE-----
 
-Changes in v3:
-- Split flexcan_irq() into dedicated handlers (flexcan_irq_mb,
-  flexcan_irq_boff, flexcan_irq_berr) to fix duplicate event
-  processing when multiple IRQ lines run concurrently (new patch).
-- Added flexcan_irq_esr() handler composing state + berr for S32N79
-- Ordered quirks used by s32n devtype data by value.
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaykwPgAKCRDMOmT6rpmt
+0oM+AP91x3PM7EhTmJQWcmfwolMKsHG92YqJKjZUZ+jXsMNqIwD+OQaEy/9XGfwJ
+su5s4M8wRNiK+PYbnz9nmo0NLciregE=
+=jQPN
+-----END PGP SIGNATURE-----
 
-Changes in v2:
-- Renamed FLEXCAN_QUIRK_NR_IRQ_2 to FLEXCAN_QUIRK_IRQ_BERR to better
-  describe the actual hardware feature
-- Appended new quirk at the end
-- Switched from platform_get_irq to platform_get_irq_byname usage
-- Updated interrupt description in dt-bindings
-
----
-Ciprian Marian Costea (6):
-      can: flexcan: use dedicated IRQ handlers for multi-IRQ platforms
-      can: flexcan: disable all IRQ lines in flexcan_chip_interrupts_enable()
-      can: flexcan: split rx/tx masks per mailbox IRQ line
-      dt-bindings: can: fsl,flexcan: add NXP S32N79 SoC support
-      can: flexcan: add FLEXCAN_QUIRK_IRQ_BERR quirk
-      can: flexcan: add NXP S32N79 SoC support
-
- .../devicetree/bindings/net/can/fsl,flexcan.yaml   |  30 ++-
- drivers/net/can/flexcan/flexcan-core.c             | 229 ++++++++++++++++++---
- drivers/net/can/flexcan/flexcan.h                  |   2 +
- 3 files changed, 232 insertions(+), 29 deletions(-)
----
-base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can-next.git master
-change-id: 20261221-flexcan-s32-a415e4106206
-
-Best regards,
---  
-Marc Kleine-Budde <mkl@pengutronix.de>
-
+--jaitmiqjmkjg3bcl--
