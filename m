@@ -1,58 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.181.97.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797862009;
-	b=d/F+UmXDpyTF/6sSW57criBzZj1JzuwEMqfa8An7ccH+Bonrpi7b3H6/CKfKG/n6+axt
-	 kTHh74QtNyHDSlbRUOZtpFdRrgTDozXaN390FN5+T+bB9leXEoiDWmeNp43wRCvgvWBcA
-	 hC6N+afruoLWBf8T+eesRvGl6z3BY+4ONTx07I3G0A6AJZr0GAHsrny0QpB93CK5SVrfM
-	 7zIWsfan2D8fpIX3YJvQmF/MPyt0TUNafv1NhHVl0yROoK6BTImbj0XHGqO2matj2sC5o
-	 X6YVz9zVsDbsL0nu9uNBB6dBpWjUvGPdcUOnnuLHnJ6iRoDHMKv7S3IwWir/qhNQuOw==
+	t=1797865042;
+	b=5l/gA7cfvxXNAAcxPTD94RFz82EEVr0SuL+5xL/AvNKYpV7NqT18jFWwg1umoHeY1TOr
+	 hsz4dG9ScMoceajaeFe9h+kEeN7jN8afkUxd8p6ZRiRRD0U5bBedf0nGzyx1KfpFyGu8v
+	 bdnQtFuPa9YhsG/RO9raCaDAwmkiPr/nEYq2b4kfigvtQh6l7qoo3r7QVb8eUAFz1glsQ
+	 H/ahEon+lQCpSRVFk3DBgrcyCpChM4EjE6xf1+K0PMY8CSZRrCpN/aZmlYG8q4RcTx3PY
+	 wuH5OYC6w3Pt6hxY+XFlBChcNSsFw3t1Pzeh8Yi5Zz850s0R6wCIj9fBjm+pnySBZJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797862009;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=juIIuJncivdnMLl9nj8zJzxvyiI52ppf8X+l8kU3rxk=;
-	b=J3Ep3I07SY1HE552jVgT+uFFp47fGHEpmA9OkekktQrwjsbOppbRqGpPDGxiS8u3mRRC
-	 U6DR6hJ8Cv55kaXQ+hA+6ZR5hqmVCJE/qiW3ooTrilx8UktQX3xNLquN18kxEQGCezmGF
-	 dpOt++E7n7Q7Ig4iBmKKTFbaM+AagZ/VhG2eKZv3ydSBep72WPRHctCfHPMIz04XKYQ/S
-	 4XXsK1KFE6PqzKkg7625X9OPR2qMmtlLeZCFFdEw1XpNJU5ZnJO0MLspZKfO3yywsVkRm
-	 8VNvRXt7Fhf6U1labN/wU38+A3yaMcqiltbZyjZsPR5mw9egpSXAULdzDI3ZpXTsd0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797865042;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Content-Language:To:From:Subject:Content-Type:
+	 Content-Transfer-Encoding:X-Anti-Virus-Server:X-Virus-Status;
+	bh=c46m1YtUugHb/HuyRXgmSZMClQrPpuGa0rSabo7C+NE=;
+	b=OGiPnHSV0MYiz3cESyAdVryfBy+YMGUC7H/LyMhXlFp5SPoB8dCTu5YBWPXkMelzIiA+
+	 4xoP5MSajaZdwOnxlNdnyWx3n/YFqsIa4GA/BrWtY0RzW0S2TZ0ML7e5jNUOE8MxJ9KV/
+	 pL/hmOeSTyLErvejurpvB73JYWMONeFwtLogNPEkn9UxCxccR6uiVA+yNdIpMY0GJuf9T
+	 h+1GwUwgGc8S54Y4jFdZQCj7tjp/3yl5+v2ll1yYbQHgyaBKhj9ZvOEZ7uWxWl0hGG1r4
+	 G3xozaWmgr++kryU+72RFHeQiFea7GCoXYr1YIBT3S4PRyYyJqpk//anEU6njhGj4jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6mjh8tv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=I-love.SAKURA.ne.jp;
+	spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp;
+	arc=none smtp.remote-ip=202.181.97.72
+Received: from www262.sakura.ne.jp (www262.sakura.ne.jp [202.181.97.72])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FD27606A31A;
-	Mon, 21 Dec 2026 14:06:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6mjh8tv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A16A1F000D9;
-	Mon, 21 Dec 2026 14:06:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797862008;
-	bh=juIIuJncivdnMLl9nj8zJzxvyiI52ppf8X+l8kU3rxk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=L6mjh8tvzNROaVDfS1bReD+1FvKjKEFHl5w+6h9Ty6wsv9jy3KaA0bswEGr5lnVXD
-	 icLmVGGyPpdFEPTDmwoTAgitylzley4oOqkUZOFVEd+NXFNvKD14RrZhEh7Td3IIFI
-	 BxLEr7VNNBxT9DHfaYBTuty4e8iWODUy7yoo1jd5O7bQ+skxb5NqrkcYROK0a2HuWx
-	 5ZrNnQ4mz1itz94hPWi2BN8xWJ6uCb1pKa3UwzvWqsZVOh7wu4nuc6BXE5V5UfPBOQ
-	 zIpy2KdO96RfCkdiPBxmpLwK8TyW7yy4Kakbb60T0uph3flI3scFs0xIp0X0hHzI/g
-	 7OSSTRpPOjroA==
-Message-ID: <sashiko-outbox-281772@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 5/6] can: flexcan: add FLEXCAN_QUIRK_IRQ_BERR quirk
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Marc Kleine-Budde" <mkl@pengutronix.de>
-Cc: linux-can@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, "Oliver
- Hartkopp" <socketcan@hartkopp.net>, "Vincent Mailhol" <mailhol@kernel.org>, "Oleksij
- Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261221-flexcan-s32-v8-5-8c9c843df9ea@pengutronix.de>
-References: <20261221-flexcan-s32-v8-0-8c9c843df9ea@pengutronix.de>
- <20261221-flexcan-s32-v8-5-8c9c843df9ea@pengutronix.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E69CD606A31A
+	for <linux-can@vger.kernel.org>; Mon, 21 Dec 2026 14:57:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E69CD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=I-love.SAKURA.ne.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp
+Received: from www262.sakura.ne.jp (localhost [127.0.0.1])
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6BLEvEnI050978
+	for <linux-can@vger.kernel.org>; Mon, 21 Dec 2026 23:57:14 +0900 (JST)
+	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
+Received: from [192.168.1.6] (M106072072000.v4.enabler.ne.jp [106.72.72.0])
+	(authenticated bits=0)
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6BLEvEVB050975
+	(version=TLSv1.2 cipher=AES256-GCM-SHA384 bits=256 verify=NO)
+	for <linux-can@vger.kernel.org>; Mon, 21 Dec 2026 23:57:14 +0900 (JST)
+	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
+Message-ID: <ac9afcc0-34af-42a2-9d94-5454fbb06c57@I-love.SAKURA.ne.jp>
+Date: Mon, 21 Dec 2026 23:57:10 +0900
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -62,165 +50,288 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 14:06:47 +0000
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: linux-can@vger.kernel.org
+From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+Subject: [PATCH v5] can: j1939: fix "struct j1939_session" refcount leak
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Anti-Virus-Server: fsav115.rs.sakura.ne.jp
+X-Virus-Status: clean
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] can: flexcan: flexcan_irq_esr() clears ESR1 bus error bits
-  before handling
-- [High] can: flexcan: concurrent multi-IRQ corruption of offload
-  skb_irq_queue
-- [Medium] can: flexcan: error-state recovery stalls on
-  FLEXCAN_QUIRK_IRQ_BERR
-- [Low] can: flexcan: concurrent unsynchronized dev->stats error
-  increments
-- [Low] can: flexcan: flexcan_irq_esr() can skip rx-offload flush on
-  state change
---
+sashiko is reporting that there is a "struct j1939_session" refcount leak
+in j1939_xtp_rx_dat_one(), for the do_cts_eoma path forgot to call
+j1939_session_txtimer_cancel() before calling j1939_tp_schedule_txtimer().
+This leak was confirmed using a reproducer [1] generated by Gemini.
 
-commit 761da6a41ed17a6505145e75522334d2a34472d2
-Author: Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>
+  unregister_netdevice: waiting for vcan0 to become free. Usage count = 3
+  ref_tracker: netdev@000000009faf0457 has 1/2 users at
+       j1939_session_new+0xe8/0x280 [can_j1939]
+       j1939_xtp_rx_rts+0x40a/0x750 [can_j1939]
+       j1939_tp_recv+0x302/0x4b0 [can_j1939]
+       j1939_can_recv+0x1e0/0x290 [can_j1939]
+       can_rcv_filter+0x11e/0x350 [can]
+       can_receive+0xda/0x160 [can]
+       can_rcv+0x98/0x100 [can]
+       __netif_receive_skb+0xa5/0x150
+       process_backlog+0x24f/0x5f0
+       __napi_poll+0x28/0x140
+       net_rx_action+0x23a/0x480
+       handle_softirqs+0x1ba/0x540
+       do_softirq+0x5f/0x90
+       __local_bh_enable_ip+0xee/0x100
+       netif_rx+0x5f/0x70
+       can_send+0x210/0x2d0 [can]
 
-can: flexcan: add FLEXCAN_QUIRK_IRQ_BERR quirk
+  ref_tracker: netdev@000000009faf0457 has 1/2 users at
+       j1939_netdev_start+0x19c/0x450 [can_j1939]
+       j1939_sk_bind+0x2eb/0x330 [can_j1939]
+       __sys_bind+0x160/0x1c0
+       __x64_sys_bind+0x15/0x20
+       do_syscall_64+0x125/0x490
+       entry_SYSCALL_64_after_hwframe+0x76/0x7e
 
-This commit introduces FLEXCAN_QUIRK_IRQ_BERR and the flexcan_irq_esr()
-handler for FlexCAN integrations with a dedicated interrupt line for bus
-errors and state changes.
+However, since this path is called with only RCU read lock held, calling
+j1939_session_txtimer_cancel() before j1939_tp_schedule_txtimer() is not
+a correct fix.
 
-> diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/fle=
-xcan/flexcan-core.c
-> index 3716a208082ea..83db30b8c7599 100644
-> --- a/drivers/net/can/flexcan/flexcan-core.c
-> +++ b/drivers/net/can/flexcan/flexcan-core.c
-> @@ -1314,6 +1314,22 @@ static irqreturn_t flexcan_irq_boff(int irq, void =
-*dev_id)
->  	return handled;
->  }
-> =20
-> +/* Combined bus error and state change IRQ handler */
-> +static irqreturn_t flexcan_irq_esr(int irq, void *dev_id)
-> +{
-> +	struct net_device *dev =3D dev_id;
-> +	struct flexcan_priv *priv =3D netdev_priv(dev);
-> +	irqreturn_t handled;
-> +
-> +	handled =3D flexcan_do_state(dev);
-> +	handled |=3D flexcan_do_berr(dev);
+This problem applies to both txtimer and rxtimer in "struct j1939_session",
+and a correct fix is to make sure that each hrtimer can have either 0 or 1
+reference on "struct j1939_session".
 
-[Severity: High]
-Does calling flexcan_do_state() before flexcan_do_berr() clear the hardware
-bus error bits before they are inspected?
+To implement such behavior, add txtimer_has_ref and rxtimer_has_ref bool
+flags to track whether each hrtimer has a reference on
+"struct j1939_session", along with a per-session timer_lock spinlock for
+serializing hrtimer_start()/hrtimer_try_to_cancel() and manipulation of
+these bool flags.
 
-In FlexCAN hardware, the FLEXCAN_ESR_ERR_BUS bits in regs->esr are
-read-to-clear.  flexcan_do_state() reads regs->esr first without handling
-them, so the second read in flexcan_do_berr() still sees the write-1-to-cle=
-ar
-FLEXCAN_ESR_ERR_INT and ACKs the IRQ, but reads FLEXCAN_ESR_ERR_BUS as 0 and
-skips flexcan_irq_bus_err().  This breaks CAN_CTRLMODE_BERR_REPORTING on
-FLEXCAN_QUIRK_IRQ_BERR platforms, dropping all bus-error frames and error
-counter updates.
+This spinlock is not held when calling hrtimer_cancel(), in order to avoid
+circular locking problem. To call hrtimer_cancel() without this spinlock,
+check under this spinlock whether hrtimer_start() was called (indicated by
+hrtimer_active()) after hrtimer_cancel() returned. Also move the
+j1939_session_put() calls in j1939_cancel_active_session() after
+j1939_session_deactivate_locked() so that the session is deactivated before
+dropping its timer references.
 
-Reading regs->esr once and passing it to both helpers, or calling
-flexcan_do_berr() before flexcan_do_state(), would preserve those bits.
+Closes: https://lkml.kernel.org/r/179653427229.3144.15628492792888012475@kernel.org
+Link: https://lkml.kernel.org/r/e1aa7e61-188d-47d0-b0bc-9213130fb187@I-love.SAKURA.ne.jp [1]
+Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+---
+Changes in v5:
+- Updated patch description and comment.
 
-> +
-> +	if (handled)
-> +		can_rx_offload_irq_finish(&priv->offload);
-> +
-> +	return handled;
-> +}
+ net/can/j1939/j1939-priv.h |   4 ++
+ net/can/j1939/transport.c  | 103 ++++++++++++++++++++++++++++++++-----
+ 2 files changed, 94 insertions(+), 13 deletions(-)
 
-[Severity: Low]
-Can gating can_rx_offload_irq_finish() on handled strand a state-change
-error skb in priv->offload.skb_irq_queue?
+diff --git a/net/can/j1939/j1939-priv.h b/net/can/j1939/j1939-priv.h
+index 6ddc9b3710d5..b0b1e0df1450 100644
+--- a/net/can/j1939/j1939-priv.h
++++ b/net/can/j1939/j1939-priv.h
+@@ -288,6 +288,10 @@ struct j1939_session {
+ 		unsigned int dpo;
+ 	} pkt;
+ 	struct hrtimer txtimer, rxtimer;
++	/* Whether {tx,rx}timer already has a ref. */
++	bool txtimer_has_ref, rxtimer_has_ref;
++	/* Makes hrtimer_{start,try_to_cancel}() and {tx,rx}timer_has_ref manipulation atomic. */
++	spinlock_t timer_lock;
+ };
+ 
+ struct j1939_sock {
+diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+index fa30273df326..9167d87c8437 100644
+--- a/net/can/j1939/transport.c
++++ b/net/can/j1939/transport.c
+@@ -303,14 +303,47 @@ void j1939_session_put(struct j1939_session *session)
+ 
+ static void j1939_session_txtimer_cancel(struct j1939_session *session)
+ {
+-	if (hrtimer_cancel(&session->txtimer))
+-		j1939_session_put(session);
++	/* Wait until this timer stops. Whether to drop ref for this timer depends on
++	 * "whether this timer was active" and "whether this timer became active again".
++	 *
++	 * Case 1: If this timer was not active, the callback function or previous cancel
++	 *         attempt already dropped ref. Therefore, this function does not drop ref.
++	 *
++	 * Case 2: If this timer was active, and hrtimer_start() is not called again before
++	 *         holding the lock, this function drops ref.
++	 *
++	 * Case 3: If this timer was active, and hrtimer_start() is already called again before
++	 *         holding the lock, the callback function or next cancel attempt will drop ref.
++	 *         Therefore, this function does not drop ref.
++	 */
++	if (hrtimer_cancel(&session->txtimer)) {
++		bool put_ref = false;
++
++		spin_lock_bh(&session->timer_lock);
++		if (session->txtimer_has_ref && !hrtimer_active(&session->txtimer)) {
++			session->txtimer_has_ref = false;
++			put_ref = true;
++		}
++		spin_unlock_bh(&session->timer_lock);
++		if (put_ref)
++			j1939_session_put(session);
++	}
+ }
+ 
+ static void j1939_session_rxtimer_cancel(struct j1939_session *session)
+ {
+-	if (hrtimer_cancel(&session->rxtimer))
+-		j1939_session_put(session);
++	if (hrtimer_cancel(&session->rxtimer)) {
++		bool put_ref = false;
++
++		spin_lock_bh(&session->timer_lock);
++		if (session->rxtimer_has_ref && !hrtimer_active(&session->rxtimer)) {
++			session->rxtimer_has_ref = false;
++			put_ref = true;
++		}
++		spin_unlock_bh(&session->timer_lock);
++		if (put_ref)
++			j1939_session_put(session);
++	}
+ }
+ 
+ void j1939_session_timers_cancel(struct j1939_session *session)
+@@ -716,18 +749,28 @@ static int j1939_xtp_tx_abort(struct j1939_priv *priv,
+ 
+ void j1939_tp_schedule_txtimer(struct j1939_session *session, int msec)
+ {
+-	j1939_session_get(session);
++	spin_lock_bh(&session->timer_lock);
++	if (!session->txtimer_has_ref) {
++		session->txtimer_has_ref = true;
++		j1939_session_get(session);
++	}
+ 	hrtimer_start(&session->txtimer, ms_to_ktime(msec),
+ 		      HRTIMER_MODE_REL_SOFT);
++	spin_unlock_bh(&session->timer_lock);
+ }
+ 
+ static inline void j1939_tp_set_rxtimeout(struct j1939_session *session,
+ 					  int msec)
+ {
+ 	j1939_session_rxtimer_cancel(session);
+-	j1939_session_get(session);
++	spin_lock_bh(&session->timer_lock);
++	if (!session->rxtimer_has_ref) {
++		session->rxtimer_has_ref = true;
++		j1939_session_get(session);
++	}
+ 	hrtimer_start(&session->rxtimer, ms_to_ktime(msec),
+ 		      HRTIMER_MODE_REL_SOFT);
++	spin_unlock_bh(&session->timer_lock);
+ }
+ 
+ static int j1939_session_tx_rts(struct j1939_session *session)
+@@ -1181,6 +1224,7 @@ static enum hrtimer_restart j1939_tp_txtimer(struct hrtimer *hrtimer)
+ 		container_of(hrtimer, struct j1939_session, txtimer);
+ 	struct j1939_priv *priv = session->priv;
+ 	int ret = 0;
++	bool put_ref;
+ 
+ 	if (session->skcb.addr.type == J1939_SIMPLE) {
+ 		ret = j1939_simple_txnext(session);
+@@ -1232,7 +1276,14 @@ static enum hrtimer_restart j1939_tp_txtimer(struct hrtimer *hrtimer)
+ 		}
+ 	}
+ 
+-	j1939_session_put(session);
++	/* Drop ref if hrtimer_start() is not yet called again. */
++	spin_lock_bh(&session->timer_lock);
++	put_ref = session->txtimer_has_ref && !hrtimer_is_queued(&session->txtimer);
++	if (put_ref)
++		session->txtimer_has_ref = false;
++	spin_unlock_bh(&session->timer_lock);
++	if (put_ref)
++		j1939_session_put(session);
+ 
+ 	return HRTIMER_NORESTART;
+ }
+@@ -1265,6 +1316,7 @@ static enum hrtimer_restart j1939_tp_rxtimer(struct hrtimer *hrtimer)
+ 						     struct j1939_session,
+ 						     rxtimer);
+ 	struct j1939_priv *priv = session->priv;
++	bool put_ref;
+ 
+ 	if (session->state == J1939_SESSION_WAITING_ABORT) {
+ 		netdev_alert(priv->ndev, "%s: 0x%p: abort rx timeout. Force session deactivation\n",
+@@ -1287,10 +1339,15 @@ static enum hrtimer_restart j1939_tp_rxtimer(struct hrtimer *hrtimer)
+ 		    session->state < J1939_SESSION_ACTIVE_MAX) {
+ 			netdev_alert(priv->ndev, "%s: 0x%p: rx timeout, send abort\n",
+ 				     __func__, session);
+-			j1939_session_get(session);
++			spin_lock_bh(&session->timer_lock);
++			if (!session->rxtimer_has_ref) {
++				session->rxtimer_has_ref = true;
++				j1939_session_get(session);
++			}
+ 			hrtimer_start(&session->rxtimer,
+ 				      ms_to_ktime(J1939_XTP_ABORT_TIMEOUT_MS),
+ 				      HRTIMER_MODE_REL_SOFT);
++			spin_unlock_bh(&session->timer_lock);
+ 			__j1939_session_cancel(session, J1939_XTP_ABORT_TIMEOUT);
+ 		}
+ 		j1939_session_list_unlock(session->priv);
+@@ -1299,7 +1356,14 @@ static enum hrtimer_restart j1939_tp_rxtimer(struct hrtimer *hrtimer)
+ 			j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_ABORT);
+ 	}
+ 
+-	j1939_session_put(session);
++	/* Drop ref if hrtimer_start() is not yet called again. */
++	spin_lock_bh(&session->timer_lock);
++	put_ref = session->rxtimer_has_ref && !hrtimer_is_queued(&session->rxtimer);
++	if (put_ref)
++		session->rxtimer_has_ref = false;
++	spin_unlock_bh(&session->timer_lock);
++	if (put_ref)
++		j1939_session_put(session);
+ 
+ 	return HRTIMER_NORESTART;
+ }
+@@ -1550,6 +1614,7 @@ static struct j1939_session *j1939_session_new(struct j1939_priv *priv,
+ 
+ 	hrtimer_setup(&session->txtimer, j1939_tp_txtimer, CLOCK_MONOTONIC, HRTIMER_MODE_REL_SOFT);
+ 	hrtimer_setup(&session->rxtimer, j1939_tp_rxtimer, CLOCK_MONOTONIC, HRTIMER_MODE_REL_SOFT);
++	spin_lock_init(&session->timer_lock);
+ 
+ 	netdev_dbg(priv->ndev, "%s: 0x%p: sa: %02x, da: %02x\n",
+ 		   __func__, session, skcb->addr.sa, skcb->addr.da);
+@@ -2250,13 +2315,25 @@ int j1939_cancel_active_session(struct j1939_priv *priv, struct sock *sk)
+ 				 &priv->active_session_list,
+ 				 active_session_list_entry) {
+ 		if (!sk || sk == session->sk) {
+-			if (hrtimer_try_to_cancel(&session->txtimer) == 1)
+-				j1939_session_put(session);
+-			if (hrtimer_try_to_cancel(&session->rxtimer) == 1)
+-				j1939_session_put(session);
++			int put_refs = 0;
++
++			spin_lock_bh(&session->timer_lock);
++			if (hrtimer_try_to_cancel(&session->txtimer) == 1 &&
++			    session->txtimer_has_ref) {
++				session->txtimer_has_ref = false;
++				put_refs++;
++			}
++			if (hrtimer_try_to_cancel(&session->rxtimer) == 1 &&
++			    session->rxtimer_has_ref) {
++				session->rxtimer_has_ref = false;
++				put_refs++;
++			}
++			spin_unlock_bh(&session->timer_lock);
+ 
+ 			session->err = ESHUTDOWN;
+ 			j1939_session_deactivate_locked(session);
++			while (put_refs--)
++				j1939_session_put(session);
+ 		}
+ 	}
+ 	j1939_session_list_unlock(priv);
+-- 
+2.56.1
 
-priv->irq_err is requested with IRQF_SHARED, so flexcan_irq_esr() can run
-when another device on the shared line asserts an interrupt while FlexCAN
-has no ESR interrupt flags set.  Under FLEXCAN_QUIRK_BROKEN_WERR_STATE or
-FLEXCAN_QUIRK_BROKEN_PERR_STATE, flexcan_do_state() still calls
-flexcan_irq_state(), which can update priv->can.state and queue a
-state-change skb onto skb_irq_queue while returning IRQ_NONE.
-
-Skipping can_rx_offload_irq_finish() leaves that skb stranded until a later
-handled interrupt (or dropped on close), and the state-change error frame
-will not be regenerated since priv->can.state was already updated.
-
-[ ... ]
-
-> @@ -1902,7 +1918,8 @@ static int flexcan_open(struct net_device *dev)
-> =20
->  	can_rx_offload_enable(&priv->offload);
-> =20
-> -	if (priv->devtype_data.quirks & FLEXCAN_QUIRK_NR_IRQ_3)
-> +	if (priv->devtype_data.quirks &
-> +			(FLEXCAN_QUIRK_NR_IRQ_3 | FLEXCAN_QUIRK_IRQ_BERR))
->  		err =3D request_irq(dev->irq, flexcan_irq_mb,
->  				  IRQF_SHARED, dev->name, dev);
-
-[Severity: Medium]
-Can error-state recovery stall when dev->irq uses flexcan_irq_mb()?
-
-Unlike flexcan_irq(), flexcan_irq_mb() never calls flexcan_do_state().
-FlexCAN hardware does not raise interrupts for error-passive transitions or
-when error-free traffic decrements error counters back toward active; under
-FLEXCAN_QUIRK_BROKEN_PERR_STATE with CAN_CTRLMODE_BERR_REPORTING disabled,
-flexcan_do_state() also disables FLEXCAN_CTRL_ERR_MSK upon entering
-CAN_STATE_ERROR_PASSIVE.
-
-After entering CAN_STATE_ERROR_WARNING or CAN_STATE_ERROR_PASSIVE, normal
-RX/TX frames on dev->irq will not poll ESR state, leaving priv->can.state
-stuck until bus-off or interface restart and preventing recovery error
-frames from reaching userspace.
-
-[ ... ]
-
-> +	if (priv->devtype_data.quirks & FLEXCAN_QUIRK_IRQ_BERR) {
-> +		err =3D request_irq(priv->irq_err,
-> +				  flexcan_irq_esr, IRQF_SHARED, dev->name, dev);
-> +		if (err)
-> +			goto out_free_irq_boff;
-> +	}
-
-[Severity: High]
-Can flexcan_irq_esr() and flexcan_irq_mb() corrupt priv->offload.skb_irq_qu=
-eue
-when running concurrently?
-
-Because priv->irq_err and dev->irq are separate IRQ lines, both handlers can
-run simultaneously on different CPUs (or preempt each other on PREEMPT_RT).
-Both enqueue onto priv->offload.skb_irq_queue locklessly via
-__skb_queue_add_sort() or __skb_queue_tail(), and can_rx_offload_irq_finish=
-()
-only locks offload->skb_queue.lock while splicing skb_irq_queue into
-skb_queue:
-
-CPU0                            CPU1
-flexcan_irq_mb()                flexcan_irq_esr()
-  ...                             ...
-  __skb_queue_add_sort()          can_rx_offload_irq_finish()
-    walk skb_irq_queue (pos)        lock(skb_queue.lock)
-                                    splice skb_irq_queue -> skb_queue
-                                    unlock(skb_queue.lock)
-                                    napi_schedule()
-                                      ...
-                                      netif_receive_skb(pos)
-    access pos->cb / link pos   <-- use-after-free
-
-Concurrent producers can also corrupt skb_irq_queue list pointers or walk
-into offload->skb_queue without matching the sentinel, causing out-of-bounds
-reads or crashes under simultaneous mailbox traffic and bus/state errors.
-
-[Severity: Low]
-Is there a data race on dev->stats.rx_errors and dev->stats.rx_fifo_errors
-between flexcan_irq_esr() and flexcan_irq_mb()?
-
-With both IRQ lines executing concurrently, flexcan_irq_esr() increments
-dev->stats.rx_errors and dev->stats.rx_fifo_errors in flexcan_irq_bus_err()
-and flexcan_irq_state(), while flexcan_irq_mb() performs unlocked increments
-on the same counters in flexcan_mailbox_read() and
-can_rx_offload_offload_one().  This can drop error counter increments during
-simultaneous mailbox and bus/state errors.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-flexcan-s3=
-2-v8-0-8c9c843df9ea@pengutronix.de?part=3D5
