@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874111;
-	b=jMSzNW+oQE0fa+IxBh2Q7wgC1+8ko3H2Q+WwuYU+YNgAuD8q8KBR7tzOnAoY6Em5HWW/
-	 bpp505XQ7SR/1EBo4ClmEP5gSFSV4NxrhX0JghhLB7j84VidFgdHbVyAC8v+DZuvtIetJ
-	 lKFwEr6S6XbtPE51fGR74RPUKVynULTxBlJggZznBceyLucHANEjfJS9Zi8M2vrljHLo1
-	 omcPNKf5pmB4PP5CJ1SobEMJ3ubA43sLJC0e3vHKWfvJslLuTAGPxPFTy0N2hJfZI6VNR
-	 HIjq1b9JRqtLVZd6tsYytaPrqBhQ/KXPTB2hYqu3l88YNzRh8+savsRPDCwROvHDQwg==
+	t=1797876457;
+	b=o7DTp3QeyhGCGsdRaJYeLevQA/A6q5VFCYpmwKNWCiMgTJohaNAgUReW06IMsAEVs7D3
+	 9tfkMSAfkjtdnJxKVcGrmVtMMQ6fYD1aoj/GU2tx05CqMUU1ffWMxp0khuac3m7RC0fXd
+	 Dt9wwbP7x0tHWfXxSA9ChROa8gjGuvWz+WoPC+0K7b+nvM1cz7Oz8gKWqc1CMl9Fxa0/O
+	 goCBd8ld5AGNq3Q7VUCEvx/EenvRbH6kQu/IhHvyeWsinsitnEQUAhOpzK9yZGqzEc9ov
+	 4NmxkUyUjYIVRbbauFznDy6UhDHooBwKOawujk1S3HOfxpgttg68zKxVyEk7wHGEcCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874111;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=hRwAEm/kENWpmrFNST6rkTFtm0SXAySUUZkKCWEMMLg=;
-	b=cQdxBPyyuOBEs1c+g0meitLuji96q/+u7Wgj4f6jXhFgla1bIAgWVoUWAYsJ5CODh88F
-	 usRzbefFRnRNjq0mqD13mvAiDJUyBtTmNzaRYjFL+eLmYl/JJvGEinAy5tbjYH6aetiHa
-	 ehY1d9EFPrtFFHLY8R1teQtxMSMCQ9ek0O2K/nzhZD1H05H+KjD8/hUXi3LhxboWh5ygL
-	 3GpavICTIR7xMx4TZaURx5ARBf/BqiARRYdWOdKyAyUVCRJcvUHf/qYvB4M0YhnFGjySW
-	 Eljll5rvTHwULy44wkntBxE1Eg0rHCd4EHgWlguC5ub4IbT4//7+IPU5Gl5SazoXfEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797876457;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=/+rYlRGa80jmdy6Pn5Ym++gMQrkiQqRtLpxpzAioim8=;
+	b=t7cWPg3IWpYD+pmNU8+C/NOnnfOp/Qhwx23hvodEZC4cMY4nXzIalbxUGjib3UxfaNgw
+	 tR8cqnwH5doQpaKiQreF9Na4N8upmeuezILNHPCHYqNdgWj/g0nirze5IVLGpPThRLkLQ
+	 Rkuud1ua+rPegy0PtwU/FuYMydJcjZiBw+SbA2heJMMZYHrxn6DaF0zYNXKYog6/0ViTK
+	 /2+BlUUEwtwtnZ2m4UsxwuVjv6pLqMZ4G792HtgECEqRSMtzimGHb9MZFNv++C181XEhb
+	 RsJbPlMhdMTkp7o8RQuWgfa6FbISfXlgURV7QHvMlCzAXxoUCabZpSSalcNjWr+/Okw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJKaWHGB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhFTXXr8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D5F960A44FF
-	for <linux-can@vger.kernel.org>; Mon, 21 Dec 2026 17:28:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97CB8606A64E
+	for <linux-can@vger.kernel.org>; Mon, 21 Dec 2026 18:07:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJKaWHGB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A52011F000DB;
-	Mon, 21 Dec 2026 17:28:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhFTXXr8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CF291F000DC;
+	Mon, 21 Dec 2026 18:07:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874110;
-	bh=hRwAEm/kENWpmrFNST6rkTFtm0SXAySUUZkKCWEMMLg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AJKaWHGB7UU9e0w/lvHO2dfzAICeJ3oCs53LRWLuRW7PhsflblStG0AIuyEZqrKtK
-	 GnfKEvHkC5rXM6R1gwwoqdq7/3rX1BkAXGOow3h+CGZ+vW+x9WtUhlIh8dA9WTOzlI
-	 EZLBrn0GeE8leKM13qfc+AQTSPwxm0QfGKxbpWqxX4nzLjlSqYeOF3Ta/b+Js5JIQZ
-	 4vvG9Mw1ZhJ6JEmuDT3Hq4HaKaoSLwUtJxxjYul/7I2UpREhUk/KDrZnFR8+Ce96S/
-	 ucPSKVnLXDglTNSzyGiwgdYFkwSPetvZllaAG4zB1e4bm5hF/kTRxMFQqI0cfE/5sQ
-	 6G++OjaXmv2/A==
-Message-ID: <sashiko-outbox-282058@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH can-next v5 3/3] can: add can diag interface
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Filippo Storniolo" <fstornio@redhat.com>
-Cc: linux-can@vger.kernel.org, "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver
- Hartkopp" <socketcan@hartkopp.net>, "Vincent Mailhol" <mailhol@kernel.org>, "Oleksij
- Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261221-feat-can-diag-v5-3-b5d268f42cfd@redhat.com>
-References: <20261221-feat-can-diag-v5-0-b5d268f42cfd@redhat.com>
- <20261221-feat-can-diag-v5-3-b5d268f42cfd@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797876457;
+	bh=/+rYlRGa80jmdy6Pn5Ym++gMQrkiQqRtLpxpzAioim8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nhFTXXr87T/IVjKm+JWg5jr3u9MbOtt/UbSpE6wAaRKXV+cWz5t8+WjH+z5F7p62W
+	 OLcJpt+0Jpf02yAskK4xu64Jy9Ca20/jN0q1hQarotvkL58Dp57C60905o5b+bmJaO
+	 VT18EDoD3LseuAETPSlxwwFnoF/1DKnyADGQNNds2f1gdtjG7cdggNlCDyg0Fn5gnF
+	 100fV4yakxs4eaxHc2WyxP3I0cXFq+Oal4ORCelVafM1xqle+J/M+QTUAz/Z8XXxlf
+	 MbByquBuVxPDB6NjYgfx/fxzpASeKq6sCoa6Me8wV2pKDCBXZmlB26c1hBqMHOBcbj
+	 y4MLVlMc4U5UA==
+Subject: Re: [PATCH v3] can: j1939: fix "struct j1939_session" refcount leak
+From: netdev-bot+sashiko@kernel.org
+To: penguin-kernel@I-love.SAKURA.ne.jp
+Cc: linux-can@vger.kernel.org, kuba@kernel.org
+Date: Mon, 21 Dec 2026 18:07:36 +0000
+Message-ID: <179787645684.3144.9209227092700192628@kernel.org>
+In-Reply-To: <6e43fb1d-8e88-4590-8c0d-8467d7cdcc80@I-love.SAKURA.ne.jp>
+References: <6e43fb1d-8e88-4590-8c0d-8467d7cdcc80@I-love.SAKURA.ne.jp>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -62,152 +60,190 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 17:28:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] can: diag: 64-bit cdiag_ino in can_diag_msg violates 4-byte
-  Netlink alignment
-- [High] can: diag: can_diag_dump() holds sklist_lock across j1939
-  lock_sock()
-- [Medium] can: diag: unvalidated pad16 and cdiag_cookie in
-  can_diag_handler_dump()
-- [Low] can: diag: quadratic net->can.sklist rescan under sklist_lock
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
+
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The new batch-consume refcount protocol lets a running timer
+  callback take the reference that belongs to a later arming of the same…
+- [Low] The new block comment in j1939_session_txtimer_cancel()
+  (net/can/j1939/transport.c, lines 311-324) names a non-existent…
+
 --
 
-commit 7f31e039c1448ffe23d9b14cf6fc1dbbe24fb60d
-Author: Filippo Storniolo <fstornio@redhat.com>
+can: j1939: fix "struct j1939_session" refcount leak
 
-can: add can diag interface
+This patch adds per-session counters (txtimer_refs and rxtimer_refs),
+protected by global spinlocks. They count how many j1939_session_get()
+calls were made for each hrtimer. The timer callbacks and successful
+cancellations then drop all of the accumulated references in one batch,
+which addresses a refcount leak in the do_cts_eoma path of
+j1939_xtp_rx_dat_one().
 
-This commit adds a SOCK_DIAG netlink interface (can_diag) and its uAPI
-header <linux/can/diag.h> so userspace tools such as ss(8) can list open
-AF_CAN sockets.
+Closes: https://lkml.kernel.org/r/179653427229.3144.15628492792888012475@kernel.org
 
-> diff --git a/include/uapi/linux/can/diag.h b/include/uapi/linux/can/diag.h
-> new file mode 100644
-> index 0000000000000..fc906d30f4565
-> --- /dev/null
-> +++ b/include/uapi/linux/can/diag.h
-> @@ -0,0 +1,50 @@
-
-[ ... ]
-
-> +/* Response */
-> +struct can_diag_msg {
-> +	__u8	cdiag_family;	/* AF_CAN */
-> +	__u8	cdiag_state;
-> +	__u8	cdiag_protocol;
-> +	__u8	pad8;
-> +	__u16	cdiag_type;
-> +	__u16	pad16;
-> +	__u32	cdiag_cookie[2];
-> +	__s32	cdiag_ifindex;
-> +	__u32	pad32;
-> +	__u64	cdiag_ino;
-> +};
-
-[Severity: High]
-Can embedding __u64 cdiag_ino directly in struct can_diag_msg cause
-unaligned 64-bit accesses?
-
-Netlink messages are only guaranteed 4-byte alignment (NLMSG_ALIGNTO is 4).
-In a multi-part dump, a CAN_J1939 message emits CAN_DIAG_J1939_NAME without
-CAN_DIAG_PAD when CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS is set, making the
-message 76 bytes (4 mod 8) and misaligning the next struct can_diag_msg.
-
-On strict-alignment 64-bit architectures, netlink_dump() can also trim the
-skb to a 4-mod-8 max_recvmsg_len and trap on rep->cdiag_ino =3D sk_ino in
-sk_diag_fill().  Because this layout becomes permanent uAPI, carrying the
-64-bit inode via nla_put_u64_64bit() with CAN_DIAG_PAD would avoid this.
-
-[ ... ]
-
-> diff --git a/net/can/diag.c b/net/can/diag.c
-> new file mode 100644
-> index 0000000000000..9cdbd7863efe9
-> --- /dev/null
-> +++ b/net/can/diag.c
-> @@ -0,0 +1,206 @@
-
-[ ... ]
-
-> +static int can_diag_dump(struct sk_buff *skb, struct netlink_callback *c=
-b)
-> +{
-> +	int num =3D 0, s_num =3D cb->args[0];
-> +	struct can_diag_req *req;
-> +	struct net *net;
-> +	struct sock *sk;
+> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+> index fa30273df3263..26ca413ed9a17 100644
+> --- a/net/can/j1939/transport.c
+> +++ b/net/can/j1939/transport.c
+> @@ -301,16 +301,55 @@ void j1939_session_put(struct j1939_session *session)
+>  	kref_put(&session->kref, __j1939_session_release);
+>  }
+>  
+> +/* Lock for protecting session->txtimer_refs. */
+> +static DEFINE_SPINLOCK(txtimer_refs_lock);
+> +/* Lock for protecting session->rxtimer_refs. */
+> +static DEFINE_SPINLOCK(rxtimer_refs_lock);
 > +
-> +	net =3D sock_net(skb->sk);
-> +	req =3D nlmsg_data(cb->nlh);
-> +
-> +	lock_can_diag_mutex(net);
-> +	sk_for_each(sk, &net->can.sklist) {
-> +		if (num < s_num)
-> +			goto next;
+>  static void j1939_session_txtimer_cancel(struct j1939_session *session)
+>  {
+> -	if (hrtimer_cancel(&session->txtimer))
+> -		j1939_session_put(session);
+> +	/* Wait until this timer stops. Whether to consume refcounts for this timer depends on
+> +	 * "whether this timer was active" and "whether this timer became active again".
+> +	 *
+> +	 * Case 1: If this timer was not active, the callback function or previous cancel
+> +	 *         attempt already consumed refcounts. Therefore, this function does not
+> +	 *         consume refcounts.
+> +	 *
+> +	 * Case 2: If this timer was active, and start_hrtimer() is not called again before
+> +	 *         holding the lock, this function consumes refcounts.
+> +	 *
+> +	 * Case 3: If this timer was active, and start_hrtimer() is already called again before
+> +	 *         holding the lock, the callback function or next cancel attempt will consume
+> +	 *         refcounts. Therefore, this function does not consume refcounts.
+> +	 */
 
 [Severity: Low]
-Will rescanning net->can.sklist from the head on every dump chunk scale
-poorly when many CAN sockets are open?
+This isn't a bug, but the kernel has no start_hrtimer(). Should Case 2
+and Case 3 refer to hrtimer_start()? That is what
+j1939_tp_schedule_txtimer(), j1939_tp_set_rxtimeout() and
+j1939_tp_rxtimer() call.
 
-Skipping s_num entries linearly on each netlink chunk turns a multi-chunk
-dump into O(N^2) list traversal while holding net->can.sklist_lock
-exclusively, delaying concurrent can_create() and socket release calls.
+Case 3 also says the restart happened "before holding the lock", but the
+code tests !hrtimer_active() under txtimer_refs_lock. If the timer was
+re-armed and its callback had already finished before the lock was taken,
+the consume branch runs with refs == 0. The comment doesn't cover that
+case.
 
+j1939_session_rxtimer_cancel() uses the same protocol but has no comment.
+
+> +	if (hrtimer_cancel(&session->txtimer)) {
+> +		int refs = 0;
 > +
-> +		if (sk_diag_fill(sk, skb, req,
-> +				 sk_user_ns(NETLINK_CB(cb->skb).sk),
-> +				 NETLINK_CB(cb->skb).portid,
-> +				 cb->nlh->nlmsg_seq, NLM_F_MULTI,
-> +				 sock_i_ino(sk)) < 0)
-> +			goto done;
-
-[Severity: High]
-Can holding net->can.sklist_lock across sk_diag_fill() stall all CAN
-socket creation and teardown in the namespace?
-
-sk_diag_fill() calls kernel_getsockname(), which for CAN_J1939 enters
-j1939_sk_getname() and takes lock_sock(sk).  j1939_sk_sendmsg() holds
-lock_sock(sk) across j1939_sk_send_loop() -> sock_wait_for_wmem(), where
-it can sleep up to sk->sk_sndtimeo waiting for send buffer space.
-
-While can_diag_dump() sleeps in TASK_UNINTERRUPTIBLE on lock_sock(sk)
-with net->can.sklist_lock held, every CAN socket() or close() and netns
-teardown in that namespace hangs unkillably.  An unprivileged local user
-can trigger this whenever a J1939 socket blocks on send.
+> +		spin_lock_bh(&txtimer_refs_lock);
+> +		if (!hrtimer_active(&session->txtimer)) {
+> +			refs = session->txtimer_refs;
+> +			session->txtimer_refs = 0;
+> +		}
+> +		spin_unlock_bh(&txtimer_refs_lock);
+> +		while (refs--)
+> +			j1939_session_put(session);
+> +	}
+>  }
 
 [ ... ]
 
-> +static int can_diag_handler_dump(struct sk_buff *skb, struct nlmsghdr *h)
-> +{
-> +	int hdrlen =3D sizeof(struct can_diag_req);
-> +	struct net *net =3D sock_net(skb->sk);
-> +	struct netlink_dump_control c =3D {
-> +		.dump =3D can_diag_dump
-> +	};
-> +	struct can_diag_req *req;
+> @@ -717,8 +756,11 @@ static int j1939_xtp_tx_abort(struct j1939_priv *priv,
+>  void j1939_tp_schedule_txtimer(struct j1939_session *session, int msec)
+>  {
+>  	j1939_session_get(session);
+> +	spin_lock_bh(&txtimer_refs_lock);
+>  	hrtimer_start(&session->txtimer, ms_to_ktime(msec),
+>  		      HRTIMER_MODE_REL_SOFT);
+> +	session->txtimer_refs++;
+> +	spin_unlock_bh(&txtimer_refs_lock);
+>  }
+
+[ ... ]
+
+> @@ -1181,7 +1226,15 @@ static enum hrtimer_restart j1939_tp_txtimer(struct hrtimer *hrtimer)
+>  		container_of(hrtimer, struct j1939_session, txtimer);
+>  	struct j1939_priv *priv = session->priv;
+>  	int ret = 0;
+> +	int refs;
+>  
+> +	spin_lock_bh(&txtimer_refs_lock);
+> +	refs = session->txtimer_refs;
+> +	session->txtimer_refs = 0;
+> +	spin_unlock_bh(&txtimer_refs_lock);
 > +
-> +	if (nlmsg_len(h) < hdrlen)
-> +		return -EINVAL;
-> +
-> +	req =3D nlmsg_data(h);
-> +	if (req->sdiag_protocol ||
-> +	    req->cdiag_states ||
-> +	    (req->cdiag_show & ~CDIAG_SHOW_MASK) ||
-> +	    !(h->nlmsg_flags & NLM_F_DUMP))
-> +		return -EOPNOTSUPP;
+> +	if (!refs)
+> +		return HRTIMER_NORESTART;
 
-[Severity: Medium]
-Should can_diag_handler_dump() also reject non-zero req->pad16 and
-unhandled req->cdiag_cookie values?
+[Severity: High]
+Can this callback take the reference that belongs to a later arming of
+the same txtimer?
 
-Silently ignoring arbitrary values in pad16 or a requested socket cookie
-in cdiag_cookie means existing userspace could leave garbage there,
-preventing future kernels from repurposing pad16 or adding cookie
-filtering without breaking uAPI compatibility.
+__run_hrtimer() drops cpu_base->lock before it calls the callback, and
+hrtimer_start() can enqueue the timer again while the callback is running.
+j1939_xtp_rx_dat_one() re-arms txtimer from the CAN RX softirq without
+cancelling it first:
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-feat-can-d=
-iag-v5-0-b5d268f42cfd@redhat.com?part=3D3
+	} else if (do_cts_eoma) {
+		j1939_tp_set_rxtimeout(session, 1250);
+		if (!session->transmission)
+			j1939_tp_schedule_txtimer(session, 0);
+
+That seems to allow this sequence:
+
+CPU A (timer softirq)
+__run_hrtimer()
+  dequeues txtimer, base->running = txtimer
+  j1939_tp_txtimer()
+    (has not yet taken txtimer_refs_lock)
+
+CPU B (CAN RX softirq)
+j1939_xtp_rx_dat_one()
+  j1939_tp_schedule_txtimer()
+    j1939_session_get()
+    hrtimer_start()            /* timer is queued again */
+    session->txtimer_refs++    /* now 2 */
+
+CPU A
+    refs = session->txtimer_refs;   /* 2 */
+    session->txtimer_refs = 0;
+    ...
+    j1939_session_put() twice
+  return HRTIMER_NORESTART          /* timer stays queued */
+
+After this, txtimer is queued with txtimer_refs == 0 and holds no session
+reference.
+
+j1939_session_destroy() frees the session with kfree() and never cancels
+either hrtimer. Some paths also drop the remaining references without
+cancelling txtimer, for example the WAITING_ABORT and J1939_SIMPLE
+branches of j1939_tp_rxtimer().
+
+If the session is freed on one of those paths, could the still-queued
+txtimer fire on freed memory in __run_hrtimer() and j1939_tp_txtimer()?
+
+Even without a free, the callback does the new arming's work early and
+ignores the requested delay. The later expiry then returns early through
+the !refs check.
+
+The same window exists in the cancel-then-schedule sequences in
+j1939_xtp_rx_cts_one() and j1939_xtp_rx_rts(), because the cancel and the
+hrtimer_start() are not atomic.
+
+j1939_tp_rxtimer() uses the same take-all logic. It is harder to hit
+there because j1939_tp_set_rxtimeout() cancels first, but that cancel and
+the following hrtimer_start() are not atomic either.
+
+The cancel helpers check hrtimer_active() under the lock (Case 3 in the
+comment above), but the callback does not. Should the callback leave the
+refs of a re-queued timer for the next expiry or cancel? Checking
+hrtimer_is_queued() under txtimer_refs_lock is one way to do that.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/6e43fb1d-8e88-4590-8c0d-8467d7cdcc80%40I-love.SAKURA.ne.jp
