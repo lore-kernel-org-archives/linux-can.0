@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797821272;
-	b=vQIv7qUcyo4VjyKN42qmVSeflb7hiwoMHL2KLvxxnjpFnLyvXlGPRe8rrCP3fZpH30ds
-	 ez9/s/8iMuPKq5mYDAWx7UHrk+ueU6YwPUXeQYe8zZSUWh+anWAIL7MtujURqyofF/jmK
-	 x55C/LFmxNBVzMg6huwhZWsH4VjKSqglbCrRNQk0kjacCdzoYymhJS5jJ+FxUrP2qybCp
-	 yszDUpWUGS4RUGlREvwxtQEoCPHNgdf4ZTgwRUlfRhf5WTOgkVGd5JSm7oKU4LeYcijFt
-	 nRhEWKOlG61Sqn0yDgcAVn6I/HUKyEZx+4lSP2Aq/PfgcqZ4gnLLLhaNi/cM/ll149Q==
+	t=1797833515;
+	b=4HmLhKHenJ3CSGW3QTqRZ4yVc2A65Ou0uf9fshjQyh29lnyWjWAB6mFnhmPBDKSnUNaW
+	 dkp+VwkwEKiLzjrC9mITaABwAn8UwlZ/lEt1I0BfW9UTsB5I/IaTgr+nfeB/CbhJnt0ag
+	 PYvjNRMcIgUJSUTyPLcEz/O1jUS+bSGf5ylTysmFqazhwqkR6Kl3YA/XhcNnCVxjThipf
+	 iSliId9MN31uHUfVzlqdFTZwTHwTg5UrsuiJNvUzSU7HjUTq/kpaTp2+IPhKardXQ15eq
+	 b1tyuX88ds+XB3vAAZoEvizNoHnMEdgs/8haQc7gNn6nlBKjvln7DcrfwHMkdJbtO8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797821272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797833515;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=JZabZOHCDHHoo3Bur+/rSRGCGxuK1zjWv7Wc2nvF4Ls=;
-	b=3fucS5kfIJS8SDUYwbGgdFkOM5Q0G0EJUSOqB7QnJp3ILiMM724Mnj4OSYWhTXbWBsDn
-	 IOX7EitU8CPWemtg7TSRrWry+d8SvSS2agZHXeJ8ZzGxiUaxyaHc21r6By+lG6Vwz6YkA
-	 lCUAhW8DyLQ7h21L07l7nz89MU+8CzscQj22R4aFqvXSRCUIRCW1pTZ5oqzRVwJ7rtgSG
-	 hRw0ufrYRTIxvmvos5K/+Vl6wOWBpDM7RVV+7vwcUaoqJzJXaS8fYgYUvvPTHjOG/RG9+
-	 UBdHo3FfHbQHZLrJOeT+pVRgjobUnVF4lNENZk+299De8ZRApjK7j+/dwVNIe4dk/mw==
+	bh=ktR3F4AUw/k1J3T0uj4dE9nejcEsemzfsq8fC9OkXmY=;
+	b=4Ny/avClvWpB3ypHMp7aBwZ8IYuzBZ/nruPxRD8z2zyKkpyXk7syfRZwtcuw1TyF9lzK
+	 n9N4u7G6dEC2pB16uTC6itX6iWcIil7klh55mP08pe5RuZzRyf1CACr3rr/7CtZ9g5Qzb
+	 yLXyG6TzV7oYuMaTNtPg+SR76/8AGi1X/toDrDli/76sMoMPBNAArxBDPrFz3v2PbYxc9
+	 nZHpLQv/HybOSY693KFKLacqI/kNboXbigv9Gn3WLc7vjQ2cpCasgXTclKdnMzSPdM06/
+	 fwH+4Bda+6X2HNQ+nc4NdxuLcvaLXSsKGJZiMXS7vem5VRbGQzyF4xsA1BYW380r5qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JpVxSSMV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0sY7K0P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB32606A31A
-	for <linux-can@vger.kernel.org>; Mon, 21 Dec 2026 02:47:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E61F606A338;
+	Mon, 21 Dec 2026 06:11:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JpVxSSMV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3FC61F000D9;
-	Mon, 21 Dec 2026 02:47:51 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0sY7K0P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 220E31F000D9;
+	Mon, 21 Dec 2026 06:11:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797821271;
-	bh=JZabZOHCDHHoo3Bur+/rSRGCGxuK1zjWv7Wc2nvF4Ls=;
+	s=k20260515; t=1797833514;
+	bh=ktR3F4AUw/k1J3T0uj4dE9nejcEsemzfsq8fC9OkXmY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JpVxSSMV6cmAxG8qD76/mywzEGGuVEJlCVqzoBCFZHsm7U44tn92zccUGTwidabBJ
-	 nc2sv05762qbPNmlvbTvoFJW7sAJfGeHv6XvF7F/kuD0gkBqqbW0a+yo4+LBriiSlM
-	 liSsveF3CBzqgEJaH0bGt9i8yVujTgavCPPOD5FkuxCHAaDFNLg5ji/aUHoRPOOUPd
-	 JJtH7lLuFz8PQgDxYKXuwJz8UUP5e1hXJ2uJcxdQSXoYt7bnaw3242zFs5DQv4X8F8
-	 mJXRbj+GLH2RXXVlhWpKHeeXVi5qjrqpTE7fkU2G31h6vKGB8Il+Y2o25akg6w/VDi
-	 hj1W8Gs8ygOuw==
-Subject: Re: [PATCH v2] can: j1939: fix "struct j1939_session" refcount leak
+	b=M0sY7K0PIyw16AQCjQNBBW/XBaWTVymino4/rV7qFJU0oBm9zGvtjUdL9IMj6Sg3W
+	 xRyD10hSLcgcPGC8Bh7TnLPY/pCXmYI6NmLDNToykARFpEw+r/6+eom/2rvbLJSd1C
+	 /FH6bh5qJa6t1JEnFuzy9UxNDyiYP8/+T1J+nAbQCI1bfknzOzrKPG7yKsZzW9udsY
+	 gmQC34fS2lYMJuWHMwb5Dx7d/jB9UJryUb1JefiU+52nIcSKP+DQlBXMjDMxfuFa/N
+	 Rq2IOS/7AviDbPtjbpWu0690wZ2Ux8rJYVrPLI3PTJVy5VzG0mvG43jorsmckwg2ch
+	 /6ZefBSnsm+zw==
+Subject: Re: [PATCH can-next] can: sun4i_can: add system suspend and resume
 From: netdev-bot+sashiko@kernel.org
-To: penguin-kernel@I-love.SAKURA.ne.jp
-Cc: linux-can@vger.kernel.org, kuba@kernel.org
-Date: Mon, 21 Dec 2026 02:47:51 +0000
-Message-ID: <179782127118.3144.8897299059859783079@kernel.org>
-In-Reply-To: <27ef274e-456e-4634-ad20-20238313d831@I-love.SAKURA.ne.jp>
-References: <27ef274e-456e-4634-ad20-20238313d831@I-love.SAKURA.ne.jp>
+To: angelo.compagnucci@gmail.com
+Cc: mkl@pengutronix.de, mailhol@kernel.org, wens@kernel.org,
+ jernej.skrabec@gmail.com, samuel@sholland.org, linux-can@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ kuba@kernel.org
+Date: Mon, 21 Dec 2026 06:11:53 +0000
+Message-ID: <179783351365.3144.6785492185821104553@kernel.org>
+In-Reply-To: <20261219171547.1341911-1-angelo.compagnucci@gmail.com>
+References: <20261219171547.1341911-1-angelo.compagnucci@gmail.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -61,10 +64,10 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
+Critical: 0 · High: 1 · Medium: 5 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -72,219 +75,330 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The new re-arm helpers j1939_tp_schedule_txtimer() and
-  j1939_tp_set_rxtimeout() in net/can/j1939/transport.c take a session…
-- [Medium] can: j1939: rxtimer state race and duplicate RX_ABORT on
-  session cancel
+- [High] sun4ican_suspend() does not synchronize with a
+  sun4i_can_interrupt() handler that is already running.
+- [Medium] A CAN device that went bus-off before system suspend comes
+  back from resume with no carrier, and the user cannot recover it with…
+- [Medium] When sun4ican_resume() fails, its error path releases the
+  clock and reset, but the netdev stays netif_running() and detached.
+- [Medium] sun4ican_suspend() never cancels or flushes
+  priv->can.restart_work.
+- [Medium] sun4ican_suspend() stops TX with netif_stop_queue() and
+  netif_device_detach().
+- [Medium] can: sun4i_can: netif_start_queue() after
+  netif_device_attach() on resume
+- [Low] sun4ican_suspend() drops the in-flight TX frame with
+  can_free_echo_skb(dev, 0, NULL).
+- [Low] sun4ican_suspend() ignores the return value of sun4i_can_stop().
 
 --
 
-can: j1939: fix "struct j1939_session" refcount leak
+can: sun4i_can: add system suspend and resume
 
-This patch adds a per-session timer_lock. With it,
-j1939_tp_schedule_txtimer() and j1939_tp_set_rxtimeout() take a session
-reference only when hrtimer_try_to_cancel() did not cancel a pending
-timer. The synchronous txtimer/rxtimer cancels in the RX paths are
-dropped. j1939_tp_rxtimer() also no longer re-sends an abort for sessions
-already in J1939_SESSION_WAITING_ABORT.
+This patch adds system sleep callbacks to the sun4i_can driver. On
+suspend it stops the queue, puts the controller in reset mode, gates the
+clock, asserts the reset and drops any pending echo skb. On resume it
+reverses those steps and restarts the controller.
 
-Closes: https://lkml.kernel.org/r/179653427229.3144.15628492792888012475@kernel.org
-
-> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-> index fa30273df3263..03e903966fcd0 100644
-> --- a/net/can/j1939/transport.c
-> +++ b/net/can/j1939/transport.c
-> @@ -716,18 +716,23 @@ static int j1939_xtp_tx_abort(struct j1939_priv *priv,
->  
->  void j1939_tp_schedule_txtimer(struct j1939_session *session, int msec)
->  {
-> -	j1939_session_get(session);
-> +	spin_lock_bh(&session->timer_lock);
-> +	if (hrtimer_try_to_cancel(&session->txtimer) != 1)
-> +		j1939_session_get(session);
->  	hrtimer_start(&session->txtimer, ms_to_ktime(msec),
->  		      HRTIMER_MODE_REL_SOFT);
-> +	spin_unlock_bh(&session->timer_lock);
+> diff --git a/drivers/net/can/sun4i_can.c b/drivers/net/can/sun4i_can.c
+> index 7765f4ef6ac89..227d0e7bac98a 100644
+> --- a/drivers/net/can/sun4i_can.c
+> +++ b/drivers/net/can/sun4i_can.c
+> @@ -911,10 +911,76 @@ static int sun4ican_probe(struct platform_device *pdev)
+>  	return err;
 >  }
 >  
->  static inline void j1939_tp_set_rxtimeout(struct j1939_session *session,
->  					  int msec)
->  {
-> -	j1939_session_rxtimer_cancel(session);
-> -	j1939_session_get(session);
-> +	spin_lock_bh(&session->timer_lock);
-> +	if (hrtimer_try_to_cancel(&session->rxtimer) != 1)
-> +		j1939_session_get(session);
->  	hrtimer_start(&session->rxtimer, ms_to_ktime(msec),
->  		      HRTIMER_MODE_REL_SOFT);
-> +	spin_unlock_bh(&session->timer_lock);
->  }
+> +static int sun4ican_suspend(struct device *device)
+> +{
+> +	struct net_device *dev = dev_get_drvdata(device);
+> +	struct sun4ican_priv *priv = netdev_priv(dev);
+> +
+> +	if (!netif_running(dev))
+> +		return 0;
+> +
+> +	netif_stop_queue(dev);
+> +	netif_device_detach(dev);
 
-[Severity: High]
+[Severity: Medium]
+netif_stop_queue() and netif_device_detach() only set state bits. Neither
+one takes the TX lock. Can a sun4ican_start_xmit() that is already running
+on another CPU race with the teardown that follows?
 
-Can these helpers still leak a session reference while the timer
-callback is running?
+During the suspend phase, TX can still be driven from softirq, for example
+net_tx_action() draining the qdisc after the ISR's netif_wake_queue(), or
+can-gw and ISO-TP sending from kernel context. sun4ican_start_xmit() does:
 
-hrtimer_try_to_cancel() returns -1 whenever the callback is running. That
-includes the case where the callback has already re-queued the timer, and
-then the queued instance is not removed:
+    writel(msg_flag_n, priv->base + SUN4I_REG_BUF0_ADDR);
 
-kernel/time/hrtimer.c:hrtimer_try_to_cancel() {
+    can_put_echo_skb(skb, dev, 0, 0);
+
+Suppose that runs after the can_free_echo_skb(dev, 0, NULL) below. The
+BUF/CMD registers are then written on a gated block, and echo_skb[0]
+keeps a stale skb across resume.
+
+The first xmit after resume would then hit "BUG! echo_skb 0 is occupied!"
+in can_put_echo_skb(), which frees the new skb while TRANS_REQ is still
+issued. The next TX-done interrupt would echo the stale frame instead of
+the one actually sent.
+
+Would netif_tx_disable() here close this window?
+
+> +
+> +	sun4i_can_stop(dev);
+
+[Severity: Low]
+The return value of sun4i_can_stop() is ignored here. If set_reset_mode()
+fails, sun4i_can_stop() returns before it masks interrupts:
+
+sun4i_can_stop() {
     ...
-	if (!hrtimer_callback_running(timer)) {
-		ret = remove_hrtimer(timer, base, HRTIMER_STATE_INACTIVE);
+	err = set_reset_mode(dev);
+	if (err) {
+		netdev_err(dev, "could not enter reset mode\n");
+		return err;
+	}
+
+	/* disable all interrupts */
+	writel(0, priv->base + SUN4I_REG_INTEN_ADDR);
     ...
 }
 
-__run_hrtimer() keeps base->running set for the whole fn() call, so -1
-is returned for the full duration of the callback.
+In set_reset_mode(), the loop condition tests the locally ORed value:
 
-Both timers re-arm themselves from inside their own callbacks:
+	} while (retry-- && !(mod_reg_val & SUN4I_MSEL_RESET_MODE));
 
-  - txtimer: j1939_tp_txtimer() on -ENOBUFS, and j1939_session_tx_dat()
-    with pdelay.
-  - rxtimer: j1939_tp_rxtimer() calls j1939_tp_set_rxtimeout(session,
-    J1939_XTP_ABORT_TIMEOUT_MS). It then keeps running through
-    __j1939_session_cancel(), the list unlock and j1939_sk_errqueue().
+so the hardware gets only one immediate readback.
 
-Consider this interleaving:
+On that failure, suspend still gates the clock and returns 0. That leaves
+the controller out of reset mode with interrupts armed. flexcan_suspend()
+propagates a chip-stop failure and aborts suspend.
 
-CPU A (rxtimer callback)
-j1939_tp_rxtimer()
-  j1939_tp_set_rxtimeout()
-    hrtimer_try_to_cancel() == -1
-    j1939_session_get()            <- ref A
-    hrtimer_start()                <- timer queued
-  __j1939_session_cancel()
-  ...
+The existing sun4ican_close() path also ignores this return. It is not
+clear from the code whether the hardware can actually fail here. Should
+the suspend path check the error anyway?
 
-CPU B (RX softirq, CTS/RTS/DAT frame from the peer)
-j1939_xtp_rx_dat_one()
-  j1939_tp_set_rxtimeout()
-    hrtimer_try_to_cancel() == -1  <- callback still running on CPU A
-    j1939_session_get()            <- ref B
-    hrtimer_start()                <- replaces the queued instance
+> +	clk_disable_unprepare(priv->clk);
+> +	reset_control_assert(priv->reset);
 
-Only one expiry runs, and it drops only one of the two references.
-Wouldn't the leftover reference keep the netdev_hold() tracker and the
-j1939_priv alive? That gives the same "unregister_netdevice: waiting for
-vcan0 to become free" hang this patch is meant to fix.
+[Severity: Medium]
+Should this path cancel priv->can.restart_work, the way close_candev()
+does with cancel_delayed_work_sync(&priv->restart_work)?
 
-The reverse order leaks as well. If CPU B re-arms first while the
-callback is running but has not re-armed yet, the callback's own re-arm
-also gets -1 and takes another reference.
+With restart-ms set, a bus-off seen in sun4i_can_err() schedules the work
+on the non-freezable system workqueue:
 
-The RX callers are j1939_xtp_rx_cts_one(), j1939_xtp_rx_rts() and
-j1939_xtp_rx_dat_one(), which includes the do_cts_eoma path named in the
-commit message. A DAT frame for a session in WAITING_ABORT also reaches
-j1939_tp_set_rxtimeout(), since the RX path does not check session
-state.
+can_bus_off() {
+    ...
+	if (priv->restart_ms)
+		schedule_delayed_work(&priv->restart_work,
+				      msecs_to_jiffies(priv->restart_ms));
+}
 
-Before this patch, j1939_tp_set_rxtimeout() called
-j1939_session_rxtimer_cancel(), and j1939_xtp_rx_cts_one() and
-j1939_xtp_rx_rts() called j1939_session_txtimer_cancel(). Both use
-hrtimer_cancel(), which waits for the running callback and then returns
-1 for the self-armed instance, so its reference was dropped.
+If the work fires after this point, or while resume is running, then
+can_restart() calls can_flush_echo_skb(). That flush races without a
+lock against the can_free_echo_skb() below on echo_skb[0]. It then calls
+netif_carrier_on() and do_set_mode():
 
-Does removing those synchronous cancels make the CTS, RTS and rx-timeout
-paths newly unbalanced in these interleavings?
+can_restart()
+  -> sun4ican_set_mode()
+    -> sun4i_can_start()     /* registers of a gated, reset block */
+    -> netif_wake_queue()    /* on the detached device */
 
-timer_lock is not held while the callback runs, so a -1 return still
-can't tell the two cases apart. Would this need, for example, a
-hrtimer_is_queued() check under timer_lock after a -1 return, to tell
-"running and already queued" (no new reference needed) from "running
-and not queued"? Or does it need a different reference ownership scheme
-than the != 1 check?
+This also overwrites CAN_STATE_SLEEPING with CAN_STATE_ERROR_ACTIVE.
+
+If the set_reset_mode() readback fails on the gated block, can_restart()
+turns the carrier off again. After resume the state is ERROR_ACTIVE with
+no carrier, and with restart_ms set can_restart_now() returns -EINVAL. The
+interface then appears to be stuck.
+
+If the work overlaps the sun4i_can_start() in sun4ican_resume() instead,
+two threads run the reset-mode, filter, INTEN, MSEL read-modify-write,
+bittiming and normal-mode sequence at once. cmdreg_lock only covers CMD
+register writes.
+
+> +
+> +	/* A frame still in the TX buffer is lost */
+> +	can_free_echo_skb(dev, 0, NULL);
+
+[Severity: High]
+Is anything synchronizing with a sun4i_can_interrupt() that is already
+running on another CPU?
+
+The IRQ is requested in sun4ican_open() and only freed in sun4ican_close().
+During the suspend phase, device IRQs are still enabled and secondary
+CPUs are still online. sun4i_can_stop() only writes 0 to INTEN. That
+blocks new interrupts but does not wait for a handler that is already
+running.
+
+CPU0                                  CPU1
+sun4i_can_interrupt()                 sun4ican_suspend()
+  can_get_echo_skb(dev, 0, NULL)
+    __can_get_echo_skb()
+      skb = priv->echo_skb[0];
+                                        can_free_echo_skb(dev, 0, NULL)
+                                          dev_kfree_skb_any(skb);
+      ...
+      netif_rx(skb);
+
+Can this lead to a use-after-free or a double free of the echo skb? The
+helpers in skb.c leave echo_skb locking to the driver.
+
+Two other effects are possible. The ISR's netif_wake_queue(dev) can run
+after the netif_device_detach() above. sun4i_can_err() can also call
+can_change_state() or can_bus_off() on the gated block. That overwrites
+CAN_STATE_SLEEPING and can schedule restart_work.
+
+On close, the echo flush in close_candev() runs after free_irq(), which
+does synchronize. Would a synchronize_irq(dev->irq) or disable_irq()
+before gating the clock and freeing the echo skb help here?
+
+[Severity: Low]
+The frame dropped here is not counted. can_free_echo_skb() only frees the
+skb. The CAN core's own drop paths, close_candev() and can_restart(), use
+can_flush_echo_skb(), which does:
+
+			stats->tx_dropped++;
+			stats->tx_aborted_errors++;
+
+Since alloc_candev(..., 1) gives echo_skb_max = 1, would
+can_flush_echo_skb(dev) work here and keep tx_dropped accurate?
+
+> +
+> +	priv->can.state = CAN_STATE_SLEEPING;
+> +
+> +	return 0;
+> +}
+> +
+> +static int sun4ican_resume(struct device *device)
+> +{
+> +	struct net_device *dev = dev_get_drvdata(device);
+> +	struct sun4ican_priv *priv = netdev_priv(dev);
+> +	int err;
+> +
+> +	if (!netif_running(dev))
+> +		return 0;
+> +
+> +	err = reset_control_deassert(priv->reset);
+> +	if (err) {
+> +		netdev_err(dev, "could not deassert CAN reset\n");
+> +		return err;
+> +	}
+> +
+> +	err = clk_prepare_enable(priv->clk);
+> +	if (err) {
+> +		netdev_err(dev, "could not enable CAN peripheral clock\n");
+> +		goto exit_clock;
+> +	}
+> +
+> +	err = sun4i_can_start(dev);
+> +	if (err) {
+> +		netdev_err(dev, "could not start CAN peripheral\n");
+> +		goto exit_can_start;
+> +	}
+
+[Severity: Medium]
+What happens to the carrier if the device was bus-off before suspend?
+
+With restart-ms set to 0, sun4i_can_err() -> can_bus_off() calls
+netif_carrier_off() and schedules no restart work. Suspend then sets the
+state to CAN_STATE_STOPPED and then CAN_STATE_SLEEPING.
+sun4i_can_start() here sets CAN_STATE_ERROR_ACTIVE, but nothing calls
+netif_carrier_on(). open_candev() handles this case explicitly:
+
+	/* Switch carrier on if device was stopped while in bus-off state */
+	if (!netif_carrier_ok(dev))
+		netif_carrier_on(dev);
+
+So after resume the controller is in normal mode and reports ERROR_ACTIVE
+with the carrier still off, and TX stays blocked.
+
+A manual "ip link set canX type can restart" then fails in
+can_restart_now():
+
+	if (priv->state != CAN_STATE_BUS_OFF)
+		return -EBUSY;
+
+It looks like only a down/up cycle would recover the interface. Should
+resume restore the carrier the way open_candev() and can_restart() do?
+
+> +
+> +	netif_device_attach(dev);
+> +	netif_start_queue(dev);
+> +
+> +	return 0;
+> +
+> +exit_can_start:
+> +	clk_disable_unprepare(priv->clk);
+> +exit_clock:
+> +	reset_control_assert(priv->reset);
+> +	return err;
+> +}
+
+[Severity: Medium]
+netif_device_attach() already wakes the TX queue on this path. Suspend
+cleared __LINK_STATE_PRESENT and the interface is still running, so it
+calls netif_tx_wake_all_queues(dev). That clears
+__QUEUE_STATE_DRV_XOFF and lets the qdisc start dequeuing again.
+
+The controller has a single TX buffer and a single echo slot
+(alloc_candev(..., 1)). sun4ican_start_xmit() relies only on its own
+netif_stop_queue(dev) to keep a second frame out until the TX-done
+interrupt wakes the queue again. Can another CPU get into
+sun4ican_start_xmit() between these two calls?
+
+CPU0                          CPU1
+sun4ican_resume()
+  netif_device_attach(dev)
+                              sun4ican_start_xmit(skb1)
+                                netif_stop_queue(dev)
+                                writel(..., BUF0..12)
+                                can_put_echo_skb(skb1, ...)
+                                TRANS_REQ
+  netif_start_queue(dev)
+                              sun4ican_start_xmit(skb2)
+                                writel(..., BUF0..12)
+                                can_put_echo_skb(skb2, ...)
+                                  -> echo_skb 0 is occupied!
+                                TRANS_REQ
+
+The trailing netif_start_queue() clears DRV_XOFF while the first frame
+is still in flight. The next sun4ican_start_xmit() then rewrites
+SUN4I_REG_BUF0..12 under the frame being transmitted. It then hits the
+"BUG! echo_skb 0 is occupied!" path in can_put_echo_skb(), which frees
+the new skb, and still issues TRANS_REQ.
+
+The second frame is lost. Depending on when the controller latches the
+TX buffer, the frame on the wire may not match the skb that is later
+echoed from echo_skb[0] on TX-done. This breaks the one-frame-in-flight
+rule the xmit path depends on.
+
+Since netif_device_attach() already wakes the queue for a running
+device, is the trailing netif_start_queue() needed at all?
+
+[Severity: Medium]
+On any resume failure, the clock is no longer enabled and the reset is
+asserted. This covers the early return after reset_control_deassert()
+and both goto labels. The interface stays netif_running() and detached.
+Will a later close release them a second time?
+
+When the interface is brought down, or unregister_netdev() runs from
+sun4ican_remove() on unbind, sun4ican_close() does this unconditionally:
+
+	sun4i_can_stop(dev);
+	clk_disable_unprepare(priv->clk);
+	reset_control_assert(priv->reset);
+
+That means MMIO to a clock-gated block held in reset. It also means
+clk_disable_unprepare() on a clock whose enable and prepare counts are
+already zero. That triggers the "already disabled" and "already
+unprepared" warnings in clk_core_disable() and clk_core_unprepare(). If
+the clock has another enabler, that consumer's reference gets dropped
+instead.
+
+Is some state tracking needed so that sun4ican_close() can tell a failed
+resume apart from a normal open?
 
 [ ... ]
 
-> @@ -1284,13 +1289,10 @@ static enum hrtimer_restart j1939_tp_rxtimer(struct hrtimer *hrtimer)
->  	} else {
->  		j1939_session_list_lock(session->priv);
->  		if (session->state >= J1939_SESSION_ACTIVE &&
-> -		    session->state < J1939_SESSION_ACTIVE_MAX) {
-> +		    session->state < J1939_SESSION_WAITING_ABORT) {
->  			netdev_alert(priv->ndev, "%s: 0x%p: rx timeout, send abort\n",
->  				     __func__, session);
-> -			j1939_session_get(session);
-> -			hrtimer_start(&session->rxtimer,
-> -				      ms_to_ktime(J1939_XTP_ABORT_TIMEOUT_MS),
-> -				      HRTIMER_MODE_REL_SOFT);
-> +			j1939_tp_set_rxtimeout(session, J1939_XTP_ABORT_TIMEOUT_MS);
->  			__j1939_session_cancel(session, J1939_XTP_ABORT_TIMEOUT);
->  		}
->  		j1939_session_list_unlock(session->priv);
-
-[Severity: Medium]
-Can j1939_session_cancel() now race with an rxtimer callback that has
-already started, outside the window this new state check covers?
-j1939_tp_set_rxtimeout() now uses hrtimer_try_to_cancel() instead of
-waiting.
-
-Before this patch, j1939_tp_set_rxtimeout() went through
-j1939_session_rxtimer_cancel(). So j1939_session_cancel() waited for a
-running j1939_tp_rxtimer() before it armed the
-J1939_XTP_ABORT_TIMEOUT_MS timer and moved the session to
-J1939_SESSION_WAITING_ABORT. Now nothing waits.
-
-j1939_tp_txtimer() calls j1939_session_cancel() on its -EOVERFLOW and
-default error paths without cancelling rxtimer first.
-
-The narrowed < J1939_SESSION_WAITING_ABORT check only helps once the
-callback is past the unlocked WAITING_ABORT test at the top of
-j1939_tp_rxtimer(). Consider a normal rx timeout racing with the
-txtimer error path:
-
-CPU A (rxtimer callback, session ACTIVE)
-j1939_tp_rxtimer()
-  <not yet at the session->state == WAITING_ABORT test>
-
-CPU B (txtimer callback, error path)
-j1939_tp_txtimer()
-  j1939_session_cancel()
-    j1939_session_list_lock()
-    j1939_tp_set_rxtimeout(session, J1939_XTP_ABORT_TIMEOUT_MS)
-      hrtimer_try_to_cancel() == -1
-      j1939_session_get(), hrtimer_start()
-    __j1939_session_cancel()
-      session->state = J1939_SESSION_WAITING_ABORT
-    j1939_session_list_unlock()
-
-CPU A
-  session->state == J1939_SESSION_WAITING_ABORT   <- now true
-  j1939_session_deactivate_activate_next()
-
-The stale normal timeout is then handled as if the abort timeout had
-expired:
-
-  - "abort rx timeout" is logged.
-  - The session is deactivated and the next queued session is
-    activated right after the abort frame went out, not after
-    J1939_XTP_ABORT_TIMEOUT_MS.
-  - The abort rxtimer that CPU B just armed stays pending on a session
-    that is now J1939_SESSION_DONE.
-
-The window the patch does handle has a second problem. There CPU A
-spins on active_session_list_lock while CPU B cancels. j1939_tp_rxtimer()
-skips __j1939_session_cancel(), but after the unlock it still reaches
-the unconditional j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_ABORT).
-j1939_session_cancel() has already queued J1939_ERRQUEUE_RX_ABORT for
-the same session. Receivers of a session without session->sk therefore
-get the notification twice.
-
-The orphaned abort timer from the first case fires 500ms later with the
-session in J1939_SESSION_DONE rather than WAITING_ABORT. For a TP/ETP
-session it takes the same else branch and emits another spurious
-RX_ABORT.
-
-Moving the WAITING_ABORT test under active_session_list_lock alone does
-not seem enough, since CPU B can finish before CPU A takes the lock. Is
-there a way for j1939_tp_rxtimer() to detect that a newer arming has
-superseded this expiry? For example, it could check hrtimer_is_queued()
-under active_session_list_lock, which j1939_session_cancel() holds
-while re-arming. A stale expiry would then just drop its reference.
-And should J1939_ERRQUEUE_RX_ABORT only be queued when this callback
-actually performed the cancel?
-
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/27ef274e-456e-4634-ad20-20238313d831%40I-love.SAKURA.ne.jp
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219171547.1341911-1-angelo.compagnucci%40gmail.com
