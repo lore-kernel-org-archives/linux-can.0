@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873865;
-	b=r9jGMT5l3ykkew4Ulb5Zrt6cw1mHEW+t4sSXc7ly2FhDfLcYev3OVFWkZs2WOIwnBy13
-	 ClOX23kvKlHcrAkSGe5QcHkim6rhpoAl3ygT58irjZXt+ejVPKqNPcSfopf006muFyJuy
-	 lP6BmOZY8vvGfaJnCiv8gQoamUguVZqkLzG3GsNqMbbG4CUJTJlbFmp7MZhzoMN4Q2smo
-	 NQG2IbuP5Yp2cNW39fFRdPW4gPhW/rWKo20YEcItJMxpkpkLThD+606V3MR7hJr5PUBz0
-	 AZbIDZjoX+st4I5buFpildES3Gz6CoHAKGt1tOSk9qNFiaALQW9wl0iEXziccG3+Nbg==
+	t=1797874111;
+	b=jMSzNW+oQE0fa+IxBh2Q7wgC1+8ko3H2Q+WwuYU+YNgAuD8q8KBR7tzOnAoY6Em5HWW/
+	 bpp505XQ7SR/1EBo4ClmEP5gSFSV4NxrhX0JghhLB7j84VidFgdHbVyAC8v+DZuvtIetJ
+	 lKFwEr6S6XbtPE51fGR74RPUKVynULTxBlJggZznBceyLucHANEjfJS9Zi8M2vrljHLo1
+	 omcPNKf5pmB4PP5CJ1SobEMJ3ubA43sLJC0e3vHKWfvJslLuTAGPxPFTy0N2hJfZI6VNR
+	 HIjq1b9JRqtLVZd6tsYytaPrqBhQ/KXPTB2hYqu3l88YNzRh8+savsRPDCwROvHDQwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874111;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=YD/8F/QClTw0Xd7WRyq2EEyhRPCCD0t4hTfPTtRzs/k=;
-	b=KZHq6o5fZ8gAkGSOL9y9N0QvWNZA28tMZFB026EikzznerZugADfj0TA5QTZiKsUrOKY
-	 v2yILc+M9xFBxPtaXLXhh+Q88dccIB84Yn/j75WcrQbCZJi+gL0ZhiMNdwefSOcSvUVvA
-	 84hquBfEIRwjKFSEW7M6klxRTv5YfKwqH+N4wAzcZAPYIBFKZ+m6ElxwX9NmxKmMXX3yq
-	 wYA4MzYzE/TS70NO/qnOl9kMJPpNwqC0njDEdU926CjnppSfhU7mMGf12DNY/bWtdWgWM
-	 emf7tQCs4nk1NKI+WzaXpi6+oVU/tfFYagx72AdPgS4wx/l9GfmWdh1DvviM6iA4wOg==
+	bh=hRwAEm/kENWpmrFNST6rkTFtm0SXAySUUZkKCWEMMLg=;
+	b=cQdxBPyyuOBEs1c+g0meitLuji96q/+u7Wgj4f6jXhFgla1bIAgWVoUWAYsJ5CODh88F
+	 usRzbefFRnRNjq0mqD13mvAiDJUyBtTmNzaRYjFL+eLmYl/JJvGEinAy5tbjYH6aetiHa
+	 ehY1d9EFPrtFFHLY8R1teQtxMSMCQ9ek0O2K/nzhZD1H05H+KjD8/hUXi3LhxboWh5ygL
+	 3GpavICTIR7xMx4TZaURx5ARBf/BqiARRYdWOdKyAyUVCRJcvUHf/qYvB4M0YhnFGjySW
+	 Eljll5rvTHwULy44wkntBxE1Eg0rHCd4EHgWlguC5ub4IbT4//7+IPU5Gl5SazoXfEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXsxnydg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJKaWHGB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6CC60730ED
-	for <linux-can@vger.kernel.org>; Mon, 21 Dec 2026 17:24:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D5F960A44FF
+	for <linux-can@vger.kernel.org>; Mon, 21 Dec 2026 17:28:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXsxnydg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1851F000E7;
-	Mon, 21 Dec 2026 17:24:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJKaWHGB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A52011F000DB;
+	Mon, 21 Dec 2026 17:28:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873865;
-	bh=YD/8F/QClTw0Xd7WRyq2EEyhRPCCD0t4hTfPTtRzs/k=;
+	s=k20260515; t=1797874110;
+	bh=hRwAEm/kENWpmrFNST6rkTFtm0SXAySUUZkKCWEMMLg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nXsxnydgHSOslRwneIEszhxg5QJcIrDHVdDwq4vw6ECgoMD3Jb3/b3HfSOBVzIAdb
-	 twDDLjXvElrCL4ea4jMSz1NnhSanHaOZ5O6mx7xHVmwgJgVf5lCigT0rHB7hF5tL62
-	 2heMRODrc7v3xfPDv7XBtNHpXJJ3queq506NFSaRYEHOLhyZPnv/Ns31rkIWGE2nN+
-	 De2dl1wu6i66EXXSW10PLeLK/eszpJZVBxP5kZhEwEbzOnopQPG4OYslLg6QlvMgF7
-	 0VpCB9fPTQXgKBL6FPjcVaraZMWY5RyLs0seK/E9fcEchjJ6rmtuLxDejIwVR1MUAZ
-	 968fxUNdO+VHg==
-Message-ID: <sashiko-outbox-282038@kernel.org>
+	b=AJKaWHGB7UU9e0w/lvHO2dfzAICeJ3oCs53LRWLuRW7PhsflblStG0AIuyEZqrKtK
+	 GnfKEvHkC5rXM6R1gwwoqdq7/3rX1BkAXGOow3h+CGZ+vW+x9WtUhlIh8dA9WTOzlI
+	 EZLBrn0GeE8leKM13qfc+AQTSPwxm0QfGKxbpWqxX4nzLjlSqYeOF3Ta/b+Js5JIQZ
+	 4vvG9Mw1ZhJ6JEmuDT3Hq4HaKaoSLwUtJxxjYul/7I2UpREhUk/KDrZnFR8+Ce96S/
+	 ucPSKVnLXDglTNSzyGiwgdYFkwSPetvZllaAG4zB1e4bm5hF/kTRxMFQqI0cfE/5sQ
+	 6G++OjaXmv2/A==
+Message-ID: <sashiko-outbox-282058@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH can-next v5 2/3] can: store socket pointers in struct
- netns_can
+Subject: Re: [PATCH can-next v5 3/3] can: add can diag interface
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Filippo Storniolo" <fstornio@redhat.com>
 Cc: linux-can@vger.kernel.org, "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver
  Hartkopp" <socketcan@hartkopp.net>, "Vincent Mailhol" <mailhol@kernel.org>, "Oleksij
  Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261221-feat-can-diag-v5-2-b5d268f42cfd@redhat.com>
+In-Reply-To: <20261221-feat-can-diag-v5-3-b5d268f42cfd@redhat.com>
 References: <20261221-feat-can-diag-v5-0-b5d268f42cfd@redhat.com>
- <20261221-feat-can-diag-v5-2-b5d268f42cfd@redhat.com>
+ <20261221-feat-can-diag-v5-3-b5d268f42cfd@redhat.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
@@ -63,191 +62,152 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 17:24:24 +0000
+Date: Mon, 21 Dec 2026 17:28:30 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [Medium] can: undisclosed CONTEXT_ANALYSIS :=3D y breaks
-  j1939/transport.c Clang builds
-- [Low] can: missing linux/mutex.h include in include/net/netns/can.h
-- [Low] can: redundant exported
-  lock_can_diag_mutex()/unlock_can_diag_mutex() wrappers
-- [Low] can: missing mutex_destroy() on can_pernet_init() error unwind
-  paths
-- [Low] can: unused export of can_add_sock_sklist() and undocumented
-  sklist contract
+- [High] can: diag: 64-bit cdiag_ino in can_diag_msg violates 4-byte
+  Netlink alignment
+- [High] can: diag: can_diag_dump() holds sklist_lock across j1939
+  lock_sock()
+- [Medium] can: diag: unvalidated pad16 and cdiag_cookie in
+  can_diag_handler_dump()
+- [Low] can: diag: quadratic net->can.sklist rescan under sklist_lock
 --
 
-commit 59c5baec469f22ea64653de16808dcde72c6bd98
+commit 7f31e039c1448ffe23d9b14cf6fc1dbbe24fb60d
 Author: Filippo Storniolo <fstornio@redhat.com>
 
-can: store socket pointers in struct netns_can
+can: add can diag interface
 
-This commit adds a mutex-protected socket list to struct netns_can,
-inserts AF_CAN sockets on creation in can_create(), and removes them in
-each CAN protocol's release handler under CONFIG_CAN_DIAG.
+This commit adds a SOCK_DIAG netlink interface (can_diag) and its uAPI
+header <linux/can/diag.h> so userspace tools such as ss(8) can list open
+AF_CAN sockets.
 
-> diff --git a/include/net/netns/can.h b/include/net/netns/can.h
-> index 54f23681e0d45..691dcb808b3a2 100644
-> --- a/include/net/netns/can.h
-> +++ b/include/net/netns/can.h
-> @@ -36,6 +36,12 @@ struct netns_can {
-> =20
->  	/* CAN GW per-net gateway jobs */
->  	struct hlist_head cgw_list;
-> +
-> +#if IS_ENABLED(CONFIG_CAN_DIAG)
-> +	/* CAN diag support */
-> +	struct mutex sklist_lock;
-> +	struct hlist_head sklist __guarded_by(&sklist_lock);
-> +#endif
->  };
-> =20
->  #endif /* __NETNS_CAN_H__ */
-
-[Severity: Low]
-Should include/net/netns/can.h include linux/mutex.h (or
-linux/mutex_types.h) for the new struct mutex field?
-
-Right now the header only includes linux/spinlock.h and linux/timer.h,
-so it is no longer self-contained under CONFIG_CAN_DIAG and only compiles
-because include/net/net_namespace.h happens to include net/netns/packet.h
-first.
+> diff --git a/include/uapi/linux/can/diag.h b/include/uapi/linux/can/diag.h
+> new file mode 100644
+> index 0000000000000..fc906d30f4565
+> --- /dev/null
+> +++ b/include/uapi/linux/can/diag.h
+> @@ -0,0 +1,50 @@
 
 [ ... ]
 
-> diff --git a/net/can/af_can.c b/net/can/af_can.c
-> index 5fec3200e5611..7e9ba2072a7e5 100644
-> --- a/net/can/af_can.c
-> +++ b/net/can/af_can.c
-> @@ -111,6 +111,46 @@ static inline void can_put_proto(const struct can_pr=
-oto *cp)
->  	module_put(cp->prot->owner);
->  }
-> =20
-> +#if IS_ENABLED(CONFIG_CAN_DIAG)
-> +void lock_can_diag_mutex(struct net *net)
-> +	__acquires(&net->can.sklist_lock)
-> +{
-> +	mutex_lock(&net->can.sklist_lock);
-> +}
-> +EXPORT_SYMBOL(lock_can_diag_mutex);
-> +
-> +void unlock_can_diag_mutex(struct net *net)
-> +	__releases(&net->can.sklist_lock)
-> +{
-> +	mutex_unlock(&net->can.sklist_lock);
-> +}
-> +EXPORT_SYMBOL(unlock_can_diag_mutex);
+> +/* Response */
+> +struct can_diag_msg {
+> +	__u8	cdiag_family;	/* AF_CAN */
+> +	__u8	cdiag_state;
+> +	__u8	cdiag_protocol;
+> +	__u8	pad8;
+> +	__u16	cdiag_type;
+> +	__u16	pad16;
+> +	__u32	cdiag_cookie[2];
+> +	__s32	cdiag_ifindex;
+> +	__u32	pad32;
+> +	__u64	cdiag_ino;
+> +};
 
-[Severity: Low]
-Are lock_can_diag_mutex() and unlock_can_diag_mutex() needed as exported
-wrappers?
+[Severity: High]
+Can embedding __u64 cdiag_ino directly in struct can_diag_msg cause
+unaligned 64-bit accesses?
 
-net->can.sklist_lock is already a public field of struct netns_can, is
-exposed directly in the __acquires()/__releases() annotations in
-include/linux/can/core.h, and is locked directly via scoped_guard() in
-can_pernet_exit().  Using mutex_lock()/scoped_guard() directly on
-&net->can.sklist_lock (as net/packet/diag.c does for
-net->packet.sklist_lock) avoids two unnecessary exported symbols and
-names that break the can_* prefix convention in include/linux/can/core.h.
+Netlink messages are only guaranteed 4-byte alignment (NLMSG_ALIGNTO is 4).
+In a multi-part dump, a CAN_J1939 message emits CAN_DIAG_J1939_NAME without
+CAN_DIAG_PAD when CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS is set, making the
+message 76 bytes (4 mod 8) and misaligning the next struct can_diag_msg.
 
-> +void can_add_sock_sklist(struct sock *sk)
+On strict-alignment 64-bit architectures, netlink_dump() can also trim the
+skb to a 4-mod-8 max_recvmsg_len and trap on rep->cdiag_ino =3D sk_ino in
+sk_diag_fill().  Because this layout becomes permanent uAPI, carrying the
+64-bit inode via nla_put_u64_64bit() with CAN_DIAG_PAD would avoid this.
+
+[ ... ]
+
+> diff --git a/net/can/diag.c b/net/can/diag.c
+> new file mode 100644
+> index 0000000000000..9cdbd7863efe9
+> --- /dev/null
+> +++ b/net/can/diag.c
+> @@ -0,0 +1,206 @@
+
+[ ... ]
+
+> +static int can_diag_dump(struct sk_buff *skb, struct netlink_callback *c=
+b)
 > +{
+> +	int num =3D 0, s_num =3D cb->args[0];
+> +	struct can_diag_req *req;
 > +	struct net *net;
+> +	struct sock *sk;
 > +
-> +	net =3D sock_net(sk);
+> +	net =3D sock_net(skb->sk);
+> +	req =3D nlmsg_data(cb->nlh);
 > +
 > +	lock_can_diag_mutex(net);
-> +	sk_add_node(sk, &net->can.sklist);
-> +	unlock_can_diag_mutex(net);
-> +}
-> +EXPORT_SYMBOL(can_add_sock_sklist);
+> +	sk_for_each(sk, &net->can.sklist) {
+> +		if (num < s_num)
+> +			goto next;
 
 [Severity: Low]
-Can can_add_sock_sklist() be made static to net/can/af_can.c instead of
-being declared in include/linux/can/core.h and exported?
+Will rescanning net->can.sklist from the head on every dump chunk scale
+poorly when many CAN sockets are open?
 
-can_create() is its only caller and inserts every socket created for any
-protocol registered via can_proto_register(), so no protocol module can
-safely call it without double-inserting sk into net->can.sklist and
-leaking a sock_hold() reference.
+Skipping s_num entries linearly on each netlink chunk turns a multi-chunk
+dump into O(N^2) list traversal while holding net->can.sklist_lock
+exclusively, delaying concurrent can_create() and socket release calls.
 
-Also, because can_create() now takes a socket reference via sk_add_node()
-while relying on each protocol's release callback to call
-can_remove_sock_sklist(), this mandatory teardown requirement and the
-locking/reference-count expectations of the exported diag helpers should
-be documented on struct can_proto, can_proto_register(), or
-include/linux/can/core.h.
+> +
+> +		if (sk_diag_fill(sk, skb, req,
+> +				 sk_user_ns(NETLINK_CB(cb->skb).sk),
+> +				 NETLINK_CB(cb->skb).portid,
+> +				 cb->nlh->nlmsg_seq, NLM_F_MULTI,
+> +				 sock_i_ino(sk)) < 0)
+> +			goto done;
+
+[Severity: High]
+Can holding net->can.sklist_lock across sk_diag_fill() stall all CAN
+socket creation and teardown in the namespace?
+
+sk_diag_fill() calls kernel_getsockname(), which for CAN_J1939 enters
+j1939_sk_getname() and takes lock_sock(sk).  j1939_sk_sendmsg() holds
+lock_sock(sk) across j1939_sk_send_loop() -> sock_wait_for_wmem(), where
+it can sleep up to sk->sk_sndtimeo waiting for send buffer space.
+
+While can_diag_dump() sleeps in TASK_UNINTERRUPTIBLE on lock_sock(sk)
+with net->can.sklist_lock held, every CAN socket() or close() and netns
+teardown in that namespace hangs unkillably.  An unprivileged local user
+can trigger this whenever a J1939 socket blocks on send.
 
 [ ... ]
 
-> @@ -830,6 +872,11 @@ EXPORT_SYMBOL(can_proto_unregister);
-> =20
->  static int can_pernet_init(struct net *net)
->  {
-> +#if IS_ENABLED(CONFIG_CAN_DIAG)
-> +	scoped_guard(mutex_init, &net->can.sklist_lock)
-> +		INIT_HLIST_HEAD(&net->can.sklist);
-> +#endif
+> +static int can_diag_handler_dump(struct sk_buff *skb, struct nlmsghdr *h)
+> +{
+> +	int hdrlen =3D sizeof(struct can_diag_req);
+> +	struct net *net =3D sock_net(skb->sk);
+> +	struct netlink_dump_control c =3D {
+> +		.dump =3D can_diag_dump
+> +	};
+> +	struct can_diag_req *req;
 > +
->  	spin_lock_init(&net->can.rcvlists_lock);
->  	net->can.rx_alldev_list =3D kzalloc_obj(*net->can.rx_alldev_list,
->  					      GFP_KERNEL_ACCOUNT);
-
-[Severity: Low]
-Does the error unwind path in can_pernet_init() leave
-net->can.sklist_lock without a matching mutex_destroy()?
-
-When one of the kzalloc_obj() calls fails, ops_init() does not invoke
-can_pernet_exit(), so net->can.sklist_lock is never passed to
-mutex_destroy() unlike normal teardown.  Moving the sklist_lock
-initialization after the allocations succeed (or calling mutex_destroy()
-under the out label) would keep initialization and cleanup symmetric.
-
-[ ... ]
-
-> diff --git a/net/can/j1939/Makefile b/net/can/j1939/Makefile
-> index 19181bdae1736..113595c257309 100644
-> --- a/net/can/j1939/Makefile
-> +++ b/net/can/j1939/Makefile
-> @@ -1,5 +1,7 @@
->  # SPDX-License-Identifier: GPL-2.0
-> =20
-> +CONTEXT_ANALYSIS :=3D y
+> +	if (nlmsg_len(h) < hdrlen)
+> +		return -EINVAL;
 > +
->  obj-$(CONFIG_CAN_J1939) +=3D can-j1939.o
-> =20
->  can-j1939-objs :=3D \
+> +	req =3D nlmsg_data(h);
+> +	if (req->sdiag_protocol ||
+> +	    req->cdiag_states ||
+> +	    (req->cdiag_show & ~CDIAG_SHOW_MASK) ||
+> +	    !(h->nlmsg_flags & NLM_F_DUMP))
+> +		return -EOPNOTSUPP;
 
 [Severity: Medium]
-Does enabling CONTEXT_ANALYSIS :=3D y here break Clang builds of
-net/can/j1939/transport.c under CONFIG_WARN_CONTEXT_ANALYSIS=3Dy and
-CONFIG_WERROR=3Dy?
+Should can_diag_handler_dump() also reject non-zero req->pad16 and
+unhandled req->cdiag_cookie values?
 
-Clang context analysis does not infer locks acquired or released by
-inline functions, and net/can/j1939/transport.c defines unannotated
-inline lock wrappers:
-
-net/can/j1939/transport.c:
-static inline void j1939_session_list_lock(struct j1939_priv *priv)
-{
-	spin_lock_bh(&priv->active_session_list_lock);
-}
-
-static inline void j1939_session_list_unlock(struct j1939_priv *priv)
-{
-	spin_unlock_bh(&priv->active_session_list_lock);
-}
-
-With CONTEXT_ANALYSIS :=3D y enabled, compiling transport.c triggers
--Wthread-safety-analysis warnings on these wrappers (failing builds with
-CONFIG_WERROR=3Dy).  Enabling CONTEXT_ANALYSIS :=3D y in net/can/Makefile a=
-nd
-net/can/j1939/Makefile is also not mentioned in the commit message; those
-wrappers need __acquires()/__releases() annotations before turning it on,
-and the opt-in should be documented or split into its own commit.
+Silently ignoring arbitrary values in pad16 or a requested socket cookie
+in cdiag_cookie means existing userspace could leave garbage there,
+preventing future kernels from repurposing pad16 or adding cookie
+filtering without breaking uAPI compatibility.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-feat-can-d=
-iag-v5-0-b5d268f42cfd@redhat.com?part=3D2
+iag-v5-0-b5d268f42cfd@redhat.com?part=3D3
