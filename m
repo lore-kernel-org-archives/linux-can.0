@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797972894;
-	b=EhmiMMT4wCGU/MitxvEtHAI+/zNY2rTvpenp58n2M5G9orLql790VuehWeGr3OtjGKGb
-	 gVUNnTfgVjHDKPWDNLRfCrISuhF0xRSbBDEMjSsHhHDNLAhVJF2Qo/cGvziha9luB2Djk
-	 1Z+LmsOudkDrZ99IsjCT0JVlJk2963g4+BvcSaOs+CEU4IFNbJMOJVPSt2425Ey6Irpqw
-	 UbtLrDqCTr7zkKOPWGuWgPM99WWRvp7XQGnreXlF2ZULliB2lon+oN5aTBk78gos6nbRU
-	 NLJLP0Teed77uspIx20t4XCMi3m09GhWuWWl5S0O6npWSavOlr3GF7Z8TIuN0O7SsPA==
+	b=IE6eshfnEY6KqoMcyj/vkO3araeAPIKA9+zIzGpz1KtK4zL5qgnpQTdEUF2mlTtCO8GJ
+	 nK4if7xTOp2r57Vj03nmZf09n1qES8KfUEQLk7vRc29pTIfSuXtX39eqG1VjHFBZzUk+c
+	 ezCtxt57vGfVPaZ1Kgvbt/SI+S/GpyY9JRVZiCLI94KOrMM0sYhQcGr0cptCVEGBUFpmt
+	 ihgkAvmg/GMQAWEGZJCrVFQr6VCiGhnUyTM6VoWJTKoulJxczd6JRLs3maeTnBK9Xopja
+	 GlbpTbu3LVUtuiasUDNz3ZGL1A1hXCD/98yDh+mJdfaBEDy8GLc5GMPDiJVe2KgMbOA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797972894;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=t2vSs1lvZEtLfLIqlYuQ/lhz2Dy3gEbsA3uBBQj6IFc=;
-	b=xBQlnHF/4ZMoBUmFj+uBPAxb6JpN/WVpcuMPj+4YwGkoPj3NQrCyfW3K9QhMBiD/AkAP
-	 4l0c8s1LL+5FVFGy0nkf7WpgfYNjt/q8Elynws9hCen1c5MXif0+ScJUiKkyiZx3TIO1K
-	 jsL8Cm+eI6NDEbcFrpLtpE1KzpBM5hNZKAJR7/GGlS2f8ZQjInJ2PWKO/gIw0Cl/a5TIk
-	 RYjMXp/Gxmh1QRhPOY5bh3QmUKOaLiPeWJKVOHT8pmcOZiNUoSPWdTzWx9NhZKtauJMV2
-	 OD1uGCh59BJa/RvMLkBs5E+BU+uFU07OXIY79h4P2bn8nQOYqJnGTzWxRjOAGDZW+lQ==
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer;
+	bh=5Y+1Oyl3S3L4awNsDTHMwCvPSaI/RhrrpDE1rnFvcok=;
+	b=SJb1r/fIT5BhCAtsRTJgjaRZMogU+Fcc06M4V0+6b0SOXKjCP8004HsTCOaVNQNa81dS
+	 SulDZYRH2tyN0sbnns1CrsuYjEAX2zmiQTusjJwlpfvFzIDM0FvE8d7PL6a/n1eqErSHv
+	 roJd8l7l8oS9m3hIsODPzZdTwyqLxf5Bo8Km0KyC7GlDtENtW+7qWZ0A83yqBCJ6qEWur
+	 ggRdwyKdZLRW3g0l5fZwX4sbxEydIQr9NFKsRhcpBres0M1dIdhJWrh0DLxChbM0bIh1z
+	 3qw2IYiGpCLL56WSd30WVKzkPpM53bXzjSZWuOENpcY230krpEUUh9c+S4A94JoqVKA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=O3JENbaJ;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=K+stbWln;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4AC606A334;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C3BC606A31A;
 	Tue, 22 Dec 2026 20:54:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C4AC606A334
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C3BC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=O3JENbaJ
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=K+stbWln
 Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::ac])
 	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id B5FB92003A3;
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CC4652009E6;
 	Tue, 22 Dec 2026 21:54:46 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1797972886;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=t2vSs1lvZEtLfLIqlYuQ/lhz2Dy3gEbsA3uBBQj6IFc=;
-	b=O3JENbaJMtrBDNdk90oejCajCsa3Tb807dMu573B4YSx9Igsi5soZyPI4t7OSD+jmffo/M
-	z4xxmRq4BZs5VqSQx8N4K6DKcTa5j6fbpQwbN2wdrNhwivjFyCDglqkOu/iiuwsiMhnKpZ
-	mvGsW5HzMLILYDESGCLNkwsB3MTvgXJlbJlLNxKqYtj+6m5Uc7y4glSnLCB78JgrbdZr+t
-	KVjMCf2Jwr67kaj2fbWfA5XeSgt7M9szildWIZhTG2RP3gzNwEk6tOOPZIilvnYfsZin3A
-	MKyQQ5tWXUOwM1Cr/EZRjEtaJYIS4IZZhI3NF44EJM1T80Tja0NTdPEptoveeg==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5Y+1Oyl3S3L4awNsDTHMwCvPSaI/RhrrpDE1rnFvcok=;
+	b=K+stbWlno4criRVeY6ZHGRDZTA/HWyd1JOdUjn/xkya+VHAzKbYLuAwP+2314l8s17P/jM
+	c5OActCl9b4sTvpkk8zhEEiWP3ac6DxzENPStSlA4QGI4LlydPNrTL5DIDyU78qNd5YS05
+	IMC3u3CcBrF1+/Ewp1yT44DVBpl2eNbYy94jWDe2t/4H0MvOrh/9ZQ19xDMtYYldm7CfzS
+	bgqvKZ6leRZsLd7n/ot5n37NuLMzNuzbY9fJuoxgbYb5H/Yxca/0XyAIha+w9rwazeWnXq
+	BD35bJcDwUubSw6RlqIhSnvlz2zGwDDyI4f2Hf81syYWgpJooPNZMTvW8mX00A==
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797972886; a=rsa-sha256;
 	cv=none;
-	b=dZZBUjwO18z3UYIkMbG9FUZ3o/j9JTXWAy3SXoYNUtFRV5YsH7KUJ65RftetWPyuEyAkVJ
-	K1hmiBY4Api2Gy7IhjQaFf6muB/2lEu6R2exEjrZCg4DTEO8h14Tf2RelvTWUxHlHa4qDA
-	puCoYnMutLyw7YLImykpcT9GsqsPs+AplK+BfCV06v47cThQh38sRk65DQfi3mrZvFVq2c
-	GWsJUv5Rt9YAyT621RSzllXLREFkNVKVaW1WhkMs+CXWV7I9rEu/btIISprnAdyziPlRue
-	rNv7Mx07dv4tNThjaHwkby6x9NwnTfL/IAImydO8WwBvFYM2k3mlAULMTRlkkA==
+	b=f9yHzVnCkcJdWSHMWBviBYjs081p1Ujcub89pWGClPdIydj7ib6PfhDdgEqy60hO37arMY
+	mVOIKmEGw3xzi/4gCp1qKQoykrcVV1nhMJNsSWGvO9lLI1Kml67ZwPZ+Qg/xAAjJ0p1O4R
+	6Jut0WDZQ2gj5m0pt1nPkji17Ws3MMZCrOcOYqa9rzMoVoufAtTjCDPh+THu0nXl162ES5
+	jwPAjzKaD5rhSkau7sgVPnLUC03yfIMAqRFFh1CRjUR/R8imL0nuyA7OJjbbKacUmzuxqm
+	Y1I7WsW34F48upKeePcFu0HKdg53Cx1VzEZ/+/Y29WnoEd1J8Z/t67QxGkws2g==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
@@ -62,20 +63,20 @@ ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1797972886;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=t2vSs1lvZEtLfLIqlYuQ/lhz2Dy3gEbsA3uBBQj6IFc=;
-	b=COt2gzbs01CGQrxSpXgvgtL5pRZEldBmMgTe7VAICuk/h8PstHed9L7HaWXExYhjdfArx6
-	eyYtwN+r1ysmA4IBPF8j6tT1iOx0sgZugxaLSoN9JBWawhcX2Y9U2CsCC5KPsogdmqv5/q
-	UIROeDNvVicDLuX3DAx8qIpbSKyfoDW0s2GEEvNt4J4C+rfA5I8PlXO4I5hEWLWbs5M2Ay
-	V77p3jmEGdxJmSo+QF8oiCbF0/SRIgow4+YMNKR8OMv5rlYOl37kQLJV7hu2M7JrIVJW3e
-	w+LU3RtrTOVS89v7bNWrGmbX5qPFka0ZsE+EqSZl7cNVmMkGXdzJUoPtLUCbeQ==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5Y+1Oyl3S3L4awNsDTHMwCvPSaI/RhrrpDE1rnFvcok=;
+	b=gh5JzIn0V4X89rm1iaK/6aV0bGO4k8Kb4CS3EkSiQOgE78V4GdQrBo3Ek+gkMSYQFfJMaM
+	3SF4MKDvygpsMOMCcXrcy2jAPEWa1LUN16R3TUKB4BBiFFA5V0Ky5b3aV8law9ndYRLfF0
+	RQd/8h1+J1jHC7SlQ0w48OQD7XZY36RWIEp7ZYrzrZco2XSquynYJEc92Mj2PUtkLpBzjx
+	kbCj7GdejP8VpVEgIZ8yq1Z2ftgiyXAAMJU8iqSSAPXBXRZH3x5suya4qYdq22HWJ9Hthw
+	nNUVJFLciqOyFL0Z/UfRVt2WhZBHYAHPYjxw7G4/2cVF+wMmfDpIkj70DW4NqA==
 Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
-	id A98B938097E; Tue, 22 Dec 2026 21:54:46 +0100 (CET)
+	id AF72B381398; Tue, 22 Dec 2026 21:54:46 +0100 (CET)
 From: Oleksij Rempel <o.rempel@pengutronix.de>
-Subject: [PATCH can-next v2 00/14] can: j1939: serialize transport sessions
- and fix receive checks
-Date: Tue, 22 Dec 2026 21:54:43 +0100
-Message-Id: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f@pengutronix.de>
+Date: Tue, 22 Dec 2026 21:54:46 +0100
+Subject: [PATCH can-next v2 03/14] can: j1939: transport: handle a peer
+ abort with reason 0 as unknown
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -87,11 +88,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAJPjKmsC/4WOQQ6DIBREr2L+ur8FRKJd9R6NC9Sv0kQwYA2N8
- e5F032XkzfzMhsE8oYC3LMNPK0mGGdTEJcM2lHbgdB0KYNgQnHBc3Se8MWrvEIfsTeRAh4MucB
- EWVOVrOykrkhBcsyezk5SPKHVFi3FBepEGh0IG69tOx7+Tq80JbqcjdukjT32owmL85/z3spPy
- +9J8efJypGh7nupZKGUYPIxkx3ei3fWxGtHUO/7/gUcHTA3/wAAAA==
-X-Change-ID: 20261213-ore-j1939-rx-fixes-2026-12-13-0b9808d4a9e6
+Message-Id: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-3-e3a5f622780f@pengutronix.de>
+References: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f@pengutronix.de>
+In-Reply-To: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f@pengutronix.de>
 To: Marc Kleine-Budde <mkl@pengutronix.de>, 
  Oliver Hartkopp <socketcan@hartkopp.net>, 
  Robin van der Gracht <robin@protonic.nl>, Shuah Khan <shuah@kernel.org>
@@ -100,44 +99,39 @@ Cc: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>,
  kernel@pengutronix.de, Oleksij Rempel <o.rempel@pengutronix.de>
 X-Mailer: b4 0.14.2
 
-This series puts the state of a J1939 TP or ETP session under a lock of
-its own. It also fixes checks in the session paths and adds selftests.
+Treat a received connection abort with reason 0 like one with an
+unknown reason. The session then ends with EPROTO.
 
+Reason 0 is not a defined abort reason, but a peer can send it. When a
+peer sent it, j1939_xtp_abort_to_errno() hit WARN_ON_ONCE() and returned
+0. A remote node must not be able to trigger a WARN_ON_ONCE(). The
+aborted session ended without an error.
+
+Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
+---
 Changes in v2:
-- Target can-next instead of can. The fixes now build on the lock in
-  patch 1.
-- v1 patches 1 to 4 are now patches 6, 7, 8 and 10.
-- Link to v1: https://lore.kernel.org/r/20261215-ore-j1939-rx-fixes-2026-12-13-v1-0-aff464566204@pengutronix.de
-
+- New in v2.
 ---
-Oleksij Rempel (14):
-      can: j1939: transport: serialize a session's state with a lock
-      can: j1939: annotate the locks for context analysis
-      can: j1939: transport: handle a peer abort with reason 0 as unknown
-      can: j1939: socket: keep the result of a completed session
-      can: j1939: transport: abort a TP receive session with a wrong packet count
-      can: j1939: transport: do not complete a receive session before the data
-      can: j1939: transport: ignore frames for an aborted session
-      can: j1939: transport: abort a receive session on a bad DPO offset
-      can: j1939: transport: set up the receive block when the CTS is sent
-      can: j1939: transport: honour the packet count of an ETP DPO
-      selftests: can: test bad and late frames in J1939 receive sessions
-      selftests: can: test short DPO blocks in J1939 ETP receive
-      selftests: can: test packet counts and DPO offsets in J1939 receive
-      selftests: can: test the J1939 transmit session queue
+ net/can/j1939/transport.c | 4 ----
+ 1 file changed, 4 deletions(-)
 
- net/can/j1939/Makefile                             |   2 +
- net/can/j1939/j1939-priv.h                         |  30 +-
- net/can/j1939/main.c                               |   7 +-
- net/can/j1939/socket.c                             |  18 +-
- net/can/j1939/transport.c                          | 427 +++++++++----
- tools/testing/selftests/net/can/test_j1939_multi.c | 673 ++++++++++++++++++++-
- 6 files changed, 991 insertions(+), 166 deletions(-)
----
-base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
-change-id: 20261213-ore-j1939-rx-fixes-2026-12-13-0b9808d4a9e6
+diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+index b824dbd1cd6cd3accb867a15be2899449ff9f1a4..92fbc2eebe9320277d957f3fb7fdd910ff78662b 100644
+--- a/net/can/j1939/transport.c
++++ b/net/can/j1939/transport.c
+@@ -174,10 +174,6 @@ static int j1939_xtp_abort_to_errno(struct j1939_priv *priv,
+ 	int err;
+ 
+ 	switch (abort) {
+-	case J1939_XTP_NO_ABORT:
+-		WARN_ON_ONCE(abort == J1939_XTP_NO_ABORT);
+-		err = 0;
+-		break;
+ 	case J1939_XTP_ABORT_BUSY:
+ 		err = EALREADY;
+ 		break;
 
-Best regards,
 -- 
-Oleksij Rempel <o.rempel@pengutronix.de>
+2.47.3
 
