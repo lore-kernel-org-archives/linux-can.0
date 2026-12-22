@@ -1,100 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797916322;
-	b=ktbw4eaStbWyoPdl5rCt2PlE+l4qPz1U4rr6uy9tGxW3CaiuY1LEHgKhZe3CUrQEsrpu
-	 wXDcJ2Ut2gRuGVIHmybRuwvsDSn7ZMIjTZLuNDI3UjXQQLjGrW6Jh+MuBSCwpubCqj+aF
-	 lNNIJVGgZ3zYicwLCpiwbns6pamABu6ZjtXX2G+kS6GCp1mBN+hrPxeEe46NsDlzLoMcw
-	 YZM2HWBBcmuz7aik9N+FVJcOTv4oDGP4yXQa/cBK2eXF2YipyoDD5YvWW7J7j1lIR99aR
-	 85ux2L6dbxV7MeoEtWG8rMxE+2DKCCkcToUqE13grlYF2zzf6OtpyiLIX4Q7xF5/INQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797916322;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=qAEtBeX8P+NuWYTbXnjrOnLHVGj2AFJcavI1H1IPtkQ=;
-	b=izM24lCkhW8V5Bn55zLvToBUy09kSNZlKLv8Xi1PHTwAEoMIy9vbbfvIbVkmrVFFSfw1
-	 /7mbjbgoqahCWWR6JHGPdof4E/BREZmbnfRj9xu3kQE/+qu6Q8bryEordBccl8dPTUZ2p
-	 G920bN/Sl5t03znbDMreytRqmxGuiikWrWC5vYTuiwqbCHiU/NskoLJuFxF0l80uNsMC8
-	 Qf0tsU3mZ5ALgHJpcPufwFKGt4SI3iXtjMh1ndyhUGQIcZzUlvEYaveZ3u+8keRQGciCW
-	 HNn/03JNToaHYsVQ5sYDvuuMF7RefFpQTmNvaFq5Rc0TR2anINVguOLBfJnsh3lNPCQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BywkZl4x;
-	arc=fail smtp.remote-ip=209.85.208.178
-Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B97D2606A333
-	for <linux-can@vger.kernel.org>; Tue, 22 Dec 2026 05:12:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B97D2606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797922343;
+	b=Mq8UaZBn5yaUNKXeG6/+nkLzLaxxDFsY8GNc2O8Zl81JblzYORW+d6obwztGs0tiAYu0
+	 AzzNp/tpzYSpizrkijPjg8LJS0K/25l+EPVIzutqfHUhaHcY9Le5QUxm1aT6ksYkoIUPx
+	 mnIUsr9PaPj4bTtaPriK+8FJJfwamwD5EgxCm1Mv1UXh7yJZKsG9gpZwm32gZrkaFwLOD
+	 QBgOuiw6Ch+yJVsqKZdTo9GUBbpUpVK7H8dTAiHSTisRuoqFYStzBAMN9Y9jN9I7vTmRg
+	 vt3Tk0s9QnOxQrs6MEy26HuWYCaTeFv0Cid7tZbHfbtIhO/ENwaMSJIHRsOoQNeMVEw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797922343;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=g/Td2PNpLrQSqIDVqqQSgBcleENq/REJCvAkpB4D6Is=;
+	b=bXT4djURLtGoH3GNKBl5LuUgj2jtoQ0bnAs2JuM23bVSTLRwyQPwusFMoswQ2bY5TT3r
+	 dItrBjk3aGH1YoSg/6587vbpF5+sLRJDpE58ux73/OCpxHliMSlaqnEWgTCjy0SOwdvXt
+	 kRmsUzxv+0wyVu2GV/qa79G1avAzx2S2i9pcSlQx76d4Mom1jOFpciuH8Ajm8oYHV09hU
+	 qRLfnv2sMZW/fIc7/GsfQ0VtRw5zRmhfq6RxQ/lhkfc/H6hv2oHLPZm3sibXuM4zTe3yK
+	 01q4yf+evV1eUfkFqt2n3QGPNgSdsO6eWVAI89Iu+RC5fHyEws52bfghXyk5Vv5evKA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pY9QuHek;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 34BFF606A33C;
+	Tue, 22 Dec 2026 06:52:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34BFF606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BywkZl4x
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3bd18f1513fso4162491fa.1
-        for <linux-can@vger.kernel.org>; Mon, 21 Dec 2026 21:12:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797916320; cv=none;
-        d=google.com; s=arc-20260327;
-        b=OKvNqMdMjW2G2wbAM9uSMbvLV4jYt5GNDAQnLOgRnDkPfwQHNoZSym9+/LyZukZQuO
-         FRL3z6t3GqdwH6IPM29+t3bOSFWOmSZhr4Ws5vZl+WfYUcxP9K8spyv65FyYFAg5MKLq
-         V6fMSpVuNMZIT8RbHUQ/+y4/6YPrgnnCD+m+otcL2g8hK3dsaTAvLKnPqgWZAeszRX+G
-         /gBiiqnlY2xK1XhVXigrYwBLerNYIuYTmUUTuJ0RsvWeJ1owTY6HeCJYJlhoxytHqTS7
-         31IOMQAlxz8Kp4T36MGuc5na/9OGqbSSlsVqWeYFtYrdux+9TlNFAJF9LnXWDwFqRygJ
-         TyeQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=qAEtBeX8P+NuWYTbXnjrOnLHVGj2AFJcavI1H1IPtkQ=;
-        fh=e4mSLpYJ3lzMqJ28lrrTin6wcccnGnoyLitcTt4Y1f8=;
-        b=rAEyNs2EZ9jayFEnwwlOpRnvyD3xFyJBDsaguUblpXKeFv6bC8qPhMM7eZ64c/rBwu
-         /5ztEKg+59v/7+p9lHZlPqgAU5G6oRboaf5RFUxPnYmOuUojmtytPolrAhamYPEr1PJ3
-         /dm1/pVhtKAIG5rbAXsSovcA2WNuQZBRpqT6fFFutYKzVrlgsdDutxq3hCt/DzOV7S5X
-         kJoxwYN2ms4ahmtgohuaTiJMwBiW6hPujeICplx0VsJjMWcIFKB+xJOJtwgycHUGVaZM
-         MaZxHLO1ISB/6deZE4D3/WQ/WI4rThp8iAoGiwGcoUJjvLlmZDzYOsSvnrXkKdLQWSQk
-         1XNQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=pY9QuHek
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797916320; x=1798521120; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qAEtBeX8P+NuWYTbXnjrOnLHVGj2AFJcavI1H1IPtkQ=;
-        b=BywkZl4x8+GVUKDqVXwpkEbfJnSxqijA9RGC/RjxzD0qaA3+gevjU17UyDmfb6NTGh
-         kb4AqzFMCmXMO+mYqMt37adARXzza2l4PS2cTDXlqpE3nipWv76GtzdJTi+MApcZx9AR
-         ArX3ZoKbC5m/CqeFglXuP9n8PYnsn69DJX88qHtftgNIbvv0FuZ8RHC+6r4m7tTnjvaD
-         bYdpSk9TY/x9UBn9TzL5vYWPYimNUMsS3/O1zjWkF2I22sj3IGy8T9nW7x5YesRMmCy2
-         S5WxPmQNlc+SaEco5277zBX+T3cHMUKLTDZ5hkyS8vxTw4eYFbGdOtatCKfNKxHE3eZ0
-         YC3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797916320; x=1798521120;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qAEtBeX8P+NuWYTbXnjrOnLHVGj2AFJcavI1H1IPtkQ=;
-        b=f3jMcXYgtmwKPL2jXMtbwSKabududabbzmXrtHBsoUXZkwf9QcvP9+X1B6BEM2TcyN
-         H9zGfin0bQrCvlmAUe/8IMmX72RCPusdYcXYetvFP50FMtBJS7gxJUgh/m1uz3TJOLjy
-         GqWKdhB1llcLRfPnV3bq7jMAGbsyV7MWHS1bko71aE+3nxDd11mK/j5pJB6md+u379xn
-         o50wjU8SXQoTKbbgZHz6mqysuEdiRYdDzLt5fP7vZV7yJ0Zm3j3aqnl4wyyI9iRC/jxy
-         9SMX5rP8LTKgi1/DXMuhjyw3hgaicn3E4GOGiHg1szjPPrinra6IxeUoLGKdgPWe/q8f
-         P0Og==
-X-Forwarded-Encrypted: i=1; AL+hErEHpd25mI8pm5gS1IK89Sqva1aIdyrB6QEQJonRI07k4KFgnTqJi8JjRFGT5F87qpw0CTWCIId4FiM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGT/VTX3Mfjdim4eywYiZ+Z2vg8KchoAxH422mabVbeceIzVrqL
-	utJ5KbEaPgXEuNjXHN+Ux/uw0FYOtOEJJShR7B/kRlsWLDL0JniB4WI0sMNqpONFvEqv9o7WxC6
-	R/0gxOVD04SKPN5cnRHQVZaLZmZyK4oE=
-X-Gm-Gg: AZFdTZeeGQPSazaOnbnF0iQEMmaRDNkIV101V3cUdXcnUt8VZTI8n4Ik2fVjR3Bz6ZO
-	czUCwXyQYpQ6tNjV+SKALcnrrH4PdXj8fgV+oHV/woeyFzIG588oXfE3hqQlO1wgYmxdxbEa8TY
-	7pJN5kZK82EEVr5LsHYQJWSSrreBcaLYsomd0zyZYmZKUGA2sU30Es1fIXRs94uMzGSd8KKpGaz
-	P1zfZeB3b3orcZyNMHXpPCc7kCyDy9HM80ymanOfy16U289sEe+ZMuKZTyZZbgxrTINHZhHrvhv
-	bENhvNnelxr8C0NOxFQuHKSjtqNFHlUycsV3HPOi5cqL90QX37YG9BPcH1BVa7/IHW7U8Y1zvCq
-	csSMpZRzkLKncUaeazMBai6JDgpiVx3rA0jqeK4K8IGnU7JOWSBf1MsJ2jjac4roY1fFWDyxo/a
-	4cm7Piuuxd49FA0HAJ
-X-Received: by 2002:a05:6512:252c:b0:5c4:fead:5f31 with SMTP id
- 2adb3069b0e04-5c5a3cff5a6mr179791e87.28.1797916319606; Mon, 21 Dec 2026
- 21:11:59 -0800 (PST)
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=g/Td2PNpLrQSqIDVqqQSg
+	BcleENq/REJCvAkpB4D6Is=; b=pY9QuHek95Bwhzm+lFqurOcV3BCRHbGv2OEcO
+	mHFBeEQ0yWsOjBuKORuajhKlQBcSw+H88VyPbBOdzQl/eQ4+k7eT8Y9Qjuo7DqRS
+	cyUyqO8OmUw3cBjJZ4M6kSRhs4TdU6o1jujONMlB6qQm9N4UmTvn283uDkgfEfUu
+	iUs+tk=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgDXDxsjHiprl2mMAA--.49360S2;
+	Tue, 22 Dec 2026 14:52:19 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wBHTV0PHiprhIwdAQ--.15699S4;
+	Tue, 22 Dec 2026 14:52:18 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To:
+ Marc Kleine-Budde <mkl@pengutronix.de>, Vincent Mailhol <mailhol@kernel.org>
+Cc: linux-can@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] can: hi311x: fix deadlock in hi3110_open() error path
+Date: Tue, 22 Dec 2026 14:51:56 +0800
+Message-ID: <179792231620.288180.821799389767780036@whu.edu.cn>
+In-Reply-To: <179791186952.243262.14859141430025933332@whu.edu.cn>
+References: <179791186952.243262.14859141430025933332@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -104,62 +65,116 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com>
- <20261221-k3-flexcan-v2-3-1fbf9acd43e6@gmail.com> <20261221105315-GKA342804@kernel.org>
- <CAAYdFTckfJZfJuduRduNd+iZ9qB9ePZc+XvSVQDFKFiJkGe-AQ@mail.gmail.com> <20261221-orthodox-stirring-mammoth-e0e648-mkl@pengutronix.de>
-In-Reply-To: <20261221-orthodox-stirring-mammoth-e0e648-mkl@pengutronix.de>
-From: shun peng <pengshun2007@gmail.com>
-Date: Tue, 22 Dec 2026 13:11:20 +0800
-X-Gm-Features: Aa3M54r7z4gWA3am8F3TQHOiE9JOBihvwYgmkH3RfRKalNTEYYboG7sO3SA5gMM
-Message-ID: <CAAYdFTeMwBXj0Fz23qZNv8kDfGKMGR-tZLa03og=_2WzsVe-KQ@mail.gmail.com>
-Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP CAN controllers
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Yixun Lan <dlan@kernel.org>, Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, Liu Changjie <liucj1228@outlook.com>
-Content-Type: text/plain; charset="UTF-8"
+X-CM-TRANSID:Bw4BCgDXDxsjHiprl2mMAA--.49360S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxWF4DtrWfKr18tr1fJF1UJrb_yoW5CF47pa
+	y7tryjqFWkWr40ka18Xw4kZFn5Xa18WFy7WFyvgryxA34YkrsYgFWFvrWSqr43GFWUZa1j
+	gFWDXFZ5Wr4DZa7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvFb7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xSY4AK6svPMxAIw28IcxkI7VAK
+	I48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
+	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1D
+	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I
+	0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8
+	Jr0_Cr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvj
+	xU18nYUUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgUJCGspRzUftwAAse
 
-Hi Marc, hi Changjie,
+hi3110_open() acquires priv->hi3110_lock before calling
+request_threaded_irq(). If an interrupt fires before open completes and
+hi3110_hw_reset(), hi3110_setup(), or hi3110_set_normal_mode() then
+fails, the out_free_irq error path calls free_irq() while still holding
+priv->hi3110_lock. Meanwhile, hi3110_can_ist() blocks trying to acquire
+priv->hi3110_lock, so free_irq() waits indefinitely for the IRQ thread
+to finish.
 
-> Please discuss with Liu Changjie why they chose the fsl,clk-source
-> setting.
+Move request_threaded_irq() after hi3110_set_normal_mode() so no IRQ
+needs to be freed on initialization failure, and disable CTRL1/INTE and
+clear latched INTF flags (matching hi3110_stop()) before sleeping the
+chip if hi3110_set_normal_mode() or request_threaded_irq() fails.
 
-Changjie, your K1 DTS patch sets fsl,clk-source to 0, while the driver
-defaults to 1. Was there a particular reason for choosing 0?
+Found by code inspection and compile-tested only (no HI-311x hardware
+available).
 
-I saw that you tested K1 against a USBCANFD-200U on a real bus. Was
-that with fsl,clk-source = 0, and did you also try 1?
+Fixes: 57e83fb9b746 ("can: hi311x: Add Holt HI-311x CAN driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Changes in v2:
+- Move request_threaded_irq() after hi3110_set_normal_mode() instead of
+  deferring free_irq() after mutex_unlock(), avoiding a potential
+  level-triggered IRQ storm if hi3110_set_normal_mode() fails.
+- Disable CTRL1 and INTE, read INTF to clear latched interrupt flags,
+  and reset priv->can.state to CAN_STATE_STOPPED on failure after
+  hi3110_set_normal_mode().
 
-> Note: with loopback only testing you'll not find most of the clocking
-> problems, as you don't have an external reference to check if your clock
-> is correct.
+ drivers/net/can/spi/hi311x.c | 30 +++++++++++++++++-------------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
 
-Good point. I also measured the FlexCAN TIMER against ktime on K3
-and got essentially the same rates with either CLKSRC setting.
-I only have remote access to the K3 board, so I haven't been able
-to verify the actual bitrate on an external bus yet.
+diff --git a/drivers/net/can/spi/hi311x.c b/drivers/net/can/spi/hi311x.c
+index ae90e6716de5..99696c222cc9 100644
+--- a/drivers/net/can/spi/hi311x.c
++++ b/drivers/net/can/spi/hi311x.c
+@@ -762,34 +762,38 @@ static int hi3110_open(struct net_device *net)
+ 	priv->tx_skb = NULL;
+ 	priv->tx_busy = false;
+ 
+-	ret = request_threaded_irq(spi->irq, NULL, hi3110_can_ist,
+-				   flags, DEVICE_NAME, priv);
+-	if (ret) {
+-		dev_err(&spi->dev, "failed to acquire irq %d\n", spi->irq);
+-		goto out_close;
+-	}
+-
+ 	ret = hi3110_hw_reset(spi);
+ 	if (ret)
+-		goto out_free_irq;
++		goto out_sleep;
+ 
+ 	ret = hi3110_setup(net);
+ 	if (ret)
+-		goto out_free_irq;
++		goto out_sleep;
+ 
+ 	ret = hi3110_set_normal_mode(spi);
+ 	if (ret)
+-		goto out_free_irq;
++		goto out_disable_int;
++
++	ret = request_threaded_irq(spi->irq, NULL, hi3110_can_ist,
++				   flags, DEVICE_NAME, priv);
++	if (ret) {
++		dev_err(&spi->dev, "failed to acquire irq %d\n", spi->irq);
++		goto out_disable_int;
++	}
+ 
+ 	netif_wake_queue(net);
+ 	mutex_unlock(&priv->hi3110_lock);
+ 
+ 	return 0;
+ 
+- out_free_irq:
+-	free_irq(spi->irq, priv);
++ out_disable_int:
++	/* Disable transmit, interrupts and clear flags */
++	hi3110_write(spi, HI3110_WRITE_CTRL1, 0x0);
++	hi3110_write(spi, HI3110_WRITE_INTE, 0x0);
++	hi3110_read(spi, HI3110_READ_INTF);
++	priv->can.state = CAN_STATE_STOPPED;
++ out_sleep:
+ 	hi3110_hw_sleep(spi);
+- out_close:
+ 	hi3110_power_enable(priv->transceiver, 0);
+  out_close_candev:
+ 	close_candev(net);
 
-One more question about K1. I noticed that the K1 manual lists
-two CAN interrupts for the AP:
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
 
-    sys_int_ap[16]    CAN_0_INT
-    sys_int_ap[17]    CAN_1_INT
-
-But the address map shows only one AP CAN controller, and your DTS
-patch uses only IRQ 16. The RCPU interrupt table has can0_int0 and
-can0_int1, so I wonder if IRQ 17 is actually wired to CAN0_INT1.
-
-On K3, each controller has two interrupts. In my tests on CAN0,
-normal traffic goes to INT0, while TX warning, bus errors and
-bus-off go to INT1. With only INT0 in the DT, the controller went
-bus-off while Linux still reported ERROR-ACTIVE.
-
-Do you know what IRQ 17 is used for, or have you had a chance to
-test error handling on K1?
-
-Thanks,
-Peng Shun
