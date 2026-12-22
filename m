@@ -1,41 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797972897;
-	b=jggc77XJrJPzqbh4NXZXMb9jXefuwj99jk4OJ+SfUI50vqOy/U7gw2axJ0eU8BJtGlrS
-	 8S2JLWOd29D6cv+tGZHowWZ9HkQ+WlY9FVaGV0yCbQwX6/SEFuQQMBe3jyGG65t2JlJsD
-	 +hlYbIUZgNUQcfqE4w1XXiT3Msst/eIrkKLZIE7s9rghe/DKIeULwGMe9b52b+KUSZr0x
-	 RoOXukYX9v61y/m7DUVZ0mgvTHNemt6X0FYpQyfv2tmKSAn3yCvnnC10uoFSBdY+cVAXj
-	 a8Kjz1jyKpJIlZgUnZBJdvjmWyo9/1+m/RH5Pvuejb3MeO6ClpzS8KMtOqk5JBpRsJw==
+	b=Bw6WiZS+6i7f4nEtKa49mWO1hMwxniklTjol9lj5Vmt/WCm7/bGJ/dbAsPw2nG4ZEKLW
+	 42Jr+7XeCZuF+MioB6yR3ClPZhDnE8bXGo4pUxLtE5T9mp8N27MBXE9frmz9fz+635TlR
+	 f7hYLy/M7nzlpCqpclyrujezJsIw2bRrYIhac/yI2o2HPQLBQIFNtajRf9LUqugmW31Jl
+	 KARsFoucC4FmVIJQDPRP/5hKFP5ByiZyCjYiRu54WkQfMDSCh/7mAOnDqNCGsaoqw2ABJ
+	 dsqTpDfnJo76P02TfVz8I5abF+CdQzWzNdYfOoOAOMtsvCTcb0Qyt+IZtw2J9rtvVnA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797972897;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=GjHGpa9P31Z59zYNdn/XLp1qb2673k85qDGsYNRu9Yk=;
-	b=jGp/Ar0hK9e6AmhLz23MStkaDHWZ/ByEvacDJL23TR+fBgVj2Rym/hRV1/0SgPDY1i+z
-	 bdJsS/PjyAUqoJXGBqDudpWb2j22izIPc8uRfLU4EMRZDnkn0lGtLVuG0D/LFtngGTCrs
-	 YG/c3lZvwmf3QmWoOUg5dg4axDtw1d1PWEqUvI1ylrA5lg0Us6x0o6ciRu1DDJR99kYx/
-	 6F82ugFjR4Ufu+PyhTL4Rl639H68Gyprvg7DncZcn0CYp44+W95nDvNoUzsc82UUXYS59
-	 KF/+OT2T9RALytOoiPZoK3AMvyXmds8zuP/qCIGDP1pZu8C7R1GW6DE4rsmObwCxYkw==
+	bh=8PSB6n7hsCAbMKNwy5cIil2N1SAtYOc1rYJBN8NmWpg=;
+	b=RckaqjACKCRMJJVrR6cEUAqWiGg+T7R7uK4ifex2dx4dLhMHFmBZ/l6Rgd1V15L8meHZ
+	 0FOPfKvQ+gqEVP9Jw3jcT6FDDbgQVG7+YhY9a2Kumhlf6nRFr7EyJQ74ITKTzoXPFdzqT
+	 HhEKF3I3RKMkNEcgSP0vHdFIlofUBWSbZF5lqRcdyFWpR26Wv2kJ3jUWUouVN+UsbajfQ
+	 W87mDxe/pIkWwjI5ByddkDLiC27ndR3MnyLonISwsoLWPhK053qqkjzDuImqaduqC1Two
+	 ZEOMlQzB9PjxkvM9RrGcaYLJhWCqKcG5cNFOcbZbIlQUvHYDXhAkipEg7b6ibQH4Xtw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=E2MLk5zn;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MpNTexYl;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7DBF606A33D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE563606A33B;
 	Tue, 22 Dec 2026 20:54:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7DBF606A33D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE563606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=E2MLk5zn
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MpNTexYl
 Received: from dude04.red.stw.pengutronix.de (dude04.red.stw.4.pengutronix.de [10.17.1.12])
 	(Authenticated sender: relay-from-dude04.red.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 1BD6C205CB6;
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 04C90201A2A;
 	Tue, 22 Dec 2026 21:54:51 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1797972891;
@@ -43,19 +43,19 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=GjHGpa9P31Z59zYNdn/XLp1qb2673k85qDGsYNRu9Yk=;
-	b=E2MLk5znh1Joe7A8YGFoytyHcI4w3I7vbKQRn9ThqJlT++p2PINYzoyYoS8/V2uPwbuFb1
-	JTn9H20uz0LIDO+YcHaABwvCtFidhy3LhJOO01S6KRGlChvPFn8SUpf2wU/hdtaj4R8oBV
-	f5PAbs6gJBh9V2fOhAj/pRqAfLqfo9acxRzkRrSniH51bX/GuZVS7k6STeBGL6DdmpUl/b
-	aKxAMR23oRZ39RQGHfvrStFSfiH2fJyFRIi1jVU6aEa1/seZchw8iHFFLOgwitpCwRQsJ7
-	qgZNFQZujiKhvBQA0K+kfoCvXcpkZAkWbjriZ68qTKXuwMPmI/zJRheOKYRf6w==
+	bh=8PSB6n7hsCAbMKNwy5cIil2N1SAtYOc1rYJBN8NmWpg=;
+	b=MpNTexYloVIyITvGJxiZq2IJj7+4ZBnSdMeRFpkASnP9nQIZ8U/a+PMwskg8clhR7ll0P/
+	uD/GGkNfTDp5hxTC3KmdPT/S6bcVXhq45vUqgBxMPvxzMwBVoNcGx7Q5IPejcxhALeQq0e
+	/YyRM99/uJduhle5hvLYjxFQOKjE4WOE0S8FcGDPRqUotjvi8kyCi7n0IuDeHXU2IYG7Kz
+	eHSu1LZbqIRBnMiqxUWnDkOx8KsLHCR/+KUhcbyEpWCMR8VFlExcSytvlXdgflTp9VGBOQ
+	H0pDKbJ2HStquja6YVO78oXJsDteH71/G/N8KYLTLMPBt59ehn14XPaKl0p93Q==
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797972891; a=rsa-sha256;
 	cv=none;
-	b=ffkSMny7QBXgPxw8VOqpg3txmJBXIk8k+a9arzfXPglk7hD7UFN6PXbHQCzeK6EqHVWIWv
-	xCKYp1LfGUNGEiR8DAbuPPJFWqErXfFtMpnMRM0EPW78r3uivRBMLqG7C24z8VHPLYPilo
-	ovvpbTuWiPpzOb45JHpavnkb9I2r+xAY+TcqE7IaWiBWmFJ6ZevVhAiFROORJrYwN3X3v2
-	Ciq9ySGduYGn02zucrgCvZMZzGb7IuyaqsKg0F2LFaJnSULshDtMnYNGUzY+LI5LlvM+VO
-	y6WKhrTdqThRVrjw4mITaXVLmQixh93/ooFoCY7A3hB1TmEjPt0yqeaYDl9iyQ==
+	b=f1hwnbdMdnZC5rwoNWE8gpy3R8xiBGB6XHwk5H+B4elb/M0haQGdUJqsFpszyl6PjAAXur
+	1LMyYKiup7GaI8VrUtvRkja0uN3T52iyKGWkSfwZ5zwVdLC4kNNXuJXjeQsNEIU23WeTNB
+	6od2c1n9BcTVMvAiES5O4TDFj733TCuez+0pTeT3OcXwGk0iv2dSkUXbwgEaZP+4Dv90G7
+	dHbaLmTaXqGy16p6vXnjszPvrjvdT54jDkOpTfIIsHue+ko+H1qdOHgpviGQenhnwbNLRX
+	TgOI8Gnepa+OYFNhky7ixaZjmsfQpeA+WQRrxnwIT1bHk1gtsqhyzF29Tsc2jQ==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-dude04.red.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
@@ -65,18 +65,18 @@ ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=GjHGpa9P31Z59zYNdn/XLp1qb2673k85qDGsYNRu9Yk=;
-	b=Y5ZYmZgXXalkMVMMgEXF6YGWRrGoXsXOySUkNvOU3qKFIvWp5JSIXZLLzReqd0iWw6kHCG
-	1g6omNPhKWN/0R+RFwf6Xymwg4MVpag/gOzT16Qyt3IqY1WkTABoJXQEuzzUWGYFLxhORx
-	htQEEPqYMftQBjXWICjLG39SbStdH1cbowOCiVk7TDhfBRRwBsEwxMwOwgiX5FvJC8Sww+
-	UA0867RPgIOVtwU++m+kQ8u+qkrR5lULv/O17IA22RIYAOnLQ07cAYQuAy4YdEq2I3lV2N
-	wFcBXOqpu0Mjm8jFpwW68xR8TFbnD/k3OuBKBa+e+gCJMJXMiRVn9t9LvTWYOw==
+	bh=8PSB6n7hsCAbMKNwy5cIil2N1SAtYOc1rYJBN8NmWpg=;
+	b=N4XWtvytdv/4BPTN/wsMXZ9uYGLCYrtqZVDVOghqIHsbW+7GCljGGMzBPdTCs/Z7BiNAFR
+	bmHDcf+pFfxuM1LADNMYeqTRTIn0ASSPiVuQL4Gr9WZTvLK8Qx4WnYfz9eLocU78NZsHyR
+	cTiEIvksxNtliMcNpINlNkShbVQS3MTCsFhfHAjdVqJp6tWKHi+nWcoNbWVHGSgUK3uyP3
+	nG7pA+sgvrswRtI1fOiA3wFPDGlONmT2wtEdUYak0fle+VZ9l7bip2tm7YDdEB8/kuRbi7
+	DiLxtCKmIANQjA53Ia3CSKpneRAEGP5CVR9ma8Z7qOXzw7jLaKd55kQJe9XyQA==
 Received: by dude04.red.stw.pengutronix.de (Postfix, from userid 1058)
-	id BC4D2382083; Tue, 22 Dec 2026 21:54:46 +0100 (CET)
+	id B52CA381C69; Tue, 22 Dec 2026 21:54:46 +0100 (CET)
 From: Oleksij Rempel <o.rempel@pengutronix.de>
-Date: Tue, 22 Dec 2026 21:54:53 +0100
-Subject: [PATCH can-next v2 10/14] can: j1939: transport: honour the packet
- count of an ETP DPO
+Date: Tue, 22 Dec 2026 21:54:49 +0100
+Subject: [PATCH can-next v2 06/14] can: j1939: transport: do not complete a
+ receive session before the data
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -88,7 +88,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-10-e3a5f622780f@pengutronix.de>
+Message-Id: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-6-e3a5f622780f@pengutronix.de>
 References: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f@pengutronix.de>
 In-Reply-To: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f@pengutronix.de>
 To: Marc Kleine-Budde <mkl@pengutronix.de>, 
@@ -99,47 +99,54 @@ Cc: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>,
  kernel@pengutronix.de, Oleksij Rempel <o.rempel@pengutronix.de>
 X-Mailer: b4 0.14.2
 
-End the receive block after the packets that an ETP.CM_DPO announces,
-when it announces fewer than the last ETP.CM_CTS allowed.
+Ignore an EOMA while a receiving session has fewer packets than
+announced.
 
-ISO 11783-3:2014, section 5.11.4.1, NOTE 4 allows such a DPO, and the
-receiver has to accept the shorter block. j1939_xtp_rx_dpo_one() ignored
-the count. The kernel then waited for the rest of the block while the
-originator waited for the next CTS, and the session ended with an abort
-after the T1 timeout.
+j1939_xtp_rx_eoma_one() completes a receiving session on any EOMA, even
+when no data packet has arrived. The kernel sends its EOMA only after
+all packets have arrived (j1939_xtp_txnext_receiver()), and it receives
+that EOMA back as a loopback frame. A bus frame with a local source
+address takes the same path, because j1939_can_recv() sets
+J1939_ECU_LOCAL_SRC for it.
+
+A peer can send an ETP.CM_RTS and then an EOMA with a local source
+address. A socket then receives a message of the announced size that no
+node sent. The data is zeros, because commit eb96c5890792 ("can: j1939:
+transport: j1939_session_fresh_new(): initialize receive buffer")
+initializes the receive buffer.
 
 Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
 Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
 ---
 Changes in v2:
-- Take the DPO under the session lock from patch 1 (sashiko).
-- Patch 8 now checks the offset, so the block end stays above the
-  received packets (sashiko).
+- Check the packet count under the session lock from patch 1 (sashiko).
 ---
- net/can/j1939/transport.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ net/can/j1939/transport.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-index abf01db7a7da1fab91351ac1a75cd65d6337db00..4d4e964617d7bdbcbaa7d8f7b84ee168467dde5e 100644
+index d8692756329a9c1781776ea6e4a6c133066b1265..f70f70a1e1f93133ec7e8933920a99f401246d92 100644
 --- a/net/can/j1939/transport.c
 +++ b/net/can/j1939/transport.c
-@@ -1992,6 +1992,16 @@ static void j1939_xtp_rx_dpo_one(struct j1939_session *session,
- 	/* transmitted without problems */
- 	session->pkt.dpo = dpo;
- 	session->last_cmd = dat[0];
-+
-+	/* The originator may send fewer packets than the CTS allowed. The
-+	 * DPO offset is one less than the next packet number in the CTS,
-+	 * and the DPO count says how many packets follow. End the block
-+	 * after them, so the next CTS is not held back by packets that
-+	 * will not come (ISO 11783-3:2014, 5.11.4.1, NOTE 4).
-+	 */
-+	if (!session->transmission && dat[1] &&
-+	    dpo + dat[1] < session->pkt.last)
-+		session->pkt.last = dpo + dat[1];
- 	j1939_tp_set_rxtimeout(session, 750);
+@@ -1518,6 +1518,18 @@ j1939_xtp_rx_eoma_one(struct j1939_session *session, struct sk_buff *skb)
  
- 	if (!session->transmission)
+ 	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
+ 
++	/* The kernel sends its own EOMA only after every packet has
++	 * arrived (j1939_xtp_txnext_receiver()). A receiving session
++	 * completes on the loopback copy of it, but a bus frame with a
++	 * local source address also reaches this code.
++	 */
++	if (!session->transmission && session->pkt.rx < session->pkt.total) {
++		netdev_warn_once(session->priv->ndev, "%s: 0x%p: EOMA after %u of %u packets, ignored\n",
++				 __func__, session, session->pkt.rx,
++				 session->pkt.total);
++		goto out_unlock;
++	}
++
+ 	session->pkt.tx_acked = session->pkt.total;
+ 	j1939_session_timers_cancel_locked(session);
+ 	/* transmitted without problems */
 
 -- 
 2.47.3
