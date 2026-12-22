@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797937034;
-	b=xA9DrqWKZkkWMY+7p8rUBK9cu15fKTVTIDqGzrBFRxGtk5mzIj4ZlRXJFP2CAVXMPGmK
-	 V7lq6wQf8tEbc9XeHGeCgPsGCvm/20T7UxN2CtcYXjkYkBA2R3UxsM3npZnKdtib2hBYC
-	 OlOPCzMKzXzFMy8S1+4LpKiv+Voq4h2M/DXUG5EQDPhp5gS1VXEBSBJCPnufE9R/SM2W8
-	 M7TF5gKEvLPI38ZwNxPYsON/QQ/sLTti43cxNzU4fdJ4EImKXqLZXTCXRRpqk9jDD9UIp
-	 1ShGjZjZlTWxtlapo94+AJ7Pu8lsrfJnHSUT2UI8jICF6GDxK9QMYcI/gVOxB4c5QVw==
+	t=1797937035;
+	b=5PWeDWCrUa+Dvb2iprFcgmMIKl2xL//n/a7SnvWIC6bDOln6MradI4mzxYdSFu1llB7d
+	 DfDaNgDozs6vMY4GrWZW1Go7hmteGUmWvpXYjuG0oKM/p4yqVV7DcTzdc+CUSezBW0XtT
+	 Em7ZGBnz0bL+tHUD4AwjeZWEq0sFXSNDZmKgXSTXHYMEQwzk9TNJIN6h4RXAwMXp2yBWx
+	 KYZiJO82oNjMHmYg/dZB95nFGv4lBklroXDmh0PpfKYspzHV6SzVPJKeAsZ2nPKTxt8S8
+	 okpb13uCmW2VCdcI3KTdF2lzxnSmyvc7/ahK8aM7EmRTxtCdmXMzEyNMUOucb3XolPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797937034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797937035;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+eHB02GMI2u59dDuUPrDLy5bdlaJL7MWlqXnXL7E6wQ=;
-	b=4N5Gsx6OabwEhAkN9FRX5xs3ROv/iA0UyNj395l8gRatMVhBL0NQrGUtHvCvsynmWq4D
-	 2uPCoaxTms7ui4RT/nTmsn+noD6DOdTM3qJoGIV2vcOtfjtnQkQQotvy/iQrTH+hQrGb3
-	 gQwQqhylCaom0exdadu2xkGgdy7jX8L4hOU/GuldDlonlRDJNqO+/WTdJoTEdzYkHiTZu
-	 1NgM41/hbaZNMi5a6twILiGmwgGx3msmJLIxza+KOdMe+KDiZ/jTatNqddzyM0JRKU5Jc
-	 BtNwDn+w17Dlb7bsw9LVQGdo7PXM9a4Kv8jC4ZD8Hk91ihjE6ZZrIALmaEdq8lN8fHg==
+	bh=wOQoqEOURe2TUzwmE81Larlww8fZCi/C0mmqQ2romQM=;
+	b=vFrtYM7C77OfQMkmQAf3gJ+W0hcDH9Lc/KHscg3ia1hVra4/Wcp6DqDpSnnICbZR8u4N
+	 pV6ksTjbxcYi3nJildUC2jxMD2vB4SvH9/apga4260aJIXDBpFtbinjLLQUbmPzAdX4Jk
+	 oxEIUPiFRxzUi6z1xsn0gFIjzalNITYpeGmAvC4UH2do2uqVLXt+0fqpAhbdjMVIrN1x8
+	 NEdG0cYpy5T33mjkIEVMjOg7HjbYh06AcxciGfO51tGEkryywP4rny6JIOMPdybHRXBW4
+	 i0ZWJKAMrtMHTLyZfE79AmirCAJ0WQzkWdFHmb3Yr5Qh7NmWBcTP3U8VCOvxU9jMEXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iuPxAjM4;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UERDuCX1;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0EF606A31A
-	for <linux-can@vger.kernel.org>; Tue, 22 Dec 2026 10:57:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF0EF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 277A8606A334
+	for <linux-can@vger.kernel.org>; Tue, 22 Dec 2026 10:57:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 277A8606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iuPxAjM4
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4efa7b71a17so492912f8f.2
-        for <linux-can@vger.kernel.org>; Tue, 22 Dec 2026 02:57:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UERDuCX1
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4efce28383aso391856f8f.1
+        for <linux-can@vger.kernel.org>; Tue, 22 Dec 2026 02:57:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797937032; x=1798541832; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797937033; x=1798541833; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+eHB02GMI2u59dDuUPrDLy5bdlaJL7MWlqXnXL7E6wQ=;
-        b=iuPxAjM4NAx/OMVIaIMbBv5xSLLp+Am4c3r4jPR9JjWqy3XvpTtEivrjBIXMt2eJzd
-         3fKWcJ0xneEkqIS4Ks+gunyLWwuMUHxB5R1PDmYN8snBOpxyQ2lXEA90yDy9ZcxlMvGk
-         7K2EUD0D6iO8QAbA8EHrSsC/WyMWQj2Pmqz0E4tnd7kdwB4YYwHM2rmY3yi5IZHxg4Cn
-         /S7cvtlyztVbj5rzMwv9JmlIAVDtxKbVDl2YcH9QNEg77KzPjwZDkM6kiXtyljdyFr+7
-         LmB3hsiLAdWt28lZecom9iXWkRa+hkTVC2NDvj89VExSTyPjNYl5IrRb1JjUNoPSa1+V
-         ngzQ==
+        bh=wOQoqEOURe2TUzwmE81Larlww8fZCi/C0mmqQ2romQM=;
+        b=UERDuCX1FXf9na14uEky4aoO6RXYfoEX8X2GIOsrxSmFb5aW0BttS8hZjJdtjFejif
+         wmWNYjM4XwEptLVmjCWbKZQDLK8R+LCTjbv53lrJnxOYBh/i8o/MAxKP04DjxRPk4sKI
+         62pFtvrjQBqp32n0gqC8hW7WKwaihf4J7AMV2vQN6JlbU/5hz4r0csdsK/CQ3mSdwQ93
+         RuSZ4YbXmpwLTtvywKu4Fy88Z7wV/wvBr/16FmU5lWQWvhFZHcFJTa2rkBMlsYDgGxBq
+         2AL5uwRQHEBZ/7qYZ0pDZ0VOK3wtPrWkxSKKRhKLe/zeCFatFGajO9+cUqbwZ0Ijd2q/
+         Cj2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797937032; x=1798541832;
+        d=1e100.net; s=20260707; t=1797937033; x=1798541833;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+eHB02GMI2u59dDuUPrDLy5bdlaJL7MWlqXnXL7E6wQ=;
-        b=nlAka3fOk8NVYnjvsIPqyI0GsCGxCodO94tRtKy6nOYdVtNoC7bh1tTGWVx3lYa6wW
-         /oKk5biExZ6g/APSo74Ok49MptQMj7BF/IHim/lN5vQbGIGnnzqddo38qP88t7krk8qN
-         62Gz4AajCAbx4Ez0V3gDUSzIaiGqMrp4OOBmDnIM/cIc9oQDIWyd5y33czeGRy74Zl99
-         Z85lWs6tOM0051vLMG+KQx/D2mPzjAgyoAqSFM2hLw8ewCJB0tIPkz4BZ5wOrwwlwA1M
-         pIY8vEDBQwQcfSwl8/fJ6ykQofNSLPAXTdL9/kGyL0nNN/FezJqgnDO/C6ijbYIhRRgZ
-         w4yA==
-X-Forwarded-Encrypted: i=1; AL+hErFowldmFmx2Z16Z+wpiMr3wkmhzZ9dQnOQErIGS02Q1vjnC69799tcsloKkKdLj6ARdN/6QZ5OYCRM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGYhIBLga5y7RBonO4NNBbTpLjXrYyhyA9iuz2Pl7FGTsSYPvGs
-	9g66sItEknGEqPvtmBDRnlV1p9g/jAGT+Uax9D0fTYskXiOiMv4XW7nI
-X-Gm-Gg: AZFdTZeIQKmgpbFQJBXjPEKblkCcIEi/gVvLqxsczSHekzoC+EtUFQ6sZNukoujsNlO
-	y+/pTWrrKaCXYuISlmAUWGQbvoER9Jl130MfN1XJNXHPOAfVuW0i1UtwrqIHvAcBIE8WiY4/v7e
-	jas74y0c0X2ut07kj5gEc7mgrXLQq8HPQo5zsVnO+bkbXzhPDwAI1X7vgUHXeQdxOjZo9ScE8oL
-	3q7UDRr3PM4ZnmQ2PnjYGxVZYOa+shq/3+kXIc2uC2EijjU1/48lRINHVPSvwYVfhZEV8fDjODr
-	dFDaqApzccJrwqMXzPvOiqSF9uDuLhcp0XzUfrQIOA9NNyx3NsgHtD3JL84oFTtV3TP3IgMzW9p
-	OgdCiG8j+RpQtTogsjZf8LI4B2wyk9r8t0IN2KURlC5l1pfqTRJ59FzQ2dCrRfFT1HMPwihNgbv
-	resmMf/9/UmMz6opfWgPZ5QlSqWJV9Qxdx46B/F89FHuXmqVEf/U4ez/yNTpA0YfqTbo+XCE3r8
-	vBG9xrxoaKUwpELXLYHcizE2Ckpx9Ey2W/zNgZmnBc1n2JQwjtu6t4J2huZFGHvAY6f1//Fr0zh
-	AVFrxQstSxOBU/wUt2zN4a2UF/k5YTxwewydg0T+hkeTZjcLIRRxaY6jRynz12tq/5eVEkwfOXr
-	Fe4yOfysNkqAH6INlvA==
-X-Received: by 2002:a05:6000:611:b0:4ef:fae8:75ca with SMTP id ffacd0b85a97d-4f00e1d9813mr2936278f8f.56.1797937032062;
-        Tue, 22 Dec 2026 02:57:12 -0800 (PST)
+        bh=wOQoqEOURe2TUzwmE81Larlww8fZCi/C0mmqQ2romQM=;
+        b=W8ojPT+evJMHftjkHr99KHGl40fqol/qoJr1kLTlBr6bdxn/wvX+sc7l5Lis5w4Gb9
+         SwvF5u3BYJ1scaciu+8bBbBZLRKwi00/mqMH220Nlryozn890er4Z2vyJAt/fRo5bBZ4
+         v11Ia6ZG1+KwhpIUO52G6We9Mz3hT95wA0whNkr5Qu7qtAoQb29aiaKzp6uNon2ZfG4F
+         b8d6YEsUoObgH2uVqm15Lbxx9Yt5jytrgNpuq9pS6Tc4gBFn9aiMm0EQhQs7hbtm/Zn1
+         iip+qNQw330AV3ScGYrsBVVq4NWqTnh6h68g6cUvoOBPxxZVxlg6diPNLOuqjA3jJuXb
+         Prrg==
+X-Forwarded-Encrypted: i=1; AL+hErHAL5NDhI3g11AH5xPyZkz1TEiaYQEUEqVdxq+jTKMvXsZLUoWPTd/oNxGO1+fbFwQPaWWjn1b6osM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0IeYF2gdU9a6uz03l/3nuJ9iLm/WImWF34YLOLyOSjqS9PRmP
+	L692p6zBkeMxMCg9QFkoStlAmloMkWAGhZ7OTI80Q/utpjNedsiUrVoY
+X-Gm-Gg: AZFdTZedjboAY2h2YwXUCyVEh+YrEN0PS++WoklpNSK/fCL8Y4+P+NiFZLVU/24HFbX
+	XDk44wpNtJASto4RbKYxioy7rYLiR2LCl29eg/4zOOBdqvj8HdQOp7Uri5/DrCfBgYQYYoYGbJ0
+	bgAYdZy6QxK/fGH6guyWG7Ed0SFDiBns8u8VQv6J08Jp7uJupW1V5ARGaV9gbxZsZ4yQ3ybvk8y
+	Mf2tepBuK9ehoIBzwbrTN5S8nab8YlCE+VL0axapXhethuB2S+yLedmiA+M5Q4AZlNTx981TvNQ
+	ajPWKUPRXoE8M9JQJl//IgQ9wBv/w8xFLc04OItof8ceBxZ911cJYZiIyGkl5kEYQZDuau2hELq
+	e5LBdczP/Rkmkwq/nBR28tBRlft+iEcSRaDUs8eqnKViei85OED5KE1GoHKbaYwnkpmHbn8X/zb
+	UHedMb8mfwaaEfXGFrn3AIIJ2CnkGfE+tTIOaj8REdAo2S4FRa05CUXFapiyggDuSWhkM3L2jkW
+	QJRbSZM0LS3ijaZdO0WPOuPtmcc5nolSxrwvJlyq4bWmkujZUIjmbH9wcslJa5tFQLlj7q1O8GS
+	kH951JsB8AUt/flj90DsN663hdEPdcFECOusXU4adgKoaQxONC+DR8sxrwLbUq0M21FGq0jO
+X-Received: by 2002:a05:6000:2005:b0:4e4:5e8c:5270 with SMTP id ffacd0b85a97d-4f00deefe33mr3046619f8f.45.1797937033506;
+        Tue, 22 Dec 2026 02:57:13 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff9fd21dasm5443184f8f.47.2026.12.22.02.57.10
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff9fd21dasm5443184f8f.47.2026.12.22.02.57.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 02:57:11 -0800 (PST)
+        Tue, 22 Dec 2026 02:57:13 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Marc Kleine-Budde <mkl@pengutronix.de>,
 	Vincent Mailhol <mailhol@kernel.org>
@@ -89,9 +88,9 @@ Cc: Chen-Yu Tsai <wens@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
 	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH can-next v4 1/2] can: dev: export can_flush_echo_skb()
-Date: Tue, 22 Dec 2026 11:57:07 +0100
-Message-ID: <20261222105708.1119102-2-angelo.compagnucci@gmail.com>
+Subject: [PATCH can-next v4 2/2] can: sun4i_can: add system suspend and resume
+Date: Tue, 22 Dec 2026 11:57:08 +0100
+Message-ID: <20261222105708.1119102-3-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222105708.1119102-1-angelo.compagnucci@gmail.com>
 References: <20261222105708.1119102-1-angelo.compagnucci@gmail.com>
@@ -106,60 +105,192 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-can_flush_echo_skb() frees all the echo skbs and counts them as
-dropped. Only the CAN core uses it now.
+The driver has no PM callbacks. If the interface is up during a system
+suspend, the controller stays on the bus and keeps acknowledging
+frames, and nothing stops the network queue.
 
-Export it, so a driver can use it too. The next user is the sun4i_can
-driver: on suspend, it drops the frame still waiting in its TX buffer.
+Add suspend and resume callbacks. On suspend:
+- disable the IRQ and cancel a pending bus-off restart;
+- detach the device and wait for a running xmit to end;
+- cancel a pending TX request. Reset mode keeps it, and the controller
+  would send the frame again on resume. The A10 and A20 have no reset
+  line to clear it;
+- put the controller in reset mode, so it leaves the bus;
+- drop the frame still waiting in the TX buffer, and count it as
+  dropped;
+- gate the clock and assert the reset, as close does. The reset also
+  clears the error counters.
 
-Add its kernel-doc too, with the rules for the caller.
+On resume, release the reset, enable the clock and start the
+controller again with the same bit timing. The clock and the reset are
+set again on resume, because the CCU doesn't restore them after a
+hibernation.
+
+A controller that was bus-off starts again too, and gets its carrier
+back, as the other CAN drivers do on resume. If the controller doesn't
+start, it stays in reset mode with the queue stopped, until the
+interface goes down and up.
+
+An interface that is down is left alone: it is already off.
 
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
 Changes v3 -> v4:
-- add the kernel-doc of the function (Sashiko review)
+- start the controller again on resume, also after a bus-off, and give
+  it back its carrier, as flexcan, rcar_can and bxcan do on resume
+- gate the clock and assert the reset during the sleep, as close does:
+  the CCU doesn't restore them after a hibernation. The error counters
+  read 0 in the meantime (Sashiko review)
+- abort a pending TX request before reset mode: without a reset line
+  (A10, A20) the controller sent the frame again on resume (Sashiko
+  review)
+- enable the IRQ after the device is attached, and hold the TX queue
+  lock around the attach (Sashiko review)
+- not changed: no rtnl_lock() in the callbacks, as in the other CAN
+  drivers
+- not changed: resume returns early if the reset or the clock can't be
+  enabled, as rcar_can does. On sunxi they don't fail
+- not changed: the sun4i_can_stop() error is ignored, as in close. The
+  clock is gated during the sleep anyway
 
 Changes v2 -> v3:
-- none
+- keep the clock on and the reset released during the sleep: resume
+  can't fail on them, and the error counters stay readable. Drop the
+  netif_device_present() check (Sashiko review)
+- pulse the reset on suspend: reset mode alone keeps a pending TX
+  request and the error counters, which raised a stale TX done and
+  error interrupts on resume (Sashiko review)
+- keep the queue stopped when the controller doesn't run after resume:
+  failed start or bus-off (Sashiko review)
+- call can_bus_off() after the device is attached (Sashiko review)
 
 Changes v1 -> v2:
-- new patch [Marc Kleine-Budde]
+- use can_flush_echo_skb(), so the dropped frame is counted
+  [Marc Kleine-Budde]
+- on suspend, disable the IRQ, cancel restart_work and use
+  netif_tx_disable(), like close does (Sashiko review)
+- drop netif_start_queue() after netif_device_attach(): attach
+  already wakes the queue (Sashiko review)
+- keep a bus-off controller bus-off across a suspend: resume calls
+  can_bus_off() again, so a manual or automatic restart still works
+  (Sashiko review)
+- don't read the error counters while the system sleeps (Sashiko
+  review)
+- if the controller doesn't start on resume, put it back in reset mode
+  and keep its clock on, so a later close stays balanced (Sashiko
+  review)
 
- drivers/net/can/dev/skb.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ drivers/net/can/sun4i_can.c | 86 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 86 insertions(+)
 
-diff --git a/drivers/net/can/dev/skb.c b/drivers/net/can/dev/skb.c
-index 738d5968dfa68..33c1d2e5e9f29 100644
---- a/drivers/net/can/dev/skb.c
-+++ b/drivers/net/can/dev/skb.c
-@@ -24,6 +24,19 @@ MODULE_AUTHOR("Wolfgang Grandegger <wg@grandegger.com>");
-  * the IFF_ECHO remains clear in dev->flags. This causes the PF_CAN core
-  * to perform the echo as a fallback solution.
-  */
-+
-+/**
-+ * can_flush_echo_skb() - Free all the pending echo skbs
-+ * @dev: CAN network device
-+ *
-+ * Each freed skb is counted in tx_dropped and tx_aborted_errors.
-+ *
-+ * The caller must make sure that no xmit and no TX completion use the
-+ * echo skbs at the same time. A driver with BQL must also call
-+ * netdev_reset_queue().
-+ *
-+ * Context: Process or softirq context.
-+ */
- void can_flush_echo_skb(struct net_device *dev)
- {
- 	struct can_priv *priv = netdev_priv(dev);
-@@ -39,6 +52,7 @@ void can_flush_echo_skb(struct net_device *dev)
- 		}
- 	}
+diff --git a/drivers/net/can/sun4i_can.c b/drivers/net/can/sun4i_can.c
+index 7765f4ef6ac89..f846293fa7131 100644
+--- a/drivers/net/can/sun4i_can.c
++++ b/drivers/net/can/sun4i_can.c
+@@ -57,6 +57,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/init.h>
+ #include <linux/io.h>
++#include <linux/iopoll.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+@@ -911,10 +912,95 @@ static int sun4ican_probe(struct platform_device *pdev)
+ 	return err;
  }
-+EXPORT_SYMBOL_GPL(can_flush_echo_skb);
  
- /* Put the skb on the stack to be looped backed locally lateron
-  *
++static int sun4ican_suspend(struct device *device)
++{
++	struct net_device *dev = dev_get_drvdata(device);
++	struct sun4ican_priv *priv = netdev_priv(dev);
++	u32 sta;
++
++	if (!netif_running(dev))
++		return 0;
++
++	disable_irq(dev->irq);
++	cancel_delayed_work_sync(&priv->can.restart_work);
++	netif_device_detach(dev);
++	netif_tx_disable(dev);
++
++	/* Reset mode keeps a pending TX request, and the controller would
++	 * send it again on resume. Cancel it, and wait for the end of the
++	 * frame on the bus.
++	 */
++	sun4i_can_write_cmdreg(priv, SUN4I_CMD_ABORT_REQ);
++	if (readl_poll_timeout(priv->base + SUN4I_REG_STA_ADDR, sta,
++			       !(sta & SUN4I_STA_TRANS_BUSY) ||
++			       (sta & SUN4I_STA_BUS_OFF), 100,
++			       20 * USEC_PER_MSEC))
++		netdev_warn(dev, "could not abort the TX request\n");
++	sun4i_can_stop(dev);
++	can_flush_echo_skb(dev);
++
++	/* As in close. The reset also clears the error counters. */
++	clk_disable_unprepare(priv->clk);
++	reset_control_assert(priv->reset);
++
++	priv->can.state = CAN_STATE_SLEEPING;
++
++	return 0;
++}
++
++static int sun4ican_resume(struct device *device)
++{
++	struct net_device *dev = dev_get_drvdata(device);
++	struct sun4ican_priv *priv = netdev_priv(dev);
++	struct netdev_queue *txq;
++	int err;
++
++	if (!netif_running(dev))
++		return 0;
++
++	err = reset_control_deassert(priv->reset);
++	if (err) {
++		netdev_err(dev, "could not deassert CAN reset\n");
++		return err;
++	}
++
++	err = clk_prepare_enable(priv->clk);
++	if (err) {
++		netdev_err(dev, "could not enable CAN peripheral clock\n");
++		reset_control_assert(priv->reset);
++		return err;
++	}
++
++	/* Start the controller again, also if it was bus-off */
++	err = sun4i_can_start(dev);
++	if (err) {
++		netdev_err(dev, "could not start CAN peripheral\n");
++		sun4i_can_stop(dev);
++	} else {
++		netif_carrier_on(dev);
++	}
++
++	/* Without a running controller, keep the queue stopped */
++	txq = netdev_get_tx_queue(dev, 0);
++	__netif_tx_lock_bh(txq);
++	netif_device_attach(dev);
++	if (err)
++		netif_tx_stop_queue(txq);
++	__netif_tx_unlock_bh(txq);
++
++	enable_irq(dev->irq);
++
++	return err;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(sun4ican_pm_ops, sun4ican_suspend,
++				sun4ican_resume);
++
+ static struct platform_driver sun4i_can_driver = {
+ 	.driver = {
+ 		.name = DRV_NAME,
+ 		.of_match_table = sun4ican_of_match,
++		.pm = pm_sleep_ptr(&sun4ican_pm_ops),
+ 	},
+ 	.probe = sun4ican_probe,
+ 	.remove = sun4ican_remove,
 -- 
 2.53.0
 
