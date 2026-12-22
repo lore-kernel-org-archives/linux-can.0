@@ -1,87 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797946908;
-	b=pHRIJJKjbwCYtejqp5efoRvC0fs5ORRMyiN3ncFc5dakayyirw3n4f6pJ5fbOB7lI59T
-	 nUtr2EDkJmtwrdf+Zi8rzt9AoRvJs8l7iMhH52adRl5QLz0BtuADjBfiH4tVIOQ6Q+VK8
-	 Qgf/9hk7H2c6Eftv8TXF3vrZ2g7kErSUImVOl5M6aFAQZwr/RYySqccxHx1ae8Hc66BkV
-	 xLaS78utC8ttsyis43Liy0vKEXRrAmVsyieYnoR5BhjBi39/7mdGsqCArdhIGqd6UZKif
-	 bnCqpI+nhP95uwc93eq8QCuaL1EaygoxHEYjhLfGWLiTM+9tLZVR+F5vtFNaltJQkFA==
+	t=1797947676;
+	b=ipie2/fNkMZt8vAmDy4bE9ch09jDxJnrxdw+jTDT1qEhC77YHoWkSeiBgWSIUXf3fmgD
+	 EynwpTYSaFOLJojHOD9Ufxc1YTmYQA+TAiyWvUj09wNeyYXhX9gZi2C9DH0/qyArGXZpu
+	 z9IoEDrCTfbwn0txzC2WYDKWHA4CMVKep8sJdUa3xOEmRi5bmpoukrjNRpmhbYTg2B+ak
+	 eA+QstRbVu6lhnTUt5Xh+SB18ts4gRZ+2e3lbYgJnjQ/7oEtqErsuD/1C+AStpaI0LN2j
+	 ol46gxqtMPb3QccJ1KB+9CdPWPX/YBfIN3NLTwA4InKjtO4BokCRdVlK0fELTFnJs+w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946908;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=NEcxjv7C/zoK6NUsGzGk9BqplggtqYTdD9GO/OTZmns=;
-	b=JN5ckmQtD3pYQx73l5y/M8gUHL08yp33zw7SqIn0FymfQVJ0ieXBPF3/UoeG/2y7ez9m
-	 bo0WkPYwMgrBvbz55rU5J/IV2M8sJ7TG0pcEaUirqm5Zdc1bqUrkuyOxCzjZvP8WU3xjV
-	 pdvZVn8QNkhM6IQbTIrq/hmJBkvXvusSBk0BNM4R568YRxs7iUGH5bttX6v3QFPhHiLTv
-	 6KZSaWaj1K8LCOSQffpcvZA32kzgVb2swyq6/lO4lBodYJSq5rTKkq4kmQiAYJW+Ladh2
-	 s0OoWkdhf5Yvdc3QSi+vBo1YaRiCrjdu/bCUrd6iY1SY7hrIA8qOXHUN1i6K0lGSEUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797947676;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=EU09sa/8W3/2JbAujTJdnT4+fO6+BtNJkf2fKKtKWw4=;
+	b=D3q/aFf/vYA4MfNuvy2lPJMPvSYI7xgtPNW1yuM8euQXBq3a1pGMjC4y6V/ct7NfO6Tl
+	 o/tvhtNKOeiFb2VzkF1EPuIeKCb5T7/SajMS8BkhxXz4RXBQlNtPnxeSOcgkTqrypqNY8
+	 kYzzMiFAMn3L4X16dTZIhHVOvy8qD9WbeJ3QvAV+yg93U/hlyUDDfLzCBZxQc8oP3V76h
+	 vIzHoGpxMb1HV1rrEkGRjFzX8YVw/fP1i2xoyzb1WpddgmuxZy16aP/C/8OIHcSFuXxC4
+	 oQvknEB+SwJ8M1vDv/GMbNmPUnsux6XsduWz063etBKWioPhSl4R5tfYt5gcYMxz+Nw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=X7GUTQS3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XOczEaGW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E0E606A31A;
-	Tue, 22 Dec 2026 13:41:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37E0E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746A9606A337
+	for <linux-can@vger.kernel.org>; Tue, 22 Dec 2026 13:54:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 746A9606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=X7GUTQS3
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 7F1822001F6;
-	Tue, 22 Dec 2026 14:41:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797946904;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=NEcxjv7C/zoK6NUsGzGk9BqplggtqYTdD9GO/OTZmns=;
-	b=X7GUTQS31XtmuYsQouw3rxhvHrmx7cL7dyuwxVU9WCvMH870aisa1KuiJFWUdrBC/KcimU
-	WLhcHpM7qXCAI8lW1OYudqdjYYI1lVA7v/9AABG+RaqyUeKEOURhN61IfPmTSFiAvgp8PN
-	lx5/1Ha7bopsLM5fLI6nDVRcawMxbT2zcaCD+2LCnvxsSS7+f1iG5P8AS1HKQY3Zs4VSq4
-	CsH+zuX8f3g0SXKJ0DsTPUtwb/2VCSuigla1aUCls6x2APatgGxKXFOiE20GjrquHeLUey
-	DIURdKM7fCvKURs045R4xM+ftiMd3lXfQDlYECGgo1ClXWkTf8Iq7QC+Q8BipA==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797946904; a=rsa-sha256;
-	cv=none;
-	b=fvW7jwaisive6Gz7NpKMvRwhfHiecT0Lim/R6lU3AnL6rhKz3bORBhiKk3rY8PwOyyRDtJ
-	8HYzVK25ugtFCWKAqkznykfgqHlrbJtbkTvDBCac0RCsoitQyQr0cXsapuO/eROCDQE/LT
-	us6hj07jyJDSoTv7U7mr1idKUmJghnJHbapA0PoUsjNykPVZfqqCF/+3CMOBEnI8LeDSwI
-	1Paum35pHLg6iY2BlExlyNAtKzETvFZa9C9TGhF2R8tJs+RoAesFw/v5wUaeUhn0S5rqz4
-	xp1Vy9gYRYRoBBjAjpXkCVrIfD24Vbj8BsDvXMHk2uwnlu2bY9B0rkzGcFAJ0Q==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797946904;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=NEcxjv7C/zoK6NUsGzGk9BqplggtqYTdD9GO/OTZmns=;
-	b=YdOIveAQTKiPuskpDEaTUVggx+xPwQszNu38ctdOSwfI37rsurBQ6WW7I/CWp5yXE3F7ZF
-	4e6lTuWA/EZ5gsVR0u4uHhIHFMwbzSZbPMqCOkqqJbv3pgIZwoH/bgkyKjqqOBUtrjuVxs
-	7xIZ+W/+effuC2AQpUiXWwfyYmO03WytS220+t0Tbno9m+J/ByI3i+czgLQW5B52eKfCz4
-	7XVcfWbS8DUbun6Rgd7sKivj3qRxLU0YPTV0R/3D6L6H264Qh6cp1kcgHDw3i2uus9hfUE
-	Z7/bn9esD/Y3k8suHvzr43OPkaGNMAMMaAZXoZXMl6/MWiUI+U40KLpHJzkiaA==
-Date: Tue, 22 Dec 2026 14:41:44 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Peng Shun via B4 Relay <devnull+pengshun2007.gmail.com@kernel.org>
-Cc: Vincent Mailhol <mailhol@kernel.org>, 
-	Angelo Dureghello <angelo@kernel-space.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, kernel@pengutronix.de, 
-	linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
-	Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>, Haibo Chen <haibo.chen@nxp.com>, 
-	Enric Balletbo i Serra <eballetb@redhat.com>
-Subject: Re: [PATCH] can: flexcan: read ESR only once per IRQ handler
-Message-ID: <20261222-fine-excellent-oxpecker-112e18-mkl@pengutronix.de>
-References: <20261222-smooth-sly-cassowary-01d89c-mkl@pengutronix.de>
- <179794398253.1828896.9113415542735178329.flexcan-esr@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XOczEaGW
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c5a63083acso423521e87.1
+        for <linux-can@vger.kernel.org>; Tue, 22 Dec 2026 05:54:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797947675; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nZ12PXH9AWFsJpb/Prt4lCXtsCxy27fu/k2+M4XAvq3z6DU1/TouXSfI7skWKDmjF8
+         LtZnK/qXpkvPKIHx2HPpwEOmP92lIILJBSDQe2lYciPIn1bH5CCxxFrFkTgLxtUzHiTQ
+         ErgGRD5ld3gQc8Z5tM74+uQmt+4J5Cbxgk66xv3b182toRSYGjH4fMwUDEdep1ICeWfN
+         9vNr87E5amOygiardmNqC8cRO89VLOgfrnGMaYTgYvMd2GmebPfJEQgjQFFIDK0v/Roq
+         1BDnhbNUa7ZsU71KuJcy3bz6Z+HGFmI0hlAtstSiwNAjPN+KYaw2PCS8RzP9oQlwA/ig
+         c2jQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=EU09sa/8W3/2JbAujTJdnT4+fO6+BtNJkf2fKKtKWw4=;
+        fh=UMNutR1wShZWIBDbROBr72PHBBxrvtjVoGYJ+Gp9Guk=;
+        b=EU9+hjIjyr3E1qJesTMrhR/XnYzHzFNv/z1EBxeC6bCzi2/NKCQnx89sprBxvmKj7Q
+         HFZEWByqz6aJ1QOhG81Ofyq+V0UOR6c1F1P0v7naGPWBLP7oSOO4TwohjcSbtu1nrgxS
+         RN+FzPOvaZcHTYp5uv/ONZQvD5TaB/wlMePP7W1zHCzaqcTy9JMCf60L3KkVjUmahOMN
+         8ogYH4VB0dIk7VXiSjlOPi5siTC+wNnu2XZIF1FWIYI+HTk98vsrYGzV3JVDpTYP0gtr
+         r2vjsEPIC+9I0wi2JXjVH/sJmrTzdwFlRJkrm7FR0fLSUQMDxCutIw9aSvR29ByNNYgL
+         MRmg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797947675; x=1798552475; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EU09sa/8W3/2JbAujTJdnT4+fO6+BtNJkf2fKKtKWw4=;
+        b=XOczEaGWzfElYUbRF0DNQpdvs30XVYv+f3jFlYSDkaIgDT7VKuqJ0xdD1UWldH8VKT
+         J7Nn11vcRWWxAtcQxKfNoNeCnb6AUWuWpnga075Wmm/ozvLVNus3gmp/L6f9ISz6B4PM
+         UbYThQMMjUAJCztcaDsnFKOWWQqpZpgMEdaqcS6/Z16FSdWHQ6xG+vei2icW6zU/6VTn
+         7zQ1Ra0KS9tsWw8UBm1GSzQIC9P34hKUsIYsXEjBegE4brTvqfLf7Xe4O3rPxNjpCZax
+         vA5O+ndOlBjEp4t/8kab8NUtFWJ29ldMv/7fvcUCcnxmq1viTgnpayukSRnl5JnI4/a8
+         IBLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797947675; x=1798552475;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EU09sa/8W3/2JbAujTJdnT4+fO6+BtNJkf2fKKtKWw4=;
+        b=cGL+eOfkssoMJ5VUhPmKOnzieYa201thmrpwMKIgU9mHjElvBJv2BEl5WlyHrfJvR2
+         3raknE8PQJf2mXNc+ox6cMUY+BfLZEW/DIl6lNsLQrbdDCOLKt0nkVi7PXPiF+c/sZsp
+         VPF8nnBalrEZS6iGQGfSQKNXCqVq85ucv0sr99h5l7GoRb4zQVQI47Zjq5Qz16qksswM
+         lSnRVZz8B8ziZbpUcBhTwX9FOTQW75XWgXS8CNutGN4NjEKPZst9X6nyDzFHgKOwSYwA
+         m54aa2+AgAE+VaXYQQCBmAZRBrB5lTGGlGeINGDPS2dDuYLdaqygfjwky6luQr58uet0
+         HbGQ==
+X-Forwarded-Encrypted: i=1; AL+hErG2wt0L6y3hFNVx6qhsmbKTmHQfmsusITurFrVn+uSCsMB99abfnjzIGzmh9WXTiAIUcBSZSGRUfQ4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFmJ63C5iVC5pbwbI5YBrDqr4Q7R8KpmZx1lNx8ue8UmniokSUG
+	hTljKuOKMDGlWWsmrJ7sMd/6k2ksq6lZzjhl3cXfNSwON2QkacUgQq/W7XCtHEruIO3oGo4TTVz
+	Mkz8M5uk5cH9Zi4hhLEP9TWbFHBDZz30=
+X-Gm-Gg: AZFdTZeLm6PNOBz58tYbh4UfTjIXJv4G5H5Mkzo1lLlXoceoyp40HLRtyNfuAZNUeR9
+	qL0xoLefne3f/nuYDYA2m0jD9j1iZ/fPwwva543NQifvMpw0Tn5gVf4x/tqWlac5DzYABfLjWWK
+	QyR3RrK99ttoRf/ugiO9GjZETce5CQfxGXkYfrjXC0B5ikfukrkoAsrewrplu1uJwnDZeu7kpzr
+	be21J5yQdIBbWngJTTc5IbitLQyo8z+n2GFD5c8SMg6Aym630OdSfyxzloceS8LXKZnbxOg8y7u
+	mN1SQp91QSkYgEGlCsiqoHqADMxitLlOygEWmR4pDzaHb6F5F89ndmKBc9ZrTLI0DhQvNZe5vVv
+	JWAN7Rqw/tad5ng0wiG3f0/oGkmpq/9jBYOzTob7KrM4ORW8hoQnAzF1TvwKNKC6TY+rqEuqWQU
+	R1FOx4lqufrCWjtdrb
+X-Received: by 2002:a05:6512:10c8:b0:5c5:51ef:2872 with SMTP id
+ 2adb3069b0e04-5c5a3d2c3b7mr580101e87.55.1797947674343; Tue, 22 Dec 2026
+ 05:54:34 -0800 (PST)
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -91,94 +104,38 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="z76ddutgrt2rggww"
-Content-Disposition: inline
-In-Reply-To: <179794398253.1828896.9113415542735178329.flexcan-esr@gmail.com>
+References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com>
+ <20261221-k3-flexcan-v2-3-1fbf9acd43e6@gmail.com> <20261221105315-GKA342804@kernel.org>
+ <CAAYdFTckfJZfJuduRduNd+iZ9qB9ePZc+XvSVQDFKFiJkGe-AQ@mail.gmail.com>
+ <20261221-orthodox-stirring-mammoth-e0e648-mkl@pengutronix.de>
+ <CAAYdFTeMwBXj0Fz23qZNv8kDfGKMGR-tZLa03og=_2WzsVe-KQ@mail.gmail.com> <CH5PR19MB997156F10BCC7DE10DF2E818CEAC58A@CH5PR19MB997156.namprd19.prod.outlook.com>
+In-Reply-To: <CH5PR19MB997156F10BCC7DE10DF2E818CEAC58A@CH5PR19MB997156.namprd19.prod.outlook.com>
+From: shun peng <pengshun2007@gmail.com>
+Date: Tue, 22 Dec 2026 21:53:57 +0800
+X-Gm-Features: Aa3M54qwfBuKAjhhk7KTdQVk8Bo_bFjgBYnv1LYePaAG7os35KY59w0M3pdfop4
+Message-ID: <CAAYdFTfyueOpeY5weYVDn+EMztAr5Gio4NO3jRkQjZbcaFfSLA@mail.gmail.com>
+Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP CAN controllers
+To: Liu Changjie <liucj1228@outlook.com>
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>, Yixun Lan <dlan@kernel.org>, 
+	Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
+Hi Changjie,
 
---z76ddutgrt2rggww
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] can: flexcan: read ESR only once per IRQ handler
-MIME-Version: 1.0
+Thanks a lot for repeating the tests on a real bus!
 
-On 22.12.2026 20:53:02, Peng Shun via B4 Relay wrote:
-> From: Peng Shun <pengshun2007@gmail.com>
->
-> The bus error status bits in ESR (FLEXCAN_ESR_ERR_BUS) are cleared
-> on read.
->
-> In flexcan_irq(), flexcan_do_state() is called before
-> flexcan_do_berr(), and both helpers read ESR independently. The
-> first read clears the bus error bits before flexcan_do_berr() can
-> inspect them.
->
-> FLEXCAN_ESR_ERR_INT remains set, so flexcan_do_berr() acknowledges
-> the interrupt and returns IRQ_HANDLED. However, the bus error bits
-> are already cleared, causing flexcan_irq_bus_err() to be skipped
-> even when bus error reporting is enabled.
->
-> Read ESR once in each IRQ handler that needs it and pass the value
-> to flexcan_do_state() and flexcan_do_berr() as appropriate.
->
-> This also avoids a second ESR read in flexcan_irq_berr() when
-> FLEXCAN_QUIRK_BROKEN_PERR_STATE is set.
->
-> Link: https://lore.kernel.org/all/CAAYdFTeaWLKq+=3DaJaPki8iioubmrCwpWpfxf=
-SjmfA5UUnO_whA@mail.gmail.com/
-> Signed-off-by: Peng Shun <pengshun2007@gmail.com>
-> ---
-> Hi Marc,
->
-> This is incremental to v8 1/6.
->
-> I tested this on a SpacemiT K3 with the driver built as an external
-> module against the vendor kernel (6.18.3-generic). I registered the
-> combined handler on both IRQ lines. Only the error IRQ fired.
->
-> At 50 kbit/s with berr-reporting enabled, I got the following
-> results:
->
->                          IRQs    BIT0 error frames
-> Before patch 1/6           32                   32
-> With patch 1/6             32                    0
-> With this change           32                   32
->
-> I ran each test twice with identical results. Warning, passive and
-> bus-off were reported correctly in all runs.
->
-> The new flexcan_irq_esr() in patch 5/6 will also need to pass the
-> same ESR value to both helpers.
->
-> As Sashiko pointed out, on platforms with separate BOFF and error
-> IRQs, flexcan_irq_boff() could still clear the bus error bits before
-> flexcan_irq_berr() sees them. This patch doesn't address that case.
->
-> OpenAI Codex helped with the test setup, provided a reference
-> implementation, reviewed my changes and helped refine the commit
-> message.
+This matches what I observed on K3 with the FlexCAN TIMER.
+It's really helpful, especially since I only have remote access
+to the board. I'll drop fsl,clk-source from the K3 DTS in v3.
 
-Good work. Thanks, I've squashed your fix into patch #1.
+Thanks also for clarifying the IRQ situation on K1. I'd be happy
+to share my test code if you ever look into IRQ 17.
 
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---z76ddutgrt2rggww
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayp+FQAKCRDMOmT6rpmt
-0n9UAP4gknFghDNei7U2eLUAVenPO4Iqsroaa9+d4UkS79a0EQD8DIg41O/Fwcvj
-47VPMu+GJSdHkpWS7t6pGVQDQ9Rscw4=
-=yPLz
------END PGP SIGNATURE-----
-
---z76ddutgrt2rggww--
+Best regards,
+Peng Shun
