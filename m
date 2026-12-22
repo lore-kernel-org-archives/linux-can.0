@@ -1,89 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797929724;
-	b=Yku+QN9+eSFei2OO3urlZw7JFYLrl3y4GZpWlQZ9lhfFbAPndU3jpmVqzP4cRRxTB1Bt
-	 yQ+gWXwza15HrHAkXRhxnJFj+J3yK97sYn6Jacv+7vTm4+DnPQGUW1rKYTYUyzfSTB7Kr
-	 gpz/ECLU5Qrku6Ym3nUcrXmgXvk3RRx38cxgW9As1DAkULDCv6boNBadTr7xHTMII9yBO
-	 oJIYcZTrDqjlSX5kRE0RrJN4M/DF/SOTouZx6wyyNasT/RAoyNL3C29qaj8OmhohbIFJJ
-	 AS/QLBS4iwW+G7JuOMaD/FQ5DB74ZtGp9L4E2Fo2zMixJb53pmaXx7w5+KIwbE6B2pg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929724;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=Kcuepb+SoPKqM8VusDG4MNEu9rIQ7TVZp53TAQ+H8d8=;
-	b=RX01dH8t2ajYDYuv4VeuEUPl5HGdN9sStn/WkHfrl5djKubFZr3SrQMOXRy/oqGirhBe
-	 RHHwEr+LQ0B9kNA+TC7VDrXiXQtzZwxju+JGIIopmjTMf0nVZdEUezBnfH4XqMg4/XseI
-	 Fg2tMQX/GBOm4tfozcomUupt7jDn8VNCOUvZrTxBswkkmIBDG/zlfcKMOLw7f2aNKHnJ0
-	 0QiVjyCCZqKSKmtkpDbHuekg3LGXj/s+mlRmDEUyUGcK5LR0Bz8kw3TRzE6lEhQKGrKnS
-	 8KOaxWeLTNMpzMw1wbVmHcU4KkKSKP18uLLGYM6GtrlOF41u7L6ryrQAp0VQYfroLgw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=E+4HK9X6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797937032;
+	b=c8zobZqihXvbkCCZcE68HJheEeev8AY0Cdlf7xel4Q7mndts7jhyFtwyLXfOAUiWZGTR
+	 w92wKD30TQJxM52o8j0K5GqvgrHkpE+EzOtJzncI2cfJwE55tefWY2qD3h3hQvb5tfl0f
+	 iXLkUsGuqxywVhYHjuzKJhv5cc19OLb1sJLzO4ZBbPtvd8r1rSzin5deKsdjs8X9WQyNx
+	 Ey6sl3vU2v2eS8KRDpZgLrBcxaJ3ep51FiBJJo1Y+iBWFfwT5o3lyp0NnszrWDF/opUkx
+	 qPXafEO5ZpXYfqcjCIVEZtHxPo9UqxTSsdTxGEASskU43zhkO/BrDkhsCpEBnNz8P4g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797937032;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=K472DACk6MKDiGsc+ZsQSHwf1mA/zeRoFF2rEVXhznk=;
+	b=yJ2D6/4CisCYRmfmXEvK6Zq/RVd/a9Vf9L3wBmuFXC5T2aYgF2yvxNXFdgYXM8x22xVo
+	 +a2Bk4qo/JIoxfAfy9xZnQ6b+6JkQUnQgI2gj0BUg/2Kwpg3l5fw8SvfFBItMarwJJ4XZ
+	 LK9MB6tc3YuCZgaL4XduxHDMi+Xb4xEFGGPAZ+pno0r/CSTRjwz+jmAWgTZe6GHBuI07h
+	 iJdokUWFHhEIfCtNeb5tuj2vQKylX5wdZSVV4RE/zI4Y+6ic/qvyz2FrGXApNgpTxjjXP
+	 lUcMf44wET0RRNHHDfOA/wm8QbmBD7YL2p11EaPf/6yVaMlrrWcSE0Ln7q4f97fW6dw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lJRIyx4W;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72DCE606A681;
-	Tue, 22 Dec 2026 08:55:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72DCE606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C92606A333
+	for <linux-can@vger.kernel.org>; Tue, 22 Dec 2026 10:57:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86C92606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=E+4HK9X6
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8FCE620013A;
-	Tue, 22 Dec 2026 09:55:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797929715;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Kcuepb+SoPKqM8VusDG4MNEu9rIQ7TVZp53TAQ+H8d8=;
-	b=E+4HK9X6bQGzid9BtvplIokwHkxtSxza90cBLPs9viFY3p0E9yaiImPCQJ8jnB0zuycNsP
-	Qb8sc8BFy4HzfVI55SbkabQNNXAd7u68zSERp/rxcLDyAsDzWu3ey/jiaCOZhxTkRqvOOE
-	CmE/6I1WJ+WgIse9oYycuYQvpNlxZbes3Bgi18sIO78bESt7JIjio8dLuEcF4xnGqxc/y9
-	cYXgcQGD9Yy+MWJvkJCO3ig/BTzwU9PkvIEZ6ngUrIRd+X8DxaCpFedm5W3KBNA2olCAnP
-	jc87QW/7qN8kdapeS1hlx3VbyF0IWXBE69bNTEUyD/JamfpJUoSxU3CXeswTaQ==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797929715; a=rsa-sha256;
-	cv=none;
-	b=NcsBSYmMGo4vLSzuJCM2k7Np0CG657BETE1HYw9GG1pVdApIRfpZIVQTy1C/amT+/QOkdN
-	ADpiACqFXSbPxj8iqZzbszitNua1AuykVPTSCBhQkVKZOQ/uFhdQ2zzsQHDHra2EFeESqO
-	8l0SkShd+rkaNB/s/MWX74Gljw2fAh2QyJHNbR0GnpCW+odb/wi7W6Atmo0W+HRtgIg0bz
-	iXeb31aKgE0ApbMGkJQFRkLBqXQR4dzIpOQ+fS/uTZdfzIo/OsOHfy0CXlIPE/p7ajLABE
-	MvLSulMnyP75wM8qtYu5seW3QETtnatbff02vl26vgOl5EjZctOP2PsF3VI/RA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797929715;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Kcuepb+SoPKqM8VusDG4MNEu9rIQ7TVZp53TAQ+H8d8=;
-	b=Z7VuCee9TgIiPcrG5Yfo/5JCArPt7LhsQpd/NYxFAfE0PGTOcDhe5kaD8h/+gC+KOBGi1x
-	3RWoO6m5YnBwJy0KeDh9l2E4hGDj27WOihrpufYEYf/kyS1e3kia/d4jMprdNXlSsD9B8b
-	xBWWXkYE2cPvijoYCr7oC3E1ndTJ+CV3MqDbVZ7fdbsMrHMZmcnhg7P7PuhBcj6tMlVcOi
-	iwl/kXfAAzYAKlEevvmZ8HHPaqQAfmWOsyZclRyUB5xqxrywRlulVPN6eLLqvsDZoL0Gz9
-	/UkNlVXgZ6WxfG70xP9GQ6Y/w8+Q2ZDNRCiA/jdOC9ILi09/wSAbaMr+/YdgMQ==
-Date: Tue, 22 Dec 2026 09:55:14 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: shun peng <pengshun2007@gmail.com>
-Cc: Vincent Mailhol <mailhol@kernel.org>, 
-	Angelo Dureghello <angelo@kernel-space.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, kernel@pengutronix.de, 
-	linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
-	Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>, Haibo Chen <haibo.chen@nxp.com>, 
-	Enric Balletbo i Serra <eballetb@redhat.com>
-Subject: Re: [PATCH v8 1/6] can: flexcan: use dedicated IRQ handlers for
- multi-IRQ platforms
-Message-ID: <20261222-smooth-sly-cassowary-01d89c-mkl@pengutronix.de>
-References: <20261221-flexcan-s32-v8-0-8c9c843df9ea@pengutronix.de>
- <20261221-flexcan-s32-v8-1-8c9c843df9ea@pengutronix.de>
- <CAAYdFTeaWLKq+=aJaPki8iioubmrCwpWpfxfSjmfA5UUnO_whA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lJRIyx4W
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so357481f8f.1
+        for <linux-can@vger.kernel.org>; Tue, 22 Dec 2026 02:57:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797937031; x=1798541831; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K472DACk6MKDiGsc+ZsQSHwf1mA/zeRoFF2rEVXhznk=;
+        b=lJRIyx4WeYgayglmI1PF8kwQA21seAzC3NXRhfTvjjYuYq08CemoOYjxGG4/VzjkPH
+         V9PnFshU4ZTPNw1X2BvJKm8PXjuZtaqCpQpaQwhqtccqrXTtVLivDvL9v89mWODmvhlS
+         85g2W/UsgXaODqE+h7X7EieNhywUc0T2tvEjU4oNsmJsFZdltgMLTYc7Xjv7Ra0ugvWy
+         WPi9cUlOqcoepLHU9Vbk6/ev8nkNie1tBcXQ4EK9wtY3T77Tx+cblH1duM+oeRVnlVvs
+         zHHwXuRe1cu0UUiNkWUkesxFGqQDqA0k4wN5docNlkCIainbTb5Br3WJ3hTehiXfdOfK
+         0H3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797937031; x=1798541831;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=K472DACk6MKDiGsc+ZsQSHwf1mA/zeRoFF2rEVXhznk=;
+        b=lpJj5HhS7NJ+opuuOdenS1MOyssn0bznGtetCd+w3hE+qIi89u6ZxkKdnayIiCxwK2
+         2rX+7Sdm86MuqAb7dJZGpJnxjivfM+a7UWIICXgg4Vc2bqKP+/2GdFeRl1Nxx1s7PQoX
+         2SoFlWmaCCEAhdioPxqmRWwYEii7fSDaNlaHAZJLd2TOcRrFZkE3Gw+fR0fFGdnRLPQ3
+         0n4Y6ZdAlDuTHIuDBhInR8qswQw3o/zXr/sm/SzOu6JlEkFKJpP+nurswNydd/X93fYD
+         oygXDR1cRJuyOdlQdSQzb7WYoNd360iHPPqoi90QrizSR2ovUQxnrR0DTbm1bugocdDL
+         GO6g==
+X-Forwarded-Encrypted: i=1; AL+hErGX4+yCIQ0u1oJYGKM83z1GBR+Y4gAuVx9ZQjNUyYXvDR94lt9uzY4gmKxUgITFBRjfaJac9g3Y9xA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/d+N3fRZW8grpikZ3VWzY8QG+GTvTT3Z9OqENY+9gDEe4eWp5
+	KfMDDfBRKOMOdcB6Zqxj6xBMGHeZyIJfBNLCvio1PcLAzJrBgByjWAEJ
+X-Gm-Gg: AZFdTZcSGZ3xaSvB2Ty57kGjFi5Z4qcpypSqan10GTGpK/Y7HJDmNJK5JvqURCHUMlM
+	2E8yBPnupMaqYwylCohA0W7z/AyHL9F8/5t97mA1padTbNNydvhXVi9QMM4R5XVXo4viMLmDnTi
+	2i1yOjqON/UZ4pHJMVbBwan3vx2yDKoS3L6m3Qqr5KTI3KPwtUEGCJ+ZEwRGLqz9pLiRL/Nwcbz
+	Gr7gSRPFnwD4SWgUAZwWk3lV8mpso7Uw8ewMh8z519ENjp2UXxa4vw8XS5jGff3FZSd1emptPwG
+	vDQy6rqBsa5pJZalD6r8F1z4758ofo+WgNp2+6OZquOO2F06MpWnCBnawDx4yQ70hkyYqbTFKdT
+	avh8l/fll4yPpoaYCRziuSMjaEEXXOoxH0UfjPTvv14fc8rpytBIVBYW9FsgM8VGxeitxzQzEPy
+	HBtt5NH2HqiKC38p5iEPfX9iQURjIr7cHbb/ZpbmJmYnH1zxi78Z5j4UPIkeSjcXpgbmOELiNJ6
+	2LVgAUnduGPJRoT2WW11MMUx1hT1JFA2gY4l5gHArJWxXyuNlAHJ9weQgQ944UXEwwzU0JFzb8X
+	xiDKJthtm/Jj1+XSwLE6Z8OFLgQcFiX6qChTtbL7CmGn+bYOhIZVUTV/VsTo+PObXIcxWkmU
+X-Received: by 2002:a05:6000:1889:b0:4ef:b21f:b240 with SMTP id ffacd0b85a97d-4effe7bd1fbmr2829625f8f.40.1797937030794;
+        Tue, 22 Dec 2026 02:57:10 -0800 (PST)
+Received: from angelo-Precision-7550 ([87.120.97.30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff9fd21dasm5443184f8f.47.2026.12.22.02.57.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 02:57:10 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	linux-can@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [PATCH can-next v4 0/2] can: sun4i_can: add system suspend and resume
+Date: Tue, 22 Dec 2026 11:57:06 +0100
+Message-ID: <20261222105708.1119102-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -93,86 +100,43 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ism3d7gxtzg4hmjz"
-Content-Disposition: inline
-In-Reply-To: <CAAYdFTeaWLKq+=aJaPki8iioubmrCwpWpfxfSjmfA5UUnO_whA@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
+The sun4i_can driver has no PM callbacks. This series adds system
+suspend and resume.
 
---ism3d7gxtzg4hmjz
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v8 1/6] can: flexcan: use dedicated IRQ handlers for
- multi-IRQ platforms
-MIME-Version: 1.0
+Patch 1 exports can_flush_echo_skb(). The driver uses it to drop the
+frame still waiting in its TX buffer, and to count it.
 
-On 22.12.2026 12:55:36, shun peng wrote:
-> Hi Marc, Ciprian,
->
-> > The combined flexcan_irq() handler is preserved for single-IRQ
-> > platforms with no functional change.
->
-> While testing the series on a SpacemiT K3, I was able to reproduce
-> the ESR double-read issue reported by Sashiko, including in the
-> combined flexcan_irq() handler.
->
-> K3 has two IRQ lines, so for this test I registered the combined
-> handler on both lines. Only the error IRQ fired during the test.
->
-> With CAN0 running at 50 kbit/s and berr-reporting enabled, I
-> provoked bit0 errors by muxing only the RX pin and leaving TX
-> unmuxed. I sent a single frame and let the controller retry until
-> it went bus-off.
->
-> Two consecutive reads of ESR returned:
->
->     0x00044042
->     0x00040042
->
-> BIT0_ERR was cleared by the first read.
->
-> I then compared the original driver, the driver with just patch 1/6
-> applied, and a local change passing a single ESR snapshot to both
-> helpers:
->
->                             IRQs    BIT0 error frames
->     Before patch 1/6          32                   32
->     With patch 1/6            32                    0
->     With a single ESR read    32                   32
+Patch 2 adds the callbacks.
 
-Good work!
+Changes v3 -> v4:
+- patch 1: add the kernel-doc of can_flush_echo_skb()
+- patch 2: start the controller again on resume, also after a bus-off,
+  as the other CAN drivers do
+- patch 2: gate the clock and assert the reset during the sleep
+- patch 2: abort a pending TX request before reset mode
+- patch 2: enable the IRQ after the device is attached
 
-> "Single ESR read" means reading ESR once in flexcan_irq() and passing
-> the value to both helpers.
+Changes v2 -> v3:
+- patch 2: keep the clock on during the sleep, and only pulse the reset
+- patch 2: keep the queue stopped when the controller doesn't run after
+  resume
+- patch 2: re-arm the bus-off restart after the device is attached
 
-Can you send an incremental patch against patch #1 of v8?
+Changes v1 -> v2:
+- new patch 1: export can_flush_echo_skb() [Marc Kleine-Budde]
+- patch 2: fix the races found by the Sashiko review
+- patch 2: keep the bus-off state across a suspend
 
-> I ran each test twice with identical results. Warning, passive and
-> bus-off were reported correctly in all runs.
->
-> I also reproduced the same issue in flexcan_irq_esr() from patch 5/6.
->
-> These tests were done with the FlexCAN driver built as an external
-> module against the K3 vendor kernel (6.18.3-generic).
+Angelo Compagnucci (2):
+  can: dev: export can_flush_echo_skb()
+  can: sun4i_can: add system suspend and resume
 
-Marc
+ drivers/net/can/dev/skb.c   | 14 ++++++
+ drivers/net/can/sun4i_can.c | 86 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 100 insertions(+)
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+-- 
+2.53.0
 
---ism3d7gxtzg4hmjz
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayo68AAKCRDMOmT6rpmt
-0i3rAQCb5ifURF5jNZr4LcjP2lKBPLZd+T8Txf3l2VQnmeovpwEAx3994k83XPB6
-zJKxpnzScAYdaw4jCGSXSb5/ojFIngo=
-=z/Ew
------END PGP SIGNATURE-----
-
---ism3d7gxtzg4hmjz--
