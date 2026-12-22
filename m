@@ -1,105 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797940478;
-	b=jV3eDg1+Ukc/RcKgjdN16sQPg2ldDpRh/Tg/K7ljK4b0qha3tW2/KdgWgYECfxtauQ0R
-	 VL6pynbrtiMV7MNyfHNnIE5R23ARHaPyQ2zQSskio8lsq406tEJ351P75aY1qRNXexQkM
-	 giBuktvukU6vcc8tMkAwD/VzSd8XcLGxZ8t2QLHPShIPJN3oLh9RXYFVCXwRaOQIsEPMV
-	 pOPJ2eB2YXgB/rxEerwxVnGaCt0HvMp6v4wUfw2+3SEIqL6JpglXaaK1RszGtjQKMP4qg
-	 0PIEHtuMDy9i45rNj9krZSEPJlz3rUCDI/iNFM2sfUxZ9r6zcTiNUPIeuPhtHgExE/A==
+	t=1797944002;
+	b=yNwzqz34Hc//cMjAnCTbxxnibCXbh6fLUitulrI20KL1dt8YFYeng3vyaH9twyJp+QeJ
+	 9HStI1m782egbuDO51oBrxu+lDFxGa+AQv4uvyYErrAdZf8Aiw7pOsHWmhayJPdVPMecV
+	 eqr56sjtEQOo228f5F/JOLz+dL1GHRzIEPBGYsaGAyTElHmRKIv6RUVEHsCmPJWE91iTS
+	 9oRtkWi1Z7WGVgABItMTtLEQAOFAZzMXqAzvkBUT8pXTptrtUlnCpXmSsOjyfWKtMkmft
+	 WA9STtYeojOgY+ObD4u0x7n5RjDhjz2NMxUXlcsy8jG4O2odi0zC0qe0wI+V6hO6aaw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797940478;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=LyjYJldrFPByG+Yn2HftBu/glOtLiAxVN91M+ycIT5Q=;
-	b=EwZCebYt1SBXocYVWbhfoSXumTBCe+HY4n8Y4F4NnlVOhIV9STEDKOxY0/jax0t+7ASl
-	 tjVhP9a1nOVGnCfXFyUEw2WPNac20KmnPdwbxskIDzDuQc9Z1EnSiIrAvTiQ521q7Wlqf
-	 +FK8vAJKlZ6Ahz9boQQAGrj5asisxR/+HjdVuAYybzKeZiL8I0uZUOm3jE11BSQIX4RyV
-	 7XRH5FKohJjmDw12/5ENAorR0jCVecYOY/tYEsqM4tPdeczo6CSsBMxIsWgIT0Nld2jCl
-	 DKGHTeqB3eeA8qs3P2lVH0YqY7SCl5OhRCswIUK1FqyO3fxX2LpvOtaOPM583pdug+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797944002;
+	h=Received:DKIM-Signature:Received:In-Reply-To:References:From:Date:
+	 Subject:To:Cc:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iHeaRTY07JPB4ou7NwFy4Ajzn9P77VkYBhWt7Fxa9Mk=;
+	b=zmjmjDETKrF8ozrks4wU0+PYq57ZSc3c9K8uR0Vh2NgYRJO7GhEZx1qZULCpKgC42kPv
+	 yT0s6Qvubq8jxbvsra2aTbQQbCwK8Fm2JqkRpO39QQaSppMzvfXQYt/aO3jcS/XWJN6B5
+	 HtcX9XDC31TlK6+XHGIcQefaYOZ55eRJ3PYW73QYpB//s8AVI2Lg3oS0Gk6aLQvWZDEVk
+	 FR9fyoy4XqQDhPIEWYjdCiy4f7j1xCp1xpU8+pIw2XI5vRZEBjR4yo22JN3O0izl8sgCN
+	 xGWZ4T/sTcwe/ML44A5EO9qrIee24Woa8jBKIjl+pIJVODerafCkz+xG5tUQUaCo6gA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Upg8b4JK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.54
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazolkn19012054.outbound.protection.outlook.com [52.103.2.54])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+c2dNa0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21ECE606A31A;
-	Tue, 22 Dec 2026 11:54:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21ECE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE14D606A31A;
+	Tue, 22 Dec 2026 12:53:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Upg8b4JK
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Jcma7Kt7O6k6JsnD2Q7DKoRiURE6v6VmqXTG5NtV+Okkp7yjj/Y587y4l21AIXrjH16g17c5X2eRbTZ3vSWmW3qpDxdc24xFQCAUO8qI7WAYP+D5zKLLbfNPuf24+VleG6lagwllZ8G+JrVi3zdH+2irA9zOwsi4RbuzJFgLvxl4iq+twI5TVc11Oyl8fEV/FQljWBAwzToP58GcdUlZH5RZcnlyrslpjAiYrxaLsZX9YAREJk2Io6ijEI9/ReELbLREzbX2M8gtnFJKjVp/8H23S3BpONsZhcS8iyRaBDKIxCB/X7VpvQ1FASjcFOnaAxsLwPRHFg/PSAMNiwI5ig==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LyjYJldrFPByG+Yn2HftBu/glOtLiAxVN91M+ycIT5Q=;
- b=O2NbjN/NpwQDNkIvnKgNmSCVc4gIE3Az5mRU8zWvq/Recz0i9GPxlDS7CuU3DL4RmgyQvFlmaQydKr83vkFMP0bzkQnzSosetHlp4htT8Ge8RAylG2oOXlFChglWx2LXXEqNzGMY9BA1cohVcu9cTiPpb1X+XzTkUh0Qjmcd6gdYne/9YstVvPYKCK8C7POJiAQJPd/ddSFz7xRe8vdyaquvRZfHlXaR+drhAybXqAKxuLExMteCcd9oWiDGSotApEATcpTvhQAabZO59bTBWWnkg3OgGgaM6vYAWEOtcGrfXBh7RsbMscpxiqRkZRKyyTY44z9MJYzCp/mUlMmukQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=LyjYJldrFPByG+Yn2HftBu/glOtLiAxVN91M+ycIT5Q=;
- b=Upg8b4JKqRxnPYQCssXUPAC/h2SvBBd7qYt2AKXVD/Gm1cLURwTKBJDu5mmAfQ6xKkm/crZUCbsCfxkWbGd96rBZUN9lu6kXeWpdtm/SjoDHiohedFUvCEyTYCW734of6EAozZfRhctfYorHABXNc+5BVa/0CfRZ5V+RcN0YVW0MtKoYDsi2X2w37aO13lMujcfBuRAfxHBFoYgDh8PqrQjDP+/04eB5MjFHry7F5b36Ux9cc9SmSVhW65zh+Yyc28dTu127ndWjptDC9/bceO0W9o8AlOvjKAj8o+qe8YuHtYqtliuwjlIFyD9gUIA1g+/W3yozy8SupaMGvrWoQA==
-Received: from CH5PR19MB997156.namprd19.prod.outlook.com
- (2603:10b6:610:2f1::23) by CH8PR19MB877734.namprd19.prod.outlook.com
- (2603:10b6:610:31c::23) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 11:54:36 +0000
-Received: from CH5PR19MB997156.namprd19.prod.outlook.com
- ([fe80::4f59:5a3e:6e0d:ee17]) by CH5PR19MB997156.namprd19.prod.outlook.com
- ([fe80::4f59:5a3e:6e0d:ee17%6]) with mapi id 15.21.0709.014; Tue, 22 Dec 2026
- 11:54:36 +0000
-From: Liu Changjie <liucj1228@outlook.com>
-To: shun peng <pengshun2007@gmail.com>, Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Yixun Lan <dlan@kernel.org>, Vincent Mailhol <mailhol@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
- linux-can@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
- spacemit@lists.linux.dev
-Subject: Re: [PATCH v2 3/3] riscv: dts: spacemit: k3: Describe the five AP CAN
- controllers
-In-Reply-To:
- <CAAYdFTeMwBXj0Fz23qZNv8kDfGKMGR-tZLa03og=_2WzsVe-KQ@mail.gmail.com>
-References: <20261221-k3-flexcan-v2-0-1fbf9acd43e6@gmail.com>
- <20261221-k3-flexcan-v2-3-1fbf9acd43e6@gmail.com>
- <20261221105315-GKA342804@kernel.org>
- <CAAYdFTckfJZfJuduRduNd+iZ9qB9ePZc+XvSVQDFKFiJkGe-AQ@mail.gmail.com>
- <20261221-orthodox-stirring-mammoth-e0e648-mkl@pengutronix.de>
- <CAAYdFTeMwBXj0Fz23qZNv8kDfGKMGR-tZLa03og=_2WzsVe-KQ@mail.gmail.com>
-Date: Tue, 22 Dec 2026 19:54:02 +0800
-Message-ID:
- <CH5PR19MB997156F10BCC7DE10DF2E818CEAC58A@CH5PR19MB997156.namprd19.prod.outlook.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TY6PR01CA0023.jpnprd01.prod.outlook.com
- (2603:1096:405:3bb::6) To CH5PR19MB997156.namprd19.prod.outlook.com
- (2603:10b6:610:2f1::23)
-X-Microsoft-Original-Message-ID:
- <179794016375.696322.12021933797483918317@outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+c2dNa0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797944002;
+	b=3g4mTZ909qc0dEyGo0umQ4+SHBZ/2xkFBr+nTD8Is8NzmCtmf52K5y0HsbquQgAcGXdx
+	 Q+zoDWvX7rkkcxaMxbBRpzSSUCjzoQtTYEw2PdC6rd2Kp6YKj5QHHLSaeUIk2y9Mj5a/h
+	 +d7+44PZY/K93VMckhGzr43VB0JpIvNxewPWXSyYfe5ynCbfctx7enMODXYgp7ibTr5wZ
+	 mSE7TFhtLonmnyt7N1+ivg0UQxosw8xtLieZWnqLoDeUbi7yPHSyyXF95fp14IwrgCf7q
+	 TgjNC/f6s3ofE3jngmIXaovCGZOs6E2kYorkBeYeBwc5x+MLbPSploXqXpUQvhwwFeg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797944002;
+	h=DKIM-Signature:Received:In-Reply-To:References:From:Date:Subject:To:
+	 Cc:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iHeaRTY07JPB4ou7NwFy4Ajzn9P77VkYBhWt7Fxa9Mk=;
+	b=TLpTFUrQmc7DIK8qWByd+xv4P09XgXGf6My3Kqx+2lJYi6PcOVvlfQMY9GL6btSitvmr
+	 RlMzVgtPESdE+h56LT8fioC3XoPDJQxhlOA3sEpt5R4DEO2FeKCOnGvjd1YMvGqonokD9
+	 +0O4VnkT4jIRzgr3z9iI7S4ECo7eKSf2bF7ixPW/wyzm2oBFoBafGlOk8BTyLZdz8/cBV
+	 jHOvcS/eLZ/KPySifmUFTwggffpvoj5x5Hy07Hp7JBe0IQ1zRqTUez+pvvXNYDEGHSbFL
+	 FOPKFIOe9oJX4PY/htAD713z13CalO8clYX1gxJOzpfWZX6mrYNPtxXxZLkFiiWkAJw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D7E8D1F000D9;
+	Tue, 22 Dec 2026 12:53:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797944002;
+	bh=iHeaRTY07JPB4ou7NwFy4Ajzn9P77VkYBhWt7Fxa9Mk=;
+	h=In-Reply-To:References:From:Date:Subject:To:Cc:Reply-To;
+	b=R+c2dNa08Jo/foggR5phUrR3oOUqnodebvAdVgJzEK27BZox20gQ7Yu+eCsnabyIU
+	 KkQoCjz8H/ITHc9DkOSbE4WauKyIqQ27wAb2lMXTT2brlKcu2ge+FdFIY+0iMXcaRo
+	 UxrzWXreSqTK254xm2raGBUa6jpNGLa2XpJ7S0RPItoNcaQymF7X0W3DjILH6eJ4sz
+	 GXstHWazv4rnyqJcJyfdJahPEUeBc3o6H+6KWlFUJ64ZShEoWKr19JQvx0v4Aqyp0b
+	 QeE4P9oJSE8xY1TxNlW37GA73Knvwp51IRw+UpbTDEsa53Uoyt6hi+gdm6HgidRTmM
+	 abLUeOK0w4hUg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 34607567A7;
+	Tue, 22 Dec 2026 12:53:21 +0000 (UTC)
+In-Reply-To: <20261222-smooth-sly-cassowary-01d89c-mkl@pengutronix.de>
+References: <20261222-smooth-sly-cassowary-01d89c-mkl@pengutronix.de>
+From: Peng Shun via B4 Relay <devnull+pengshun2007.gmail.com@kernel.org>
+Date: Tue, 22 Dec 2026 20:53:02 +0800
+Subject: [PATCH] can: flexcan: read ESR only once per IRQ handler
+To: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: Vincent Mailhol <mailhol@kernel.org>, 
+ Angelo Dureghello <angelo@kernel-space.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, kernel@pengutronix.de, 
+ linux-can@vger.kernel.org, devicetree@vger.kernel.org, 
+ Ciprian Marian Costea <ciprianmarian.costea@oss.nxp.com>, 
+ Haibo Chen <haibo.chen@nxp.com>, 
+ Enric Balletbo i Serra <eballetb@redhat.com>
+Message-ID: <179794398253.1828896.9113415542735178329.flexcan-esr@gmail.com>
+X-Mailer: b4 0.15.2
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -109,112 +95,162 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH5PR19MB997156:EE_|CH8PR19MB877734:EE_
-X-MS-Office365-Filtering-Correlation-Id: eaad8a0c-2110-4ccd-50a0-08df602259fd
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|24021099003|5072599009|51005399006|23021999003|19110799012|25010399006|15080799012|37011999003|6090799003|8060799015|40105399003|440099028|3412199025|26104999009;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?lMlxJDB+MCey1VNZcSzT9USr4JohK8J9TLKB4YIqcmMU+vfv8zvVFmY8k1w/?=
- =?us-ascii?Q?01t+OB49ExCnYltF8H+3a1wpTZx3UijpwKWgeRhSTtZ+5OI+D1qqTionUKD+?=
- =?us-ascii?Q?pAJ4HkBcl+V64Tn3bfZquM1apcYoIiycjEwszQDObEc94UpHxDMjYoDBTVGl?=
- =?us-ascii?Q?6gTdhJ3tRP5yobvn7ItOj5fMSq1qwytK8FajDFUwmefsTE/FpxO8ARxFWcSq?=
- =?us-ascii?Q?Qaxw8a4zGu0nMrzUrMQHoARBvv0HyUaDaMhhKNNMjYsvpKyxasaSZajY3Oax?=
- =?us-ascii?Q?M7iM1DW8PtT4zazYmjC8oFkuXpzpfLIG8w1oBkbbBPLkb4UDoWZQXJw5PBIM?=
- =?us-ascii?Q?HRPdRAR+q9GkxaUdi5phWnuRsmqTFaO4jfCzwQzF8lrxxm9gw5ffkaECfXcj?=
- =?us-ascii?Q?OdERWV7gwNGh3Ufl8dxBtWNyxVA+s5TezWNPLXJK5d5Wm4NvohQxtbbhWgk1?=
- =?us-ascii?Q?1IHmvrOU+A6m8Ja0Z7M6Cr+Q+tLCqP6y8KpnzV63EkQ9yBsZMNpsmx3u7ATc?=
- =?us-ascii?Q?iTFzwNCPWquehTuxokBnCAyH/p/zsebI4Zrz7HSwNBZSzZ+mytycVqghskyB?=
- =?us-ascii?Q?bmn7177aHeGUOO5UQribFleVGjyR5UtnG+p04IXxiiSs83M2KHFjoUuZpdt+?=
- =?us-ascii?Q?gl+3BpItP48Q+W+h4WquiuD7fcyHmXuFTtmD+jxiVJR6kITAHqWYbUEhXdyb?=
- =?us-ascii?Q?wyyREXhGcjQQN23HYSdCqTZDssZTH6sR1xMEbopLTTeDkEupIrYgEF9OC/on?=
- =?us-ascii?Q?2mEXwjaG0Gzp8yKwSBAJzRMqDjN4WsJdVtXxDZJmP4C8dI+2e348VdKuH2hv?=
- =?us-ascii?Q?rztS//oWql5hglkk+DhTZ2VqRfkJaYvUbklbWGB07RsrzSVOGAbJvdTjBtLK?=
- =?us-ascii?Q?NQWn1AhbX7BriwtpORw42jHdQEWYRGNTkn+6+pFCHcJhpE1FEj4JVEAd48Qn?=
- =?us-ascii?Q?YdTXX3qMOFviRsjfgc+R5YUkuCEq1T2hxWHKPDJwTsvPutlL8LhPWggG4eHp?=
- =?us-ascii?Q?Jf3J?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?xc0TwQAx4ylO78GJi+0MkdvliLBKliWhZy04RrnIEkrKeajbcotPD/vCX32J?=
- =?us-ascii?Q?914iDljOtEmBe0w4dRkeLjjk3buF1fKik0rUMQU3OnZr34FBdjGXEXPN2mTb?=
- =?us-ascii?Q?a/CtfJ1kNb7Htu1sLhcEiyyytOhGQxookkY04kIUW8qcHt3e6zWHfLL6Woiw?=
- =?us-ascii?Q?p9TeA4tuxpBeZcmZa20Sisto4m+vP/yjmYbLrkbyZQYCiEal1tUjCTy294Fv?=
- =?us-ascii?Q?oOrthoQ+q6OXld/YjT3cXfrubFjtfS+9GtP5Y8kELNNA4eikApyVoMO39mgU?=
- =?us-ascii?Q?X8kr0XixqeViaNnpJPWCqaS403aJmmhJr9pPsWHB4jvyuHbNJS0pR3yblgtc?=
- =?us-ascii?Q?rz8I8B0pbZfLV1nxLN4t8ngABTirb8+lwIseXnlE4sePisb2/E3qgMY7j/m+?=
- =?us-ascii?Q?8+1ts4Vov90Fmt/VpVHb1AmehxBYoeNQqC6n0yVSc98IiHP7b5Q26yfej+HF?=
- =?us-ascii?Q?xJL5ghWmJRPwoyy4IM14JI0ZcwfnaHJ7AR43G4DKhge3xQTW2BmURAw8iYQ6?=
- =?us-ascii?Q?YIJq6XvBBZeeHny2JUp6ZgsmvFOJe+GIrhkWxxmfhNN2M30vKT3flPqZMAQB?=
- =?us-ascii?Q?TcKOZR6otY5uuUs9tc34QuCz41gSgeeSiK6EHHO2o3JIJJdkWytlJVHIHcnt?=
- =?us-ascii?Q?/fck9Ksr7TegK1oxOj8YiuzTVAxRkQLsF79BmpEWFyEdGP5ta2rR9IxR/bd0?=
- =?us-ascii?Q?F84lyxs0aUB7zrR+Jd1uPhZwSHDyGcS1rljpx8oBRdREpkJKh6EV8karcUrf?=
- =?us-ascii?Q?EjQ8NaskNbQ2y5f2zKKeQf1XhiOkTFvvCoqZY0gTHjihUx2g2j3pwumowX+g?=
- =?us-ascii?Q?0dmGoirQyzUlpRfWkbfvoqASDt/Aj8EeC4+Cdsg1efqA5qMBYINsNAwsAaF2?=
- =?us-ascii?Q?0LhGS3VqBuAiwxzUV+26Ko/sMSO7oKHuwKkekJ/cqeunotEMiQ8mmfzrqhf5?=
- =?us-ascii?Q?VriNnQ/O2LTNKjRESjTyi1sEIbdj2ZyvT6m3rFbJZloyRWsxtYli6m8RIeuo?=
- =?us-ascii?Q?vno7hBuMytpAufAt4RgWpkeNHxsbAAx+jUwjiOeej/m230CZYTD+gouXu5iN?=
- =?us-ascii?Q?Sw9YhjfuSdy1gsSyimQ+Q/KzRdpvCNUq4sXBXeFUubF8n5RjxdbH1EfQLkf3?=
- =?us-ascii?Q?H+kp7fb6vwbu0Arq8qzURGiH50eJKrEBIWN+AuXwCGPkEdUMYn/VWncyp9e3?=
- =?us-ascii?Q?NByiCYQtFUS96HsICE2q31FwVL9g4jQ4yxPpyhBWwSb05cUzSJ04zFaTm6Qr?=
- =?us-ascii?Q?5KCZHZomB7saflJLaLz82Iv+ejsf7/UKv4ByK+Nggc2noZENdWHpavZoKPYp?=
- =?us-ascii?Q?EH4/0cfG7XAIi5FfouJfpnmOMAVOvIX8rVBnCrpC2guzh2sqnifZDKdGwSkP?=
- =?us-ascii?Q?jhPA9pp0iKPrjz/+CrKpYH2Qr00Zqm2cPE0PLoP+gctDeJV2IA=3D=3D?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: eaad8a0c-2110-4ccd-50a0-08df602259fd
-X-MS-Exchange-CrossTenant-AuthSource: CH5PR19MB997156.namprd19.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 11:54:36.7030
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR19MB877734
+Content-Type: text/plain; charset="utf-8"
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797943999; l=5104;
+ i=pengshun2007@gmail.com; h=from:subject:message-id;
+ bh=euiqjZN2VOvEqIS6uB1mfQvS1cYscvEVXnnBpta/IBA=;
+ b=ytM60vTCsXfhCe5QhVwA4zt1ZX5xyOGMRJSZGCHofO5T5E0wnwYJ9exuAY9OToMCGh3dPoWRl
+ alsQCf4+b1JAZLcXekeyq0no3WrBGZtk74JhqmFjt7i6bZLtmpTFHty
+X-Developer-Key: i=pengshun2007@gmail.com; a=ed25519;
+ pk=PcxB1P611n3ND8UiPiuKGNas9VBq2nchxephyca3YYk=
+X-Endpoint-Received: by B4 Relay for pengshun2007@gmail.com/default with
+ auth_id=1927
+X-Original-From: Peng Shun <pengshun2007@gmail.com>
+Reply-To: pengshun2007@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Peng Shun, hi Marc,
+From: Peng Shun <pengshun2007@gmail.com>
 
-On Tue, Dec 22, 2026 at 01:11:20PM +0800, shun peng wrote:
-> Changjie, your K1 DTS patch sets fsl,clk-source to 0, while the driver
-> defaults to 1. Was there a particular reason for choosing 0?
+The bus error status bits in ESR (FLEXCAN_ESR_ERR_BUS) are cleared
+on read.
 
-I followed the K1 vendor DTS, which selects 0. I don't know of any
-hardware requirement to use 0 on K1.
+In flexcan_irq(), flexcan_do_state() is called before
+flexcan_do_berr(), and both helpers read ESR independently. The
+first read clears the bus error bits before flexcan_do_berr() can
+inspect them.
 
-> I saw that you tested K1 against a USBCANFD-200U on a real bus. Was
-> that with fsl,clk-source = 0, and did you also try 1?
+FLEXCAN_ESR_ERR_INT remains set, so flexcan_do_berr() acknowledges
+the interrupt and returns IRQ_HANDLED. However, the bus error bits
+are already cleared, causing flexcan_irq_bus_err() to be skipped
+even when bus error reporting is enabled.
 
-Yes, the previous test used 0. I've now repeated it on the Orange Pi
-RV2 with and without fsl,clk-source, using the same kernel, transceiver
-and ZLG USBCANFD-200U channel on an external bus.
+Read ESR once in each IRQ handler that needs it and pass the value
+to flexcan_do_state() and flexcan_do_berr() as appropriate.
 
-I checked the live device trees. The only difference was the presence
-of fsl,clk-source = /bits/ 8 <0>. With can0 up, I read back
-CTRL1.CLKSRC as 0 with the property and 1 without it. The per clock
-was 80 MHz in both cases.
+This also avoids a second ESR read in flexcan_irq_berr() when
+FLEXCAN_QUIRK_BROKEN_PERR_STATE is set.
 
-With the ZLG bit rates fixed, I got the same results for both clock
-settings. The counts below are matched/sent frames per direction for
-each clock setting.
+Link: https://lore.kernel.org/all/CAAYdFTeaWLKq+=aJaPki8iioubmrCwpWpfxfSjmfA5UUnO_whA@mail.gmail.com/
+Signed-off-by: Peng Shun <pengshun2007@gmail.com>
+---
+Hi Marc,
 
-    Classical CAN, 500 kbit/s                54/54
-    CAN FD, 1 Mbit/s, BRS off                96/96
-    CAN FD, 1 Mbit/s nominal, 5 Mbit/s BRS   96/96
+This is incremental to v8 1/6.
 
-All received frames matched. TX and RX error counters on both ends
-were zero before and after each run. Linux reported no bus errors,
-overruns or drops.
+I tested this on a SpacemiT K3 with the driver built as an external
+module against the vendor kernel (6.18.3-generic). I registered the
+combined handler on both IRQ lines. Only the error IRQ fired.
 
-I see no reason to override the driver default on K1 at 80 MHz.
-I can't tell from this test how the two clock inputs are wired.
+At 50 kbit/s with berr-reporting enabled, I got the following
+results:
 
-> Do you know what IRQ 17 is used for, or have you had a chance to
-> test error handling on K1?
+                         IRQs    BIT0 error frames
+Before patch 1/6           32                   32
+With patch 1/6             32                    0
+With this change           32                   32
 
-I used only PLIC source 16 for CAN0. I haven't verified whether
-source 17 is wired to CAN0_INT1. My earlier bus-off tests were on
-the RCPU CAN controller, so they don't answer that question for
-the AP controller.
+I ran each test twice with identical results. Warning, passive and
+bus-off were reported correctly in all runs.
 
-Best regards,
-Liu Changjie
+The new flexcan_irq_esr() in patch 5/6 will also need to pass the
+same ESR value to both helpers.
+
+As Sashiko pointed out, on platforms with separate BOFF and error
+IRQs, flexcan_irq_boff() could still clear the bus error bits before
+flexcan_irq_berr() sees them. This patch doesn't address that case.
+
+OpenAI Codex helped with the test setup, provided a reference
+implementation, reviewed my changes and helped refine the commit
+message.
+
+Thanks,
+Peng Shun
+
+ drivers/net/can/flexcan/flexcan-core.c | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/drivers/net/can/flexcan/flexcan-core.c b/drivers/net/can/flexcan/flexcan-core.c
+index 11045496fcdc..8d28b242b803 100644
+--- a/drivers/net/can/flexcan/flexcan-core.c
++++ b/drivers/net/can/flexcan/flexcan-core.c
+@@ -1144,14 +1144,11 @@ static irqreturn_t flexcan_do_mb(struct net_device *dev)
+ }
+ 
+ /* Process bus error events */
+-static irqreturn_t flexcan_do_berr(struct net_device *dev)
++static irqreturn_t flexcan_do_berr(struct net_device *dev, u32 reg_esr)
+ {
+ 	struct flexcan_priv *priv = netdev_priv(dev);
+ 	struct flexcan_regs __iomem *regs = priv->regs;
+ 	irqreturn_t handled = IRQ_NONE;
+-	u32 reg_esr;
+-
+-	reg_esr = priv->read(&regs->esr);
+ 
+ 	/* ACK bus error interrupt source */
+ 	if (reg_esr & FLEXCAN_ESR_ERR_INT) {
+@@ -1168,16 +1165,13 @@ static irqreturn_t flexcan_do_berr(struct net_device *dev)
+ }
+ 
+ /* Process device state change events */
+-static irqreturn_t flexcan_do_state(struct net_device *dev)
++static irqreturn_t flexcan_do_state(struct net_device *dev, u32 reg_esr)
+ {
+ 	struct flexcan_priv *priv = netdev_priv(dev);
+ 	struct flexcan_regs __iomem *regs = priv->regs;
+ 	irqreturn_t handled = IRQ_NONE;
+-	u32 reg_esr;
+ 	enum can_state last_state = priv->can.state;
+ 
+-	reg_esr = priv->read(&regs->esr);
+-
+ 	/* ACK state change and wake IRQ sources */
+ 	if (reg_esr & (FLEXCAN_ESR_ERR_STATE | FLEXCAN_ESR_WAK_INT)) {
+ 		handled = IRQ_HANDLED;
+@@ -1238,10 +1232,14 @@ static irqreturn_t flexcan_irq(int irq, void *dev_id)
+ 	struct net_device *dev = dev_id;
+ 	struct flexcan_priv *priv = netdev_priv(dev);
+ 	irqreturn_t handled;
++	u32 reg_esr;
+ 
+ 	handled = flexcan_do_mb(dev);
+-	handled |= flexcan_do_state(dev);
+-	handled |= flexcan_do_berr(dev);
++
++	/* Bus error bits of ESR are cleared on read */
++	reg_esr = priv->read(&priv->regs->esr);
++	handled |= flexcan_do_state(dev, reg_esr);
++	handled |= flexcan_do_berr(dev, reg_esr);
+ 
+ 	if (handled)
+ 		can_rx_offload_irq_finish(&priv->offload);
+@@ -1269,12 +1267,13 @@ static irqreturn_t flexcan_irq_berr(int irq, void *dev_id)
+ {
+ 	struct net_device *dev = dev_id;
+ 	struct flexcan_priv *priv = netdev_priv(dev);
++	u32 reg_esr = priv->read(&priv->regs->esr);
+ 	irqreturn_t handled;
+ 
+-	handled = flexcan_do_berr(dev);
++	handled = flexcan_do_berr(dev, reg_esr);
+ 
+ 	if (priv->devtype_data.quirks & FLEXCAN_QUIRK_BROKEN_PERR_STATE)
+-		handled |= flexcan_do_state(dev);
++		handled |= flexcan_do_state(dev, reg_esr);
+ 
+ 	if (handled)
+ 		can_rx_offload_irq_finish(&priv->offload);
+@@ -1287,9 +1286,10 @@ static irqreturn_t flexcan_irq_boff(int irq, void *dev_id)
+ {
+ 	struct net_device *dev = dev_id;
+ 	struct flexcan_priv *priv = netdev_priv(dev);
++	u32 reg_esr = priv->read(&priv->regs->esr);
+ 	irqreturn_t handled;
+ 
+-	handled = flexcan_do_state(dev);
++	handled = flexcan_do_state(dev, reg_esr);
+ 
+ 	if (handled)
+ 		can_rx_offload_irq_finish(&priv->offload);
+
+
