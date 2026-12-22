@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797973880;
-	b=hdLDCcZeYZNfkw7fzcXyfbv2S7drdqND6jwTAOTruOoUIy195UOq6B7Rs6RvFlh9WtQd
-	 gLi6AH4YRjozj0aVfelvVnqSn+FVUjPGqmvii4IyN9RNXY+iT7OCP9SFk+BKPKpmVi3Ws
-	 T1pS649U/XrG7Uqt5ewE0At1v95H2V119JeJH+0efFVQXAyE493/Igg1kZzGk1yaiEHWj
-	 WOzv3s1ogKPW43m6vuFdnPDQztpEvSGBqDxYnj9f/O0wKPCuaHlFe5f6gUnfriBcDkn2L
-	 5JeDWjiWY+uH4TQHCr6DNaHTixsyN1yy1RgI2fPLTFbAy9LdX2vNVKk7J5xFf+M2r8g==
+	t=1797974017;
+	b=poMgNNl5x1zo/OsEHzCuVqg4CnMMi65ayAg9Gcnq8vQ2EJ111vMpiA9q0lKZuxmtrkN3
+	 rq3w0oiU1oAoYtCj1RTj4Suy9ZK5h3EK0xYTFC2gyS6cmUjO94G9JpfUEsy2YNqvkr3U2
+	 7czGotb0vrxm+LouOGlKecQUmQuBiNC+6GdSfpjpjGlQ8k9y12a4MqL9/BOgHPSh//a1e
+	 Nz4b2Cny7+vKap6VEvNXFOwlF0dQkR+jByDwup36jNK+mW31qXe4viMhVm2p8gO2TKFwu
+	 5CbcwhwwxXhUAsLyuKRb/klCFZ6T/0thCo9+NMaVH/0H6dlinJDUOf+5GZpElPbwVIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797973880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974017;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=7FX8d8tPpiQDPL7ooCMJ5b2tUUcb/wyjVH3S7CK0lCw=;
-	b=2ddpTFIIL3s/vsUFIf2AI69ur8BE+GB3OUyF+/+jsnkOLusYlryhdemN9oJEZ5ChF1yH
-	 /ZSikhiMIEWQ2+h6taYuwSIwxphu+Z4IW/Jxb9Jb1LtBRUYI0Ui7SpXJm1ZjzS6cTYJ2f
-	 4pWfSVXT9X9A+UI4ZI0YtYxHr/TJs0s+F30T8aZUFvpwrQEJd7JxB4xJ9laqbGcGt5zc8
-	 dG4YBH5BgcDhlP++8qMKb6FxcOaMy3WjWWpLyQYRDByom4IYcm4AKVZzHP2mvmOUyvcKF
-	 y65vsgIsg94XnnwvsSJCjAlqWcDCsZwIw8iwOHXI6WVqYiMPyadDbfi/6fymABhRMOQ==
+	bh=jANvfuQFgqsyFUPaal/xWI1E1sYDeabBTAM3lK8FF/g=;
+	b=gcdOGvH9+NYFkdEJSpBdGeINXpwbfdIVr9kkSgoaDmd0Ys8xkyz0wD42vRpASLjz9NDO
+	 hQHwx7XyQ5SRdDS4S2okPf8Kv3999DET/+tU1/eqA3Xr7Eh7d+5ecA9ExmMSuGNsO97Xg
+	 V+cfAdOKXo4foKF0lts14HibYJgPrmfYoPQCwNoD/MpcteXg/ry4C5/Md8HccXGaf45Ip
+	 wL/T68lPFQkTi+iKnE6HOoAN1gz8sINLApkHJ1pMyrEAO9B1hmTQl9Q1h6y/gJwyjehwZ
+	 HP8l4NuBfXQHak8jVQfTDdtnbJWHWK2RJFO1d/FgZ/qtZ4vZ5LQU/Z2n8hbn8JRtztA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mRicQ/nP";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MZcpc/cY";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 306BD606A337
-	for <linux-can@vger.kernel.org>; Tue, 22 Dec 2026 21:11:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6935606A31A
+	for <linux-can@vger.kernel.org>; Tue, 22 Dec 2026 21:13:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mRicQ/nP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE1021F000DA;
-	Tue, 22 Dec 2026 21:11:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MZcpc/cY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C7D11F000D9;
+	Tue, 22 Dec 2026 21:13:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797973880;
-	bh=7FX8d8tPpiQDPL7ooCMJ5b2tUUcb/wyjVH3S7CK0lCw=;
+	s=k20260515; t=1797974016;
+	bh=jANvfuQFgqsyFUPaal/xWI1E1sYDeabBTAM3lK8FF/g=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mRicQ/nPSLR38L8Xx8Vy+ADPVBWJzxvWXIpKlotevP0soQssk/XtjMjZ/G48MvM0L
-	 1qYwF/y3uAe3zz2SjLdBNhfW28Hes6SKxw51R16YxsFGMxFbVkmfsGV8xLJF6L60t/
-	 EsNtxHCUTvBhyAMaMErnx+Jv9i4fPL2DflgAxH1xOH1dgVbPOt0VhfDu2DdyKL1YEL
-	 e8n4n4e835kA0T1dsnkdny4DYY/wmE60nbIL0xwu/8xV4wexkZW5cx5WT3Yd6yZajH
-	 SiFzmCjXYzlAEAQQWLMYanzEcLENUKdKwmdzijPWEhWWUgUj9EccCFk4qnqLU7ehNs
-	 ALkVokq+gAykA==
-Message-ID: <sashiko-outbox-285016@kernel.org>
+	b=MZcpc/cYwKURdlNIgVDWVydwhkbbyNOwg2D86PH4MZQY4ofmr2wxgJZ21yL7yMdyg
+	 com0TjZHEwKhIjU//jvwU9T2gYVSx6EWG4qsmg+c366hq3ItMnLLDrBGd67kG5IFXS
+	 4qi+wHC2DWNLuC8eujn3m5PW5Udy4Kr23pwHgL+XySTr/2Q4dt2UyqwW7OdxkDZdKk
+	 c9jx0+GX57M5miwvHrf1r944ny8UZCJOlSXlJkOr5JSTx1metzwsx7r3lKyCQTqNXS
+	 WNXxhK7o31ukXY+Aw+QdDFQMkl1T3RB9ExFDRObzdo2tY9nLEm1rU+hqEw00CBcdRN
+	 Se5xFsWRWBcFg==
+Message-ID: <sashiko-outbox-285018@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH can-next v2 09/14] can: j1939: transport: set up the
- receive block when the CTS is sent
+Subject: Re: [PATCH can-next v2 13/14] selftests: can: test packet counts
+ and DPO offsets in J1939 receive
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Oleksij Rempel" <o.rempel@pengutronix.de>
 Cc: linux-can@vger.kernel.org, "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver
  Hartkopp" <socketcan@hartkopp.net>, "Vincent Mailhol" <mailhol@kernel.org>
-In-Reply-To: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-9-e3a5f622780f@pengutronix.de>
+In-Reply-To: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-13-e3a5f622780f@pengutronix.de>
 References: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f@pengutronix.de>
- <20261222-ore-j1939-rx-fixes-2026-12-13-v2-9-e3a5f622780f@pengutronix.de>
+ <20261222-ore-j1939-rx-fixes-2026-12-13-v2-13-e3a5f622780f@pengutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
@@ -62,74 +62,98 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 21:11:19 +0000
+Date: Tue, 22 Dec 2026 21:13:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] can: j1939: RX CTS path in j1939_xtp_rx_cts_one() refreshes
-  T2 indefinitely
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] selftests: can: duplicate ETP DPO and abort helpers in
+  test_j1939_multi.c
+- [Low] selftests: can: missing frame length check in
+  etp_rx_foreign_dpo_after_abort()
 --
 
-commit 138eb0c9af1f17e7b76b607c2f68b1aee79292a5
+commit 88953a2afc8164e60b0a980b2a3b3771f8098e91
 Author: Oleksij Rempel <o.rempel@pengutronix.de>
 
-can: j1939: transport: set up the receive block when the CTS is sent
+selftests: can: test packet counts and DPO offsets in J1939 receive
 
-This commit moves receive-block setup from j1939_xtp_rx_cts_one() into
-j1939_session_tx_cts(), leaving the !session->transmission path in
-j1939_xtp_rx_cts_one() to only restart the 1250 ms T2 timer when the CTS
-echo arrives.
+This commit adds five CAN_RAW peer test cases to test_j1939_multi.c
+covering invalid TP.CM_RTS packet counts, foreign-PGN ETP.CM_DPO after an
+abort, and out-of-range ETP.CM_DPO offsets.
 
-> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-> index c220f27a97637..abf01db7a7da1 100644
-> --- a/net/can/j1939/transport.c
-> +++ b/net/can/j1939/transport.c
-> @@ -1037,6 +1037,11 @@ static int j1939_session_tx_cts(struct j1939_sessi=
-on *session)
->  	if (ret < 0)
->  		return ret;
+> diff --git a/tools/testing/selftests/net/can/test_j1939_multi.c b/tools/t=
+esting/selftests/net/can/test_j1939_multi.c
+> index 0e4e1bf766dda..6b2a1532e822f 100644
+> --- a/tools/testing/selftests/net/can/test_j1939_multi.c
+> +++ b/tools/testing/selftests/net/can/test_j1939_multi.c
+
+[ ... ]
+
+> @@ -1209,6 +1219,167 @@ TEST_F(j1939_multi, tp_rx_data_after_abort)
+>  		TH_LOG("the socket got the aborted message");
+>  }
 > =20
-> +	session->pkt.tx_acked =3D session->pkt.rx;
-> +	session->pkt.last =3D session->pkt.rx + len;
-> +	session->pkt.tx =3D session->pkt.tx_acked;
-> +	session->last_cmd =3D dat[0];
+> +/* Send an ETP.CM_DPO for pgn: pkts packets after the first base packets=
+. */
+> +static bool send_etp_dpo_ok(int raw, pgn_t pgn, uint8_t pkts,
+> +			    unsigned int base)
+> +{
+> +	uint8_t dat[CAN_MAX_DLEN];
 > +
->  	if (len)
->  		/* only mark cts done when len is set */
->  		session->last_txcmd =3D dat[0];
-> @@ -1576,6 +1581,13 @@ j1939_xtp_rx_cts_one(struct j1939_session *session=
-, struct sk_buff *skb)
->  	if (j1939_session_aborted(session))
->  		goto out_unlock;
-> =20
-> +	if (!session->transmission) {
-> +		/* T2 runs from the time our CTS was on the bus */
-> +		if (session->last_cmd =3D=3D dat[0])
-> +			j1939_tp_set_rxtimeout(session, 1250);
-> +		goto out_unlock;
+> +	cm_dat_init(dat, ETP_CMD_DPO);
+> +	dat[ETP_DPO_PKTS_OFF] =3D pkts;
+> +	put_le24(&dat[ETP_DPO_BASE_OFF], base);
+> +	return send_cm_frame_ok(raw, PRIO, ETP_CM, SA_LOCAL, SA_PEER, dat, pgn);
+> +}
+> +
+> +/* Receive an ETP abort from the kernel and check its reason. */
+> +static bool recv_etp_abort_reason_ok(int raw, uint8_t reason)
+> +{
+> +	struct can_frame frame;
+> +
+> +	if (!recv_kernel_cm_ok(raw, ETP_CM, TP_CMD_ABORT, &frame,
+> +			       J1939_RECV_TIMEOUT_MS)) {
+> +		fprintf(stderr, "# no ETP abort from the kernel\n");
+> +		return false;
 > +	}
+> +	if (frame.data[TP_ABORT_REASON_OFF] !=3D reason) {
+> +		fprintf(stderr, "# ETP abort reason %u, expected %u\n",
+> +			frame.data[TP_ABORT_REASON_OFF], reason);
+> +		return false;
+> +	}
+> +	return true;
+> +}
 
-[Severity: Medium]
-Can duplicate or spoofed CTS frames now refresh rxtimer indefinitely on an
-active receive session?
+[Severity: Low]
+Can send_etp_dpo_ok() and recv_etp_abort_reason_ok() be moved up and reused
+by the existing ETP helpers instead of duplicating them?
 
-j1939_session_tx_cts() sets session->last_cmd =3D dat[0] on transmit, and t=
-he
-new !session->transmission branch leaves session->last_cmd unchanged without
-consuming a one-shot echo state, checking dat[1..4], or aborting with
-J1939_XTP_ABORT_DUP_SEQ on a second CTS as before.
+etp_rx_serve_cts_ok() and send_dpo_past_end_ok() already open-code the same
+ETP.CM_DPO frame construction for PGN_DATA, and etp_rx_dpo_offset_too_big()
+performs the same recv_kernel_cm_ok() abort reception and reason check.
 
-Because j1939_can_recv() sets J1939_ECU_LOCAL_SRC whenever skcb->addr.sa
-matches a local ECU entry rather than checking for local loopback origin, a
-remote peer spoofing the local ECU address can keep hitting this path via
-j1939_tp_cmd_recv() -> j1939_xtp_rx_cts().
+[ ... ]
 
-That prevents T2 timeout teardown, pinning the j1939_session and its
-pre-allocated reassembly sk_buff in memory and blocking new receive sessions
-for that (sa, da) pair until interface teardown.  Tracking a one-shot
-CTS-echo-pending state and aborting on subsequent CTS frames would prevent
-this regression.
+> +	/* skip aborts for PGN_DATA, from this or an earlier session */
+> +	do {
+> +		got_abort =3D recv_cm_cmd_ok(self->raw, J1939_PF(ETP_CM), SA_PEER,
+> +					   SA_LOCAL, &frame,
+> +					   J1939_RECV_TIMEOUT_MS, TP_CMD_ABORT);
+> +	} while (got_abort &&
+> +		 get_le24(&frame.data[J1939_CM_PGN_OFF]) !=3D PGN_FOREIGN);
+> +	ASSERT_TRUE(got_abort)
+> +		TH_LOG("no abort for the DPO with the other PGN");
+> +	EXPECT_EQ(frame.data[TP_ABORT_REASON_OFF], ABORT_REASON_BAD_EDPO_PGN);
+
+[Severity: Low]
+Should this check frame.len =3D=3D CAN_MAX_DLEN before inspecting the PGN a=
+nd
+abort reason bytes?
+
+Unlike recv_kernel_cm_ok() used by the other control-frame checks in this
+file, recv_cm_cmd_ok() does not validate frame->len, so a truncated
+ETP.CM_Abort frame would go undetected here.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-ore-j1939-=
-rx-fixes-2026-12-13-v2-0-e3a5f622780f@pengutronix.de?part=3D9
+rx-fixes-2026-12-13-v2-0-e3a5f622780f@pengutronix.de?part=3D13
