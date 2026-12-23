@@ -1,77 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798036507;
-	b=HK5Xt4MtbCUsraNvafYMYQUCS9po24o331jku6V74iKGPinhJATOHnGvSrwSsfLNE+aI
-	 U/VinU04Qvk2DFtxOox2Rd2j3X7igLr+SxHBoUydLNw/18bzdXQAeTx6zzhUJ40WMy0zC
-	 TAyg4cen1JmvaXm7fIv939gE3Ulh68gBETfn9rHbewXbAeEyQDVJRDUbv5a/xe/zPO5i3
-	 eBDHmJyjCF8Y1eYkVfWrluIedqDaIpnJs+o8yQQdaAPGpYU6ap/n3YRJPtltzcta7tG+x
-	 EmjCYqc3ZquCeGYCo6cE8wGY3Bp45q+gHglHV8zWrfvIyCq6W0QR+mB12aKDSyg8/LA==
+	t=1798036526;
+	b=lr01Anx5Xrda3sqwb2oI0quxIpTRPvrTcI5iME4I4A196G2aXhMMMFV4QsLhoxGmXQaT
+	 vrPyTYHqE3rdJEpmgIg9ZRZO4vlBp/Dv/i69ECpKsjljdlf6oyCAFpUx1hypwGB1v+pbJ
+	 RHT7CjAGjaDVPP6xTwpvtlJzf0oy+lswQe5RT3vrLLtt7NWnVzypHau0rDRPHK+O/8q/p
+	 Yr32tXURa6enKGJ/Djr7t8vq+HAxay8CL9D0RSM0bNa0MfFcYknLNtxmf5soo6+dXcKYJ
+	 ysJ3Ige5y1fB6Virgn53N6k6H36cf2AzPc3R9FlTerHfknDguOTdAJmo67uZj5eFeLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798036507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798036526;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jHeW3bN+BSib3GriW/J21ntOG6oMy3L9gWE0/PI5gSc=;
-	b=yLy7md0ddz7sYGj1jY6xjUsdDT2BdnJzlGwZhOQ0fC95o1HmEZmR5w+FKjvc/HJD2koy
-	 DVqrm/3R0+UoH+/7d4zv5xqXA3EUzuvyY+cGdmDDDd/8GqL8oAJUPo++wOrlz2FykwtbS
-	 iwbnB+oKroAXcC+7RjF6L/4nRCAH2/4FUCjvcJsL/SsvQN5EXajGh6RITwMNsbVGGHeN1
-	 sTn6oIr6fimZ+QeKv8X1d08G00HNpD7iszEmZM73HZfAFaF8twGWmywNAgyIspKAqa/6d
-	 pU9smtmzvD+e+hP7+X4KwW9bGWLVmYLzHzk7WsfuuVrgxKwQ5QiUbz9tRx/FT11PI7g==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=r/xfcVkSSJj62DJBvp2DPK39ySLiOUlOnaoHm4WDtkE=;
+	b=fyHtVcOgJMqeol+7BKBHeHawyk1yXbbr7BQyd+ixf71JoshSMmwDerJ2q1u+thpZwlp5
+	 fqKmyS32DUuK7MDqtRtpqfsTQ71fcuxtncZbJ19EtdaV1FABzs7+vMC8dM9mw7O7xPvpU
+	 n4xQuOPw7xFs9r2rF2U5oDabOwAz4AM4BUiRkl9Ff34T4olIvE5ql16TsLbpepBPMMhE/
+	 C+wD5cSJs7w+vq+/C+JUAyTooC8r64lw8sG3Bx1Qt/fgg9Z5CNtaXTjqIS2R8tVZWNQCD
+	 zs3o8qkIpPcX3/yC6t2eF6Rs0EJaZiootgphsjF30z8nSZ7BlB4mvXEyG0wOuWoT9hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="iZyZfBX/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bictCcvs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D655D606A31A;
-	Wed, 23 Dec 2026 14:35:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E8D606A31A;
+	Wed, 23 Dec 2026 14:35:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZyZfBX/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72C981F000D9;
-	Wed, 23 Dec 2026 14:35:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bictCcvs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2EBB1F000D9;
+	Wed, 23 Dec 2026 14:35:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798036507;
-	bh=jHeW3bN+BSib3GriW/J21ntOG6oMy3L9gWE0/PI5gSc=;
-	h=From:To:Cc:Subject:Date;
-	b=iZyZfBX/+JoYlBAZb/dF/Eel9w++LZwrcqOu7/XwaOuSu2DG09N/bItoKAx7N6YsH
-	 Hesqmnm7UeC7zZdNB9BR4QH5Oh1XzyqMwbyrwGRvBdbcWG8hQGUz1wt7eGm5YzqTre
-	 M2u3UDh+x3HOZcHzXSatRFiAxATlCl56CZV9HNrriK+E/hZmEjWfUDWRu+YNHRwY0Z
-	 fSAdzt3zuzs6ZjvkXqjfjk8XWVRMTMg37Jf7/leojFlQJ5LWYCe8V8zUQIOgFsAKku
-	 CNEr/JZHAhCCpaDtbZvLyzYxU6BtIkQGaMETJVhuCDUc14B3J4Rb2CDS9T73IB6mkc
-	 UgsV2sZGBX42A==
+	s=k20260515; t=1798036525;
+	bh=r/xfcVkSSJj62DJBvp2DPK39ySLiOUlOnaoHm4WDtkE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bictCcvs6PynEoGdUsqbjKMxqgHZUGLS87OFqzqPFkV7CGlHs6yCYzCNcP9w0k5Ct
+	 mDrH7LnFZqulAWyp5z6CoPQaooOmfPtub//uV73P17ahRKMe1S6TJb7T1BaykJ7qLp
+	 +dPiulfx7bUp4OTWla0ItPFbeZsV0Ov1kcnp06+gdWuYcRG148Pr70abc/CpzLZRK5
+	 T3LI0v6DIp80tqsb7WpkXvnBv9WYxzn9mU+n6X9opZe6PbaYGlCE2TJvWDVdENvFeb
+	 895ZhUkW5frcJYNXDs3jc4IDez4q9cCD37hH7H9XZGV/Fm64HfMUnmoxvXIcvZ2AZO
+	 SL9yieCz8r7aw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	kernel@pengutronix.de,
+	Vincent Mailhol <mailhol@kernel.org>,
 	Heiko Stuebner <heiko@sntech.de>,
+	Cunhao Lu <1579567540@qq.com>,
+	linux-can@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org
 Cc: linux-kernel@vger.kernel.org,
-	"David S. Miller" <davem@davemloft.net>,
-	"Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>,
-	"N. van Kempen" <waltje@uwalt.nl.mugnet.org>,
-	Akshay Bhat <akshay.bhat@timesys.com>,
-	Casey Fitzpatrick <casey.fitzpatrick@timesys.com>,
-	Christer Beskow <chbe@kvaser.com>,
-	Cunhao Lu <1579567540@qq.com>,
-	Henning Colliander <henning.colliander@evidente.se>,
-	Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>,
-	Jimmy Assarsson <extja@kvaser.com>,
-	kernel@pengutronix.de,
-	Kvaser AB <support@kvaser.com>,
-	Laurence Culhane <loz@holmes.demon.co.uk>,
-	linux-can@vger.kernel.org,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Martin Elshuber <martin.elshuber@theobroma-systems.com>,
-	Max Staudt <max@enpas.org>,
-	Oliver Hartkopp <socketcan@hartkopp.net>,
-	Pavel Skripkin <paskripkin@gmail.com>,
-	Philipp Tomsich <philipp.tomsich@theobroma-systems.com>,
-	Sebastian Haas <haas@ems-wuensche.com>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Wolfgang Grandegger <wg@grandegger.com>
-Subject: [PATCH v4 00/10] can: Fix locking, lifetime, DMA bounds, and URB teardown bugs
-Date: Wed, 23 Dec 2026 14:33:45 +0000
-Message-ID: <20261223143500.2034586-1-lee@kernel.org>
+	stable@vger.kernel.org
+Subject: [PATCH v4 01/10] can: rockchip_canfd: Initialise timestamp delayed work once in probe
+Date: Wed, 23 Dec 2026 14:33:46 +0000
+Message-ID: <20261223143500.2034586-2-lee@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <20261223143500.2034586-1-lee@kernel.org>
+References: <20261223143500.2034586-1-lee@kernel.org>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -81,117 +66,101 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+On bus-off in hardirq context, rkcanfd_chip_stop() calls the
+asynchronous cancel_delayed_work() on priv->timestamp.  If
+rkcanfd_timestamp_work() is concurrently executing and re-arms itself,
+subsequent bus-off recovery can read the timestamp register while the
+core and APB bus reset are asserted and then run INIT_DELAYED_WORK() in
+rkcanfd_timestamp_init() on the active delayed work, corrupting the
+timer wheel.
 
-This series fixes ten bugs across CAN drivers covering delayed-work
-re-initialisation, DLC/frame-length validation, locking around mode
-changes, USB URB anchoring and teardown ordering, DMA buffer bounds
-checks, and RX DMA buffer double-free prevention.
+Initialise priv->timestamp once during probe via a new
+rkcanfd_timestamp_setup() helper, and stop any pending timestamp work
+synchronously at the start of rkcanfd_chip_start() before
+rkcanfd_chip_set_reset_mode() asserts reset.
+
+Fixes: 4e1a18bab124 ("can: rockchip_canfd: add hardware timestamping support")
+Closes: https://sashiko.dev/#/bug/linux-57c7805f-a469-4fa0-8995-b51e7fafde50
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
 
 v3 => v4:
+ - Move rkcanfd_timestamp_stop_sync() from rkcanfd_timestamp_init() to
+   the start of rkcanfd_chip_start() before rkcanfd_chip_set_reset_mode()
+   so re-armed timestamp work is drained before asserting core/APB reset
  - Rebase onto latest linux-next
- - rockchip_canfd (patch 1): move rkcanfd_timestamp_stop_sync() to the
-   start of rkcanfd_chip_start() before rkcanfd_chip_set_reset_mode() so
-   any re-armed timestamp work is drained before asserting reset
- - can327 (patch 2): clarify the non-RTR line-length check wording in the
-   commit message (no code change)
- - f81604 (patch 5): clear priv->clear_flags after cancelling
-   clear_reg_work on the f81604_set_normal_mode() error path
- - f81604 (patch 6): remove the redundant initial f81604_set_reset_mode()
-   call in f81604_close(), clear priv->clear_flags after cancelling
-   clear_reg_work, and serialise f81604_set_mode() against open/close
-   with a state_lock mutex and closing flag (initialised to true in
-   probe and held across f81604_start() in f81604_open(), returning
-   -ENETDOWN when closing or !netif_running()) so a racing bus-off
-   restart worker cannot interleave open or leave carrier up during close
- - kvaser_pciefd (patch 7): advance pos by the validated nr_words
-   matching the Classical/FD payload bounds check and document the
-   can_cc_dlc2len() Classical CAN clamp in the commit message
- - ems_usb (patch 9): clarify the commit message to cover both
-   disconnect-after-close and partial-restart double-free paths (no code
-   change)
 
 v2 => v3:
- - Rebase onto latest linux-next
- - can327 (patch 2): note -ENODATA error return accurately in the commit
-   message (no code change)
- - f81604 (patch 6): align commit message with the teardown sequence and
-   still enter reset mode in f81604_close() unless the device was
-   disconnected (-ENODEV)
- - kvaser_pciefd (patch 7): bound DMA reads using the Classical/FD frame
-   length while preserving the existing can_fd_dlc2len() word stride
- - ucan (patch 8): replace non-existent netdev_warn_ratelimited() with
-   if (net_ratelimit()) netdev_warn()
+ - Rebase onto latest linux-next (no functional change)
 
 v1 => v2:
- - Rebase onto latest linux-next
- - can327 (patch 2): fold Reviewed-by from Max Staudt
- - hi311x (patch 3): expand commit message to document both
-   close_candev() reorderings in hi3110_open() and hi3110_stop()
- - f81604 (patches 5-6): pass a register_urbs flag to f81604_start() so
-   URBs are registered only on open (not bus-off recovery) after
-   controller reset, guard f81604_start_xmit() and f81604_set_mode()
-   with netif_running(), and order f81604_close() as netif_tx_disable()
-   -> f81604_unregister_urbs() -> close_candev() -> cancel_work_sync()
-   -> netif_tx_disable() -> f81604_set_reset_mode()
- - kvaser_pciefd (patch 7): use can_cc_dlc2len() for Classical CAN
-   frames (when KVASER_PCIEFD_RPACKET_FDF is clear)
+ - Rebase onto latest linux-next (no functional change)
 
-Cc: "David S. Miller" <davem@davemloft.net>
-Cc: "Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>
-Cc: "N. van Kempen" <waltje@uwalt.nl.mugnet.org>
-Cc: Akshay Bhat <akshay.bhat@timesys.com>
-Cc: Casey Fitzpatrick <casey.fitzpatrick@timesys.com>
-Cc: Christer Beskow <chbe@kvaser.com>
-Cc: Cunhao Lu <1579567540@qq.com>
-Cc: Heiko Stuebner <heiko@sntech.de>
-Cc: Henning Colliander <henning.colliander@evidente.se>
-Cc: Jakob Unterwurzacher <jakob.unterwurzacher@theobroma-systems.com>
-Cc: Jimmy Assarsson <extja@kvaser.com>
-Cc: kernel@pengutronix.de
-Cc: Kvaser AB <support@kvaser.com>
-Cc: Laurence Culhane <loz@holmes.demon.co.uk>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-can@vger.kernel.org
-Cc: linux-rockchip@lists.infradead.org
-Cc: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Martin Elshuber <martin.elshuber@theobroma-systems.com>
-Cc: Max Staudt <max@enpas.org>
-Cc: Oliver Hartkopp <socketcan@hartkopp.net>
-Cc: Pavel Skripkin <paskripkin@gmail.com>
-Cc: Philipp Tomsich <philipp.tomsich@theobroma-systems.com>
-Cc: Sebastian Haas <haas@ems-wuensche.com>
-Cc: Vincent Mailhol <mailhol@kernel.org>
-Cc: Wolfgang Grandegger <wg@grandegger.com>
+ drivers/net/can/rockchip/rockchip_canfd-core.c      | 3 +++
+ drivers/net/can/rockchip/rockchip_canfd-timestamp.c | 6 +++++-
+ drivers/net/can/rockchip/rockchip_canfd.h           | 1 +
+ 3 files changed, 9 insertions(+), 1 deletion(-)
 
-Lee Jones (10):
-  can: rockchip_canfd: Initialise timestamp delayed work once in probe
-  can: can327: Validate DLC and skip payload copy on RTR frames
-  can: hi311x: Hold hi3110_lock across CAN_MODE_START in
-    hi3110_do_set_mode()
-  can: f81604: Anchor TX URBs to urbs_anchor
-  can: f81604: Register URBs only on open and cancel work on start error
-  can: f81604: Unregister URBs before close_candev() and cancelling work
-  can: kvaser_pciefd: Bound DMA word index against DMA buffer size
-  can: ucan: Validate error and RTR frame lengths in ucan_rx_can_msg()
-  can: ems_usb: Prevent double-free of RX DMA buffers in
-    unlink_all_urbs()
-  can: ems_usb: Call close_candev() before ems_usb_write_mode() on close
-
- drivers/net/can/can327.c                      | 17 +++--
- .../can/kvaser_pciefd/kvaser_pciefd_core.c    | 25 +++++--
- .../net/can/rockchip/rockchip_canfd-core.c    |  3 +
- .../can/rockchip/rockchip_canfd-timestamp.c   |  6 +-
- drivers/net/can/rockchip/rockchip_canfd.h     |  1 +
- drivers/net/can/spi/hi311x.c                  |  7 +-
- drivers/net/can/usb/ems_usb.c                 | 14 ++--
- drivers/net/can/usb/f81604.c                  | 70 +++++++++++++++----
- drivers/net/can/usb/ucan.c                    | 38 +++++++---
- 9 files changed, 137 insertions(+), 44 deletions(-)
-
+diff --git a/drivers/net/can/rockchip/rockchip_canfd-core.c b/drivers/net/can/rockchip/rockchip_canfd-core.c
+index 37c1c22c40c9..cfe635d36e22 100644
+--- a/drivers/net/can/rockchip/rockchip_canfd-core.c
++++ b/drivers/net/can/rockchip/rockchip_canfd-core.c
+@@ -264,6 +264,7 @@ static void rkcanfd_chip_start(struct rkcanfd_priv *priv)
+ {
+ 	u32 reg;
+ 
++	rkcanfd_timestamp_stop_sync(priv);
+ 	rkcanfd_chip_set_reset_mode(priv);
+ 
+ 	/* Receiving Filter: accept all */
+@@ -929,6 +930,8 @@ static int rkcanfd_probe(struct platform_device *pdev)
+ 			priv->can.ctrlmode_supported |= CAN_CTRLMODE_FD;
+ 	}
+ 
++	rkcanfd_timestamp_setup(priv);
++
+ 	err = can_rx_offload_add_manual(ndev, &priv->offload,
+ 					RKCANFD_NAPI_WEIGHT);
+ 	if (err)
+diff --git a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
+index 72774cd2f94b..2be030f857ff 100644
+--- a/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
++++ b/drivers/net/can/rockchip/rockchip_canfd-timestamp.c
+@@ -37,6 +37,11 @@ static void rkcanfd_timestamp_work(struct work_struct *work)
+ 	schedule_delayed_work(&priv->timestamp, priv->work_delay_jiffies);
+ }
+ 
++void rkcanfd_timestamp_setup(struct rkcanfd_priv *priv)
++{
++	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
++}
++
+ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
+ {
+ 	const struct can_bittiming *dbt = &priv->can.fd.data_bittiming;
+@@ -73,7 +78,6 @@ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv)
+ 	max_cycles = min(max_cycles, cc->mask);
+ 	work_delay_ns = clocksource_cyc2ns(max_cycles, cc->mult, cc->shift);
+ 	priv->work_delay_jiffies = div_u64(work_delay_ns, 3u * NSEC_PER_SEC / HZ);
+-	INIT_DELAYED_WORK(&priv->timestamp, rkcanfd_timestamp_work);
+ 
+ 	netdev_dbg(priv->ndev, "clock=%lu.%02luMHz bitrate=%lu.%02luMBit/s div=%u rate=%lu.%02luMHz mult=%u shift=%u delay=%lus\n",
+ 		   priv->can.clock.freq / MEGA,
+diff --git a/drivers/net/can/rockchip/rockchip_canfd.h b/drivers/net/can/rockchip/rockchip_canfd.h
+index 95bea9bfd8a2..dabd0ca9e692 100644
+--- a/drivers/net/can/rockchip/rockchip_canfd.h
++++ b/drivers/net/can/rockchip/rockchip_canfd.h
+@@ -551,6 +551,7 @@ int rkcanfd_handle_rx_int(struct rkcanfd_priv *priv);
+ 
+ void rkcanfd_skb_set_timestamp(const struct rkcanfd_priv *priv,
+ 			       struct sk_buff *skb, const u32 timestamp);
++void rkcanfd_timestamp_setup(struct rkcanfd_priv *priv);
+ void rkcanfd_timestamp_init(struct rkcanfd_priv *priv);
+ void rkcanfd_timestamp_start(struct rkcanfd_priv *priv);
+ void rkcanfd_timestamp_stop(struct rkcanfd_priv *priv);
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
