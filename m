@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798060235;
-	b=Nr78MuC2DXMsv77m8egki/hPzwYb0HVzvcGCaJiTw4RSpgeno3SghIW7Tws5L9If5CLG
-	 uujBb0xwsUc9hxs1PU8T0RUCVbkBOyrE+n54lkvzNaPmWHMdA20df/F4Q3NFmOW3l86PV
-	 jMmzsTm+fN9jYw8Y/6XKnz25yBwXzvipLuSMuIa0CjXbUuI7ikuagbN+6Q3MUKHXwuHFU
-	 VZAaFls83AFHO+flD1UPEleT9RHUvK/hqmSvuYY1zhD1G9hrurGfkPo/JN0eFJAdPJ7jp
-	 05ByBLjW71CXk5xzuZge1B9wWZ7Mc1gOjtCw++QA0OcymyoBgh+T4I5fILuM0DCvyfw==
+	t=1798060238;
+	b=qMtGUx4LbbItiDbc9PU7s3ugO7UdT8meZooOlWkRjdaLPX7suVtGwN8DuzAH7nz3cuD3
+	 0DSoVPj8KJToGZ5HmINuqh8QERzh6aMKNzT074p/MmGKQFaBuK/VoSItpmA3aRyX2IGKp
+	 iR57UQMsLE2QgSfNHc74Mq6zHBDGDLxFSiX7WCT3u28PafQP6BwnUbTrzIDPaH5xkxb4N
+	 xIcm4qi+hpl10o08E2xK51E4zVK/bp3v0fgu7Sterof2bqS0pxRURC2OZysdxO1zNKu3E
+	 CrxqSaiqZ6+3HXvQ7cz8qubdhCzCJLKmZkcwAJK5602L7xtEU4YArWQzG6Hcs62ZxKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798060235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798060238;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=iT2cixt9ar/TW761L9/3hNMeLnMTXrMlgIbubYwzogk=;
-	b=FsI4vQ0JQ7VyOPYG43Ql2V4Vx6AoY+6O4cUqYPxLrBM96SSPm/NPySuDDGv4qRMzD5zx
-	 CyJmBj8Ymp5X6tYkKfvkcU9ns5MhL63DJ1eWFYBdMqyQK7VlwamlDDlv5IF+l/4b/k41s
-	 neoVA0QZJAm9udKZWFzr95BTOhabUBD7QzYZJBrEXKL4NmTc74/QgckHND43ELHt+2w0d
-	 mjSBNvZMuRYmLt40DIRiou3Z25RD7nZ5WxSrd8S32FJ+w5Rx4YZjv1DPnTMEPmF1sU9SA
-	 9xfmeMzRKppaJEys8xcUObMmOwk+4+4vXJuRSw/7PFbNLYFqjzkofYO+AgDZfC5ni9w==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=epbYapdeb8w2OiKtcLA/ljq8EWyk7UF48rxoJB/XCAQ=;
+	b=qeVs5usy+Us0fRJ+fdRRzHIHvjgA4rXc8xESHkzEw2isArhGSgnUqEghs3Koqy7NphNy
+	 g8NLSuYeGgDCP2Kf/7Vi2++xcNJldJUqqThB5n9SDknyHCimgTzI3SMe6HGaEuhdAQOPJ
+	 b3XEpO3WRchksSQq1FvCLJkfYCsAkQMGqDLRM0WkX1vL3+ie7kLy3Gw6lckpNNu8/i4qU
+	 2p8GdeGdy/GPuwZJvwxYagLqd1ZXQHScT3gwPqvGryWSgf9iDtM3YOOy2zuxrfjjwvSNO
+	 AfGEUZqNR5Cw8MHEX3BcBD2N7l2lO+tPrbhhSerVJUYzQ0hsKAk0QPTOJMGjgxRckrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=tuxon.dev;
 	spf=pass smtp.mailfrom=tuxon.dev;
-	dkim=pass header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=bYzyKm1o;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=QJbTVQUn;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D38606A334
-	for <linux-can@vger.kernel.org>; Wed, 23 Dec 2026 21:10:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65D38606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE5E606A31A
+	for <linux-can@vger.kernel.org>; Wed, 23 Dec 2026 21:10:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DE5E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tuxon.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxon.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=bYzyKm1o
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ed62c3bb67so1415162f8f.3
-        for <linux-can@vger.kernel.org>; Wed, 23 Dec 2026 13:10:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=QJbTVQUn
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so15931025e9.3
+        for <linux-can@vger.kernel.org>; Wed, 23 Dec 2026 13:10:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tuxon.dev; s=google; t=1798060233; x=1798665033; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iT2cixt9ar/TW761L9/3hNMeLnMTXrMlgIbubYwzogk=;
-        b=bYzyKm1olnOZO89DKf2ONooJTMH+hXLJPKSAnwA+kR02ya8qH02yJHLg6D//7olHXx
-         u90EPc52DPbYKQ1915+dW6UH2owZ44CTNik7NPFeACYJQEXrEmudnplbiiksb5z5/J9S
-         edgWACiggTkATpcuc3Y29T+MiIdngZRkbkWpUjXedBCt6ztfKc6qt0fmyxIILR21fPoT
-         cmeOJR7DnNAtFi/qEZOYaBN8AFqorY1SpoaBxjMsi+oavDjK9MJFBtrxAhKyF3UnHjnm
-         0ZlFJlEM8mSn3e5ktfBGgEtcrGJ63pP6CZ5EfJvomE0yCNV1Ex7JuDm8MWrwCHHTGOni
-         +4tw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798060233; x=1798665033;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=tuxon.dev; s=google; t=1798060236; x=1798665036; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iT2cixt9ar/TW761L9/3hNMeLnMTXrMlgIbubYwzogk=;
-        b=lgn1x3I0qmYmSu/c4CaMqQ7ABxAQGqAn5xDbJhUY9LPBNpgM3axBVgnTkIAwhilJAt
-         md9P5x2J6yTYrcVkdPn3u3dmJVE4tS9FkE2X4r8eJYTwq86zthcWl3MHKMisleajzb03
-         Xk4qFWBZ1w/ty5CDXkls6zYpEKGqVc22EuzDh8QHvEGzMoebYTmqseVNFdmthkxw7BlQ
-         53vKCDkbtHjVs2M7AsZjjuA1ZBy9BgzH59pa3SSYIVdjJlHqNPgUbFQbWix1/Ef7XQg2
-         iky6NCVYsp7marV45WY7f9UCMhOyKZCDANRklnHXamNy8et7X+YLcEzTezUYmtmzwxWb
-         Va3w==
-X-Forwarded-Encrypted: i=1; AL+hErFQRUEOa2NrJwPAsgSqgeIrI+Cdbc9/ARgzvGtzpe50sgWhFAaE8nRCv3nfcHfMZhkFLwZLNGovFmk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGDxNtoxfvXVH6a6KazLNZT22W8ZqKHjLdD4jKLB9QeUoRRYNLM
-	3lhJqCTjAl80udcPgWZyltDiuSdUlDM/SrXnZ2ejhbmS5phi9XABZCoFROPT18gWt2g=
-X-Gm-Gg: AZFdTZeX1QgrNi88fHjpXFxu9X0auVWuhrmJnjkvrx3JNOT/IOt17SX6lj7IrUkD3kC
-	VIlrK7D06SY1QvdnqgHS7BneLoaeH88P2bX9XPXgSsK9gz1+6kg+aQy3pSZrK7Xfa8j/YSNZmKv
-	ODQZJT7UbWarmydAjNSS2amk94RzY9U9qZjyuvKi+56Ntj/7wl9h3pkj6ltr4bpqStQP0QRilTT
-	hg7E7ZBLLoXd7jdVaZJzSJiaQvebAPCMSHo+11g7zE6oKrQFBSXeHIErCHLC5BeWyt4Aj+Uw4H/
-	ISTVmz84MRqaSVPur6rM9eTtHSlXcJiBNufGIVtnSTljHFihBY9Aw5Rl8fYJs/BGDCJkX40Ig09
-	+iZxEI8H+fNxyB9992MU8xkZrq6oD864Bl9bTaUHFE4rVXSKg1p7gohRIaVjEYCe0wRy36RXq4U
-	6aLrJrTE3iY7hYROau7E2Vh4tLsi8u5L9cBi240qLJZh6rNf8F6Wb/oCfnQe1TKdmtDu6eYBrCE
-	t0QheINNUm62AVgLcn0dghbDPQMuKzgs6/WkDIoKnkvuGn62PfZDuWEqymj2DXmkirQFY8/d34n
-	4WZ7Tpg01yCZEL393BaBH227Rxl30BTZ3WYQ3n8PpgiwAKZZR0wyVwva4t9VsYOzQQ25Twh63+M
-	ZJP0jI9VH9ey0ZM0RmfU=
-X-Received: by 2002:adf:e00f:0:10b0:4ef:dba9:fb42 with SMTP id ffacd0b85a97d-4effe7bc629mr9589927f8f.34.1798060233632;
-        Wed, 23 Dec 2026 13:10:33 -0800 (PST)
+        bh=epbYapdeb8w2OiKtcLA/ljq8EWyk7UF48rxoJB/XCAQ=;
+        b=QJbTVQUnP/2P1mNUC0gd/ISjtHl4V2dv58+LQYIYDMkPO3gRhWEkmb5ME4AAWL0AWQ
+         GlRKVq3A1EONT/Sh2xHOor4ElDJGOPDh8y0DXDHtXQ81aws76yYEf4DBYxPiBSNR8qSy
+         qPbdFJetYTJfy1zGweDy/zYtYHP1g9Xcbu+EkquPJlUxZtx/nzp9TtHYcKrXrc58X+Ch
+         H0FGYAGLgbngO64feLDy6ntW0YvE+vWKB9ioTqAvy/2QzZ2+lGvoST61XqV1Nz75IMIp
+         w6IijXMXzSncd0BcLKEJub+gjYbf1Eln5deJRJ3LtiWdLfq4jZkGrN8iZRsvwJoDp/mC
+         ZSZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798060236; x=1798665036;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=epbYapdeb8w2OiKtcLA/ljq8EWyk7UF48rxoJB/XCAQ=;
+        b=boKC6Zu3INOmcLIGI9gpWV48k6ZJuvUE+YIYj/ciJCpDSzaAcmqrAcFj8Vitl/05U8
+         1eA/w9POllyyb7kuGWuoIZCaKTdoJ8Mbv1W5nnQ4W4FtA6jHVrlxj+kvObqnCYQhsgI8
+         /m7Jj42oZ8Rfz0fS6w8nCVrZIxMrNg0U9gtvtCEBRAk2I2tB6pKbkoS0QdNekgsd0XrV
+         gXeOe/el6r9DtJ1kOdj5GWud5lFwQ6RUYXWbug07O04DfyfiK44ZUuuFA2/PfMgYisQY
+         gpYgL/o/nQZ2Br5P2bJ2YXqjHh+A+UKoL0JF8p+uypRqB9uldzF4jh0ur1VEP9RwjrtY
+         bXcQ==
+X-Forwarded-Encrypted: i=1; AL+hErE9l5Y0EOt3B+dDgnHDUzquFUoMYk1puRA/ycO4hoJqsZG6pDgrvanmzIkr5bk+AZXPovTXuu2Uro0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+D0/oY8GMJit4c47d4su8zOTquIzWKYkjD+Xf7dH3sWE/74OF
+	zl6nYDicVEj3fS3lNEn42Na0XuQ8/cM1xvND5KXNFRMJpVlGIijML2Lynmq9qeeUB5A=
+X-Gm-Gg: AZFdTZfR1AWNRTYwp0E+lBrgYT2DTvgc3t1g/FkQQVQjQqqGyivd5s2+qxwNyDq1e7L
+	744e54/U53wJut4VKhKypQ3y9C9VmGh51nXMpQ1swhb9QhKT6tKEJOS1xYQSgKP9FedZWco01XO
+	t1TB+ekMkEyUPWLD3XvNRzbPklEy0rsycYJpvGvcRCsTmWNjSLBgWAlvBrRWi01rvZlM0SpqB9F
+	CilzRIShC8ITRTU4uuG/EX9I5DxjruQEcjfJKJZrnefgrCbCH168TSzaw/Rfo2A2yOC+WmmaME9
+	ZLqnXDwErL40qvw4NyiZFiFvtJE1FvRTI2cwmKnoEq/8VbsULeCq5d+b005tKeqF2byk1zMLFSs
+	Oqook372g9WiWWEWQfmEsaLVildcsAhwEjKx04Os/C9levBQ8BydV6osAyYobAEq5Dc2NNvkemN
+	idQodz0EmnDVXhdaZumITzDDdAyYnXpq9ehETJF7vPiczsam9wgqo5p/taHna87gdEDBghyXUCr
+	lY4tbyG/CFI/Hq9BS/8RPTHDuy5xOKSzaJwDD4+dGP93BjYsqC+WC4Dr3PMKcJaF7zJNwz+II9O
+	1jW7DdYx01gxUrcLInWltqJsMBfOzJCZ/9AGlTZAOoZ2ucxyx9pEIEC1jLL61XhctbOA4tWYvsw
+	7v/R3nLXEHX0cwxs9Zo5Mu1iQ/O4X+RU/cbIpDD+4Og==
+X-Received: by 2002:a05:600c:4747:b0:4bd:8348:62ab with SMTP id 5b1f17b1804b1-4bdcf8c089emr127733905e9.34.1798060235985;
+        Wed, 23 Dec 2026 13:10:35 -0800 (PST)
 Received: from claudiu-TUXEDO-InfinityBook-Pro-AMD-Gen9.. ([82.79.79.48])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a588sm1601375f8f.5.2026.12.23.13.10.31
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a588sm1601375f8f.5.2026.12.23.13.10.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 13:10:33 -0800 (PST)
+        Wed, 23 Dec 2026 13:10:35 -0800 (PST)
 From: Claudiu Beznea <claudiu.beznea@tuxon.dev>
 X-Google-Original-From: Claudiu Beznea <claudiu.beznea@kernel.org>
 To: mkl@pengutronix.de,
@@ -95,10 +96,12 @@ Cc: claudiu.beznea@tuxon.dev,
 	linux-renesas-soc@vger.kernel.org,
 	linux-hardening@vger.kernel.org,
 	Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-Subject: [PATCH 0/4] can: rcar_canfd: Add runtime PM support
-Date: Wed, 23 Dec 2026 23:10:24 +0200
-Message-ID: <20261223211028.286504-1-claudiu.beznea@kernel.org>
+Subject: [PATCH 1/4] can: rcar_canfd: Handle close after a failed resume
+Date: Wed, 23 Dec 2026 23:10:25 +0200
+Message-ID: <20261223211028.286504-2-claudiu.beznea@kernel.org>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261223211028.286504-1-claudiu.beznea@kernel.org>
+References: <20261223211028.286504-1-claudiu.beznea@kernel.org>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -112,32 +115,63 @@ Content-Transfer-Encoding: 8bit
 
 From: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
 
-Hi,
+rcar_canfd_suspend() closes every running channel, calls
+netif_device_detach() and sets CAN_STATE_SLEEPING. If rcar_canfd_resume()
+fails, the channel is not reopened and stays in this state while the
+netdev is still up.
 
-This series implements runtime PM support for the rcar_canfd driver by
-moving the control of the clocks, resets, and IP state into the runtime
-PM callbacks.
+Bringing the interface down then calls rcar_canfd_close() on a channel that
+has already been closed by suspend. Running rcar_canfd_close() twice is not
+valid: napi_disable() hangs on an already disabled NAPI. A second suspend
+after a failed resume hits the same problem, since the channel is closed
+twice.
 
-Patch 1/4 is a prerequisite fix. Patches 2-3/4 are preparatory patches.
+In addition, the netdev is still detached, so a later "ip link set canX
+up" fails with -ENODEV because __dev_open() refuses to open a detached
+interface.
 
-Please provide your feedback.
+Return early from rcar_canfd_close(), rcar_canfd_suspend() when the channel
+is in CAN_STATE_SLEEPING. In rcar_canfd_close() set CAN_STATE_STOPPED and
+re-attach the netdev, without repeating the teardown already done by
+suspend.
 
-Series is built on top of [1].
+Fixes: 3a34330f6339 ("can: rcar_canfd: Add suspend/resume support")
+Signed-off-by: Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+---
+ drivers/net/can/rcar/rcar_canfd.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Thank you,
-Claudiu 
-
-[1] https://lore.kernel.org/all/cover.1795703576.git.geert+renesas@glider.be/
-
-Claudiu Beznea (4):
-  can: rcar_canfd: Handle close after a failed resume
-  can: rcar_canfd: Enable interrupts only while the controller is in use
-  can: rcar_canfd: Keep resuming the remaining channels on failure
-  can: rcar_canfd: Add runtime PM support
-
- drivers/net/can/rcar/rcar_canfd.c | 243 +++++++++++++++++++-----------
- 1 file changed, 154 insertions(+), 89 deletions(-)
-
+diff --git a/drivers/net/can/rcar/rcar_canfd.c b/drivers/net/can/rcar/rcar_canfd.c
+index e861006962a6..9878b8e26831 100644
+--- a/drivers/net/can/rcar/rcar_canfd.c
++++ b/drivers/net/can/rcar/rcar_canfd.c
+@@ -1676,6 +1676,16 @@ static int rcar_canfd_close(struct net_device *ndev)
+ 	struct rcar_canfd_channel *priv = netdev_priv(ndev);
+ 	struct rcar_canfd_global *gpriv = priv->gpriv;
+ 
++	/* A failed resume left the device detached and in CAN_STATE_SLEEPING.
++	 * Re-attach it, as __dev_open() refuses to open a detached interface,
++	 * and set CAN_STATE_STOPPED.
++	 */
++	if (priv->can.state == CAN_STATE_SLEEPING) {
++		priv->can.state = CAN_STATE_STOPPED;
++		netif_device_attach(ndev);
++		return 0;
++	}
++
+ 	netif_stop_queue(ndev);
+ 	rcar_canfd_stop(ndev);
+ 	napi_disable(&priv->napi);
+@@ -2392,7 +2402,8 @@ static int rcar_canfd_suspend(struct device *dev)
+ 		struct rcar_canfd_channel *priv = gpriv->ch[ch];
+ 		struct net_device *ndev = priv->ndev;
+ 
+-		if (!netif_running(ndev))
++		if (!netif_running(ndev) ||
++		    priv->can.state == CAN_STATE_SLEEPING)
+ 			continue;
+ 
+ 		netif_device_detach(ndev);
 -- 
 2.43.0
 
