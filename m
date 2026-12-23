@@ -1,111 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798040173;
-	b=aslHWN3x8HCug1h1keJussvB0v9DWqXFEs2K5M3qreAHCItKI4caztqWLOhMDuR+JZ3F
-	 RPYaJbNYXvzPW6Z24Bci9MV/e8T3NIfsSsYpPgadEqXUZPPljxI6LlkBOexlbJV3T3fsR
-	 t+I4CTOUIvjCvzVxSfHoVJ7YmD7fFgBJQe6QCCZSFsCIwWAqceB2ALZIqOB4DtlsKw7Ff
-	 MUhRgEPPkqZpiuXd8uLvxE2/4IQZRRXmyI08GS3xDLzp/hUWN8ENB1QtDh7wNie9Eferj
-	 uc5ZWwaPNtRwz4J8/T0gAEMXbOalpJF6QfTfL+XmhoWeQoyHEUGdntmr4U/peAQL8FA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798040173;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=sWZLwv004FF5lOm+uwxeFqYGOsjCAzhFTKRLddbC9MA=;
-	b=YMOkMYiZxwcZqkwulj+f+n0Xl84shemGh/tkVm9w9nc9ufFqpdcJN+9jQh3SPvpxIBI+
-	 G8I4ZASGUipva2l5RT5EvuviMu/Eg+PHZR9nFe1M9b/VungrshhGWdjD8m/TY7YGpD7c1
-	 7/p+dwTUJ+p78cF+u8PxFoKmq1gsGQQZIAjJ2Rd2SfcKuSr3MN85xUo6FKgzqxoC66BTW
-	 6t2D+9KZhoZ1EkjnAyzUX/zVIt9nqITQoX913kVywx8MZQYNSK47XZ+MtaJ4RRGZs141T
-	 wTYAkHusXCzkJq/smpgoeL050XBjSe9DdisZ6ri2mBKLUgDpy/zNPWmrrrS6ehJFyjA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="moJ8f/gu";
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798045570;
+	b=BqlYeTGJCS67BbIRI4dQxbp6tDXk79AsdaefSmyFxg8SvofQHeX68ekrU7n3Mp1ea02k
+	 NCBB2ZIGLc9sBN/sKKDcqvNuvu7omyN7iAu9cY0IdC4ywX8iR6Wyp4u73b7HTZDF5sOFA
+	 z+I1hcUkaYZ/iJFhXMdoc0Vkx++rtohK1XAeqOD5f0EEWgsfAzaJMyTsMMqOw1OPwlnOP
+	 oe83ZRkz1rZouMqUN+UjGTyvYXaGc9rD8gm7cSAKxJohLCy92LFPweMXIgJFwlJFoDqa4
+	 rndv0e+C4rXEaFY35yP5m5HXb8tW1iqI5jrpvAPDhQKAbDrRVRqPj/qETZ6Yn+tadhw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798045570;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=gQGKXdk0N8HQq+K1tgoTuBWysmUbR+uhVYIrqWi/df0=;
+	b=uavzJRCYCc6JfHRO+oKiaa8+6hZaxtJOjcA2IVJJqpuoUfWjp1nE1XdRjk3p7DQzuCrJ
+	 oQulvsL5lqlSPQ8ktL6MNE1aCsQb7Sou+g5NWQPjRJp7cZX1DhG0ZjRbCG4o8eMMrme64
+	 4GBDoSmvTQl3rAb2Ik7koSHLFPNWS368mIlsIV2NsoyIxobtAj5JcMqhRuH4GUpbp6OZl
+	 bCtTy15F0xUjlVuD9htsHhIUfvWW8q4a1J9sVGJE+Jdvr2m8/NUHu6FiOE98qH3l9XT5Z
+	 T2FyiHaPntBxrULAvv5UKc3DL7Z4zmQMdDHUjAfWI3/DTceoZD/KGS/l33NvkykvIWw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Ezf7voQo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD52606A31A
-	for <linux-can@vger.kernel.org>; Wed, 23 Dec 2026 15:36:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD52606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83A09606A31A;
+	Wed, 23 Dec 2026 17:06:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83A09606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=moJ8f/gu
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3bb7f66702fso938684a91.2
-        for <linux-can@vger.kernel.org>; Wed, 23 Dec 2026 07:36:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798040172; x=1798644972; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sWZLwv004FF5lOm+uwxeFqYGOsjCAzhFTKRLddbC9MA=;
-        b=moJ8f/guMO2N3dPisEd2lIbI/5NMlieI3qHaByzDofRIeiKi4Zf4S8K4nWRMvJMbVA
-         yhNwVK3t1dzM/uJEDfXBclEB4CvhWobrFvMPU1ZKbq9z7z6cq5PAdMhHBWTf2DQExx+b
-         NVV7Tbu6RwPSjo9UG5dbVMecM22dYzWmgB0GVN+8R3dMd0DlsMl1JY3Y4/FGNOEvl+4f
-         bcaUj1NTvIem0aTBpPSYNp3Fy3iHnjMHz5qZsQ6ycGM5tJE/Iao9rEsi3CrxBTly4JRK
-         a1+SGtPvmwBs8HB7bttHf8IhRL8Qv7Fn4z217Og4uuPzAmimnokIIBIl9jCBoAZTb96w
-         VzbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798040172; x=1798644972;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sWZLwv004FF5lOm+uwxeFqYGOsjCAzhFTKRLddbC9MA=;
-        b=r/qlPpPq5Fdiz1aD2RYBw4LGTfyuos3xTC0NG/rk5C3TCyztOmJdlH3SqCHV3d+Wws
-         7vctSSN7JpbEuiy17F6pUxEpSrAyBgDLBGrRx/7Hd4aMsSwR+FWA+kY6JIYdz880SbgK
-         jjxwp7xOGUix0ERPj7Wag4k1vmJaqzEAoass4XE/OIyJD+RpPiheaFPLTWpx3jOZg73S
-         kGwi7YZVCfgjH9G2d/Pfcqq9ONrTurH7HQ5oyjniZAlY7ByqyQ1OTzDN6u3sRUQfvaeJ
-         Nxy1QVeAssae4sN4BOI8Zgz+Ds3h5KwQWJxNXRQse3d4ExrSZ7es+0+i2LGYK7qLs1xU
-         d3tw==
-X-Forwarded-Encrypted: i=1; AL+hErHvTaiAvjJdSnwSvUUM3RleHwS6adfw+eUCnPw8Hjx+C94/xtrFKvI116b85BERxer2tcHdn+v+MN8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFt2rAsL+PUFSiEomyGVCywdBiO6/0B9I0msS8Cr8Ou/Yk+31Pu
-	DbFSn4bWqmFwAYYl2vbY7sJw+Y4sjYhySFrJscHDsDSN0JxV2IaDL4Jx
-X-Gm-Gg: AZFdTZdE11sk5cJtwX/q0qqA5MAgj/JvTnItS0bLe67de5WzHrR20mY2qX3LHNQYvpM
-	SyUnUFfsMV8hqyZdu7k1zQJtd/F5HhpQhSzMw+uME6Ia1s2lPcBPx59ZLEeiDCiXKvNuvDqAjbc
-	WBmXAb1/IeiT73bvMiNxi/qDnlUwNWeV+j5ICY4ZSodYnOZNC75TH+IVpLcfrxntt1Mo4ipDlC4
-	M8KYPekrGGladeLf1CxO2uBTN3p+kvNKrUiT/dGDVRJc17oL4/FaajQWn6B51N235gQDRVzPUHK
-	1mvNItebugilv41eLEkJ80jY8SuXuLrOXHKePCaneqDseePpr2S5QTDSl2IohwliqSuv9dBhsf1
-	laPIjPBUVJFZnCmX+6tWCAvzypPeLoFxPrAWPWVIMhvezfwDOJ1mjz4IoMclOR3gaJZodyX5j3Y
-	wbv9rBbdUe9OylqUlaO0hbIV96lfPvw+V5UktL+UUbxYmNZfsqDwg4ZeW5Y4jGzqCo5b0PO9q3T
-	2ZQbMJRNcKudZq+szWHkXKeVKuYgh9xOm8mK2aCpOJIM26rt8RMB0dScyTsYC2DvaVDbTamhWQ2
-	MBIAaJepfnsMdM3gRe83Fr+woyRhlaly/kesv65r9ZFTNIMiE+SpRwge
-X-Received: by 2002:a17:90b:562b:b0:3ba:58f3:531d with SMTP id 98e67ed59e1d1-3bbbb4ab315mr4388062a91.43.1798040171652;
-        Wed, 23 Dec 2026 07:36:11 -0800 (PST)
-Received: from thinkbook14g7-arch.lan ([2408:823c:2e13:bc80::333])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7a433861sm18131618a91.17.2026.12.23.07.35.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 07:36:11 -0800 (PST)
-From: Liu Changjie <liuchangjie1228@gmail.com>
-To: hal.feng@starfivetech.com
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	mkl@pengutronix.de,
-	mailhol.vincent@wanadoo.fr,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	p.zabel@pengutronix.de,
-	palmer@dabbelt.com,
-	paul.walmsley@sifive.com,
-	aou@eecs.berkeley.edu,
-	emil.renner.berthing@canonical.com,
-	william.qiu@starfivetech.com,
-	devicetree@vger.kernel.org,
-	linux-can@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
+	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Ezf7voQo
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 24EB42003A3;
+	Wed, 23 Dec 2026 18:06:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1798045560;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gQGKXdk0N8HQq+K1tgoTuBWysmUbR+uhVYIrqWi/df0=;
+	b=Ezf7voQoIrGWAnX2ulbYNjUVJQadH4G/4wu6BApo7l990eB8WMl5+cNWQW1GFGveumBLV/
+	dCS1t6cV+SnMl+aUn2XJis43gL4lsogtCQU9GbDZTtyiKzlNg6hIhC5mVf5h7CWwShMKjx
+	cofzZyJg+QwamFDtKejunQgeURSibJ9ewNuKJeGb7mmGTRlxcKeGGKaqUndRxU3TSvgIwe
+	PnVlSy5+YX+CQsUvIH5oWm/h1G+f+gnEaFWlZ+mByz5evH++6oHz6ohlslIrjeoOXMY+oE
+	iR8bXN2BOMz7QZAC8f2OF8te5X7vgSoImd0iXP5KxmBOg+/gwuLHuud+Lo7fwQ==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1798045560; a=rsa-sha256;
+	cv=none;
+	b=OCUWqYvUCaSdEBd2v8s+VWIlS9/gbvFpUy1zIQhUCrZj0O7wNuYTjOf/B4KV8CtYzGi1po
+	Gu9xz6rotT/CxjtKLpIAQ27imjwSCHkIQI7dux/aoK0DqcrZ2GfcXPFsmBgfCtvRvra6Md
+	v/qeV7lMxl0SmNOkmn7GuVzzPNoNhqAxNPDx/gAgNw6iKVfOMlap71yQ/peJHTWqtymzoc
+	OnZXpShmHAzO2i6x3QaIxCnWpb77g58/qrVmXG1g+4BwsNdsuWeEQA0RpXxwAFQUVi0p95
+	WQ4CHbrgb/WOVrSVqiHHlc9EMy6tPcJPrAKLplqPI7h+3osLjxhiDBwI5TjyAw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1798045560;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gQGKXdk0N8HQq+K1tgoTuBWysmUbR+uhVYIrqWi/df0=;
+	b=Pqyw9rNT3jNB09lIJ+2l8gOKswyR7TcMpJjj2emiI9dI7+RyUVQopxJb4uuzR5QJT+vTq4
+	9xEYGKQb2nt/7uJ3qKWYreuBGsM3dfUYP7tbzks9aNEch8D/gg/3I26S/t8/jobJPezkRk
+	/sxuyRvvC4z7Aq+Y/I69GXJb/5tRmakcL8vnmrn2Q33y2OsAsrno9o8g6XQxAw9RTed18w
+	R2GTXzq7qWL7lWXYI/s6C2ZcQtwyux71TLzHeOExJtopEEqojV7PyWVVR1t59cpyJZ1Jcf
+	DOoaNj+4z9wsdV8F6z9bh2GPU6Ng9YwyBuwr6xgXdZLiozyvCcannFEeU3Pl9Q==
+Date: Wed, 23 Dec 2026 18:05:59 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Liu Changjie <liuchangjie1228@gmail.com>
+Cc: hal.feng@starfivetech.com, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, mailhol.vincent@wanadoo.fr, davem@davemloft.net, 
+	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, p.zabel@pengutronix.de, 
+	palmer@dabbelt.com, paul.walmsley@sifive.com, aou@eecs.berkeley.edu, 
+	emil.renner.berthing@canonical.com, william.qiu@starfivetech.com, devicetree@vger.kernel.org, 
+	linux-can@vger.kernel.org, netdev@vger.kernel.org, linux-riscv@lists.infradead.org, 
 	linux-kernel@vger.kernel.org
 Subject: Re: [PATCH v2 0/4] CAST Controller Area Network driver support
-Date: Wed, 23 Dec 2026 23:35:50 +0800
-Message-ID: <20261223153550.192528-1-liuchangjie1228@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20240922145151.130999-1-hal.feng@starfivetech.com>
+Message-ID: <20261223-admirable-sloth-of-courage-bff103-mkl@pengutronix.de>
 References: <20240922145151.130999-1-hal.feng@starfivetech.com>
+ <20261223153550.192528-1-liuchangjie1228@gmail.com>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -115,43 +92,82 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="x6vba3ih2x73dqcy"
+Content-Disposition: inline
+In-Reply-To: <20261223153550.192528-1-liuchangjie1228@gmail.com>
 
-Hi Hal,
 
-On Sun, 22 Sep 2024 at 22:51:46 +0800, Hal Feng wrote:
-> Note that the CAN FD license for JH7110 has expired, so JH7110 only
-> supports CAN CC now.
+--x6vba3ih2x73dqcy
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2 0/4] CAST Controller Area Network driver support
+MIME-Version: 1.0
 
-Which license expired, and when? Does that affect the use of CAN FD on
-JH7110 chips already shipped? Can we enable CAN FD for the JH7110 in the
-upstream driver?
+On 23.12.2026 23:35:50, Liu Changjie wrote:
+> Hi Hal,
+>
+> On Sun, 22 Sep 2024 at 22:51:46 +0800, Hal Feng wrote:
+> > Note that the CAN FD license for JH7110 has expired, so JH7110 only
+> > supports CAN CC now.
+>
+> Which license expired, and when? Does that affect the use of CAN FD on
+> JH7110 chips already shipped? Can we enable CAN FD for the JH7110 in the
+> upstream driver?
 
-The JH7110 datasheet revision history [1] mentions partial CAN FD
-support. Are there any hardware limitations or errata affecting CAN FD
-or bit rate switching (BRS)?
+IANAL, but if CAN-FD is working, I don't see any problem enabling it in
+the driver.
 
-I tested a modified version of the v2 driver on a VisionFive 2 using a
-test DTB with 100 MHz CAN clocks. I connected CAN0 and CAN1 to separate
-channels of a ZLG USBCANFD-200U.
+> The JH7110 datasheet revision history [1] mentions partial CAN FD
+> support. Are there any hardware limitations or errata affecting CAN FD
+> or bit rate switching (BRS)?
+>
+> I tested a modified version of the v2 driver on a VisionFive 2 using a
+> test DTB with 100 MHz CAN clocks. I connected CAN0 and CAN1 to separate
+> channels of a ZLG USBCANFD-200U.
 
-Both controllers sent and received CAN FD frames at a nominal bit rate
-of 500 kbit/s and data bit rates of 1, 2 and 4 Mbit/s. When I alternated
-BRS on and off, the receiver reported the correct flag in both
-directions. I didn't measure bit widths on the wire.
+The CAN clock is usually a multiple of 40 MHz, so that you get best
+results in CAN-FD data bitiming.
 
-All 200,000 frames matched across five concurrent tests, including one
-with both data bit rates set to 4 Mbit/s.
+> Both controllers sent and received CAN FD frames at a nominal bit rate
+> of 500 kbit/s and data bit rates of 1, 2 and 4 Mbit/s. When I alternated
+> BRS on and off, the receiver reported the correct flag in both
+> directions. I didn't measure bit widths on the wire.
+>
+> All 200,000 frames matched across five concurrent tests, including one
+> with both data bit rates set to 4 Mbit/s.
+>
+> Separately, CAN1 stalled when sending back-to-back Classical CAN frames.
+> Writing TSNEXT and TSONE separately fixed the stall in my driver.
+>
+> Are you or William working on v3? If so, I can test it. If not, may I
+> pick up the series, address the review comments and post v3 to
+> linux-can? I'd retain William's authorship and limit JH7110 support to
+> Classical CAN until these questions are resolved.
 
-Separately, CAN1 stalled when sending back-to-back Classical CAN frames.
-Writing TSNEXT and TSONE separately fixed the stall in my driver.
+There was no progress since 2 years, so IMHO feel free to rebase against
+net-next/main and post a v3. This way you'll get LLM based review
+feedback before you put a lot of work into the driver.
 
-Are you or William working on v3? If so, I can test it. If not, may I
-pick up the series, address the review comments and post v3 to
-linux-can? I'd retain William's authorship and limit JH7110 support to
-Classical CAN until these questions are resolved.
+regards,
+Marc
 
-[1] https://doc-en.rvspace.org/JH7110/PDF/JH7110_DS.pdf#page=3
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
-Best regards,
-Liu Changjie
+--x6vba3ih2x73dqcy
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayv/dQAKCRDMOmT6rpmt
+0nttAP9qU6FvZqzhPZeVTAWADp6aA48EUrZIF13wFr7jF5D+7QD/dHCOct41fHzD
+LJSNLSrZLjDqcTzxDbB+WpXw8BLImg8=
+=vkh1
+-----END PGP SIGNATURE-----
+
+--x6vba3ih2x73dqcy--
