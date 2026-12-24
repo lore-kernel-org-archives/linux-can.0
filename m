@@ -1,97 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798130606;
-	b=pv1XUPyfCAbGwtVGEwZEh6os57CK9QKfxphNHAS3/hKVySB7S4JSAl0Y/enbLqOBN4cZ
-	 LCXwJwk60lVhnk8fVThYjNkcmyrgp4EK9uz72sgmhhw3yDTlkl7cM/b+jHgvM5KXwjP3z
-	 NMYvSJNtVp3u1CpijIjcngy3sQNAmvoOckQS8ufJPL06GeMQGyYTNZLNa6HZMjZBFOmCw
-	 IbOpkcHLiZ6wabij+CMWBGCmHzx0dBPm4M0oSn2o4zWE/nWirmiPc2pUdXZloaf8aIAMp
-	 ddNZHBYT4UuUq+Mr8QOwcJa+lbgpKeGhLtIpgMbdrLrWeyzee8TpfChWH2nBwkIZeBQ==
+	t=1798131524;
+	b=pagKXkXdUPOYL4zXjHv1cwq10PPs05dzOOmrqjE6Ju9asMj5+XFLXwDb1unOGXopks5m
+	 HdOfMvNgYidhBos0CiQhP3/K8eKNbTHPY9h8cWCoVarKMUQPZzm7EO/5yIOVhQA67v96q
+	 9wLtedi0s8eUqcXg3ADaakqPjcQdZrAIazZMj4ZBWwTBJryuBB0OkeH1tIX8H8itClnVp
+	 MfN2rI/hcmiRd9KAmRPRnaFzSfSOrGNxs51E8pdaele6ZZfUjsvn0so5RFToEAMA0xBva
+	 srsSydFul83fXO+us58dG/i/oTnz4/0Yat8hm/dd/+drZ1++e62AvNULckYFVlzsNNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798130606;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=dPukkjfI2bTiTUREzFKDT9rR/LZZQoXwoVEjOeSmqww=;
-	b=N+MDE8JRf7V5ZKcXkaBRg9RGNGfpp/7QNf8cBFhU1x6FVcdAbYhQtq9sTXdX5qIco38p
-	 q1g8fa7Y334MUCiQISlUUnCLHjkOWhOFuZQ5nBK29UKL6TD7aZr9RxqKOCGnUhqIaLx+9
-	 PqzLUN7+QxnStf3D1uU8oAdfk7SxDGQI2NOW2NBtIzRF68+gO01HrEmDT4ysJUsgI93CS
-	 RamNosJK8zEwdBBabr6vbPn7DbLDCHK1AQ5Lw7QNfFiyKrsh+Lyz0Nma2TCv5XhyLvZs0
-	 OFKdeI6fPcedOlI4o6AF0TefVoH8UL4O/8VxP13fGkof7LEC/CZwx3SHrO0l9QMki7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798131524;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=xZhe6izhemLNftkJf/0AveUFkSozA0eOaBoKF0p7VVE=;
+	b=QFpeE5Mb9M7eROaYh3sEwR17zLzjY/ybA+vQX4H57I+K1SUUdAI8QPoYcuhDFi2cFuO+
+	 xZ3+quWv1qwFLzqhlXDVX3hD6OCYySwvw144lXgxvtiVVSFA7g48nvZsRRD6JsTO8Kfix
+	 hcsJJrT45l6lvc3XYcMYsxwM22MXKhVTIOyxj+ACQB1npqQnGjK8Q+KE5zQM4XOHdVEPp
+	 ZiofW36Lvhpyzq1IOjivzoLxSAscPIiCIzd+UyJ4Ey+nNjXbsmSnGTxQm3+uVGCUV1MmF
+	 AP1FJ6Yn29XDO2LN3tVZxboyadaU+a6GCrE8RIPQ8zAL6nwpso0XLphEGF50WuugAmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aGe+qGiv;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h5M+5tO8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3120606A31F
-	for <linux-can@vger.kernel.org>; Thu, 24 Dec 2026 16:43:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3120606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1B53606A31A
+	for <linux-can@vger.kernel.org>; Thu, 24 Dec 2026 16:58:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aGe+qGiv
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso23735145e9.1
-        for <linux-can@vger.kernel.org>; Thu, 24 Dec 2026 08:43:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798130604; x=1798735404; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dPukkjfI2bTiTUREzFKDT9rR/LZZQoXwoVEjOeSmqww=;
-        b=aGe+qGivcYvAi7iIyJeybupEid0ZZecBu1d1bBU7PDxQd9njD2eYsqBuq7n0Ekuv/G
-         PsGQaa5YVf362JB+3oR/KVotfVlfk1aj8NDGIlbW6w5h5W/nv2t39cwu3stnz2nuj0VJ
-         +3Mveh/a9+67K4kOznptNYaoBTWnwA1oB0n4KMr1QBT1RLGgvWS0rTSaQTOfkw/jtG+R
-         yiEKxzZVa0Sq08F6v+zEiR/B5MiFRtBsdIlxfLfkG9pus+8t1LYIx25Wh63Y7jgZws/U
-         7ro93JqnZcFH4CakgmpECO0xoal3/HE0FIC5F0oDNl/GLduCSDkQFSn0SqRm7KmPOKXk
-         Z3xA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798130604; x=1798735404;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dPukkjfI2bTiTUREzFKDT9rR/LZZQoXwoVEjOeSmqww=;
-        b=wWMlHweStCbK2xVRSDTiU8v3AciRkSyZTNdPaKjt/D4uPCvZZBneWu7xfl6GUbqEkJ
-         xznoAd/+hQKlpk6l3Mwhp6CvrMS/Mv2zM2+X69y8k79g30R3jSqIXGvhTeNVsw0yLlDN
-         X/NNhxuKAb7mgkCFGS+zAW1ZfSuP9wn5AD+Xj1BB8/JrUyoDx3G+DOnGHxlmmt3mot/e
-         ifjgllp7gRqOy8z+2QW2VqCEPlPFTiZkZYCxD0ERq9uYMBa/2NcD6RFsyZW4VubrVXXO
-         p0o+PKCzllAjewYUKvY2Pgc3RccH5TkTYn5nxAEYsmdvENC3HzOvwFppDBsvmPQBUgHz
-         2E8g==
-X-Forwarded-Encrypted: i=1; AL+hErEZYjrq7eb/b7y6EabcTtJvx2k1UF90Yn7WRFkmAYHcz95pM8CMdadMbbnv/yYrzEPH04ytNC4p3Co=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGX0fJG3fX5gbm/RZsg6ucWFhiZLQ8PThcC8ACmi2RIB86lntzf
-	b+WXki1USw5ymz1Kyn02dAkenLQKDYUxJ58rGacbJFyxlSqAYXjxlzsYlAu6
-X-Gm-Gg: AZFdTZeqRPaKwLZtXWu05WSjjREV3xNe4+XaWmQRHF2HvQ9bekH99evFo3cbE0z34/H
-	7Uh4ziHvb/8Cirf5YxkQoi8xyshUDHR+aDLqW0hvoH1QuDqIBwjAVL8jLtIbMwEk5GN4MHEKl5t
-	OIEMP3o0TcgCRFsNg2chUHuYZJqUf6RRSf/jVRvXmwpAQhpC9ssURnr1htSWwFdTtYq2bxtP4Nw
-	OpRnt2I5gJhjbSpwO6arrsp8ojoP5dSkun3SPGcxyG3FKYHsLddX6NJh16c5PjvfN8ZIZjrdQ1X
-	0/wyp8NRKUBICG3mhtrHkgYLNuhsPPnk3LddLVN9zAHYLyWIULMV49hSmJMrbVEA4yXx/aTTo1J
-	6y33mTG81z3dlnnHV5V0vSEqu3LqYZgOO9hYgIDtywKtA8pjIFiTeR8hyufe0R3yecMzAafkNoB
-	SwDlStwGdhmFzI6XuM1hzq/GXMTQBA9+C7DS1Xs3SVYIAMorWPlf35FAPSg9Mvx5e8oVn4To0Ar
-	IIk3AYmxo3cUNolUGJHbzaMygbpfg0huGGWXUFbwi3ahsJWdSS735rmNU118219iBygpK7tlhy3
-	+NAT4dJRTRL6sKgaxTCpQ79jswt+uk+4OX+q
-X-Received: by 2002:a05:600c:524e:b0:4bd:c0f3:c05b with SMTP id 5b1f17b1804b1-4bdcf8c9abemr178621875e9.12.1798130604099;
-        Thu, 24 Dec 2026 08:43:24 -0800 (PST)
-Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm420531685e9.14.2026.12.24.08.43.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 08:43:23 -0800 (PST)
-From: Tristan Madani <tristmd@gmail.com>
-To: robin@protonic.nl,
-	o.rempel@pengutronix.de,
-	kernel@pengutronix.de,
-	socketcan@hartkopp.net,
-	mkl@pengutronix.de
-Cc: penguin-kernel@I-love.SAKURA.ne.jp,
-	linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Tristan Madani <tristan@talencesecurity.com>
-Subject: [PATCH v3] can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
-Date: Thu, 24 Dec 2026 16:43:15 +0000
-Message-ID: <20261224164315.1910684-1-tristmd@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h5M+5tO8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D89C1F000D9;
+	Thu, 24 Dec 2026 16:58:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798131524;
+	bh=xZhe6izhemLNftkJf/0AveUFkSozA0eOaBoKF0p7VVE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=h5M+5tO8rCT/0Yk2jYG756kMQDNk6FrCaGSLLaexNLL57BnlqKpAnUdx8gINHodKX
+	 PoPBREN2EkhH57saetKUH0a8BGyzRO93VJmFIVD2Y+pj271G5YDR2LK70OOFJVjGIf
+	 aEIt4gPWJ+pVO1H6K/PrD0YXPsDO3SluaqoMKBgOgl6+6jyJKE17NyMuCT9gB85xK9
+	 7KQKQfHvTP7txp7Ko91ELKD7N0G0NfxezcY6rcI3koNzFVvmTH3R0AyXgoxn8aoPPI
+	 4Mh+EWxw1gzW4Uux1JY5YxE6VKbyjqnttNHMLiHS4WsMW5oe5o7e7MzXY9EbkZecp1
+	 Ied7b7ZhMrINg==
+Message-ID: <sashiko-outbox-287540@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] can: j1939: cancel ECU timers in
+ j1939_ecu_unmap_all()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tristan Madani" <tristmd@gmail.com>
+Cc: linux-can@vger.kernel.org, "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver
+ Hartkopp" <socketcan@hartkopp.net>, "Vincent Mailhol" <mailhol@kernel.org>, "Oleksij
+ Rempel" <o.rempel@pengutronix.de>
+In-Reply-To: <20261224164315.1910684-1-tristmd@gmail.com>
+References: <20261224164315.1910684-1-tristmd@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -101,61 +62,134 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 24 Dec 2026 16:58:43 +0000
 
-From: Tristan Madani <tristan@talencesecurity.com>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] can: j1939: hrtimer_cancel() under priv->lock in
+  j1939_ecu_unmap_all()
+- [Medium] can: j1939: stale ecu->addr after timer cancel blocks
+  re-claim on NETDEV_DOWN
+- [Low] can: j1939: commit message contradicts j1939_ecu_map_locked()
+  rx_kref guard
+- [Low] can: j1939: Fixes trailer cites 93a27b5891b8 instead of
+  9d71dd0c7009
+--
 
-j1939_ecu_unmap_all() iterates priv->ents[] to unmap ECUs during
-NETDEV_UNREGISTER, but does not cancel the address-claim timers on those
-ECUs.  Additionally, ECUs that have started an address claim but whose
-timer has not yet fired are only on the priv->ecus list, not yet in
-priv->ents[], so they are missed entirely.
+commit de503aaad3d4382f0cd5fb474724915d1eb2d560
+Author: Tristan Madani <tristan@talencesecurity.com>
 
-If a pending timer fires after the network device is unregistered,
-j1939_ecu_timer_handler() re-maps the ECU into priv->ents[], creating a
-stale reference that leaks the ndev and priv structures when teardown
-resumes.
+> can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
+>
+> j1939_ecu_unmap_all() iterates priv->ents[] to unmap ECUs during
+> NETDEV_UNREGISTER, but does not cancel the address-claim timers on those
+> ECUs.  Additionally, ECUs that have started an address claim but whose
+> timer has not yet fired are only on the priv->ecus list, not yet in
+> priv->ents[], so they are missed entirely.
+>
+> If a pending timer fires after the network device is unregistered,
+> j1939_ecu_timer_handler() re-maps the ECU into priv->ents[], creating a
+> stale reference that leaks the ndev and priv structures when teardown
+> resumes.
 
-Cancel the address-claim timers for all ECUs on the priv->ecus list
-before unmapping.  Use list_for_each_entry_safe() because
-j1939_ecu_timer_cancel() drops the timer's kref on the ECU, which may
-free and unlink it from the list.
+[Severity: Low]
+Is this description accurate after commit 9b66149381eb ("can: j1939: fix
+"struct j1939_ecu" refcount leak")?
 
-Fixes: 93a27b5891b8 ("can: j1939: add missing calls in NETDEV_UNREGISTER notification handler")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
----
-Changes in v3:
-  - Use list_for_each_entry_safe(): j1939_ecu_timer_cancel() drops
-    the timer kref via j1939_ecu_put(), which may free the ECU and
-    unlink it from priv->ecus mid-iteration [sashiko Critical]
-  - Clarify in commit message why _safe variant is needed
+On NETDEV_UNREGISTER, j1939_ecu_unmap_all() runs from __j1939_rx_release()
+after priv->rx_kref has reached zero, so j1939_ecu_map_locked() already
+returns early without re-mapping the ECU into priv->ents[].  A pending
+timer therefore only keeps ecu, priv, and ndev pinned until expiry rather
+than leaking them.
 
-Changes in v2:
-  - Cancel timers for ALL ECUs via priv->ecus list, not just the
-    mapped ents[] entries [sashiko High]
+The commit message also omits the NETDEV_DOWN caller in
+j1939_netdev_notify(), where priv->rx_kref stays non-zero and bound local
+sockets remain active.
 
- net/can/j1939/bus.c | 4 ++++
- 1 file changed, 4 insertions(+)
+> Cancel the address-claim timers for all ECUs on the priv->ecus list
+> before unmapping.  Use list_for_each_entry_safe() because
+> j1939_ecu_timer_cancel() drops the timer's kref on the ECU, which may
+> free and unlink it from the list.
+>
+> Fixes: 93a27b5891b8 ("can: j1939: add missing calls in NETDEV_UNREGISTER =
+notification handler")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
 
-diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
-index b045d5c177e37..8140562eb9467 100644
---- a/net/can/j1939/bus.c
-+++ b/net/can/j1939/bus.c
-@@ -109,9 +109,13 @@ void j1939_ecu_unmap(struct j1939_ecu *ecu)
- 
- void j1939_ecu_unmap_all(struct j1939_priv *priv)
- {
-+	struct j1939_ecu *ecu, *tmp;
- 	int i;
- 
- 	write_lock_bh(&priv->lock);
-+	list_for_each_entry_safe(ecu, tmp, &priv->ecus, list)
-+		j1939_ecu_timer_cancel(ecu);
-+
- 	for (i = 0; i < ARRAY_SIZE(priv->ents); i++)
- 		if (priv->ents[i].ecu)
- 			j1939_ecu_unmap_locked(priv->ents[i].ecu);
--- 
-2.47.3
+[Severity: Low]
+Commit 93a27b5891b8 ("can: j1939: add missing calls in NETDEV_UNREGISTER
+notification handler") only modified j1939_netdev_notify() in main.c and
+did not introduce j1939_ecu_unmap_all().  Should this instead be:
 
+  Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+
+Also, with Cc: stable@vger.kernel.org, calling j1939_ecu_timer_cancel()
+under priv->lock depends on commit 32ef7b4de77b ("can: j1939: avoid
+address-claim timer deadlock"); backporting without it causes an ABBA
+deadlock on non-RT kernels as well.
+
+> diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
+> index b045d5c177e37..8140562eb9467 100644
+> --- a/net/can/j1939/bus.c
+> +++ b/net/can/j1939/bus.c
+> @@ -109,9 +109,13 @@ void j1939_ecu_unmap(struct j1939_ecu *ecu)
+> =20
+>  void j1939_ecu_unmap_all(struct j1939_priv *priv)
+>  {
+> +	struct j1939_ecu *ecu, *tmp;
+>  	int i;
+> =20
+>  	write_lock_bh(&priv->lock);
+> +	list_for_each_entry_safe(ecu, tmp, &priv->ecus, list)
+> +		j1939_ecu_timer_cancel(ecu);
+
+[Severity: High]
+Can calling j1939_ecu_timer_cancel() under priv->lock cause an ABBA
+deadlock on CONFIG_PREEMPT_RT?
+
+ecu->ac_timer is a soft hrtimer (HRTIMER_MODE_REL_SOFT), so
+hrtimer_cancel_wait_running() acquires cpu_base->softirq_expiry_lock when
+the callback is running.  Meanwhile, hrtimer_run_softirq() holds
+softirq_expiry_lock across all expired soft hrtimers on that CPU,
+including j1939_tp_txtimer(), which blocks on priv->lock via
+j1939_ac_fixup():
+
+CPU0                              CPU1
+----                              ----
+lock(&priv->lock)
+                                  lock(&cpu_base->softirq_expiry_lock)
+lock(&cpu_base->softirq_expiry_lock)
+                                  lock(&priv->lock)
+
+ *** DEADLOCK ***
+
+CPU0: j1939_ecu_unmap_all() -> j1939_ecu_timer_cancel()
+      -> hrtimer_cancel_wait_running()
+CPU1: hrtimer_run_softirq() -> j1939_tp_txtimer() -> j1939_send_one()
+      -> j1939_ac_fixup() -> j1939_name_to_addr()
+
+write_trylock(&priv->lock) in j1939_ecu_timer_handler() does not prevent
+this.  If the handler fails the trylock and returns HRTIMER_RESTART before
+CPU0 increments timer_waiters, CPU1 keeps softirq_expiry_lock and runs the
+next expired soft hrtimer (j1939_tp_txtimer()), permanently wedging both
+the teardown path and soft hrtimer expiry on CPU1.
+
+[Severity: Medium]
+Does canceling ac_timer without resetting ecu->addr to J1939_IDLE_ADDR
+prevent a local ECU from re-claiming its address after NETDEV_DOWN?
+
+When NETDEV_DOWN arrives during the 250 ms address-claim window, a bound
+local socket keeps its ECU pinned on priv->ecus, so
+j1939_ecu_timer_cancel() stops ac_timer while leaving ecu->addr set to the
+claimed address and priv->ents[sa].ecu NULL.
+
+After NETDEV_UP, a new Address Claim for the same address hits the
+ecu->addr =3D=3D skcb->addr.sa early return in j1939_ac_process() without
+restarting ac_timer, leaving the ECU unmapped and causing j1939_ac_fixup()
+to reject subsequent transmissions with -EADDRNOTAVAIL.  Resetting
+ecu->addr =3D J1939_IDLE_ADDR before j1939_ecu_timer_cancel() would avoid
+this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224164315.1910=
+684-1-tristmd@gmail.com?part=3D1
