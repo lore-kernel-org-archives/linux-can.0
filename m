@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.232.182.235
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.232.182.215
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798145470;
-	b=M2eFSBayWdlFBUcXc5htBKmRX1aVzBl+F5q+61+YAMMabLra2jiaQgTAfKEBt+BlCzSR
-	 nzJP783cBLm1hLwdhGJEgWau2l1DKTurWA4BLEirNfJSbgFvMKCrflNJUs5j7RfIccVUK
-	 4+ju4lEpiGDJwd024u9o+kYx1hP12vN4cQmF7arVpt7dO5M+/ASIWLWhDaYBZpibRwyy6
-	 ywlfJzel7AlKwTWV9M5AXxTaWfXfBT7WfNh2CoFMDAo8A7FlTUFEBnro6tElWz7YJoWjg
-	 u6dF7e1ZjqjivGmaeqeR0bMtsAoGnK2X6qczRYYm6Bkq8ldrrRntzX25vzpxgTrZU4w==
+	t=1798145477;
+	b=FIF0MVAFz+0edETKLjOPV1jj58czeJpCJUqPznwOjOZxugpZs75vJfnBOEhKn+h0MTE5
+	 zf7HVMBpUPe3AzqwRFAztV6yAFg1hZ4C4/OQzUPN99Kva8auhDxZAg87JIaRTScSQ4C+i
+	 EFfuZOGdVuy4ig9wktYIPHKHlteHaEzccxFnk8E4nH2xKJBJjeerKh6V3AD6HadOnvetC
+	 tWe/QqRm00UG9T3jOnLDtetFHSmehmeTH4txfIOqInSL2QSDlH8nwqh8AKzIOBpNUrcEA
+	 ymJARuHpAC6I/kumdOBfAxNrvTb2/bhzglm6N1ijw1uEBaJ+ytbpNuYMR8l8PHXfevw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798145470;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798145477;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Get-Message-Sender-Via:
@@ -15,67 +15,65 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Spampanel-Username:X-Spampanel-Outgoing-Class:
 	 X-Spampanel-Outgoing-Evidence:X-Recommended-Action:X-Filter-ID:
 	 X-Report-Abuse-To:X-Complaints-To;
-	bh=HdLBTngW/MJ4ya1EIWXdDiLVzHYbKsFT0aIbCN7nStw=;
-	b=3nIEqZ84DCzzM6UzqKDcTN+orM95mCA9pn0oz+NSElvz5010+UcyBTz/yMCHwZvSpQ+Y
-	 z24lrsDrlKhTs+HKv7tsq0dIYbRO7Lri9ypjifIgTQPxqhEGeFhJa3vxbs11k4dv82Y4X
-	 QcHncULyzCn/cOoiv+kMBW9xLFGmiFpt3A9MqZIq5xNjvzdfFWNt2/TUSKSQWKj4SALYp
-	 /27BUKn1NLgi2Q5bACyIJ1/zfhyD2tI7fSDYneSt8d6v8e3hiGThp/qx3CdTG2uGYR/E8
-	 sO62JILWRvLpRO3sNmXC3W/gYMaWSM5E16ikQ85E5bjrExPrryD3rPEq4p2VmNHsj4Q==
+	bh=9CWd5NVTt7cpxg2d+eVElxisgUMBKkByfIYPOjrjsgk=;
+	b=0Z5TQJtHeSwrdiPNABmjoGRQVj8IxxW7aJa4WOb+VtvsUvkM/o3xlj9ZuKiSJ4amNse0
+	 QLKaNKc4HPWiTw4AmqVpXxi/mKCOtIIm4Jn97rjcozS9J/rSvPMAWEWzJclpnm/yAS/FH
+	 xNSZ0J9MLoqPXO9H34Hra0l3LgIa5lf9tlqbsA8ITjvVvwJ4vYotpU6FTEQKBXSxXp2zy
+	 n+24Tn/DV84aH852RG2n5yxuefCXv31Rh2VtPWC9VFt+HnCju9nR4qYpGF9H/+Gnrb/sM
+	 WZWH5ns1ktj16yJnaz2bg/ie8gDF/DEHpXYpKKfA/rsd6I859u8ZN3JRxwM1rtV33DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kognetwork.ch;
 	spf=pass smtp.mailfrom=kognetwork.ch;
-	dkim=pass header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=CDReNEZM;
-	arc=none smtp.remote-ip=46.232.182.235
-Received: from out26.tophost.ch (out26.tophost.ch [46.232.182.235])
+	dkim=pass header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=JqG0huNn;
+	arc=none smtp.remote-ip=46.232.182.215
+Received: from out6.tophost.ch (out6.tophost.ch [46.232.182.215])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB6BD606A31A;
-	Thu, 24 Dec 2026 20:51:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB6BD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 245B2606A320;
+	Thu, 24 Dec 2026 20:51:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 245B2606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kognetwork.ch
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kognetwork.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=CDReNEZM
+	dkim=pass (2048-bit key) header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=JqG0huNn
 Received: from srv21.tophost.ch ([193.33.128.221])
-	by filter4.tophost.ch with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	by filter2.tophost.ch with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.94.2)
 	(envelope-from <benjamin.aregger@kognetwork.ch>)
-	id 1xgpm3-00HXAi-7M; Thu, 24 Dec 2026 21:50:56 +0100
+	id 1xgpmE-00HIEI-94; Thu, 24 Dec 2026 21:51:08 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=kognetwork.ch; s=default; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
 	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=HdLBTngW/MJ4ya1EIWXdDiLVzHYbKsFT0aIbCN7nStw=; b=CDReNEZMagWF
-	5wDGSWdvSxiPEsWDTeLiSP/RCclIuRm2WYcohatPGboVpJVvSgZsuexqHQLXcGmtw1wdykhsKE3lX
-	VsZO4nDgWpy5dmm+sBwPew0z00PqLNKs/dsJDd9FdUIaiI/ewUPZ1gx+UJi2xGXOmkPmcFWIzDqAZ
-	kf1D6eXaB0GZ5EdfFdGBsHp9MYwf5fdLqvvxtoNLPAYKKS/NVzhH+RqA09jcSpXxI8RhrTgxbxGoC
-	WG2K/Yy0pTsWCWYX7x1mPUHu06knHz8dgB5N6ITww6mY2ZptoHBSFC1XUSYDq6Wz2RMknzU96Lv0Q
-	F88Mm/GLd9bAsQm/VLPBYA==;
-Received: from 31-45-239-77.dyn.cable.qlnet.ch ([77.239.45.31]:35826 helo=kognetwork.ch)
+	List-Archive; bh=9CWd5NVTt7cpxg2d+eVElxisgUMBKkByfIYPOjrjsgk=; b=JqG0huNnlxi1
+	iF4diTxqvXkvVjv6GXqCRt2CeHb5+fJdWkP71jAHT//JohFUCpd4DtWUyzZB7H+tcoEKavIZT+81E
+	9J/SWICDmvK3RImTpwlbLkSKMJbxfTk2tVphyx1oKmMr6W7krbL+s1iJRkPslXHSIaa9LzUtivsuz
+	Ss24IU/PpkSjKEqZcL6bFy+jmFW+fNvxxr1pSWjf145IBJJtvZ8y22tXRQCz+xiext6+bT0vhY8nv
+	rhhM9/C6UhX00PPu8Kn2z2oncIEpyLGGuwSRk1A1NQAUp26rI00LfaSHx4+nzhm/FREH6uuVS7H3f
+	Qgvv3oN+eC6PHw6+kb+Oww==;
+Received: from 31-45-239-77.dyn.cable.qlnet.ch ([77.239.45.31]:47396 helo=kognetwork.ch)
 	by srv21.tophost.ch with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <benjamin.aregger@kognetwork.ch>)
-	id 1xgpm3-0000000CgMx-2cwu;
-	Thu, 24 Dec 2026 21:50:54 +0100
+	id 1xgpmE-0000000CgVh-3Cqa;
+	Thu, 24 Dec 2026 21:51:06 +0100
 From: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>
-To: Oliver Hartkopp <socketcan@hartkopp.net>
+To: sashiko-reviews@lists.linux.dev
 Cc: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Luca Niederhauser <luca.niederhauser@joluna.ch>,
-	linux-kernel@vger.kernel.org,
 	linux-can@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH can 0/2] can: vxcan: fix can-gw routing across network namespaces
-Date: Thu, 24 Dec 2026 21:50:43 +0100
-Message-ID: <20261224205044.1049870-1-benjamin.aregger@kognetwork.ch>
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>
+Subject: Re: [PATCH can 1/2] can: vxcan: vxcan_xmit(): set the incoming interface to the peer
+Date: Thu, 24 Dec 2026 21:51:05 +0100
+Message-ID: <20261224205105.1064153-1-benjamin.aregger@kognetwork.ch>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net>
-References: <20261223182614.3041744-1-benjamin.aregger@kognetwork.ch> <c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net>
+In-Reply-To: <sashiko-outbox-286539@kernel.org>
+References: <20261223182614.3041744-1-benjamin.aregger@kognetwork.ch> <20261223182614.3041744-2-benjamin.aregger@kognetwork.ch> <sashiko-outbox-286539@kernel.org>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -91,121 +89,57 @@ X-Authenticated-Sender: srv21.tophost.ch: benjamin.aregger@kognetwork.ch
 X-Spampanel-Domain: smtpout.tophost.ch
 X-Spampanel-Username: 193.33.128.221
 Authentication-Results: tophost.ch; auth=pass smtp.auth=193.33.128.221@smtpout.tophost.ch
-X-Spampanel-Outgoing-Class: ham
-X-Spampanel-Outgoing-Evidence: Combined (0.03)
+X-Spampanel-Outgoing-Class: unsure
+X-Spampanel-Outgoing-Evidence: Combined (0.18)
 X-Recommended-Action: accept
-X-Filter-ID: 9kzQTOBWQUFZTohSKvQbgI7ZDo5ubYELi59AwcWUnuWUoPxtBqwHzGbiFV/2ZNcJQvj6X3iSsRHK
- RPPWkCMCRyu2SmbhJN1U9FKs8X3+Nt2aQQDG4BVFQIZ+h3dYT7MVweOcyCSJZDKiCsPrV9jkop2/
- +AJSVqYhC5zCcEuiAMUi3pRsomZ8tQ9H3ltTDcs/BMmyNbDn7R5kilAhwr3KtFb3AgNUGvQRnUF+
- Lycvfx+SVUSshQka8VpEeqGYZUq9IuPUuyX6wbufSMbHCR2n0YhSnw9YyoGHx/ukuag1WKDMhj1H
- nM8x8t5/j4Ow4ZuDx+HXNdUmkiGmW/r5/KmoLL0ZFs7AIGlqJcSMQo9hh7ZMxlWmNvECMW5x4ZlZ
- lIP/fSXnG9UVGwwG3TVan7mvtuGUA53b3S89drsuiZrSO2Hj0TvULrjrcF24gWPBh5YK22jtumxu
- Wd2gDNwtl2L2CrXqm+xza7GH9uhVXdPzQBlOxk0kSvbQRBrw+NMG0eiM0tg9OMo7ofRjQlRaV/Qk
- x32QgmpamQdvoSGtf4pAUPIjvWgaTiQNwdq+J6ZoZjK3beQq1sla1DX+IAwhb/ZBgzdgXRkNeFX+
- g84bmAMKPUAdppT9lvbvmoHXGpx+nFAzZppIg2vYc2CN6NUiczeswTuYxgT/sBDqzMEgHxyGJzSL
- p+XRDDsDmUAtr8Vr+5isu5DIV961Kv1hpp39Vrf9krS9n7EUvqcNESbchDRq8HTRYv+LNKEag313
- NHswJIvavCrJPmnnTHzVkpybMK7ZTQEHilQeNTxq8tm5gGJVdbgapOn76xJ5aH7Sqzhw3D7sZeNT
- jsBsAVsSDBdIyV30cjiTn8yRL2/Uf5HMw6Jqki0amUdylUIKhf3z2GAHxH7IM/t1WfN2exV9+AQL
- YH4wBHrCPUK0o95GeSSFockJEJPSI1VpR6byWhIRuDXo7tbR3Mx5f9DbSzNtE7ZOYtAFFUokCV70
- f8tN39lUlCt/NpQRhEV6PK+8oGuWmsDrfhhyiwQzKw+6v3CaIMG6s7LqJPTI+qdArPTiTohCmEME
- wFNChZEyVgTwUp5znrL2Bp3n3Jfq+RawcQGACGWREeypOM13z1C5GBsC/pqtKl/We/Dqq+yW9MbM
- MCtQshI8ALFVrj2rWut/yyQ7acs1+fcLT36m+UeFXprlCOm3BAEbJtA99D6cTD+qJhGLcExMb//V
- 4rJFTc1QvTUKV/W72iE8eiqxvmtPRyYwzPLk2qowhmEjjwzv0D9vj/FZtElAvGTOXMNwWUxBD3wl
- V4OEmwalKR0kcVrBcyOHw2grGudebK4/uxmVscHLqhBTxiHjGhfm
+X-Filter-ID: 9kzQTOBWQUFZTohSKvQbgI7ZDo5ubYELi59AwcWUnuVth6PWM27RU3O+pvY7M2xvTTbRPOvx/uyG
+ /MG5p8SdtSu2SmbhJN1U9FKs8X3+Nt2aQQDG4BVFQIZ+h3dYT7MVweOcyCSJZDKiCsPrV9jkop2/
+ +AJSVqYhC5zCcEuiAMUpUC9rj9/pNZTIM6UjCAxEBMmyNbDn7R5kilAhwr3KtFb3AgNUGvQRnUF+
+ Lycvfx+SVUSshQka8VpEeqGYZUq9IuPUuyX6wbufSMbHCR2n0YhSnw9YyoGHx/ukuag1WKBgVwOH
+ o1Q5P5UfOQIL6Ibpx+HXNdUmkiGmW/r5/KmoLPVLiitsLbvAhupvUnzDINDsj5xBssn0tIIHA3aH
+ QzCq60l8YRpcxCjc2gcMa3Btw+OTpzU5Yy8oe2B0dJEHaEkoSQCjPdTN0FRxzPpNyWj+zZTb8V+3
+ eXdh0VjrqT4G/yCmIEUTJDmGpk+q7AunCTlE+1lGXCpu/01mFpkInC0MvvN6qKg291gTmRkt2Pct
+ 725MjGuT8MsG2Q/HdnDSFAgDq6pbNkRqtmjbzuymOSgK3mdeWI/wXDD8/MIR/eaK2jP8enxoU9jR
+ maq7DmR+CAC2cTYL9BDK2nAOeaueoh+JXW2/43G6kVxF+x49kyQW8Y5k0HlvZPTP1lcNanxWL1dz
+ eaWvwI59SK7aKVVdq9GQDeZ8HjiiX+SIGedXTf4EpGhx63fUqSBCUpmH010fZI9TZ7RMbuBmu0eV
+ HSaYHbQOzU9OngACeNp0TeW1I2Pi9nM7+juGJUIgcM98izfUd4157RftFaEHs8KLzx6v/XAZLiyr
+ ON6w2KAKF5oXWcUvvWoYvpMrXVC+1bXPaaI8C2ssIc+7R06uEEqZMbzZRlqq6n8nphqKl1AccuQz
+ hljg9G/UzyU2fspcdwPsOLDmp45iIJ4Fx/vz5PiHkPlTA8VZmumhwxm1MXf4jlgEMbM+SByZW7oa
+ 08syLoV7d7/65y5RUrZSpJlE0lFLHjXX0uKyzN5nfVbMZwNoFPBiTSzlUVFfEoXm0/FPF8PR0w36
+ 3lmRpHNgdXZxNlMJNq7+Ae6Fyn2jG5WeIELeU2wovyKbCPlMIqtre37eMSAUODr3f5IvM8W2dOB6
+ WzOqEXNLYBqjCBLWhqauqPwAqhYJU8OgVUxIMk0CSHhvXJ/Em0C5uMj+t+0tXG/ZiXpkIVPnC3hD
+ 07awq8JVlr6gl8WtUIf8a35gtC0CNhamiBPG9jOUkZQ=
 X-Report-Abuse-To: spam@filter1.tophost.ch
 X-Complaints-To: abuse@filter1.tophost.ch
 
-Hi Oliver,
+On Wed, 23 Dec 2026 18:37:31 +0000, sashiko-bot@kernel.org wrote:
+> [Severity: Medium]
+> Can reading dev_net(peer) and peer->ifindex here race with
+> dev_change_net_namespace(peer)?
 
-On 24.12.26 13:16, Oliver Hartkopp wrote:
-> thanks for tracking this down and for the detailed analysis and selftest!
-> The can_iif fix makes sense to me. Some comments for v2:
+[...]
 
-thank you for the quick review, for the patch and for the test script.
-They made v2 easy.
+> In addition,
+> dev_net(peer) uses rcu_dereference_protected() and peer->ifindex lacks
+> READ_ONCE() (unlike vxcan_get_iflink()), causing data races on both fields.
 
-> Please move the hop counter reset into your new if statement. The
-> can_skb_uid reset can stay unconditional, as it is not related to the
-> loop protection.
->
-> This patch (against mainline, replacing your patch 1) works for me and also
-> addresses the Sashiko review regarding the lockless accesses to the peer's
-> network namespace and ifindex, by using dev_net_rcu() and READ_ONCE():
+v2 reads both with dev_net_rcu() and READ_ONCE(), as Oliver Hartkopp
+proposed in his review:
+https://lore.kernel.org/linux-can/c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net/
 
-v2 takes your patch as it is, with a Suggested-by and a Link to your
-mail. Tell me if you prefer another tag.
+> Checking READ_ONCE(peer->flags) & IFF_UP under rcu_read_lock() and dropping
+> frames while peer is down (matching veth) would prevent both the data races
+> and the torn read
 
-I ran your script on kernels built from the net tree and see what you
-saw: three failures without the fix, the frame still looping with my v1,
-and all checks passing with your version, where the hop limit check
-gives 1.
+v2 has no IFF_UP check. A frame that gets the stale index in that window
+is not delivered: __dev_change_net_namespace() closes the peer and calls
+synchronize_net() before it changes the namespace and the index, and
+enqueue_to_backlog() drops a frame for a device that is not running. The
+second synchronize_net() runs before the peer can be set up again. Oliver
+came to the same result.
 
-As a consequence, jobs on both sides of a pair in one namespace now
-share one hop limit. I tried bus0 -> enda, endb -> bus1 with the default
-max_hops=1: before, the second job handled 10 of 10 frames, now it
-deletes all 10, and with max_hops=2 all 10 are forwarded. A private hop
-limit of the second job (cangw -l) no longer applies either, as can-gw
-only looks at it on the first hop of a frame. This follows from counting
-the hops across the pair, so I take it as intended. The commit message
-says so.
+I also tried it: the peer moved between two namespaces 300 times
+while frames were sent on the other end the whole time, on a kernel with
+lockdep, PROVE_RCU and KASAN. The kernel log stayed clean.
 
-One more thing turned up in the tests. It is the same with your version
-and with my v1, as it comes from setting can_iif. A frame that leaves a
-namespace over one pair and comes back over a second pair is a new frame
-when it returns, because can_iif is then the peer of the second pair.
-With p1 and p2 in one namespace, their peers c1 and c2 in another and
-max_hops=1:
-
- - bus0 -> p1, c1 -> c2, p2 -> bus0: before, no frame was sent to bus0
-   again; now 10 of 10 are.
- - a socket on p1, c1 -> c2, p2 -> p1: before, the frame stopped when it
-   came back to p1; now it circulates.
- - bus0 -> p1, c1 -> c2, p2 -> p1: the frame circulates before and after,
-   as the hop counter starts afresh in each namespace.
-
-So a circle through two namespaces is unbounded today, except where the
-stale index happens to stop it, and with the fix that exception is gone.
-I take this as the consequence of a clean start in each namespace and
-say so in the commit message. Tell me if you want it handled differently.
-
-> Please mention that hops are now counted across a vxcan pair when both ends
-> are in the same namespace. The sentence about every crossing resetting the
-> hop counter needs an update, too.
->
-> Please also move the QEMU details and the list of tested versions below the
-> '---' line.
-
-Done. One short paragraph stays in the message that says how the problem
-was found and how the fix was tested, because the netdev rules ask for
-that there. The setup and the versions are below the '---' line.
-
-> The remaining race reported for patch 1 looks harmless to me from reading
-> the code: the peer is closed before its namespace and ifindex are changed,
-> and netif_rx() drops frames for a device that is not running.
-
-I read __dev_change_net_namespace() and enqueue_to_backlog() and come to
-the same result, so v2 has no IFF_UP check. I also moved the peer between
-two namespaces 300 times while frames were sent on the other end the
-whole time, on a kernel with lockdep, PROVE_RCU and KASAN: the kernel log
-stayed clean.
-
-> For patch 2 please have a look at the remarks, especially the late
-> 'trap cleanup EXIT'.
-
-All six are addressed in v2. I answer them one by one in a reply to
-that mail.
-
-> If you like, you can also add a test for the hop limit with both vxcan ends
-> in the same namespace.
-
-Added, modelled on your test_same_ns_loop(). It also checks that the
-second job deleted the frame once, so that it cannot pass at max_hops=1
-without the frame having arrived. I added your check of the fresh hop
-counter in the other namespace as well, as that reset stays.
-
-v2 follows as a new thread. The selftest, the texts and my answers in
-this thread were written with the help of the AI coding assistant Claude
-Code, as in v1; the details are in the cover letter.
-
-Best regards,
 Benjamin
