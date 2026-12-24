@@ -1,94 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798074894;
-	b=044wTHx077SoS8vcYo8PJLm9o3wzuXOmR/v8wuAYVJ9+L5/xcjGhoErThdCKx1R2CsM1
-	 fRo2xE+bnjuCufiJM6WxCYW0YGpZmZFKx8w8fXY8YZhWQ4V6DcTvQStDwSsd2r6vrQOzZ
-	 qNi/9zMdhdRkLBGsmPElOgAR42OaWYyIsYPChkMmOmoPwdfj6UxAf0bueP6wt8Ralf5Yt
-	 f0pTbtUrFOQ2fgE5+sjiFys89tqRfo4k4RVBGYcO1Ay7pneF0AXi3LbF0N9Lb9h8WZL6F
-	 sN2HR1+Ayk3jQ0g0ovA26O18UC7UeUOaX5ASMMHW2jojzn99kdLEYp/nlqznYAhS7lg==
+	t=1798109069;
+	b=aW+PYtzkrPMWPYAmsdXaRQDG2p3iWPsLVzpNPeoDzulHe+zJxjonEC38Ozt8WjbyuylP
+	 kdY5mz4wJCqDdbGKlwYFXJ0K9RI70qjEQB5/JOIAo+QA4B1BEEmD7ZTc3k0HccAvPxR1x
+	 dnELRFGCYxuCp/NMSRKW6GQakmN1THOBVXkQNdHWq3jpc84gWZ2U+/Cm1b1jQaPLl7AUp
+	 7mTj3uj5csFLEI2FSgzAaa4tJhq9Q5/+ktg8eHb0HFos813eU95f11HxZyywaUlz/qC9r
+	 XDTkcjNFUpx0XJzKCiCmr+CEAuriJy9+g2da2GuVH7+FOsqgAuIlrz/rdi177YUcVTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798074894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109069;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=RBU2NeS2a624WyaodfZqfVbJn+YM2yFtUHG9Mg6ulkc=;
-	b=dNMnqANJ9anJGJlyH+JfbdxD8yN25U4uGNOGp7kfUqapujwrKg9pXhpASDgpmIC6wvyE
-	 EWIYnFGtIBKCK6YdJp46NZ6B2xIvwb/xOZ9zUdZoNHFPP3v7FoYZ4AkOWMOnGCk29/iK0
-	 WBF67RTiy/S+9gcUD7tJdJZsMOOBUdFBaQatL0XNgsM6/jOLtJL5/3JfdS6MBQWO1K2j3
-	 ocidzF5FdNQ5kr1Yj3qyHNUzNSqiKpO5+KeVV1PFKkKvm7Tpc5CtkI1112Hl3C3ULVupj
-	 maHqUuZ8ofPl8KRYh33A3MUZidHiRZJHCrkh1M8bBTydqJxODtfBGTu0gHxWgoxj6Eg==
+	bh=ly6Hi8xpK1hAD2cTlTHcNmOAEd36H7glfp+F7M+RB7A=;
+	b=kvuqxT2MOMBoMN7O0OxvnDaoiv6c3u4n4a9y2jITFSjCud/0iwedeqzrYnSrhKxxy8s7
+	 DylLLtGzN0ZldGN9iPEnxdTq/CA6eaTGpgx08aNzKxah6Tc/fCbHT3PZ5phaQ09APxMAX
+	 FtuZMIxf21waVbVjgdz2o8wYGsJnKolrPlglmhW+iPwM89/u3v9Phrt+rMG24weGFKi+l
+	 WZyqorKJBls3Nrh05HRW5KV6/5f7jy8uu/savquQywkG+Po8SU+lLtRXzJPs67sCnPtjM
+	 z9hhXxekxIrvlCNgWBjynqv9qJyIXuPDZtFsFy3ziMIa3VQqL9gpfcx5/kpsj2fO4FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Usd/Foao";
-	arc=none smtp.remote-ip=209.85.161.42
-Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
+	dmarc=pass header.from=rt-net.jp;
+	spf=pass smtp.mailfrom=rt-net.jp;
+	dkim=pass header.d=rt-net.jp header.i=@rt-net.jp header.a=rsa-sha256 header.s=google header.b=PwkoMz84;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0831606A31A
-	for <linux-can@vger.kernel.org>; Thu, 24 Dec 2026 01:14:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0831606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD02606A31F
+	for <linux-can@vger.kernel.org>; Thu, 24 Dec 2026 10:44:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBD02606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rt-net.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rt-net.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Usd/Foao
-Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-731aea7597eso2053251eaf.1
-        for <linux-can@vger.kernel.org>; Wed, 23 Dec 2026 17:14:53 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=rt-net.jp header.i=@rt-net.jp header.a=rsa-sha256 header.s=google header.b=PwkoMz84
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a3a7cb097so5299468eec.0
+        for <linux-can@vger.kernel.org>; Thu, 24 Dec 2026 02:44:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798074893; x=1798679693; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RBU2NeS2a624WyaodfZqfVbJn+YM2yFtUHG9Mg6ulkc=;
-        b=Usd/FoaokudSmbkBArFNoA/buL7TpwJ9ECSvyAxVne9Dtej7qMXvyPBls+1+inwUSa
-         YFmIqEsq4Ujz/peo4EoSL+8lIIuS2bi6O8QwollRxv6GXaXb5QQPLjAswyBopPL9O0WZ
-         r2miWVp4eKgokS0hHX31H03DsJmgJgtzAhzG6kXw8rhzmDY3n0nHzSkLep+phNaRGQet
-         ERIB5avueHxZ37G5Iha3FB3kFWsVg+HPcSAOG7d7dZYyC0Bi4VueH1oCUKJR768ViLCO
-         UW3JR1Mw20NXclbmeJDMes1Q3WbK1hsSeZu2kq9Sx8UgJuVIsZxDzIl/2/Zuy+oZstBv
-         L2xg==
+        d=rt-net.jp; s=google; t=1798109066; x=1798713866; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ly6Hi8xpK1hAD2cTlTHcNmOAEd36H7glfp+F7M+RB7A=;
+        b=PwkoMz84Ci98LAE1DFA714NtHDlvEmpc4o+v5ovjp7GCo1HwLVgetcWXLb9sn5TvJJ
+         lVNhJDDs23BOX8/UH78wYuzdJXjZqOT3OqmydTzk/XVkG540XIytnHaNx8OuFl4+X3sb
+         lrvQIrjk9dDWpdBVZkCAY7dUwAoAAA6133LQ4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798074893; x=1798679693;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RBU2NeS2a624WyaodfZqfVbJn+YM2yFtUHG9Mg6ulkc=;
-        b=aTaGHaZ8AauyMIcrNqgKVGbR3R39M27pXhT45p7wFZwpmDpEGj7ocQY5aoC7u6s1i4
-         yiwz6w7NnLS4f57zqQ/eHzxa/WKFjkvLNYEMZaOvo20au56fR9A7UuOIXkGkBT/KRkRv
-         XZbWiG0J3Ue6gfTTikMg/93VZ5/alOTNSXZDeiBR+ZBYXRyNmOu8iKpUrEQbNyCHiagB
-         0Wx9yUvs/Fz1ddeLu7plRioTtuZyFjP3GwCunOEpvy+w1DNuGpaQ08mT7KwvLCpR7dYw
-         LNGf4tYJkOqkSn+3VC/rViBG9dTYfDIhDhczP4fLSrmsYqtfXe4BymspoT/e2wXcdRV9
-         XPcQ==
-X-Forwarded-Encrypted: i=1; AL+hErGr67fi1JLm78tVl+fbkJjxnhkjZqrI/o9cZXoScNv6MtafrlcUNzke49wwCHRmK1LHY08HeTkyw6M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEriV8yn3AnmOjsozPOv2zYJ1ftifmbF7763VtzFUGgaPtQNAd8
-	P96bVO8avwC3YSUU6RXip606Oufl5N1Wwhm7n/FTnXt6B7oXRTVmxWIC
-X-Gm-Gg: AZFdTZeOMlqWIdIQGRNiGa1D9FKPsXe6VTBb5XQqlX7AHiydRyz6HTYr9qOahn2AZMu
-	ffq2/yQ17hvRt4KFy/oZE2dvEXa5K62z0GEIADKYEU7jJbvm2jZhS6uqenwQqNWbgNrmAnvFJCZ
-	fUV3KSgff70SF8H4SwtsHAnhNnFUh++lZhe4YxU3NDgB2inMf1au2aTfwP3sVk5OA0iy0BcaUvK
-	4XFyhJRFIvadVU3jAE5hs9QCRzw7Hvzx4/c1xz4h+VO5j04i72fe0XP7Z2HABl783t7hu83UV+Z
-	f/v0uctfcjwdqgHiToCIsW+kAvZsCxLl7Yl1rjv0zwhlsUDbPtAhc2zg9cSFssfmVlxsI/gHuiu
-	WvBNr1QXQbCIyC/mZ7c/Z3aYyccmwv7rHdPR245RWsLwFqoVY1AkxfgQUIH+ZtJi/YANVf2gBNx
-	8gleKARGHPbjyiQrfH+LMIfjgGpcgY07pAVQRNQCTC9hjd8GicptEeQBiTVvbOBv7ld6QQBHZGN
-	uykISbYjFNLFyDAwIhepzC+2+o7T7zH+iWe+KYXK87Huj9HxNWUGE9/PQ3xNV4XwQ7XZJiWiSGH
-	5ticpI1yzHbI7QtwR9L6OiulNLf0oByon+0QiXcVpP3ZWx4clXZ3dkfUU7pz+oJY17SiJb+n6ch
-	dcQHLLm0m8g==
-X-Received: by 2002:a05:6820:4d02:b0:71b:8112:ff69 with SMTP id 006d021491bc7-73ac63990ccmr3607525eaf.37.1798074892655;
-        Wed, 23 Dec 2026 17:14:52 -0800 (PST)
-Received: from rain.luddy.indiana.edu (rain.luddy.indiana.edu. [129.79.247.43])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6735cd73sm11893947eaf.5.2026.12.23.17.14.51
+        d=1e100.net; s=20260707; t=1798109066; x=1798713866;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ly6Hi8xpK1hAD2cTlTHcNmOAEd36H7glfp+F7M+RB7A=;
+        b=FPIKmOmmvyBcCXip2r8M5RliMx7q6HFF3OJmCGC/d9Xh5QYbieD3QCz/tCy8TEQej3
+         gq2I8m0o4Etm5c2f2YPvqngf8EZ8JHEjCQ/CeUIcT2GYKf1Cvy+y3IhcSf9pbBdjqEEL
+         VVksMcQnfkuxDKf7v1epCKxZXN8JiL+Iq+Nc7y4gfU2WjXOQCMg8p7OErlJbmHTgc05e
+         USB2f8jwuj3iJKY+H17MTV1Z4FAnbqNvfS1k92tgvQRRwXttqIANf+2useTU1RSjvFWm
+         ocljsfJy7+SlMR/Va97Ek12URjuwWP7I85hKpqnnLxQjc55SXW5FCi3UnRbhHDpeVKCT
+         zJvg==
+X-Gm-Message-State: AB4q+uE7uPPBJPrpbMvjT4RIBjxm/3CcgnOKMkomZrMMHmitFjdsJQkx
+	A3JotRsyLWAQuto/iYandu0HYiDRUNCh8VUEqDm8nYFUmP0HAnSUdprEcYtWKCxw8KQ=
+X-Gm-Gg: AZFdTZeQX+4QpAKtd6YJtnSdvXAJpbOMRkIrxbmPRICwnuZerqGAHfk499SMlgp6tK4
+	Pd59pwnJdO6SyBwEqXUq7AGnwRV6jIfpvq4fXF8acpHjVzQxEd6BnXTMQjKXckM3qBOv9LP6NTI
+	TYCfhAHDV6uXu2JMDfCu9Xv6Qdi3eWf1dsDaRMU6trJLUrBafZqqnTXiIC4w0Zx1cIdsO7xY+0o
+	3+++sANuRfj9QaMUnH5g2fdRqCBA3mDuNTmwIuugR+OrdlBF6s0WshpBpSNL0aT2J6SJ4CECFjG
+	2PGlwcrJSCSKrdNtMBJaDQ2cGlLz1TdxEvSuNpGSttTub9cpta1w1N/NW6DhWuC8I1pGiJL0bhw
+	Z/KbqX36MpPFeyFBPP2boa/dnRUqdcjhBv9MBk1hfeB+Ac1KXr+xhSjuPK5RWjSEiOBy2azIUMe
+	ImuGsaAdjVk8AkzqK427e5YWfc6bciWaSLoSzOHCT2d7c78XIK50npXFgt6gOqWi9cWCt/ORvAs
+	+xMw2XzCfgZCp6CH4XldQnsgfK2+wVYQrv5VKG0SaKFsKHynj1ER3bUvpnSXyZ3GsEtVPeh6U95
+	D58UKOaQLdN8zrxwuJXOl//zyr2Pfnl3qRZqD+PHd6XC6n7gtdqVIIguO6XbXhxxirMmg9DFQaE
+	k03vmJ4orS4jibu5O0fWo3DqxtA==
+X-Received: by 2002:a05:7300:f60b:b0:387:4916:5f2c with SMTP id 5a478bee46e88-38b27958d57mr11186537eec.31.1798109066518;
+        Thu, 24 Dec 2026 02:44:26 -0800 (PST)
+Received: from raspberrypi.flets-east.jp ([2001:f70:f61:7a00:e65f:1ff:fe91:395c])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a394451sm52797268eec.26.2026.12.24.02.44.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 17:14:52 -0800 (PST)
-From: Gengda She <sgd1818520@gmail.com>
-To: Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Marek Vasut <marex@denx.de>
-Cc: Luyao Bai <bailuyao1997@gmail.com>,
-	linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH can] can: ifi_canfd: report the transition back to Error Active
-Date: Wed, 23 Dec 2026 20:14:27 -0500
-Message-Id: <20261224011427.3594365-1-sgd1818520@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        Thu, 24 Dec 2026 02:44:26 -0800 (PST)
+From: Noriaki Nakagawa <n.nakagawa@rt-net.jp>
+To: mkl@pengutronix.de,
+	mailhol@kernel.org
+Cc: linux-can@vger.kernel.org,
+	Noriaki Nakagawa <n.nakagawa@rt-net.jp>,
+	stable@vger.kernel.org
+Subject: [PATCH] can: gs_usb: add VID/PID for the RT Corporation RT-candleLightFD
+Date: Thu, 24 Dec 2026 19:44:04 +0900
+Message-ID: <20261224104413.11444-1-n.nakagawa@rt-net.jp>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -98,71 +94,52 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When the controller is back in Error Active,
-ifi_canfd_handle_state_errors() calls ifi_canfd_handle_state_change()
-with CAN_STATE_ERROR_ACTIVE. The switch that fills the error frame has
-no case for this state, so the frame goes up with CAN_ERR_FLAG and no
-error class. No error filter of a CAN socket matches such a frame.
-CAN_RAW sockets receive no error frame for the recovery. The new
-state remains visible through netlink.
-ifi_canfd_handle_state_change() also counts every return to Error
-Active in can_stats.error_warning.
+Add the USB VID/PID of the RT Corporation RT-candleLightFD, a USB to
+CAN FD adapter based on the STM32G0B1 which runs a derivative of the
+candleLight firmware.
 
-Fill the frame as for the other states, with CAN_ERR_CRTL | CAN_ERR_CNT,
-CAN_ERR_CRTL_ACTIVE and the error counters, and do not count the return
-to Error Active as an error warning. m_can handles this state in the
-same way since commit 3d9db29b45f9 ("can: m_can:
-m_can_handle_state_errors(): fix CAN state transition to Error Active").
+Tested by applying the same change to the v6.18.34 driver: the adapter
+is now probed without registering the ID via new_id, and only the CAN
+interface is bound, not the DFU interface. On the current development
+tree the change has been compile-tested only.
 
-A static analysis script flagged this issue. An AI assistant helped
-review the finding and draft the fix, test module and commit message.
+The patch, this changelog and the test script were prepared with the
+help of an AI coding assistant (Claude, claude-opus-5-6).
 
-In QEMU, a test module simulated the controller with RAM-backed
-registers and a simulated interrupt. On returning from Error Warning
-to Error Active, a CAN_RAW socket received no recovery frame before
-the fix and a frame with CAN_ERR_CRTL_ACTIVE after it. The warning
-count for the two transitions dropped from two to one. No physical
-IFI CANFD hardware was tested.
-
-Fixes: 880dd464b430 ("can: ifi: Repair the error handling")
-Signed-off-by: Gengda She <sgd1818520@gmail.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Noriaki Nakagawa <n.nakagawa@rt-net.jp>
 ---
- drivers/net/can/ifi_canfd/ifi_canfd.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/net/can/usb/gs_usb.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-The test assumed that the controller reports one state at a time.
-It did not cover Error Passive or Bus Off.
-
-diff --git a/drivers/net/can/ifi_canfd/ifi_canfd.c b/drivers/net/can/ifi_canfd/ifi_canfd.c
-index 9eecfe5a87bd..5eee06c78286 100644
---- a/drivers/net/can/ifi_canfd/ifi_canfd.c
-+++ b/drivers/net/can/ifi_canfd/ifi_canfd.c
-@@ -480,7 +480,6 @@ static int ifi_canfd_handle_state_change(struct net_device *ndev,
- 	switch (new_state) {
- 	case CAN_STATE_ERROR_ACTIVE:
- 		/* error active state */
--		priv->can.can_stats.error_warning++;
- 		priv->can.state = CAN_STATE_ERROR_ACTIVE;
- 		break;
- 	case CAN_STATE_ERROR_WARNING:
-@@ -512,6 +511,13 @@ static int ifi_canfd_handle_state_change(struct net_device *ndev,
- 	ifi_canfd_get_berr_counter(ndev, &bec);
+diff --git a/drivers/net/can/usb/gs_usb.c b/drivers/net/can/usb/gs_usb.c
+index 2561bb0fb..f28e8a743 100644
+--- a/drivers/net/can/usb/gs_usb.c
++++ b/drivers/net/can/usb/gs_usb.c
+@@ -46,6 +46,9 @@
+ #define USB_CANNECTIVITY_VENDOR_ID 0x1209
+ #define USB_CANNECTIVITY_PRODUCT_ID 0xca01
  
- 	switch (new_state) {
-+	case CAN_STATE_ERROR_ACTIVE:
-+		/* error active state */
-+		cf->can_id |= CAN_ERR_CRTL | CAN_ERR_CNT;
-+		cf->data[1] = CAN_ERR_CRTL_ACTIVE;
-+		cf->data[6] = bec.txerr;
-+		cf->data[7] = bec.rxerr;
-+		break;
- 	case CAN_STATE_ERROR_WARNING:
- 		/* error warning state */
- 		cf->can_id |= CAN_ERR_CRTL | CAN_ERR_CNT;
++#define USB_RT_CANDLELIGHTFD_VENDOR_ID 0x2b72
++#define USB_RT_CANDLELIGHTFD_PRODUCT_ID 0x0016
++
+ /* Timestamp 32 bit timer runs at 1 MHz (1 µs tick). Worker accounts
+  * for timer overflow (will be after ~71 minutes)
+  */
+@@ -1821,6 +1824,8 @@ static const struct usb_device_id gs_usb_table[] = {
+ 				      USB_XYLANTA_SAINT3_PRODUCT_ID, 0) },
+ 	{ USB_DEVICE_INTERFACE_NUMBER(USB_CANNECTIVITY_VENDOR_ID,
+ 				      USB_CANNECTIVITY_PRODUCT_ID, 0) },
++	{ USB_DEVICE_INTERFACE_NUMBER(USB_RT_CANDLELIGHTFD_VENDOR_ID,
++				      USB_RT_CANDLELIGHTFD_PRODUCT_ID, 0) },
+ 	{} /* Terminating entry */
+ };
+ 
 
-base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
+base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
 -- 
-2.43.0
+2.47.3
 
