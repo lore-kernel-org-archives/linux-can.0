@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109839;
-	b=fuN4pqOxq+RyobazbmMZzUtjx3OqFSbzZxYSiH8N9bYSTmZeoQ+HA/Q7HIpSfOqOi5fy
-	 n2A9XPWJNA8t/ZjoRxtVm2kOj5hNOsaj0LDrocm8RYBgUU56geE/Amhzzj8JWgydnYnUJ
-	 RjJqBsALyNPKG/m5sOFBC4N021nRPwZ8ZRfIwT8abG5icBigB6pdzEJZkILR1grATnCyp
-	 vf7l4P4xk9jMvOl2ohupe1qZGmMMKMGX+htXbh4Axy/3DgzIJi0DFxhBZi9OYg+Tqosdv
-	 /KWfTyRxv0p8IG6FI9KHFVbgb1Q3ygi4fh4ipPEY6udewOoV5XGBJGBz8nK1ceA2Waw==
+	t=1798109840;
+	b=BHad0dor9sd0Pd7/DZiKsyNbx83Oq1EA97f+RPaGBLqbOVTiDKPisU0GLgR2ZVrF9tHQ
+	 dbdwTH2b0FKAC1JstLYG5lbG3FKMwfV3XzbFaT5oef52D45pV4q11As/iCDv2yMrzR+jP
+	 s4JreXlldjyD9SD7rxl0IIjXUmgI1qTXCjzZI+Trqv/E5wVSxncu5GRpG41zYQN6s5crO
+	 WwMnda8NdtqPv3MA4rtSfDWF37bL5lbRWUPk1vNhiYho2Zbx+PuKwWD9wY1xLG8qfD7tJ
+	 CRkwcYWmosaXAKPrdPDr95zgvYMiY0ccLhJeF5Sn0HS8dOjEDDa4eAB3BWnK+KosNbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109840;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=xDR/+chPX6dwewqejefYPqPBDC+dGdCxjzdYV8OJnVk=;
-	b=N6d5MC1brQOOTUSvEki93JQkuA3bM2iXVmVv+lgsKC6h1fUyI9DUTn9QvbJZXHI93Rx8
-	 9iqa+xHSaFKgZMf/CV6HSnf31dmRBO+C+TNaNM/zX049Z2hNjabsfGse5lS9fnjA8uM+J
-	 mjwR15j43kDglsXolyb19gJ23q84YsyEr7O+RtLtCd7qsQoNpvPjAVL1m6RuzsGD42POM
-	 YaWNc2ss3BUX3M+z26AbDh5Bw3CP9Xj3znhzdLzP0mklkh48otPsYkTZnzSkJLKxi7Pmk
-	 KUne2LYAMWEeIJi19fCit4kVE3DXxYERiU2v0Rt0F6DC5GvI80DY4E//qA25WbIWyHw==
+	bh=rvOLpJwGUKPvii5sErhPNWHPGcQroCtzumSVZxMhEBU=;
+	b=2D3eY85n1lpMxCwx7NBLpVPaKYLRXzsRWCA/OUgCnFLNOjLRMSqLf7JhHn0dCgWI6IEo
+	 VD+MVXHYmCYJBqJYE9BX6+SV/5uKp12KJLk9cxwzIU/F9O0iwqo02Mfcs1lq4A9FldHuT
+	 1vntzHCtqS5PMoRd7jBlaEahsRljcmHF4xrIjLxWSgDAlsFSdyaAx6RNEJYDXyEjkLajw
+	 lkEqZHVpr8G2oK37qMNEd4u1qQHTLETWb6kicgtzmqG3/FjZ+AX6MTFjF07ZjEpuVMZ2M
+	 gaA6o98AThWoLxbIQiJxy5j8u/qkz5JdmZSHekRQW6G+0UCfY+OHSZtHo55MG5l0Jsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P/p0m5K/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDMOQZS4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA0D606A31A;
-	Thu, 24 Dec 2026 10:57:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60984606A31A;
+	Thu, 24 Dec 2026 10:57:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/p0m5K/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53AB81F000D9;
-	Thu, 24 Dec 2026 10:57:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDMOQZS4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 678F61F000DD;
+	Thu, 24 Dec 2026 10:57:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109838;
-	bh=xDR/+chPX6dwewqejefYPqPBDC+dGdCxjzdYV8OJnVk=;
+	s=k20260515; t=1798109839;
+	bh=rvOLpJwGUKPvii5sErhPNWHPGcQroCtzumSVZxMhEBU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=P/p0m5K/teHqIHe0jSmCWuzP6IodeaWunhuLfgBdAEkBLGiSlfj8lvs7pPO6fs59+
-	 +Z68uoeCszb2L6ol+h6wIuGiVxwXxc1ddldpG79pDKNN0TDRFaG6u3AzgYNaVTUUz/
-	 zpWHQCnGFKznqXbNUBSY8Ghiyt0TwRG96bURw5DcXiRpesydoi2JoYy0fXKW4nCmVC
-	 yq2jiiyvHdftLHUKGoB8Q7zzLzpScAoPM1xkXjnC5rMRfQkswj/M/6rMCyRbn8MAok
-	 GO+65tfBryiZ+Y4kbc5m5qehlz1noRy/UKm3ryNSzInRYIcwilM8Kt5uK+TXPY39tl
-	 eSb63btxtsTkw==
-Subject: Re: [PATCH can-next v2 02/14] can: j1939: annotate the locks for
- context analysis
+	b=TDMOQZS4OZZFFdSz8wY8LB8pT2fyP75B7Gbpk7a3p7QYrE0GjvvbNATJruKJKhtuy
+	 8O3xJrRfvHVe6Bv92PA+d5rKsF50eRM7QDF8qagxx1kkT94T3FbWlYqMzLmdYqbk1v
+	 Rq97HYmodte4ZiRZKbPZ1wFELiNM2MN7vHl9V27ulAM9xr3DIk4mOuIj7uctiTaPh9
+	 1ym+n6lClwfkZFLOcH8tC6+RoV/m9nawe9sPdqzrJO2tChWQ1bTMdV2jXrDv4yLwGk
+	 s1t7iJ3FDJmtjitAOxHitx0dFQskV5e6bDMFD9Jb5LFR3p8Mi9+j+ggSlu9NcMvRAP
+	 rNvJ6zNQFmmcA==
+Subject: Re: [PATCH can-next v2 04/14] can: j1939: socket: keep the result of
+ a completed session
 From: netdev-bot+sashiko@kernel.org
 To: o.rempel@pengutronix.de
 Cc: mkl@pengutronix.de, socketcan@hartkopp.net, robin@protonic.nl,
  shuah@kernel.org, penguin-kernel@I-love.SAKURA.ne.jp,
  linux-can@vger.kernel.org, linux-kselftest@vger.kernel.org,
  kernel@pengutronix.de, kuba@kernel.org
-Date: Thu, 24 Dec 2026 10:57:17 +0000
-Message-ID: <179810983790.3130.18091388654975202876@kernel.org>
-In-Reply-To: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-2-e3a5f622780f@pengutronix.de>
-References: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-2-e3a5f622780f@pengutronix.de>
+Date: Thu, 24 Dec 2026 10:57:18 +0000
+Message-ID: <179810983899.3130.16241110648418051254@kernel.org>
+In-Reply-To: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-4-e3a5f622780f@pengutronix.de>
+References: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-4-e3a5f622780f@pengutronix.de>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +65,10 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 (1) · High: 0 · Medium: 1 (1) · Low: 2
+Critical: 0 · High: 0 (1) · Medium: 1 (2) · Low: 0 (1)
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,256 +76,231 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] In net/can/j1939/main.c, j1939_priv_create() now initializes
-  priv->lock with guard(rwlock_init), and j1939_netdev_start()…
-- [Low] The commit message says that with this patch 'clang then warns
-  about an access to one of these fields without its lock'.
-- [Low] j1939_netdev_start() in net/can/j1939/main.c now uses
-  scoped_guard(rwlock_init, &priv->j1939_socks_lock) while it keeps its…
+- [Medium] j1939_sk_queue_drop_all() (net/can/j1939/socket.c:146-147)
+  keeps the result only of sessions that are DONE with err == 0.
 
 Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but
-  j1939_ac_fixup() and j1939_ac_recv() in net/can/j1939/address-claim.c…
-- [Medium] This problem wasn't introduced by this patch, but a failed re-
-  bind() can leak queued TX sessions.
+- [High] This problem wasn't introduced by this patch, but netdev down
+  can leave a J1939 send session stuck as ACTIVE with no timer running.
+- [Medium] This problem wasn't introduced by this patch, but a simple (<=
+  8 byte) send session that is waiting for its echo when the interface…
+- [Medium] This problem wasn't introduced by this patch, but the writers
+  of session->err disagree on its sign.
+- [Low] This problem wasn't introduced by this patch, but
+  Documentation/networking/j1939.rst says in three places (lines 756,…
 
 --
 
-can: j1939: annotate the locks for context analysis
+can: j1939: socket: keep the result of a completed session
 
-This commit marks the j1939 lists and tables protected by the priv and
-socket locks with __guarded_by() and enables clang context analysis for
-net/can/j1939. It annotates the active session list lock helpers, and uses
-the init guards or context_unsafe() for initialization and final release.
-
-> Mark the lists and tables that the priv and socket locks protect with
-> __guarded_by(), annotate the helpers that take the active session list
-> lock, and enable context analysis for net/can/j1939. clang then warns
-> about an access to one of these fields without its lock.
-
-[Severity: Low]
-Is the last sentence accurate for accesses made through the *_locked()
-helpers in net/can/j1939/bus.c, transport.c and socket.c?
-
-Those helpers only contain lockdep_assert_held(), which tells clang to assume
-the lock is held and doesn't require it from the caller:
-
-include/linux/lockdep.h:
-#define lockdep_assert_held(l)		\
-	do { lockdep_assert(lockdep_is_held(l) != LOCK_STATE_NOT_HELD); __assume_ctx_lock(l); } while (0)
-
-For example, in net/can/j1939/bus.c:j1939_ecu_find_by_addr_locked():
-
-	lockdep_assert_held(&priv->lock);
-
-	return priv->ents[addr].ecu;
-
-Neither the helpers nor their prototypes in j1939-priv.h carry __must_hold()
-or __must_hold_shared(), so a caller that doesn't hold priv->lock would
-compile without a warning.
-
-For priv->ecus, every use outside of initialization and final release goes
-through such a helper, either j1939_ecu_create_locked() or
-j1939_ecu_find_by_name_locked().
-
-Could the helpers and their prototypes be annotated, or the claim in the
-commit message be narrowed?
-
-> diff --git a/net/can/j1939/j1939-priv.h b/net/can/j1939/j1939-priv.h
-> index 455f3a4e51bd2..d74d896b5cacf 100644
-> --- a/net/can/j1939/j1939-priv.h
-> +++ b/net/can/j1939/j1939-priv.h
-> @@ -46,7 +46,7 @@ struct j1939_ecu {
->  };
->  
->  struct j1939_priv {
-> -	struct list_head ecus;
-> +	struct list_head ecus __guarded_by(&lock);
-
-[Severity: Critical]
-This isn't a bug introduced by this patch, but can priv->ecus be modified
-without priv->lock when the last ECU reference is dropped?
-
-j1939_ac_fixup() and j1939_ac_recv() in net/can/j1939/address-claim.c both
-call j1939_ecu_put() after priv->lock has been released. If that is the last
-reference, the release function in net/can/j1939/bus.c unlinks and frees the
-ECU with no lock held:
-
-static void __j1939_ecu_release(struct kref *kref)
-{
-	...
-	list_del(&ecu->list);
-	netdev_put(priv->ndev, &ecu->priv_dev_tracker);
-	kfree(ecu);
-	j1939_priv_put(priv);
-}
-
-With an unmapped ECU that is only referenced by a bound socket, could a
-re-bind race with a queued address claim like this?
-
-CPU0                              CPU1
-j1939_tp_txtimer()
-  j1939_send_one()
-    j1939_ac_fixup()
-      j1939_ecu_get_by_name()
-        refcount 1 -> 2
-                                  j1939_sk_bind()
-                                    j1939_local_ecu_put()
-                                      refcount 2 -> 1
-      j1939_ecu_put()
-        refcount 1 -> 0
-        __j1939_ecu_release()
-          list_del(&ecu->list)      j1939_local_ecu_get()
-          kfree(ecu)                  walks priv->ecus
-
-CPU1 holds priv->lock for the walk, but CPU0 doesn't, so this looks like it
-can lead to a use-after-free of the ECU or corruption of the priv->ecus list.
-
-The new __guarded_by(&lock) doesn't catch this, because the release function
-modifies the list through ecu->list and never names priv->ecus.
-
-Would doing the final put under write_lock_bh(&priv->lock) close the race?
-
-[ ... ]
-
-> diff --git a/net/can/j1939/main.c b/net/can/j1939/main.c
-> index 77adb817b36c8..6d09954a3fb5c 100644
-> --- a/net/can/j1939/main.c
-> +++ b/net/can/j1939/main.c
-> @@ -132,7 +132,7 @@ static struct j1939_priv *j1939_priv_create(struct net_device *ndev)
->  	if (!priv)
->  		return NULL;
->  
-> -	rwlock_init(&priv->lock);
-> +	guard(rwlock_init)(&priv->lock);
->  	INIT_LIST_HEAD(&priv->ecus);
-
-[ ... ]
-
-> @@ -270,8 +271,8 @@ struct j1939_priv *j1939_netdev_start(struct net_device *ndev)
->  		return ERR_PTR(-ENOMEM);
->  
->  	j1939_tp_init(priv);
-> -	rwlock_init(&priv->j1939_socks_lock);
-> -	INIT_LIST_HEAD(&priv->j1939_socks);
-> +	scoped_guard(rwlock_init, &priv->j1939_socks_lock)
-> +		INIT_LIST_HEAD(&priv->j1939_socks);
-
-[Severity: Medium]
-Do priv->lock, initialized in j1939_priv_create(), and
-priv->j1939_socks_lock, initialized here in j1939_netdev_start(), now share
-one lockdep class?
-
-With CONFIG_DEBUG_SPINLOCK, rwlock_init() creates its static key where the
-macro expands:
-
-include/linux/rwlock.h:
-# define rwlock_init(lock)					\
-do {								\
-	static struct lock_class_key __key;			\
-								\
-	__rwlock_init((lock), #lock, &__key);			\
-} while (0)
-
-For the guard, that expansion is inside the single static constructor
-generated by this line in include/linux/spinlock.h:
-
-DEFINE_LOCK_GUARD_1(rwlock_init, rwlock_t, rwlock_init(_T->lock), /* */)
-
-Both guard users in main.c would then get the same key and the same name,
-"_T->lock". The two rwlock_init() calls had separate keys before this patch.
-
-The existing nesting seems to form a cycle through the merged class:
-
-session->lock -> priv->lock (write)
-    j1939_tp_txtimer()
-      j1939_simple_txnext()
-        j1939_send_one()
-          j1939_ac_fixup()
-            j1939_ecu_unmap()
-
-j1939_socks_lock (read) -> sk_session_queue_lock -> session->lock
-    j1939_sk_netdev_event_netdown()
-      j1939_sk_queue_drop_all()
-
-If a bound socket sends an address claim through a queued session and the
-interface later goes down with a J1939 socket still bound, can lockdep print
-a false "possible circular locking dependency detected" report and then turn
-itself off?
-
-Keeping a plain rwlock_init() for at least one of the locks, together with
-context_unsafe(INIT_LIST_HEAD(...)), or assigning separate lockdep classes
-would avoid the merge.
-
-The spinlock_init guards in j1939_tp_init() and j1939_sk_init() are used once
-per file, so those locks keep their own keys, but they also show up as
-"_T->lock" in lockdep output now.
-
-[Severity: Low]
-This isn't a functional problem, but should scoped_guard() be used in
-j1939_netdev_start() while the function keeps its goto-based error cleanup?
-
-	ret = j1939_can_rx_register(priv);
-	if (ret < 0)
-		goto out_priv_put;
-
-include/linux/cleanup.h says:
-
- * expectation is that usage of "goto" and cleanup helpers is never
- * mixed in the same function.
-
-Moving the j1939_socks_lock and j1939_socks initialization into a helper
-without goto cleanup, or using plain rwlock_init() with
-context_unsafe(INIT_LIST_HEAD(...)), would avoid the mix.
-
-[ ... ]
+This commit stops j1939_sk_queue_drop_all() from setting an error on a send
+session that already completed without error but is still first in the socket
+queue. Sessions that are not done, or that already carry an error, still get
+the new error.
 
 > diff --git a/net/can/j1939/socket.c b/net/can/j1939/socket.c
-> index 53f09bcc8e124..fafa9cd7902c2 100644
+> index fafa9cd7902c2..a36030340ffd2 100644
 > --- a/net/can/j1939/socket.c
 > +++ b/net/can/j1939/socket.c
-
-[ ... ]
-
-> @@ -669,7 +669,8 @@ static int j1939_sk_release(struct socket *sock)
->  		j1939_netdev_stop(priv);
->  	}
->  
-> -	kfree(jsk->filters);
-> +	/* no receive path reaches the socket any more */
-> +	context_unsafe(kfree(jsk->filters));
+> @@ -143,7 +143,8 @@ static void j1939_sk_queue_drop_all(struct j1939_priv *priv,
+>  				 sk_session_queue_entry) {
+>  		list_del_init(&session->sk_session_queue_entry);
+>  		spin_lock_bh(&session->lock);
+> -		session->err = err;
+> +		if (session->state != J1939_SESSION_DONE || session->err)
+> +			session->err = err;
 
 [Severity: Medium]
-This is a pre-existing issue, but can a failed re-bind() leak the TX sessions
-queued on jsk->sk_session_queue?
+Can this replace the real abort reason of a session that had already failed
+before the netdev went down?
 
-On a re-bind, j1939_sk_bind() in net/can/j1939/socket.c first calls
-j1939_jsk_del(), which takes the socket off priv->j1939_socks and clears
-J1939_SOCK_BOUND. If j1939_local_ecu_get() then fails, for example with
--ENOMEM from the atomic allocation in j1939_ecu_create_locked(), the error
-path doesn't touch the queue:
+The commit message says:
 
-	ret = j1939_local_ecu_get(priv, jsk->addr.src_name, jsk->addr.sa);
-	if (ret) {
-		j1939_netdev_stop(priv);
-		jsk->priv = NULL;
-		synchronize_rcu();
-		j1939_priv_put(priv);
-		goto out_release_sock;
-	}
+    An aborted session still gets the new error, so netdev down reports
+    ENETDOWN.
 
-After that, neither cleanup path seems to reach the queued sessions:
+That fits sessions aborted by the netdev going down. The session->err test
+in j1939_sk_queue_drop_all() can't tell the ESHUTDOWN placeholder set by
+j1939_cancel_active_session() from an earlier, genuine abort reason.
 
-  - j1939_sk_release() only drops the queue for bound sockets, inside
-    if (jsk->state & J1939_SOCK_BOUND)
+For example, when a peer abort arrives, j1939_xtp_rx_abort_one() in
+net/can/j1939/transport.c does:
 
-  - j1939_sk_netdev_event_netdown() only visits sockets that are on
-    priv->j1939_socks
+	session->err = j1939_xtp_abort_to_errno(priv, abort);
+	...
+	next = j1939_session_deactivate(session);
 
-If the interface goes down before the sessions drain, and another socket
-keeps priv registered, are the queue references ever dropped? It looks like
-the sessions would leak together with their socket, priv and netdev
-references.
+abort_unlock:
+	spin_unlock_bh(&session->lock);
+	if (next)
+		j1939_sk_queue_activate_next(session);
+
+If NETDEV_DOWN runs j1939_sk_queue_drop_all() after the unlock and before
+j1939_sk_queue_activate_next(), the session is done with a non-zero err, so
+the mapped errno becomes ENETDOWN. This is the same window the patch closes
+for successful sessions. An interrupted j1939_sk_release() would replace the
+errno with ESHUTDOWN instead.
+
+A session in J1939_SESSION_WAITING_ABORT is also affected. After a protocol
+timeout it stays queued for J1939_XTP_ABORT_TIMEOUT_MS with EHOSTUNREACH in
+session->err. On NETDEV_DOWN, j1939_cancel_active_session() overwrites that
+first:
+
+		if (j1939_session_deactivate(session))
+			session->err = ESHUTDOWN;
+
+and j1939_sk_queue_drop_all() then turns it into ENETDOWN.
+
+Documentation/networking/j1939.rst describes session->err as "the specific
+reason for the abort" for J1939_EE_INFO_TX_ABORT. Should an existing abort
+reason be kept both here and in j1939_cancel_active_session()?
+
+[Severity: High]
+This is a pre-existing issue, but can this loop in j1939_sk_queue_drop_all()
+unlink a session that is still active and leave it with no timer running?
+
+j1939_netdev_notify() in net/can/j1939/main.c uses two separate steps, with
+no lock held across both:
+
+	case NETDEV_DOWN:
+		j1939_cancel_active_session(priv, NULL);
+		j1939_sk_netdev_event_netdown(priv);
+
+With session A finishing and a TP or ETP session B queued behind it on the
+same socket:
+
+CPU1
+j1939_xtp_rx_eoma_one()
+   A is deactivated, session->lock is dropped
+
+CPU0
+j1939_netdev_notify()
+   j1939_cancel_active_session()
+      finds nothing, A is off the active list and B is still new
+
+CPU1
+j1939_sk_queue_activate_next()
+   j1939_session_activate(B)
+   j1939_tp_schedule_txtimer(B)
+
+CPU0
+j1939_sk_netdev_event_netdown()
+   j1939_sk_queue_drop_all()
+      B is unlinked and gets ENETDOWN, but stays on active_session_list
+
+When the txtimer of B fires, can_send() returns -ENETDOWN.
+j1939_session_tx_rts() then returns before it starts the rxtimer:
+
+	ret = j1939_tp_tx_ctl(session, false, dat);
+	if (ret < 0)
+		return ret;
+
+j1939_tp_txtimer() only breaks out of the switch for -ENETDOWN, because it
+relies on j1939_cancel_active_session() for the cleanup. In this
+interleaving, that call has already run.
+
+Session B then keeps skb_pending non-zero, so close() blocks in
+j1939_sk_release():
+
+	if (wait_event_interruptible(jsk->waitq,
+				     !j1939_sock_pending_get(&jsk->sk))) {
+
+The leaked session also blocks new TP/ETP sends between the same addresses.
+This lasts until another NETDEV_DOWN or NETDEV_UNREGISTER event, or until a
+signal interrupts the release.
+
+If the interface comes back up before the txtimer fires, B can instead
+complete and still be reported as aborted with ENETDOWN. The new
+J1939_SESSION_DONE check doesn't cover that, because B was active when the
+queue was drained.
+
+Would it make sense to deactivate still-active sessions while draining the
+queue, or to cancel active sessions again after the queues are drained?
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but is ENETDOWN also expected for
+a simple (<= 8 byte) session that is waiting for its echo when the interface
+goes down?
+
+After a successful send, j1939_simple_txnext() in net/can/j1939/transport.c
+requests activation of the next session:
+
+	j1939_sk_errqueue(session, J1939_ERRQUEUE_TX_SCHED);
+	*next = true;
+
+j1939_tp_txtimer() then calls j1939_sk_queue_activate_next(), which unlinks
+the simple session from sk_session_queue. The session stays on the active
+list until the echo arrives.
+
+If NETDEV_DOWN comes before the echo, j1939_cancel_active_session() sets
+ESHUTDOWN. j1939_sk_queue_drop_all() is the only place that converts this to
+ENETDOWN, and it never visits the session. The sender gets a TX_ABORT with
+ee_errno set to ESHUTDOWN.
+
+The error code section of Documentation/networking/j1939.rst maps interface
+down to ENETDOWN. It says it lists all potential error codes, but ESHUTDOWN
+isn't there.
+
+Could the netdev down path report ENETDOWN for these sessions as well?
+
+[Severity: Medium]
+This is a pre-existing issue, but should all writers of session->err agree on
+its sign?
+
+j1939_sk_queue_drop_all(), j1939_cancel_active_session() and
+j1939_xtp_abort_to_errno() use positive values. These places store negative
+ones:
+
+net/can/j1939/transport.c:j1939_tp_rxtimer()
+	session->err = -ETIME;
+
+net/can/j1939/transport.c:j1939_tp_txtimer()
+	session->err = -ENETUNREACH;
+	...
+	session->err = ret;
+
+net/can/j1939/socket.c:j1939_sk_queue_activate_next_locked()
+	first->err = -EBUSY;
+
+__j1939_sk_errqueue() in net/can/j1939/socket.c copies the value unchanged
+into the __u32 uAPI field:
+
+	serr->ee.ee_errno = session->err;
+
+When a simple session gets no echo within the echo timeout, user space reads
+(__u32)-ETIME, and a check such as ee_errno == ETIME fails. The -ENETUNREACH
+and -EBUSY cases reach the same assignment.
+
+Can the sign be normalized, either in these writers or in
+__j1939_sk_errqueue()?
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but the documentation names the
+wrong field for the session->err value that is set here.
+
+Documentation/networking/j1939.rst says this for both J1939_EE_INFO_TX_ABORT
+and J1939_EE_INFO_RX_ABORT:
+
+    The corresponding error code is stored in ``serr->ee_data``
+
+and repeats it further down:
+
+    kernel sets ``serr->ee_data`` to the error stored in ``session->err``.
+
+__j1939_sk_errqueue() in net/can/j1939/socket.c stores the error in ee_errno
+for both abort types, and uses ee_data only for the session key:
+
+	serr->ee.ee_errno = session->err;
+	...
+	if (tsflags & SOF_TIMESTAMPING_OPT_ID)
+		serr->ee.ee_data = session->tskey;
+
+A program written from this text would read the session key, or zero, as the
+abort reason. Should these three places say serr->ee_errno instead?
+
+>  		spin_unlock_bh(&session->lock);
+>  		j1939_session_put(session);
+>  	}
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f%40pengutronix.de
