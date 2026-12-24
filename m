@@ -1,60 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109846;
-	b=O4/6DqM95CMrE61awJjdaMZtIwPQQCLssYfl/eMZo/2T7BsD6xE/HQYIoglHwNhcZfZP
-	 pn/gFvzRkd9olLTX4R2lG5rRylBME5HCJS9Vz7nAFKmd2r1mU9GvGMn9kLJ9jvDGUqOtb
-	 om3sKg6BHwIPmKsecCwWWLh++EtfSrKgMM+hDQ+AaMKFg7oxPIzYo/KUqeZnDS8c8RGtE
-	 cLGK6z3Wa3CFe+G92quJcGe8/vQk9qFBRupbhiRia+Ogwh3FsNSKXLKRG44OHX6NRegjf
-	 Uqi7iCNShF26a9I1i+Y+0yhTyxxpgeEyDb/rY490OiqviaOGqVXccMC/mGOIol1Pdqg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109846;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=udDz9nE2Y86Bpovq0j9KG2jDzk0VCUnJZzxaEXtZwCg=;
-	b=3yNfyCu/MF6Mv+HAgtiDivRNsGx3o7JIXfsx08hS6aJn2y4lGGA3ZbLbQiMdWtyA8nhX
-	 aWWT65+DYCulCKNW9yQuVLfDba/UJ6MbTngmW5QoB3jEPCzHGllBVnQ4Ks6MHssmLyuIN
-	 ryR7XBQ9nBgK1uGDkNo2/7mzDRmtxs2dtP/0BeLBoPJcP7aqOAyme8ZTbwyPAW5ZpPFhD
-	 360SEVuicRhfMF55gLiw2QcxfcKI/TR8Gzv4TE50kXSAHUB+1GfGBH8XYJWDLkf09+1Eg
-	 RbXRo4fFRV1a4sVM8W7cZAS72XSGkDRHJ8eDplMzegfZ/oVi4G/W1U84+nqxT/xaYgA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RagAC7bG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.166
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798114602;
+	b=yRf1BhWaPYdFM81DJq05Pu+Al8aM2Fky/y2O0z9HrP1VISpPG8Zc1aasRwNarH8JYtQI
+	 UVEnQDl6F9xEsYojoarmG6QXH19KXt+e+LEZVL4u7QfTrHy3B03qs4ZXWFpTb9PniWfhd
+	 SVD/kBTdzjmvnzS6Q25zZouLikuhVj6SQ2lQlCpCLPeWN+Fa1VyWEHKxIumqedKLw1VK3
+	 LZvyBtD5R1T3T3M0cBA4cB3iVRzoQDHByrGYZ5NEBbEHzDP+6k/Iyg6GbRTfCPVNAHQzE
+	 kytHaau4Vig5OxxAdVk3nsQvNKE8ODOwHSsxi8fKA2Zml8CIoiwGEGKQX3FXnPuWuww==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114602;
+	h=DMARC-Filter:X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:
+	 Received:Content-Type:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Transfer-Encoding;
+	bh=tp63oRMiiodL0Zr9+LGr+kJhJqSaUJ5X6xCiDzDQAow=;
+	b=BtH0Z7PJxQ9k6RbhL2WOUr/NegwddHOe8OXRBto9DyVJKEb92AsHOfxiIT7Au3dC7pes
+	 gdWa1W6CdQqmo5Krv9Bmx3z3+i2Al13x0a055GACZMbYG51OWP/aQXcEosLZTZvlYNmu7
+	 t0HVwZTr5NJJd4A6f8YfzO/EVoSRSxrpQ1ujd2bwRsQIbO2/SUTTD/IHmcElcQ0TLoUg4
+	 xLB8NhyLMLiMBvbn5kJ+4TjCZiEmnx4Gsm7W5FLaYR6Y+3/P/NrdB6n4zHesGFWKGorRt
+	 WWL8LkVgTs4GyN331TmoG+EsaDPL9hx9PBa/58ZCrjvu5XfgUip6gNrsLBBveODWjoQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=hartkopp.net;
+	spf=fail smtp.mailfrom=hartkopp.net;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=er8m3ncX;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=lXo0o778;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=81.169.146.166
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de [81.169.146.166])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7583606A320;
-	Thu, 24 Dec 2026 10:57:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FFA606A31A;
+	Thu, 24 Dec 2026 12:16:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87FFA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hartkopp.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=hartkopp.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RagAC7bG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEC4E1F000E4;
-	Thu, 24 Dec 2026 10:57:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109846;
-	bh=udDz9nE2Y86Bpovq0j9KG2jDzk0VCUnJZzxaEXtZwCg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=RagAC7bGSqp78gaSFFzHo3TwU+w3XmEHW47pCjntNnb3VxLqTG4EVODgyuChhpI5M
-	 OukbuTz1scuZ9pNPC+5p95pshc85iCpfigzC2lyhkDQf0vZz4Y7fY4WFkdNay2pvC9
-	 VoJg0TfHE4qjq3nN2FuaTGPxI4TwxQIQ0qX1yj4XAmhhIOju2/Wv3ev1yuV70+0rBG
-	 PRnRTR0ezojHoTJYW1tY8zzXdS4r02ZSPoS89tzZQUcUXn4PY2u8drkEvSjLrHg5wN
-	 tGpp36gh8iZDr8/ktlXFc3bPza/FgPj7TQEC4fMr8io7thFgcEEgEFsnaXeczzs/37
-	 md80SxVSPGkkg==
-Subject: Re: [PATCH can-next v2 14/14] selftests: can: test the J1939 transmit
- session queue
-From: netdev-bot+sashiko@kernel.org
-To: o.rempel@pengutronix.de
-Cc: mkl@pengutronix.de, socketcan@hartkopp.net, robin@protonic.nl,
- shuah@kernel.org, penguin-kernel@I-love.SAKURA.ne.jp,
- linux-can@vger.kernel.org, linux-kselftest@vger.kernel.org,
- kernel@pengutronix.de, kuba@kernel.org
-Date: Thu, 24 Dec 2026 10:57:25 +0000
-Message-ID: <179810984548.3130.2511105276113651623@kernel.org>
-In-Reply-To: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-14-e3a5f622780f@pengutronix.de>
-References: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-14-e3a5f622780f@pengutronix.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=er8m3ncX;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=lXo0o778
+ARC-Seal: i=1; a=rsa-sha256; t=1798114592; cv=none;
+    d=strato.com; s=strato-dkim-0002;
+    b=EkTZeR3J+267XkVXguUOzqOYOcN/qb/sSV3wWnZou1ReiYIv+3GUj1tC4kFioUpgwy
+    IArDuivj3wKD3tWw/TjWf5ACDAvyPpbSHVT0vqOY3V08GPr4ntUU+AW5hBlmRyr5Ab0t
+    yymA9Sev1716JjzHwuw5Pk4F31YnC9i364mnNyGLFxIjZOjoi0/VgldIxVu4mvietJGl
+    ldms1B1G5Q8UVOvBhjPKztYWzDEZ+/mPMQ9MFbOMJQDTPl6glOJF3qbfVtrL6CSJqc4l
+    nGN4/J0YF7HlubAxmKIDUdvfHyE5zQRWez0vqykMFKAcRloeX+jx3CBmqCW0FqtgInRX
+    W/hg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; t=1798114592;
+    s=strato-dkim-0002; d=strato.com;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=tp63oRMiiodL0Zr9+LGr+kJhJqSaUJ5X6xCiDzDQAow=;
+    b=nBDj5zBLHDaOCQMlaFxYglQRtb0SRvgVZIf8JEPqmIKIVtYZ9foM7mCAOQxXSyIQD+
+    nm403OzEzLnB0vJK80/7N57VszEiclW2XM8mjjm2kxWWrLfiANJtQEtDEEFd38UXt64v
+    /HCZlHe6Mrc59r2p+iJyxM8WM9V3e47kplEdLDLrHy9dqrCLZcG3YwgBkYJOLp0abXr2
+    7azywmPcxZBfXtB3f8QejFEgIKKfdDJZ+OjRelsZhPuhSwPVir47AUw+uYWUWQmYnh1S
+    b72XpKJUtKUkk1sppdGlgOEx9om7BU9YzOyxHbQhfBdzvoj6EBmvTXkMhPLvr8W5Z3VB
+    DTYw==
+ARC-Authentication-Results: i=1; strato.com;
+    arc=none;
+    dkim=none
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1798114592;
+    s=strato-dkim-0002; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=tp63oRMiiodL0Zr9+LGr+kJhJqSaUJ5X6xCiDzDQAow=;
+    b=er8m3ncX51jAgvEQCMyZZUdQb/73C9RuLoUCdkbl8PFG+Fmx8TssGRycfxIjSO0hIR
+    mSRSAelnMJSRQQTBCAswR8suAVAtq3WAaywca9P+8XUECHM30fg8SB82jbY3Pm7ylvY3
+    IU7Dw5yxegcKbc4xdxgCU3Kwc3UGM2WA2A+yMOPU/W5eTBnu/YVDBfLQzV5TVJr9Z7Li
+    BjK9htwAz1LuPN5HYvElscSjHNJSuNNRYW2LFV3ylTo0kT6t4xcQDYgWg8FNDO4/rM6a
+    MkNTbZZf56d2uj/7KF/GIk+Q5dx/XUnL6vhCDF8OnLUwwXytnTbTAol/KI3IQXuTYge2
+    bqyg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1798114592;
+    s=strato-dkim-0003; d=hartkopp.net;
+    h=In-Reply-To:From:References:Cc:To:Subject:Date:Message-ID:Cc:Date:
+    From:Subject:Sender;
+    bh=tp63oRMiiodL0Zr9+LGr+kJhJqSaUJ5X6xCiDzDQAow=;
+    b=lXo0o778AB6gNFSyQhsybR+nRMTAqY/FBHHX6gSuCzn4Abxan5Ba+Y9TEI6xehgAnv
+    ALqZHAXAaGoLszVQrGCQ==
+X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
+Received: from [IPV6:2a00:6020:4a38:6810::989]
+    by smtp.strato.de (RZmta 55.6.9 AUTH)
+    with ESMTPSA id K2124d2BOCGWBHV
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+	(Client did not present a certificate);
+    Thu, 24 Dec 2026 13:16:32 +0100 (CET)
+Content-Type: multipart/mixed; boundary="------------xeE3Cgixvmr8xKPIwS4zAVCi"
+Message-ID: <c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net>
+Date: Thu, 24 Dec 2026 13:16:26 +0100
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -64,480 +96,320 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 1 · Low: 5
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] tp_tx_queue_one_socket in
-  tools/testing/selftests/net/can/test_j1939_multi.c states that the…
-- [Low] The comment on recv_tx_rts_ok() in
-  tools/testing/selftests/net/can/test_j1939_multi.c says an earlier…
-- [Low] recv_tx_rts_ok() in
-  tools/testing/selftests/net/can/test_j1939_multi.c accepts a frame as…
-- [Low] tp_tx_two_sockets_parallel in
-  tools/testing/selftests/net/can/test_j1939_multi.c waits up to…
-- [Low] selftests: can: tp_tx_two_sockets_parallel() leaves SA_LOCAL2
-  session open
-- [Low] selftests: can: new TX helpers duplicate existing
-  test_j1939_multi.c helpers
-
---
-
-selftests: can: test the J1939 transmit session queue
-
-This commit adds three J1939 selftests for a message that is sent while a
-transmit session is still open. They cover two messages queued on one socket,
-two sockets with different source addresses, and two sockets with the same
-addresses, where the second send must fail with EBUSY.
-
-> diff --git a/tools/testing/selftests/net/can/test_j1939_multi.c b/tools/testing/selftests/net/can/test_j1939_multi.c
-> index 6b2a1532e822f..c54bece1a2d35 100644
-> --- a/tools/testing/selftests/net/can/test_j1939_multi.c
-> +++ b/tools/testing/selftests/net/can/test_j1939_multi.c
-
-[ ... ]
-
-> @@ -1380,6 +1384,207 @@ TEST_F(j1939_multi, etp_rx_dpo_offset_behind)
->  					     ABORT_REASON_BAD_EDPO_OFFSET));
->  }
->  
-
-[ ... ]
-
-> +/*
-> + * Wait up to timeout_ms for the TP.CM_RTS of a transmit session from sa to
-> + * the peer, and skip other TP control frames on the way. An earlier test
-> + * can leave a receive session behind, and its abort comes later.
-> + */
-
-[Severity: Low]
-Is skipping the late abort in recv_tx_rts_ok() (test_j1939_multi.c) enough to
-isolate these tests from a leftover receive session?
-
-The helper only hides the abort from the CAN_RAW peer. The kernel also
-receives the loopback of that frame, which goes from SA_LOCAL to SA_PEER with
-PGN_DATA. Since the new test has bound SA_LOCAL, the abort is applied to the
-new transmit session with the same addresses, type and PGN:
-
-j1939_tp_rxtimer()                      leftover receive session times out
-  j1939_session_cancel()                sends the abort
-
-j1939_tp_cmd_recv()                     loopback of the abort
-  j1939_xtp_rx_abort(priv, skb, true)
-    j1939_xtp_rx_abort_one()            matches the new transmit session
-      j1939_sk_queue_activate_next()
-
-In tp_tx_queue_one_socket this would end the first session and start the
-queued one. The first negative check would then fail with "RTS for the second
-message while the first session waits for its CTS", although the queue behaved
-correctly.
-
-In tp_tx_two_sockets_parallel and tp_tx_same_addresses_busy the first session
-would disappear, so the serve and ACK checks would fail.
-
-This needs an active TP receive session for PGN_DATA to be left over, for
-example when an earlier test stops at an ASSERT with its session open. The
-earlier tests that were checked do not leave one behind when they pass.
-
-Would a separate source address or PGN for these tests, or ending leftover
-sessions first, isolate them?
-
-> +static bool recv_tx_rts_ok(int raw, uint8_t sa, struct can_frame *frame,
-> +			   int timeout_ms)
-> +{
-
-[ ... ]
-
-> +		if (!recv_for_peer_ok(raw, J1939_PF(TP_CM), SA_PEER, sa, frame,
-> +				      left))
-> +			return false;
-> +		if (frame->data[J1939_CM_CMD_OFF] == TP_CMD_RTS)
-> +			return true;
-
-[Severity: Low]
-Should recv_tx_rts_ok() (test_j1939_multi.c) also check the frame length and
-the embedded PGN before it accepts the RTS?
-
-match_peer_dest() compares only the PF, destination and source fields of the
-CAN identifier, and this helper adds only the control byte. The existing
-recv_kernel_cm_ok() in the same file also checks:
-
-	return frame->len == CAN_MAX_DLEN &&
-	       get_le24(&frame->data[J1939_CM_PGN_OFF]) == PGN_DATA;
-
-In tp_tx_two_sockets_parallel this RTS is the only check on the second
-session, so an RTS from SA_LOCAL2 with a wrong length, PGN or size would still
-satisfy the test.
-
-tp_tx_to_raw already validates the contents of an RTS built by the same kernel
-function, so the gap is small. Could the helper keep skipping other control
-frames, but require CAN_MAX_DLEN and PGN_DATA on the RTS it accepts?
-
-> +	}
-> +}
-
-[ ... ]
-
-> +TEST_F(j1939_multi, tp_tx_queue_one_socket)
-> +{
-
-[ ... ]
-
-> +	EXPECT_FALSE(recv_tx_rts_ok(self->raw, SA_LOCAL, &frame,
-> +				    J1939_NEG_RECV_TIMEOUT_MS))
-> +		TH_LOG("RTS for the second message before the EOMA of the first");
-> +	ASSERT_TRUE(tp_tx_send_eoma_ok(self->raw));
-> +	ASSERT_TRUE(recv_tx_rts_ok(self->raw, SA_LOCAL, &frame,
-> +				   J1939_RECV_TIMEOUT_MS))
-> +		TH_LOG("no RTS for the second message");
-
-[Severity: Medium]
-Can tp_tx_queue_one_socket (test_j1939_multi.c) pass even if the kernel
-ignores the EOMA of the first session?
-
-The echo of the last DT frame arms a 1250 ms timer in j1939_xtp_rx_dat_one().
-After the silence check, about 950 ms of it remain when the EOMA is sent. If
-the EOMA had no effect, the timeout would start the queued session anyway:
-
-j1939_tp_rxtimer()
-  j1939_session_cancel(session, J1939_XTP_ABORT_TIMEOUT)
-
-j1939_xtp_rx_abort_one()                echo of the abort
-  j1939_sk_queue_activate_next()        next session starts 10 to 25 ms later
-
-The second RTS would then arrive about one second after the EOMA, inside the
-2000 ms of J1939_RECV_TIMEOUT_MS. recv_tx_rts_ok() skips the abort frame that
-would show the failure, so the ASSERT passes.
-
-The two sibling tests prove completion with errqueue_enable_ack_ok() and
-errqueue_read_ack_ok(), but this one does not.
-
-Could this test check the TX-completion ACK of the first message, fail on an
-abort from SA_LOCAL, or bound the RTS wait below the remaining session
-timeout?
-
-> +	EXPECT_TRUE(tp_tx_serve_ok(self->raw, second))
-> +		TH_LOG("the second message did not go out");
-> +}
-
-[ ... ]
-
-> +TEST_F(j1939_multi, tp_tx_two_sockets_parallel)
-> +{
-
-[ ... ]
-
-> +	ASSERT_TRUE(send_all_ok(other, payload, sizeof(payload)))
-> +		TH_LOG("send on the second socket failed");
-> +	EXPECT_TRUE(recv_tx_rts_ok(self->raw, SA_LOCAL2, &frame,
-> +				   J1939_RECV_TIMEOUT_MS))
-> +		TH_LOG("no RTS from the second socket while the first session runs");
-
-[Severity: Low]
-Does tp_tx_two_sockets_parallel (test_j1939_multi.c) leave the
-SA_LOCAL2 session open when it calls close(other)?
-
-The test receives the RTS of the second session, but then serves only
-the session from SA_LOCAL. The SA_LOCAL2 session never gets a CTS or an
-abort from the peer, so it still holds a pending skb on the socket and
-close(other) has to wait for the session timeout:
-
-j1939_sk_release()                  waits until skb_pending is 0
-
-j1939_tp_rxtimer()                  1250 ms timer expires
-  netdev_alert()                    "rx timeout, send abort"
-  j1939_session_cancel()            sends the abort
-
-j1939_xtp_rx_abort_one()            loopback of the abort
-  ...
-    __j1939_session_drop()
-      j1939_sock_pending_del()      close(other) can continue
-
-So every passing run stalls in close() for the rest of the 1250 ms and
-leaves a KERN_ALERT message in dmesg. That slows down the suite and can
-trip CI runners that watch the kernel log, although nothing is wrong.
-
-Other tests in this file abort their open session before cleanup. Could
-this one do the same for SA_LOCAL2, or serve that session to the end?
-Serving it would also show that the second session can complete, but
-tp_tx_serve_ok() and peer_send_cm_ok() only target SA_LOCAL, so they
-would need the destination address as an argument.
-
-[Severity: Low]
-Can this wait in tp_tx_two_sockets_parallel (test_j1939_multi.c) outlive the
-first session?
-
-The first session is still waiting for its CTS here. Its timer is armed with
-1250 ms in j1939_session_tx_rts(), and again in j1939_xtp_rx_rts() on the RTS
-echo:
-
-	j1939_tp_set_rxtimeout(session, 1250);
-
-The wait for the second RTS can take up to 2000 ms. If that RTS is missing,
-which is the regression this test looks for, the kernel aborts the first
-session in the meantime.
-
-As the check is an EXPECT, the test continues and also reports "the first
-message did not go out" and "no TX-completion ACK after the EOMA". That
-wrongly suggests that the first session broke as well.
-
-An RTS that arrives between about 1250 ms and 2000 ms would pass this check,
-but the first session would already be aborted.
-
-Would it make sense to bound this wait below TP_T3_MS, or to stop the test
-when the RTS is missing?
-
-> +
-> +	EXPECT_TRUE(tp_tx_serve_ok(self->raw, payload))
-> +		TH_LOG("the first message did not go out");
-> +	EXPECT_TRUE(errqueue_read_ack_ok(self->j1939))
-> +		TH_LOG("no TX-completion ACK after the EOMA");
-> +	close(other);
-> +}
-
-[ ... ]
-
-> @@ -1380,6 +1384,207 @@ TEST_F(j1939_multi, etp_rx_dpo_offset_behind)
->  					     ABORT_REASON_BAD_EDPO_OFFSET));
->  }
->  
-> +/*
-> + * Ask the TP transmit session from SA_LOCAL for all packets in one CTS and
-> + * check the DT frames against payload.
-> + */
-> +static bool tp_tx_serve_data_ok(int raw, const uint8_t *payload)
-> +{
-> +	unsigned int num_pkts = J1939_NUM_PKTS(TP_SIZE);
-> +	uint8_t dat[CAN_MAX_DLEN];
-> +	uint8_t rx_buf[TP_SIZE];
-> +
-> +	memset(rx_buf, 0, sizeof(rx_buf));
-> +
-> +	cm_dat_init(dat, TP_CMD_CTS);
-> +	dat[TP_CTS_PKTS_OFF] = num_pkts;
-> +	dat[TP_CTS_NEXT_OFF] = TP_FIRST_PKT;
-> +	if (!peer_send_cm_ok(raw, TP_CM, dat))
-> +		return false;
-> +
-> +	if (!recv_dt_block_ok(raw, TP_DT, rx_buf, sizeof(rx_buf), TP_BASE_PKT,
-> +			      num_pkts))
-> +		return false;
-> +
-> +	return memcmp(rx_buf, payload, sizeof(rx_buf)) == 0;
-> +}
-> +
-> +/* Complete the TP transmit session from SA_LOCAL with EOMA. */
-> +static bool tp_tx_send_eoma_ok(int raw)
-> +{
-> +	uint8_t dat[CAN_MAX_DLEN];
-> +
-> +	cm_dat_init(dat, TP_CMD_EOMA);
-> +	put_le16(&dat[TP_EOMA_SIZE_OFF], TP_SIZE);
-> +	dat[TP_EOMA_PKTS_OFF] = J1939_NUM_PKTS(TP_SIZE);
-> +	return peer_send_cm_ok(raw, TP_CM, dat);
-> +}
-> +
-> +/*
-> + * Serve a TP transmit session from SA_LOCAL whose RTS the peer has received:
-> + * ask for all packets in one CTS, check the DT frames against payload and
-> + * complete the session with EOMA.
-> + */
-> +static bool tp_tx_serve_ok(int raw, const uint8_t *payload)
-> +{
-> +	return tp_tx_serve_data_ok(raw, payload) && tp_tx_send_eoma_ok(raw);
-> +}
-> +
-> +/*
-> + * Open a J1939 socket bound to sa with no PGN and connect it to the peer.
-> + * Return the socket, or -1.
-> + */
-> +static int tx_open_connected(int ifindex, uint8_t sa)
-> +{
-> +	int s = j1939_open(ifindex, sa, J1939_NO_PGN);
-> +
-> +	if (s >= 0 && !j1939_connect_ok(s, ifindex, SA_PEER, PGN_DATA)) {
-> +		close(s);
-> +		return -1;
-> +	}
-> +	return s;
-> +}
-> +
-> +/*
-> + * Wait up to timeout_ms for the TP.CM_RTS of a transmit session from sa to
-> + * the peer, and skip other TP control frames on the way. An earlier test
-> + * can leave a receive session behind, and its abort comes later.
-> + */
-> +static bool recv_tx_rts_ok(int raw, uint8_t sa, struct can_frame *frame,
-> +			   int timeout_ms)
-> +{
-> +	struct timespec t0, now;
-> +	long left;
-> +
-> +	clock_gettime(CLOCK_MONOTONIC, &t0);
-> +	for (;;) {
-> +		clock_gettime(CLOCK_MONOTONIC, &now);
-> +		left = timeout_ms - timespec_diff_ms(&t0, &now);
-> +		if (left <= 0)
-> +			return false;
-> +		if (!recv_for_peer_ok(raw, J1939_PF(TP_CM), SA_PEER, sa, frame,
-> +				      left))
-> +			return false;
-> +		if (frame->data[J1939_CM_CMD_OFF] == TP_CMD_RTS)
-> +			return true;
-> +	}
-> +}
-> +
-> +/*
-> + * Open the fixture's J1939 socket on SA_LOCAL, send a TP message of
-> + * payload and wait for its RTS.
-> + */
-> +static bool tp_tx_start_ok(FIXTURE_DATA(j1939_multi) *self,
-> +			   const uint8_t *payload)
-> +{
-> +	struct can_frame frame;
-> +
-> +	self->j1939 = tx_open_connected(self->ifindex, SA_LOCAL);
-> +	if (self->j1939 < 0)
-> +		return false;
-> +
-> +	if (!send_all_ok(self->j1939, payload, TP_SIZE))
-> +		return false;
-> +
-> +	return recv_tx_rts_ok(self->raw, SA_LOCAL, &frame,
-> +			      J1939_RECV_TIMEOUT_MS);
-> +}
-> +
-> +/*
-> + * TP TX, two messages on one socket: the second one waits in the queue of
-> + * the socket. The kernel must not send its RTS while the first session
-> + * waits for its CTS or its EOMA, and must start it when the first session
-> + * is complete.
-> + */
-> +TEST_F(j1939_multi, tp_tx_queue_one_socket)
-> +{
-> +	uint8_t first[TP_SIZE], second[TP_SIZE];
-> +	struct can_frame frame;
-> +	size_t i;
-> +
-> +	fill_pattern(first, sizeof(first));
-> +	for (i = 0; i < sizeof(second); i++)
-> +		second[i] = ~first[i];
-> +
-> +	ASSERT_TRUE(tp_tx_start_ok(self, first));
-> +	ASSERT_TRUE(send_all_ok(self->j1939, second, sizeof(second)));
-> +
-> +	EXPECT_FALSE(recv_tx_rts_ok(self->raw, SA_LOCAL, &frame,
-> +				    J1939_NEG_RECV_TIMEOUT_MS))
-> +		TH_LOG("RTS for the second message while the first session waits for its CTS");
-> +
-> +	ASSERT_TRUE(tp_tx_serve_data_ok(self->raw, first))
-> +		TH_LOG("the first message did not go out");
-> +	EXPECT_FALSE(recv_tx_rts_ok(self->raw, SA_LOCAL, &frame,
-> +				    J1939_NEG_RECV_TIMEOUT_MS))
-> +		TH_LOG("RTS for the second message before the EOMA of the first");
-> +	ASSERT_TRUE(tp_tx_send_eoma_ok(self->raw));
-> +	ASSERT_TRUE(recv_tx_rts_ok(self->raw, SA_LOCAL, &frame,
-> +				   J1939_RECV_TIMEOUT_MS))
-> +		TH_LOG("no RTS for the second message");
-> +	EXPECT_TRUE(tp_tx_serve_ok(self->raw, second))
-> +		TH_LOG("the second message did not go out");
-> +}
-> +
-> +/*
-> + * TP TX, two sockets with different source addresses: while the session of
-> + * the first socket waits for its CTS, the second socket must start its own
-> + * session. The first session must then still complete.
-> + */
-> +TEST_F(j1939_multi, tp_tx_two_sockets_parallel)
-> +{
-> +	uint8_t payload[TP_SIZE];
-> +	struct can_frame frame;
-> +	int other;
-> +
-> +	fill_pattern(payload, sizeof(payload));
-> +	ASSERT_TRUE(tp_tx_start_ok(self, payload));
-> +	ASSERT_TRUE(errqueue_enable_ack_ok(self->j1939));
-> +
-> +	other = tx_open_connected(self->ifindex, SA_LOCAL2);
-> +	ASSERT_GE(other, 0);
-> +	ASSERT_TRUE(send_all_ok(other, payload, sizeof(payload)))
-> +		TH_LOG("send on the second socket failed");
-> +	EXPECT_TRUE(recv_tx_rts_ok(self->raw, SA_LOCAL2, &frame,
-> +				   J1939_RECV_TIMEOUT_MS))
-> +		TH_LOG("no RTS from the second socket while the first session runs");
-> +
-> +	EXPECT_TRUE(tp_tx_serve_ok(self->raw, payload))
-> +		TH_LOG("the first message did not go out");
-> +	EXPECT_TRUE(errqueue_read_ack_ok(self->j1939))
-> +		TH_LOG("no TX-completion ACK after the EOMA");
-> +	close(other);
-> +}
-> +
-> +/*
-> + * TP TX, two sockets with the same addresses: while the session of the
-> + * first socket runs, a send on the second socket must fail with EBUSY. The
-> + * first session must then still complete.
-> + */
-> +TEST_F(j1939_multi, tp_tx_same_addresses_busy)
-> +{
-> +	uint8_t payload[TP_SIZE];
-> +	ssize_t ret;
-> +	int other;
-> +
-> +	fill_pattern(payload, sizeof(payload));
-> +	ASSERT_TRUE(tp_tx_start_ok(self, payload));
-> +	ASSERT_TRUE(errqueue_enable_ack_ok(self->j1939));
-> +
-> +	other = tx_open_connected(self->ifindex, SA_LOCAL);
-> +	ASSERT_GE(other, 0);
-> +	ret = send(other, payload, sizeof(payload), 0);
-> +	EXPECT_EQ(ret, -1);
-> +	if (ret == -1)
-> +		EXPECT_EQ(errno, EBUSY);
-> +
-> +	EXPECT_TRUE(tp_tx_serve_ok(self->raw, payload))
-> +		TH_LOG("the first message did not go out");
-> +	EXPECT_TRUE(errqueue_read_ack_ok(self->j1939))
-> +		TH_LOG("no TX-completion ACK after the EOMA");
-> +	close(other);
-> +}
-> +
->  int main(int argc, char **argv)
->  {
->  	return j1939_test_main(argc, argv, J1939_NEEDS_RAW);
->
-
-[Severity: Low]
-Could tp_tx_start_ok() (test_j1939_multi.c) reuse the session start
-helpers that this file already has?
-
-tx_start_session_ok() and its wrapper tp_tx_start_session_ok() do the
-same steps: open self->j1939 on SA_LOCAL with J1939_NO_PGN, connect it
-to SA_PEER and PGN_DATA, call send_all_ok() and wait for the RTS on the
-raw socket with J1939_RECV_TIMEOUT_MS.
-
-The only functional difference seems to be that recv_tx_rts_ok() skips
-other TP control frames, while recv_kernel_cm_ok() does not. With two
-parallel paths, the older TX tests do not get this protection from a
-late abort, and the new tests lose the frame length and PGN_DATA checks
-of recv_kernel_cm_ok().
-
-tp_tx_serve_data_ok() and tp_tx_send_eoma_ok() have a similar overlap.
-They repeat the CTS, recv_dt_block_ok(), memcmp() and EOMA sequence that
-is still open-coded in tp_tx_to_raw().
-
-Would it work to extend recv_kernel_cm_ok() and tx_start_session_ok()
-with the source address and the skipping of unrelated control frames,
-and to convert tp_tx_to_raw() to the new serve helpers? Then all TX
-tests would share one set of helpers and the same checks.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f%40pengutronix.de
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH can 0/2] can: vxcan: fix can-gw routing across network
+ namespaces
+To: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>,
+ Marc Kleine-Budde <mkl@pengutronix.de>, Vincent Mailhol <mailhol@kernel.org>
+Cc: Shuah Khan <shuah@kernel.org>,
+ Luca Niederhauser <luca.niederhauser@joluna.ch>,
+ linux-kernel@vger.kernel.org, linux-can@vger.kernel.org,
+ linux-kselftest@vger.kernel.org
+References: <20261223182614.3041744-1-benjamin.aregger@kognetwork.ch>
+Content-Language: en-US
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+In-Reply-To: <20261223182614.3041744-1-benjamin.aregger@kognetwork.ch>
+Content-Transfer-Encoding: 7bit
+
+This is a multi-part message in MIME format.
+--------------xeE3Cgixvmr8xKPIwS4zAVCi
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+
+Hi Benjamin,
+
+On 23.12.26 19:26, Benjamin Aregger (HESS AG) wrote:
+
+> This is my first kernel submission, and it is AI assisted (details at
+> the end), so please tell me what I got wrong in the process. I found
+> the problem at work at HESS AG (Bellach, Switzerland).
+> 
+> The setup: a host has a CAN interface. Each container gets one end of a
+> vxcan pair in its network namespace. can-gw jobs on the host route the
+> frames between the CAN interface and the host end of each pair.
+
+thanks for tracking this down and for the detailed analysis and selftest!
+The can_iif fix makes sense to me. Some comments for v2:
+
+1. Hop counter within the same namespace
+
+To answer your question from the cover letter: yes, the hop counter should
+only be reset when the namespace changes. vxcan is intended to connect two
+different namespaces, and the reset was meant to provide a clean start in
+each namespace (see the Kconfig text). But nothing prevents having both ends
+in the same namespace, and then the unconditional reset defeats the max_hops
+protection, as your bus0 -> enda, endb -> enda example shows.
+
+Please move the hop counter reset into your new if statement. The 
+can_skb_uid
+reset can stay unconditional, as it is not related to the loop protection.
+
+This patch (against mainline, replacing your patch 1) works for me and also
+addresses the Sashiko review regarding the lockless accesses to the peer's
+network namespace and ifindex, by using dev_net_rcu() and READ_ONCE():
+
+diff --git a/drivers/net/can/vxcan.c b/drivers/net/can/vxcan.c
+index 51148a81d1d9..8475e283061a 100644
+--- a/drivers/net/can/vxcan.c
++++ b/drivers/net/can/vxcan.c
+@@ -75,15 +75,21 @@ static netdev_tx_t vxcan_xmit(struct sk_buff *oskb, 
+struct net_device *dev)
+  	if (!csx) {
+  		kfree_skb(skb);
+  		goto out_unlock;
+  	}
+
+-	/* reset CAN GW hop counter */
+-	csx->can_gw_hops = 0;
+-	/* start with new CAN skb UID in the other namespace */
++	/* start with a new CAN skb UID for the peer */
+  	csx->can_skb_uid = 0;
+
++	/* reset the hop counter and update the incoming interface only
++	 * when crossing network namespace boundaries
++	 */
++	if (!net_eq(dev_net_rcu(dev), dev_net_rcu(peer))) {
++		csx->can_gw_hops = 0;
++		csx->can_iif = READ_ONCE(peer->ifindex);
++	}
++
+  	skb->pkt_type   = PACKET_BROADCAST;
+  	skb->dev        = peer;
+  	skb->ip_summed  = CHECKSUM_UNNECESSARY;
+
+  	len = can_skb_get_data_len(skb);
+
+I tested it with the attached vxcan-gw-test.sh, which was created with
+Claude Opus 5.6. Results on a 7.4 kernel with max_hops=2:
+
+                                       expected  unpatched  can_iif only 
+  above
+   forward, same ifindex                     10          0            10 
+     10
+   forward, different ifindex                10         10            10 
+     10
+   no return to sender: forwarded            10         10            10 
+     10
+   no return to sender: returned              0         10             0 
+      0
+   fresh hop counter in other netns          10         10            10 
+     10
+   hop limit in same netns (1 frame)          1     738767        710475 
+      1
+
+The 'can_iif only' column still has the unconditional hop counter reset, so
+it is functionally the same as your v1. It fixes both cross-namespace
+problems, but a single frame still loops when both ends are in the same
+namespace. The large numbers are from about half a second, then the script
+sets the vxcan pair down.
+
+2. Commit message
+
+Please mention that hops are now counted across a vxcan pair when both ends
+are in the same namespace. The sentence about every crossing resetting the
+hop counter needs an update, too.
+
+Please also move the QEMU details and the list of tested versions below the
+'---' line. The backport hint for <= 6.19, the comment in the stable tag and
+a short AI tool note can stay in the commit message.
+
+3. Sashiko review
+
+The remaining race reported for patch 1 looks harmless to me from reading
+the code: the peer is closed before its namespace and ifindex are changed,
+and netif_rx() drops frames for a device that is not running. The
+synchronize_net() calls before and after the change make sure that no
+vxcan_xmit() with inconsistent values is still active when the peer is
+brought up again. So there is no need for an additional IFF_UP check.
+
+For patch 2 please have a look at the remarks, especially the late
+'trap cleanup EXIT'.
+
+4. Selftest
+
+The selftest is very welcome! If you like, you can also add a test for the
+hop limit with both vxcan ends in the same namespace. The endb -> enda job
+should handle exactly max_hops - 1 frames per frame sent on bus0. As the
+frame loops forever on an unfixed kernel, the test has to stop the loop
+afterwards. See test_same_ns_loop() in the attached script for an example.
+
+Best regards,
+Oliver
+
+> 
+> can-gw refuses to send a frame "back to the incoming interface". For
+> that it compares the interface index stored in the frame with the index
+> of the job's destination. vxcan hands a frame to its peer in another
+> namespace without touching that index, so an index of one namespace is
+> compared with an index of another:
+> 
+>   - Equal by chance: when the container's interface has the same index
+>     as the host's CAN interface, every frame the container sends is
+>     dropped, and no counter of the job shows it.
+>   - Not equal when it should be: the job from the CAN interface to the
+>     pair does not recognise a frame that came from that pair. With echo
+>     on the job towards the bus and can-gw loaded with max_hops of 2 or
+>     more, every container receives its own frames back.
+> 
+> Every kernel with vxcan has this, since v4.12.
+> 
+> Patch 1 sets the stored index to the peer's when a frame enters another
+> namespace. Its description has the reproducer, how the problem was
+> found and how the fix was tested. Kernels up to 6.19 need a variant of
+> it (skb_copy() in place of skb_clone()). I will send that one for the
+> stable lines when this patch fails to apply there.
+> 
+> Patch 2 adds a selftest that fails without patch 1. No selftest sends
+> frames over a vxcan pair yet; the thread "Advancing the testing for the
+> CAN subsystem" [1] named vcan, vxcan and the cangw netlink interface as
+> areas to cover. I found no earlier report of this problem in the
+> linux-can archive.
+> 
+> Oliver, one question on the same-namespace case. Patch 1 does nothing
+> when both ends of a pair are in one namespace, because the index is
+> valid there. In that case I noticed a loop that exists with and without
+> these patches: with one job bus0 -> enda and one job endb -> enda, where
+> enda and endb are the two ends of one pair, a single frame circulates
+> forever, because vxcan resets the hop counter on every crossing. Should
+> the hop counter also be reset only when the namespace changes? I can
+> send that as a follow-up.
+> 
+> All tests ran on my workstation in QEMU/KVM. The fix has not run in the
+> original setup with real CAN interfaces yet.
+> 
+> Checks:
+> 
+>   - vxcan.o builds without a warning with W=1 under allmodconfig and
+>     allyesconfig, and with sparse.
+>   - checkpatch --strict reports a Reported-by without a link on patch 1
+>     (the report is not public) and asks whether MAINTAINERS needs an
+>     update for the new files of patch 2 (the CAN entry already covers
+>     the directory).
+> 
+> About the AI assistance: the problem was found by people. I first ran
+> into the missing frames about a month ago. Now a colleague saw them
+> again on a running system, and together we narrowed it down to the
+> interface indexes. From there I used Claude Code (models Claude Fable
+> 5.2 and Claude Opus 5.6) as a tool: to trace the code path, and to
+> write the reproducer, the fix, the selftest and these texts under my
+> direction. I reviewed the fix and the test results, I understand the
+> change and I take responsibility for it.
+> 
+> [1] https://lore.kernel.org/linux-can/0feda774-853b-42c3-8bae-5d84f7881171@redhat.com/
+> 
+> Benjamin Aregger (HESS AG) (2):
+>    can: vxcan: vxcan_xmit(): set the incoming interface to the peer
+>    selftests: can: add a test for vxcan with can-gw across namespaces
+> 
+>   drivers/net/can/vxcan.c                       |   6 +
+>   tools/testing/selftests/net/can/.gitignore    |   1 +
+>   tools/testing/selftests/net/can/Makefile      |   1 +
+>   tools/testing/selftests/net/can/config        |   2 +
+>   .../testing/selftests/net/can/test_vxcan_gw.c | 284 ++++++++++++++++++
+>   .../selftests/net/can/test_vxcan_gw.sh        | 202 +++++++++++++
+>   6 files changed, 496 insertions(+)
+>   create mode 100644 tools/testing/selftests/net/can/test_vxcan_gw.c
+>   create mode 100755 tools/testing/selftests/net/can/test_vxcan_gw.sh
+> 
+> 
+> base-commit: c7e9456f54e0ca943a63b627386add955565b9fb
+
+--------------xeE3Cgixvmr8xKPIwS4zAVCi
+Content-Type: application/x-shellscript; name="vxcan-gw-test.sh"
+Content-Disposition: attachment; filename="vxcan-gw-test.sh"
+Content-Transfer-Encoding: base64
+
+IyEvYmluL2Jhc2gKIyBTUERYLUxpY2Vuc2UtSWRlbnRpZmllcjogR1BMLTIuMAojCiMgQ2hl
+Y2sgdnhjYW4gdG9nZXRoZXIgd2l0aCBjYW4tZ3cgYmVmb3JlL2FmdGVyIHRoZSB2eGNhbl94
+bWl0KCkgZml4OgojICAtIGNhbl9paWYgaXMgc2V0IHRvIHRoZSBwZWVyIHdoZW4gYSBmcmFt
+ZSBlbnRlcnMgYW5vdGhlciBuYW1lc3BhY2UKIyAgLSB0aGUgaG9wIGNvdW50ZXIgaXMgb25s
+eSByZXNldCB3aGVuIHRoZSBuYW1lc3BhY2UgY2hhbmdlcwojCiMgUnVuIGFzIHJvb3Qgb24g
+Ym90aCBrZXJuZWxzLiBOZWVkcyBpcCwgY2FuZ3cgYW5kIGNhbnNlbmQuCiMgQWxsIGludGVy
+ZmFjZXMgYW5kIGpvYnMgbGl2ZSBpbiB0d28gdGVtcG9yYXJ5IG5ldHdvcmsgbmFtZXNwYWNl
+cy4KIwojIFRoZSBleHBlY3RlZCByZXN1bHRzIGRlcGVuZCBvbiBtYXhfaG9wcyBvZiBjYW4t
+Z3cuIFVzZSBtYXhfaG9wcz0yIHRvIHJ1bgojIGFsbCB0ZXN0czsgdGhlIHNjcmlwdCBsb2Fk
+cyBjYW4tZ3cgdGhhdCB3YXkgd2hlbiBpdCBpcyBub3QgbG9hZGVkIHlldC4KCkdXPXZ4Z3ct
+JCQKQk9YPXZ4Ym94LSQkCklEWD0xMDAKRlJBTUVTPTEwClBBUkFNPS9zeXMvbW9kdWxlL2Nh
+bl9ndy9wYXJhbWV0ZXJzL21heF9ob3BzCkxPQURFRD0wCkZBSUxFRD0wCgpkaWUoKSAgeyBl
+Y2hvICJFUlJPUjogJCoiID4mMjsgZXhpdCAyOyB9CnNraXAoKSB7IGVjaG8gIlNLSVAgICQx
+ICgkMikiOyB9CgojIHJlc3VsdCBOQU1FIEVYUEVDVEVEIEFDVFVBTApyZXN1bHQoKQp7Cglp
+ZiBbICIkMiIgPSAiJDMiIF07IHRoZW4KCQllY2hvICJQQVNTICAkMSAoZ290ICQzKSIKCWVs
+c2UKCQllY2hvICJGQUlMICAkMSAoZXhwZWN0ZWQgJDIsIGdvdCAkMykiCgkJRkFJTEVEPSQo
+KEZBSUxFRCArIDEpKQoJZmkKfQoKZGVsX25zKCkKewoJaXAgbmV0bnMgZGVsICIkR1ciIDI+
+L2Rldi9udWxsCglpcCBuZXRucyBkZWwgIiRCT1giIDI+L2Rldi9udWxsCn0KCmNsZWFudXAo
+KQp7CglkZWxfbnMKCVsgIiRMT0FERUQiID0gMSBdICYmIG1vZHByb2JlIC1yIGNhbi1ndwp9
+CgpuZXdfbnMoKQp7CglkZWxfbnMKCWlwIG5ldG5zIGFkZCAiJEdXIiAmJiBpcCBuZXRucyBh
+ZGQgIiRCT1giIHx8IGRpZSAiY2Fubm90IGNyZWF0ZSBuZXRucyIKfQoKIyBhZGRfdmNhbiBO
+UyBOQU1FIFtpcCBsaW5rIG9wdGlvbnNdCmFkZF92Y2FuKCkKewoJbG9jYWwgbnM9JDEgbmFt
+ZT0kMgoJc2hpZnQgMgoJaXAgLW4gIiRucyIgbGluayBhZGQgbmFtZSAiJG5hbWUiICIkQCIg
+dHlwZSB2Y2FuICYmCgkJaXAgLW4gIiRucyIgbGluayBzZXQgIiRuYW1lIiB1cCB8fCBkaWUg
+ImNhbm5vdCBjcmVhdGUgJG5hbWUiCn0KCiMgYWRkX3BhaXIgTlMxIE5BTUUxIElOREVYMSBO
+UzIgTkFNRTIKYWRkX3BhaXIoKQp7CglpcCAtbiAiJDEiIGxpbmsgYWRkIG5hbWUgIiQyIiBp
+bmRleCAiJDMiIHR5cGUgdnhjYW4gXAoJCXBlZXIgbmFtZSAiJDUiIG5ldG5zICIkNCIgJiYK
+CQlpcCAtbiAiJDEiIGxpbmsgc2V0ICIkMiIgdXAgJiYKCQlpcCAtbiAiJDQiIGxpbmsgc2V0
+ICIkNSIgdXAgfHwgZGllICJjYW5ub3QgY3JlYXRlIHZ4Y2FuIHBhaXIiCn0KCiMgam9iIE5T
+IFNSQyBEU1QgW2Nhbmd3IG9wdGlvbnNdCmpvYigpCnsKCWxvY2FsIG5zPSQxIHNyYz0kMiBk
+c3Q9JDMKCXNoaWZ0IDMKCWlwIG5ldG5zIGV4ZWMgIiRucyIgY2FuZ3cgLUEgLXMgIiRzcmMi
+IC1kICIkZHN0IiAiJEAiIHx8CgkJZGllICJjYW5ub3QgYWRkIGpvYiAkc3JjIC0+ICRkc3Qi
+Cn0KCiMgaGFuZGxlZCBOUyBTUkMgRFNUOiBwcmludCB0aGUgaGFuZGxlZCBjb3VudGVyIG9m
+IGEgam9iCmhhbmRsZWQoKQp7CglpcCBuZXRucyBleGVjICIkMSIgY2FuZ3cgLUwgMj4vZGV2
+L251bGwgfAoJCWF3ayAtdiBzPSIkMiIgLXYgZD0iJDMiICckNCA9PSBzICYmICQ2ID09IGQg
+ewoJCQlmb3IgKGkgPSA3OyBpIDw9IE5GOyBpKyspCgkJCQlpZiAoJGkgPT0gImhhbmRsZWQi
+KSBwcmludCAkKGkgLSAxKSB9Jwp9CgojIHNlbmQgTlMgSUYgQ09VTlQsIHRoZW4gZ2l2ZSB0
+aGUgZnJhbWVzIHRpbWUgdG8gcGFzcyBhbGwgam9icwpzZW5kKCkKewoJbG9jYWwgaQoJZm9y
+ICgoaSA9IDA7IGkgPCAkMzsgaSsrKSk7IGRvCgkJaXAgbmV0bnMgZXhlYyAiJDEiIGNhbnNl
+bmQgIiQyIiAiMTIzIyQocHJpbnRmICUwMlggIiRpIikiIHx8CgkJCWRpZSAiY2Fuc2VuZCBv
+biAkMiBmYWlsZWQiCglkb25lCglzbGVlcCAwLjUKfQoKaWZpbmRleCgpIHsgaXAgLW4gIiQx
+IiAtbyBsaW5rIHNob3cgZGV2ICIkMiIgfCBjdXQgLWQ6IC1mMTsgfQoKIyBib3g6Y2FuMCA9
+PiBndzpwYWlyMCAtPiBndzpidXMwLCBPRkZTRVQgaXMgYWRkZWQgdG8gdGhlIGluZGV4IG9m
+IGNhbjAKdGVzdF9mb3J3YXJkKCkKewoJbG9jYWwgbmFtZT0kMSBvZmZzZXQ9JDIKCgluZXdf
+bnMKCWFkZF92Y2FuICIkR1ciIGJ1czAgaW5kZXggIiRJRFgiCglhZGRfcGFpciAiJEJPWCIg
+Y2FuMCAkKChJRFggKyBvZmZzZXQpKSAiJEdXIiBwYWlyMAoJZWNobyAiICAgICAgaWZpbmRl
+eDogYnVzMD0kKGlmaW5kZXggIiRHVyIgYnVzMCkiIFwKCSAgICAgImNhbjA9JChpZmluZGV4
+ICIkQk9YIiBjYW4wKSIKCWpvYiAiJEdXIiBwYWlyMCBidXMwCglzZW5kICIkQk9YIiBjYW4w
+ICIkRlJBTUVTIgoJcmVzdWx0ICIkbmFtZSIgIiRGUkFNRVMiICIkKGhhbmRsZWQgIiRHVyIg
+cGFpcjAgYnVzMCkiCn0KCiMgYm94OmNhbjAgPT4gZ3c6cGFpcjAgLT4gZ3c6YnVzMCAoZWNo
+bykgLT4gbXVzdCBub3QgZ28gYmFjayB0byBwYWlyMAp0ZXN0X3JldHVybigpCnsKCWxvY2Fs
+IG5hbWU9Im5vIHJldHVybiB0byBzZW5kZXIiCgoJaWYgWyAiJEhPUFMiIC1sdCAyIF07IHRo
+ZW4KCQlza2lwICIkbmFtZSIgIm5lZWRzIG1heF9ob3BzID49IDIiCgkJcmV0dXJuCglmaQoJ
+bmV3X25zCglhZGRfdmNhbiAiJEdXIiBidXMwIGluZGV4ICIkSURYIgoJYWRkX3BhaXIgIiRC
+T1giIGNhbjAgJCgoSURYICsgNTApKSAiJEdXIiBwYWlyMAoJam9iICIkR1ciIHBhaXIwIGJ1
+czAgLWUKCWpvYiAiJEdXIiBidXMwIHBhaXIwCglzZW5kICIkQk9YIiBjYW4wICIkRlJBTUVT
+IgoJcmVzdWx0ICIkbmFtZTogZm9yd2FyZGVkIHRvIHRoZSBidXMiICIkRlJBTUVTIiBcCgkJ
+IiQoaGFuZGxlZCAiJEdXIiBwYWlyMCBidXMwKSIKCXJlc3VsdCAiJG5hbWU6IHJldHVybmVk
+IGZyYW1lcyIgMCAiJChoYW5kbGVkICIkR1ciIGJ1czAgcGFpcjApIgp9CgojIFVzZSB1cCBh
+bGwgaG9wcyBpbiBndywgdGhlIGpvYiBpbiBib3ggb25seSB3b3JrcyB3aXRoIGEgZnJlc2gg
+aG9wIGNvdW50ZXIKdGVzdF9jcm9zc19uc19ob3BzKCkKewoJbG9jYWwgaSBzcmM9djAgZHN0
+CgoJbmV3X25zCglhZGRfcGFpciAiJEJPWCIgY2FuMCAkKChJRFggKyA1MCkpICIkR1ciIHBh
+aXIwCglhZGRfdmNhbiAiJEJPWCIgYnVzMQoJYWRkX3ZjYW4gIiRHVyIgdjAKCWZvciAoKGkg
+PSAxOyBpIDwgSE9QUzsgaSsrKSk7IGRvCgkJZHN0PXYkaQoJCWFkZF92Y2FuICIkR1ciICIk
+ZHN0IgoJCWpvYiAiJEdXIiAiJHNyYyIgIiRkc3QiIC1lCgkJc3JjPSRkc3QKCWRvbmUKCWpv
+YiAiJEdXIiAiJHNyYyIgcGFpcjAKCWpvYiAiJEJPWCIgY2FuMCBidXMxCglzZW5kICIkR1ci
+IHYwICIkRlJBTUVTIgoJcmVzdWx0ICJmcmVzaCBob3AgY291bnRlciBpbiBvdGhlciBuZXRu
+cyIgIiRGUkFNRVMiIFwKCQkiJChoYW5kbGVkICIkQk9YIiBjYW4wIGJ1czEpIgp9CgojIGJ1
+czAgLT4gZW5kYSA9PiBlbmRiIC0+IGVuZGEgPT4gZW5kYiAuLi4gaW4gb25lIG5hbWVzcGFj
+ZS4gQSBzaW5nbGUgZnJhbWUKIyBsb29wcyBmb3JldmVyIHdpdGhvdXQgdGhlIGZpeCwgc28g
+c3RvcCBpdCBieSBzZXR0aW5nIHRoZSBwYWlyIGRvd24uCnRlc3Rfc2FtZV9uc19sb29wKCkK
+ewoJbmV3X25zCglhZGRfdmNhbiAiJEdXIiBidXMwCglhZGRfcGFpciAiJEdXIiBlbmRhICIk
+SURYIiAiJEdXIiBlbmRiCglqb2IgIiRHVyIgYnVzMCBlbmRhCglqb2IgIiRHVyIgZW5kYiBl
+bmRhCglzZW5kICIkR1ciIGJ1czAgMQoJaXAgLW4gIiRHVyIgbGluayBzZXQgZW5kYSBkb3du
+CglpcCAtbiAiJEdXIiBsaW5rIHNldCBlbmRiIGRvd24KCXJlc3VsdCAiaG9wIGxpbWl0IGlu
+IHNhbWUgbmV0bnMgKDEgZnJhbWUpIiAkKChIT1BTIC0gMSkpIFwKCQkiJChoYW5kbGVkICIk
+R1ciIGVuZGIgZW5kYSkiCn0KClsgIiQoaWQgLXUpIiA9IDAgXSB8fCBkaWUgInBsZWFzZSBy
+dW4gYXMgcm9vdCIKZm9yIHRvb2wgaW4gaXAgY2FuZ3cgY2Fuc2VuZCBhd2s7IGRvCgljb21t
+YW5kIC12ICIkdG9vbCIgPi9kZXYvbnVsbCB8fCBkaWUgIiR0b29sIG5vdCBmb3VuZCIKZG9u
+ZQoKdHJhcCBjbGVhbnVwIEVYSVQKdHJhcCAnZXhpdCAxMzAnIElOVCBURVJNCgptb2Rwcm9i
+ZSAtcSB2Y2FuCm1vZHByb2JlIC1xIHZ4Y2FuCm1vZHByb2JlIC1xIGNhbi1yYXcKaWYgWyAh
+IC1kIC9zeXMvbW9kdWxlL2Nhbl9ndyBdOyB0aGVuCgltb2Rwcm9iZSBjYW4tZ3cgbWF4X2hv
+cHM9MiAmJiBMT0FERUQ9MQpmaQpbIC1yICIkUEFSQU0iIF0gfHwgZGllICJjYW4tZ3cgaXMg
+bm90IGF2YWlsYWJsZSIKSE9QUz0kKGNhdCAiJFBBUkFNIikKCmVjaG8gImtlcm5lbCAkKHVu
+YW1lIC1yKSwgY2FuLWd3IG1heF9ob3BzPSRIT1BTIgppZiBbICIkSE9QUyIgLWx0IDIgXTsg
+dGhlbgoJZWNobyAiRm9yIGFsbCB0ZXN0czogbW9kcHJvYmUgLXIgY2FuLWd3ICh0aGlzIHJl
+bW92ZXMgYWxsIGd3IGpvYnMhKSIgXAoJICAgICAiYW5kIHJ1biBhZ2FpbiIKZmkKZWNobwoK
+dGVzdF9mb3J3YXJkICJmb3J3YXJkLCBzYW1lIGlmaW5kZXgiIDAKdGVzdF9mb3J3YXJkICJm
+b3J3YXJkLCBkaWZmZXJlbnQgaWZpbmRleCIgNTAKdGVzdF9yZXR1cm4KdGVzdF9jcm9zc19u
+c19ob3BzCnRlc3Rfc2FtZV9uc19sb29wCgplY2hvCmlmIFsgIiRGQUlMRUQiID0gMCBdOyB0
+aGVuCgllY2hvICJhbGwgZXhlY3V0ZWQgdGVzdHMgcGFzc2VkIgoJZXhpdCAwCmZpCmVjaG8g
+IiRGQUlMRUQgY2hlY2socykgZmFpbGVkIgpleGl0IDEK
+
+--------------xeE3Cgixvmr8xKPIwS4zAVCi--
