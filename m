@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109844;
-	b=so2c5ZveDKcCJyD9AQ0qX7VzhgUaGE0/dDFj5zXo2Mu6AYaGivMsL7fvyZCNKWXPt8XC
-	 QYeVMrNh302mRl0RMDsrA4eUtMHIdR855yOlRef3VMCGH6g2Svo+WGftEMdF14ULuvx38
-	 xroiqXVv0TEC6VEGuVl4AK6zRyCjguxtlzYfzaBs7TAGFxYqhEHLXlOk/z2pbwnCcB1IL
-	 jZvVdHtFDutWjnVx/vjyFMyql/9a7oKUSr4NC+mCV/NbrnzRVyet1y+3qc7dzp/j8mUTn
-	 6UW23lzCGEE1yfijgDOn/UOJ4ByycPM+wtwiZvGt+w2RGRnkuP7pqn33BOeTcNaQjQg==
+	t=1798109845;
+	b=F7QyF4LKfEgN95X3TXFtUATxxwzA9/+cE03rV85FAzBXukFn3Lo8oiFobyXYqua/X8ea
+	 /tWTAhqoQGth/5dsigBKqiXiuFg4lGoMUjeH5Mn/ed9sqvWPLvM1I0wzcu8VHGTzLrEG2
+	 jA8iBEBafnr/zLvYiyO1rJLn8qq9jWwNlN/CO5S2/ZO49TxuEAc5YmlXLMAIXpBBoAP7u
+	 gzdmZCo6scz/OyCTcQWuYZIZ9JivJ9RPfPoz/YliMShayWnTObmMp41Y3lMPwBbjGCQyH
+	 B+bYRwTLgYnTQ17NpI6hFxGytT5QtFr374aBIRJscXQcF9DE6tKucwVECzVdUlGQqMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109844;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109845;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=cikQLznJ2wOXgFZP/j8WkaFdZkUl48FLMcu/QfcUndg=;
-	b=l3pvM8BMmKFwKcCUL1MjqiDUtvy4xkZPy5w7ZJLybdpXYqVYfGs7ZaWi8fXa8YcNf+fU
-	 iN21u6IiQNnWLI7mrnsRCdMljOs8vJlzTEeH3Ne3wNBYyQosM8LgcHGmPT2tm2EnWbgpB
-	 hMesmYpS9Z50BVQlO4y3icmAbZUb7kFtlcVg7fYbzWu7O5eSxUhRy8jxZJJM2VGC1LnNq
-	 2Mehp74zO/t6/AL32GH04edMvnbm3DUiMGsvcjE0SWMyu2h5k9p5GYJKzZ0D+ytvP0XDm
-	 BLFojaTWBV5iol01eul33L+y0cr1rl0w2Lhx+bwKsqt7njAqJXWiR8ybdBbr/86G8ZA==
+	bh=MwjIecZztey8Z4YVf1ZUiPiorBYmEjBhiueimVAX30E=;
+	b=gGEQlWJPQHUSp9zDoj9mmwfcjc/8B1fy7K/Y717qm5RvVMzkko1VrCj/H4PVGEA+S3HF
+	 RipY0nsNsu8bcCrODzGP5lhGfqa2yESoD4TRcfD9nR2nMo57btMurdKSEyYJ+QyqCYWUz
+	 O6U9q2zg3m5+ZoOCex5rWF7h5Tghrf8Y2WcgcOZ9gFb9/AHPyTknegpmhS67iQ1R6wjkp
+	 pwu4FQN9naJgBen7gzdl+GWGF6FjyEdw14P3mUZlWljzJZp8fSC8VaceGTUJwyEqLCPqh
+	 bSmVq/KIdxA/EMe/f8VbPiGkLiogDzG2WhnYCkZ3CwjhpBpFdf2XB6Qt4TqCbpI8JSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2IqGlj4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceHTspOu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9123E606A321;
-	Thu, 24 Dec 2026 10:57:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7078C606A33B;
+	Thu, 24 Dec 2026 10:57:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D2IqGlj4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7E971F000DA;
-	Thu, 24 Dec 2026 10:57:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ceHTspOu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB44A1F008B4;
+	Thu, 24 Dec 2026 10:57:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109844;
-	bh=cikQLznJ2wOXgFZP/j8WkaFdZkUl48FLMcu/QfcUndg=;
+	s=k20260515; t=1798109845;
+	bh=MwjIecZztey8Z4YVf1ZUiPiorBYmEjBhiueimVAX30E=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=D2IqGlj4B3gQ5zf+ZLDIldfj6ChqMmC0j0G2PCqihqo//IqgHgeK2cIAu3YtuMZMO
-	 94Yka6Zk2+ViPsjLCbupxSSOSr28Rxvgx+5Cy/IZCU8ce9cloAGy+6zzmg+PqdVzIN
-	 21MJHPySaST5QN3Ck7ckRNakP0JrvdHmQFCWkvMtTDOX/t4p6shrsD8qYLy0bIHWRu
-	 f2Fef9HEZQl3w6i/r22l0E49yLwkJP7N89VsJ8DabuCZ9llKVLJ+v+ZltI7ifV5glq
-	 MWZ7OYKzHvmJnwAc0WoQiijcGRBvkwNsb14sFxAx3LFW18BaVVR2SQZCcOXQ55I24D
-	 CfeRCwXOV+gqw==
-Subject: Re: [PATCH can-next v2 11/14] selftests: can: test bad and late
- frames in J1939 receive sessions
+	b=ceHTspOu7D/kcgmxKTQrWQy810+zIFAyD5G9yA0Y3XXaDrvagddjsYBbydiSDlaL/
+	 ivug9a9cqM4DCgoA0NA+aTeT3dFBogbQXJvzA135e7IhrJ45RZnHmXk4sU/72jiJdJ
+	 rxq+nXTUfNIAUecmhy2HR+flgG9ieFIgvZu6YlER6oRd9skKe+oeoVX3tsSNp/cJi5
+	 q02fLb+xFE645aI1iUNFh4wRvSs3ePLKn87Z2HpScKshwR6i5DrFKqf9w4hdBwOu8H
+	 r/tB6CkNDBNiup4lSP0omHCXGsSDpgv0XE/Ljh41QZh996kxT8kRSNrvBs1ec0GPHr
+	 KmGe4SdLNSggg==
+Subject: Re: [PATCH can-next v2 13/14] selftests: can: test packet counts and
+ DPO offsets in J1939 receive
 From: netdev-bot+sashiko@kernel.org
 To: o.rempel@pengutronix.de
 Cc: mkl@pengutronix.de, socketcan@hartkopp.net, robin@protonic.nl,
  shuah@kernel.org, penguin-kernel@I-love.SAKURA.ne.jp,
  linux-can@vger.kernel.org, linux-kselftest@vger.kernel.org,
  kernel@pengutronix.de, kuba@kernel.org
-Date: Thu, 24 Dec 2026 10:57:23 +0000
-Message-ID: <179810984332.3130.4126701382037727483@kernel.org>
-In-Reply-To: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-11-e3a5f622780f@pengutronix.de>
-References: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-11-e3a5f622780f@pengutronix.de>
+Date: Thu, 24 Dec 2026 10:57:24 +0000
+Message-ID: <179810984441.3130.17359845106408755479@kernel.org>
+In-Reply-To: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-13-e3a5f622780f@pengutronix.de>
+References: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-13-e3a5f622780f@pengutronix.de>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +65,10 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 5
+Critical: 0 · High: 0 · Medium: 2 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,261 +76,233 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] tp_rx_data_after_abort
-  (tools/testing/selftests/net/can/test_j1939_multi.c) does not detect a…
-- [Low] tp_rx_bad_dt_after_abort, etp_rx_bad_dpo_after_abort and
-  tp_rx_data_after_abort…
-- [Low] tp_rx_bad_dt_after_abort, etp_rx_bad_dpo_after_abort and
-  tp_rx_data_after_abort…
-- [Low] tp_rx_data_after_abort
-  (tools/testing/selftests/net/can/test_j1939_multi.c) checks that the…
-- [Low] The new receive tests in
-  tools/testing/selftests/net/can/test_j1939_multi.c end the kernel's…
-- [Low] selftests: can: unsynchronized send_abort_ok() races with socket
-  close
+- [Medium] tp_rx_rts_short_total and tp_rx_rts_zero_total_eoma in
+  tools/testing/selftests/net/can/test_j1939_multi.c are introduced as…
+- [Medium] etp_rx_foreign_dpo_after_abort in
+  tools/testing/selftests/net/can/test_j1939_multi.c must deliver the…
+- [Low] selftests: can: missing frame length check in
+  etp_rx_foreign_dpo_after_abort()
+- [Low] selftests: can: duplicate ETP DPO and abort helpers in
+  test_j1939_multi.c
 
 --
 
-selftests: can: test bad and late frames in J1939 receive sessions
+selftests: can: test packet counts and DPO offsets in J1939 receive
 
-This commit adds J1939 selftests in which a CAN_RAW peer sends frames that
-the kernel must reject or ignore in a receive session. They cover a bad ETP
-DPO offset, an EOMA without data, and bad or late frames that arrive after
-the kernel has aborted the session.
+This commit adds J1939 receive tests in which the CAN_RAW peer sends a
+TP.CM_RTS or ETP.CM_DPO that the kernel must reject. They cover an RTS whose
+packet count does not fit its size, a DPO for another PGN while an aborted
+session is held, and DPO offsets that are too far ahead or behind.
 
 > diff --git a/tools/testing/selftests/net/can/test_j1939_multi.c b/tools/testing/selftests/net/can/test_j1939_multi.c
-> index ad1085472cbbd..979d66a772596 100644
+> index 0e4e1bf766dda..6b2a1532e822f 100644
 > --- a/tools/testing/selftests/net/can/test_j1939_multi.c
 > +++ b/tools/testing/selftests/net/can/test_j1939_multi.c
 
 [ ... ]
 
-> @@ -958,6 +979,197 @@ TEST_F(j1939_multi, tp_rx_abort_from_raw)
+> @@ -1209,6 +1219,167 @@ TEST_F(j1939_multi, tp_rx_data_after_abort)
+>  		TH_LOG("the socket got the aborted message");
+>  }
+>  
 
 [ ... ]
 
-> +TEST_F(j1939_multi, etp_rx_eoma_without_data)
+> +TEST_F(j1939_multi, tp_rx_rts_short_total)
 > +{
 
 [ ... ]
 
-> +	EXPECT_TRUE(recv_none_ok(self->j1939))
-> +		TH_LOG("socket got a message although no data arrived");
+> +	ASSERT_TRUE(send_tp_rts_ok(self->raw, PRIO, PGN_DATA, SA_LOCAL, SA_PEER,
+> +				   TP_SIZE, TP_RTS_MIN_PKTS, TP_CTS_ALL));
+> +	if (recv_kernel_cm_ok(self->raw, TP_CM, TP_CMD_CTS, &frame,
+> +			      J1939_RECV_TIMEOUT_MS))
+> +		ASSERT_TRUE(send_tp_dt_burst_ok(self->raw, SA_LOCAL, SA_PEER,
+> +						TP_FIRST_PKT,
+> +						frame.data[TP_CTS_PKTS_OFF],
+> +						payload, sizeof(payload)));
 > +
-> +	/*
-> +	 * End the open session, so that its timeout abort does not reach the
-> +	 * next test.
-> +	 */
-> +	ASSERT_TRUE(send_abort_ok(self->raw, ETP_CM, ABORT_REASON_BUSY));
+> +	EXPECT_TRUE(recv_none_ok(self->j1939))
+> +		TH_LOG("socket got a %d byte message from %d packets",
+> +		       TP_SIZE, TP_RTS_MIN_PKTS);
 > +}
 
-[Severity: Low]
-Is this abort guaranteed to reach the J1939 stack before the teardown of
-etp_rx_eoma_without_data (test_j1939_multi.c) closes the J1939 socket?
-
-send_abort_ok() only does a write() on the raw socket. The frame then
-passes through netif_rx(), can-gw and a second netif_rx() on CANIF
-before j1939_can_recv() sees it. If NET_RX_SOFTIRQ is deferred, for
-example to ksoftirqd or on PREEMPT_RT, write() can return before that.
-RPS on CANIF can have the same effect, as j1939_lib.sh turns it off only
-on CANIF_RAW.
-
-FIXTURE_TEARDOWN(j1939_multi) closes self->j1939 right after the test
-body returns:
-
-j1939_sk_release()
-   j1939_local_ecu_put()
-      SA_LOCAL is no longer a local address
-   j1939_netdev_stop()
-      __j1939_rx_release()
-         j1939_can_rx_unregister()
-
-Nothing in this path cancels an active receive session. The wait in
-j1939_sk_release() does not help either, because a receive session has
-no session->sk.
-
-If close() wins the race, the peer abort is dropped and the session
-stays active. j1939_tp_rxtimer() then sends its timeout abort up to
-1250 ms after the CTS, which is what the comment above this line wants
-to prevent. In a following test, recv_kernel_cm_ok() can fail on the
-unexpected command byte, or a check that expects no TP.CM frame can see
-this abort. The result would be a rare failure in an unrelated test.
-
-tp_rx_bad_dt_after_abort and etp_rx_bad_dpo_after_abort end in the same
-way.
-
-Could these tests wait until the kernel has processed the abort before
-the socket is closed? One option may be to enable SO_J1939_ERRQUEUE with
-SOF_TIMESTAMPING_RX_SOFTWARE and wait for J1939_ERRQUEUE_RX_ABORT. If
-the abort moves into the fixture teardown, it would need the same wait
-before close().
-
-[Severity: Low]
-Should this cleanup live in FIXTURE_TEARDOWN(j1939_multi) in
-test_j1939_multi.c instead of at the end of the test body?
-
-If an ASSERT fails after the RTS was sent, send_abort_ok() is skipped and
-the teardown only closes the sockets:
-
-FIXTURE_TEARDOWN(j1939_multi)
-{
-	if (self->j1939 >= 0)
-		close(self->j1939);
-	if (self->raw >= 0)
-		close(self->raw);
-}
-
-Closing the sockets does not end an active receive session, so
-j1939_tp_rxtimer() can still send its timeout abort up to 1250 ms later. A
-following test can then receive that abort on its raw socket.
-
-For example, tp_rx_start_session_ok() returns false at once when the CTS
-asks for an unexpected packet count. The ASSERT_TRUE() in the caller then
-leaves the test with the session still active.
-
-The same pattern is used in tp_rx_bad_dt_after_abort and
-etp_rx_bad_dpo_after_abort. Would sending the TP and ETP aborts from the
-teardown cover both the success and the failure paths?
-
 [ ... ]
 
-> +TEST_F(j1939_multi, tp_rx_bad_dt_after_abort)
+> +TEST_F(j1939_multi, tp_rx_rts_zero_total_eoma)
 > +{
 
 [ ... ]
 
-> +	/* a DT whose sequence number is past the last packet */
-> +	dat[J1939_DT_SEQ_OFF] = J1939_NUM_PKTS(TP_SIZE) + 1;
-> +	ASSERT_TRUE(send_raw8_ok(self->raw, PRIO, TP_DT, SA_LOCAL, SA_PEER,
-> +				 dat));
-> +	ASSERT_TRUE(recv_kernel_cm_ok(self->raw, TP_CM, TP_CMD_ABORT, &frame,
-> +				      J1939_RECV_TIMEOUT_MS))
-> +		TH_LOG("no abort from the kernel after the bad DT");
-
-[Severity: Low]
-Can this assertion in tp_rx_bad_dt_after_abort (test_j1939_multi.c) pass
-when the kernel did not reject the bad DT?
-
-recv_kernel_cm_ok() checks the control byte, the frame length and the PGN,
-but not frame.data[TP_ABORT_REASON_OFF]. J1939_RECV_TIMEOUT_MS is 2000 ms,
-which is longer than the kernel's own receive timeouts:
-
-  - 1250 ms after the CTS, armed in j1939_session_tx_cts()
-  - 750 ms after an accepted DPO, armed in j1939_xtp_rx_dpo_one()
-
-If the kernel silently ignored the bad DT, j1939_tp_rxtimer() would still
-send an abort with reason 3 (timeout) inside that window, and the assertion
-would pass.
-
-The same applies to the first abort check in etp_rx_bad_dpo_after_abort and
-in tp_rx_data_after_abort. For ETP, etp_rx_dpo_offset_too_big already checks
-for reason 12, but no test in this file checks that the bad TP DT itself
-caused the abort.
-
-Could the TP tests check that the reason is not ABORT_REASON_TIMEOUT, and
-the ETP test expect ABORT_REASON_BAD_EDPO_OFFSET?
-
+> +	ASSERT_TRUE(send_tp_rts_ok(self->raw, PRIO, PGN_DATA, SA_LOCAL, SA_PEER,
+> +				   TP_SIZE, 0, TP_CTS_ALL));
 > +
-> +	/* the same DT again, while the kernel holds the aborted session */
-> +	ASSERT_TRUE(send_raw8_ok(self->raw, PRIO, TP_DT, SA_LOCAL, SA_PEER,
-> +				 dat));
-
-[Severity: Low]
-What ensures that the kernel still holds the aborted session when this
-second DT is sent in tp_rx_bad_dt_after_abort (test_j1939_multi.c)?
-
-j1939_session_cancel() arms the hold timer before it sends the abort:
-
-	j1939_tp_set_rxtimeout(session, J1939_XTP_ABORT_TIMEOUT_MS);
-	__j1939_session_cancel(session, err);
-
-J1939_XTP_ABORT_TIMEOUT_MS is 500. If the test process is delayed for longer
-than that between the abort and this send, j1939_tp_rxtimer() has already
-deactivated the session.
-
-The DT is then dropped because no session exists, the new RTS works as
-usual, and all assertions pass without testing the aborted-session state.
-
-The second DPO in etp_rx_bad_dpo_after_abort and the DT burst in
-tp_rx_data_after_abort rely on the same timing.
-
-Would it make sense to take a CLOCK_MONOTONIC timestamp before the first bad
-frame, and retry or skip if the follow-up was sent too late?
-
-[ ... ]
-
-> +TEST_F(j1939_multi, tp_rx_data_after_abort)
-> +{
-
-[ ... ]
-
-> +	/* every packet of the message, while the kernel holds the session */
-> +	ASSERT_TRUE(send_tp_dt_burst_ok(self->raw, SA_LOCAL, SA_PEER,
-> +					TP_FIRST_PKT, num_pkts, payload,
-> +					sizeof(payload)));
+> +	cm_dat_init(dat, TP_CMD_EOMA);
+> +	put_le16(&dat[TP_EOMA_SIZE_OFF], TP_SIZE);
+> +	dat[TP_EOMA_PKTS_OFF] = 0;
+> +	ASSERT_TRUE(send_cm_frame_ok(self->raw, PRIO, TP_CM, SA_PEER, SA_LOCAL,
+> +				     dat, PGN_DATA));
 > +
-> +	EXPECT_FALSE(recv_for_peer_ok(self->raw, J1939_PF(TP_CM), SA_PEER,
-> +				      SA_LOCAL, &frame,
-> +				      J1939_NEG_RECV_TIMEOUT_MS))
-> +		TH_LOG("the kernel sent a frame for the aborted session");
-
-[Severity: Low]
-Could a socket error be counted as silence by this EXPECT_FALSE() in
-tp_rx_data_after_abort (test_j1939_multi.c)?
-
-recv_for_peer_ok() returns the result of recv_match_ok() in j1939_helpers.c,
-which is false for a timeout but also for a poll() or recv() failure:
-
-		if (poll(&pfd, 1, remaining) <= 0)
-			return false;
-		if (recv(raw, frame, sizeof(*frame), 0) < 0)
-			return false;
-
-If the peer interface goes down after the DT burst, raw_notify() sets
-ENETDOWN on the CAN_RAW socket. The wait then ends at once and the check
-passes.
-
-recv_none_ok() accepts only a real poll() timeout. Can this check make the
-same distinction?
-
 > +	EXPECT_TRUE(recv_none_ok(self->j1939))
-> +		TH_LOG("the socket got the aborted message");
+> +		TH_LOG("socket got a message although no data arrived");
 > +}
 
 [Severity: Medium]
-Would tp_rx_data_after_abort (test_j1939_multi.c) notice a kernel that
-accepts DT frames for an aborted session?
+Do tp_rx_rts_short_total and tp_rx_rts_zero_total_eoma in
+test_j1939_multi.c verify that the kernel rejects the RTS? The commit message
+describes these as frames "the kernel must reject", but both tests only
+assert that the J1939 socket stays silent for 300 ms in recv_none_ok().
 
->From reading the code, the test still passes if this check is removed from
-j1939_xtp_rx_dat_one() in net/can/j1939/transport.c:
+It looks like both would still pass if this check were removed:
 
-	if (j1939_session_aborted(session))
-		goto out_unlock;
+net/can/j1939/transport.c:j1939_xtp_rx_rts_session_new() {
+    ...
+		else if (dat[3] != (len + 6) / 7)
+			abort = J1939_XTP_ABORT_OTHER;
+    ...
+	session->pkt.total = (len + 6) / 7;
+	session->pkt.block = 0xff;
+	if (skcb.addr.type != J1939_ETP)
+		session->pkt.block = min(dat[3], dat[4]);
+    ...
+}
 
-The sequence would then be:
+The total always comes from the message size, so without the check:
 
-j1939_xtp_rx_dat_one()
-   copies the whole burst into the aborted session
-   j1939_session_txtimer_start(session, 0)
+- tp_rx_rts_short_total gets pkt.total = 43 and pkt.block = 2. The CTS asks
+  for 2 packets, the test sends 2, and the session stays incomplete.
 
-j1939_tp_txtimer()
-   j1939_session_aborted(session) is true
-   goto out_unlock, no EOMA is sent
+- tp_rx_rts_zero_total_eoma gets pkt.total = 43 and pkt.block = 0. The EOMA
+  is ignored in j1939_xtp_rx_eoma_one() because pkt.rx < pkt.total.
 
-Without an EOMA there is no TP.CM frame and no delivery, and those are the
-only two things the test checks.
+The tests would also pass if the kernel ignored the RTS or sent the wrong
+abort reason. In tp_rx_rts_short_total, anything other than a CTS just skips
+the DT burst, and tp_rx_rts_zero_total_eoma never reads the raw socket.
 
-tp_rx_bad_dt_after_abort and etp_rx_bad_dpo_after_abort do not seem to depend
-on the per-handler checks either. A second bad DT or DPO would only reach
-j1939_session_cancel(), which leaves the timers alone and sends nothing when
-the session is no longer active.
+That seems to leave the abort added by "can: j1939: transport: abort a TP
+receive session with a wrong packet count" untested.
 
-So the DT and DPO handler checks added by commit 5a28a23bd0e2 ("can: j1939:
-transport: ignore frames for an aborted session") appear to be untested.
+Could both tests require a TP_CMD_ABORT on TP_CM for PGN_DATA with reason 250
+after the bad RTS, and keep the no-delivery check as well?
 
-Could a test send an EOMA with a local source address after the burst, or
-send the remaining DT frames of a BAM session that timed out? Those are the
-failures which that commit describes.
+[ ... ]
+
+> +TEST_F(j1939_multi, etp_rx_foreign_dpo_after_abort)
+> +{
+> +	struct can_frame frame;
+> +	bool got_abort;
+> +
+> +	ASSERT_TRUE(etp_rx_start_session_ok(&self->j1939, self->raw,
+> +					    self->ifindex, &frame));
+> +
+> +	ASSERT_TRUE(send_dpo_past_end_ok(self->raw));
+> +	ASSERT_TRUE(recv_kernel_cm_ok(self->raw, ETP_CM, TP_CMD_ABORT, &frame,
+> +				      J1939_RECV_TIMEOUT_MS))
+> +		TH_LOG("no ETP abort from the kernel after the bad DPO");
+> +
+> +	ASSERT_TRUE(send_etp_dpo_ok(self->raw, PGN_FOREIGN, 1, 0));
+
+[Severity: Low]
+This isn't a bug, but could the existing code in test_j1939_multi.c use
+send_etp_dpo_ok() and recv_etp_abort_reason_ok() too, instead of keeping
+its own copies?
+
+The ETP.CM_DPO frame is already built by hand in two places earlier in
+this file:
+
+- etp_rx_serve_cts_ok(), which is equivalent to
+  send_etp_dpo_ok(raw, PGN_DATA, cts_pkts, next - 1)
+
+- send_dpo_past_end_ok(), which is equivalent to
+  send_etp_dpo_ok(raw, PGN_DATA, 1, J1939_NUM_PKTS(ETP_SIZE))
+
+Both send through peer_send_cm_ok(), which ends up in the same
+send_cm_frame_ok() call with PGN_DATA.
+
+Similarly, etp_rx_dpo_offset_too_big() open-codes the abort reception
+and the ABORT_REASON_BAD_EDPO_OFFSET check that
+recv_etp_abort_reason_ok() now provides.
+
+That leaves three copies of the DPO construction and two of the abort
+reason check, so a later change to the frame layout or to the error
+reporting has to be made in each of them.
+
+Would it work to define send_etp_dpo_ok() above etp_rx_serve_cts_ok()
+and recv_etp_abort_reason_ok() above etp_rx_dpo_offset_too_big(), and
+convert those callers?
+
+[Severity: Medium]
+Can etp_rx_foreign_dpo_after_abort in test_j1939_multi.c fail on a correct
+kernel if the test process is delayed here?
+
+The PGN_FOREIGN DPO has to arrive while the aborted session is still held.
+That hold lasts 500 ms and starts before the first abort is sent:
+
+net/can/j1939/transport.c:j1939_session_cancel() {
+    ...
+		j1939_tp_set_rxtimeout(session, J1939_XTP_ABORT_TIMEOUT_MS);
+		__j1939_session_cancel(session, err);
+    ...
+}
+
+The test then has to wake up, receive that abort and send the second DPO
+within the same 500 ms, but the elapsed time is not bounded or checked.
+
+If it takes longer, for example on a loaded host or a slow VM:
+
+j1939_tp_rxtimer()
+    session->state == J1939_SESSION_WAITING_ABORT
+    j1939_session_deactivate()
+
+j1939_xtp_rx_dpo()
+    j1939_session_get_by_addr() returns NULL
+    logs "no connection found" and returns without an abort
+
+The test would then report this as a kernel failure at
+ASSERT_TRUE(got_abort).
+
+Would it work to send both DPOs back to back before reading the aborts? The
+loop below already skips aborts for PGN_DATA. Alternatively, could the test
+measure the elapsed time and retry or skip once it reaches
+KERNEL_ABORT_HOLD_MS?
+
+> +
+> +	/* skip aborts for PGN_DATA, from this or an earlier session */
+> +	do {
+> +		got_abort = recv_cm_cmd_ok(self->raw, J1939_PF(ETP_CM), SA_PEER,
+> +					   SA_LOCAL, &frame,
+> +					   J1939_RECV_TIMEOUT_MS, TP_CMD_ABORT);
+> +	} while (got_abort &&
+> +		 get_le24(&frame.data[J1939_CM_PGN_OFF]) != PGN_FOREIGN);
+> +	ASSERT_TRUE(got_abort)
+> +		TH_LOG("no abort for the DPO with the other PGN");
+
+[Severity: Low]
+Should etp_rx_foreign_dpo_after_abort() also check frame.len before it
+looks at the abort?
+
+The other control frames in test_j1939_multi.c are received through
+recv_kernel_cm_ok(), which requires a full 8 byte frame:
+
+	return frame->len == CAN_MAX_DLEN &&
+	       get_le24(&frame->data[J1939_CM_PGN_OFF]) == PGN_DATA;
+
+That helper hardcodes PGN_DATA, so this test calls recv_cm_cmd_ok()
+directly. recv_cm_cmd_ok() in j1939_helpers.c only compares the command
+byte and never looks at frame->len.
+
+The loop then reads the PGN from bytes 5-7, and the final check reads
+the reason from byte 1, without knowing that the frame really carried
+those bytes. If the kernel sent this abort with a short length, the test
+would not report it as malformed, while the other tests in this file
+would.
+
+Would it make sense to add something like this after the
+ASSERT_TRUE(got_abort) check?
+
+	EXPECT_EQ(frame.len, CAN_MAX_DLEN);
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f%40pengutronix.de
