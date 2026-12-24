@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798109842;
-	b=MzV575rox5Ba9pMWH7FsRkQFmgnOrSKy0rqibe/334exe9kcYX9xbipERFBhRQTl9jlI
-	 GhBMmsqsCA/V3eh6i2YZcrXupZlX/avvJ1VXUOUo3GdAHW9FnYVSOPbPeZOv8kr4WPyIX
-	 ckJVHsc1sv78koGCgY8528fSTTtZE7x8kyCzK2OAxJG4fJQhSWB2JejU5MKuVYn/w/RwM
-	 Sf5v50K+mDDWxEJQKs2Sihubx6m5+lCI7uO/3b9EEtxnIUeMEH/QKOVn1T+ymTwE5GpOY
-	 HFxdEoshIkbuuVHibPYq7nMXgyHmge5VqoezpknLRZJvVlhuz7Ja1+WDyuTrgnxGJkA==
+	t=1798109843;
+	b=rcT4lhlbxhfT6ofcmI2no2Fd//wZado7qFdT6w4wkjU1gpbHxf51V6di3BY5pkWoEjjQ
+	 QROlGGdWdiNyytW7SFxm5+Z69FALhWiiNfPNS1mojZ9F0KLvJMrJt2DuP5DSOkVKbsBei
+	 LkAyGlVe/GH23lwzurR0lOkGC8UcGV5tGxr9+K4P+6qQe8OdfVtrfVz7tcGODtaG7YQzU
+	 LDlfvOPYNgPjayXgxwHcO/+X5f9bPR5OUidSki7DxlPAf/BjXczvEbLiQTWYIbzaoLFdx
+	 JN2w5EIZtAx/hJKMpOrQE/UeKcy2vhK2GABktOp6cYGG1V+XZ2kEfqS/HcLOxhsaIGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798109842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798109843;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=ZB8LCAaF016dAmnccTIvEL8D3Y12sdIPqlio1tzyg24=;
-	b=rEeeFIrC+NPo3Kxy1TGP/kykrmKszu4ooTNY7WCc5PkRMbCgRT9uakuyS/50RRYr8PUP
-	 NohlyKzg0RWD9iF/1qjYjH1n7jogp5Lb5LK0y8FZ3RoD6pzF23i8VzfBHK3ITwwPYiEiI
-	 YO3624qVRbtPjKqTN5Vx+ElMLQeDxz0uXF7ZQNiSQswzOnrhvG4j9pe6BRc/UzCyWxGsz
-	 WUcwC7ikXfzhl1oweJfKtnARoA9DIxgaF2xWv0xRhCpIwRhIUXmDsmnVveZ4JL2F3wbBW
-	 a5k7pXA+NgX7Yqas/jpMmeaOtUfIedH6EQyFjNothhznBxePMmqXSNB2tbIkJgYX3/Q==
+	bh=G/SAaNwhpnmzVwzkbM+0YW4zeXdWTLtrFhOmjVemJYs=;
+	b=noV/Rt187kbn9Y1vFwCLqa32NhEOCFRXdkjCGoUUw5w7uWcQZnP2bHiHCu9SYIsJGY8N
+	 0JACLj/8knWhplVEN2b/709kT5tQvCZNjB/yDc6VLKeZFRH29xppDPJx8wUOpWen6Plxt
+	 VV75oI8NLYcxhjvJWfDjp8vfg4bCu0VHtlBV3qnkC8BYhI2XRLYCbDMbe+rmqPXWsQn3f
+	 9C3fFgbnsOVZax+jtjW+EDvYB871KjUrDX0T1THSCFPnwCiSs0CVh2tFDOGjcYxc3+uf1
+	 KtVaT3zp2BMCPxY8N2gD43HEkORmcAl/14+L+02eNvAYs7blabh6rWE+4fULd5dlBrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Clp4/kWt";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqyydqoh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 355AE606A31A;
-	Thu, 24 Dec 2026 10:57:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 806A7606A337;
+	Thu, 24 Dec 2026 10:57:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Clp4/kWt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E9041F000E8;
-	Thu, 24 Dec 2026 10:57:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqyydqoh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A45181F008B5;
+	Thu, 24 Dec 2026 10:57:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798109842;
-	bh=ZB8LCAaF016dAmnccTIvEL8D3Y12sdIPqlio1tzyg24=;
+	s=k20260515; t=1798109843;
+	bh=G/SAaNwhpnmzVwzkbM+0YW4zeXdWTLtrFhOmjVemJYs=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Clp4/kWtaBKM6AOefo+q6kdhPSGmWwflzwfmk5/WgpOdZi9qkeiWYbmsnL0qQgna9
-	 h/SkJz8QDv083c7+FQJy2HAyhFYHnKj5f35UWfMxS2MF1JlhtufwxnOQcd+MxS9G7g
-	 Y3pBybhvIXE0gwLaVhHm6Cuej8pTv5RJ+Mp3WnjDWR6IHehqs8k0nv6r2KvUHgzvTU
-	 JWvt2s2Wmu/w1quvY3MrhtyvcFlmkUn9y55uonexR4ZoZA4WXLibnOSyjBJ19ccUnE
-	 +Xqtcwuf43ebxPhvV/AzXlUUQ7KCGNvxERDZaJdG5LcKsU3CqIfSGzJk6nMUKnjSRG
-	 BtfN4azfvR//w==
-Subject: Re: [PATCH can-next v2 09/14] can: j1939: transport: set up the
- receive block when the CTS is sent
+	b=fqyydqoh2FJW1AXtvcqT3X3HMaoRxWvfKfv6u7KLh+AjEMmGNHYPXfJy+QhTwADg1
+	 NdJThe3x0nt2NYfVuIwZYW/oCXpiawD63HxhskRmNPHPsXkiiC1RzDoh5QX3bJQDQ/
+	 m3HExESTxCFeQJfBBHyhwHUU7eGo64hlVjewjXFKrvPWXceCoz1lfstH16JLgKxFKk
+	 l9p6bmQKe+fphBAiBKPGioJ9b8nMVNaNeCcDFH3L8Wh68tyn+KP5pKguIUVGlx+ZVm
+	 THHAaonDKLfWFQg29KCyMQv+Zh5BGqNhQudZzhMB9tMlxVuZQZRmM3Be8hZzTGXb/g
+	 ooK0OZFATJQHg==
+Subject: Re: [PATCH can-next v2 10/14] can: j1939: transport: honour the
+ packet count of an ETP DPO
 From: netdev-bot+sashiko@kernel.org
 To: o.rempel@pengutronix.de
 Cc: mkl@pengutronix.de, socketcan@hartkopp.net, robin@protonic.nl,
  shuah@kernel.org, penguin-kernel@I-love.SAKURA.ne.jp,
  linux-can@vger.kernel.org, linux-kselftest@vger.kernel.org,
  kernel@pengutronix.de, kuba@kernel.org
-Date: Thu, 24 Dec 2026 10:57:21 +0000
-Message-ID: <179810984116.3130.18302471764400935264@kernel.org>
-In-Reply-To: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-9-e3a5f622780f@pengutronix.de>
-References: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-9-e3a5f622780f@pengutronix.de>
-X-sashiko-severity: Low
+Date: Thu, 24 Dec 2026 10:57:22 +0000
+Message-ID: <179810984223.3130.17313442811392769079@kernel.org>
+In-Reply-To: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-10-e3a5f622780f@pengutronix.de>
+References: <20261222-ore-j1939-rx-fixes-2026-12-13-v2-10-e3a5f622780f@pengutronix.de>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
@@ -65,240 +65,136 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1 (1)
 
-- [Low] The new receiver branch in j1939_xtp_rx_cts_one()
-  (net/can/j1939/transport.c, lines 1584-1589) restarts T2 for any CTS…
-- [Low] The patch drops the separate CTS(0) handling for receive
-  sessions.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] j1939_xtp_rx_dpo_one() in net/can/j1939/transport.c lets a
+  second ETP.CM_DPO shorten a receive block that an earlier DPO already…
+- [Low] The new comment in j1939_xtp_rx_dpo_one()
+  (net/can/j1939/transport.c, lines 1996-2001) says the DPO count tells…
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the
-  transmitting side of net/can/j1939/transport.c still depends on its…
-- [High] This problem wasn't introduced by this patch, but a unicast
-  receive session still depends on the order of its own EOMA echo.
-- [High] This problem wasn't introduced by this patch, but a transmitting
-  session in j1939_xtp_rx_cts_one() rejects valid consecutive CTS frames…
 - [Low] This problem wasn't introduced by this patch, but
-  Documentation/networking/j1939.rst does not match…
-- [Low] This problem wasn't introduced by this patch, but the comment
-  'set packet counters only when not CTS(0)' in j1939_xtp_rx_cts_one()…
+  j1939_xtp_rx_dpo_one() in net/can/j1939/transport.c silently accepts…
 
 --
 
-can: j1939: transport: set up the receive block when the CTS is sent
+can: j1939: transport: honour the packet count of an ETP DPO
 
-This patch sets up the next receive block when the CTS is sent instead of
-when its echo comes back. The echo then only restarts the T2 timer, so a CTS
-echo delivered after later frames no longer aborts a receive session.
+This commit makes the receiver end a block after the number of packets
+announced in an ETP.CM_DPO, when that number is smaller than what the last
+ETP.CM_CTS allowed. Previously the count was ignored and the session was
+aborted after a timeout.
 
 > diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-> index c220f27a97637..abf01db7a7da1 100644
+> index abf01db7a7da1..4d4e964617d7b 100644
 > --- a/net/can/j1939/transport.c
 > +++ b/net/can/j1939/transport.c
-> @@ -1037,6 +1037,11 @@ static int j1939_session_tx_cts(struct j1939_session *session)
->  	if (ret < 0)
->  		return ret;
->  
-> +	session->pkt.tx_acked = session->pkt.rx;
-> +	session->pkt.last = session->pkt.rx + len;
-> +	session->pkt.tx = session->pkt.tx_acked;
-> +	session->last_cmd = dat[0];
+> @@ -1992,6 +1992,16 @@ static void j1939_xtp_rx_dpo_one(struct j1939_session *session,
+>  	/* transmitted without problems */
+>  	session->pkt.dpo = dpo;
+>  	session->last_cmd = dat[0];
 > +
-
-[Severity: High]
-This is a pre-existing issue, but can a unicast receive session still lose a
-complete message when its own EOMA echo is delivered late?
-
-After the last DT, j1939_session_tx_eoma() in net/can/j1939/transport.c sends
-the EOMA and leaves the session active:
-
-	session->last_txcmd = dat[0];
-
-	/* wait for the EOMA packet to come in */
-	j1939_tp_set_rxtimeout(session, 1250);
-
-The data is only delivered when j1939_xtp_rx_eoma_one() processes the
-loopback copy and calls j1939_session_completed().
-
-If the peer sees the EOMA and its next RTS for the same addresses and PGN is
-processed before our echo, j1939_xtp_rx_rts_session_active() does this:
-
-	/* RTS on active session */
-	j1939_session_cancel(session, J1939_XTP_ABORT_BUSY);
-
-last_cmd is 0xff at that point, so the session is then deactivated as well
-and -EBUSY is returned.
-
-Does this drop a message that was already fully received and acknowledged,
-and also abort the peer's new transfer?
-
->  	if (len)
->  		/* only mark cts done when len is set */
->  		session->last_txcmd = dat[0];
-> @@ -1576,6 +1581,13 @@ j1939_xtp_rx_cts_one(struct j1939_session *session, struct sk_buff *skb)
->  	if (j1939_session_aborted(session))
->  		goto out_unlock;
->  
-> +	if (!session->transmission) {
-> +		/* T2 runs from the time our CTS was on the bus */
-> +		if (session->last_cmd == dat[0])
-> +			j1939_tp_set_rxtimeout(session, 1250);
+> +	/* The originator may send fewer packets than the CTS allowed. The
+> +	 * DPO offset is one less than the next packet number in the CTS,
+> +	 * and the DPO count says how many packets follow. End the block
+> +	 * after them, so the next CTS is not held back by packets that
+> +	 * will not come (ISO 11783-3:2014, 5.11.4.1, NOTE 4).
+> +	 */
+> +	if (!session->transmission && dat[1] &&
 
 [Severity: Low]
-Is the command byte enough to identify the CTS for the current block in
-j1939_xtp_rx_cts_one()?
+Should the comment above mention that a count of 0 is ignored, and why?
 
-Every block sets last_cmd to the same CTS opcode in j1939_session_tx_cts().
-With one-packet blocks, this ordering looks possible:
+It says the block ends after the announced packets, but the dat[1] && term
+in j1939_xtp_rx_dpo_one() skips the update when the count is 0. The commit
+message doesn't mention this case either.
 
-  CTS A is sent
-  the DT for block A arrives
-  j1939_xtp_txnext_receiver() clears last_txcmd and sends CTS B
-  the late echo of CTS A arrives and restarts the T2 timer of block B
+For a DPO with the correct offset and dat[1] == 0, the DPO is accepted and
+pkt.last keeps the full CTS length. If no DT follows, the session waits for
+the 750 ms receive timeout and is aborted, which is the kind of wait the
+comment says is avoided.
 
-The comment says "our CTS", but j1939_can_recv() in net/can/j1939/main.c sets
-J1939_ECU_LOCAL_SRC from the source address and its registered users only. A
-bus frame from another node using a local source address also gets here, as
-the comment in j1939_xtp_rx_eoma_one() already notes.
+Could the comment describe this exception, or should such a DPO be rejected?
 
-Would it make sense to compare the next packet number and the packet count
-with the block that was just recorded?
-
-This branch also skips the duplicate, packet number and block size checks
-that could previously abort a receive session. Is that intended, and could
-the commit message mention it?
+> +	    dpo + dat[1] < session->pkt.last)
 
 [Severity: Low]
-Does this drop the separate CTS(0) handling for receive sessions?
+This isn't a bug introduced by this patch, but should
+j1939_xtp_rx_dpo_one() also handle a DPO that announces more packets than
+the last CTS allowed?
 
-j1939_xtp_rx_rts_session_new() does not reject an RTS with dat[4] == 0:
+Only the smaller count is acted on here, so a larger one is silently
+accepted. There is a dedicated abort reason for this condition, but the
+stack never raises it:
 
-	if (skcb.addr.type != J1939_ETP)
-		session->pkt.block = min(dat[3], dat[4]);
+	J1939_XTP_ABORT_EDPO_OUTOF_CTS = 11,
 
-j1939_session_tx_cts() then computes len = 0 and sends a CTS granting no
-packets. The echo of that CTS used to take the CTS(0) branch and set a 550 ms
-timeout, but it now restarts the timer with 1250 ms.
+Documentation/networking/j1939.rst also lists it under EPROTO:
 
-The new assignments in j1939_session_tx_cts() also set last_cmd to CTS
-without looking at len, so j1939_xtp_rx_dat_one() accepts TP DT frames before
-the echo although nothing was granted.
+	- Number of EDPO packets exceeded CTS allowance.
 
-Is this change intended? The commit message does not mention it.
+This looks reachable only on the final block, since every earlier CTS grants
+255 packets. For example, with 255 of 256 packets received, the CTS grants
+one packet and the peer replies with a DPO with offset 255 and count 2.
 
-> +		goto out_unlock;
-> +	}
-> +
+The kernel then sends the EOMA once the last real packet has arrived. If the
+peer sends another DT before the session completes, j1939_xtp_rx_dat_one()
+cancels the session with J1939_XTP_ABORT_FAULT instead of the dedicated
+reason.
 
-[Severity: High]
-This isn't a bug introduced by this patch, but does the transmitting side of
-net/can/j1939/transport.c have the same dependency on echo ordering? The new
-branch covers only the CTS of a receiving session.
+> +		session->pkt.last = dpo + dat[1];
 
-Two orderings still seem to abort a valid transmit session.
+[Severity: Medium]
+Can a second DPO for the same CTS now shorten a block that an earlier DPO
+already established?
 
-The first is an RTS echo processed after the peer's CTS:
+j1939_xtp_rx_dpo_one() doesn't check that last_cmd is J1939_ETP_CMD_CTS,
+meaning that a DPO is expected. Until the first DT of the block arrives, a
+second DPO with the same offset still passes the dpo != session->pkt.rx
+check.
 
-  j1939_session_tx_rts() queues the RTS, last_cmd stays 0
-  j1939_xtp_rx_cts_one() handles the peer's CTS, last_cmd = CTS
-  the RTS echo reaches j1939_xtp_rx_rts_session_active()
+For example:
 
-which then takes the echo for a second RTS:
+  CTS grants 255 packets              pkt.last = 255, pkt.rx = 0
+  DPO offset 0, count 255             accepted, pkt.last = 255
+  DPO offset 0, count 1               accepted, pkt.last = 1
+  DT 1                                pkt.rx = 1, txtimer started
+  j1939_xtp_txnext_receiver()
+    j1939_session_tx_cts()            last_cmd = J1939_ETP_CMD_CTS
+  DT 2                                session cancelled
 
-	if (session->last_cmd != 0) {
-		/* we received a second rts on the same connection */
-
-and cancels the session with J1939_XTP_ABORT_BUSY and deactivates it.
-
-The second is the echo of the last DT of an ETP block processed after the
-peer's next ETP.CM_CTS. In j1939_xtp_rx_dat_one(), last_cmd is then
-J1939_ETP_CMD_CTS, which ends up in the default case of the switch:
+If the txtimer runs before DT 2 arrives, DT 2 reaches the default case of
+the last_cmd switch in j1939_xtp_rx_dat_one():
 
 	default:
 		netdev_info(priv->ndev, "%s: 0x%p: last %02x\n", __func__,
 			    session, session->last_cmd);
 		goto out_session_cancel;
 
-Should these late echoes be tolerated on the transmit side too?
+and the session is aborted with J1939_XTP_ABORT_FAULT. Before this patch,
+the second DPO only rewrote pkt.dpo and last_cmd with the same values, and
+all 255 packets were accepted.
 
->  	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
+The update also works in one direction only. pkt.last is the only record of
+the CTS limit, so a DPO for 16 packets followed by one for 255 leaves the
+block at 16.
+
+Two different DPOs for one CTS is a protocol error by the peer. Would it
+make sense to reject a DPO that arrives when none is expected, perhaps with
+the currently unused J1939_XTP_ABORT_EDPO_UNEXPECTED?
+
+>  	j1939_tp_set_rxtimeout(session, 750);
 >  
->  	if (session->last_cmd == dat[0]) {
-
-[Severity: High]
-This is a pre-existing issue, but can this check in j1939_xtp_rx_cts_one()
-reject valid consecutive CTS frames on a transmitting session? It compares
-only the command byte, before the packet number or count is examined.
-
-If the peer holds the connection with CTS(0) and then resumes:
-
-  CTS with dat[1] == 0: last_cmd = CTS, 550 ms timeout, no data scheduled
-  CTS with dat[1] != 0: last_cmd == dat[0], J1939_XTP_ABORT_DUP_SEQ
-
-Nothing changes last_cmd between the two frames, so the resume CTS appears to
-abort the session every time, without any reordering.
-
-The same check can also trigger when the peer's next CTS is delivered before
-any DT echo of the current block, for example with one-packet TP blocks.
-j1939_session_tx_dat() advances pkt.tx and last_txcmd but not last_cmd, so
-last_cmd is still CTS although the new CTS requests the next packet.
-
-> @@ -1606,13 +1618,10 @@ j1939_xtp_rx_cts_one(struct j1939_session *session, struct sk_buff *skb)
->  	session->last_cmd = dat[0];
->  	if (dat[1]) {
-
-[Severity: Low]
-This is a pre-existing issue, but does the comment just above this hunk in
-j1939_xtp_rx_cts_one() match the code?
-
-	/* set packet counters only when not CTS(0) */
-	session->pkt.tx_acked = pkt - 1;
-
-pkt.tx_acked, pkt.last and pkt.tx are assigned for every CTS that passes
-validation, including one with dat[1] == 0 and a valid packet number. CTS(0)
-is only told apart by this later dat[1] check.
-
->  		j1939_tp_set_rxtimeout(session, 1250);
-> -		if (session->transmission) {
-> -			if (session->pkt.tx_acked)
-> -				j1939_sk_errqueue(session,
-> -						  J1939_ERRQUEUE_TX_SCHED);
-> -			j1939_session_txtimer_cancel(session);
-> -			j1939_session_txtimer_start(session, 0);
-> -		}
-> +		if (session->pkt.tx_acked)
-> +			j1939_sk_errqueue(session, J1939_ERRQUEUE_TX_SCHED);
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but should the description of
-SCM_TSTAMP_SCHED in Documentation/networking/j1939.rst be updated to match
-this condition in j1939_xtp_rx_cts_one()?
-
-The document says:
-
-     - For ETP transfers, it is sent after receiving a CTS (Clear to Send)
-       frame on the sender side, indicating that a new set of frames has been
-       scheduled for transmission.
-
-     - The Transport Protocol (TP) case is currently not implemented for this
-       timestamp.
-
-The code checks only pkt.tx_acked and not the transfer type, and
-__j1939_sk_errqueue() in net/can/j1939/socket.c does not exclude TP either.
-
-A TP transfer with more than one CTS therefore emits the event, while the
-first CTS of an ETP transfer, where tx_acked is 0, does not.
-
-> +		j1939_session_txtimer_cancel(session);
-> +		j1939_session_txtimer_start(session, 0);
->  	} else {
-
-[ ... ]
+>  	if (!session->transmission)
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222-ore-j1939-rx-fixes-2026-12-13-v2-0-e3a5f622780f%40pengutronix.de
