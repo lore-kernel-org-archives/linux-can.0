@@ -1,82 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798124298;
-	b=JpVwy6Q5i3DodFNESk48l4EDXZfSXFDB1CSTB3q26/FV8fXkRSvFKawye+epg7BKLDQc
-	 6J1iH4+3DkL0Z8kniZDC2eTgaixx4pOo1t0tiVmVV+Qq0VcQPplYI23S52BGvrc8XgQfs
-	 o8wIGHamWTdf034IJhanlRwGOdB60THNP6xQWN5SAy84k6XLFwGRKMgwyFYovyzTcf55Y
-	 LkD80TDzOiYFDAwuPFqky/FJykq1lmsuQI1r04YN3jjhFOuNm4dzT+V+8jsk0RduppUZJ
-	 KfEyjQAs6hYx4bsoeV9uhY+gDk5RZI0UZ/KlYyUGcXQwmRusfmOjK+JGBv1aQu3/z5g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798124298;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=OeDZ3boTW8FbK5zxRWq073p68MFILG/jZ5ZNaisDegI=;
-	b=DfaXC0YrpVofFc8v4uH0j5N9AQ+04euknk6EydyFlS/1WVkgsaZGZeHosmCcSXQ1C81j
-	 CaSGsuOpyNghXMNum/qQRdVDkaXxn7m5iMZ6AGznS612KvCoBx0TWxsJpZ46XNXz+PaAc
-	 SQdHmu+visrhtD4HegQh0EncEWkwsB5iUBLHuh+1Xa6jfwehFsknh0czGYvWVm/0gu9s+
-	 LsapZWz3/6MdIdJJE8dwJk2DFhlZpF5o8tw0o7atJIObBx2tt5+M9qRH6BP2QsFKVUlkT
-	 Pa2eRgZvIPbeX6iwiZy1jLUJVusQ1vy+6+k6KIi77pyzx1Wfm258DO890CwtZ1lLw6Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=buMrJuFi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798130606;
+	b=pv1XUPyfCAbGwtVGEwZEh6os57CK9QKfxphNHAS3/hKVySB7S4JSAl0Y/enbLqOBN4cZ
+	 LCXwJwk60lVhnk8fVThYjNkcmyrgp4EK9uz72sgmhhw3yDTlkl7cM/b+jHgvM5KXwjP3z
+	 NMYvSJNtVp3u1CpijIjcngy3sQNAmvoOckQS8ufJPL06GeMQGyYTNZLNa6HZMjZBFOmCw
+	 IbOpkcHLiZ6wabij+CMWBGCmHzx0dBPm4M0oSn2o4zWE/nWirmiPc2pUdXZloaf8aIAMp
+	 ddNZHBYT4UuUq+Mr8QOwcJa+lbgpKeGhLtIpgMbdrLrWeyzee8TpfChWH2nBwkIZeBQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798130606;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dPukkjfI2bTiTUREzFKDT9rR/LZZQoXwoVEjOeSmqww=;
+	b=N+MDE8JRf7V5ZKcXkaBRg9RGNGfpp/7QNf8cBFhU1x6FVcdAbYhQtq9sTXdX5qIco38p
+	 q1g8fa7Y334MUCiQISlUUnCLHjkOWhOFuZQ5nBK29UKL6TD7aZr9RxqKOCGnUhqIaLx+9
+	 PqzLUN7+QxnStf3D1uU8oAdfk7SxDGQI2NOW2NBtIzRF68+gO01HrEmDT4ysJUsgI93CS
+	 RamNosJK8zEwdBBabr6vbPn7DbLDCHK1AQ5Lw7QNfFiyKrsh+Lyz0Nma2TCv5XhyLvZs0
+	 OFKdeI6fPcedOlI4o6AF0TefVoH8UL4O/8VxP13fGkof7LEC/CZwx3SHrO0l9QMki7w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aGe+qGiv;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AEA606A31A;
-	Thu, 24 Dec 2026 14:58:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22AEA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3120606A31F
+	for <linux-can@vger.kernel.org>; Thu, 24 Dec 2026 16:43:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3120606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=buMrJuFi
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 23EDA200D7B;
-	Thu, 24 Dec 2026 15:58:14 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1798124294;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OeDZ3boTW8FbK5zxRWq073p68MFILG/jZ5ZNaisDegI=;
-	b=buMrJuFiVd69NQLkbJyDGrau+8/uojnsPLLPLNYN99JRG9SBg5/ktQPU6yIbRoASY+kBZr
-	DIbFFC8l0YUPNk/PDbiUhjgnWLCjSv0zQSrM3hlZ/KWPokU8yeTuLTFuYAtoX9AIrLtxPD
-	GcvNFQPcPVds2qNXPtUypxh5x18vKgJNF/kVQ/+dNfKQhBhzoxD3UezTe2XaN8L5QhqPu7
-	D3Kk/QP2yDla163G5qOohXFkOw3rehICxyZRcNsPhuwXy9T+cGlSwTRQMNpaj+zfp/jlwL
-	ZeGPKAht5z7KoA0l8/CvzJHgpEi052SM24oOlek2kyqza1wfz0H9Ez+PGGDGig==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1798124294; a=rsa-sha256;
-	cv=none;
-	b=K7jObkKsUjESnCRjeIctRCA9LCOdlXBBaNMxrdkLRmGye6nNchsqQ1S4GcyvITEQfICINu
-	oqpGpXpMYrnUvDHxh4FRC4XY0GKiI4Yh5PR53dQ9ntq/qdWHYpeCMTd8EDQUwzfM0u3e0+
-	64r2Oryo8Sbiu3mrCTmb+dBdUpKS5DnmV6F/s5E4h8EQrGWVny2c3kYwQaX+GmaFPeO/eU
-	g2EhRoucpl2k//GsSx24j40KHjCDK/7Ec17XPUomWJ1N16eOM/zj5X9gL6lAVfazoxg1uX
-	D832I9XNRSfyfqShd8nziFB2yyUgqOWUTbsM011duCqwE147cXlj4FnKFBxgfg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1798124294;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OeDZ3boTW8FbK5zxRWq073p68MFILG/jZ5ZNaisDegI=;
-	b=K42MyYGmGK6LqyzgjgosL5lwe8Me2WybDnBtgTrfyCsbtLq3xTZdGaT/tL18gB+foGgmmy
-	eETWrU5BwrpHeaybs97cKay7myDZamk6QuklyEpNoxIgb0yuA57EdQGo0hhbYa7CehEQJv
-	3t7ECN7OGHkztM07gget5a2A0mD7gM7Svlhs5dXDZKWkb1n5peu50df5u4lTc+AQ0vfUeo
-	V7MK+2ZZsr3kBJU8FADok0DzM8e371M/y7c50IMu7xj/r6zqgPphHf7HLeBDaz81ZWAOaW
-	KAy5qor3mGtMx7mF0wwaCdRqYeb/OuO8uPC1bMTcAnITgj/+RC9oQ1TTLSfyJA==
-Date: Thu, 24 Dec 2026 15:58:13 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Noriaki Nakagawa <n.nakagawa@rt-net.jp>
-Cc: mailhol@kernel.org, linux-can@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] can: gs_usb: add VID/PID for the RT Corporation
- RT-candleLightFD
-Message-ID: <20261224-stereotyped-capybara-of-stamina-d06118-mkl@pengutronix.de>
-References: <20261224104413.11444-1-n.nakagawa@rt-net.jp>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aGe+qGiv
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso23735145e9.1
+        for <linux-can@vger.kernel.org>; Thu, 24 Dec 2026 08:43:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798130604; x=1798735404; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dPukkjfI2bTiTUREzFKDT9rR/LZZQoXwoVEjOeSmqww=;
+        b=aGe+qGivcYvAi7iIyJeybupEid0ZZecBu1d1bBU7PDxQd9njD2eYsqBuq7n0Ekuv/G
+         PsGQaa5YVf362JB+3oR/KVotfVlfk1aj8NDGIlbW6w5h5W/nv2t39cwu3stnz2nuj0VJ
+         +3Mveh/a9+67K4kOznptNYaoBTWnwA1oB0n4KMr1QBT1RLGgvWS0rTSaQTOfkw/jtG+R
+         yiEKxzZVa0Sq08F6v+zEiR/B5MiFRtBsdIlxfLfkG9pus+8t1LYIx25Wh63Y7jgZws/U
+         7ro93JqnZcFH4CakgmpECO0xoal3/HE0FIC5F0oDNl/GLduCSDkQFSn0SqRm7KmPOKXk
+         Z3xA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798130604; x=1798735404;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dPukkjfI2bTiTUREzFKDT9rR/LZZQoXwoVEjOeSmqww=;
+        b=wWMlHweStCbK2xVRSDTiU8v3AciRkSyZTNdPaKjt/D4uPCvZZBneWu7xfl6GUbqEkJ
+         xznoAd/+hQKlpk6l3Mwhp6CvrMS/Mv2zM2+X69y8k79g30R3jSqIXGvhTeNVsw0yLlDN
+         X/NNhxuKAb7mgkCFGS+zAW1ZfSuP9wn5AD+Xj1BB8/JrUyoDx3G+DOnGHxlmmt3mot/e
+         ifjgllp7gRqOy8z+2QW2VqCEPlPFTiZkZYCxD0ERq9uYMBa/2NcD6RFsyZW4VubrVXXO
+         p0o+PKCzllAjewYUKvY2Pgc3RccH5TkTYn5nxAEYsmdvENC3HzOvwFppDBsvmPQBUgHz
+         2E8g==
+X-Forwarded-Encrypted: i=1; AL+hErEZYjrq7eb/b7y6EabcTtJvx2k1UF90Yn7WRFkmAYHcz95pM8CMdadMbbnv/yYrzEPH04ytNC4p3Co=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGX0fJG3fX5gbm/RZsg6ucWFhiZLQ8PThcC8ACmi2RIB86lntzf
+	b+WXki1USw5ymz1Kyn02dAkenLQKDYUxJ58rGacbJFyxlSqAYXjxlzsYlAu6
+X-Gm-Gg: AZFdTZeqRPaKwLZtXWu05WSjjREV3xNe4+XaWmQRHF2HvQ9bekH99evFo3cbE0z34/H
+	7Uh4ziHvb/8Cirf5YxkQoi8xyshUDHR+aDLqW0hvoH1QuDqIBwjAVL8jLtIbMwEk5GN4MHEKl5t
+	OIEMP3o0TcgCRFsNg2chUHuYZJqUf6RRSf/jVRvXmwpAQhpC9ssURnr1htSWwFdTtYq2bxtP4Nw
+	OpRnt2I5gJhjbSpwO6arrsp8ojoP5dSkun3SPGcxyG3FKYHsLddX6NJh16c5PjvfN8ZIZjrdQ1X
+	0/wyp8NRKUBICG3mhtrHkgYLNuhsPPnk3LddLVN9zAHYLyWIULMV49hSmJMrbVEA4yXx/aTTo1J
+	6y33mTG81z3dlnnHV5V0vSEqu3LqYZgOO9hYgIDtywKtA8pjIFiTeR8hyufe0R3yecMzAafkNoB
+	SwDlStwGdhmFzI6XuM1hzq/GXMTQBA9+C7DS1Xs3SVYIAMorWPlf35FAPSg9Mvx5e8oVn4To0Ar
+	IIk3AYmxo3cUNolUGJHbzaMygbpfg0huGGWXUFbwi3ahsJWdSS735rmNU118219iBygpK7tlhy3
+	+NAT4dJRTRL6sKgaxTCpQ79jswt+uk+4OX+q
+X-Received: by 2002:a05:600c:524e:b0:4bd:c0f3:c05b with SMTP id 5b1f17b1804b1-4bdcf8c9abemr178621875e9.12.1798130604099;
+        Thu, 24 Dec 2026 08:43:24 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056a43sm420531685e9.14.2026.12.24.08.43.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 08:43:23 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+To: robin@protonic.nl,
+	o.rempel@pengutronix.de,
+	kernel@pengutronix.de,
+	socketcan@hartkopp.net,
+	mkl@pengutronix.de
+Cc: penguin-kernel@I-love.SAKURA.ne.jp,
+	linux-can@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Tristan Madani <tristan@talencesecurity.com>
+Subject: [PATCH v3] can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
+Date: Thu, 24 Dec 2026 16:43:15 +0000
+Message-ID: <20261224164315.1910684-1-tristmd@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -86,59 +101,61 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="dcyrpjj5pkb2x32m"
-Content-Disposition: inline
-In-Reply-To: <20261224104413.11444-1-n.nakagawa@rt-net.jp>
+Content-Transfer-Encoding: 8bit
 
+From: Tristan Madani <tristan@talencesecurity.com>
 
---dcyrpjj5pkb2x32m
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] can: gs_usb: add VID/PID for the RT Corporation
- RT-candleLightFD
-MIME-Version: 1.0
+j1939_ecu_unmap_all() iterates priv->ents[] to unmap ECUs during
+NETDEV_UNREGISTER, but does not cancel the address-claim timers on those
+ECUs.  Additionally, ECUs that have started an address claim but whose
+timer has not yet fired are only on the priv->ecus list, not yet in
+priv->ents[], so they are missed entirely.
 
-On 24.12.2026 19:44:04, Noriaki Nakagawa wrote:
-> Add the USB VID/PID of the RT Corporation RT-candleLightFD, a USB to
-> CAN FD adapter based on the STM32G0B1 which runs a derivative of the
-> candleLight firmware.
+If a pending timer fires after the network device is unregistered,
+j1939_ecu_timer_handler() re-maps the ECU into priv->ents[], creating a
+stale reference that leaks the ndev and priv structures when teardown
+resumes.
 
-Interesting. Is this product available to buy? Is the firmware open
-source?
+Cancel the address-claim timers for all ECUs on the priv->ecus list
+before unmapping.  Use list_for_each_entry_safe() because
+j1939_ecu_timer_cancel() drops the timer's kref on the ECU, which may
+free and unlink it from the list.
 
-> Tested by applying the same change to the v6.18.34 driver: the adapter
-> is now probed without registering the ID via new_id, and only the CAN
-> interface is bound, not the DFU interface. On the current development
-> tree the change has been compile-tested only.
->
-> The patch, this changelog and the test script were prepared with the
-> help of an AI coding assistant (Claude, claude-opus-5-6).
->
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Noriaki Nakagawa <n.nakagawa@rt-net.jp>
+Fixes: 93a27b5891b8 ("can: j1939: add missing calls in NETDEV_UNREGISTER notification handler")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+---
+Changes in v3:
+  - Use list_for_each_entry_safe(): j1939_ecu_timer_cancel() drops
+    the timer kref via j1939_ecu_put(), which may free the ECU and
+    unlink it from priv->ecus mid-iteration [sashiko Critical]
+  - Clarify in commit message why _safe variant is needed
 
-Applied to linux-can.
+Changes in v2:
+  - Cancel timers for ALL ECUs via priv->ecus list, not just the
+    mapped ents[] entries [sashiko High]
 
-regards,
-Marc
+ net/can/j1939/bus.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
+index b045d5c177e37..8140562eb9467 100644
+--- a/net/can/j1939/bus.c
++++ b/net/can/j1939/bus.c
+@@ -109,9 +109,13 @@ void j1939_ecu_unmap(struct j1939_ecu *ecu)
+ 
+ void j1939_ecu_unmap_all(struct j1939_priv *priv)
+ {
++	struct j1939_ecu *ecu, *tmp;
+ 	int i;
+ 
+ 	write_lock_bh(&priv->lock);
++	list_for_each_entry_safe(ecu, tmp, &priv->ecus, list)
++		j1939_ecu_timer_cancel(ecu);
++
+ 	for (i = 0; i < ARRAY_SIZE(priv->ents); i++)
+ 		if (priv->ents[i].ecu)
+ 			j1939_ecu_unmap_locked(priv->ents[i].ecu);
+-- 
+2.47.3
 
---dcyrpjj5pkb2x32m
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCay0zAwAKCRDMOmT6rpmt
-0hfRAQCR4V2p7fKpR/WjFErOu84eWhxHAAHlMpeH1IiZUtCHdAEA3ALz+4taAq68
-T2schdfcIuBJZP6u9Da3SYio8eYBoQs=
-=DXqD
------END PGP SIGNATURE-----
-
---dcyrpjj5pkb2x32m--
