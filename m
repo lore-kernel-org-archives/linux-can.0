@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798173104;
-	b=z2LbTJ6yNbFrHQhXVjG9En6OH+ovKI8TZ5q2OvDvNDu0Juz8+0ibSLARzNa35cLfI1GS
-	 8Mt9LFFNTtl/AsFiJEpg7rX24R9WKJ2r+6f8BQvbYKgFBrXoqa5Rmu2QKHXO6bqV1GqZO
-	 JtZk1elDqM3quiGYpchTw9FDgdtAcp/Qc3V0/lTxiEhkdrstS7qRvCL5TddFaQ4jq0RR0
-	 WzCbUugN4N2hX3NmHtKWnrgnnda4DOkwzuzMDcOK1zL8/fdD4MGY7OBmXFitm1U4XzwRl
-	 1yxQ4pVAdJurZWXc/qBPMigXkPD0YajG8vz8NqX2RtGnp8YuRu9yYsUskkgQo/g7Kwg==
+	t=1798173105;
+	b=kpZxkbscdjnbdEbQhMI9ES7GpcuM3Thkb7yYn+XD1WobUvgebs28TQ8379mk2MZD3+2z
+	 xbgLQzCp2rfwFuJdFMWMWq8VcjqAjucAMCA7wkU9T/iJyvrmAhYqyWO+MalT4or8cJlj6
+	 HMCvOwQEqVeLP3jgze7jBYusCOXef8G9cqcCGZKScK2XxaergZ5gaist5b8e2JwlmyBVM
+	 iIFDG8HVZCtRPHMsNmY4bXBXEbq8t0RCyRJPiyGB1pygo0DjDB1va7yhCfTRFArqf6dkU
+	 yH3M19xMjrQ+G/I7fEETcu/wrQC8IDp9IiCjY/lnQNVh+g6GxdjNnm+UQbALMugJH9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798173104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798173105;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=OHGnjA6STzudsz6pFb0HnzLd7vPkRghhpPj6Frg4a1w=;
-	b=fshBCpOShusYiPE9CtVi/1QneZPhxB1bqrMdaFt7b3VV6xAmgl0oit5M0dt3a+Hjwuxj
-	 YNdZ6e06OUWKQt58CyMYQs//GSalM4h8LjMOGQbpA6M/HMzhZAuyDdjqAhZIp6YSuqEc0
-	 AY4+EEAi3b2JW0TvKVcT6MmOrsf+kC2uDYUBNDJHMyF2BH72mDkVmh3CjDC80Otbitzgg
-	 XYDIjzAiXWDJmEnMQwS++aCQQk8SndlD8lv1MvXlQxzl8ca5+ycLFriODiIOcWtUcJYvn
-	 6dHMIkbpXzBzh79g86EYq8A8hHdTsXJhq+FC5mxVfKDz4Cz07LzfOWi9XqrP0+sxAMg==
+	bh=S8qaWWuaSmmdhPfTW3t3egyxpcA05xiMsCnehy0WBgI=;
+	b=Zg7ZmDrCvb6HKyEvrPE1/71i3YniVpZAAFUh/LW0vB6nJ/GgbOK+anXeaIkyzbj2WqEo
+	 OtoEO907HfhbRX6L0kKafH+dOwXWuqAhEcZuueSPPy43es8vqJAwEDDaTzATYRW2JBQox
+	 qS3AXhfXxWdASXMGpNupNr+UGrrA1nNO3MmbWIN14D3QL8nK58/3MpmwzpuwTwlLDX+Pg
+	 c52j9Mce8sxvU/aLWKVtX052Kp7DijiYt9d2lxslLALOeqq4voEu3p4gpMlspH3KpwlaK
+	 TJKumiULxswoNxO1TEkrHJJs7M0fGzFidw39s+thlI2VuKzfzATJlVWdAxW7ouZlGcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdGCpdiN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1c2Q2sI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E0A606A687;
-	Fri, 25 Dec 2026 04:31:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B0C606A33B;
+	Fri, 25 Dec 2026 04:31:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mdGCpdiN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 265671F00AE9;
-	Fri, 25 Dec 2026 04:31:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1c2Q2sI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59B961F00AEA;
+	Fri, 25 Dec 2026 04:31:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798173103;
-	bh=OHGnjA6STzudsz6pFb0HnzLd7vPkRghhpPj6Frg4a1w=;
+	s=k20260515; t=1798173104;
+	bh=S8qaWWuaSmmdhPfTW3t3egyxpcA05xiMsCnehy0WBgI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=mdGCpdiNrOubLZj6aKdj76tXMRaljaKFFtlAEWg3E8w2Bg+GL33Dnbg2jOMPSHwy3
-	 E+ejcF/lSd2hVqqxE4M0y6y43Rh+IHQ9rzCqrfK4miekjHmHd8Kxb/32b3p7l3oKok
-	 taIRfGx5wEQjD0UweKHX3BQRzPxyinrh5B1xfdF3fNAu9+4Csppen606Hv1exFdJyY
-	 SFUQlXfqCLB7xm3A1O1tmlFhtyIBepkEGrTqYLtVmNklOAGtueBa3Ion4I3L1EhNJF
-	 tPuyUfC83Qzw067283c6EiFnlgXo4rY1ifS0P/4sSzDbzly55di7PpWnfzM3XCM6P7
-	 hI7kmNgXsPnMQ==
-Subject: Re: [PATCH v4 06/10] can: f81604: Unregister URBs before
- close_candev() and cancelling work
+	b=S1c2Q2sIfenPldvFUuQN04OBLQpk5E/vt7j9RJ4eNziBb8oiot3eCgfa00SvONVF4
+	 AtYBVl/wXbY+MqXvicdRYGfmu0B5V17L0LPtMifgmJKhl1H1kEEQztXWiZC6PN4qRS
+	 RSDD16oOlDpjjMLGTWZE8YsM6ALAvsQontXkTrnf15JretYisR6+gD08uP1AIsvjdL
+	 rTcdWRcPZQLZ9WSB48vsfX+tgAY5333KqKXs+xaWCDThRFqQO9tT0at3Si8tgm4e1d
+	 aE9hPzVKZTGeGTiV7UuUf6N6vD3eoRnJ7zbZzeJKOGC7MYACGXalyn1FBy/9trHIXD
+	 YCH4vxcCABDKw==
+Subject: Re: [PATCH v4 07/10] can: kvaser_pciefd: Bound DMA word index against
+ DMA buffer size
 From: netdev-bot+sashiko@kernel.org
 To: lee@kernel.org
 Cc: mkl@pengutronix.de, mailhol@kernel.org, pengpeng@iscas.ac.cn,
  haas@ems-wuensche.com, davem@davemloft.net, wg@grandegger.com,
  linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org, kuba@kernel.org
-Date: Fri, 25 Dec 2026 04:31:42 +0000
-Message-ID: <179817310272.3130.2284060393181044587@kernel.org>
-In-Reply-To: <20261223143500.2034586-7-lee@kernel.org>
-References: <20261223143500.2034586-7-lee@kernel.org>
+Date: Fri, 25 Dec 2026 04:31:43 +0000
+Message-ID: <179817310390.3130.1109327661019396965@kernel.org>
+In-Reply-To: <20261223143500.2034586-8-lee@kernel.org>
+References: <20261223143500.2034586-8-lee@kernel.org>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +65,10 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (2) · Medium: 1 (4) · Low: 2
+Critical: 0 · High: 0 (2) · Medium: 1 (2) · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,376 +76,239 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] f81604_close() now kills all URBs while the SJA1000 is still
-  in normal mode with interrupts enabled, and enters reset mode only as…
-- [Low] The commit message leaves out one of the two teardown bugs this
-  patch fixes.
-- [Low] The new !netif_running() early-drop branch in f81604_start_xmit()
-  frees the skb with kfree_skb().
+- [Medium] In kvaser_pciefd_read_packet()
+  (drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c), the patch…
 
 Pre-existing issues:
 - [High] This problem wasn't introduced by this patch, but
-  peak_usb_ndo_stop() has the same teardown ordering bug.
-- [High] This problem wasn't introduced by this patch, but the single
-  echo slot priv->can.echo_skb[0] is tested, freed and cleared without a…
+  kvaser_pciefd_stop() can free TX echo skbs while the interrupt handler…
+- [High] This problem wasn't introduced by this patch, but
+  kvaser_pciefd_stop() calls netdev_reset_queue() without synchronizing…
 - [Medium] This problem wasn't introduced by this patch, but
-  f81604_read_int_callback() checks urb->actual_length before…
+  kvaser_pciefd_read_packet() compares the record's `size` word with the…
 - [Medium] This problem wasn't introduced by this patch, but
-  f81604_start() does not put the controller back into reset mode when…
-- [Medium] This problem wasn't introduced by this patch, but a failed
-  bus-off restart can leave a running interface that rejects further…
-- [Medium] This problem wasn't introduced by this patch, but
-  f81604_close() ignores the result of f81604_set_reset_mode().
+  kvaser_pciefd_receive_irq() ignores the error returned by…
 
 --
 
-can: f81604: Unregister URBs before close_candev() and cancelling work
+can: kvaser_pciefd: Bound DMA word index against DMA buffer size
 
-This patch reorders f81604_close() so that the anchored URBs are killed before
-close_candev() and before clear_reg_work is cancelled. It adds a state_lock
-mutex and a closing flag to serialise f81604_set_mode() against open and
-close. It also makes f81604_start_xmit() drop frames once the interface is no
-longer running.
+This commit bounds the word index used to parse the RX DMA buffer by the
+buffer size in 32-bit words rather than bytes. It also checks that the header,
+timestamp and data payload fit in the buffer before they are read. For
+Classical CAN frames the payload length is now computed with can_cc_dlc2len().
 
-Closes: https://sashiko.dev/#/bug/linux-43317392-772f-4843-b4cf-d8287de05750
+Closes: https://sashiko.dev/#/bug/linux-b4602a33-ccf2-4d0b-af53-0cbf67d122f1
 
-> f81604_close() resets the controller, stops the TX queue, cancels
-> priv->clear_reg_work, and calls close_candev() before calling
-> f81604_unregister_urbs().  Pending TX and RX URB callbacks can still
-> run during teardown, call netif_wake_queue(), or reschedule
-> priv->clear_reg_work after cancel_work_sync() has already returned,
-> allowing a delayed worker to dereference freed device state after close
-> or module unload.
-
-[Severity: Low]
-This isn't a bug in the code, but could the changelog also describe the
-restart_work re-arm that this patch fixes?
-
-In the old f81604_close(), close_candev() cancelled the CAN core's
-restart_work while the interrupt URB was still live. With restart_ms set, this
-path in drivers/net/can/usb/f81604.c could then arm it again, and nothing
-cancelled it afterwards:
-
-f81604_read_int_callback()
-  f81604_handle_can_bus_errors()
-    can_bus_off()
-      schedule_delayed_work(&priv->restart_work, ...)
-
-That is the reason the URBs have to be killed before close_candev(), but the
-message only names priv->clear_reg_work as being re-armed. The restart worker
-is mentioned only as a racing worker when justifying state_lock.
-
-The text also refers to "TX and RX URB callbacks" in general, while only the
-interrupt-in callback path schedules clear_reg_work.
-
-Would spelling out both orderings help stable backporters keep both of them?
-
-> diff --git a/drivers/net/can/usb/f81604.c b/drivers/net/can/usb/f81604.c
-> index e59750c76b01d..6eb06a6028f7f 100644
-> --- a/drivers/net/can/usb/f81604.c
-> +++ b/drivers/net/can/usb/f81604.c
+> diff --git a/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c b/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
+> index a0597db720864..26cd04e789a56 100644
+> --- a/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
+> +++ b/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
 
 [ ... ]
 
-> @@ -874,13 +879,24 @@ static int f81604_set_bittiming(struct net_device *dev)
->  
->  static int f81604_set_mode(struct net_device *netdev, enum can_mode mode)
->  {
-> +	struct f81604_port_priv *priv = netdev_priv(netdev);
->  	int ret;
->  
->  	switch (mode) {
->  	case CAN_MODE_START:
-> -		ret = f81604_start(netdev, false);
-> -		if (!ret && netif_queue_stopped(netdev))
-> -			netif_wake_queue(netdev);
-> +		mutex_lock(&priv->state_lock);
-> +		if (priv->closing || !netif_running(netdev)) {
-> +			ret = -ENETDOWN;
+> @@ -1577,13 +1581,24 @@ static int kvaser_pciefd_read_packet(struct kvaser_pciefd *pcie, int *start_pos,
+>  	type = FIELD_GET(KVASER_PCIEFD_PACKET_TYPE_MASK, p->header[1]);
+>  	switch (type) {
+>  	case KVASER_PCIEFD_PACK_TYPE_DATA:
+> -		ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
+>  		if (!(p->header[0] & KVASER_PCIEFD_RPACKET_RTR)) {
+> +			u8 dlc = FIELD_GET(KVASER_PCIEFD_RPACKET_DLC_MASK,
+> +					   p->header[1]);
+>  			u8 data_len;
+> -
+> -			data_len = can_fd_dlc2len(FIELD_GET(KVASER_PCIEFD_RPACKET_DLC_MASK,
+> -							    p->header[1]));
+> -			pos += DIV_ROUND_UP(data_len, 4);
+> +			int nr_words;
+> +
+> +			if (p->header[1] & KVASER_PCIEFD_RPACKET_FDF)
+> +				data_len = can_fd_dlc2len(dlc);
+> +			else
+> +				data_len = can_cc_dlc2len(dlc);
+> +			nr_words = DIV_ROUND_UP(data_len, 4);
+> +			if (pos + nr_words > max_pos)
+> +				return -EIO;
+> +
+> +			ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
 
-[Severity: High]
-This is a pre-existing issue, but can the restart worker and a failing
-bulk-out URB both free the skb in priv->can.echo_skb[0]?
+[Severity: Medium]
+This is a pre-existing issue, but can a record whose size word is smaller than
+its DLC implies still be delivered to the network stack here?
 
-The echo slot is tested, freed and cleared without a lock. In
-drivers/net/can/dev/dev.c, can_restart() flushes it before calling
-f81604_set_mode(), so state_lock and the closing flag taken here do not cover
-that access:
+The new check bounds the payload by the end of the DMA buffer, not by the
+record's own size. That size is only compared after the handler has run, later
+in kvaser_pciefd_read_packet():
 
-can_restart()
-	/* No synchronization needed because the device is bus-off and
-	 * no messages can come in or go out.
-	 */
-	can_flush_echo_skb(dev);
-	...
-	err = priv->do_set_mode(dev, CAN_MODE_START);
+	if (unlikely((*start_pos + size) != pos))
+		return -EIO;
 
-In this driver the bulk-out URB stays live across bus-off. If the device
-reports bus-off and later fails that URB with -EPIPE or -EPROTO while the
-restart is running, this seems possible:
+For example, take a record near the start of the buffer with size 7 and a
+header that says FDF with DLC 15. nr_words is 16 and passes the max_pos check.
 
-CPU1                                  CPU2
-can_restart()                         f81604_write_bulk_callback()
-  can_flush_echo_skb()                  can_free_echo_skb(netdev, 0, NULL)
-    kfree_skb(priv->echo_skb[i]);         dev_kfree_skb_any(skb);
-    priv->echo_skb[i] = NULL;             priv->echo_skb[idx] = NULL;
+kvaser_pciefd_handle_data_packet() then copies 64 bytes, 56 of them from
+beyond the record, updates the RX statistics and calls netif_rx(). Only after
+that does the size check return -EIO.
 
-Both helpers free the skb before clearing the slot. A malicious or faulty USB
-device can influence both events.
+ACK, status and flush records also take effect before the size check.
 
-f81604_handle_tx() also consumes the same slot through can_get_echo_skb() from
-the interrupt URB completion, again without a lock.
+Since nr_words is now known before dispatch, could the expected end position
+be compared with *start_pos + size before calling the handler?
 
-Should the driver take a lock around echo slot access, or stop outstanding TX
-URBs before the flush?
+> +			pos += nr_words;
+
+[Severity: Medium]
+Is it confirmed that the hardware writes exactly two payload words for
+Classical CAN frames with a raw DLC of 9..15?
+
+For non-RTR frames without KVASER_PCIEFD_RPACKET_FDF,
+kvaser_pciefd_read_packet() previously advanced pos by the can_fd_dlc2len()
+length, which is 3..16 words for these DLC values. It now always advances by
+2 words.
+
+The size check at the end of the function is strict, so at most one of the two
+strides can match what the device writes:
+
+	if (unlikely((*start_pos + size) != pos))
+		return -EIO;
+
+If the device sizes the payload from the raw DLC, each such frame would now
+return -EIO without logging. The later records in that DMA buffer would then
+be dropped for all channels, because kvaser_pciefd_receive_irq() ignores the
+error and rearms the buffer.
+
+The in-driver hint for a two word layout is kvaser_pciefd_prepare_tx_packet(),
+but that covers the TX FIFO rather than the RX DMA record.
+
+The commit message describes this as a payload length calculation:
+
+    compute the payload length with
+    can_cc_dlc2len() matching kvaser_pciefd_handle_data_packet() so raw
+    Classical CAN DLC values 9..15 under CAN_CTRLMODE_CC_LEN8_DLC clamp to
+    8 bytes (2 words) rather than 12..64 bytes.
+
+It doesn't mention that the packet stride changes too. The RX path also
+doesn't test ctrlmode here, so any node on the bus can reach this by sending a
+Classical frame with DLC 9..15.
+
+Could the record layout be confirmed with Kvaser or on hardware, and the
+stride change and its basis be described in the commit message or split into
+its own patch?
 
 > +		} else {
-> +			ret = f81604_start(netdev, false);
-> +			if (!ret) {
-> +				if (!netif_running(netdev))
-> +					ret = -ENETDOWN;
-> +				else if (netif_queue_stopped(netdev))
-> +					netif_wake_queue(netdev);
-> +			}
-> +		}
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but what happens to the CAN state
-in f81604_set_mode() when f81604_start(netdev, false) fails part way through a
-bus-off restart?
-
-f81604_start() calls f81604_set_reset_mode(), which changes priv->can.state
-from CAN_STATE_BUS_OFF to CAN_STATE_STOPPED. If a later step fails, for
-example a control transfer in f81604_chipset_init(), the error is returned
-without restoring the state.
-
-can_restart() then turns the carrier off, and with restart_ms set to 0 the
-next manual restart is rejected in drivers/net/can/dev/dev.c:
-
-can_restart_now()
-	if (priv->state != CAN_STATE_BUS_OFF)
-		return -EBUSY;
-
-Does recovery then need an interface down/up cycle? Could the bus-off state be
-restored when the restart fails?
-
-> +		mutex_unlock(&priv->state_lock);
+> +			ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
+>  		}
 >  		break;
 >  
->  	default:
-> @@ -951,6 +967,12 @@ static netdev_tx_t f81604_start_xmit(struct sk_buff *skb,
->  	struct urb *write_urb;
->  	int ret;
+> @@ -1640,7 +1655,7 @@ static int kvaser_pciefd_read_buffer(struct kvaser_pciefd *pcie, int dma_buf)
 >  
-> +	if (!netif_running(netdev)) {
-> +		kfree_skb(skb);
-> +		stats->tx_dropped++;
-> +		return NETDEV_TX_OK;
-> +	}
-> +
-
-[Severity: Low]
-Should this new branch in f81604_start_xmit() use dev_kfree_skb_any() instead
-of kfree_skb()?
-
-Documentation/networking/netdevices.rst says ndo_start_xmit can be called with
-interrupts disabled by netconsole, and include/linux/netdevice.h says
-kfree_skb() is not allowed with hardware interrupts disabled.
-
-__netpoll_send_skb() checks netif_running() once and may retry before calling
-netpoll_start_xmit(). If the interface starts closing in between, this branch
-would be entered with interrupts off.
-
-The next check in the same function, can_dev_dropped_skb(), already frees the
-skb with dev_kfree_skb_any().
-
->  	if (can_dev_dropped_skb(netdev, skb))
->  		return NETDEV_TX_OK;
->  
-> @@ -1056,14 +1078,17 @@ static int f81604_get_berr_counter(const struct net_device *netdev,
->  /* Open USB device */
->  static int f81604_open(struct net_device *netdev)
->  {
-> +	struct f81604_port_priv *priv = netdev_priv(netdev);
->  	int ret;
->  
->  	ret = open_candev(netdev);
->  	if (ret)
->  		return ret;
->  
-> +	mutex_lock(&priv->state_lock);
->  	ret = f81604_start(netdev, true);
->  	if (ret) {
-> +		mutex_unlock(&priv->state_lock);
->  		if (ret == -ENODEV)
->  			netif_device_detach(netdev);
->  
+>  	do {
+>  		res = kvaser_pciefd_read_packet(pcie, &pos, dma_buf);
+> -	} while (!res && pos > 0 && pos < KVASER_PCIEFD_DMA_SIZE);
+> +	} while (!res && pos > 0 && pos < KVASER_PCIEFD_DMA_SIZE / sizeof(__le32));
 
 [Severity: Medium]
-This is a pre-existing issue, but can the controller be left active on the CAN
-bus when f81604_set_normal_mode() fails inside f81604_start()?
+This isn't a bug introduced by this patch, but can an -EIO from
+kvaser_pciefd_read_packet() leave a TX queue stopped until the interface is
+closed and reopened?
 
-f81604_set_normal_mode() clears MOD.RM, reads MOD back and then writes IER,
-each as a separate USB control transfer. If the MOD write takes effect and a
-later transfer fails, the unwind in f81604_start() only does software cleanup:
+The loop in kvaser_pciefd_read_buffer() ends on the first error, and
+kvaser_pciefd_receive_irq() ignores the result and rearms the buffer:
 
-	ret = f81604_set_normal_mode(priv);
-	if (ret) {
-		if (register_urbs) {
-			f81604_unregister_urbs(priv);
-			cancel_work_sync(&priv->clear_reg_work);
-			priv->clear_flags = 0;
-		}
-		return ret;
-	}
+	kvaser_pciefd_read_buffer(pcie, 0);
+	iowrite32(KVASER_PCIEFD_SRB_CMD_RDB0, srb_cmd_reg); /* Rearm buffer */
 
-f81604_open() then calls close_candev() and returns the error, and ndo_stop is
-not called after a failed ndo_open.
+Any later records in that buffer are lost, including TX ACK, EFLUSH_ACK and
+STATUS records for every channel.
 
-If the IER write is the one that failed, priv->can.state has also already been
-set to CAN_STATE_ERROR_ACTIVE.
+If a TX ACK is lost, kvaser_pciefd_handle_ack_packet() ignores all of the ACKs
+that follow it, because ack_idx no longer matches:
 
-Would it make sense to call f81604_set_reset_mode() in this error path?
+	if (echo_idx != (can->ack_idx & (can->can.echo_skb_max - 1)))
+		return 0;
 
-[ ... ]
+kvaser_pciefd_tx_avail() then falls to 0 and stays there. The driver has no
+ndo_tx_timeout handler to recover.
 
-> @@ -1080,13 +1108,17 @@ static int f81604_close(struct net_device *netdev)
->  {
->  	struct f81604_port_priv *priv = netdev_priv(netdev);
+The two new -EIO returns in kvaser_pciefd_read_packet() feed the same silent
+path. Commit 6d820b81c4dc ("can: kvaser_pciefd: Continue parsing DMA buf after
+dropped RX") addressed this for dropped RX frames, but kept the behavior for
+packet corruption.
+
 >  
-> -	f81604_set_reset_mode(priv);
-> -
-> -	netif_stop_queue(netdev);
-> -	cancel_work_sync(&priv->clear_reg_work);
-> -	close_candev(netdev);
-> +	mutex_lock(&priv->state_lock);
-> +	priv->closing = true;
-> +	mutex_unlock(&priv->state_lock);
->  
-> +	netif_tx_disable(netdev);
->  	f81604_unregister_urbs(priv);
-
-[Severity: Medium]
-Does removing the initial f81604_set_reset_mode() call from f81604_close()
-leave the SJA1000 on the bus with no URB to service it?
-
-The old code reset the controller first. Now all URBs are killed here while
-the chip is still in normal mode with interrupts enabled, and reset mode is
-entered only as the last step.
-
-In between, unless it is in listen-only mode, the controller acknowledges
-frames that the host will never read.
-
-It may also still transmit a frame it has already accepted. TX completion is
-accounted for in f81604_handle_tx() from the interrupt URB, which is dead by
-then, while close_candev()->can_flush_echo_skb() has counted that frame as
-dropped and aborted.
-
-The window is usually short, but cancel_work_sync() can wait for
-f81604_clear_reg_work(), which issues up to three USB control transfers.
-
-The v4 notes describe the initial reset as redundant, but it stopped the event
-source before its consumers were removed. Could f81604_set_reset_mode() be
-called before f81604_unregister_urbs(), and again at the end to cover a racing
-restart worker?
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but should
-f81604_read_int_callback() check urb->status before urb->actual_length?
-
-An interrupt URB that completes with an error and no data takes the
-short-length path and never reaches the cases that are meant to return:
-
-	if (urb->actual_length < sizeof(*data)) {
-		netdev_warn(netdev, "%s: short int URB: %u < %zu\n",
-			    __func__, urb->actual_length, sizeof(*data));
-		goto resubmit_urb;
-	}
-
-	switch (urb->status) {
-	...
-	case -ENOENT:
-	case -EPIPE:
-	case -EPROTO:
-	case -ESHUTDOWN:
-		return;
-
-When f81604_unregister_urbs() kills an idle interrupt URB here, this logs a
-short int URB warning followed by a failed to resubmit int urb error. The
-resubmit itself fails because the URB is being killed.
-
-After an error such as -EPROTO on unplug, the URB is resubmitted repeatedly
-until disconnect, with log output that is not ratelimited.
-
-f81604_read_bulk_callback() already checks the status first.
-
-> +	close_candev(netdev);
+>  	/* Report ACKs in this buffer to BQL en masse for correct periods */
 
 [Severity: High]
-This is a pre-existing issue in a different driver, but does
-peak_usb_ndo_stop() in drivers/net/can/usb/peak_usb/pcan_usb_core.c need the
-same reordering?
+This is a pre-existing issue, but can the ACK records parsed by this loop use
+an echo skb that kvaser_pciefd_stop() is freeing?
 
-It calls close_candev() before killing the URBs:
+If the controller flush doesn't complete within KVASER_PCIEFD_WAIT_TIMEOUT,
+kvaser_pciefd_stop() records the error and carries on with the teardown:
 
-peak_usb_ndo_stop()
-	dev->state &= ~PCAN_USB_STATE_STARTED;
-	netif_stop_queue(netdev);
-
+	if (!wait_for_completion_timeout(&can->flush_comp,
+					 KVASER_PCIEFD_WAIT_TIMEOUT)) {
+		netdev_err(can->can.dev, "Timeout during stop\n");
+		ret = -ETIMEDOUT;
+	} else {
+	...
 	close_candev(netdev);
 
-	dev->can.state = CAN_STATE_STOPPED;
+The board-wide SRB receive interrupt is still enabled at that point, and
+nothing calls synchronize_irq(). With TX frames outstanding and a delayed
+interrupt handler, could this happen?
 
-	/* unlink all pending urbs and free used memory */
-	peak_usb_unlink_all_urbs(dev);
+CPU0
+kvaser_pciefd_handle_ack_packet()
+    skb = can->can.echo_skb[echo_idx];
 
-peak_usb_read_bulk_callback() tests PCAN_USB_STATE_STARTED only once, so an RX
-completion already past that test can still reach can_bus_off() through
-dev_decode_buf(), for example in pcan_usb_decode_error().
+CPU1
+kvaser_pciefd_stop()
+    close_candev()
+        can_flush_echo_skb()
+            kfree_skb(priv->echo_skb[i]);
 
-If restart_ms is set, that arms restart_work after close_candev() has
-cancelled it, and peak_usb_unlink_all_urbs() does not cancel it again.
+CPU0
+    kvaser_pciefd_set_skb_timestamp(pcie, skb, p->timestamp);
+    len = can_get_echo_skb(can->can.dev, echo_idx, &frame_len);
 
-When the interface goes down as part of peak_usb_disconnect(), free_candev()
-follows unregister_candev(). Can the delayed work then run can_restart() on a
-freed net_device?
+The timestamp would be written to a freed skb. can_flush_echo_skb() clears the
+slot only after kfree_skb(), so can_get_echo_skb() could also pick up the
+freed pointer and free the skb a second time.
 
-Could a follow-up patch kill the URBs before calling close_candev() there?
+[Severity: High]
+This is also a pre-existing issue, but can the deferred BQL report in
+kvaser_pciefd_read_buffer() run after kvaser_pciefd_stop() has reset the
+queue?
 
-> +	cancel_work_sync(&priv->clear_reg_work);
-> +	priv->clear_flags = 0;
-> +	netif_tx_disable(netdev);
-> +	f81604_set_reset_mode(priv);
+kvaser_pciefd_handle_ack_packet() only accumulates completed_tx_bytes. The
+total is reported by netif_subqueue_completed_wake() once the whole DMA buffer
+has been parsed.
 
-[Severity: Medium]
-This isn't a bug introduced by this patch, but what happens if
-f81604_set_reset_mode() fails here in f81604_close()? The return value is
-discarded, as it was before.
+On the flush timeout path, kvaser_pciefd_stop() calls netdev_reset_queue()
+while the SRB interrupt is still live. With CONFIG_BQL enabled:
 
-The helper returns immediately if the IER write fails, so the MOD.RM write
-that takes the controller off the bus is never attempted:
+CPU0
+kvaser_pciefd_handle_ack_packet()
+    can->completed_tx_bytes += frame_len;
 
-f81604_set_reset_mode()
-	/* disable interrupts */
-	ret = f81604_sja1000_write(priv, F81604_SJA1000_IER,
-				   F81604_SJA1000_IRQ_OFF);
-	if (ret)
-		return ret;
+CPU1
+kvaser_pciefd_stop()
+    netdev_reset_queue(netdev);
 
-It can also return -EPERM without logging anything once its retries run out.
+CPU0
+kvaser_pciefd_read_buffer()
+    netif_subqueue_completed_wake()
+        dql_completed()
 
-In either case the port may stay active on the bus after the interface is
-down. priv->can.state also keeps its old running value, which can_fill_info()
-still reports to userspace.
+At that point num_queued and num_completed are both 0 and count is non-zero,
+so this check in dql_completed() would fire in the interrupt handler:
 
-Could the MOD.RM write be attempted even when the IER write fails, and a
-failed reset be logged?
+	BUG_ON(count > num_queued - dql->num_completed);
 
->  
->  	return 0;
->  }
+Would calling synchronize_irq() before the reset, and also blocking or
+ignoring later ACKs for the channel on the timeout path, avoid this?
 
-[ ... ]
+>  	for (i = 0; i < pcie->nr_channels; ++i) {
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223143500.2034586-1-lee%40kernel.org
