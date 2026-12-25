@@ -1,59 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.181.97.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798190603;
-	b=PXe3bakYUxXrKtXitT0IiHMbn2AegAEEBVwi4YIXhL1qCWVrKXfZqe2x/9eGjQyxybne
-	 HLP6PQe1EWsJebGElulQNDZTi9e5ehzpboUqkflXbjT4SXu7T0vm5LIoQmnZztCxGaocB
-	 KEEgHw8xM/LMwTxs6DM8KhykywGdj0+WN2s3oeUXwk0bRWv1EiOX16m4RkiYqcmQsTUHD
-	 hId8tAWHcs9iHaR3DP5+pH57N4no7gTC7ZMRUjHvvYEZdK4A8HoBikRIgbkIeJwsZYaPT
-	 Uhog8N1YUh/K7YT9TZfTwXIs1W6CL9Tlb3P2o2aM7mnYOq+cvm+bV6eGDHgqu3DmGmA==
+	t=1798204881;
+	b=gVM0PRZnb27kvFxnDrgdz+KcdmdVKyPI6DbEyHO8v/8l5XsPfu5BgELcN58bhrzzapOo
+	 khdFqThPPqczsaqRi5n7uj55nD+oaaxYgdFZ9uIzrj5+49yzwrBVVOzNoDF9VHWa+ia3M
+	 vIPfeOn+aLJZ0MnnUAazKTR1Ct1+mHWqRJ/0yecmO2+bYvGLjAm8GbMrlqKNd8k/me6wj
+	 7T27ZscHeuoCCYg/0rL+a4aB+Q0eeA4b7MEBC6AwuhtkOWacrYKlJKF2yDZ+BKzBDQvHQ
+	 mPhe++9SEXBM6wMyfkgWwnHA3hqWaE67+uk0jak7GiONXvzdlj0zS3xdJpa5kbikcWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798190603;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=7vrtNWkwF77D2o8JHFaU6GZENyviLIjyUssJhCVqnS8=;
-	b=S3p0WsCuILH4vTkw8oP77UJUEjiHwINu9Ylm86dpn/rmEn+7gmmwCU5x6l43rR96fQDL
-	 jlhkjpfxkszyPRFEq8kf49AH5TaQ6YKCwEUcCs5YgXsYC9pHVP9wfJWxiO/Ne3C0BzBW/
-	 BeIb3qBbsE1W8xHD1bEVV+QYHmon2EtEdvHXY/h2sDhjV4iSFMtXfT7RVeKuvEqjRkaUS
-	 GmHH8zglydje7oE/VDpk26m2kiN0YuHGauBUfcvxGH0s59igXsUfdJDXgEyfUKDqJFMQp
-	 p47+ns+CEa6DD+qSY4ogFGiBig+M++5Di2EVjGIzhE8/u2c8koKTahKbN7+B2T8XCsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798204881;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Content-Language:To:From:Subject:Content-Type:
+	 Content-Transfer-Encoding:X-Anti-Virus-Server:X-Virus-Status;
+	bh=i2Htb3LMFOFcF+OxuuDQTU1ZJR4jciiNKFCX0d6zHrI=;
+	b=zmfzuP8JVp+j25K8CdQmUDPxggYrJROhzbUHSd78FmwVwzILrPfmzWhwQWrWSbU1YRXK
+	 HN4ladBfoep/GjDz94sQttIushqMpN51pW2A0m2smn31OngOdj3O55atfFYR1y+tw8m4Z
+	 Gk5JnFHmRuCmIxwFW/QHcG9w90DveLV4V5j9BctyMaE4V+aQEEgsOiNih7ilMQcsJQlhf
+	 JUTgPO74EgHeqGKPDGX6nHyODGmad0oGov7YC0Nt+jZlh87hh4WUHUGS9dQlBXmyMSiyC
+	 qXPESEovp9HC1dxuySkWcpSFve1RaU9yAXJzfWZmeGC1bjYoGyG9QInJnhg9ftrUsIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCp9FW6z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=I-love.SAKURA.ne.jp;
+	spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp;
+	arc=none smtp.remote-ip=202.181.97.72
+Received: from www262.sakura.ne.jp (www262.sakura.ne.jp [202.181.97.72])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C19606A31A;
-	Fri, 25 Dec 2026 09:23:23 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCp9FW6z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACD221F000D9;
-	Fri, 25 Dec 2026 09:23:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798190603;
-	bh=7vrtNWkwF77D2o8JHFaU6GZENyviLIjyUssJhCVqnS8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OCp9FW6znj6Y/HTpyqaBYZIDuSXOQgiO+wwRFgw3hl5RdZuNhhHKuuNC04T5vuuMr
-	 BqZq0o9Z/4n6JV7WEKg/CGeo9kAPcKN5n53ISw7xQjmnSR08I/Wi3nEhO0KqlyEQr7
-	 Vl5Pu4N7zgLqr2m3mS1dGtWmvp5rO+BTqnBwa86/wrElRFhaf+ZYdVyTHNyNH+vkAX
-	 XErD9Vj4SQFPZMBq8mBxXaOPY+xzYsKJd58Rz6bSIoyDrb8HhUOSy20PZtREhtRUqn
-	 exh6/KuYnSNoUiT2QSnoU5Q5DPISyYxGkK1DsAWN3rH436nWXKmR4n3kkb1JhNXdpy
-	 3qIxeIg+1GSZQ==
-Subject: Re: [PATCH] can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
-From: netdev-bot+sashiko@kernel.org
-To: tristmd@gmail.com
-Cc: robin@protonic.nl, o.rempel@pengutronix.de, socketcan@hartkopp.net,
- mkl@pengutronix.de, kernel@pengutronix.de, linux-can@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- tristan@talencesecurity.com, kuba@kernel.org
-Date: Fri, 25 Dec 2026 09:23:22 +0000
-Message-ID: <179819060220.3130.16895021614016837678@kernel.org>
-In-Reply-To: <20261223194332.3608401-1-tristan@talencesecurity.com>
-References: <20261223194332.3608401-1-tristan@talencesecurity.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EBD1606A31A
+	for <linux-can@vger.kernel.org>; Fri, 25 Dec 2026 13:21:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EBD1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=I-love.SAKURA.ne.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp
+Received: from www262.sakura.ne.jp (localhost [127.0.0.1])
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6BPDLIFh071368
+	for <linux-can@vger.kernel.org>; Fri, 25 Dec 2026 22:21:18 +0900 (JST)
+	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
+Received: from [192.168.1.6] (M106072072000.v4.enabler.ne.jp [106.72.72.0])
+	(authenticated bits=0)
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6BPDLIsH071365
+	(version=TLSv1.2 cipher=AES256-GCM-SHA384 bits=256 verify=NO)
+	for <linux-can@vger.kernel.org>; Fri, 25 Dec 2026 22:21:18 +0900 (JST)
+	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
+Message-ID: <5f5b5eb9-342e-4118-b63c-54cb62a8bf1b@I-love.SAKURA.ne.jp>
+Date: Fri, 25 Dec 2026 22:21:19 +0900
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -63,247 +50,119 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: linux-can@vger.kernel.org
+From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+Subject: [PATCH v2] can: j1939: fix possibility of UAF on module unload
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Anti-Virus-Server: fsav212.rs.sakura.ne.jp
+X-Virus-Status: clean
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+Since module refcount is currently associated with lifecycle of j1939
+sockets, we need to make sure that all resources associated with socket
+("struct j1939_priv", "struct j1939_ecu", "struct j1939_session") are
+synchronously destructed before socket is destructed. Otherwise,
+j1939_module_exit() can complete and memory for this module is unmapped
+and cause UAF.
 
-Critical: 0 · High: 2 (1) · Medium: 1 (1) · Low: 2
+Fix this problem by also associating module refcount with "struct
+j1939_priv" (which is held by "struct j1939_ecu" and "struct j1939_session"
+until their destruction completes). A refcount leak in "struct j1939_*"
+after this change (if any) will cause "rmmod can_j1939" to fail with EBUSY.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+---
+Changes in v2:
+- Don't use module local WQ.
 
-- [High] The j1939_ecu_timer_cancel() call added to j1939_ecu_unmap_all()
-  (net/can/j1939/bus.c:117) never cancels a pending address-claim timer,…
-- [High] On PREEMPT_RT, the new hrtimer_cancel() under
-  write_lock_bh(&priv->lock) in j1939_ecu_unmap_all()…
-- [Medium] The commit message presents an already-fixed leak as still
-  open.
-- [Low] The Fixes: tag names the wrong commit.
-- [Low] The patch author address does not match the sign-off.
+If I recall correctly, there were 6 problems pointed out by sashiko.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but an address-
-  claim timer that is still pending when the last J1939 socket closes…
-- [Medium] This problem wasn't introduced by this patch, but
-  j1939_ecu_unmap_all() removes ECUs from priv->ents[] without resetting…
+(1) There was a possibility of deadlock in j1939_ecu_timer_handler().
 
---
+    This problem was fixed by commit 32ef7b4de77b ("can: j1939: avoid address-claim
+    timer deadlock").
 
-can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
+(2) There was a refcount leak in "struct j1939_ecu".
 
-This commit adds a j1939_ecu_timer_cancel() call for each ECU found in
-priv->ents[] before j1939_ecu_unmap_all() unmaps it. The intent is to stop
-the 250 ms address claim timer from re-mapping an ECU after the unmap, and to
-release the reference taken by j1939_ecu_timer_start() synchronously.
+    This problem was fixed by commit 9b66149381eb ("can: j1939: fix "struct j1939_ecu"
+    refcount leak").
 
-> j1939_ecu_unmap_all() removes ECUs from the address table but does
-> not cancel their address claim timer. If the 250 ms timer fires after
-> unmapping, j1939_ecu_timer_handler() re-maps the ECU into priv->ents[],
-> creating a stale reference that keeps priv and ndev pinned.  Repeated
-> interface creation and removal leaks network namespaces.
+(3) There was a possibility of list corruption in __j1939_ecu_release().
 
-[Severity: Medium]
-Is this leak still reachable in the current tree?
+    This problem will be fixed by "[PATCH v3] can: j1939: fix possibility of list
+    corruption in __j1939_ecu_release()" at
+    https://lkml.kernel.org/r/49a742ed-5723-4b97-8702-a128554a61ff@I-love.SAKURA.ne.jp .
+    sashiko might mention this problem just because not yet landed to net.git tree.
 
-Commit 9b66149381eb ("can: j1939: fix "struct j1939_ecu" refcount leak")
-appears to have fixed the same sequence with this check:
+(4) There was a refcount leak in "struct j1939_session".
 
-net/can/j1939/bus.c:j1939_ecu_map_locked() {
-	...
-	if (!kref_read(&priv->rx_kref))
-		return;
-	...
-}
+    This problem will be fixed by "[PATCH v5] can: j1939: fix "struct j1939_session" refcount
+    leak" at https://lkml.kernel.org/r/ac9afcc0-34af-42a2-9d94-5454fbb06c57@I-love.SAKURA.ne.jp .
+    sashiko might mention this problem just because not yet landed to net.git tree.
 
-On the final j1939_netdev_stop()->__j1939_rx_release() path, rx_kref is
-already 0. A late timer then returns without mapping, and
-j1939_ecu_timer_handler() still drops the timer reference.
+(5) Module can be unloaded before all "struct j1939_*" objects are destructed.
 
-On NETDEV_DOWN with a socket still bound, a late timer can map the ECU. That
-mapping seems to be removed on NETDEV_UNREGISTER, when
-j1939_sk_netdev_event_unregister() calls j1939_netdev_stop() for each bound
-socket and the last call runs j1939_ecu_unmap_all() again.
+    This patch is intended for fixing this problem. sashiko was repeatedly complaining
+    that timers are not canceled synchronously. But waiting for destruction of all
+    "struct j1939_*" objects can imply synchronously waiting for completion of timers.
 
-Could the commit message mention 9b66149381eb and explain how the namespace
-leak can still occur, ideally with a reproducer?
+(6) There is a possibility of deadlock between j1939_session_list_lock() and j1939_session_cancel().
 
-> Fixes: 93a27b5891b8 ("can: j1939: add missing calls in NETDEV_UNREGISTER notification handler")
+    sashiko might mention this problem, but I will post a follow-up patch to fix
+    this problem after the patch for (4) landed to net.git tree.
 
-[Severity: Low]
-Is this the right Fixes: target? Commit 93a27b5891b8 only added two calls to
-the NETDEV_UNREGISTER case of j1939_netdev_notify() in net/can/j1939/main.c:
+ net/can/j1939/main.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-	j1939_cancel_active_session(priv, NULL);
-	j1939_sk_netdev_event_netdown(priv);
-
-It did not touch j1939_ecu_unmap_all(), ac_timer, or the mapping done from
-j1939_ecu_timer_handler().
-
-The timer and unmap interaction seems to date from 9d71dd0c7009 ("can: add
-support of SAE J1939 protocol"), which is also the Fixes: target used by
-9b66149381eb.
-
-> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
-
-[Severity: Low]
-This isn't a runtime bug, but the commit author address is
-tristmd@gmail.com while the only Signed-off-by uses
-tristan@talencesecurity.com. checkpatch reports this as
-FROM_SIGN_OFF_MISMATCH.
-
-Could the patch be resent with matching addresses, for example with a From:
-line in the body that uses the signed-off address?
-
-> diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
-> index b045d5c177e37..d6d14e44919ae 100644
-> --- a/net/can/j1939/bus.c
-> +++ b/net/can/j1939/bus.c
-> @@ -112,9 +112,12 @@ void j1939_ecu_unmap_all(struct j1939_priv *priv)
->  	int i;
->  
->  	write_lock_bh(&priv->lock);
-> -	for (i = 0; i < ARRAY_SIZE(priv->ents); i++)
-> -		if (priv->ents[i].ecu)
-> +	for (i = 0; i < ARRAY_SIZE(priv->ents); i++) {
-> +		if (priv->ents[i].ecu) {
-> +			j1939_ecu_timer_cancel(priv->ents[i].ecu);
-
-[Severity: High]
-Can this call ever cancel a pending address claim timer?
-
-The loop in j1939_ecu_unmap_all() only visits ECUs present in priv->ents[],
-but an ECU with a pending ac_timer does not seem to be there yet.
-
-The timer is only armed at the end of j1939_ac_process() in
-net/can/j1939/address-claim.c, where the ECU is either newly created or has
-just been unmapped from its previous address:
-
-	/* save new addr */
-	if (ecu->addr != skcb->addr.sa)
-		j1939_ecu_unmap_locked(ecu);
-	ecu->addr = skcb->addr.sa;
-	...
-	j1939_ecu_timer_start(ecu);
-
-The ECU only enters priv->ents[] once the timer has expired:
-
-j1939_ecu_timer_handler()
-  j1939_ecu_map_locked(ecu)
-    ent->ecu = ecu;
-  return HRTIMER_NORESTART;
-
-Until then it is only on the priv->ecus list, so it fails the
-if (priv->ents[i].ecu) test and is skipped.
-
-If a claim from a new NAME arrives and the interface goes down within 250 ms
-while a socket is bound, rx_kref is still non-zero. Doesn't the skipped timer
-then fire and map the ECU after j1939_ecu_unmap_all() has finished, as the
-commit message describes?
-
-Would the loop need to walk priv->ecus instead? That walk would need
-list_for_each_entry_safe() or a temporary ECU reference, because the timer
-reference can be the last one on a remote ECU.
-
-[Severity: High]
-On PREEMPT_RT, can this hrtimer_cancel() under write_lock_bh(&priv->lock)
-deadlock with the hrtimer softirq?
-
-If the ac_timer callback has mapped the ECU and dropped priv->lock but is
-still marked as running, hrtimer_cancel() waits in
-hrtimer_cancel_wait_running():
-
-	atomic_inc(&base->cpu_base->timer_waiters);
-	spin_lock_bh(&base->cpu_base->softirq_expiry_lock);
-
-The softirq holds softirq_expiry_lock while it runs callbacks. If it reads
-timer_waiters as 0 in hrtimer_sync_wait_running() before the increment above,
-it keeps that lock and starts the next expired timer.
-
-That next timer could be a J1939 transport timer for the same priv:
-
-CPU A
-j1939_ecu_unmap_all()
-  write_lock_bh(&priv->lock)
-  j1939_ecu_timer_cancel()
-    hrtimer_cancel()
-      hrtimer_cancel_wait_running()
-        blocks on softirq_expiry_lock
-
-CPU B, holding softirq_expiry_lock
-j1939_tp_rxtimer()
-  __j1939_session_cancel()
-    j1939_send_one()
-      j1939_ac_fixup()
-        j1939_name_to_addr()
-          read_lock_bh(&priv->lock)
-          blocks on CPU A
-
-The write_trylock() in j1939_ecu_timer_handler() only covers that handler,
-not the other soft timers run under the same expiry lock.
-
-j1939_ac_process() already cancels the timer under priv->lock, but
-j1939_ecu_unmap_all() did not before this patch.
-
-Could the ECUs be collected with references held under priv->lock, and their
-timers cancelled after the lock is dropped?
-
->  			j1939_ecu_unmap_locked(priv->ents[i].ecu);
-
-[Severity: Medium]
-This is a pre-existing issue, but can an ECU that survives this unmap get
-stuck unmapped after the interface comes back up?
-
-j1939_ecu_unmap_locked() clears ent->ecu but leaves ecu->addr unchanged. An
-ECU referenced by a socket bound with a source NAME stays on priv->ecus across
-NETDEV_DOWN with its old address still recorded.
-
-When the same NAME then claims the same address, j1939_ac_process() in
-net/can/j1939/address-claim.c exits early and never starts the timer:
-
-	if (ecu && ecu->addr == skcb->addr.sa) {
-		...
-		goto out_ecu_put;
-	}
-
-The ECU is never mapped again, so j1939_name_to_addr() returns
-J1939_IDLE_ADDR and j1939_ac_fixup() fails sends from that NAME with
--EADDRNOTAVAIL.
-
-If the loop is changed to cancel the timers of pending ECUs, wouldn't those
-ECUs end up in the same state unless ecu->addr is also reset?
-
-> +		}
-> +	}
->  	write_unlock_bh(&priv->lock);
->  }
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can a timer skipped by
-j1939_ecu_unmap_all() fire after can_j1939 has been unloaded?
-
-If a claim from a new NAME arms ac_timer and the last socket is closed within
-250 ms, __j1939_rx_release() calls j1939_ecu_unmap_all(), which skips the
-unmapped ECU and leaves its timer queued.
-
-The timer holds references on the ECU, and through it on priv and the
-net_device, but not on the module. Module exit does not cancel or wait for it
-either:
-
-net/can/j1939/main.c:j1939_module_exit() {
-	can_proto_unregister(&j1939_can_proto);
-
-	unregister_netdevice_notifier(&j1939_netdev_notifier);
-}
-
-If the unload completes before the timer expires, would the hrtimer softirq
-call j1939_ecu_timer_handler() in freed module text?
-
-Cancelling the timers of all ECUs on priv->ecus during the final rx release
-would cover the main case. Receivers still in flight that could arm a timer
-would also need to be drained.
-
+diff --git a/net/can/j1939/main.c b/net/can/j1939/main.c
+index d9384cf0e356..1a03dbff0a17 100644
+--- a/net/can/j1939/main.c
++++ b/net/can/j1939/main.c
+@@ -132,6 +132,11 @@ static struct j1939_priv *j1939_priv_create(struct net_device *ndev)
+ 	if (!priv)
+ 		return NULL;
+ 
++	if (!try_module_get(THIS_MODULE)) {
++		kfree(priv);
++		return NULL;
++	}
++
+ 	rwlock_init(&priv->lock);
+ 	INIT_LIST_HEAD(&priv->ecus);
+ 	priv->ndev = ndev;
+@@ -165,6 +170,7 @@ static void __j1939_priv_release(struct kref *kref)
+ 
+ 	netdev_put(ndev, &priv->dev_tracker);
+ 	kfree(priv);
++	module_put(THIS_MODULE);
+ }
+ 
+ void j1939_priv_put(struct j1939_priv *priv)
+@@ -281,8 +287,7 @@ struct j1939_priv *j1939_netdev_start(struct net_device *ndev)
+ 		 */
+ 		kref_get(&priv_new->rx_kref);
+ 		mutex_unlock(&j1939_netdev_lock);
+-		netdev_put(ndev, &priv->dev_tracker);
+-		kfree(priv);
++		j1939_priv_put(priv);
+ 		return priv_new;
+ 	}
+ 	j1939_priv_set(ndev, priv);
+@@ -297,9 +302,7 @@ struct j1939_priv *j1939_netdev_start(struct net_device *ndev)
+  out_priv_put:
+ 	j1939_priv_set(ndev, NULL);
+ 	mutex_unlock(&j1939_netdev_lock);
+-
+-	netdev_put(ndev, &priv->dev_tracker);
+-	kfree(priv);
++	j1939_priv_put(priv);
+ 
+ 	return ERR_PTR(ret);
+ }
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223194332.3608401-1-tristan%40talencesecurity.com
+2.56.1
+
