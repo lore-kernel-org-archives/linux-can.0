@@ -1,88 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798307344;
-	b=YxqGJKPkrQlmo+7rvPB/Bv4hbpKJxtATnIjYrkMH5G3lTn2f8OzJ1Q014dq1A8eO5FKv
-	 GpH7XhPPEtu5trJFWfeIhwPxqOXtvAUwPro8ZxRLevNYqIp4T7KDnHtNzh03KyGXJBPyR
-	 JhFZzQjEb7wsV+ErmVO+1wU+sUurp0VjaBqEJGQfVjfsuKSW6GO76vKJ5fWP0GS77bI47
-	 l4vJI3p0oF0aar52GqXAwDAFkXQUWK6q6YIUUKDKQkcPWywuFc3JNJB8n7clpDshKZ3Mj
-	 jJn+1ciMOTHWIGva0+BvRta/+hGfLpz67zCVIZCZKxcfmmoJlRc9nc1cbo7QzwznaGA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798307344;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=UH77zAiAv0MW3jrpU1DsXtq/fyISi25AtDvqn8aHiMQ=;
-	b=nmlnkapu5A1ZtxYjsT++xSklmVAlpHU73x11fhCMT9vl65NJpM4VfXqi9E/XAkqCCHQy
-	 9rKz5aatxn/EE74hMfhzsjuB11jpHr01mIpy+aFUoPfHe2lzfGqB1wJQ26LyeRGYQT6Gd
-	 dlZUz0WGDjBo3Lv9oCLS6sErSy2valkBl587yW9MwNfzEsPE0HK7Z0tR9apJ0E9nIWBqb
-	 YASOcIPXak4B7n9SZszT8JlsozhtwQnpAUD7wMIReCJ/6i9sBGV01hOkud/xy2j/8RceS
-	 iXDewsHJfkR3sGW6sqV6Vc2eSMNacICxHDhXEWyx8MBUvKvuyNYcm8UYNHboEYMwpEg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Cn4hKYkM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798320376;
+	b=GBwqiImrsuX1MJX0qCyRpMvANWiCYCDmKpel2APO9huSnYAmVGtQIEiYPT+2zL5RB8jZ
+	 RwtZndRvssqTGwmh1OS2QuBDDoflddTM4p+7jicG/uY/hmu0Vdb+VJPY1HO+cFvSyHoqC
+	 nBspvYaDr3vAB6i9Xmp6RKkOhMBEbtY6L+6TA4uOc8DHJSvNHSRjDxQpf0Gfdu5+JnSsY
+	 W6KQeJpyfEcL1JVXiVjtVhUYOXQm+3cTWNMwIpp6xgvI9UD3BWS4EuFhBU0C2ac0UotPB
+	 YkimJYASEtBYOfSVa5AkExAgTobYCLCq5wd0NIfo1d6eWche3YPUSegmYydrBwgAPRg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798320376;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=IeVGvbYQ716p1v04q1V5fjvn5Wlk7XM4XLdwVOl7gcg=;
+	b=jAHUvhhjQXArcQHuwE0isfmemde8W1UcbykyV+qJ5zmOW8GoWrxv6aTk46zvOCp3KpKt
+	 f17gPDTk0ALQDAPtTlPFH6jNRd1m7oOj/U0YYmqbxOEmevqrZVUh3pmKeMPYR4dvegB76
+	 0tIA0PTnBhZ2wqysUuqjouheR/LGBWcI3S6N5F/hFd1Yzq6JtzbrB66ZGSs4rRQiGbwEu
+	 GKNxLStp9xc0Xg3upTgo5TGZ9DFRxlsqjiPovjTVTOPihEUUohf4/1ClQLcvrphJDlGxb
+	 bFmM7/VDTwXYNKcmOi/Z8br3hlSpEN00yXij2IOQuVezPU49wzGB/zDMZ95PFVMPnFw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hO58Af6r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90D1F606A31A;
-	Sat, 26 Dec 2026 17:49:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90D1F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EBA6606A320
+	for <linux-can@vger.kernel.org>; Sat, 26 Dec 2026 21:26:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Cn4hKYkM
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 57418201EB2;
-	Sat, 26 Dec 2026 18:48:54 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1798307334;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=UH77zAiAv0MW3jrpU1DsXtq/fyISi25AtDvqn8aHiMQ=;
-	b=Cn4hKYkMhVT3XM1L9eGRDkhlwDX0bVBTHYtQaujNrWB8OSLxZbpWo1Xewb5/1YnDbJDH2/
-	IDuUNEu9kwdtPY4xiX5PAdAgkux1UC7A6Z0rmyFdD715m1V/BhXG+g/anQA3v2e9JqbU3e
-	yZ5U4bGbH6xgZm6Az+YS9jZEGCcQtLCTJnKVcI1rSRPJhq+f4dK3XdGxWq948fpsTTP9GV
-	2ndY4wyJxHMH1r/u2lziblDWV2xhLbVeT8LtDWtIUzws6RVpqwG3fo5RLhillE2F1Ui6V6
-	GQ4Z8U2IH/czr772+rYghnyeZV5s1cSyVxuR+De6ec+89+HPf35QI/log3fOyQ==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1798307334; a=rsa-sha256;
-	cv=none;
-	b=eXj3PrVgV/tGFD3VHoAMnmL3a0yCg61BL3in0kfKlmBKKqL5D8ehj0ab925XnJnnNQUjUq
-	ZNWDWWpxrJWAefW20WPFMNGvd0xgQr96pbKCIFwjVJrh8dtbV/GewU/RUHRoGDRogSr1bK
-	XZN3GHZpspdYLhQDOx8D75jzIRzQfhSZNYSa7uJgpqAJrHFq01b/onBiN/TRJLn8I+KAv6
-	cMCKYuX4v8+3LOzHjqluIA3EmKjVBTuAUMWZRKPK8BrHTPZBIo3rNi4UZqO+Xx6r1Sgf1W
-	lWC09SswmrtXJ0xDeGH8cH+383uerTebgztHsZiaeqUD2fR2JGsbt4vhMZEO5Q==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1798307334;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=UH77zAiAv0MW3jrpU1DsXtq/fyISi25AtDvqn8aHiMQ=;
-	b=GyWQjCLbfasg6hN1zBxzNHldJ3UaVkQN1vPTBrNopuyQEEOL84tFimJRGzmAxRxkieTL2u
-	LBSqdmkPyA21EgTKESosd/hx1b2BHRwmw7iScmTI3BDGCQDkyZIcJyDQdT5/z6itLIXNsZ
-	OYQA+hWCbBHiwzKI+THyTfXs/4BmG4alIr4U+C+DN/zTLMSmsVOs5kZrJBn2fjf+Nzr+zg
-	qzDVJN5s68w6MkRnrviGKPAlIiq8vilVsVhKMr0hR1K6J8Oxin816D6K16NDpbcioCztfl
-	qAsChnWfkBLtKMEO0Czxs+vcbeok2jflRFYRwm07vOW4Pl0Pkrvaii6zG7iGng==
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id 3ED831BF9A4; Sat, 26 Dec 2026 18:48:54 +0100 (CET)
-Date: Sat, 26 Dec 2026 18:48:54 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
-Cc: Tristan Madani <tristmd@gmail.com>, robin@protonic.nl,
-	kernel@pengutronix.de, socketcan@hartkopp.net, mkl@pengutronix.de,
-	Tristan Madani <tristan@talencesecurity.com>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	linux-can@vger.kernel.org
-Subject: Re: [PATCH v3] can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
-Message-ID: <ay_-BucE5dIwTkVt@pengutronix.de>
-References: <20261224164315.1910684-1-tristmd@gmail.com>
- <a75c520a-97b0-4bfb-80db-239a50a4cf56@I-love.SAKURA.ne.jp>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hO58Af6r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96EA61F000D9;
+	Sat, 26 Dec 2026 21:26:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798320375;
+	bh=IeVGvbYQ716p1v04q1V5fjvn5Wlk7XM4XLdwVOl7gcg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hO58Af6r5iY6yADIaDT/LhnjXA5BTv//N0V7DIyRvhite4N7vP+xa1uwzIR/jdzSL
+	 8Dz6qny2iW73x0+yWCFkFyaIGlJbhNe/bAK/HlxuZt8uEYXxncBcoxeW/mtgzh71s/
+	 Hn0FN+nlpJMWVk+4WhdBYNZAo/ruVzDi7cSb5VMGtYTS2VUdKzvXMwcdZOg4tCta6N
+	 ligkPrC/8zRea5xpYpqmX3FPfI0aq8XMqx7Ufbk2Mp/CxbxORXVvDMQzOtwQ3FjXwm
+	 B9vk719sEBlVDdIETyYXa+HLiAQlsdm3fAyuqVHR49Vz+PjKNHpp/o+uB0lukm7bQV
+	 l/o0tjPsK4cOQ==
+Message-ID: <sashiko-outbox-289258@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH can v3 1/3] can: vxcan: set can_iif and reset the hop
+ counter only across namespaces
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QmVuamFtaW4gQXJlZ2dlciAoSEVTUyBBRyk=?= <benjamin.aregger@kognetwork.ch>
+Cc: linux-can@vger.kernel.org, "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver
+ Hartkopp" <socketcan@hartkopp.net>, "Vincent Mailhol" <mailhol@kernel.org>, "Oleksij
+ Rempel" <o.rempel@pengutronix.de>
+In-Reply-To: <20261225212533.1586186-2-benjamin.aregger@kognetwork.ch>
+References: <20261225212533.1586186-1-benjamin.aregger@kognetwork.ch>
+ <20261225212533.1586186-2-benjamin.aregger@kognetwork.ch>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -92,25 +63,77 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <a75c520a-97b0-4bfb-80db-239a50a4cf56@I-love.SAKURA.ne.jp>
+Date: Sat, 26 Dec 2026 21:26:15 +0000
 
-On Fri, Dec 25, 2026 at 07:50:11AM +0900, Tetsuo Handa wrote:
-> On 2026/12/25 1:43, Tristan Madani wrote:
-> > Fixes: 93a27b5891b8 ("can: j1939: add missing calls in NETDEV_UNREGISTER notification handler")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
->
-> I think the Fixes: should be 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-> if we want to apply this patch. Actually, I don't think we need to apply this patch,
-> for I am planning to submit a patch that waits for completion of destruction of
-> all struct j1939_* objects before module unload.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] can: vxcan: data race on peer->ifindex in vxcan_xmit() during
+  netns move
+--
 
-Tetsuo - agreed.
+commit 0652f0637f8853917961ff64bc4683837ccdf628
+Author: Benjamin Aregger (HESS AG) <benjamin.aregger@kognetwork.ch>
 
-Tristan - please wait. We have here queue of patches addressing some of
-this issues.
+can: vxcan: set can_iif and reset the hop counter only across namespaces
 
-Best Regards,
-Oleskij
+This commit updates vxcan_xmit() to reset csx->can_gw_hops and set
+csx->can_iif to the peer's ifindex only when the peer is in a different
+network namespace.
+
+Link: https://lore.kernel.org/linux-can/c589afaf-7ace-4055-b2c8-2dac4bc6bae=
+7@hartkopp.net/
+
+> diff --git a/drivers/net/can/vxcan.c b/drivers/net/can/vxcan.c
+> index 51148a81d1d9d..8475e283061a6 100644
+> --- a/drivers/net/can/vxcan.c
+> +++ b/drivers/net/can/vxcan.c
+> @@ -77,11 +77,17 @@ static netdev_tx_t vxcan_xmit(struct sk_buff *oskb, s=
+truct net_device *dev)
+>  		goto out_unlock;
+>  	}
+> =20
+> -	/* reset CAN GW hop counter */
+> -	csx->can_gw_hops =3D 0;
+> -	/* start with new CAN skb UID in the other namespace */
+> +	/* start with a new CAN skb UID for the peer */
+>  	csx->can_skb_uid =3D 0;
+> =20
+> +	/* reset the hop counter and update the incoming interface only
+> +	 * when crossing network namespace boundaries
+> +	 */
+> +	if (!net_eq(dev_net_rcu(dev), dev_net_rcu(peer))) {
+> +		csx->can_gw_hops =3D 0;
+> +		csx->can_iif =3D READ_ONCE(peer->ifindex);
+> +	}
+
+[Severity: Low]
+Can READ_ONCE(peer->ifindex) race with __dev_change_net_namespace()?
+
+When peer moves namespaces, __dev_change_net_namespace() closes peer and
+calls netif_carrier_off(dev) under rtnl_lock().  linkwatch_event() then
+blocks on rtnl_lock(), so dev stays IFF_UP with noqueue_qdisc and another
+CPU can run vxcan_xmit() alongside the plain store to peer->ifindex:
+
+CPU0                                CPU1
+__dev_change_net_namespace(peer)
+  rtnl_lock()
+  netif_close(peer)
+    vxcan_close(peer)
+      netif_carrier_off(dev)
+      (linkwatch waits on rtnl)
+                                    __dev_queue_xmit(dev)
+  dev_net_set(peer, net)              vxcan_xmit(oskb, dev)
+  peer->ifindex =3D new_ifindex         READ_ONCE(peer->ifindex) <-- data r=
+ace
+
+Because vxcan_xmit() does not bail out when !netif_running(peer), this
+triggers a KCSAN data race under CONFIG_KCSAN_STRICT=3Dy, even though
+enqueue_to_backlog() later drops the frame.
+
+Checking netif_running(peer) early in vxcan_xmit(), or using WRITE_ONCE()
+for the ifindex store in __dev_change_net_namespace(), would avoid the
+race.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225212533.1586=
+186-1-benjamin.aregger@kognetwork.ch?part=3D1
