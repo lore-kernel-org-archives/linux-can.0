@@ -1,88 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.232.182.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798233964;
-	b=NnZo6qrqp6tnefAQwVP65WP6dJyg9mxzizreOlVeVOsR7mDZNmoYfshtzEZqLsjjSBmL
-	 DXt8BhsqTn1cDn2KPgihVLm3d//DxPtY80V/beh4rXkiKTV19A0Pojhn+VyxKhUE17IHk
-	 Jb5T5fC3FLKvMC0ek7ZT4FrfZBYHt7PmHMheJrafJFITdxYsmoiZ2LD+RVdvcPGMNwXO6
-	 ZrmfEQOZkVxRfvFJY67FW7yKfDxITg8ZXFC2kI8wWb5GLks1m0A+FN8UX3WdQS2EqT2/n
-	 XHhclw2otRl1iN6IwrFYWyn5qPdbaOARfb4eAtsDU2erqEx8TIvsMaKQ91JXDQUwVZQ==
+	t=1798253912;
+	b=pgvkyc46JXYWPF1Y3up5RiYVrhAKjIOamcyYQ52neIGpNX2c+C1t8+AD/zcJTOMTtCM7
+	 0vYkNJV9JQC/hV3XPFV7VAS43ToaATGDLBcgDP9zOSQTwCvy+uuFKF61xJFQAjrTbmvQ8
+	 +PDbuBJk2zrU0JQZaJsBDQwcxoWSA0HdFFHNFIM3Gh8TlMsm9GbgGxz0y8jRUSOOZ2TS4
+	 AQSOvL2nkSkg6Ipqc2xt+nemDhK/qkF8zseUuXApbEug+y3FlD6u5MWN/OI88SxmaJ3Lv
+	 m2uBS/wjWSmsIH7GP2aPEEsW6nCvNul5yGCBURecqTUagHN8LsbBO6mi4dSP14HZyUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798233964;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Get-Message-Sender-Via:
-	 X-Authenticated-Sender:X-Originating-IP:X-Spampanel-Domain:
-	 X-Spampanel-Username:X-Spampanel-Outgoing-Class:
-	 X-Spampanel-Outgoing-Evidence:X-Recommended-Action:X-Filter-ID:
-	 X-Report-Abuse-To:X-Complaints-To;
-	bh=ZYGR7sle9i54W2KQzWKh3pOXFJWVDI5Z2c3zGPvN7Ws=;
-	b=CgnnTBsMr4RqR63htsO8Wa39Nd0Oln/WHNQj06excsINATAlZUGV7yOTpEgzPwBRX3Zg
-	 e55Ze9Vp9t7e5Jkx9eIMMEOauLeWr5NMvjuFEfclws3fkbcbtjoLeQUMSzslBQMklG4op
-	 rt+2U7VqPZTtlQRrWQ0fKxXKMIgFLqfR0ZlPwutuDvALPJHR+SpXB9a9ygxgA3N4uaOjo
-	 8Zmt5VxtYg+jjHHwoA1i7sFVXwtrRv4ovD3t5f8Ietce4jsWzPKw7hz6I/XgrxYdbFZ0f
-	 22h5PhR5G4FUC6Sk5pbISHco7/PQK1YLgh4b+yKI+p/OeTv3VrKBEpG5+iEbger35rQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798253912;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=yzsPqLfjQU5NbzGczHZsAOIA5C1+5ymXAWKWrR39ADk=;
+	b=OD2mjA+UsGGzt21rQUtWXW+CJJS/LhssvH/a/YWuYsMmqH2tzHp18T58d5E5fKiB/fnU
+	 +RwB3JZoBR1J3dLqSPiv/uQF+olXlvR5u7f5/i6exbHYxIAkqPWYyeJzHMtYLeXo8EEtt
+	 TYn8lNL0iQGrQ6ilGj+HBsNHSI5Xaj6zL6dw9tQ7ufpt2DYKQkKtueUTYXpWT5/LntOb4
+	 CcvrMGNunHJwElAx+dIiOxXpgR6Tk8mBzOBoxCgI9OnMJffDAMIwFJVGAU0Qcx/oSJWgV
+	 eA8moJXx6SKnpgAa5d7N43Gtp1eIq0eRixKzL3EYh9SXP9gnCmy5rE9ZA9UMIvAtDjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kognetwork.ch;
-	spf=pass smtp.mailfrom=kognetwork.ch;
-	dkim=pass header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=dHDn2+Dp;
-	arc=none smtp.remote-ip=46.232.182.219
-Received: from out10.tophost.ch (out10.tophost.ch [46.232.182.219])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RNLgoRh5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E62606A692;
-	Fri, 25 Dec 2026 21:26:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43E62606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kognetwork.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kognetwork.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB39C606A31A;
+	Sat, 26 Dec 2026 02:58:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kognetwork.ch header.i=@kognetwork.ch header.a=rsa-sha256 header.s=default header.b=dHDn2+Dp
-Received: from srv21.tophost.ch ([193.33.128.221])
-	by filter2.tophost.ch with esmtps  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.94.2)
-	(envelope-from <benjamin.aregger@kognetwork.ch>)
-	id 1xhCnM-006RZ4-J8; Fri, 25 Dec 2026 22:25:54 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kognetwork.ch; s=default; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=ZYGR7sle9i54W2KQzWKh3pOXFJWVDI5Z2c3zGPvN7Ws=; b=dHDn2+DpQ+Zk
-	sAGqx8jdnMYA4jDDccvus8z5vTBKSzzlqOPiXBqhKy1JEnYK5LH1FqmDLEg6JIpUwl7hdmfFmENE+
-	K2gsf6fQaRKvDDJrJW1Ubgqdo4wk+HOqyCat+q2ba8N0tRNDWgvTi7epAkSvmmBvsmd01M7cnHc7v
-	QzVUo2KYUDR23/dSwZSFnHqC3Y38F2OJswcFLRRMTC2zwCRz5u5ZGeCFNPOWpRwicb+p4BM3niN7/
-	MPBthGQFnofOP2Nsy+w55WvWhL5aGBxOoN29fLwMsAq0/rYwW9Z9Xtjq8JVKTA5FnZSytbS+GGp1N
-	izM2mu6nxK/uN8tFCiwcfw==;
-Received: from 31-45-239-77.dyn.cable.qlnet.ch ([77.239.45.31]:44374 helo=kognetwork.ch)
-	by srv21.tophost.ch with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <benjamin.aregger@kognetwork.ch>)
-	id 1xhCnQ-00000002Rpu-2ET2;
-	Fri, 25 Dec 2026 22:25:51 +0100
-From: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>
-To: Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Oliver Hartkopp <socketcan@hartkopp.net>
-Cc: "Benjamin Aregger (HESS AG)" <benjamin.aregger@kognetwork.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Luca Niederhauser <luca.niederhauser@joluna.ch>,
-	linux-kernel@vger.kernel.org,
-	linux-can@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH can v3 3/3] can: gw: document CGW_FLAGS_CAN_IIF_TX_OK and the scope of can_iif
-Date: Fri, 25 Dec 2026 22:25:32 +0100
-Message-ID: <20261225212533.1586186-4-benjamin.aregger@kognetwork.ch>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261225212533.1586186-1-benjamin.aregger@kognetwork.ch>
-References: <20261225212533.1586186-1-benjamin.aregger@kognetwork.ch>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RNLgoRh5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B85941F000D9;
+	Sat, 26 Dec 2026 02:58:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798253912;
+	bh=yzsPqLfjQU5NbzGczHZsAOIA5C1+5ymXAWKWrR39ADk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=RNLgoRh5Kv5U7TWvX3bPesZKAZo8/caT1JENGqgHMkA3qgng660zhkTWcoY7UlOuR
+	 8kAvVyqAJyQp1hl1zHrRnVJQFxbXF1l4ioxSwdAZ9RDjX/ScgVMNlYvR7ALy17JnCQ
+	 r4uLpocQb1WYmYrKsOyN8M2Zw+stqlnOsLJKcD1Mj9hlg+kmIMliJA8VLAQhz3VyTl
+	 jnEjEaPc5pXY13ajO3ivUHWe5fWugL0GvV2Ze0WXVtnZTRPgMwF5hvLW9nuFYw88AK
+	 dTm3cimaBTvcijIXDowEgpNw+FuVBUacThuy+HXZ4uTSy8DiLnydhZNej22zRKcBSI
+	 ENetFh6zb3Y0A==
+Subject: Re: [PATCH v2] can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
+From: netdev-bot+sashiko@kernel.org
+To: tristmd@gmail.com
+Cc: robin@protonic.nl, o.rempel@pengutronix.de, socketcan@hartkopp.net,
+ mkl@pengutronix.de, kernel@pengutronix.de, penguin-kernel@I-love.SAKURA.ne.jp,
+ linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, tristan@talencesecurity.com, kuba@kernel.org
+Date: Sat, 26 Dec 2026 02:58:31 +0000
+Message-ID: <179825391128.3130.14201959799874339655@kernel.org>
+In-Reply-To: <20261224140405.549609-1-tristmd@gmail.com>
+References: <20261224140405.549609-1-tristmd@gmail.com>
+X-sashiko-severity: Critical
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -92,121 +63,347 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Get-Message-Sender-Via: srv21.tophost.ch: authenticated_id: benjamin.aregger@kognetwork.ch
-X-Authenticated-Sender: srv21.tophost.ch: benjamin.aregger@kognetwork.ch
-X-Spampanel-Domain: smtpout.tophost.ch
-X-Spampanel-Username: 193.33.128.221
-Authentication-Results: tophost.ch; auth=pass smtp.auth=193.33.128.221@smtpout.tophost.ch
-X-Spampanel-Outgoing-Class: ham
-X-Spampanel-Outgoing-Evidence: SB/global_tokens (0.00191408323967)
-X-Recommended-Action: accept
-X-Filter-ID: 9kzQTOBWQUFZTohSKvQbgI7ZDo5ubYELi59AwcWUnuVn8cK3caaipXw24Rs0osQY3Hx4EYG5dwje
- a9Otp291XCu2SmbhJN1U9FKs8X3+Nt2aQQDG4BVFQIZ+h3dYT7MVweOcyCSJZDKiCsPrV9jkop2/
- +AJSVqYhC5zCcEuiAMU2/EiozZ2BYLwSXQzLhH37BMmyNbDn7R5kilAhwr3KtFb3AgNUGvQRnUF+
- Lycvfx+SVUSshQka8VpEeqGYZUq9IuPUuyX6wbufSMbHCR2n0YhSnw9YyoGHx/ukuag1WKBgVwOH
- o1Q5P5UfOQIL6Ibpx+HXNdUmkiGmW/r5/KmoLL0ZFs7AIGlqJcSMQo9hh7ZMxlWmNvECMW5x4ZlZ
- lIP/Qe+bc+r9MxWEuItVKVsOcgaWZebLForKfrUVUaaaBLpr/xSif3CfLfscPZHu3S83Prrgu04P
- VFZHtUBmGzDRzG4qUbap909k6dNRcnDwstDD277fVWfJx4jr/kBOV0D3vmHac32RMftuxlmX6fDa
- uFCc4sSlvPQ5LwtENdhrUPLnxrvPUkgNaZLoRcUUNTPJ2+43UPhLGxdAKd464DpGffl34gnRzxxb
- VS051MT1UQy/9HEbj+cOrUcvX+HSofXSb0GmX1T8DCt5ILGmJK5KIu/s+CDIxrylwfCYUsu6qQ+2
- hVebeELFtoafeYOCK1D/Xm8Yo5ypGxms8UaNVJ160hT4RrcEJ78Or/OpjI/0raYw09hGF65vJrEe
- 72cYi7ay2V1zxrL+SzjLB3TMlTslTE9We6AoBNBClM4AvOMnhxzGQdeBNIkLb6r47afaw/CH+sjU
- Kbr6fz8W7NLjcOM6d81ut2Ge9V+ZtTMBKLU8EVJ7GoRPh8Cl+/2u45mzdYTZ23wuiSl6aMoQLe6C
- J3eN6jGqyCHwWoFdnJdRPVjv7gy3wL2Y4F0412ezGCyTUPan7qeDdWksmHdCv1yP7tNbiA5N+YFO
- C8nz2YH9n85VkTvlgTl6fJxyntEfhZCKje4Z7/UhFbNz0iUfdrj8VYz9LXcZGhY0b1gdoSDQVfgn
- 2crTcTEzi/lPNfORI70eWd/yP3oZV8GsOS6rS7M7c9OI3+idX4Ts4xdG+C13IyWeZaLalTryGWFa
- dWqkMjPt7vk4Cy6fxH6au0QR8M8cA5riwSxFkWFMGVKJ7uEhPgQhPXEQ+U8m5ua99U1AahDFKT5N
- kmsHValO+kiLLsVqn5v+ac8QYRq2n2u/DR6gjQepQNhKydt4txuZ7HY7SSWldjeBvho9MLwpf/PK
- w2/V2xHH0iGFMs+AseKuV+w0d4Q+EwL6NdvhVnSXdCt+BZTUmbQJHHASJNUmoOHSoqgqxfHmWXK6
- lvryG3CEd0C89ccipeHMaa9saLQwGrhY80MwKh4l7Coksm7UK1kHiNOgoWN7TL4aPTC8KX/zysNv
- 1dsRx9IU1/N1BYyP6CTSvFuB/ivbGlK+QStG/T4eta6JZGr387EdN2bil7o2vvtQWkJjh/SIKhfp
- /x22T8C5srUFm0mpOZjtRv9x0vgNRwblAWzmMg==
-X-Report-Abuse-To: spam@filter1.tophost.ch
-X-Complaints-To: abuse@filter1.tophost.ch
 
-can-gw does not route a CAN frame back to its incoming interface unless
-the job has CGW_FLAGS_CAN_IIF_TX_OK. The flag is not documented, and the
-incoming interface is only valid within one network namespace: a frame
-that enters another namespace over a vxcan pair starts there with a new
-incoming interface and hop counter, so routing loops across namespaces
-are not detected.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-Describe the flag in the uapi header, and say in the kernel-doc of
-can_iif which interface the field holds. Also say there that a private
-hop limit (CGW_LIM_HOPS) only takes effect in the first rule that routes
-a frame, and name in vxcan_xmit() every field that is changed in the
-copied skb extension.
+Critical: 1 (1) · High: 1 · Medium: 2 · Low: 2
 
-Claude Code (Claude Fable 5.2 and Claude Opus 5.6) was used to write this
-patch. The comment in gw.h builds on a draft made with another AI
-assistant.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Signed-off-by: Benjamin Aregger (HESS AG) <benjamin.aregger@kognetwork.ch>
----
+- [Critical] Use-after-free introduced in j1939_ecu_unmap_all()
+  (net/can/j1939/bus.c:116-117).
+- [High] can: j1939: PREEMPT_RT lock inversion in j1939_ecu_unmap_all()
+- [Medium] Cancelling a pending address claim on NETDEV_DOWN leaves
+  ecu->addr set to the unconfirmed address (net/can/j1939/bus.c:116-117).
+- [Medium] The failure described in the commit message cannot occur in
+  the tree this patch applies to.
+- [Low] The stable metadata is misleading.
+- [Low] The comment in j1939_ecu_timer_handler()
+  (net/can/j1939/bus.c:151-157) that justifies write_trylock() names…
 
-Notes:
-    New in v3. The netdev-bot reviews of v1 and v2 asked for the kernel-doc
-    of can_iif, for the first-hop rule of CGW_LIM_HOPS and for the comment
-    in vxcan_xmit(). The wording "in the current network namespace" alone
-    would be wrong for can_iif: a frame that comes back over a second pair
-    first appeared in that namespace on another interface.
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but
+  j1939_ac_recv() (net/can/j1939/address-claim.c:257-268) and…
 
- drivers/net/can/vxcan.c     |  4 ++--
- include/net/can.h           |  3 ++-
- include/uapi/linux/can/gw.h | 10 ++++++++++
- 3 files changed, 14 insertions(+), 3 deletions(-)
+--
 
-diff --git a/drivers/net/can/vxcan.c b/drivers/net/can/vxcan.c
-index 8475e2830..d241aafe3 100644
---- a/drivers/net/can/vxcan.c
-+++ b/drivers/net/can/vxcan.c
-@@ -68,8 +68,8 @@ static netdev_tx_t vxcan_xmit(struct sk_buff *oskb, struct net_device *dev)
- 
- 	/* the cloned skb points to the skb extension of the already cloned
- 	 * oskb with an increased refcount. skb_ext_add() creates a copy to
--	 * separate the skb extension data which is needed to start with a
--	 * fresh can_gw_hops counter in the other namespace.
-+	 * separate the skb extension data, as can_skb_uid and, in another
-+	 * network namespace, can_gw_hops and can_iif are changed below.
- 	 */
- 	csx = skb_ext_add(skb, SKB_EXT_CAN);
- 	if (!csx) {
-diff --git a/include/net/can.h b/include/net/can.h
-index 2b8af2598..98c6fce81 100644
---- a/include/net/can.h
-+++ b/include/net/can.h
-@@ -13,7 +13,8 @@
- 
- /**
-  * struct can_skb_ext - skb extensions for CAN specific content
-- * @can_iif: ifindex of the first interface the CAN frame appeared on
-+ * @can_iif: ifindex of the first interface the CAN frame appeared on since it
-+ *           last entered the current network namespace
-  * @can_framelen: cached echo CAN frame length for bql
-  * @can_gw_hops: can-gw CAN frame time-to-live counter
-  * @can_ext_flags: CAN skb extensions flags
-diff --git a/include/uapi/linux/can/gw.h b/include/uapi/linux/can/gw.h
-index e4f095755..8843d5601 100644
---- a/include/uapi/linux/can/gw.h
-+++ b/include/uapi/linux/can/gw.h
-@@ -176,6 +176,16 @@ enum {
-  * frame can be processed as much as 'max_hops' times (which is given at module
-  * load time of the can-gw module). This value is used to reduce the number of
-  * possible hops for this gateway rule to a value smaller then max_hops.
-+ * The limit only takes effect when this rule is the first one to route the
-+ * frame.
-+ *
-+ * CGW_FLAGS_CAN_IIF_TX_OK (flag of struct rtcanmsg):
-+ * Allow sending a CAN frame back to its incoming interface, the first one
-+ * it appeared on since it last entered this network namespace. Without this
-+ * flag the rule skips such frames without counting them, and a rule with the
-+ * same source and destination interface is rejected. A frame that enters
-+ * another namespace via vxcan starts there with a new incoming interface and
-+ * hop counter. Routing loops across namespaces are therefore not detected.
-  *
-  * CGW_MOD_UID (length 4 bytes):
-  * Optional non-zero user defined routing job identifier to alter existing
+can: j1939: cancel ECU timers in j1939_ecu_unmap_all()
+
+This commit makes j1939_ecu_unmap_all() cancel the address-claim timers of
+all ECUs on the priv->ecus list before unmapping the entries in priv->ents[].
+The intent is to stop a pending timer from re-mapping an ECU after the
+network device has been unregistered.
+
+> j1939_ecu_unmap_all() iterates priv->ents[] to unmap ECUs during
+> NETDEV_UNREGISTER, but does not cancel the address-claim timers on those
+> ECUs.
+
+[ ... ]
+
+> If a pending timer fires after the network device is unregistered,
+> j1939_ecu_timer_handler() calls j1939_ecu_map_locked() which re-maps
+> the ECU into priv->ents[]. This creates a stale reference to a freed
+> ndev, leading to a resource leak and potential further issues when
+> the priv structure is later torn down.
+
+[Severity: Medium]
+Can this sequence still happen in the tree this patch applies to?
+
+Commit 9b66149381ebe9 ("can: j1939: fix "struct j1939_ecu" refcount leak")
+describes the same timer-after-unmap_all scenario, and
+j1939_ecu_map_locked() already has this guard:
+
+net/can/j1939/bus.c:j1939_ecu_map_locked() {
+    ...
+	if (!kref_read(&priv->rx_kref))
+		return;
+    ...
+}
+
+On NETDEV_UNREGISTER, j1939_ecu_unmap_all() is only reached from the final
+rx_kref put:
+
+j1939_sk_netdev_event_unregister()
+  j1939_netdev_stop()
+    kref_put_mutex(&priv->rx_kref, __j1939_rx_release, ...)
+      __j1939_rx_release()
+        j1939_ecu_unmap_all()
+
+rx_kref is already zero there, so a timer firing later maps nothing and
+drops its own reference.
+
+Is "a stale reference to a freed ndev" accurate? j1939_ecu_create_locked()
+calls netdev_hold() for each ECU, and that reference is only released in
+__j1939_ecu_release().
+
+Re-mapping is still possible on NETDEV_DOWN, where j1939_netdev_notify()
+calls j1939_ecu_unmap_all() while rx_kref can be non-zero. That does not
+leak, because the final __j1939_rx_release() unmaps again.
+
+Cancelling the timers does stop a timer and its ECU, priv and ndev
+references from outliving teardown by up to about 250 ms, but the changelog
+does not mention this.
+
+Could the changelog mention 9b66149381ebe9 and the NETDEV_DOWN behaviour
+change, and describe a failure that remains with that commit applied?
+
+> Fixes: 93a27b5891b8 ("can: j1939: add missing calls in NETDEV_UNREGISTER notification handler")
+> Cc: stable@vger.kernel.org
+
+[Severity: Low]
+Is this the right Fixes: target? 93a27b5891b8 only adds
+j1939_cancel_active_session() and j1939_sk_netdev_event_netdown() to the
+NETDEV_UNREGISTER case. It touches neither j1939_ecu_unmap_all() nor the
+address-claim timer.
+
+The missing cancellation seems to date from 9d71dd0c7009, which
+9b66149381ebe9 cites for the same leak.
+
+Should the stable request also name 32ef7b4de77b34 ("can: j1939: avoid
+address-claim timer deadlock") as a prerequisite? That commit changed
+j1939_ecu_timer_handler() from write_lock_bh() to write_trylock().
+
+If this patch is applied to a tree without it, can this deadlock?
+
+CPU1
+j1939_ecu_unmap_all()
+  write_lock_bh(&priv->lock)
+  j1939_ecu_timer_cancel()
+    hrtimer_cancel()              <- waits for the running handler
+
+CPU2
+j1939_ecu_timer_handler()
+  write_lock_bh(&priv->lock)      <- waits for CPU1
+
+The target tree already has the trylock, so it is not affected. The contents
+of the stable branches were not checked.
+
+> diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
+> index b045d5c177e37..d857e93140c8e 100644
+> --- a/net/can/j1939/bus.c
+> +++ b/net/can/j1939/bus.c
+> @@ -109,9 +109,13 @@ void j1939_ecu_unmap(struct j1939_ecu *ecu)
+>  
+>  void j1939_ecu_unmap_all(struct j1939_priv *priv)
+>  {
+> +	struct j1939_ecu *ecu;
+>  	int i;
+>  
+>  	write_lock_bh(&priv->lock);
+> +	list_for_each_entry(ecu, &priv->ecus, list)
+> +		j1939_ecu_timer_cancel(ecu);
+
+[Severity: High]
+Can this deadlock on CONFIG_PREEMPT_RT?
+
+ecu->ac_timer is set up with HRTIMER_MODE_REL_SOFT, and
+j1939_ecu_unmap_all() now calls hrtimer_cancel() on it with priv->lock
+held for writing. On PREEMPT_RT, if the callback is running,
+hrtimer_cancel() goes through hrtimer_cancel_wait_running(), which takes
+cpu_base->softirq_expiry_lock. That gives the order:
+
+  priv->lock -> softirq_expiry_lock
+
+hrtimer_run_softirq() holds softirq_expiry_lock while it runs the soft
+hrtimer callbacks, and the transport timer is one of them:
+
+hrtimer_run_softirq()             <- takes softirq_expiry_lock
+  j1939_tp_txtimer()
+    j1939_simple_txnext() or j1939_xtp_txnext_*()
+      j1939_send_one()
+        j1939_ac_fixup()
+          j1939_ecu_get_by_name()
+            read_lock_bh(&priv->lock)
+
+That is the reverse order:
+
+  softirq_expiry_lock -> priv->lock
+
+The write_trylock() in j1939_ecu_timer_handler() does not help, because
+the lock is taken by a different timer on the same CPU base:
+
+CPU0
+j1939_ecu_unmap_all()
+  write_lock_bh(&priv->lock)
+  hrtimer_cancel(&ecu->ac_timer)
+    hrtimer_try_to_cancel()       <- returns -1, callback running
+
+CPU1
+hrtimer_run_softirq()             <- holds softirq_expiry_lock
+  j1939_ecu_timer_handler()
+    write_trylock() fails, returns HRTIMER_RESTART
+  hrtimer_sync_wait_running()     <- timer_waiters still 0, lock kept
+  j1939_tp_txtimer()
+    read_lock_bh(&priv->lock)     <- waits for CPU0
+
+CPU0
+    hrtimer_cancel_wait_running()
+      spin_lock_bh(softirq_expiry_lock)   <- waits for CPU1
+
+Neither side can make progress, so the closing task and the soft hrtimer
+processing on CPU1 are both stuck. The window is narrow, but lockdep can
+report the inversion without hitting it.
+
+An unprivileged user can reach this path by closing the last J1939
+socket, via j1939_sk_release() -> j1939_netdev_stop() ->
+__j1939_rx_release(). __j1939_rx_release() does not cancel active
+transport sessions first, so a session txtimer may still be armed.
+NETDEV_DOWN also calls j1939_ecu_unmap_all().
+
+j1939_ac_process() already cancels the timer under priv->lock, so the
+inversion itself is not new, but this patch adds it to the teardown and
+NETDEV_DOWN paths.
+
+Could the timers be cancelled without holding priv->lock here, for
+example by taking a reference on each ECU under the lock and calling
+hrtimer_cancel() after dropping it? If so, what would stop a new address
+claim from re-arming a timer in between on NETDEV_DOWN, where rx_kref can
+still be non-zero? And should j1939_ac_process() be converted the same
+way?
+
+[Severity: Critical]
+Can this loop in j1939_ecu_unmap_all() (net/can/j1939/bus.c) read
+ecu->list.next from a freed ECU?
+
+For a claim from a NAME that has not been seen before, j1939_ac_process()
+creates the ECU, starts the timer and drops the creation reference:
+
+net/can/j1939/address-claim.c:j1939_ac_process() {
+    ...
+	j1939_ecu_timer_start(ecu);
+ out_ecu_put:
+	j1939_ecu_put(ecu);
+    ...
+}
+
+For the next 250 ms the armed timer holds the only reference. The ECU is on
+priv->ecus but not yet in priv->ents[].
+
+If j1939_ecu_unmap_all() runs in that window, from NETDEV_DOWN or from
+__j1939_rx_release() when the last socket closes:
+
+j1939_ecu_unmap_all()
+  j1939_ecu_timer_cancel(ecu)
+    hrtimer_cancel() returns 1
+    j1939_ecu_put(ecu)
+      __j1939_ecu_release()
+        list_del(&ecu->list);
+        kfree(ecu);
+
+list_for_each_entry() then loads ecu->list.next from the freed object. If
+that memory still holds LIST_POISON1, the next hrtimer_cancel() works on a
+bogus pointer. If it was reallocated, the loop operates on unrelated data.
+
+The same state is reachable locally by sending a claim and closing the last
+J1939 socket within 250 ms, since j1939_sk_release() calls
+j1939_local_ecu_put() before j1939_netdev_stop().
+
+Would list_for_each_entry_safe() work here?
+
+[Severity: Medium]
+What happens to an ECU that survives this cancellation in
+j1939_ecu_unmap_all() (net/can/j1939/bus.c) on NETDEV_DOWN?
+
+j1939_ac_process() stores the proposed address in ecu->addr before starting
+the timer. If the interface goes down within 250 ms of the claim, the timer
+is cancelled but ecu->addr keeps the unconfirmed address. A socket bound
+with that NAME keeps the ECU alive.
+
+When the interface comes back up and the same claim is repeated,
+j1939_ac_process() takes the early exit and does not restart the timer:
+
+net/can/j1939/address-claim.c:j1939_ac_process() {
+    ...
+	if (ecu && ecu->addr == skcb->addr.sa) {
+    ...
+		goto out_ecu_put;
+	}
+    ...
+}
+
+The ECU then stays unmapped, and j1939_ac_fixup() keeps returning
+-EADDRNOTAVAIL for sends using that NAME. This lasts until a different
+address is claimed or every socket holding the NAME releases it.
+
+Before this patch the timer still fired after NETDEV_DOWN and mapped the
+ECU, because rx_kref is non-zero while the socket is bound. ECUs that were
+already mapped at NETDEV_DOWN had the same stale address problem before this
+change.
+
+Should ecu->addr be reset to J1939_IDLE_ADDR when a pending claim is
+cancelled here?
+
+[Severity: Low]
+This isn't a bug, but should the comment in j1939_ecu_timer_handler()
+(net/can/j1939/bus.c) be updated as well? It explains the write_trylock() by
+naming only j1939_ac_process():
+
+	/*
+	 * j1939_ac_process() cancels this timer while holding priv->lock.
+	 * Don't block here, otherwise the timer and receive paths can
+	 * deadlock waiting for each other on different CPUs. Retry shortly
+	 * if the lock is held by the address claim writer or by a reader on
+	 * the receive path.
+	 */
+
+With this patch, j1939_ecu_unmap_all() also cancels the timer under
+priv->lock and relies on the same trylock. The comment could name both
+callers or state the rule generally.
+
+[Severity: Critical]
+This is a pre-existing issue and was not introduced by this patch, but can
+priv->ecus change underneath this walk even though priv->lock is held?
+
+j1939_ac_recv() and j1939_ac_fixup() (net/can/j1939/address-claim.c) drop
+their temporary ECU references without holding priv->lock, for example:
+
+net/can/j1939/address-claim.c:j1939_ac_recv() {
+    ...
+		ecu = j1939_ecu_get_by_addr(priv, skcb->addr.sa);
+		if (ecu) {
+			skcb->addr.src_name = ecu->name;
+			j1939_ecu_put(ecu);
+		}
+    ...
+}
+
+__j1939_ecu_release() neither takes nor asserts priv->lock before calling
+list_del() and kfree(). If the unlocked put is the final one:
+
+CPU1
+j1939_ac_recv()
+  j1939_ecu_get_by_addr()         <- map ref + temporary ref
+
+CPU2
+j1939_ac_process()                <- holds priv->lock
+  j1939_ecu_unmap_locked(prev)    <- drops the map ref
+
+CPU1
+  j1939_ecu_put()                 <- final put, priv->lock not held
+    __j1939_ecu_release()
+      list_del(&ecu->list);
+      kfree(ecu);
+
+Another CPU holding priv->lock in j1939_ecu_find_by_name_locked(), or in the
+new loop here, could then follow a poisoned or freed entry.
+j1939_ecu_get_by_name_locked() could also call kref_get() on an ECU whose
+refcount is already zero.
+
+list_for_each_entry_safe() would not close this race, since the saved next
+entry could be the one being freed. This was traced in the code and not
+reproduced.
+
+Could the final put be made to run under priv->lock?
+
+> +
+>  	for (i = 0; i < ARRAY_SIZE(priv->ents); i++)
+>  		if (priv->ents[i].ecu)
+>  			j1939_ecu_unmap_locked(priv->ents[i].ecu);
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224140405.549609-1-tristmd%40gmail.com
