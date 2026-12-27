@@ -1,53 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798352101;
-	b=V+uxObu/6YmawxfyY8nouGtESiJxawJ9r94xaOAnRZEcPiT+p91lQUP+gXLZMxOz+6nF
-	 jyrJtGYMFj6xBLLSn6Bnx+tUbxp2fi7XcZUT+sPTtWm3SoSW1uXaJlaEWZz9X65xKAeQz
-	 OtT1k9gswHgRdaeZFlD7gGAs8SuGOoUmxr+lVWIPzLlIC6/D932/29bpL4T25ZQYu3V7I
-	 Y+53Ub6Tku8c2WgMSRG33nnqXuiv5RMC5FTtMwBolGj4h8EFda5PqKdTL4AG6zQiUJ4Pz
-	 vxeuFDl/u4sM0GDN2FUcMGB2rrWGCJAc/guiVDdSLXSoKqncMNNy1Zz51YBmAZlQZ5g==
+	t=1798352105;
+	b=4h8Vba1fPvgSn3Gmcz1/9KQhmQ4aBPelRJiiVANzCrj/vDCIlz8CcFOzv9u72mlreqRY
+	 V8cud4yssf873KqPMwHncdisF5fTVMSgS9kW/sPmLMj3X9bj9PAxBIpCLS12Tjn/piO4D
+	 j0v4hNRD4BQKfNWMxgfFJGGWS92UNEnBugL0HjhxGFGMKXx5SAXIdJ+hsSdAYvw5PIXlv
+	 hRXYJaXSXVUYK6RL0tjpEgMb36YFHvFpG7pKTg48E1YYlVRTd0tOPqhY9ZmN0GyBFkE4f
+	 Df0DtW14PCFeR/1dsv28l2qbvrsYumYjZSiREtrCKG2hofGChq8eGdyeb/ETpgrXN/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798352101;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798352105;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=Ch/fEpJV7jb0BG+ONKbVDfb9Pm490rjE1kunx69HFVM=;
-	b=j6TBf3Eh+nXewKum0LUW7lv9YMF43bUXkim0rtOawz7dTOWCPvNHob/fCa64Bst60LVe
-	 lyTPRLrirlTijqi+zfZJq8PZtMQ3XwJpjjBQCG2JDERT0teGj18MLi9d5l0T2jM3Ao+ZU
-	 KPcRSK6Y9fWFxoycSCx8lWtkWyHJlDrPvE8RoaybWgEyM2mAX0frFlVRGDmSTqENCbWz/
-	 vobV/OcSCCMjf8Z1jlNbC3enF//vMZD5kvIbiwChc9y43JBLBapdHrRXJbmrgc43eZFC0
-	 iduVyuRSGI/6+9saxRFdD74U60K4/Qi6+ue0ZnFXSFkzi7GttdP5MZE1OxzZO6TcX0A==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=fl9K0RlqrqAewP7FMZQJmCJHFcSoVBybD90UpZ/FzR8=;
+	b=EaRvUp7FhlY+nDXZSdQCfFKTuBBZnc7geG4XS6RECxYvfqDGDStriHpMXIM1WWyJlKQN
+	 nNatoDZJFolDCYwsj/Jv7pzHBeNjc9FLE8D4RXXx/fa+pz3azvd49azUK7cORiq+AmQ6f
+	 GiMZZAzKYvTce4VBHXZMsMpd6J779ikudpa9tkGLDt8Dly8EmuuBiqtQzbBHu0/dKKEms
+	 4hWxYpopIp4LsrPeBCDdc9zJaod4qzCTwIDjVXW9tUsXWS7l5NceQZ21eoYBZOfBS0NTB
+	 Z2KNOcAmtBW2zAR0eATuXIH9FnWtsXObqdjzLxTbAeJKigGm0FQFfjKZQJmJjM8JF3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="IsBc/hUn";
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EUNyX4jh;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F8D7606A31A;
-	Sun, 27 Dec 2026 06:14:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F8D7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3873E606A31F;
+	Sun, 27 Dec 2026 06:15:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3873E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IsBc/hUn
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EUNyX4jh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=Ch/fEpJV7jb0BG+ONKbVDfb9Pm490rjE1kunx69HFVM=;
-	b=IsBc/hUnLo0mDQdozNfznUSBpCjYGOx1otnmtx2fIMlsdqzMwLHZapjVq4t79o
-	rzAPLNbdlNu6k6NBQEaqq1bwhkr9xnRm00XY3BpW9q1nopy9euvlbbFfiMWN40mi
-	rjqw+bNXxBH10HJtqXs4eB+58mBN7zcVTNW3OvdKkd03w=
+	Content-Type; bh=fl9K0RlqrqAewP7FMZQJmCJHFcSoVBybD90UpZ/FzR8=;
+	b=EUNyX4jhpJNOKzhmjuan7Ak0dkBXtFA/I/WQIPgVgvFaaQOisKg/+8EONUaUNX
+	ECQFrVEWpHQNUJ4fwZWa5QQ0S17HHVN9PnLY34ebCvnN2DtBpjzcyqRq81YthDQQ
+	HzQJ5XX6cs3hzRHxPmlV9gh+4aHrMmwiFLdU1sF5Ar5wg=
 From: Chaosheng Qu <quchaosheng000406@163.com>
 To: Marc Kleine-Budde <mkl@pengutronix.de>
 Cc: Max Staudt <max@enpas.org>, Vincent Mailhol <mailhol@kernel.org>, Oliver Hartkopp <socketcan@hartkopp.net>, linux-can@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v3 2/2] can: can327: clear tty->disc_data when register_candev() fails
+Subject: [PATCH net-next v3 0/2] can: slcan/can327: clear disc_data when register_candev() fails
 Date: Sun, 27 Dec 2026 14:13:48 +0800
-Message-ID: <862a5f81e3715a3e909cd5cec4132f5fcf9333a2.1798352028.git.quchaosheng000406@163.com>
-In-Reply-To: <cover.1798352028.git.quchaosheng000406@163.com>
-References: <cover.1798352028.git.quchaosheng000406@163.com>
+Message-ID: <cover.1798352028.git.quchaosheng000406@163.com>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -59,39 +56,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgAH7o_ErDBrUhv4OA--.38621S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Xr4rCF15tF1DAFy7AF4UCFg_yoW3Krc_Wr
-	4kZrsrAanrKrn5K3W8Cw43Zry0yr1UZF18Zrn2qry3K3yxtr45CFyv9r93Grn8GrsFgFZ8
-	Gr9rtw1kuw1qgjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU1O6pJUUUUU==
-X-CM-SenderInfo: xtxfxtprvkv0bjqqikiqw6il2tof0z/xtbC4wVDuGswrMXUJwAA3c
+X-CM-TRANSID:PigvCgCXwCe9rDBr2Fd_OQ--.46947S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7XF47ur4Dtr18trWUZr15XFb_yoW8JF45p3
+	92kFy3tFyqyw45uanrCF4xZ34ft3W7GFW2qa48t343W3y5CF18WrZxX3yqvF1jvrykZrWF
+	qr4qqwn7Wayqy3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UAkusUUUUU=
+X-CM-SenderInfo: xtxfxtprvkv0bjqqikiqw6il2tof0z/xtbDAB9BtmswrL+zhgAA3V
 
-can327_ldisc_open() sets tty->disc_data before register_candev(). If
-registration fails, free_candev() frees the net_device and the can327
-structure, leaving tty->disc_data dangling.
+This is v3 of "can: publish tty->disc_data only after register_candev()".
 
-Keep the ldisc/netdev ordering and clear the pointer in the failure path
-instead.
+Max NAKed v2 because moving the assignment after register_candev()
+reordered it against ldisc and netdev setup, which his SMT layer relies on.
+He suggested keeping the order and clearing disc_data in the failure path
+only.
+
+That is what this series does: in slcan_open() and can327_ldisc_open(),
+set tty->disc_data = NULL before free_candev() when register_candev()
+fails.
+
+v2: https://lore.kernel.org/all/cover.1792118038.git.chaosheng.qu.linux@gmail.com/
+
+Testing: built both drivers with CONFIG_CAN_SLCAN=m and CONFIG_CAN_CAN327=m
+on current master. The register_candev() failure path cannot be forced from
+userspace, so it is compile-tested only. The success path was tested in v2
+by attaching N_SLCAN and N_CAN327 to a pty under QEMU. checkpatch --strict
+is clean apart from the non-standard Assisted-by tag.
+
+Chaosheng Qu (2):
+  can: slcan: clear tty->disc_data when register_candev() fails
+  can: can327: clear tty->disc_data when register_candev() fails
+
+ drivers/net/can/can327.c           | 1 +
+ drivers/net/can/slcan/slcan-core.c | 1 +
+ 2 files changed, 2 insertions(+)
 
 Assisted-by: LLM
 Signed-off-by: Chaosheng Qu <quchaosheng000406@163.com>
----
- drivers/net/can/can327.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/net/can/can327.c b/drivers/net/can/can327.c
-index 90f5e35f3c8f..c8519e2259b0 100644
---- a/drivers/net/can/can327.c
-+++ b/drivers/net/can/can327.c
-@@ -1042,6 +1042,7 @@ static int can327_ldisc_open(struct tty_struct *tty)
- 	/* Let 'er rip */
- 	err = register_candev(elm->dev);
- 	if (err) {
-+		tty->disc_data = NULL;
- 		free_candev(elm->dev);
- 		return err;
- 	}
--- 
-2.43.0
-
 
