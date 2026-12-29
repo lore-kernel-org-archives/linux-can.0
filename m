@@ -1,88 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798555225;
-	b=iZR69G4YHQptRfFMNZxJSadpCwdoT/994iuV1hSZp86LQBGkPBmNELSzaQgH9QjxaOy1
-	 Nsn9Pn5yAuQRuO6ZQVYC7PG3PI6xk8faezXjJ6uXr70EcIIDcnYLoFBZKnotQl5mVq8eX
-	 2xLi7VHPsuj2BacxrT+2/Zanp2y09e7nPD67/RdUauwMECSlrXRyvoXDZsJGKkUg7tR2W
-	 qP5hQ1L7BEaaho4Wg69/NdTnpMkfZBlJus9RTBAAnKK5MojwbzkX82Euh2pZR7SkfDluP
-	 d/LebCwCJ4sU3PdmxAqhDK9WrgKTANCEfq2u0Ow6EhG7I7WVQ31/Snpo7VO+Nwbda2A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798555225;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=LCQhlD9fGQukDHYkNBEUF2S5bs8meBpt3PufgM2bVVw=;
-	b=xkpuiKEO4/8PYchu+XzkmgVtA1YBIdGpGILJCXjls3HjWgWOOx7H0SYysuNr85YaIYtw
-	 wtrziZyyC/b11vupSOzZvw/Q6vANoU8wQ+BUxHaHXrTUBPF/pUC2B/n74E+9WRUaBWDA5
-	 ZSMaQGMIIidG16kyQKhBKGjDxGZgCaIvzN1G99OoODuca2vt9Rc8lhRMILvq+xkWuTMPy
-	 B6WupTExENw7oCZyMrF9FYpuM2EpveJFiFLI/JDaDfMOo2CU+nZRV/wJsmDTRU4x4fqeg
-	 luvhhy3KIymkeTAJZYYSn/vAGQmp9svG//74pEdX2GcCuQ8KHkJR5vMpYhGKPjELHRw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=eR5+YCZP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.181.97.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798555315;
+	b=hVSXNol+28n/mFkjUhv1TQ/ilHGhM110VJdriaGdHOToP1HySTcR0FWWBz9bzxtajKkQ
+	 vtVGn5Uf6+cBFXyEEUpjJ0Kmt3VrKIu2A836bQV+VtuknzBfPTgr9ghq09lMrs3rSupQp
+	 2MQjarFEnw+u+WgSVMyeU+VOOtFaZKftSYtSAXrXSzwoctwijTO3oPmXJtqy2jDNjxAVB
+	 2TzhlmRrKReyK63GSHasK6a0wX4OWTTXB2M/+tA9BaSMiCtLLNtLjzHvZwTJ9QtxirRSu
+	 mCNUEO9DR42AgPFGo8t1b7klt227h4H4pM0JluTOdbAnkla05pkPbXD0WMjrdvq04jg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798555315;
+	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Content-Language:To:From:Subject:Content-Type:
+	 Content-Transfer-Encoding:X-Virus-Status:X-Anti-Virus-Server;
+	bh=DbFc8nGaXfjuIq1CoJF9CWB4uW8Y3/5akIaFjn+7UHM=;
+	b=rnIxqrHQBNS0NhS7Ek+JIJ1SYkZKJPzBEvSe/gma8kuOxspfN4+eVif01a80q0cDJZj1
+	 Ei2a61xRcQglemtG6N/9oUktsD2DYCeT1pNL2SF2+hUsgrNnpVpXsx0tUOGF/k42mqlpp
+	 NTKakBujjvXV+nV2Etuh8VeWToFJtFalvFOtiYkZm7H03Va1zOvbsc9rgvjy5oLOXIfRO
+	 GGEauPCQupjXKNuwtFrpA/wRQHU7xwmTJLesFo4f7Goowcai+cvIY0H8bi/e58fj0xPIh
+	 4Ch6PZl7zGcfp2FD8n2MlHMakgMjHRniN8SisXO7ixqPv+k8VcHLNhqMLfwoo7ShyiA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=I-love.SAKURA.ne.jp;
+	spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp;
+	arc=none smtp.remote-ip=202.181.97.72
+Received: from www262.sakura.ne.jp (www262.sakura.ne.jp [202.181.97.72])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFB61606A31F;
-	Tue, 29 Dec 2026 14:40:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFB61606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=eR5+YCZP
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3C2992017B1;
-	Tue, 29 Dec 2026 15:40:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1798555221;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LCQhlD9fGQukDHYkNBEUF2S5bs8meBpt3PufgM2bVVw=;
-	b=eR5+YCZP50sZGfoA6tGcS42idjwQBddJSTMoyhbqFmKSZw95hOt8en+17lh0zjOtQzr4wv
-	D7ik06CpPiKeTP0J/8hDeSWptAputC6hMGzxdUW45KLIRB3RUKBH0cAoWMLupz5G21iqmS
-	iQWg5qq0etoM2MMC6C/FueXdVC8Ar0k8s9/T8uyD4cvTUQMIsjS+nfACB9Y6rTBD9P1cCi
-	jLDEsJBg7QQitvTBHOLepZOPjDnPEoxdQ/ZpVjfb2EL+Zkw182lrHsGFv63EYbOQrGl/wW
-	/qEkFDC0zArYdz/mAxJ2w5wFiTigtq9Rq5rct93Alcd96CcdOAlRVUmCwRjmpw==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1798555221; a=rsa-sha256;
-	cv=none;
-	b=Cr1U1fIutrD97+/M2vSO7FISykipcrObgUPd+642vWOdvMxKKdxEeqI84Z68QNBK6s1x3Z
-	G8XhKKKqOSrAkd26S16gLxQzRmotWS0jce0VwgR04ZqMukKTKyx1aRPo7lwW8S09H8t3XW
-	C8d8ZKs6wAF+cc4ivHubWphbKCVBYPziYI+BpHaNczfiHDy1uCL7v9XJJWusU5YmbH3/gM
-	gIadlaJBKVXss9yqvuvSZpzEUJhZyFQfyNjpdmmMRdptrImZUiXkI77HiRv0hpdAYYr0EI
-	nphdNlVhMBYLXU+GALaKKzmXZS2l1K5Zm3T6GWmNly5w+taJfjTLowMYknl9rw==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1798555221;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=LCQhlD9fGQukDHYkNBEUF2S5bs8meBpt3PufgM2bVVw=;
-	b=gR7t0SyhRIgfX4PORy8OB1LHvwlrJpBA5PjS2Yjux/QJLYQvWxWfRqr7h+TrdWo8dybiYK
-	K4VUEA8u5XCS+WdbO7IAUFYsk/DsCrvITNEJt/kt8lYoFP2LsR2qjzg5Ddo3i1AXU2F4J7
-	DYseQn8yiZV1CTgYJU0wVMkJbZz4ekIo+vxHDSrYpoQykM6h4vQfqoTiY4j++DtdLQWaQ/
-	z4ER8xjb34vUFQYcdNWFZi2x9LBkdoPaD0AkJGWnAo/+0fIo98gckWD6vOCmDMtg1YdVLU
-	IgFR9dZIDCGBeOjbfjtiigWt1lEXi66nurI+CJhl0GMrMd4fi+uRSNWDbS8B9Q==
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id 225B11BFAC3; Tue, 29 Dec 2026 15:40:21 +0100 (CET)
-Date: Tue, 29 Dec 2026 15:40:21 +0100
-From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: Minjun Choi <sbfmt06@gmail.com>
-Cc: Robin van der Gracht <robin@protonic.nl>,
-	Oliver Hartkopp <socketcan@hartkopp.net>,
-	Marc Kleine-Budde <mkl@pengutronix.de>, stable@vger.kernel.org,
-	kernel@pengutronix.de, linux-can@vger.kernel.org,
-	Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
-Subject: Re: [PATCH] can: j1939: transport: fix session leak when a timer is
- rescheduled
-Message-ID: <azPGVbxlwPOyILJQ@pengutronix.de>
-References: <20261228071354.239-1-sbfmt06@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA0E606A31F
+	for <linux-can@vger.kernel.org>; Tue, 29 Dec 2026 14:41:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BA0E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=I-love.SAKURA.ne.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp
+Received: from www262.sakura.ne.jp (localhost [127.0.0.1])
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6BTEflah043116
+	for <linux-can@vger.kernel.org>; Tue, 29 Dec 2026 23:41:47 +0900 (JST)
+	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
+Received: from [192.168.1.5] (M106072072000.v4.enabler.ne.jp [106.72.72.0])
+	(authenticated bits=0)
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6BTEfldS043113
+	(version=TLSv1.2 cipher=AES256-GCM-SHA384 bits=256 verify=NO)
+	for <linux-can@vger.kernel.org>; Tue, 29 Dec 2026 23:41:47 +0900 (JST)
+	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
+Message-ID: <493b74d5-86c9-4ecd-ac34-bc5663b78898@I-love.SAKURA.ne.jp>
+Date: Tue, 29 Dec 2026 23:41:44 +0900
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -92,45 +50,115 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261228071354.239-1-sbfmt06@gmail.com>
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: linux-can@vger.kernel.org
+From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+Subject: [PATCH v4] can: j1939: fix possibility of UAF on module unload
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Virus-Status: clean
+X-Anti-Virus-Server: fsav415.rs.sakura.ne.jp
 
-On Mon, Dec 28, 2026 at 04:13:54PM +0900, Minjun Choi wrote:
-> A queued txtimer or rxtimer owns a session reference. Starting a timer
-> which is already queued only moves its expiry, so the extra reference
-> taken for it is never dropped. The session then stays allocated together
-> with its reassembly buffer and its reference on the network device, and
-> unregister_netdevice() waits forever.
->
-> This happens in two ways when a frame of a transfer is repeated:
->
-> - j1939_xtp_rx_dat_one() schedules the txtimer for every DT frame
->   received once the current CTS block is complete, without cancelling
->   it first as the RTS and CTS paths do.
->
-> - Frames of one session can be processed on several CPUs at once. The
->   paths which do cancel the timer first can both cancel it, and then
->   both take a reference and start it.
->
-> Cancel the txtimer in the DT path too, and make cancel and restart one
-> step by taking a lock around them. Each timer gets its own lock, because
-> the txtimer callback restarts the rxtimer.
->
-> The bug was found, and this fix and changelog were written, with the help
-> of an AI assistant (Claude). It was tested in QEMU on x86-64 with 2 and 4
-> CPUs, vcan and vxcan, KASAN and PROVE_LOCKING. Device removal hangs
-> without the fix and completes with it, and regular TP and ETP transfers
-> still work.
->
-> Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+Since module refcount is currently associated with lifecycle of j1939
+sockets, we need to make sure that all resources associated with socket
+("struct j1939_priv", "struct j1939_ecu", "struct j1939_session") are
+synchronously destructed before socket is destructed. Otherwise,
+j1939_module_exit() can complete and memory for this module is unmapped
+and cause UAF.
 
-Thank you for your work.
+Fix this problem by also associating module refcount with "struct
+j1939_priv" (which is held by "struct j1939_ecu" and "struct j1939_session"
+until their destruction completes). After this change, "rmmod can_j1939"
+immediately after the last socket is closed will be temporarily refused
+until outstanding timers and sessions drain. Also, after this change,
+a refcount leak in "struct j1939_*" (if any) will cause "rmmod can_j1939"
+to fail with EWOULDBLOCK.
 
-Please pause - we currently have pending patches addressing different
-issues. Potentially including this one too.
+Also, set .owner = THIS_MODULE in "struct proto_ops j1939_ops" in order to
+make sure that module_put() from __sock_release() can wait for completion
+of j1939_sk_release().
 
-Best Regards,
-Oleksij
+Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
+Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
+---
+Changes in v4:
+- Update comment for __module_get().
+- Add Acked-by: from v3.
+
+ net/can/j1939/main.c   | 16 +++++++---------
+ net/can/j1939/socket.c |  1 +
+ 2 files changed, 8 insertions(+), 9 deletions(-)
+
+diff --git a/net/can/j1939/main.c b/net/can/j1939/main.c
+index 77adb817b36c..97f1f6d11960 100644
+--- a/net/can/j1939/main.c
++++ b/net/can/j1939/main.c
+@@ -132,6 +132,9 @@ static struct j1939_priv *j1939_priv_create(struct net_device *ndev)
+ 	if (!priv)
+ 		return NULL;
+ 
++	/* A J1939 socket already holds a module reference through j1939_ops.owner. */
++	__module_get(THIS_MODULE);
++
+ 	rwlock_init(&priv->lock);
+ 	INIT_LIST_HEAD(&priv->ecus);
+ 	priv->ndev = ndev;
+@@ -165,6 +168,7 @@ static void __j1939_priv_release(struct kref *kref)
+ 
+ 	netdev_put(ndev, &priv->dev_tracker);
+ 	kfree(priv);
++	module_put(THIS_MODULE);
+ }
+ 
+ void j1939_priv_put(struct j1939_priv *priv)
+@@ -200,10 +204,7 @@ static void j1939_can_rx_unregister(struct j1939_priv *priv)
+ 	can_rx_unregister(dev_net(ndev), ndev, J1939_CAN_ID, J1939_CAN_MASK,
+ 			  j1939_can_recv, priv);
+ 
+-	/* The last reference of priv is dropped by the RCU deferred
+-	 * j1939_sk_sock_destruct() of the last socket, so we can
+-	 * safely drop this reference here.
+-	 */
++	/* Drop the ref from j1939_can_rx_register(). */
+ 	j1939_priv_put(priv);
+ }
+ 
+@@ -281,8 +282,7 @@ struct j1939_priv *j1939_netdev_start(struct net_device *ndev)
+ 		 */
+ 		kref_get(&priv_new->rx_kref);
+ 		mutex_unlock(&j1939_netdev_lock);
+-		netdev_put(ndev, &priv->dev_tracker);
+-		kfree(priv);
++		j1939_priv_put(priv);
+ 		return priv_new;
+ 	}
+ 	j1939_priv_set(ndev, priv);
+@@ -297,9 +297,7 @@ struct j1939_priv *j1939_netdev_start(struct net_device *ndev)
+  out_priv_put:
+ 	j1939_priv_set(ndev, NULL);
+ 	mutex_unlock(&j1939_netdev_lock);
+-
+-	netdev_put(ndev, &priv->dev_tracker);
+-	kfree(priv);
++	j1939_priv_put(priv);
+ 
+ 	return ERR_PTR(ret);
+ }
+diff --git a/net/can/j1939/socket.c b/net/can/j1939/socket.c
+index 17e3d512b8b7..1fa9924bc6e9 100644
+--- a/net/can/j1939/socket.c
++++ b/net/can/j1939/socket.c
+@@ -1400,6 +1400,7 @@ static const struct proto_ops j1939_ops = {
+ 	.sendmsg = j1939_sk_sendmsg,
+ 	.recvmsg = j1939_sk_recvmsg,
+ 	.mmap = sock_no_mmap,
++	.owner = THIS_MODULE,
+ };
+ 
+ static struct proto j1939_proto __read_mostly = {
+-- 
+2.98.0
+
