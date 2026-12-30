@@ -1,62 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798593016;
-	b=jZ18Fi4d2xaj0saOUM1tK3LXwZYwbajWBGCmIeTlJUXfynaIOuoCbLt9HcKV8vJ9BHqs
-	 +Dc/WrlLCTA610rVOz0wkBJmOZOpUVSGnBJiAZb34Rmd05bciwQf+3i6f2aozxjY5uj2i
-	 mK8SJ3lf5EOXJHBiG8o879UtgfuEcvOelVK7t5spAjL/BkxoUEvYw+IuBwSKVoCJnz0Ca
-	 NrH6xpMrhvwiX+7DNv8wxe1zNi5QkcFoZ8LT3RdrAm9gDHB5tSKel64AQicT8DiTExqQv
-	 xS9fQWdocBmNjfV4RQlTUzMej96nCmhefO8kUTQK5/QY7zAvCGCYQo1TL3J2HkKFlTw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798593016;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=TPBut5YoVmsQ0DAGD+vj67OuquOlHHQ4u9jWZbz2fyA=;
-	b=KwwdHNcF7bhr0XXh67P97APXroC+m9SSqPv+36iKSjBnx4U3lSdGQCY8d72g64FFBM4/
-	 dtXPw2evN2TyclZcVJ5SFKezMSbAs1xmzgWgzh9tFLPlIu/UvR+WWW5BQXkq5mreji5ao
-	 OdoUzI7tEkIisqj8R6SSf+lv5BkFV9W+QxA+ToyW56/XTkS/zg2g+wCqAnB8POUtmBPK9
-	 q/1K5esww0Llq7aG5mrFnpbdH4QSSk9N6TX/o7tSLvnaCjGIDUtgQsCaICZcWItWLgBPB
-	 wgfJjqCpwfSRuTuG5M9HKnl3/Zo3iX7E1cTswSoApLGO0ec7mKBJfRL/VGvmDc6PDsw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5vFvtog;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.126
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798596638;
+	b=tv4nsP4C3YSZqsiqmT1yDXwDRpLgtL5ddscFlxbnGk/jA/G1glGwFMLwe+io3VMuhD6X
+	 2zp/3Vh8yGDzKycXw18KjQ+ZVypAnW3HbM/x88VbxmvT9pA+kxCNLUQrX2Rd1aIRkG3E0
+	 rMDH3AEsnTh45fuffp0xA8C7ZKrsb524Lc+UdMJXjJ634phf31MYoh1NYwNWZ984TGG0W
+	 /6hVYEmDjm1pRhdOLQKR3iewjy0Crg6NJvokY6fu9prkd3iI9sv9HStyxZwNsjevoq+Om
+	 SWQj3Eo1z/1Pky8YZ1SiSdu/Tc0ea9J6YqIISZYJwiY281uqcz9I1khIntk8EJFn81A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798596638;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=+8BbzO4wiaCAE2QAzGvIt+pu0U/XMQWHiHpw6UdyMzw=;
+	b=0kXy1iziw+QDiJUa7WcuWDSB0K4nEakZXzksb8Bls+8NdekElcvW+1Oq+L0YHl7eFFjN
+	 R089M/g2T3kuDmlDWGd/sf5PXtTqOCP/NW51cpWADZsS+Qvj4I6U5f1Amcvgu1E9jvfnq
+	 jclp4leaYaC9+ROxgxNAIr2Dg6O79Tb3jSqsQIvGlQAqBdoYHvmQLA7RDzxXcEXt1fC1z
+	 F94e9rhmlbYbHSgs/DC0aDO2jnF7MjQkmAzwh4mVDyPM4/QNQ7LguKdKCGh+mEizXfZjF
+	 Qs/9oJKBEvBL4D4JFQyGTCuGTJC8H//3aKoca58RgKRh4E3m87hhIeJatTbgV4p2rkw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=starfivetech.com;
+	spf=pass smtp.mailfrom=starfivetech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.146.126
+Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn (mail-sh0chn02on2126.outbound.protection.partner.outlook.cn [139.219.146.126])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38CE5606A31F;
-	Wed, 30 Dec 2026 01:10:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5vFvtog
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C289C1F000D9;
-	Wed, 30 Dec 2026 01:10:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798593015;
-	bh=TPBut5YoVmsQ0DAGD+vj67OuquOlHHQ4u9jWZbz2fyA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=k5vFvtogzNZjRLw0aw9vOHfPcGBui2Kvg66i8ag+Vb/NkuUczKeDMXoljRnmcKd/H
-	 CwipQD9BD0EQ0p5v6STrMutTvnyBSGkrAGkhrmg4Zv7qpijtqyf/yuV9rY8freHGio
-	 w3Vu4F0q4YcoaqMT7oTuyethxrJ9mOT63aXsl4igVJCO10wSWbW8swGYOM0bIEZrbx
-	 hJW29jfmAuTuzbQ8BsyDGkWYXRbBcMn9euTiNCmvwT4oWYLcIJNOU5zzgaWLOQOWKW
-	 V9gg6e1VdsNwYrS4q+NpVEFyfmzEFPNIIRs9XFyBFSLL9QqKAxZaT7pNwaEEbhfxFF
-	 Q2mvi44myUgww==
-Subject: Re: [PATCH can v5 1/3] can: vxcan: set can_iif and reset the hop
- counter only across namespaces
-From: netdev-bot+sashiko@kernel.org
-To: benjamin.aregger@kognetwork.ch
-Cc: mkl@pengutronix.de, mailhol@kernel.org, socketcan@hartkopp.net,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, shuah@kernel.org,
- luca.niederhauser@joluna.ch, linux-kernel@vger.kernel.org,
- linux-can@vger.kernel.org, netdev@vger.kernel.org,
- linux-kselftest@vger.kernel.org
-Date: Wed, 30 Dec 2026 01:10:14 +0000
-Message-ID: <179859301426.3130.12448471369305326311@kernel.org>
-In-Reply-To: <20261228120629.2800847-2-benjamin.aregger@kognetwork.ch>
-References: <20261228120629.2800847-2-benjamin.aregger@kognetwork.ch>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C69E0606A684;
+	Wed, 30 Dec 2026 02:10:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C69E0606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=QLIhiboOOoXL5STeePH/djiNeAGbHqy37N2R3M5vMNNzkd1Qrs27vHEXvCQdFAJ2tVFvSGLAbxqZD+OIebVHSxA3qGT6a2OeaFCImfE/gJm1lG3zBVLlTzA73VqY95d2EEfNJYc8YPh5yeGliHdiyHFAtmcEmiiJTAZajOhvNwkiiiAEFE5hnDP0GgZw4uINulP3BvhnjQtQmC3m1AnXgIHvZ/aaiNyvETR/7t8RdUz2hVwYYP7a20nkii2trE6S9KBo+fLXTeffiexrWV1fUhc9xdn/+oJjd1IzyB42edqn6uDCWbeU8SBG0pEZ7c0hShM8mPrzGYk5Rw2eqi8knw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+8BbzO4wiaCAE2QAzGvIt+pu0U/XMQWHiHpw6UdyMzw=;
+ b=RXMjfbjZ5yg9dDpeivGLvY56//NyoHWpwHmdK5JJPWC/UqXzEUeOqo1pjBVukOcgP862BEbvkKFlsfYB87V1q+PP4C49E7CYNsof+1bPO4ne5i9BRCCCmnaJ5x6dmS5C0kcdhwlF4b/v1SnSaibSg/e6IZK0vmIMhxasaDabWp77qHA8yPqnA9VIKYm9okIPFvzWgcNiuhCUsS5lGmbAj6rYn2sNC6G5K9wad8C8iyXtJTBe+fnrPOj9ADmTFWNbrxpFUam9OU2UKO3VnwFrS8ptvmo3ipcMmrCzFVTvgZmmPj9E77JGi1kLhT+6rm0f4DXCkYVYzjpKirbxroytLg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=starfivetech.com; dmarc=pass action=none
+ header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=starfivetech.com;
+Received: from ZQ0PR01MB1205.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:1a::13) by ZQ0PR01MB1126.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:1::9) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Wed, 30 Dec
+ 2026 02:10:26 +0000
+Received: from ZQ0PR01MB1205.CHNPR01.prod.partner.outlook.cn
+ ([fe80::ac58:3fa4:e5f:86b]) by ZQ0PR01MB1205.CHNPR01.prod.partner.outlook.cn
+ ([fe80::ac58:3fa4:e5f:86b%6]) with mapi id 15.21.0779.004; Wed, 30 Dec 2026
+ 02:10:26 +0000
+From: Changhuang Liang <changhuang.liang@starfivetech.com>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-can@vger.kernel.org,
+	Changhuang Liang <changhuang.liang@starfivetech.com>
+Subject: [PATCH v1 1/3] dt-bindings: vendor-prefixes: Add Fraunhofer IPMS
+Date: Tue, 29 Dec 2026 18:10:12 -0800
+Message-Id: <20261230021014.449129-2-changhuang.liang@starfivetech.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261230021014.449129-1-changhuang.liang@starfivetech.com>
+References: <20261230021014.449129-1-changhuang.liang@starfivetech.com>
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SHXPR01CA0016.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c311:1b::25) To ZQ0PR01MB1205.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c550:1a::13)
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -66,265 +94,82 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZQ0PR01MB1205:EE_|ZQ0PR01MB1126:EE_
+X-MS-Office365-Filtering-Correlation-Id: 86ee92a9-d0ea-48a5-796f-08df661a119d
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|52116014|376014|7416014|261223233116899003|18002099003|22082099003|38350700014|10067099003|261022113327099003|261102123227099003|261026121527099003|261021121427099003|261021135927099003|261009223027099003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	cRK6ZOykSgqp6uXoD8EAR0Frje6RhxIBj1MhCiCfK9LyXGG3GJHbrTjpk5oAT79sw98h+lWXPxMwzrwNY6YZ/hLXR5FgWIzZaM5X/Ekhb6OSCG6Y7i/z38omvg9yqNlGEfaVEoKJXFwyJ3+ZDZVDip/KJ1y9VX7qhoMEXMRY84f2V/LjnhWfJ+TCSSek3ITmTsTJlKTHbg0jm9MKMGNzhf3yECDi33kaudp5P0g5puVwdZdxd2pMB4i3k7O8F7YzadS58dvtscgMajc4HYGakVephSPktrDp4NWvC7B6v9uj2m8q13lE6Mvlg3lZptZnnpbMWOt/og9NLcPpqPQ0435Y3UfihmMgn2Gf2pU9cfKiiZwoTUKnWzbVVgNiGfKtO1+YFRv3I3BELcyw/y2jRE2ORbaAtNWke102hHPQTmKQrqBbKuk+s8YqpEAH13WGCxbtSeAD57+qayuglh2HEvGCvPHf2syxCcb0g7auYQ9Fo3aFIt0bXUh7DDsMZ/xwE2yZGwW5QXBn+3+wQxmdfZlSdaeJoVTDLVCixqoy3DJ0qiIYaNkmTMvF7m9Tqws5
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ0PR01MB1205.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(52116014)(376014)(7416014)(261223233116899003)(18002099003)(22082099003)(38350700014)(10067099003)(261022113327099003)(261102123227099003)(261026121527099003)(261021121427099003)(261021135927099003)(261009223027099003)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?6tUtCxXOSZ+BrahTRWsAIjCQX04QbqTa6RYOE557Vjs5Yofp2kwb6CYRwrwg?=
+ =?us-ascii?Q?xa2DviISwDIjNBQR1FgvJPHgMFzoymXij/cz7G5mBjTx0JLQryfCmrDT/7ZJ?=
+ =?us-ascii?Q?7yEFetusZr+Q88SsD48/HK29APoLPa5t5AuvBIPlyUDll5lPhDVz7j0nmDxR?=
+ =?us-ascii?Q?/RrbXo5EXakkGkc/8fMrifHchqwXKBFfhVSPuaRhbAFCYZCCkl8ux6IKknkn?=
+ =?us-ascii?Q?s2e8hSWvy6WMJjjm3MCzD+EFZNfPTLp8cv0+Qquqc5hGc8ZS0JVLwVcBx/we?=
+ =?us-ascii?Q?ECOYNBEpxNpiv7Og/9xHK7aApx+BjHHpgU1JiUibSiaFI7Nu35TtAKWIlbqk?=
+ =?us-ascii?Q?6M7LbgyVc7hsmrwB2RgN8MH3INBQAjw9MMGj0E4LT4Uw3CBVZZHxqb2f++ei?=
+ =?us-ascii?Q?XzzrZyYEKGBzUkQqKkHCtTAQ20BlHyQ7qCY4/fwVhgSdFoggWBKJMzGu341/?=
+ =?us-ascii?Q?h8VBpRoKHGRqj8i/jTOaeJquYekqBYTSYjgSOFrF+fNHhYN7xIMuqphH17rw?=
+ =?us-ascii?Q?2smvzQn4ZhdvD8ukBTcwsY9B/O3ZibJ2LdQDoxxLMsT2+DE05LVOSSjjQn0N?=
+ =?us-ascii?Q?J1JkWyv6iM4qtEieFe3738+Kf6Fyk87pppzW0Dt9QD2ODegIS7l8yCuEK9Xy?=
+ =?us-ascii?Q?V/BdzbJIWNKHkl+ydlnngmQ7eA72Wk2zuIpNvOiN0wVOeLCRXq6BRxbaFlds?=
+ =?us-ascii?Q?hex4qiShYOl7qMknUHzjsQz13ok7/Z3WB00bk4gYhiKWravvb/R97MLglO5a?=
+ =?us-ascii?Q?boidtn1/yHey9OCvB7sn6hbDWM8QDo8goG254u9LcCftoEBbVz8tCYOZWt2S?=
+ =?us-ascii?Q?ZpPkV/78g1HaBwhzUb78sN5I0A0WDwGc6vTbiq7jSA2Ymnw081ZerMi/lcHN?=
+ =?us-ascii?Q?FKHSW9OOhocBK/3+yR5/AG5WYaU2Kvzyb4/wrfMQGPLGjsF7UiHL7odzrvA4?=
+ =?us-ascii?Q?ZhkuLOhR8uZI65D4/mAy1likD/PMh4AWlJrMheJ83m4BJPYb4SMl6+OziUuG?=
+ =?us-ascii?Q?HOKvvfG4hqSZqmKjszwkwlEQmYFSqtB4sw4H16rjYM6NVK0osYo8Pd/2l8bA?=
+ =?us-ascii?Q?xQUNbOfDgdMG7H3uyvfgZvPIlsukg5U/IoaQ7hxpTSdJRzg+KspJjZMapqzD?=
+ =?us-ascii?Q?r4xG9g66NYpWuf4Iv7MfKlAD+Lwtt9WJMc+PNaAdm1hWA0ZywCSwLU0UDunQ?=
+ =?us-ascii?Q?27q5Rq0WLCNRpSw4+fe6uzn0pH4dp6gUDeIT8j2/kG9Dtcy9pojOPe4vglnY?=
+ =?us-ascii?Q?QHlPn6kcc8pqCttWibDJzhMwJEpw2nQCPphMmy/BdXWvZN9GcPJrA0TY4vba?=
+ =?us-ascii?Q?ELgd5a429b3I+I1JXdKDqGuY+d2+85wMeE1sxNor6MCu4WdwUdvRLeQZYAIx?=
+ =?us-ascii?Q?2i2mcAFIYa/KUxWMnCpH5T+adLELRtYkqhgZZ0uonPf+K19bmFB+14yUl74x?=
+ =?us-ascii?Q?VCrVMKNmhwq7AaQYNARyyCTNeAp5KDcYu4OriINDzauM0FSqRrk8PMsON3YE?=
+ =?us-ascii?Q?f5PmQb43nC2ymoKfHvYyvr7IN9lhrseiml55xIxr5D5DL57/q9+7bRktEDso?=
+ =?us-ascii?Q?FZH9IYWN4MuvNwEf1ZD1ZuGtz6fZMDda7utTUzpPU7fzvBKTYJhgFFTY1b3y?=
+ =?us-ascii?Q?yCD1/ZjbKukD/u+A8OOB/Dv3CD6s+hA4BGCvZlc0OiGbwFXXrtdeniTtt1bU?=
+ =?us-ascii?Q?O9wzY7mtxVedICLi2vn643Rt//ENQc9gIVqhlUJhJekubjB7C9uUbogtDHOM?=
+ =?us-ascii?Q?DLC4H8Xxoy4o6Prh26G1DoqW/DSow3SQHdBM+nPn7U9PqtdpXR11?=
+X-OriginatorOrg: starfivetech.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 86ee92a9-d0ea-48a5-796f-08df661a119d
+X-MS-Exchange-CrossTenant-AuthSource: ZQ0PR01MB1205.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 02:10:26.1687
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: CLCwvtYn+cLAE8hvf/XeZ5JG1Pz4up8v4Q0T1POYN0bL8mqyLiLB/NiANu3As0jx/nCO5Ut6/3sxt8QQqZoCwpqIGSV0WL3r9hJeg0HUNnoV/9DMXJGmJoA4AB6zCsJr
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ0PR01MB1126
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+Add the vendor prefix for the Fraunhofer Institute for Photonic
+Microsystems (IPMS), whose CAN-CTRL IP core is used by the StarFive
+JHB100 SoC.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 4 (2)
+Signed-off-by: Changhuang Liang <changhuang.liang@starfivetech.com>
+---
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] When a frame crosses namespaces, vxcan_xmit()
-  (drivers/net/can/vxcan.c lines 86-89) now replaces `can_iif` as well…
-- [Low] The kernel-doc for `can_skb_ext::can_iif` in include/net/can.h
-  (line 16) still says "ifindex of the first interface the CAN frame…
-- [Low] The comment above skb_ext_add() in vxcan_xmit()
-  (drivers/net/can/vxcan.c lines 69-73) says the extension copy "is…
-- [Low] The CAN_VXCAN help text in drivers/net/can/Kconfig (lines 43-44)
-  says "To have a clean start in each namespace the CAN GW hop counter…
-- [Low] can: vxcan_xmit() TOCTOU with netns change while skb is queued in
-  backlog
-
-Pre-existing issues:
-- [Low] This problem wasn't introduced by this patch, but
-  include/uapi/linux/can/gw.h (lines 174-178) documents CGW_LIM_HOPS as…
-- [Low] This problem wasn't introduced by this patch, but vxcan_xmit()
-  updates the shared `dev->stats` and `peer->stats` counters with plain…
-
---
-
-can: vxcan: set can_iif and reset the hop counter only across namespaces
-
-This commit makes vxcan_xmit() reset can_gw_hops only when a frame enters
-another network namespace, and sets can_iif to the ifindex of the peer in that
-case. Within one namespace the can-gw hops are now counted across a vxcan
-pair.
-
-Link: https://lore.kernel.org/linux-can/c589afaf-7ace-4055-b2c8-2dac4bc6bae7@hartkopp.net/
-
-> diff --git a/drivers/net/can/vxcan.c b/drivers/net/can/vxcan.c
-> index 51148a81d1d9d..8475e283061a6 100644
-> --- a/drivers/net/can/vxcan.c
-> +++ b/drivers/net/can/vxcan.c
-> @@ -77,11 +77,17 @@ static netdev_tx_t vxcan_xmit(struct sk_buff *oskb, struct net_device *dev)
->  		goto out_unlock;
->  	}
->  
-> -	/* reset CAN GW hop counter */
-> -	csx->can_gw_hops = 0;
-> -	/* start with new CAN skb UID in the other namespace */
-> +	/* start with a new CAN skb UID for the peer */
->  	csx->can_skb_uid = 0;
-
-[Severity: Low]
-This isn't a runtime problem, but should the comment above skb_ext_add() in
-vxcan_xmit() be updated as well? It still says:
-
-	/* the cloned skb points to the skb extension of the already cloned
-	 * oskb with an increased refcount. skb_ext_add() creates a copy to
-	 * separate the skb extension data which is needed to start with a
-	 * fresh can_gw_hops counter in the other namespace.
-	 */
-
-The hop counter is now reset only when the namespaces differ, while
-can_skb_uid is cleared on every transmit.
-
-For a pair within one namespace, the private copy is still needed for the
-can_skb_uid write, but the comment gives a reason that no longer applies
-there.
-
->  
-> +	/* reset the hop counter and update the incoming interface only
-> +	 * when crossing network namespace boundaries
-> +	 */
-> +	if (!net_eq(dev_net_rcu(dev), dev_net_rcu(peer))) {
-> +		csx->can_gw_hops = 0;
-
-[Severity: Low]
-Can the result of this net_eq() check be stale by the time the frame is
-received? This is a narrow race with no memory safety impact, but
-vxcan_xmit() decides here, while netif_rx() only queues the skb on the
-per-CPU backlog and can_receive() looks up dev_net(dev) later.
-
-The v2 changelog says that the peer is closed and synchronize_net() has
-run before its namespace and index change, and that netif_rx() drops
-frames for a device that is not running. That covers new transmits, but
-does it cover a frame which is already queued?
-
-enqueue_to_backlog() checks netif_running() only at enqueue time.
-__dev_change_net_namespace() does not call flush_all_backlogs(), and
-synchronize_net() does not drain skbs that are still queued, for example
-when process_backlog() has used up its quota and the rest is left to
-ksoftirqd:
-
-  CPU0                                CPU1
-  vxcan_xmit()
-    net_eq() is true, hops and
-    can_iif are left unchanged
-    netif_rx() queues the skb
-                                      __dev_change_net_namespace(peer)
-                                        netif_close(peer)
-                                        synchronize_net()
-                                        dev_net_set(peer, net_B)
-                                        peer->ifindex = new_ifindex
-  process_backlog()
-    can_receive()
-      dev_net(peer) is now net_B
-
-The frame then shows up in net_B with the can_gw_hops and can_iif values
-from the old namespace. A can-gw job newly added there could drop it
-because of the hop limit or a chance ifindex match. If the peer was
-already in another namespace and is moved again, can_iif likewise holds
-the ifindex from before the move.
-
-A stale can_iif was possible before this patch too, but can_gw_hops was
-always reset, so the leftover hop count is new.
-
-Only frames in flight during the move are affected, and moving the
-device needs CAP_NET_ADMIN. Is this acceptable for vxcan, or should the
-backlog be flushed when a device changes its namespace, which would be a
-change in net/core/dev.c rather than here? If it is acceptable, could
-the changelog note be adjusted, as it reads as if the race cannot
-happen?
-
-[Severity: Low]
-Should the CAN_VXCAN help text in drivers/net/can/Kconfig follow this change?
-It currently says:
-
-	  To have a clean start in each namespace the CAN GW hop counter is
-	  set to zero.
-
-It mentions neither that the counter is kept when both ends are in the same
-namespace, nor that can_iif is updated on a namespace crossing.
-
-With both ends in one namespace and the default max_hops of 1, a second can-gw
-job behind the pair now sees can_gw_hops == 1, and can_can_gw_rcv() deletes
-the frame. Could a user reading the help text expect the counter to be zero
-there?
-
-[Severity: Low]
-This is a pre-existing issue and was not introduced by this patch, but does
-the CGW_LIM_HOPS description in include/uapi/linux/can/gw.h match the
-implementation? It says:
-
- * CGW_LIM_HOPS (length 1 byte):
- * Limit the number of hops of this specific rule.
-
-can_can_gw_rcv() in net/can/gw.c applies the limit only when the rule is the
-first can-gw job to process the frame, and silently skips it otherwise:
-
-	/* first processing of this CAN frame -> adjust to private hop limit */
-	if (gwj->limit_hops && ncsx->can_gw_hops == 1)
-		ncsx->can_gw_hops = max_hops - gwj->limit_hops + 1;
-
-This patch extends the mismatch to a second job behind a same-namespace vxcan
-pair, as the commit message notes for cangw -l.
-
-For example, with max_hops=3, job A routes a frame into vxcan0, and job B with
-limit_hops=1 receives it from vxcan1 in the same namespace:
-
-  before: B sees 0 hops and sets the counter to 3, no further routing
-  after:  B sees 1 hop, increments it to 2 and skips the limit, so one more
-          job can route the frame
-
-Could the uAPI text mention the first-hop condition?
-
-> +		csx->can_iif = READ_ONCE(peer->ifindex);
-
-[Severity: Medium]
-Can this let a circular can-gw route across two namespaces forward a frame
-forever, where the original can_iif used to stop it?
-
-can_can_gw_rcv() in net/can/gw.c uses only can_gw_hops and can_iif to stop
-circular routing, and vxcan_xmit() now rewrites both on every crossing.
-
-For example, take the vxcan pairs a0<->b0 and a1<->b1, with a0/a1 in namespace
-X and b0/b1 in namespace Y, and these jobs without CGW_FLAGS_CAN_IIF_TX_OK:
-
-  X: a0 -> a1
-  Y: b1 -> b0
-
-When a CAN_RAW socket sends a frame on b0:
-
-  b0 => a0 crossing    can_gw_hops = 0, can_iif = a0
-  job a0 -> a1         both checks pass, frame is forwarded
-  a1 => b1 crossing    can_gw_hops = 0, can_iif = b1
-  job b1 -> b0         both checks pass, frame is forwarded
-  b0 => a0 crossing    the cycle repeats
-
-Before this patch can_iif stayed at the ifindex of b0, so job b1 -> b0 stopped
-the frame here:
-
-	if (!(gwj->flags & CGW_FLAGS_CAN_IIF_TX_OK) &&
-	    csx->can_iif == gwj->dst.dev->ifindex)
-		return;
-
-Each further frame sent on b0 would add another circulating frame in softirq
-context, until an interface goes down or a job is removed.
-
-Creating the jobs needs CAP_NET_ADMIN, and the cross-namespace hop reset
-predates this patch, so frames that first appeared on another interface could
-already loop in this topology.
-
-The commit message does mention this trade-off:
-
-    Loops across namespaces are not detected, as each
-    namespace starts with a new incoming interface and hop counter. Until now
-    the stale index stopped some of them; it no longer does.
-
-Would it make sense to add some other bound for frames that keep crossing
-namespaces?
-
-[Severity: Low]
-This has no runtime effect, but should the kernel-doc for struct can_skb_ext
-in include/net/can.h be updated too? It still says:
-
- * @can_iif: ifindex of the first interface the CAN frame appeared on
-
-With this assignment in vxcan_xmit(), can_iif is replaced whenever a frame
-enters another namespace, so it holds the first interface in the current
-namespace rather than the first interface overall.
-
-The later patch "can: gw: document CGW_FLAGS_CAN_IIF_TX_OK" describes the
-namespace-scoped meaning in include/uapi/linux/can/gw.h, but leaves this
-kernel-doc unchanged.
-
-Maybe something like: "ifindex of the first interface the CAN frame appeared
-on since it entered the current network namespace"?
-
-> +	}
-> +
->  	skb->pkt_type   = PACKET_BROADCAST;
->  	skb->dev        = peer;
->  	skb->ip_summed  = CHECKSUM_UNNECESSARY;
-
-[Severity: Low]
-This is a pre-existing issue and was not introduced by this patch, but can the
-statistics updates in vxcan_xmit() in drivers/net/can/vxcan.c lose counts on a
-multi-queue device? Just below this hunk the function does:
-
-	if (netif_rx(skb) == NET_RX_SUCCESS) {
-		srcstats->tx_packets++;
-		srcstats->tx_bytes += len;
-		peerstats = &peer->stats;
-		peerstats->rx_packets++;
-		peerstats->rx_bytes += len;
-	}
-
-The missing-peer path has the same kind of update with
-dev->stats.tx_dropped++.
-
-vxcan does not set dev->lltx, so the core serializes transmits only with a
-lock per TX queue. If the device is created with numtxqueues greater than one,
-two CPUs transmitting on different queues hold different locks while they
-modify the same counters, and rcu_read_lock() gives no mutual exclusion.
-
-With the default single queue the TX lock covers this. Would DEV_STATS_INC()
-and DEV_STATS_ADD(), or per-CPU stats, be a better fit here?
-
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 3dbc42c2ade9..f40124f17e59 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -881,6 +881,8 @@ patternProperties:
+     description: Inverse Path
+   "^iom,.*":
+     description: Iomega Corporation
++  "^ipms,.*":
++    description: Fraunhofer Institute for Photonic Microsystems
+   "^irondevice,.*":
+     description: Iron Device Corporation
+   "^isee,.*":
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228120629.2800847-1-benjamin.aregger%40kognetwork.ch
+2.25.1
+
