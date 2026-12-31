@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798705756;
-	b=gfAM3cUSv1NX55G9yGZLowpX12791FwCU6c6s90TLBeIdvF3wWHvcHZLE9M07hvikB/L
-	 sfuTuQeTxocWab+eg21vnUJnYP21FcuMZEzMKrkl8HAB2kAD0pa3vPlFkB00VlKxM71cj
-	 +BMQ/QC75EEeoxZbj0Ul6KguD2vM7n3snMfSd1Ys0q+bVY29QFYuKXOwAK5+agJVL27ok
-	 n+O4oh19BgO9ANkblvc4oJj5jrskWyBUCOFL+kJ24lv/SDYYGYW2mLoL40J7cioBmnu3V
-	 RQoDBjHsUcTU2lYMBomcekRzwDJOoUlJKxcjPYbMlgCReXixhakw+yhYeC9r7PZsWPw==
+	t=1798705976;
+	b=rXENEgVriBHAvSBlNnpqmxMPDbd2Kpgj/+YsCN3XPvMMHd65BF7EJtPp546VjQyRAMaq
+	 0wxI2MAk8JfBCSOUqm8xVuCDAK4CG6XFhSdg4q0Ln3Ucahjzos68uG1PoINdFdt/JYf96
+	 onxRRm+jZG5D79hSxOgcB8wHFHbc/cL+X5KlYz7vE7UkHoOCx1JV2BaJnoKU7dqrkvuIG
+	 5YBdpQ8E4w8mmT94/MZheT6GDfbME/z+8r9V8m4s/0ExPhNIOLXryoijHY9dxRCZoveTR
+	 zOUtCjm9A3LhcixCOyyDjSjm7o4jf0uYFct1qSqli8wASeERP7TVSDQjzYOhZ2apGsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798705756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798705976;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sLV0vRaul+K+56RxBe33tXOxO99gpqN+HijoXPTmo7g=;
-	b=gPBkYBvffVhxdL1cMQTJe+wJPxGrF2H/UbMwhGPTCJp9boSlOHK2s6QFjWkWNWIMf/Yv
-	 CyJpPE6JQ2jSBoRpe/8DYdnep2YAJqCNW5EwFSF0ISDigbIem87hbj6gpcm9jdVx+7sFI
-	 m4vSJKm7I+id0xygBExS+1kzsmctJDpgvTCOlQtWJu4L2LtGhXC1HtJXcPRMBF3PBwdUG
-	 qPZOpKS3xzUQXXnyTmtK07gIKke0VwAXRlc4pO6FS59YA0+Bcoqh8NRecFv5VpCQXcudq
-	 +RUfM5SJR15COb2JRZvu88ZyGx4WQqZmcVJdsmCm3bGTpMyc2P133SKyxESAdDT9UfA==
+	bh=OpW8EKXTpLIXWEXMuArZYY1q/8zcVt6/dbECtlJBbCY=;
+	b=21Kpv7VzAhKf/4l5micII8upHh9PSqxx7Ia92puF0k8vYwoZatRvT85VWeUESmpzj9zB
+	 7qeRQd3MzGG+lNpLTmVpbO0EOaFpe+vSaSdkSwCxcjNfWNC4HRNhZivTjESoLEK9c1UuW
+	 XDwRb3gjGrXZlApbjSAoyA/OKFmu1tnMS91ETkId/udw6HhJ+WuKO8Pj8Do5jP2LGZujU
+	 pzsoNMo4dIeD3CQswwwJh4vNuWYecydlPv7MEE0B94S9cWzJii1k6UE0qpdp4Kvp3ZQDE
+	 JCFo0Y0LiZcgpyMHifFMl191pwOwrIyOXQLQ7c/k+APoV9ybVk1TLpF2DY9uzvZl7Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fycv137p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBTYBNMt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C58A606A31F;
-	Thu, 31 Dec 2026 08:29:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 822A6606A31F;
+	Thu, 31 Dec 2026 08:32:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fycv137p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 832C51F000DA;
-	Thu, 31 Dec 2026 08:29:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oBTYBNMt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 516B41F000DA;
+	Thu, 31 Dec 2026 08:32:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798705755;
-	bh=sLV0vRaul+K+56RxBe33tXOxO99gpqN+HijoXPTmo7g=;
+	s=k20260515; t=1798705976;
+	bh=OpW8EKXTpLIXWEXMuArZYY1q/8zcVt6/dbECtlJBbCY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fycv137pna5Dr0KKJ4VlTlkypR3FdWe9SOixOOMAera+IuJGywO1zHcPEX4rLl4Oe
-	 O8jDIkGsayEQCzUY+riT0ygcOGDNPndbiW2LlSHz/ezP26GNW1P1qU3voLzymDJMYo
-	 7Momp0pbS6ei8LF5cl9Y2DrBlZYzBof3Rxo2SGgXBtq88b/nbNTUiDSUcGCJ+o1AgX
-	 7BdbXnTIBPPJOf4INdmKbjusXHt8JefdnrX7stGALDEZU/K9dqnWe1Io56VYfpTPds
-	 r8+OHvYZc8rQuknEE1sFD6HPH/tDL9Jj+ggZX432TWhMH2cJlsUSUavyDszgILHTic
-	 BADVx1nTByBnQ==
-Date: Thu, 31 Dec 2026 09:29:10 +0100
+	b=oBTYBNMtyDgUXVN8+c8fAIvNYjjt13IAEFVsf51NmR6xFw9wAQ/Qo1v0MmIvDI2yv
+	 iRbk1y9vOKPNLBrhDUYb2+VQ9pTECc/cfhJuPgNfzKlbuYuF6bfKyiNQIVPmsui86M
+	 WqeUl3cr/QcAvvk989PmZrgoahe8HZhc5ZhDUivrMjy0fAsMoI9BAHI3g1pNXcJoPA
+	 Few41s8KRQT9lJ480hTAL+iqm5vOYJhHEiq0Ee53HrlSxxPsM5BNtxHWIPJfLaTrKe
+	 zHeGLoEGD30ronYj1h6hdwwn18bsEMMDHIXf0VAPFhxWC/07q7YGCqcQwy2bBe+Cb3
+	 vmyIdqwRWYk+g==
+Date: Thu, 31 Dec 2026 09:32:51 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Changhuang Liang <changhuang.liang@starfivetech.com>
 Cc: Rob Herring <robh@kernel.org>, 
@@ -47,10 +47,10 @@ Cc: Rob Herring <robh@kernel.org>,
 	Marc Kleine-Budde <mkl@pengutronix.de>, Vincent Mailhol <mailhol@kernel.org>, 
 	Neil Armstrong <neil.armstrong@linaro.org>, Bjorn Andersson <andersson@kernel.org>, 
 	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-can@vger.kernel.org
-Subject: Re: [PATCH v1 1/3] dt-bindings: vendor-prefixes: Add Fraunhofer IPMS
-Message-ID: <20261231-mature-fabulous-duck-fccb73@quoll>
+Subject: Re: [PATCH v1 2/3] dt-bindings: can: Add Fraunhofer IPMS CAN-CTRL
+Message-ID: <20261231-romantic-merry-alligator-b8f19b@quoll>
 References: <20261230021014.449129-1-changhuang.liang@starfivetech.com>
- <20261230021014.449129-2-changhuang.liang@starfivetech.com>
+ <20261230021014.449129-3-changhuang.liang@starfivetech.com>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -62,32 +62,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261230021014.449129-2-changhuang.liang@starfivetech.com>
+In-Reply-To: <20261230021014.449129-3-changhuang.liang@starfivetech.com>
 
-On Tue, Dec 29, 2026 at 06:10:12PM -0800, Changhuang Liang wrote:
-> Add the vendor prefix for the Fraunhofer Institute for Photonic
-> Microsystems (IPMS), whose CAN-CTRL IP core is used by the StarFive
-> JHB100 SoC.
+On Tue, Dec 29, 2026 at 06:10:13PM -0800, Changhuang Liang wrote:
+> Add the device tree binding for the CAN-CTRL IP core of Fraunhofer
+> IPMS, a CAN controller for classical CAN, CAN FD and CAN XL.
+> 
+> The IP core is used by the StarFive JHB100 SoC, which gets a compatible
+> of its own without a fallback to the generic one, as its integration
+> differs from the plain IP core:
+> 
+> - CAN XL is not enabled, so the controller only supports classical CAN
+>   and CAN FD.
+> 
+> - A register of a system controller selects whether the controller
+>   accepts CAN FD frames, which is described by the starfive,syscon
+>   property.
+> 
+> - The RAM size of the receive buffer is smaller than the IP core expects.
 > 
 > Signed-off-by: Changhuang Liang <changhuang.liang@starfivetech.com>
 > ---
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  1 file changed, 2 insertions(+)
+>  .../devicetree/bindings/net/can/ipms,can.yaml | 84 +++++++++++++++++++
+>  1 file changed, 84 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/can/ipms,can.yaml
 > 
-> diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-> index 3dbc42c2ade9..f40124f17e59 100644
-> --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-> +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-> @@ -881,6 +881,8 @@ patternProperties:
->      description: Inverse Path
->    "^iom,.*":
->      description: Iomega Corporation
-> +  "^ipms,.*":
-> +    description: Fraunhofer Institute for Photonic Microsystems
+> diff --git a/Documentation/devicetree/bindings/net/can/ipms,can.yaml b/Documentation/devicetree/bindings/net/can/ipms,can.yaml
+> new file mode 100644
+> index 000000000000..b06f187e3efa
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/can/ipms,can.yaml
+> @@ -0,0 +1,84 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/can/ipms,can.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: IPMS CAN controller
+> +
+> +maintainers:
+> +  - Changhuang Liang <changhuang.liang@starfivetech.com>
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - starfive,jhb100-can
+> +      - ipms,can
 
-AFAIU, this is not a separate entity from Fraunhofer but a research
-institute. We keep only one prefix for given organization (e.g. lg,
-samsung, ibm), so this should be "fraunhofer", IMO.
+IP blocks cannot be used alone, so if starfive,jhb100-can is not
+compatible with ipms one, then you need:
+
+oneOf:
+  - enum
+      - starfive,jhb100-can
+  - items:
+      - {}
+      - const: fraunhoffer,can
+
+Also, "can" is way too generic, which would be fine if you guarantee
+that IPMS will not ever make any revision of existing can or even a
+different can block.
 
 Best regards,
 Krzysztof
