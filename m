@@ -1,47 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.181.97.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798703285;
-	b=wS7uL1FXj2g36VgNcnkf6cpLru99dWfkYgF6mzskcIdN4R6L/IciEiMRUL4Z6lBdv/rb
-	 W4mlp8GpNjiYDLFHNQNeUVKsevHZ0JH6WLk96H/KYUXTwmFKNwu5zxuzpX3RsFEJm7xqU
-	 ETEMDfGA7bhjrEXU7Hc010fNVfwBf27+rLZxtC/sV/qnAWwDhQJFfMrFvTCbMZiL6HERB
-	 GuTTgG3V8p1eU8sNdsNBL6oQCK+AqOGHC1LFl/dG4oaEGsW0jXy9OXJH8lD1mIZT+g2vy
-	 veKu6BpdGWUiE9S68czX4NSWxO9S8rJOSiRZ1Af0+uN1pdcXxPKe7eMssBpoIeLA2bw==
+	t=1798704002;
+	b=jdp7FGd+56e597Lf+EXpu4UFoMrwCIvj+9i8qpApqbQ3gnRcKbUdcbOuDYUvATPof37j
+	 2+YSqS+HPP9y0jHk2QY17XelxSsFLPqgUwy3rjIhFTBOl1HqTKMyl9ZwcdoZGW3RN6zSB
+	 9/ejB5Gwv6mcmAUIJ2Bbchpz45mCQRjXmMsz8YAjqSg7k/iXQnhBg6CO1IhG/VSt9XFXG
+	 rFB5Vy8ciIsYQO6lOB2dbGiym0XiAzR8pcFLq9rA+kRShSTGBJDq3ddtgNirAY3sHmOJl
+	 RUxqHOkRaCg8o4eVrfn/8GVFMscbAACnimLldodTi1qidfkf3vhCTjUCXMJnCcxa1YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798703285;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Virus-Status:
-	 X-Anti-Virus-Server;
-	bh=B9qpIf5R0lMk3F+xAm7e5eFPgJJFMsGI8zA5//iPb1I=;
-	b=QmWYoqL2KGzmIitXcPto1CcRxIdWVuGptnOedEKOVFFb6ScU65UkecANjk3YZUlvt1nz
-	 SHdrrNoO0k5Ckzn9zy4dwHufSPQQlIpz69rBWb7tohl2nj7zfzpPpenDeK72jwBByvzyr
-	 FMSmt85eNCbVhZTjaJfsmrTVa4jZEVrfpegV/Otqz8UBnNebkLTB64xqgJLFNcCMJUQfH
-	 7ZyAvjO53dVEAifRrJFx7HTLIKdkpaixSO4LP6vvuhpThBw2kQWaFe7UsVZVwDwlT+vYj
-	 5WF/QzGtyoNXM7XpesC2/qI4pvecITJRKZGDD5pcDQx8yYYviMVP/SvECsTO+rwfX+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798704002;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=I0AkOHx4+qjVCzFtswYxGRwCUPHSwX9cgJVdfTr+mHQ=;
+	b=s28R7Qk3nIkwqEtIyGwDKAbZljjrHMQe4QAacBNtHZbrxZUhz9Tf+SfzQUHSp+/4IedP
+	 fSZtb1UQhkp7CT+ooxpMfAStZhJHQHN2Mw41VuHn7hToLQ771Pr1ko2XArBcCtL/xiNHP
+	 BvtooNlcjek8poga88LeqL7osPkiEUz1uonljmRPsuw8lIM2y04hRkkKyTTqkVC3LVCc7
+	 OWeLhAB2jWqzajeskIm6AIccMDGmLzCmkzS26Oaax+mr3IopFqmDL/qCIs3//7ehZAEcn
+	 JkPm2IF9eNkcF/cRIWLz/PJBtnsw8jqkXzzxmF9McxH+3xZY4nwU321YBOoCfOj5vjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=I-love.SAKURA.ne.jp;
-	spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp;
-	arc=none smtp.remote-ip=202.181.97.72
-Received: from www262.sakura.ne.jp (www262.sakura.ne.jp [202.181.97.72])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NC2CDxpV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 102E9606A683
-	for <linux-can@vger.kernel.org>; Thu, 31 Dec 2026 07:48:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 102E9606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=I-love.SAKURA.ne.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp
-Received: from www262.sakura.ne.jp (localhost [127.0.0.1])
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 6BV7lmFX010931;
-	Thu, 31 Dec 2026 16:47:48 +0900 (JST)
-	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
-Received: from [192.168.1.5] (M106072072000.v4.enabler.ne.jp [106.72.72.0])
-	(authenticated bits=0)
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 6BV7lm4H010928
-	(version=TLSv1.2 cipher=AES256-GCM-SHA384 bits=256 verify=NO);
-	Thu, 31 Dec 2026 16:47:48 +0900 (JST)
-	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
-Message-ID: <f62b39df-19a2-4c16-bcfc-9668d74055db@I-love.SAKURA.ne.jp>
-Date: Thu, 31 Dec 2026 16:47:47 +0900
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F87C606A686
+	for <linux-can@vger.kernel.org>; Thu, 31 Dec 2026 08:00:02 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NC2CDxpV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 002B51F000E4;
+	Thu, 31 Dec 2026 08:00:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798704002;
+	bh=I0AkOHx4+qjVCzFtswYxGRwCUPHSwX9cgJVdfTr+mHQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NC2CDxpV9CYTymtbPtEvEuTnUUR1kmd30JpLlRwEe/eWbFVNHFhc8O+4FIoIXbrlO
+	 3Rz3G1OQIjpnSWcGfLqrN9vKGE+W7kynLmsa+36pk1xlIR/XRJ90//xCSdiixnZrNJ
+	 SfnSe+a6KNio20829gLN+cqzlfJNMAtk8poTWMChSTEz49Ofsanj9n4KaiWei/q/Tq
+	 wgs3DI9ib3ArgQIyF/ri2UFTwQmeoM3FdfKOswlnoEr834/HxzN/hpLN6THPTaUuNz
+	 rh4P6YFA+0baNuAwPuYJivFFfJ20QUT1yrQ44QTgiZdkgHKe/CH2U/Lml4xVtGQOT9
+	 FMLiPOhZP11Lg==
+Message-ID: <sashiko-outbox-293698@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v21 4/4] can: j1939: fix possibility of deadlock in
+ j1939_tp_set_rxtimeout()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tetsuo Handa" <penguin-kernel@I-love.SAKURA.ne.jp>, linux-can@vger.kernel.org
+Cc: "Marc Kleine-Budde" <mkl@pengutronix.de>, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
+ Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
+In-Reply-To: <f62b39df-19a2-4c16-bcfc-9668d74055db@I-love.SAKURA.ne.jp>
+References: <0416ef03-7d6c-40bc-9c78-d83b57a9ded7@I-love.SAKURA.ne.jp>
+ <f62b39df-19a2-4c16-bcfc-9668d74055db@I-love.SAKURA.ne.jp>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -51,70 +62,94 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH v21 4/4] can: j1939: fix possibility of deadlock in
- j1939_tp_set_rxtimeout()
-From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
-To: Robin van der Gracht <robin@protonic.nl>,
-        Oleksij Rempel <o.rempel@pengutronix.de>, kernel@pengutronix.de,
-        Oliver Hartkopp <socketcan@hartkopp.net>,
-        Marc Kleine-Budde <mkl@pengutronix.de>,
-        Kurt Van Dijck <dev.kurt@vandijck-laurijssen.be>,
-        linux-can@vger.kernel.org
-References: <0416ef03-7d6c-40bc-9c78-d83b57a9ded7@I-love.SAKURA.ne.jp>
-Content-Language: en-US
-In-Reply-To: <0416ef03-7d6c-40bc-9c78-d83b57a9ded7@I-love.SAKURA.ne.jp>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Virus-Status: clean
-X-Anti-Virus-Server: fsav412.rs.sakura.ne.jp
+Date: Thu, 31 Dec 2026 08:00:01 +0000
 
-sashiko is reporting that there is a possibility of deadlock between
-"struct j1939_priv"->active_session_list_lock and "struct j1939_session"->
-rxtimer, for currently j1939_tp_rxtimer() takes active_session_list_lock
-but j1939_session_rxtimer_cancel() from j1939_tp_set_rxtimeout() from
-j1939_session_cancel() waits for completion of j1939_tp_rxtimer() via
-hrtimer_cancel() with active_session_list_lock held.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] can: j1939: stale j1939_tp_rxtimer() races with
+  j1939_session_cancel()
+- [Low] can: j1939: j1939_tp_rxtimer() open-codes
+  j1939_tp_set_rxtimeout()
+--
 
-Now that "struct j1939_session"->rxtimer_has_ref made it possible to manage
-"struct j1939_session" refcount without calling hrtimer_cancel() before
-hrtimer_start(), we can eliminate a call to j1939_session_rxtimer_cancel()
- from j1939_tp_set_rxtimeout().
+commit 05c7cd56682d8b9760ff1ad0492d00c6831d050e
+Author: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 
-Also, align the condition to call hrtimer_start() and
-__j1939_session_cancel() in j1939_tp_rxtimer() with j1939_session_cancel(),
-for __j1939_session_cancel() which sends J1939_TP_CMD_ABORT message should
-be called only once.
+can: j1939: fix possibility of deadlock in j1939_tp_set_rxtimeout()
 
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/ac9afcc0-34af-42a2-9d94-5454fbb06c57@I-love.SAKURA.ne.jp
-Fixes: d966635b384b ("can: j1939: transport: make sure the aborted session will be deactivated only once")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
----
- net/can/j1939/transport.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+This commit removes the j1939_session_rxtimer_cancel() call from
+j1939_tp_set_rxtimeout() to avoid a deadlock between
+active_session_list_lock and rxtimer, and narrows the session->state check =
+in
+j1939_tp_rxtimer() to match j1939_session_cancel().
 
-diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-index 9167d87c8437..842717246e1d 100644
---- a/net/can/j1939/transport.c
-+++ b/net/can/j1939/transport.c
-@@ -762,7 +762,6 @@ void j1939_tp_schedule_txtimer(struct j1939_session *session, int msec)
- static inline void j1939_tp_set_rxtimeout(struct j1939_session *session,
- 					  int msec)
- {
--	j1939_session_rxtimer_cancel(session);
- 	spin_lock_bh(&session->timer_lock);
- 	if (!session->rxtimer_has_ref) {
- 		session->rxtimer_has_ref = true;
-@@ -1336,7 +1335,7 @@ static enum hrtimer_restart j1939_tp_rxtimer(struct hrtimer *hrtimer)
- 	} else {
- 		j1939_session_list_lock(session->priv);
- 		if (session->state >= J1939_SESSION_ACTIVE &&
--		    session->state < J1939_SESSION_ACTIVE_MAX) {
-+		    session->state < J1939_SESSION_WAITING_ABORT) {
- 			netdev_alert(priv->ndev, "%s: 0x%p: rx timeout, send abort\n",
- 				     __func__, session);
- 			spin_lock_bh(&session->timer_lock);
--- 
-2.98.0
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/ac9afcc0-34af-42a=
+2-9d94-5454fbb06c57@I-love.SAKURA.ne.jp
 
+> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+> index 9167d87c8437c..842717246e1d1 100644
+> --- a/net/can/j1939/transport.c
+> +++ b/net/can/j1939/transport.c
+> @@ -762,7 +762,6 @@ void j1939_tp_schedule_txtimer(struct j1939_session *=
+session, int msec)
+>  static inline void j1939_tp_set_rxtimeout(struct j1939_session *session,
+>  					  int msec)
+>  {
+> -	j1939_session_rxtimer_cancel(session);
+>  	spin_lock_bh(&session->timer_lock);
+>  	if (!session->rxtimer_has_ref) {
+>  		session->rxtimer_has_ref =3D true;
+
+[Severity: Medium]
+Can removing j1939_session_rxtimer_cancel() let a stale j1939_tp_rxtimer()
+callback race with j1939_session_cancel() and deactivate the session
+prematurely?
+
+j1939_tp_txtimer() calls j1939_session_cancel() directly on transmit errors
+without cancelling rxtimer first, and j1939_tp_rxtimer() checks
+session->state =3D=3D J1939_SESSION_WAITING_ABORT without holding
+active_session_list_lock or checking hrtimer_is_queued(&session->rxtimer):
+
+CPU0                          CPU1
+j1939_tp_rxtimer()
+                              j1939_tp_txtimer()
+                                j1939_session_cancel()
+                                  j1939_tp_set_rxtimeout()
+                                  __j1939_session_cancel()
+                                    state =3D J1939_SESSION_WAITING_ABORT
+  if (session->state =3D=3D J1939_SESSION_WAITING_ABORT)
+    j1939_session_deactivate_activate_next()  <-- premature deactivation
+
+This immediately deactivates the session and activates the next queued
+session while the abort frame is still in flight, so the echoed abort frame
+can abort the newly activated session.
+
+Because j1939_tp_set_rxtimeout() already re-armed rxtimer,
+hrtimer_is_queued() is true at the end of j1939_tp_rxtimer(), leaving the
+500 ms timer and a session reference orphaned on a J1939_SESSION_DONE
+session (and emitting a duplicate J1939_ERRQUEUE_RX_ABORT on RX sessions).
+
+Inspecting session->state under active_session_list_lock and skipping the
+timeout if hrtimer_is_queued(&session->rxtimer) is true under
+session->timer_lock would avoid acting on a superseded timer callback.
+
+> @@ -1336,7 +1335,7 @@ static enum hrtimer_restart j1939_tp_rxtimer(struct=
+ hrtimer *hrtimer)
+>  	} else {
+>  		j1939_session_list_lock(session->priv);
+>  		if (session->state >=3D J1939_SESSION_ACTIVE &&
+> -		    session->state < J1939_SESSION_ACTIVE_MAX) {
+> +		    session->state < J1939_SESSION_WAITING_ABORT) {
+>  			netdev_alert(priv->ndev, "%s: 0x%p: rx timeout, send abort\n",
+>  				     __func__, session);
+>  			spin_lock_bh(&session->timer_lock);
+
+[Severity: Low]
+Now that j1939_tp_set_rxtimeout() no longer calls
+j1939_session_rxtimer_cancel(), can this block call
+j1939_tp_set_rxtimeout(session, J1939_XTP_ABORT_TIMEOUT_MS) instead of
+open-coding the timer_lock, rxtimer_has_ref, and hrtimer_start() sequence?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/0416ef03-7d6c-40bc-=
+9c78-d83b57a9ded7@I-love.SAKURA.ne.jp?part=3D4
