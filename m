@@ -1,59 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798597577;
-	b=KToN9pkBTEDjHdM95u76x44kC6IXdzugRHQYkj2zAZGU1tzzculHb4L3INGCjTdaLerN
-	 cpzbS9NtRTcZzPs6NQHbCcCem53Z476I3yhfdKxB9ofxfYhM4pt9veag3WS4DIhdYA4TV
-	 moqfw8+1jorbhuTWkn284gvoBWkl2iMZpAjPqcD7VLN5kR8jFWuD76l2RYZsfEDDYoWZs
-	 5gfXPlz0QpqRTs4ZzsObJtTn4EJiuWd/NUg1ofMR56cSyj10//IibyDC91Wq9mQiJLkK/
-	 bLaQFs2D5T7DvSsGlKDWBw7jek9czyAIxnsLtVZSvMNrKYpeH3M+8/veVoqd4GyexmQ==
+	t=1798693024;
+	b=eh0YiH4i2HmdseH6/vMCwP/hQgdssY09RfN2YxVHuqVF1Uc6EJU9qaELavfBgJJXMt2k
+	 hXkKVMZMzPxi3UKhRQBhXF3zf9lQvFkZ2nVfCldRcayVPkhKhMiWzyRjOXGW2UScsDOYI
+	 JagotqmBPIo2r9d1tVb68eqRH/uXkFFtNlYxTTlg8aD11SUhj0uPaVL1xHGvKO8xFh0D9
+	 QktMA+hdsAPktMgnurQSVMSeQKMryYqys1in42MuNvtjbJloEJVEI0nFG48iQF7FkdgZ6
+	 DgqXsBKXoBQkZOQcx7lWUNGoOOsehkpLDXdjyCsvUSLlljkc1vI0Q9kcR89IrTWSaVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798597577;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ESoXPKZxdXFaO3XpMjC4h8cYAsJK3mB7mzUenQOH7bI=;
-	b=yFoOsVED6IzVgq5/r6o6Ba2GtVui308Xrm7y/A83YRolDY7k9VnUTpTUNXyD9r7llByD
-	 wr/sNZF0GkTgTZBL0jaX4vvDp/DtpD/DQIehNvopMDtcJbLOTRV2s1t2KJ1koTur+73TW
-	 F68RHTZ0/PCgh2sF7MXCEByjGZqBmpUGC03X5UeAgnP1NPmZBNZNbBEShfcaO+1tlUyqm
-	 R6IzuOf7JQ99hb0MCkIZPa9i/HuN8kuC0wv8U4EzrovDE/bxszBJhzdipQ/ty382H+9Xn
-	 YvmUrZ887R+xwA4MqafuqcbMeY7iUAGGDZ3rSIPbQEYoOAnjc7rJ/OvjIW4ioCXsInw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798693024;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=w9dM/xPOzY3uGwpDDQ8+ChAhdHnmaAxYPz2MHz6YufY=;
+	b=gb8NAkhhCZhTkRtaICgA7/a6CJAV7qzpZn8LkiUtk9xCbfILgp+0olLIHnha1kSUNBh6
+	 C4ooPBF4fHTQQpmN3KCuCTl5AANwDJC2D1hgkdoxhSxZ6rcBUEYz8JiKz/j+gMZDx3Xwj
+	 0hhqp90/gSbwS/OzktIsI0mtfosiOMstr6M7Mhzl4YVyIScAW9pzxtIhg9rq8OlVd3if+
+	 s9F7Sa8OGqvDvlQqaT1EKT18zow82jwhWUIU/+0JfRLa6QMaOGzB54WQJpqU4PkCbgeOe
+	 LTUpJZp0J37tbj4Q9/kM4G+dAtnwnuQczVEy4Wkrvwr7oYnNBMAkO6yE//LzSAqf5Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvpqLjD3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qaFW099z;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 816DD606A31F;
-	Wed, 30 Dec 2026 02:26:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D26F4606A684
+	for <linux-can@vger.kernel.org>; Thu, 31 Dec 2026 04:57:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D26F4606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvpqLjD3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F36701F000DA;
-	Wed, 30 Dec 2026 02:26:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798597577;
-	bh=ESoXPKZxdXFaO3XpMjC4h8cYAsJK3mB7mzUenQOH7bI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gvpqLjD3xUl00BYGSDvwmKPvV4OGqo7uunFZgMM0nYnzbh96p5ZGbkh8jdW5kSLXb
-	 HDbrig0g1zjPcfpLmvaYbvF7I7XZeUtVu3nbs+US5haMmRPIv4uaKZJk73zOJZE3cw
-	 489Wi/CVLMxL1kj/hljkvoRZ2utb2ZH6kfkYCjktQOFAkXJOfRez9qeZNLL4LSAT+O
-	 Ewiskd1x31dLzG2oozYg1xtD5IuipzNDg1SJVYdIeRq3NQi7n+9wpS3vExJI5yY07c
-	 +pxRgNVhhWIQXAG1/+MEbBdgmIVL5wvEAzk3/Msps2cwLIFo9OSaZkuincJio+S1Gl
-	 948AFUozebVFw==
-Message-ID: <sashiko-outbox-292256@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 3/3] can: ipms_can: Add driver for the Fraunhofer
- IPMS CAN-CTRL IP core
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Changhuang Liang" <changhuang.liang@starfivetech.com>
-Cc: devicetree@vger.kernel.org, linux-can@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, "Marc
- Kleine-Budde" <mkl@pengutronix.de>, "Oliver Hartkopp" <socketcan@hartkopp.net>, "Vincent
- Mailhol" <mailhol@kernel.org>, "Oleksij Rempel" <o.rempel@pengutronix.de>
-In-Reply-To: <20261230021014.449129-4-changhuang.liang@starfivetech.com>
-References: <20261230021014.449129-1-changhuang.liang@starfivetech.com>
- <20261230021014.449129-4-changhuang.liang@starfivetech.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qaFW099z
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso12099504c88.0
+        for <linux-can@vger.kernel.org>; Wed, 30 Dec 2026 20:57:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798693023; x=1799297823; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=w9dM/xPOzY3uGwpDDQ8+ChAhdHnmaAxYPz2MHz6YufY=;
+        b=qaFW099z9iTaUynY1+wjSXYo9G3LMsQ2QE5OhpDw61gpvpsl6Osc4lX8BX08pG4rH7
+         JcbIWClAYGUPAsTzuXgSZNZTekFTx97NiYq7Uq4Orth31ybzNw/tJ7Cy0ZAHkDgP08Q+
+         HRItPdps3sKDy0x736hQnaIhRaMOiN7EBN6g9mH3MYze0EnC0UjlhMN+uLw1PczGa6zE
+         CMM8St/1RosIffLn6eqTW/J7HmSH0BLPQ9mKVhZFMYT5L3mtp4CEcaIgmRSlFpDQgTHN
+         ppXawUh6vCYvOsBfRrCc8FxUbQcKLwVTMnu6Gg71BgBezwkyQmMiu+UkAoJSjYPQRcVN
+         uoFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798693023; x=1799297823;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=w9dM/xPOzY3uGwpDDQ8+ChAhdHnmaAxYPz2MHz6YufY=;
+        b=HV3q9XpYTkxHSxyK82gPwdNrmbFwPL9EWI8w4xfXUL1Iu4xGimnh710VMtzcqEwHNe
+         uekdrnSxCl/pxv1bWWAUnwfY2moGjBZSR3ZJRxURBcA4PouJcbNrUjk+Pm/3lJN3jhu+
+         JYWijuKg7clRuojYqDN2ormEQ6cK3mfPzAj/Va/qlRmsDCcuVkxQbl1dvLgCjCx6q3GW
+         olpmOc1XuTtHPW8VXWZ8h3F7wy+bQtEr7T/5dzzjzJuDZtXWsZv9sAzQGacTfvPXZzVB
+         h/n83F/dzQ6IqAu/JgY4bJNIhPL4BZIIYC/UiOtQpZlJHV/lGpu02CVmVaRZQ48gp7Km
+         Huhg==
+X-Gm-Message-State: AB4q+uE9b3SLBR+kdKEJxwJbIQ7rhZmyBJ4d7zpvnjtQPbOhmCfjnFhS
+	w6+Mi/7P7ISeB2Kq0NSxma0AYoTA6newPwbpROE5Th72PylIC6NzxSmH
+X-Gm-Gg: AZFdTZfgH4tJKezfCP//p0ydq6WiHKqZMEYVb8y8VMMUs4a5IJokbUXIhfgSc3FKT3/
+	YCzZpPPtAwZh+vJ6NgR8Tnf1rehedrF7BUem0laTI50Z+hpDpwGAn3DuGjKz4QJkvJtXMuUmEHr
+	9Kf1mdL0/6OncLwmJgk3J5mmYR0Rx0xZfS75nOSNDfZ2hZRmsi1QXeu1RQeh5F7cz9XFC8vqJvy
+	0tQJPLthCkDyymxrSm2HAZ6FluexdneA3a8bIPVMmiCMGjQbs/+nLq9JjhYpj23AXutKD8KvTAG
+	kS+GYqcZjfr83MeJPOhusCge8RWQqLz0DXyAqYzSiTC14FLw0GVY423S0X924GvFIUudxdAm4Bn
+	JVSgu3jOJDGQ6uiB49LF+SjBB5eU4QDKdAWwLSMAXAQfIpCe4jD60st4KzG1dkI9fCPTG0EVLrH
+	tQf7FELcRryGVfvoK1maLa0x7IjlSL4qO1uDXB0+jPs+cO38skcSxET9hiqTfEPM/vmvIs+uNBg
+	1CxBdLmxL1vsk3NeVPHfGcsWRIRR4BVSkTWbvHO1g1Qw9yRHkhclJxFH8Z/lnFaMPzQ1kAjNj89
+	OeyoXfrr8RkfPlS5eMPEgOQMZPhpYUP9s/eMjngkGgvhmg==
+X-Received: by 2002:a05:7300:d505:b0:38a:45de:f6d6 with SMTP id 5a478bee46e88-38b279671a5mr39309409eec.19.1798693022804;
+        Wed, 30 Dec 2026 20:57:02 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm59452823eec.26.2026.12.30.20.57.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 20:57:02 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>
+Cc: linux-can@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] can: slcan: handle negative return from tty->ops->write()
+Date: Thu, 31 Dec 2026 11:56:57 +0700
+Message-Id: <20261231045657.534878-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -63,347 +94,84 @@ List-Unsubscribe: <mailto:linux-can+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 02:26:16 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issues to consider:
-- [Medium] can: ipms_can: corrupt state on RESET timeout in
-  ipms_can_set_mode()
-- [Medium] can: ipms_can: unlocked napi_disable() deadlock in
-  ipms_can_open() unwind
-- [Medium] can: ipms_can: CAN_CTRL_INTE teardown race between rx_poll
-  and stop
-- [Medium] can: ipms_can: data race on ndev->stats and can_stats across
-  contexts
-- [Medium] can: ipms_can: long hardirq-off tx_lock hold in
-  ipms_can_rx_poll()
-- [Medium] can: ipms_can: spurious CAN_CTRL_RIE re-enable during
-  deferred RB rewind
-- [Medium] can: ipms_can: CAN_CTRL_RIE re-enable race with
-  ipms_can_interrupt()
-- [Low] can: ipms_can: u16 txerr truncation in
-  ipms_can_handle_state_change()
---
+slcan_encaps(), slcan_transmit(), and slcan_transmit_cmd() use the
+return value of sl->tty->ops->write() directly in arithmetic on
+sl->xleft and sl->xhead without checking for negative error codes.
 
-commit c1b60aed46f7345afe968858914638c3b4bfa50d
-Author: Changhuang Liang <changhuang.liang@starfivetech.com>
+If the underlying TTY driver returns a negative errno, sl->xleft grows
+beyond the buffer length and sl->xhead moves before sl->xbuff, causing
+out-of-bounds reads on subsequent transmit attempts.
 
-can: ipms_can: Add driver for the Fraunhofer IPMS CAN-CTRL IP core
+Check for actual < 0 in all three sites:
+- In slcan_encaps() and slcan_transmit(), clear TTY_DO_WRITE_WAKEUP and
+  reset sl->xleft to 0; for normal CAN frames also increment tx_errors
+  and wake the netdev TX queue (for SLF_XCMD in slcan_transmit(), leave
+  SLF_XCMD set so slcan_transmit_cmd() times out instead of returning 0).
+- In slcan_transmit_cmd(), clear TTY_DO_WRITE_WAKEUP, reset sl->xleft to
+  0, release sl->lock, and return the error code.
 
-This patch adds a CAN driver for the Fraunhofer IPMS CAN-CTRL IP core,
-including support for the StarFive JHB100 integration with its
-syscon-controlled FD mode and receive buffer rewind workaround.
+Found by code inspection; compile-tested with W=1
+(not triggered at runtime).
 
-> diff --git a/drivers/net/can/ipms_can/ipms_can.c b/drivers/net/can/ipms_c=
-an/ipms_can.c
-> new file mode 100644
-> index 0000000000000..675b101bf1b7b
-> --- /dev/null
-> +++ b/drivers/net/can/ipms_can/ipms_can.c
-> @@ -0,0 +1,1518 @@
+Fixes: a1044e36e457 ("can: add slcan driver for serial/USB-serial CAN adapters")
+Fixes: 52f9ac85b876 ("can: slcan: allow to send commands to the adapter")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/net/can/slcan/slcan-core.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-[ ... ]
+diff --git a/drivers/net/can/slcan/slcan-core.c b/drivers/net/can/slcan/slcan-core.c
+index c9414faafe66..a0bbb7203886 100644
+--- a/drivers/net/can/slcan/slcan-core.c
++++ b/drivers/net/can/slcan/slcan-core.c
+@@ -547,6 +547,13 @@ static void slcan_encaps(struct slcan *sl, struct can_frame *cf)
+ 	 */
+ 	set_bit(TTY_DO_WRITE_WAKEUP, &sl->tty->flags);
+ 	actual = sl->tty->ops->write(sl->tty, sl->xbuff, pos - sl->xbuff);
++	if (actual < 0) {
++		clear_bit(TTY_DO_WRITE_WAKEUP, &sl->tty->flags);
++		sl->xleft = 0;
++		sl->dev->stats.tx_errors++;
++		netif_wake_queue(sl->dev);
++		return;
++	}
+ 	sl->xleft = (pos - sl->xbuff) - actual;
+ 	sl->xhead = sl->xbuff + actual;
+ }
+@@ -585,6 +592,18 @@ static void slcan_transmit(struct work_struct *work)
+ 	}
+ 
+ 	actual = sl->tty->ops->write(sl->tty, sl->xhead, sl->xleft);
++	if (actual < 0) {
++		clear_bit(TTY_DO_WRITE_WAKEUP, &sl->tty->flags);
++		sl->xleft = 0;
++		if (unlikely(test_bit(SLF_XCMD, &sl->flags))) {
++			spin_unlock_bh(&sl->lock);
++			return;
++		}
++		sl->dev->stats.tx_errors++;
++		spin_unlock_bh(&sl->lock);
++		netif_wake_queue(sl->dev);
++		return;
++	}
+ 	sl->xleft -= actual;
+ 	sl->xhead += actual;
+ 	spin_unlock_bh(&sl->lock);
+@@ -648,6 +667,12 @@ static int slcan_transmit_cmd(struct slcan *sl, const unsigned char *cmd)
+ 	n = scnprintf(sl->xbuff, sizeof(sl->xbuff), "%s", cmd);
+ 	set_bit(TTY_DO_WRITE_WAKEUP, &sl->tty->flags);
+ 	actual = sl->tty->ops->write(sl->tty, sl->xbuff, n);
++	if (actual < 0) {
++		clear_bit(TTY_DO_WRITE_WAKEUP, &sl->tty->flags);
++		sl->xleft = 0;
++		spin_unlock(&sl->lock);
++		return actual;
++	}
+ 	sl->xleft = n - actual;
+ 	sl->xhead = sl->xbuff + actual;
+ 	set_bit(SLF_XCMD, &sl->flags);
+-- 
+2.25.1
 
-> +	/* as in ipms_can_open(), the RB rewind may run from now on */
-> +	spin_lock_irqsave(&private->tx_lock, flags);
-> +	ret =3D ipms_can_reset(private->base, false);
-> +
-> +	if (!ret && (private->can.ctrlmode & CAN_CTRLMODE_LOOPBACK))
-> +		ipms_can_loopback_set(private->base);
-> +
-> +	spin_unlock_irqrestore(&private->tx_lock, flags);
-> +	mutex_unlock(&private->napi_lock);
-> +
-> +	if (ret)
-> +		return ret;
-> +
-> +	netif_wake_queue(ndev);
-
-[Severity: Medium]
-Does this error path leave the controller state corrupted when releasing
-RESET times out during bus-off recovery?
-
-Before ipms_can_reset(private->base, false) runs, ipms_can_chip_start() has
-already set private->can.state to CAN_STATE_ERROR_ACTIVE and enabled
-interrupts in CAN_CTRL_INTE.  On timeout, ipms_can_set_mode() returns
--ETIMEDOUT without restoring CAN_STATE_BUS_OFF, re-asserting RESET, or
-masking CAN_CTRL_INTE.
-
-can_restart() then calls netif_carrier_off() while the TX queue stays
-stopped, and later manual IFLA_CAN_RESTART attempts fail with -EBUSY in
-can_restart_now() because priv->state is no longer CAN_STATE_BUS_OFF.  If
-RESET finishes in hardware after the timeout, the controller also ends up
-active on the bus with interrupts enabled and loopback unconfigured while
-carrier is off.
-
-[ ... ]
-
-> +	ipms_can_get_berr_counter(ndev, &bec);
-> +
-> +	tx_state =3D bec.txerr >=3D bec.rxerr ? new_state : CAN_STATE_ERROR_ACT=
-IVE;
-> +	rx_state =3D bec.txerr <=3D bec.rxerr ? new_state : CAN_STATE_ERROR_ACT=
-IVE;
-> +
-> +	skb =3D alloc_can_err_skb(ndev, &cf);
-> +	can_change_state(ndev, cf, tx_state, rx_state);
-> +
-> +	if (new_state =3D=3D CAN_STATE_BUS_OFF) {
-> +		ipms_can_bus_off_stop(ndev);
-> +		can_bus_off(ndev);
-> +	}
-> +
-> +	if (unlikely(!skb))
-> +		return;
-> +
-> +	if (new_state !=3D CAN_STATE_BUS_OFF) {
-> +		cf->can_id |=3D CAN_ERR_CNT;
-> +		cf->data[6] =3D bec.txerr;
-> +		cf->data[7] =3D bec.rxerr;
-> +	}
-
-[Severity: Low]
-Can cf->data[6] wrap to 0 here if the controller enters bus-off between
-register reads?
-
-ipms_can_handle_state_errors() reads CAN_CTRL_CFG_STAT first and can pick a
-non-bus-off new_state.  If CAN_CTRL_BUSOFF asserts before
-ipms_can_get_berr_counter() reads CAN_CTRL_CFG_STAT again, bec.txerr is set
-to 256, which silently truncates to 0 when stored in __u8 cf->data[6].
-Clamping bec.txerr to U8_MAX avoids reporting a bogus 0 in the CAN_ERR_CNT
-frame.
-
-[ ... ]
-
-> +	spin_lock_irqsave(&private->tx_lock, flags);
-> +
-> +	/* the slots which are left in the RB RAM until the next rewind */
-> +	if (rewind_slots)
-> +		quota =3D min(budget, rewind_slots - private->rb_slots);
-> +
-> +	while (slots < quota && !ipms_can_rb_empty(private)) {
-> +		ipms_can_rx_slot(ndev, &rxq);
-> +		slots++;
-> +	}
-> +	private->rb_slots +=3D slots;
-> +
-> +	/*
-> +	 * Put the rewind off until the RB RAM is nearly used up, and do it
-> +	 * while the RB is empty. Once all slots are used it can't wait any
-> +	 * longer, except for a frame in the PTB.
-> +	 */
-> +	if (rewind_slots &&
-> +	    (private->rb_slots >=3D rewind_slots ||
-> +	     (private->rb_slots >=3D rewind_slots - IPMS_CAN_RB_REWIND_MARGIN &&
-> +	      ipms_can_rb_empty(private))) &&
-> +	    ipms_can_ptb_settle(ndev)) {
-> +		/* Frames still in the RB are lost by the rewind below. */
-> +		if (!ipms_can_rb_empty(private))
-> +			ipms_can_rx_overflow(ndev);
-> +
-> +		state_check =3D ipms_can_rb_rewind(ndev);
-> +	}
-> +
-> +	spin_unlock_irqrestore(&private->tx_lock, flags);
-
-[Severity: Medium]
-Does holding private->tx_lock with hardirqs disabled across the entire RX
-drain loop and RB rewind cause excessive hardirq latency and lock
-contention?
-
-On generic ipms,can devices, quota can be up to 64 frames, meaning up to 64
-SKB allocations and over a thousand MMIO accesses in one irq-off critical
-section.  On starfive,jhb100-can, ipms_can_rb_rewind() also calls
-ipms_can_reset(private->base, false), busy-waiting up to 100 us every 10 to
-14 frames while still holding tx_lock.
-
-Because both ipms_can_interrupt() and ipms_can_start_xmit() acquire
-private->tx_lock, this stalls TX submission and causes the hardirq handler
-to spin on another CPU under sustained traffic.
-
-[ ... ]
-
-> +	if (slots < budget && napi_complete_done(napi, slots)) {
-> +		spin_lock_irqsave(&private->tx_lock, flags);
-> +		ipms_can_interrupt_enable(private->base, CAN_CTRL_RIE);
-> +		spin_unlock_irqrestore(&private->tx_lock, flags);
-> +	}
-
-[Severity: Medium]
-Should CAN_CTRL_RIE stay disabled here when a JHB100 RB rewind is deferred
-with no remaining RX quota?
-
-When private->rb_slots reaches 14 while a TX frame is active in the PTB,
-ipms_can_ptb_settle() writes CAN_CTRL_TPA and sets private->rewind_wait.
-Because slots is at most 14 (less than the default NAPI budget of 64),
-ipms_can_rx_poll() still completes NAPI and re-enables CAN_CTRL_RIE.
-
-Until TPIF or AIF finishes the PTB frame, quota is 0 and no RX frames can be
-read, so every arriving RX frame triggers a spurious RIF hardirq, a
-zero-work NAPI poll, and another CAN_CTRL_TPA write.  ipms_can_interrupt()
-already schedules NAPI on TPIF or AIF when rewind_wait is set, so
-CAN_CTRL_RIE does not need to be re-enabled in this state.
-
-[Severity: Medium]
-Can ipms_can_rx_poll() re-enable CAN_CTRL_RIE after ipms_can_interrupt() has
-already disabled it and scheduled NAPI?
-
-Because napi_complete_done() clears NAPIF_STATE_SCHED before tx_lock is
-taken, another enabled interrupt (such as TPIF) can preempt or run
-concurrently on another CPU:
-
-ipms_can_rx_poll()
-  napi_complete_done()             /* clears NAPIF_STATE_SCHED */
-  <hardirq>
-    ipms_can_interrupt()
-      spin_lock(&private->tx_lock)
-      napi_schedule_prep()         /* succeeds */
-      ipms_can_interrupt_disable(..., CAN_CTRL_RIE)
-      __napi_schedule()
-      spin_unlock(&private->tx_lock)
-  spin_lock_irqsave(&private->tx_lock, flags)
-  ipms_can_interrupt_enable(..., CAN_CTRL_RIE)  <-- overrides ISR disable
-
-Once CAN_CTRL_RIE is re-enabled while NAPIF_STATE_SCHED is set, subsequent
-RX interrupts see napi_schedule_prep() return false and never mask
-CAN_CTRL_RIE again, defeating NAPI interrupt mitigation for the rest of the
-poll cycle.  Calling napi_complete_done() under tx_lock (or skipping the
-re-enable if NAPI was rescheduled) would close this window.
-
-[ ... ]
-
-> +static void ipms_can_chip_stop(struct net_device *ndev)
-> +{
-> +	struct ipms_can_priv *private =3D netdev_priv(ndev);
-> +
-> +	writel(0, private->base + CAN_CTRL_INTE);
-> +	ipms_can_reset(private->base, true);
-> +	private->can.state =3D CAN_STATE_STOPPED;
-> +}
-> +
-> +static int ipms_can_stop(struct net_device *ndev)
-> +{
-> +	struct ipms_can_priv *private =3D netdev_priv(ndev);
-> +
-> +	netif_stop_queue(ndev);
-> +	mutex_lock(&private->napi_lock);
-> +	napi_disable(&private->napi);
-> +	mutex_unlock(&private->napi_lock);
-> +	free_irq(ndev->irq, ndev);
-> +	close_candev(ndev);
-> +	ipms_can_chip_stop(ndev);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Can ipms_can_rx_poll() re-enable interrupts in CAN_CTRL_INTE after
-ipms_can_stop() has disabled NAPI and stopped the chip?
-
-napi_disable() only waits for NAPIF_STATE_SCHED and NAPIF_STATE_NPSVC to
-clear, so it returns as soon as napi_complete_done() finishes in
-ipms_can_rx_poll(), before CAN_CTRL_RIE is re-enabled:
-
-CPU0                                  CPU1
-ipms_can_rx_poll()
-  napi_complete_done()
-                                      ipms_can_stop()
-                                        napi_disable()
-                                        free_irq()
-                                        ipms_can_chip_stop()
-                                          writel(0, ... + CAN_CTRL_INTE)
-  spin_lock_irqsave(&tx_lock, ...)
-  ipms_can_interrupt_enable(RIE)      <-- leaves INTE non-zero
-
-If ipms_can_rx_poll() reads CAN_CTRL_INTE before ipms_can_chip_stop() clears
-it and writes back afterward, all previously enabled interrupt bits are
-restored.  When ipms_can_open() later calls request_irq() before resetting
-and configuring the chip, those leftover interrupt bits can fire
-ipms_can_interrupt() prematurely.  Serializing CAN_CTRL_INTE updates under
-tx_lock and avoiding re-enabling RIE after teardown would prevent this race.
-
-[ ... ]
-
-> +	if (intf & CAN_CTRL_ROIF)
-> +		ipms_can_rx_overflow(ndev);
-> +
-> +	/* handle bus state changes */
-> +	if (intf & (CAN_CTRL_EIF | CAN_CTRL_EPIF)) {
-> +		spin_lock(&private->state_lock);
-> +		ipms_can_handle_state_errors(ndev);
-> +		spin_unlock(&private->state_lock);
-> +	}
-> +
-> +	/* handle bus errors, BEIE is only set with berr-reporting */
-> +	if ((intf & CAN_CTRL_BEIF) &&
-> +	    (private->can.ctrlmode & CAN_CTRLMODE_BERR_REPORTING))
-> +		ipms_can_handle_bus_error(ndev, ealcap);
-> +
-> +	/* handle lost arbitration */
-> +	if (intf & CAN_CTRL_ALIF)
-> +		ipms_can_handle_arb_lost(ndev, ealcap);
-
-[Severity: Medium]
-Are the plain increments on ndev->stats and private->can.can_stats data
-races across hardirq and NAPI contexts?
-
-Here ipms_can_interrupt() calls ipms_can_rx_overflow(),
-ipms_can_handle_bus_error(), and ipms_can_handle_arb_lost() without holding
-any lock, while on another CPU ipms_can_rx_poll() and ipms_can_rb_rewind()
-call the same helpers under tx_lock.  Similarly, can_dev_dropped_skb() in
-ipms_can_start_xmit() increments ndev->stats.tx_dropped without tx_lock
-while ipms_can_bus_off_stop() and ipms_can_rb_rewind() increment it under
-tx_lock.
-
-Using DEV_STATS_INC() for ndev->stats (since ndo_get_stats64 is not
-implemented) and serializing or using atomics for can_stats would prevent
-lost updates and KCSAN warnings.
-
-[ ... ]
-
-> +err_napi_disable:
-> +	napi_disable(&private->napi);
-> +err_free_irq:
-> +	free_irq(ndev->irq, ndev);
-> +	/*
-> +	 * Leave the controller as ipms_can_stop() does. Coming from
-> +	 * err_napi_disable INTE is set, and RESET may still be released later
-> +	 * on. Otherwise this changes nothing: INTE is still clear and RESET=3D=
-1.
-> +	 */
-> +	ipms_can_chip_stop(ndev);
-> +err_close:
-> +	close_candev(ndev);
-> +	return ret;
-
-[Severity: Medium]
-Can this error unwind deadlock with can_restart_work() in napi_disable()?
-
-Because __dev_open() keeps __LINK_STATE_START set until ndo_open() returns,
-netif_running(ndev) remains true throughout the err_napi_disable path.  If
-ipms_can_reset(private->base, false) times out and a bus-off interrupt
-schedules restart_work before free_irq() runs:
-
-CPU0 (rtnl_lock held)             CPU1 (kworker)
-ipms_can_open()
-  napi_disable(&private->napi)
-  free_irq()
-  ipms_can_chip_stop()
-                                  can_restart_work() -> ipms_can_set_mode()
-                                    mutex_lock(&private->napi_lock)
-                                    netif_running(ndev)  /* still true */
-                                    napi_disable(&private->napi)
-                                      <-- spins forever
-  close_candev()
-    cancel_delayed_work_sync()
-      <-- deadlocks under rtnl_lock
-
-Calling napi_disable() here without private->napi_lock can also let
-ipms_can_set_mode() run concurrently and release RESET after
-ipms_can_chip_stop(), leaving the controller active after a failed open.
-Freeing the IRQ and cancelling restart_work before disabling NAPI under
-napi_lock would prevent both races.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230021014.4491=
-29-1-changhuang.liang@starfivetech.com?part=3D3
