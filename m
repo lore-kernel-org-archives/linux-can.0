@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798836779;
-	b=XkiCLbsm/5ND7/V30dIGO+lEg5WSy3ga1g4UBJr+z6ypm7Qkie/2V/FhYZmS2tQt+JyK
-	 Hf0KcdJcZfwdiCo6isTaIrbZQzWUZRz5BOKhKcZyZDel2Cr0OS1UF4qI89AnnHbabhTyF
-	 MUL+36oD3nI839IZ3lSOAFt9cH4dR1XkleHODM8J2U4pyKvk2L72QgeJh4WJn8/AHHhbb
-	 CtmgvM1+iQD1Jmwqlzkia78h4/h5chyYoGXcgrf8BdiapawrdpJw1bBR+Emfw57TGLG2o
-	 wvxOu/NEcSP6piF7p46+5pBGeAJnUM5i6PZ7irDvdCDfpb10vO39OdIo4jGg2Zi3FIQ==
+	t=1798836780;
+	b=Itou9ied5mHBXN6gNQ0gvVK2MocwjBAMmXe1wZyxFbSG9DYjgusI9v8VusTU30LY1X+4
+	 vqwGnXF8vTbWFpG2DxDW//KQVQF7eRCWy/BkYQm1IEHW6Wpv3CqVlNoW4SC3XjlxtYa7q
+	 4c8r16raxy9TN6fs0DR54MlKlca5Bb1Cs6Mdf0FTORvJ6XDubL7ikHgofZJAbqebBoi4y
+	 pYZSPozLqeCrRRAY1z/nBa/n0zmHcl8GLLv/+j+a42iFLNzeKwekuDhbDZaAeoHkgVRfd
+	 cFxDHmmKr01oCZNadLb26AqQ/PcLXZ8HrDQ0Dlii9QInsvncmH7HumBjJVF1LWbfqbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798836779;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798836780;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=1HQLMwjvje68gxwQQfb1Jfswa0p7r3ElC9T+8No5wdQ=;
-	b=VvNl05ohQ3PPodYgRFrXlf4BRk1SnJ7w4goXcPuAJiApF186eBmv8vbYxjYI8S7qw3gp
-	 o76nP6sHjxDuaw8PGRA74u7v9ayPyMsMzZLAki5pZIt5Fo5Et9NDl1Gnfs8LzrWRUr8vg
-	 Tyl5ia6QoHy2aI4zbq9RUEKvsWQc8wfmhcPHMs72RoGszw1ijNOkHhQgciRwqtZd5lKRE
-	 JYE2dVqF6rE5KR71edzB20RwPA/jAQSBHHqkTKKMaZrIEwdpRd9LJnMCs0iW8YsN2cQkV
-	 u4xoPXSfDYor+T/WTf1CwS68Zftg2UiSOgOHIloSjKoTbly/CadNaOSmHgUnEX36mSw==
+	bh=S45vA2bhSuKRdjba/7jKop3l4XAeAZUh6v1gwBuCQcE=;
+	b=WXKjRtsqSikFsQeKY5XJG6WU6A917KNPvr5V2JAreTfFD9gBaDyJBRzuE5bfwr5pxyG9
+	 /EFvVAE7EjtXbGOwbrnDYiKPQC8Je1FLbQHqXEdS7RHLlUhN+OfPU9KYnSr+vSywDtDhR
+	 jz1LinLOhL0X9eW5Fgx9Pp7xi+iB3hqv7wD/PyDaUtKYfwxyDLxo+5RZsXYHDlj9qEuuX
+	 9uPaRxCg+c0X5+oEXreaglXdyEDBb6AjRM6E+K1HvK4VgdYtAotW0hk9BjEcUrxL2eD9v
+	 3kAbNGSqabNgnWwHmg6IcghHu6jqvAm/48JFfx28pEwbzIb+rkRLqxgceHvmL5pWiZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWW3TN2r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxoNEcbw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D4F606A684
-	for <linux-can@vger.kernel.org>; Fri,  1 Jan 2027 20:52:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F21FE606A683
+	for <linux-can@vger.kernel.org>; Fri,  1 Jan 2027 20:52:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWW3TN2r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 486E91F000D0;
-	Fri,  1 Jan 2027 20:52:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxoNEcbw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CD2E1F000C4;
+	Fri,  1 Jan 2027 20:52:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798836778;
-	bh=1HQLMwjvje68gxwQQfb1Jfswa0p7r3ElC9T+8No5wdQ=;
+	s=k20260515; t=1798836779;
+	bh=S45vA2bhSuKRdjba/7jKop3l4XAeAZUh6v1gwBuCQcE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OWW3TN2rWD1n6XaAQJcmI2WbOTnbS3bsKjIgs4ZHei/gqO3dw7uiMOe7J7disojMQ
-	 RAxAslqOlWYcY6OCovEdSLxmDtOEYYgsn/CXMKt7ynbMnIv7ZC4+UDLICKxIkP1rH+
-	 /3LZTN3kGIIECN3gRq/s+7vdZRzVFqHZ1xnKsgdzyJ/HspuYW5vPAOUiqHF06HohBX
-	 DGNKxjcJ0yqLkd7sbFhaScJTplZY0pog736HDBIX5LbRuZvllpboDqmVr74hOVqj2x
-	 o7UyozxvHaGFOZP56C8h+VmXwSuXCVbJO4UXj0HN9F1pIe7kGZ3HNF9aRbve9DiNhf
-	 f7g+wunSqyUsQ==
-Subject: Re: [PATCH v21 1/4] can: j1939: fix possibility of list corruption in
- __j1939_ecu_release()
+	b=fxoNEcbwtVote6hz8vw0XEha+IIUxSGQkow0Ey4iZe+pzZmWZ5p1XVgOQptR/3U53
+	 IowW6B+z2xKID3DCF2EOTcACRFSXaMO/fxxyS3i+Z5KKOi3k5bKdd2ep1Pv8l8hZCG
+	 QGnrFmrxW8Ta6yzmFmC9lf+Nh0wuW5O9IfAh4g2zfYX0QN/VN/ih2bL4Ql3a38pOSb
+	 Knx3Th3zNOrEZkG7+mdLy1A+8he5HR4GvkqKjowgtuCKnpnc3g12C2NpIKpK/q9v+B
+	 RvVIL0ZfRbNrkeguGL1QAEj0qEnHTzkAicPTeryGj5Nh/Si6X0CgRKZXpAACDmdtbI
+	 YYiVRxRHnc2eQ==
+Subject:
+ Re: [PATCH v21 2/4] can: j1939: fix "struct j1939_session" refcount leak
 From: netdev-bot+sashiko@kernel.org
 To: penguin-kernel@I-love.SAKURA.ne.jp
 Cc: robin@protonic.nl, o.rempel@pengutronix.de, kernel@pengutronix.de,
  socketcan@hartkopp.net, mkl@pengutronix.de, dev.kurt@vandijck-laurijssen.be,
  linux-can@vger.kernel.org, kuba@kernel.org
-Date: Fri, 01 Jan 2027 20:52:57 +0000
-Message-ID: <179883677780.3130.1065609222875825861@kernel.org>
-In-Reply-To: <1a17fb7b-ef22-4058-9c6d-291eee536fc3@I-love.SAKURA.ne.jp>
-References: <1a17fb7b-ef22-4058-9c6d-291eee536fc3@I-love.SAKURA.ne.jp>
+Date: Fri, 01 Jan 2027 20:52:58 +0000
+Message-ID: <179883677895.3130.6558414257828514489@kernel.org>
+In-Reply-To: <1ba6759c-77fa-4136-a61d-f8aed83d50f0@I-love.SAKURA.ne.jp>
+References: <1ba6759c-77fa-4136-a61d-f8aed83d50f0@I-love.SAKURA.ne.jp>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,236 +70,211 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The patch adds a comment above j1939_ecu_put() in
-  net/can/j1939/bus.c saying the caller must hold ecu->priv->lock for…
-- [Low] In j1939_ac_fixup() (net/can/j1939/address-claim.c), the comment
-  'hold further traffic for ecu, remove from parent' used to sit inside…
+- [Low] The three-case comment added in j1939_session_txtimer_cancel()
+  (net/can/j1939/transport.c) makes ownership claims the code does not…
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but an ECU that is
-  unmapped while a local socket still references it keeps its old…
-- [Medium] This problem wasn't introduced by this patch, but
-  j1939_ecu_unmap_by_name() (net/can/j1939/bus.c) does not cancel or…
-- [Low] This problem wasn't introduced by this patch, but
-  j1939_ecu_unmap_by_name() (net/can/j1939/bus.c) keeps returning…
-- [Low] This problem wasn't introduced by this patch, but the comment
-  'return both when failure & when successful' after…
+- [High] This problem wasn't introduced by this patch, but a second error
+  frame on a session already in J1939_SESSION_WAITING_ABORT strands that…
+- [High] This problem wasn't introduced by this patch, but
+  j1939_session_tx_dat() (net/can/j1939/transport.c) can send 7 bytes of…
 
 --
 
-can: j1939: fix possibility of list corruption in __j1939_ecu_release()
+can: j1939: fix "struct j1939_session" refcount leak
 
-This commit stops j1939_ac_recv() and j1939_ac_fixup() from dropping an ECU
-reference without priv->lock held for write, which could corrupt the ECU
-list. It adds two helpers, j1939_ecu_assign_name() and
-j1939_ecu_unmap_by_name(), that do the lookup and the assign or unmap under a
-single lock hold. It also makes j1939_ecu_find_by_addr_locked() static and
-removes helpers that are no longer used.
+This commit makes txtimer and rxtimer in struct j1939_session hold at most
+one session reference each, tracked by the new txtimer_has_ref and
+rxtimer_has_ref flags. A per-session timer_lock serializes timer start and
+cancel with updates to those flags. j1939_cancel_active_session() now also
+deactivates the session before dropping its timer references.
 
-> diff --git a/net/can/j1939/address-claim.c b/net/can/j1939/address-claim.c
-> index ca4ad6cdd5cbf..404bcdbaf9064 100644
-> --- a/net/can/j1939/address-claim.c
-> +++ b/net/can/j1939/address-claim.c
-> @@ -84,20 +84,14 @@ int j1939_ac_fixup(struct j1939_priv *priv, struct sk_buff *skb)
+Closes: https://lkml.kernel.org/r/179653427229.3144.15628492792888012475@kernel.org
+Link: https://lkml.kernel.org/r/e1aa7e61-188d-47d0-b0bc-9213130fb187@I-love.SAKURA.ne.jp [1]
+
+> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+> index fa30273df3263..9167d87c8437c 100644
+> --- a/net/can/j1939/transport.c
+> +++ b/net/can/j1939/transport.c
+> @@ -303,14 +303,47 @@ void j1939_session_put(struct j1939_session *session)
 >  
->  	/* network mgmt: address claiming msgs */
->  	if (skcb->addr.pgn == J1939_PGN_ADDRESS_CLAIMED) {
-> -		struct j1939_ecu *ecu;
-> -
->  		ret = j1939_ac_verify_outgoing(priv, skb);
->  		/* return both when failure & when successful */
->  		if (ret < 0)
->  			return ret;
-
-[Severity: Low]
-This isn't a problem introduced by this patch, but should the "return both
-when failure & when successful" comment in j1939_ac_fixup()
-(net/can/j1939/address-claim.c) be removed or corrected?
-
-The function returns here only when ret < 0. When j1939_ac_verify_outgoing()
-succeeds, execution continues into j1939_ecu_unmap_by_name(), which can itself
-return -ENODEV if the source NAME is zero or has no registered ECU.
-
-> -		ecu = j1939_ecu_get_by_name(priv, skcb->addr.src_name);
-> -		if (!ecu)
-> -			return -ENODEV;
-> -
-> -		if (ecu->addr != skcb->addr.sa)
-> -			/* hold further traffic for ecu, remove from parent */
-> -			j1939_ecu_unmap(ecu);
-> -		j1939_ecu_put(ecu);
-> +		/* hold further traffic for ecu, remove from parent */
-> +		ret = j1939_ecu_unmap_by_name(priv, skcb->addr.src_name, skcb->addr.sa);
-
-[Severity: Low]
-This isn't a bug, but is the comment still accurate in j1939_ac_fixup()
-(net/can/j1939/address-claim.c) now that it sits above an unconditional call?
-
-It used to be inside the "if (ecu->addr != skcb->addr.sa)" branch. It now
-reads as though every outgoing address claim unmaps the ECU, but when a NAME
-re-sends a claim for the address it already holds, the helper does nothing:
-
-net/can/j1939/bus.c:j1939_ecu_unmap_by_name() {
-    ...
-	if (ecu && ecu->addr != addr)
-		j1939_ecu_unmap_locked(ecu);
-    ...
-}
-
-The helper's name and signature also suggest "unmap this name at this
-address", while addr means "do not unmap if the ECU already has this address".
-
-Could the comment mention the condition, and could the meaning of addr be
-documented at the helper?
-
-> +		if (ret < 0)
-> +			return ret;
->  	} else if (skcb->addr.src_name) {
->  		/* assign source address */
->  		addr = j1939_name_to_addr(priv, skcb->addr.src_name);
-
-[ ... ]
-
-> diff --git a/net/can/j1939/bus.c b/net/can/j1939/bus.c
-> index b045d5c177e37..7fb7c8c574f0b 100644
-> --- a/net/can/j1939/bus.c
-> +++ b/net/can/j1939/bus.c
-> @@ -34,6 +34,7 @@ static void __j1939_ecu_release(struct kref *kref)
->  	j1939_priv_put(priv);
->  }
->  
-> +/* Caller must hold ecu->priv->lock for write, for __j1939_ecu_release() calls list_del(). */
->  void j1939_ecu_put(struct j1939_ecu *ecu)
+>  static void j1939_session_txtimer_cancel(struct j1939_session *session)
 >  {
->  	kref_put(&ecu->kref, __j1939_ecu_release);
+> -	if (hrtimer_cancel(&session->txtimer))
+> -		j1939_session_put(session);
+> +	/* Wait until this timer stops. Whether to drop ref for this timer depends on
+> +	 * "whether this timer was active" and "whether this timer became active again".
+> +	 *
+> +	 * Case 1: If this timer was not active, the callback function or previous cancel
+> +	 *         attempt already dropped ref. Therefore, this function does not drop ref.
+> +	 *
+> +	 * Case 2: If this timer was active, and hrtimer_start() is not called again before
+> +	 *         holding the lock, this function drops ref.
+> +	 *
+> +	 * Case 3: If this timer was active, and hrtimer_start() is already called again before
+> +	 *         holding the lock, the callback function or next cancel attempt will drop ref.
+> +	 *         Therefore, this function does not drop ref.
+> +	 */
+> +	if (hrtimer_cancel(&session->txtimer)) {
+> +		bool put_ref = false;
+> +
+> +		spin_lock_bh(&session->timer_lock);
+> +		if (session->txtimer_has_ref && !hrtimer_active(&session->txtimer)) {
 
 [Severity: Low]
-This isn't a bug, but could the rule in this new comment above j1939_ecu_put()
-(net/can/j1939/bus.c) be checked by lockdep as well?
+This isn't a functional problem, since the reference counting stays balanced,
+but are Case 1 and Case 3 in this comment in j1939_session_txtimer_cancel()
+(net/can/j1939/transport.c) accurate?
 
-j1939_ecu_put() has no assertion. j1939_ecu_unmap_locked(), which writes
-ent->ecu and ent->nusers and then calls j1939_ecu_put(), only has:
+Case 1 says the reference was "already dropped" if the timer was not active.
+A timer that was never armed had no reference to drop. The reference can also
+still be held while another canceller is between hrtimer_cancel() and
+timer_lock:
 
-	lockdep_assert_held(&priv->lock);
+CPU A                               CPU B
+hrtimer_cancel() returns 1
+                                    hrtimer_cancel() returns 0
+                                    txtimer_has_ref is still true
+spin_lock_bh(&session->timer_lock)
+drops the reference
 
-That assertion is also satisfied by a read lock. All current callers of
-j1939_ecu_put() hold the lock for write, but if a future caller dropped an ECU
-reference under read_lock_bh(), lockdep would not warn.
+Case 3 says this function does not drop the reference if hrtimer_start() was
+called again before the lock is taken. With a second canceller it can:
 
-Would lockdep_assert_held_write() in both functions match the documented rule?
+CPU A                               CPU B
+hrtimer_cancel() returns 1
+                                    timer is restarted
+                                    hrtimer_cancel() returns 1
+spin_lock_bh(&session->timer_lock)
+txtimer_has_ref is true and
+hrtimer_active() is false
+drops the reference
 
-[ ... ]
+Could the comment instead say that, once hrtimer_cancel() has returned 1, the
+reference is dropped if txtimer_has_ref is still set and the timer is inactive
+when checked under timer_lock?
 
-> @@ -303,6 +278,31 @@ u8 j1939_name_to_addr(struct j1939_priv *priv, name_t name)
->  	return addr;
+> +			session->txtimer_has_ref = false;
+> +			put_ref = true;
+> +		}
+> +		spin_unlock_bh(&session->timer_lock);
+> +		if (put_ref)
+> +			j1939_session_put(session);
+> +	}
 >  }
->  
 
 [ ... ]
 
-> +int j1939_ecu_unmap_by_name(struct j1939_priv *priv, name_t name, u8 addr)
-> +{
-> +	struct j1939_ecu *ecu;
-> +
-> +	write_lock_bh(&priv->lock);
-> +	ecu = name ? j1939_ecu_find_by_name_locked(priv, name) : NULL;
-> +	if (ecu && ecu->addr != addr)
-> +		j1939_ecu_unmap_locked(ecu);
+>  void j1939_session_timers_cancel(struct j1939_session *session)
 
 [Severity: High]
-This isn't a bug introduced by this patch, but can an ECU that is unmapped
-while a local socket still references it become stuck in the unmapped state?
+This is a pre-existing issue and was not introduced by this patch, but can a
+second bad frame on a session already in J1939_SESSION_WAITING_ABORT leave
+that session on priv->active_session_list with no timer to deactivate it?
 
-j1939_ecu_unmap_locked() (net/can/j1939/bus.c) clears the priv->ents[] entry
-but leaves ecu->addr at the old value:
+The error paths in j1939_xtp_rx_dat_one() and j1939_xtp_rx_cts_one()
+(net/can/j1939/transport.c) both do this:
 
-	ent = &priv->ents[ecu->addr];
-	ent->ecu = NULL;
-	ent->nusers -= ecu->nusers;
-	j1939_ecu_put(ecu);
+ out_session_cancel:
+	...
+	j1939_session_timers_cancel(session);
+	j1939_session_cancel(session, ...);
 
-If the NAME then claims the same address again, j1939_ac_process()
-(net/can/j1939/address-claim.c) takes this shortcut without checking that the
-ECU is mapped or that a claim timer is pending:
+The first call stops the pending abort rxtimer. j1939_session_cancel() then
+re-arms it only if the session is not yet waiting for the abort:
 
-	if (ecu && ecu->addr == skcb->addr.sa) {
-		...
-		goto out_ecu_put;
+	if (session->state >= J1939_SESSION_ACTIVE &&
+	    session->state < J1939_SESSION_WAITING_ABORT) {
+		j1939_tp_set_rxtimeout(session, J1939_XTP_ABORT_TIMEOUT_MS);
+		__j1939_session_cancel(session, err);
 	}
 
-For example, with a socket bound to NAME N, and N mapped at address A:
+For a received BAM session, where session->sk is NULL, the sequence would be:
 
-1. A Cannot Claim Address frame (SA 0xFE) carrying N is received from the bus
-   or sent locally. N is unmapped, and ecu->addr stays A.
-2. N claims A again. The shortcut is taken, so j1939_ecu_timer_start() is not
-   called and N is not remapped.
-3. j1939_name_to_addr() returns J1939_IDLE_ADDR for N, and j1939_ac_fixup()
-   fails ordinary sends using N with -EADDRNOTAVAIL.
+  1. A bad DAT frame, for example with skb->len != 8, arms rxtimer for the
+     abort timeout and sets J1939_SESSION_WAITING_ABORT. No abort is sent for
+     broadcasts, so no looped back abort can finish the session.
 
-This appears to last until N claims a different address, or until every socket
-bound to it is closed or rebound.
+  2. Another bad DAT frame arrives before the timeout.
+     j1939_session_get_by_addr_locked() does not filter on state, so it finds
+     the same session. rxtimer is cancelled and not re-armed.
 
-A NETDEV_DOWN/UP cycle with a NAME-bound socket left open looks like it has
-the same result, through j1939_netdev_notify()->j1939_ecu_unmap_all().
+  3. The last J1939 socket is closed. __j1939_rx_release() in
+     net/can/j1939/main.c unregisters the CAN receiver and calls
+     j1939_priv_set(priv->ndev, NULL), so the netdev notifier can no longer
+     reach j1939_cancel_active_session() for this session.
 
-Should the unmap path invalidate ecu->addr, or should the shortcut in
-j1939_ac_process() also check that the ECU is mapped or has a claim pending?
+Would the session, j1939_priv and net_device references then never be
+released, so that unregistering the interface waits forever with the same
+"waiting for vcan0 to become free" message as in the commit message?
 
-[Severity: Medium]
-This is a pre-existing issue, but should j1939_ecu_unmap_by_name()
-(net/can/j1939/bus.c) also deal with a pending ecu->ac_timer?
+For a transmit session whose abort echo never arrives, can the same sequence
+through j1939_xtp_rx_cts_one() stall the socket queue and make close() block
+until a signal arrives?
 
-If a local ECU sends a claim for address B while the 250 ms timer from its
-earlier claim for address A is still running, can this happen?
+j1939_xtp_rx_rts_session_active() already has a comment describing this lost
+timer and forces deactivation there:
 
-1. The echoed claim for A sets ecu->addr = A and starts ac_timer in
-   j1939_ac_process().
-2. The claim for B is sent. The ECU is not yet in priv->ents[A], so
-   j1939_ecu_unmap_locked() returns early and the timer stays armed.
-3. The timer fires, and j1939_ecu_timer_handler()->j1939_ecu_map_locked() maps
-   the ECU at A.
-4. Until the claim for B is echoed back, j1939_name_to_addr() returns A, and
-   other frames sent by NAME use the old source address.
+		} else if (session->state == J1939_SESSION_WAITING_ABORT) {
+			/* Force deactivation for the receiver.
+			...
+			j1939_session_deactivate_activate_next(session);
+		}
 
-j1939_send_one() calls j1939_ac_fixup() again just before can_send(), which
-narrows the window but doesn't close it. If transmitting the claim for B
-fails, the echo that would correct the mapping never arrives.
+Do the DAT and CTS error paths need similar handling?
 
-If j1939_ecu_timer_cancel() were called in this helper, note that it can drop
-an ECU reference.
+[ ... ]
 
-> +	write_unlock_bh(&priv->lock);
-> +	return ecu ? 0 : -ENODEV;
+> @@ -1181,6 +1224,7 @@ static enum hrtimer_restart j1939_tp_txtimer(struct hrtimer *hrtimer)
+>  		container_of(hrtimer, struct j1939_session, txtimer);
+>  	struct j1939_priv *priv = session->priv;
+>  	int ret = 0;
+> +	bool put_ref;
+>  
+>  	if (session->skcb.addr.type == J1939_SIMPLE) {
+>  		ret = j1939_simple_txnext(session);
 
-[Severity: Low]
-This isn't a bug introduced by this patch, but is -ENODEV the intended errno
-from j1939_ecu_unmap_by_name() (net/can/j1939/bus.c) when the NAME is zero or
-has no registered ECU?
+[Severity: High]
+This isn't a bug introduced by this patch, but can j1939_session_tx_dat()
+(net/can/j1939/transport.c), when run from this callback, send 7 bytes of
+uninitialized heap memory onto the CAN bus?
 
-It reaches userspace unchanged:
+It looks up se_skb once, then re-reads session->pkt.tx on every iteration:
 
-j1939_sk_sendmsg()
-  j1939_sk_send_loop()
-    j1939_tp_send()
-      j1939_ac_fixup()
-        j1939_ecu_unmap_by_name()
+	while (session->pkt.tx < pkt_end) {
+		...
+		offset = (session->pkt.tx * 7) - se_skcb->offset;
+		len =  se_skb->len - offset;
+		if (len > 7)
+			len = 7;
 
-One way to trigger it is a socket bound with an address but no NAME, with
-SO_BROADCAST set, that broadcasts J1939_PGN_ADDRESS_CLAIMED with eight zero
-bytes.
+		if (offset + len > se_skb->len) {
+		...
+		memcpy(&dat[1], &tpdat[offset], len);
 
-Documentation/networking/j1939.rst describes ENODEV only for device lookup:
+Meanwhile j1939_xtp_rx_cts_one() on another CPU can overwrite pkt.tx with a
+value taken from the peer's CTS, before it stops txtimer:
 
-  - ``ENODEV``: No such device. This happens when the CAN network device cannot
-    be found for the provided ``can_ifindex`` or if ``can_ifindex`` is 0.
+	/* TODO: do not set tx here, do it in txtimer */
+	session->pkt.tx = session->pkt.tx_acked;
+	...
+		j1939_session_txtimer_cancel(session);
+		j1939_tp_schedule_txtimer(session, 0);
 
-NAME-related send failures are documented there under EADDRNOTAVAIL.
+Suppose the callback is sending from the second or a later skb of an ETP
+message, and the CTS leaves pkt.tx one packet before the start of that skb at
+the top of the loop. Then offset is -7 and len is clamped to 7.
 
-The previous code returned the same -ENODEV, so existing users may depend on
-it. Would updating the documentation be the safer fix?
+Since len is unsigned, offset + len wraps to 0 and the bounds check passes.
+Would memcpy() then read the 7 bytes in front of skb->data?
 
-> +}
-> +
+Those bytes are in the headroom reserved by j1939_sk_alloc_skb() in
+net/can/j1939/socket.c, which is never initialized:
+
+	skb_reserve(skb, offsetof(struct can_frame, data));
+
+Would it help to read pkt.tx once per iteration and reject a negative offset,
+or to stop txtimer before j1939_xtp_rx_cts_one() updates pkt.tx?
 
 [ ... ]
 
