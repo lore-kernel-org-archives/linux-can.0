@@ -1,87 +1,88 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798886520;
-	b=WESqWjw4elyurScEcD6+PUbCYr9Mw5n2isp4uJZNOPEVfQNl/ae31mM8TZ0QfCUQCJZ2
-	 BXFXbWORhMqaNCJUPN1Y3J1S28PAKqxNnkWME9Eoo2WMV1dw4o5oTvZC3+ag34uxbCKrs
-	 gtpu7mTMuZdpQGdIbC+armDWp3Kii9wZfXDZDmFtbt2s9iiJIIZ8sE3X//hxuY+r8ujZS
-	 Tdmuq6ScIK4pDTOY4soSUhaYeB2f02b8r2wAdEWJBRpAxLtUgMK+IyBTaMbqtsGF0/UZ+
-	 oMcMdURTmuvTOORgCzK1zJDioxnUHMxf58ZiCFzEvwmKb3KrZglNTQp+NNsjddV9Nvw==
+	t=1798886758;
+	b=qMfX4MHIzioxylMvgU/dwcz3DfgLn5av2ahTqwG92TRQSSxruzhHU9vx6lqvyPU8o4Tw
+	 TqilcjabMlZZZCaOipTAAVzrD3kgaCjjxp7Q/5aNM5cx9RAIW85x59pjMG+bQqXVE69id
+	 xPH8JQVZ790+oGOGhG6tjn3SySqr1XwbznlkH9jMINkSstB2NHU1ZiFnEdZiwbTmmICe7
+	 XU6+KBs5g8XctU7Cv0OMR4877NXdlF+KYzsgMM2f5oxODbcb+8GdpbdhZyJtGHpyCtFis
+	 diwbY0MhWLHyG2M8aietp+l9G7MNYxOFO5n/abGmajxj8zgf/RHY+hG7BtHykglzKYw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798886520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798886758;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=zAsW4R4QvoRklWRCfPvGgSfEkERInCRsS/TA7De9b/Y=;
-	b=Ds0rYp4SNImZShAZpyjiCprMdDuy9rGyWcSk8MzPfpe8k1zDwO9+mT2SNjWuQuY7EXm0
-	 /5MspuJSWRM8g0p0f1ABVLWnM8DpSPlDP9BZQGUxbUA389py7mqxzo9mGVYMyTFmnxF9R
-	 DINjdLbvWnsHg75k1iRdN//8k3Nw8WvSxPd/IFf/ikomuLBw1BDgCqtphgZ2fpdkuRgwu
-	 bXXDgkDkPQsCWN1XIJrglGm9Q0mbj6fCygtA96hQSMfPiV0oho0rRct1wc8RafV6TtynE
-	 edLG1PHDK2X9m5EAk7QvfWD44QThsB3LpfiV7Tj20hOIHG8486770pv/C7hfR0YD/BQ==
+	bh=Ducebo0F15cUARJ0BY6UO0sSZQeq/9XV6JBtg8r6ojk=;
+	b=bP5XtMhQLu1qt7T9aHMqr5wmChnGvQr1zcHwq0Wg31ZitdFvZT32gfFujOB9q32+uWDe
+	 gcKCaaYbwmQAsHLIVo6PSW3L+kd+NY2G7VJaDgY0+2rFO/Rlqk4Fiv2Ri7w72WD+27PqF
+	 29N5XgkuRkPoHNkBMmuZY5MYjMgwpJOUQJHlo6HEer1hbac/Jp+auptNOpTNdMSKvRgDZ
+	 xB34z9NqN1UPhT3rdXcVin5hRSUNa8wQTBn7GyVxtzNZIItyloLDLiBrGpT8m8eXlhEqO
+	 cbQbwqPTzsmoqbys5wERNuGQ3MfmkK3nB/Guk+Q/lz5BU/buq5QiRORStKnDzrSSlfA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EDkMzn75;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b="XfH2Y/FO";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6846606A31F
-	for <linux-can@vger.kernel.org>; Sat,  2 Jan 2027 10:41:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6846606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4709C606A31F;
+	Sat,  2 Jan 2027 10:45:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4709C606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=EDkMzn75
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=XfH2Y/FO
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
 	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 7405C20185E;
-	Sat, 02 Jan 2027 11:41:50 +0100 (CET)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8BEFD20185E;
+	Sat, 02 Jan 2027 11:45:55 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1798886510;
+	s=20260414; t=1798886755;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=zAsW4R4QvoRklWRCfPvGgSfEkERInCRsS/TA7De9b/Y=;
-	b=EDkMzn757phkT6wck4HRP5mHSip9YIILLo+XypbrhrNpmV2tSk+E/9APuYUkm753L2oAWb
-	NRvI2QJlLo1cQUZkt3g1wWH/THoW71ITgdlDKGjVvYbUwQ7+9/CfNOttx93oEYIP5HCuFy
-	kaIfsXIDOkHA0g4yFQY3VVIRwOg8VAoJnzas+1FZtU20Ujoa9/5Fpzy7ry7mT3HQfFQrLx
-	V6o7OApzPN7gaZfsjchAg+uEHBSuzL0S5lRYeP9FGbLH44zdsAl+3HqQSd8qXdYmNRzRGA
-	xL2tuBG9+dgkEKXTA/ea/BHxY9uAqUN27jkv3FeiPSeRYwqV4IcA3QeAgir/hg==
+	bh=Ducebo0F15cUARJ0BY6UO0sSZQeq/9XV6JBtg8r6ojk=;
+	b=XfH2Y/FOH4b4Ug1b8nNKzGefue7QX9QPT9TT+qiU77NGQyz0F9L3Bm88e/iXKx8gQdEENC
+	/IOvi68ZzFyOrCqj59WdZ03lk8/qSj30dbPdMPXfhwLtMmNqWs2Lvp2it6DLqeNYHA2BRR
+	zsiPnT686igiIY9D+gb3K1OGrc2yBVdwA2TbbAslqKinNri/lhywGeAw4XIuy7Yd1BsiQC
+	R8pNS5e9130yuf4eKgVxypc5ncFuukWgrhtQM8NMC1xcHi+5WvGPJwuGSN2D/huecq8nJD
+	XyTHY4RHvPZa+egy5tsG4NnvHmOIqVKyThMT8kq9Zh2nbsaJgTQqJzIrEIAaWA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1798886510;
+	s=20260414; t=1798886755;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=zAsW4R4QvoRklWRCfPvGgSfEkERInCRsS/TA7De9b/Y=;
-	b=EdhAgh4gOwDXRYRjqFZcqMizG2gWYV8683Zy4jMSmR+z81DJYgUU/TJcVvMJdW1Ey79sMG
-	jEi5m6821L2OA78jP3dtx+b/Z0R/zIbddt+1CrFCe9VKW3LanEIfSiraJ5NgF7ImztMun1
-	UD2Oo4sCIE7lI/2OwWK6yEcR5q65jlDacuSKxzLitP2pM358qB2pRGMgz60+/47PRB8HVo
-	NGmrPqHt8Ouh7RwoMCrKcDTG2nHfW8OGbiTaDM2A1BzDklnU+d4OB8lmtwozCgBtOvlcc/
-	q3ExTP4c+Nv/t5InY0S49MmfGLS7lBRHfVK9LPPv1ncotXSE5QglWedePkQywQ==
+	bh=Ducebo0F15cUARJ0BY6UO0sSZQeq/9XV6JBtg8r6ojk=;
+	b=VHgaRaQZ6bD4zStVa/OXL4sMucYQlDslS6TPORBwsFVKhP0uBQnbpdpk1xmVIHgZHNJEzD
+	WyHavhBEY54rx25BJbl1b8X1j7ISXAOz8/OSexKDyaOSGfrxAxq7PBw52x8xHmg7aJhgwB
+	qAh9CMhKbF74NNvcJTf7zjfaLNkVqxNOoKpG7oAUGFi0RBIasjLBqzVzRWUe1lM2k8rjPw
+	xX6iADTzIgm+p7Lj8E7v7uFql4KTjmDWwRux4XceXWr0kKTkgQFLBiAwZG+xBoFp/J0l6k
+	2+upbiIcFAOa6SqnsDUx79h72rt2RorolbPJsV4mJjUyw1ikopuIkin+ZfOUyA==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=ore@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1798886510; a=rsa-sha256;
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1798886755; a=rsa-sha256;
 	cv=none;
-	b=ImY9Rn6k6wBoqPqgX6s95iTszEzujV5gKX07xspf/iXSXSZhm/D7nmlCNdZC8vVE+6UF2c
-	nHOcbsz34VZmg1xbqxvJFLSYlJaGvh4fEs7ZJqpIeqj2PD5cGXckRnDHHjli7N4zD9ghFM
-	e55yaeCYKC6tIChhZoakHGzOO6oyAnFKY376IW1nsqtr2L+8M1Eo9cFz59xyJY7+ELkbZs
-	bB+AeSlpKYAfdYOfFTJbfZx/j5naMbU9CDyq6iCPpYI5RBlbQ4V8nqN9kETlL5S0yHoPWE
-	2bRcbFJEuP4KLY0RRb4c11bZTfOalFj2fBhyy2Jy1hAbVnz2zcb0o3B8Jkobng==
+	b=BrZa6tKJXsmcnJ+J7N2btKXYtcpdB4nXJvc+7YFjE/ZApKWjYmzMToioQaNMtcHxZPWenM
+	7RhvwHKqz2evJ1Kzp48TPisTJPfmaj9suTMp+mQkwD+iYOoWsAfvBSgCgrpSxm4wMvwQYB
+	snLpKMG2ivKAY46ibv5s3JQxEycXyNyfgHeZUBlLa3pAjLmlD2t3UbdNidTNGwAGEjCfks
+	teKVEv9FMQG6UFI8hFMF6AVMhpD6ygU+YLAlL/U/PyfWfmv31Az6a55M7nvFKT+00Xt1P1
+	5dZbVUpqFSv94K6eiuAQF67jrzP3MgIpvugplPNafAjIF37+F/03IigRKSkblg==
 Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1058)
-	id 3D64D1BF919; Sat, 02 Jan 2027 11:41:50 +0100 (CET)
-Date: Sat, 2 Jan 2027 11:41:50 +0100
+	id 6E7461BFA4F; Sat, 02 Jan 2027 11:45:55 +0100 (CET)
+Date: Sat, 2 Jan 2027 11:45:55 +0100
 From: Oleksij Rempel <o.rempel@pengutronix.de>
-To: Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>,
-	Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Robin van der Gracht <robin@protonic.nl>, kernel@pengutronix.de,
+To: Keqin Zhang <2024302183046@whu.edu.cn>
+Cc: Robin van der Gracht <robin@protonic.nl>,
 	Oliver Hartkopp <socketcan@hartkopp.net>,
-	Kurt Van Dijck <dev.kurt@vandijck-laurijssen.be>,
-	linux-can@vger.kernel.org
-Subject: Re: [PATCH v21 0/4] can: j1939: make module more robust
-Message-ID: <azjUbttnLCfcoJhY@pengutronix.de>
-References: <0416ef03-7d6c-40bc-9c78-d83b57a9ded7@I-love.SAKURA.ne.jp>
+	Marc Kleine-Budde <mkl@pengutronix.de>, kernel@pengutronix.de,
+	linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Tetsuo Handa <penguin-kernel@i-love.sakura.ne.jp>
+Subject: Re: [BUG] can: j1939: transport: deadlock calling hrtimer_cancel()
+ under active_session_list_lock
+Message-ID: <azjVYwN7ra0ClJW0@pengutronix.de>
+References: <179785910097.243262.2512479665176790359@whu.edu.cn>
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -93,44 +94,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <0416ef03-7d6c-40bc-9c78-d83b57a9ded7@I-love.SAKURA.ne.jp>
+In-Reply-To: <179785910097.243262.2512479665176790359@whu.edu.cn>
 
-On Thu, Dec 31, 2026 at 04:46:28PM +0900, Tetsuo Handa wrote:
-> This is a re-check before applying a series which addresses 4 problems to net.git.
+On Mon, Dec 21, 2026 at 09:18:20PM +0800, Keqin Zhang wrote:
+> Hi,
 >
-> Problem 1: There is a possibility of list corruption in __j1939_ecu_release().
+> During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I found a
+> deadlock in the CAN J1939 transport layer when j1939_session_cancel()
+> calls hrtimer_cancel(&session->rxtimer) while holding
+> priv->active_session_list_lock.
 >
->     [PATCH 1/4] can: j1939: fix possibility of list corruption in __j1939_ecu_release()
->     (which is a repost of
->     https://lkml.kernel.org/r/49a742ed-5723-4b97-8702-a128554a61ff@I-love.SAKURA.ne.jp )
->     is intended to fix this problem.
+> I am sending this as a bug report rather than a patch because simply
+> dropping priv->active_session_list_lock around hrtimer_cancel() when
+> hrtimer_try_to_cancel() returns -1 races with j1939_tp_rxtimer() (or a
+> concurrent j1939_session_cancel()) re-arming the abort timer and can
+> leave the session stuck in J1939_SESSION_WAITING_ABORT without an
+> active timer.
 >
-> Problem 2: There is a refcount leak in "struct j1939_session".
+> 1. Deadlock in j1939_session_cancel()
+> -------------------------------------
+> In net/can/j1939/transport.c:1161, j1939_session_cancel() acquires
+> priv->active_session_list_lock via j1939_session_list_lock() (line 1164)
+> and calls j1939_tp_set_rxtimeout(session, J1939_XTP_ABORT_TIMEOUT_MS)
+> at line 1168:
 >
->     [PATCH 2/4] can: j1939: fix "struct j1939_session" refcount leak
->     (which is a repost of
->     https://lkml.kernel.org/r/ac9afcc0-34af-42a2-9d94-5454fbb06c57@I-love.SAKURA.ne.jp )
->     is intended to fix this problem.
+>   Path A (session cancel holding active_session_list_lock):
+>     j1939_session_cancel()       (net/can/j1939/transport.c:1161)
+>       -> j1939_session_list_lock(session->priv) (transport.c:1164)
+>       -> j1939_tp_set_rxtimeout()               (transport.c:724, 1168)
+>         -> j1939_session_rxtimer_cancel()       (transport.c:310, 727)
+>           -> hrtimer_cancel(&session->rxtimer)  (transport.c:312)
 >
-> Problem 3: Module can be unloaded before all "struct j1939_*" objects are destructed.
+>   Path B (rxtimer hrtimer callback):
+>     j1939_tp_rxtimer()           (net/can/j1939/transport.c:1254)
+>       -> j1939_session_deactivate_activate_next() (transport.c:1265)
+>       or j1939_session_deactivate()               (transport.c:1275)
+>       or j1939_session_list_lock(session->priv)   (transport.c:1277)
+>          (all branches acquire priv->active_session_list_lock)
 >
->     [PATCH 3/4] can: j1939: fix possibility of UAF on module unload
->     (which is a repost of
->     https://lkml.kernel.org/r/493b74d5-86c9-4ecd-ac34-bc5663b78898@I-love.SAKURA.ne.jp )
->     is intended to fix this problem.
->
-> Problem 4: There is a possibility of deadlock between j1939_session_list_lock() and j1939_session_cancel().
->
->     [PATCH 4/4] can: j1939: fix possibility of deadlock in j1939_tp_set_rxtimeout()
->     (which is added in v21 of this series) is intended to fix this problem.
+> If j1939_tp_rxtimer() is running concurrently and waiting on
+> priv->active_session_list_lock while j1939_session_cancel() holds that
+> lock and enters hrtimer_cancel(&session->rxtimer), both contexts
+> deadlock.
 
-Tested the whole series on net-next with the j1939 selftests, KASAN and
-lockdep enabled. No issues found.
+Thanks for the report. The deadlock is addressed by this patch:
+https://lore.kernel.org/r/f62b39df-19a2-4c16-bcfc-9668d74055db@I-love.SAKURA.ne.jp
 
-Tested-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
-
-Marc, can you please take it.
+Review is welcome.
 
 Best Regards,
 Oleksij
