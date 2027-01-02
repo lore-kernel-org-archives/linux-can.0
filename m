@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.181.97.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798889458;
-	b=bXQd92cMCzYltzL1E/qRlrtSxM5br9wsDVPKmMsGIqjmdoIUrDXAeSGyadk2sLexzfSL
-	 fV9s2VVM6s7QMEw/A1BGMOGNLDKg6hLqFcWUSx0mllzoK5ERwTsmkJpZCQfe1Pls+7z87
-	 Dusxyc74YONHy1l/+9I2u4udydAb3jx8yUUuUekje//LJvgnGDzWh+JI+MlkpXQ2R2dF3
-	 SDutk/zxGrMAQ34S/Ktngvbbz5zH9kwERGKRicsiDcbNjZLh+TK2++37RyoubXb+ItD1w
-	 u8J8cuGlydrZaTpi8kw/5houreCoxI7fmef2g1mPeBwMtyPducGLS0ZGp6PPimEIhbA==
+	t=1798889480;
+	b=AJ58bAHicDkE0+pV3eoSGd6WdE8uRAPiFWUoxfrqTICXiVGnVd6mBcsQpGEzRoa8llbu
+	 GSzxp2dfuzerR0T3qLsVAHqjstH7Slvc81J8h8P8UI5eqfFb1+masU41Wzj4IGRJ9g9xl
+	 rQep4mhJv9CT0Ubjl3m84M2BmknEYeYX/jq60bjGGmH+ug8GDqnrgN7+uSRfYNvkdT6be
+	 6wUqSoc3Y09BZEJR7UHDFQOs4zGZIJEPOt1k+wut6Ru/iEgX1c3g0B6gkPVmMQ78DBDwS
+	 sge5s6uxbn8rq1pQwm9MfOTstO409DZlcA5KbmBMbiQgWc4Glmev+d2wFChqWEr18wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798889458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798889480;
 	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:From:To:References:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-Anti-Virus-Server:
 	 X-Virus-Status;
-	bh=T/SRj3Wx+lp9KrVKf7y7NVWdlym5FaY1t0asCkDsaOw=;
-	b=Jk/Z1mGW+9QaLq+0XNPJWs9lRJTFXKGd1sbLnV7+RYh98GqCI9ZpJ38gwR6fHs9N8BKK
-	 9kZKR8RY2bCZvbydGC45tK2nmPvuUgfVfo5a1tSv7MXI6MR9CvWC/b475PestiS9P4NUK
-	 54q9RM1T7G9uqYSuGgggGVP2FgbMX2rhIw34SszWscrg1FT1r8tnNtBozFAsM01sFoCYP
-	 cSUV4YoU2VPbD8BpufNaK4A65fuVCqGX2NOYYKcSYJ16Ly1a3AX0onN+hwPxUQqvUt6/+
-	 SmxshsY9VFyvx8zT9kelxFUnUrpbBObjXEx0Ss8l9LiHry074Ns5zTaWwZZxUyLafow==
+	bh=mkRCKjGmiLX7jQtKZln94RQv3IoKq3ffWwAuFS+15Co=;
+	b=X+nEBZAdnLb4/WEEFTmJGcpSH+KI2O+O00bLwMXQroFe6435Ot7CyfvcI0OFwDrTw22D
+	 sNHfMSPR6wJ5/o8ccjC779su/4EdwSCBb/3i2fWiu41q6MOSP+02AhfMLsox4fyfpnmyR
+	 Tt6xxNLKoK3ViIF4CIpM61nL2dY2Nff33pBFJbqL/FPlCLtSoxfifXmGqP2uBUCj1inqn
+	 rSfkDyr8zezAeqQKDKYMtBxbLPdI+fJ635vDlwiuDCVHs+FqQwda2rjOAtTloQp6QjStH
+	 s3XFNb6EaUlSDjlGYdrzsW7r/XGEBkWAwhtUz9JfAkh7Q+7MFvA5u1z1xVLJMrAiO/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=I-love.SAKURA.ne.jp;
 	spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp;
@@ -25,23 +25,23 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from www262.sakura.ne.jp (www262.sakura.ne.jp [202.181.97.72])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E08A606A31F
-	for <linux-can@vger.kernel.org>; Sat,  2 Jan 2027 11:30:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E08A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F03A7606A683
+	for <linux-can@vger.kernel.org>; Sat,  2 Jan 2027 11:31:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F03A7606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=I-love.SAKURA.ne.jp
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=I-love.SAKURA.ne.jp
 Received: from www262.sakura.ne.jp (localhost [127.0.0.1])
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 702BUfeX065036;
-	Sat, 2 Jan 2027 20:30:41 +0900 (JST)
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTP id 702BV3TV065130;
+	Sat, 2 Jan 2027 20:31:03 +0900 (JST)
 	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
 Received: from [192.168.1.5] (M106072072000.v4.enabler.ne.jp [106.72.72.0])
 	(authenticated bits=0)
-	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 702BUf6w065032
+	by www262.sakura.ne.jp (8.15.2/8.15.2) with ESMTPSA id 702BV3Eh065127
 	(version=TLSv1.2 cipher=AES256-GCM-SHA384 bits=256 verify=NO);
-	Sat, 2 Jan 2027 20:30:41 +0900 (JST)
+	Sat, 2 Jan 2027 20:31:03 +0900 (JST)
 	(envelope-from penguin-kernel@I-love.SAKURA.ne.jp)
-Message-ID: <c93f2069-a2d1-4f6e-8168-dbeb0d4dbf9f@I-love.SAKURA.ne.jp>
-Date: Sat, 2 Jan 2027 20:30:41 +0900
+Message-ID: <4e7fa0b6-28d1-4330-a919-922ba39adf42@I-love.SAKURA.ne.jp>
+Date: Sat, 2 Jan 2027 20:31:03 +0900
 X-Mailing-List: linux-can@vger.kernel.org
 List-Id: <linux-can.vger.kernel.org>
 List-Post: <mailto:linux-can@vger.kernel.org>
@@ -52,7 +52,7 @@ List-Owner: <mailto:linux-can+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: [PATCH v22 2/4] can: j1939: fix "struct j1939_session" refcount leak
+Subject: [PATCH v22 3/4] can: j1939: fix possibility of UAF on module unload
 From: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
 To: Robin van der Gracht <robin@protonic.nl>,
         Oleksij Rempel <o.rempel@pengutronix.de>, kernel@pengutronix.de,
@@ -65,285 +65,104 @@ Content-Language: en-US
 In-Reply-To: <1fde11c2-de77-4a9a-939e-c38b704b1748@I-love.SAKURA.ne.jp>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Anti-Virus-Server: fsav315.rs.sakura.ne.jp
+X-Anti-Virus-Server: fsav411.rs.sakura.ne.jp
 X-Virus-Status: clean
 
-sashiko is reporting that there is a "struct j1939_session" refcount leak
-in j1939_xtp_rx_dat_one(), for the do_cts_eoma path forgot to call
-j1939_session_txtimer_cancel() before calling j1939_tp_schedule_txtimer().
-This leak was confirmed using a reproducer [1] generated by Gemini.
+Since module refcount is currently associated with lifecycle of j1939
+sockets, we need to make sure that all resources associated with socket
+("struct j1939_priv", "struct j1939_ecu", "struct j1939_session") are
+synchronously destructed before socket is destructed. Otherwise,
+j1939_module_exit() can complete and memory for this module is unmapped
+and cause UAF.
 
-  unregister_netdevice: waiting for vcan0 to become free. Usage count = 3
-  ref_tracker: netdev@000000009faf0457 has 1/2 users at
-       j1939_session_new+0xe8/0x280 [can_j1939]
-       j1939_xtp_rx_rts+0x40a/0x750 [can_j1939]
-       j1939_tp_recv+0x302/0x4b0 [can_j1939]
-       j1939_can_recv+0x1e0/0x290 [can_j1939]
-       can_rcv_filter+0x11e/0x350 [can]
-       can_receive+0xda/0x160 [can]
-       can_rcv+0x98/0x100 [can]
-       __netif_receive_skb+0xa5/0x150
-       process_backlog+0x24f/0x5f0
-       __napi_poll+0x28/0x140
-       net_rx_action+0x23a/0x480
-       handle_softirqs+0x1ba/0x540
-       do_softirq+0x5f/0x90
-       __local_bh_enable_ip+0xee/0x100
-       netif_rx+0x5f/0x70
-       can_send+0x210/0x2d0 [can]
+Fix this problem by also associating module refcount with "struct
+j1939_priv" (which is held by "struct j1939_ecu" and "struct j1939_session"
+until their destruction completes). After this change, "rmmod can_j1939"
+immediately after the last socket is closed will be temporarily refused
+until outstanding timers and sessions drain. Also, after this change,
+a refcount leak in "struct j1939_*" (if any) will cause "rmmod can_j1939"
+to fail with EWOULDBLOCK.
 
-  ref_tracker: netdev@000000009faf0457 has 1/2 users at
-       j1939_netdev_start+0x19c/0x450 [can_j1939]
-       j1939_sk_bind+0x2eb/0x330 [can_j1939]
-       __sys_bind+0x160/0x1c0
-       __x64_sys_bind+0x15/0x20
-       do_syscall_64+0x125/0x490
-       entry_SYSCALL_64_after_hwframe+0x76/0x7e
+Also, set .owner = THIS_MODULE in "struct proto_ops j1939_ops" in order to
+make sure that module_put() from __sock_release() can wait for completion
+of j1939_sk_release().
 
-However, since this path is called with only RCU read lock held, calling
-j1939_session_txtimer_cancel() before j1939_tp_schedule_txtimer() is not
-a correct fix.
-
-This problem applies to both txtimer and rxtimer in "struct j1939_session",
-and a correct fix is to make sure that each hrtimer can have either 0 or 1
-reference on "struct j1939_session".
-
-To implement such behavior, add txtimer_has_ref and rxtimer_has_ref bool
-flags to track whether each hrtimer has a reference on
-"struct j1939_session", along with a per-session timer_lock spinlock for
-serializing hrtimer_start()/hrtimer_try_to_cancel() and manipulation of
-these bool flags.
-
-This spinlock is not held when calling hrtimer_cancel(), in order to avoid
-circular locking problem. To call hrtimer_cancel() without this spinlock,
-check under this spinlock whether hrtimer_start() was called (indicated by
-hrtimer_active()) after hrtimer_cancel() returned. Also move the
-j1939_session_put() calls in j1939_cancel_active_session() after
-j1939_session_deactivate_locked() so that the session is deactivated before
-dropping its timer references.
-
-Closes: https://lkml.kernel.org/r/179653427229.3144.15628492792888012475@kernel.org
-Link: https://lkml.kernel.org/r/e1aa7e61-188d-47d0-b0bc-9213130fb187@I-love.SAKURA.ne.jp [1]
 Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
 Cc: stable@vger.kernel.org
 Signed-off-by: Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>
-Tested-by: Oleksij Rempel <o.rempel@pengutronix.de>
 Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
 ---
-Changes in v22:
-- Updated "Case 1:" comment in j1939_session_txtimer_cancel().
+ net/can/j1939/main.c   | 16 +++++++---------
+ net/can/j1939/socket.c |  1 +
+ 2 files changed, 8 insertions(+), 9 deletions(-)
 
- net/can/j1939/j1939-priv.h |   4 ++
- net/can/j1939/transport.c  | 105 ++++++++++++++++++++++++++++++++-----
- 2 files changed, 96 insertions(+), 13 deletions(-)
-
-diff --git a/net/can/j1939/j1939-priv.h b/net/can/j1939/j1939-priv.h
-index aa250b65101f..91b604c49baa 100644
---- a/net/can/j1939/j1939-priv.h
-+++ b/net/can/j1939/j1939-priv.h
-@@ -288,6 +288,10 @@ struct j1939_session {
- 		unsigned int dpo;
- 	} pkt;
- 	struct hrtimer txtimer, rxtimer;
-+	/* Whether {tx,rx}timer already has a ref. */
-+	bool txtimer_has_ref, rxtimer_has_ref;
-+	/* Makes hrtimer_{start,try_to_cancel}() and {tx,rx}timer_has_ref manipulation atomic. */
-+	spinlock_t timer_lock;
+diff --git a/net/can/j1939/main.c b/net/can/j1939/main.c
+index 77adb817b36c..011b826ae206 100644
+--- a/net/can/j1939/main.c
++++ b/net/can/j1939/main.c
+@@ -132,6 +132,9 @@ static struct j1939_priv *j1939_priv_create(struct net_device *ndev)
+ 	if (!priv)
+ 		return NULL;
+ 
++	/* A J1939 socket already holds a module reference through j1939_ops.owner. */
++	__module_get(THIS_MODULE);
++
+ 	rwlock_init(&priv->lock);
+ 	INIT_LIST_HEAD(&priv->ecus);
+ 	priv->ndev = ndev;
+@@ -165,6 +168,7 @@ static void __j1939_priv_release(struct kref *kref)
+ 
+ 	netdev_put(ndev, &priv->dev_tracker);
+ 	kfree(priv);
++	module_put(THIS_MODULE);
+ }
+ 
+ void j1939_priv_put(struct j1939_priv *priv)
+@@ -200,10 +204,7 @@ static void j1939_can_rx_unregister(struct j1939_priv *priv)
+ 	can_rx_unregister(dev_net(ndev), ndev, J1939_CAN_ID, J1939_CAN_MASK,
+ 			  j1939_can_recv, priv);
+ 
+-	/* The last reference of priv is dropped by the RCU deferred
+-	 * j1939_sk_sock_destruct() of the last socket, so we can
+-	 * safely drop this reference here.
+-	 */
++	/* Drop the ref from j1939_can_rx_register(). */
+ 	j1939_priv_put(priv);
+ }
+ 
+@@ -281,8 +282,7 @@ struct j1939_priv *j1939_netdev_start(struct net_device *ndev)
+ 		 */
+ 		kref_get(&priv_new->rx_kref);
+ 		mutex_unlock(&j1939_netdev_lock);
+-		netdev_put(ndev, &priv->dev_tracker);
+-		kfree(priv);
++		j1939_priv_put(priv);
+ 		return priv_new;
+ 	}
+ 	j1939_priv_set(ndev, priv);
+@@ -297,9 +297,7 @@ struct j1939_priv *j1939_netdev_start(struct net_device *ndev)
+  out_priv_put:
+ 	j1939_priv_set(ndev, NULL);
+ 	mutex_unlock(&j1939_netdev_lock);
+-
+-	netdev_put(ndev, &priv->dev_tracker);
+-	kfree(priv);
++	j1939_priv_put(priv);
+ 
+ 	return ERR_PTR(ret);
+ }
+diff --git a/net/can/j1939/socket.c b/net/can/j1939/socket.c
+index 17e3d512b8b7..1fa9924bc6e9 100644
+--- a/net/can/j1939/socket.c
++++ b/net/can/j1939/socket.c
+@@ -1400,6 +1400,7 @@ static const struct proto_ops j1939_ops = {
+ 	.sendmsg = j1939_sk_sendmsg,
+ 	.recvmsg = j1939_sk_recvmsg,
+ 	.mmap = sock_no_mmap,
++	.owner = THIS_MODULE,
  };
  
- struct j1939_sock {
-diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-index fa30273df326..5c22002ee49a 100644
---- a/net/can/j1939/transport.c
-+++ b/net/can/j1939/transport.c
-@@ -303,14 +303,49 @@ void j1939_session_put(struct j1939_session *session)
- 
- static void j1939_session_txtimer_cancel(struct j1939_session *session)
- {
--	if (hrtimer_cancel(&session->txtimer))
--		j1939_session_put(session);
-+	/* Wait until this timer stops. Whether to drop ref for this timer depends on
-+	 * "whether this timer was active" and "whether this timer became active again".
-+	 *
-+	 * Case 1: If this timer was not active (was never armed, was armed and the callback
-+	 *         function completed, or was armed but was cancelled before the callback
-+	 *         function starts), there is no ref to drop. Therefore, this function does
-+	 *         not drop ref.
-+	 *
-+	 * Case 2: If this timer was active, and hrtimer_start() is not called again before
-+	 *         holding the lock, this function drops ref.
-+	 *
-+	 * Case 3: If this timer was active, and hrtimer_start() is already called again before
-+	 *         holding the lock, the callback function or next cancel attempt will drop ref.
-+	 *         Therefore, this function does not drop ref.
-+	 */
-+	if (hrtimer_cancel(&session->txtimer)) {
-+		bool put_ref = false;
-+
-+		spin_lock_bh(&session->timer_lock);
-+		if (session->txtimer_has_ref && !hrtimer_active(&session->txtimer)) {
-+			session->txtimer_has_ref = false;
-+			put_ref = true;
-+		}
-+		spin_unlock_bh(&session->timer_lock);
-+		if (put_ref)
-+			j1939_session_put(session);
-+	}
- }
- 
- static void j1939_session_rxtimer_cancel(struct j1939_session *session)
- {
--	if (hrtimer_cancel(&session->rxtimer))
--		j1939_session_put(session);
-+	if (hrtimer_cancel(&session->rxtimer)) {
-+		bool put_ref = false;
-+
-+		spin_lock_bh(&session->timer_lock);
-+		if (session->rxtimer_has_ref && !hrtimer_active(&session->rxtimer)) {
-+			session->rxtimer_has_ref = false;
-+			put_ref = true;
-+		}
-+		spin_unlock_bh(&session->timer_lock);
-+		if (put_ref)
-+			j1939_session_put(session);
-+	}
- }
- 
- void j1939_session_timers_cancel(struct j1939_session *session)
-@@ -716,18 +751,28 @@ static int j1939_xtp_tx_abort(struct j1939_priv *priv,
- 
- void j1939_tp_schedule_txtimer(struct j1939_session *session, int msec)
- {
--	j1939_session_get(session);
-+	spin_lock_bh(&session->timer_lock);
-+	if (!session->txtimer_has_ref) {
-+		session->txtimer_has_ref = true;
-+		j1939_session_get(session);
-+	}
- 	hrtimer_start(&session->txtimer, ms_to_ktime(msec),
- 		      HRTIMER_MODE_REL_SOFT);
-+	spin_unlock_bh(&session->timer_lock);
- }
- 
- static inline void j1939_tp_set_rxtimeout(struct j1939_session *session,
- 					  int msec)
- {
- 	j1939_session_rxtimer_cancel(session);
--	j1939_session_get(session);
-+	spin_lock_bh(&session->timer_lock);
-+	if (!session->rxtimer_has_ref) {
-+		session->rxtimer_has_ref = true;
-+		j1939_session_get(session);
-+	}
- 	hrtimer_start(&session->rxtimer, ms_to_ktime(msec),
- 		      HRTIMER_MODE_REL_SOFT);
-+	spin_unlock_bh(&session->timer_lock);
- }
- 
- static int j1939_session_tx_rts(struct j1939_session *session)
-@@ -1181,6 +1226,7 @@ static enum hrtimer_restart j1939_tp_txtimer(struct hrtimer *hrtimer)
- 		container_of(hrtimer, struct j1939_session, txtimer);
- 	struct j1939_priv *priv = session->priv;
- 	int ret = 0;
-+	bool put_ref;
- 
- 	if (session->skcb.addr.type == J1939_SIMPLE) {
- 		ret = j1939_simple_txnext(session);
-@@ -1232,7 +1278,14 @@ static enum hrtimer_restart j1939_tp_txtimer(struct hrtimer *hrtimer)
- 		}
- 	}
- 
--	j1939_session_put(session);
-+	/* Drop ref if hrtimer_start() is not yet called again. */
-+	spin_lock_bh(&session->timer_lock);
-+	put_ref = session->txtimer_has_ref && !hrtimer_is_queued(&session->txtimer);
-+	if (put_ref)
-+		session->txtimer_has_ref = false;
-+	spin_unlock_bh(&session->timer_lock);
-+	if (put_ref)
-+		j1939_session_put(session);
- 
- 	return HRTIMER_NORESTART;
- }
-@@ -1265,6 +1318,7 @@ static enum hrtimer_restart j1939_tp_rxtimer(struct hrtimer *hrtimer)
- 						     struct j1939_session,
- 						     rxtimer);
- 	struct j1939_priv *priv = session->priv;
-+	bool put_ref;
- 
- 	if (session->state == J1939_SESSION_WAITING_ABORT) {
- 		netdev_alert(priv->ndev, "%s: 0x%p: abort rx timeout. Force session deactivation\n",
-@@ -1287,10 +1341,15 @@ static enum hrtimer_restart j1939_tp_rxtimer(struct hrtimer *hrtimer)
- 		    session->state < J1939_SESSION_ACTIVE_MAX) {
- 			netdev_alert(priv->ndev, "%s: 0x%p: rx timeout, send abort\n",
- 				     __func__, session);
--			j1939_session_get(session);
-+			spin_lock_bh(&session->timer_lock);
-+			if (!session->rxtimer_has_ref) {
-+				session->rxtimer_has_ref = true;
-+				j1939_session_get(session);
-+			}
- 			hrtimer_start(&session->rxtimer,
- 				      ms_to_ktime(J1939_XTP_ABORT_TIMEOUT_MS),
- 				      HRTIMER_MODE_REL_SOFT);
-+			spin_unlock_bh(&session->timer_lock);
- 			__j1939_session_cancel(session, J1939_XTP_ABORT_TIMEOUT);
- 		}
- 		j1939_session_list_unlock(session->priv);
-@@ -1299,7 +1358,14 @@ static enum hrtimer_restart j1939_tp_rxtimer(struct hrtimer *hrtimer)
- 			j1939_sk_errqueue(session, J1939_ERRQUEUE_RX_ABORT);
- 	}
- 
--	j1939_session_put(session);
-+	/* Drop ref if hrtimer_start() is not yet called again. */
-+	spin_lock_bh(&session->timer_lock);
-+	put_ref = session->rxtimer_has_ref && !hrtimer_is_queued(&session->rxtimer);
-+	if (put_ref)
-+		session->rxtimer_has_ref = false;
-+	spin_unlock_bh(&session->timer_lock);
-+	if (put_ref)
-+		j1939_session_put(session);
- 
- 	return HRTIMER_NORESTART;
- }
-@@ -1550,6 +1616,7 @@ static struct j1939_session *j1939_session_new(struct j1939_priv *priv,
- 
- 	hrtimer_setup(&session->txtimer, j1939_tp_txtimer, CLOCK_MONOTONIC, HRTIMER_MODE_REL_SOFT);
- 	hrtimer_setup(&session->rxtimer, j1939_tp_rxtimer, CLOCK_MONOTONIC, HRTIMER_MODE_REL_SOFT);
-+	spin_lock_init(&session->timer_lock);
- 
- 	netdev_dbg(priv->ndev, "%s: 0x%p: sa: %02x, da: %02x\n",
- 		   __func__, session, skcb->addr.sa, skcb->addr.da);
-@@ -2250,13 +2317,25 @@ int j1939_cancel_active_session(struct j1939_priv *priv, struct sock *sk)
- 				 &priv->active_session_list,
- 				 active_session_list_entry) {
- 		if (!sk || sk == session->sk) {
--			if (hrtimer_try_to_cancel(&session->txtimer) == 1)
--				j1939_session_put(session);
--			if (hrtimer_try_to_cancel(&session->rxtimer) == 1)
--				j1939_session_put(session);
-+			int put_refs = 0;
-+
-+			spin_lock_bh(&session->timer_lock);
-+			if (hrtimer_try_to_cancel(&session->txtimer) == 1 &&
-+			    session->txtimer_has_ref) {
-+				session->txtimer_has_ref = false;
-+				put_refs++;
-+			}
-+			if (hrtimer_try_to_cancel(&session->rxtimer) == 1 &&
-+			    session->rxtimer_has_ref) {
-+				session->rxtimer_has_ref = false;
-+				put_refs++;
-+			}
-+			spin_unlock_bh(&session->timer_lock);
- 
- 			session->err = ESHUTDOWN;
- 			j1939_session_deactivate_locked(session);
-+			while (put_refs--)
-+				j1939_session_put(session);
- 		}
- 	}
- 	j1939_session_list_unlock(priv);
+ static struct proto j1939_proto __read_mostly = {
 -- 
 2.98.0
 
